@@ -311,18 +311,42 @@ function movePlayerFindings(
   );
 }
 
+// D5: an item's initial owner may be a declared room or a declared
+// non-portable item fixture (storage-schema.md §3.3, areas.md §3). A portable
+// item is never a fixture.
 function ownerFindings(
   cards: ParsedCardSet,
   roomIds: ReadonlySet<string>,
+  fixtureIds: ReadonlySet<string>,
 ): readonly Finding[] {
-  const owners = [...collection(cards, 'items'), ...auditedAreaLikes(cards)];
-  return owners.flatMap((item) => {
-    const id = asText(item.data['initialRoom'] ?? item.data['startRoomId']);
-    return roomIds.size > 0 && !roomIds.has(id)
+  return collection(cards, 'items').flatMap((item) => {
+    const id = asText(item.data['initialRoom']);
+    return roomIds.size > 0 && !roomIds.has(id) && !fixtureIds.has(id)
       ? [
           finding(
             item.path,
             item.entry,
+            `Room reference '${id}' is not a declared room or non-portable item fixture`,
+            'content-ids',
+          ),
+        ]
+      : [];
+  });
+}
+
+// An area's level start is a room, never a fixture item, so it keeps the
+// stricter target set (content-toolchain.md §4).
+function startRoomFindings(
+  cards: ParsedCardSet,
+  roomIds: ReadonlySet<string>,
+): readonly Finding[] {
+  return auditedAreaLikes(cards).flatMap((area) => {
+    const id = asText(area.data['startRoomId']);
+    return roomIds.size > 0 && !roomIds.has(id)
+      ? [
+          finding(
+            area.path,
+            area.entry,
             `Room reference '${id}' is not a declared room`,
             'content-ids',
           ),
@@ -333,10 +357,16 @@ function ownerFindings(
 
 function referenceFindings(cards: ParsedCardSet): readonly Finding[] {
   const roomIds = idsOf(collection(cards, 'rooms'));
+  const fixtureIds = new Set(
+    collection(cards, 'items')
+      .filter((item) => item.data['portable'] === false)
+      .map((item) => asText(item.data['id'])),
+  );
   return [
     ...exitFindings(cards, roomIds),
     ...movePlayerFindings(cards, roomIds),
-    ...ownerFindings(cards, roomIds),
+    ...ownerFindings(cards, roomIds, fixtureIds),
+    ...startRoomFindings(cards, roomIds),
   ];
 }
 

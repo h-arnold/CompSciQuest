@@ -28,8 +28,17 @@ const useTextShape = z.object({
   success: z.string(),
   blocked: z.string().optional(),
 });
-const itemShape = entryShape.extend({ useText: useTextShape.optional() });
+const itemShape = entryShape.extend({
+  useText: useTextShape.optional(),
+  // D3: only the literal `duck` marks an optional collectible; any other
+  // value fails this shape (content-toolchain.md §2).
+  collection: z.literal('duck').optional(),
+});
 const itemsShape = z.array(itemShape).optional();
+// An actor may carry an optional runtime display form; a supplied non-string
+// value fails this shape (content-toolchain.md §2).
+const actorShape = entryShape.extend({ displayName: z.string().optional() });
+const actorsShape = z.array(actorShape).optional();
 // Authored exits may supply optional in-world denial prose. Every other exit
 // key stays permitted via passthrough.
 const exitShape = z
@@ -52,7 +61,7 @@ const cardShape = z
     worlds: entriesShape,
     rooms: roomsShape,
     items: itemsShape,
-    actors: entriesShape,
+    actors: actorsShape,
     actorStates: entriesShape,
     conversationTopics: entriesShape,
     conversationNodes: entriesShape,

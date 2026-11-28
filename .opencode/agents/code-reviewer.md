@@ -70,7 +70,7 @@ an update here.
 | --------------------------------------------- | ----------------------------------------------------------------------------- |
 | Architecture and module map                   | `architecture.md` (§§3–5, §6 flows, §8 conventions)                           |
 | Testing strategy and matrix evidence          | `testing.md` (evidence mechanisms, test-value filter)                         |
-| Application shell, UI, view model, win check  | `application-and-ui.md` (§§3–4, 6–11)                                         |
+| Application shell, UI, view model, win check  | `application-and-ui.md` (§§3–5, 6–11)                                        |
 | Persistence                                   | `storage-schema.md` (§§3, 7–9)                                                |
 | Turn pipeline, conditions, triggers, effects  | `shared-rules.md` (§§2–5, §10)                                                |
 | Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T/D6 rules, card format and gates), `puzzles.md` — each owns its kind's authoring rules |

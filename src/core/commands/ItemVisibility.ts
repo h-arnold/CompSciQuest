@@ -31,18 +31,24 @@ export const itemVisibility: ItemVisibility = {
       ...state.player.inventory,
       ...(state.rooms[roomId]?.inventory ?? []),
     ]);
-    // transfer-item keys a fixture's contents by the fixture's own ID
-    // (§5.1). Walk those contents so a placed item stays nameable, with a
-    // pending list rather than recursion so content cannot loop back.
+    // transfer-item keys a fixture's contents by the fixture's own ID (§5.1).
+    // Contents declared as starting there stay hidden until that fixture is
+    // opened; items placed there in play keep their established nameable and
+    // retrievable behaviour (the ward practice-block lesson). Each nested
+    // fixture carries its own container-open flag. A pending list, not
+    // recursion, prevents loops.
     const pending = [...visible];
     for (let index = 0; index < pending.length; index += 1) {
       const id = pending[index];
       if (id === undefined || bundle.items.getById(id)?.portable !== false) {
         continue;
       }
+      const isOpen = state.flags[`container-open:${id}`] === true;
       const heldItems = state.rooms[id]?.inventory ?? [];
       for (const held of heldItems) {
         if (visible.has(held)) continue;
+        const definition = bundle.items.getById(held);
+        if (!isOpen && definition?.initialRoom === id) continue;
         visible.add(held);
         pending.push(held);
       }

@@ -6,4 +6,7 @@ export interface ActorDefinition {
   readonly id: string;
   readonly aliases: readonly string[];
   readonly initialStateId: string;
+  // Authored prose naming the actor in generated lines (§6, §5.3); omitted
+  // when the card has none. Not a command alias and never derived from the ID.
+  readonly displayName?: string;
 }

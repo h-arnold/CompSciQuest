@@ -108,9 +108,12 @@ order and is never authored.
 Exits use the direction vocabulary in
 [application-and-ui.md §5](application-and-ui.md#5-canonical-command-union-and-verbs)
 and targets from the brief and authored cards. Conditions use only the shared `Condition` union
-([shared-rules.md §3](shared-rules.md#3-condition)). Item `initialRoom` is the
-starting owner; afterwards ownership lives on Player, NPC or Room state.
-`refusalText` is optional and omitted when the default refusal is enough.
+([shared-rules.md §3](shared-rules.md#3-condition)). An item's `initialRoom` names
+a declared room or a declared non-portable item fixture as its starting owner;
+afterwards ownership lives on Player, NPC or Room state. A portable item or an
+undeclared ID fails `content-ids`
+([content-toolchain.md §4](content-toolchain.md#4-validation)). `refusalText` is
+optional and omitted when the default refusal is enough.
 
 ## 4. Reading and scoring
 

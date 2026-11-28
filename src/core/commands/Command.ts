@@ -23,7 +23,11 @@ export type Command =
   | { readonly kind: 'inventory' }
   | { readonly kind: 'score' }
   | { readonly kind: 'help' }
-  | { readonly kind: 'unknown'; readonly raw: string }
+  | {
+      readonly kind: 'unknown';
+      readonly raw: string;
+      readonly reply?: string;
+    }
   | { readonly kind: 'talk-to'; readonly actorId: string }
   | { readonly kind: 'ask'; readonly actorId: string; readonly topic: string }
   | { readonly kind: 'tell'; readonly actorId: string; readonly topic: string }

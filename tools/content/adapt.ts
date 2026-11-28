@@ -176,6 +176,9 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
             refusalText: item['refusalText'],
           }),
           ...(useText && { useText }),
+          // The top-level marker is copied to the canonical item; a key under
+          // authoring: never reaches this field (content-toolchain.md §5).
+          ...(item['collection'] === 'duck' && { collection: 'duck' as const }),
         };
       }) as unknown as readonly ItemDefinition[],
     ),
@@ -184,6 +187,11 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
         id: text(actor['id']),
         aliases: strings(actor['aliases']),
         initialStateId: text(actor['initialStateId']),
+        // Copy the authored form verbatim and omit it when the card has none;
+        // an authoring-only key never reaches this field (§2/§5).
+        ...(typeof actor['displayName'] === 'string' && {
+          displayName: actor['displayName'],
+        }),
       })) as unknown as ContentBundle['actors']['all'],
     ),
     actorStates: catalogueOf(

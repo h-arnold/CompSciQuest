@@ -147,8 +147,8 @@ items:
       itself in place.
     description: >-
       You find one lock and a hinged door on the practice cabinet. A chalk outline
-      inside shows where the practice block belongs. The lock and door work
-      independently.
+      inside shows where the practice block belongs; a sliver of yellow resin
+      catches the light at the hinge. The lock and door work independently.
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
@@ -157,7 +157,8 @@ items:
         sets container-open:item-assistance-practice-cabinet to true; CLOSE sets the
         same flag to false. PUT practice block in practice cabinet transfers
         ownership. Unlock the cabinet before any optional key hand-over. No route or
-        puzzle flag is set.
+        puzzle flag is set. CLIVE starts inside this cabinet; the engine's open-time
+        contents line is the reveal, so no room prose names the duck before that.
 
   - id: item-assistance-practice-block
     name: practice block
@@ -263,3 +264,29 @@ items:
         quiz-passed:quiz-assistance-orientation all hold. Otherwise it leaves state
         unchanged and points to the dark sockets. No room interaction is declared
         because the conditional content-declared action seam is deferred.
+
+  - id: item-duck-clive
+    name: CLIVE
+    aliases: [clive, duckling, resin duckling, yellow duckling]
+    portable: true
+    description: >-
+      The duckling is no bigger than a walnut, yellow resin with a crooked wing
+      from an uneven mould. CLIVE is inked on its underside in block capitals,
+      with nothing on the bench to say why.
+    initialRoom: item-assistance-practice-cabinet
+    collection: duck
+    authoring:
+      form: Tiny yellow resin duckling; the ward's one collectible and the first duck authored.
+      delivery: >-
+        Hidden in the practice cabinet, whose engine-generated open line is the
+        reveal. No room description names CLIVE before the cabinet opens. First
+        acquisition counts permanently; dropping, gifting or storing never reduces
+        the tally.
+      nameOrigin: >-
+        The name is inked on the underside; leave the ward silent on why. A deadpan
+        beat only, never a lesson and never a course fact.
+      useNotes: >-
+        TAKE transfers CLIVE into your inventory and writes
+        collected:item-duck-clive on first acquisition. DROP, GIVE and PUT never
+        reduce the tally. No gate, score, quiz, hint, route or life depends on this
+        item.

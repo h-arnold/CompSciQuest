@@ -55,6 +55,7 @@ authoring:
 actors:
   - id: npc-predecessor
     aliases: [predecessor, former pupil, glitch]
+    displayName: the predecessor
     initialStateId: actorstate-predecessor-glitch
     authoring:
       role: >-
@@ -72,6 +73,7 @@ actors:
 
   - id: npc-the-foreman
     aliases: [foreman, gaffer]
+    displayName: the foreman
     initialStateId: actorstate-foreman-busy
     authoring:
       role: >-
@@ -91,6 +93,7 @@ actors:
 
   - id: npc-nibble-clerk
     aliases: [nibble clerk, clerk, abacus]
+    displayName: the nibble clerk
     initialStateId: actorstate-ready
     authoring:
       role: >-
@@ -108,6 +111,7 @@ actors:
 
   - id: npc-typesetter
     aliases: [typesetter, setter, compositor]
+    displayName: the typesetter
     initialStateId: actorstate-ready
     authoring:
       role: >-
@@ -125,6 +129,7 @@ actors:
 
   - id: npc-mosaic-critic
     aliases: [mosaic critic, critic, curator]
+    displayName: the critic
     initialStateId: actorstate-ready
     authoring:
       role: >-
@@ -142,6 +147,7 @@ actors:
 
   - id: npc-choirmaster
     aliases: [choirmaster, conductor, maestro]
+    displayName: the choirmaster
     initialStateId: actorstate-ready
     authoring:
       role: >-
@@ -159,6 +165,7 @@ actors:
 
   - id: npc-stack-keeper
     aliases: [stack keeper, stacker, custodian]
+    displayName: the stack keeper
     initialStateId: actorstate-ready
     authoring:
       role: >-
@@ -176,6 +183,7 @@ actors:
 
   - id: npc-press-operator
     aliases: [press operator, operator, compactor]
+    displayName: the press operator
     initialStateId: actorstate-ready
     authoring:
       role: >-

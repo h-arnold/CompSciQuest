@@ -2,6 +2,7 @@
 // implements the effects the persistence contracts exercise and gives every
 // other documented effect its canonical event without inventing mechanics.
 import type { ContentBundle } from '../../content/ContentBundle';
+import { collectionTally } from '../collection/CollectionTally';
 import {
   areaPairForRoom,
   areaPairForTopic,
@@ -67,16 +68,41 @@ function transferItem(
   };
 }
 
+// First acquisition is recorded at this single hub, never by a verb handler
+// or a panel. A record follows real movement into the player's inventory, not
+// a transfer whose destination merely says 'player' (bible §12; §3.3(2)).
+function acquisitionEvents(
+  state: GameState,
+  bundle: ContentBundle | undefined,
+  itemId: string,
+  wasHeld: boolean,
+  events: readonly GameEvent[],
+): readonly GameEvent[] {
+  const record =
+    !wasHeld && state.player.inventory.includes(itemId)
+      ? collectionTally.recordAcquisition(state, bundle, itemId, 'player')
+      : undefined;
+  return record === undefined ? events : [...events, record];
+}
+
 function applyItemEffect(
   state: GameState,
   effect: Effect,
+  bundle: ContentBundle | undefined,
 ): readonly GameEvent[] | undefined {
-  if (effect.kind === 'transfer-item') return [transferItem(state, effect)];
+  if (effect.kind === 'transfer-item') {
+    const wasHeld = state.player.inventory.includes(effect.itemId);
+    const events: readonly GameEvent[] = [transferItem(state, effect)];
+    return effect.toOwnerId === 'player'
+      ? acquisitionEvents(state, bundle, effect.itemId, wasHeld, events)
+      : events;
+  }
   if (effect.kind !== 'grant-item' && effect.kind !== 'remove-item')
     return undefined;
   const player = state.player as unknown as { inventory: string[] };
   const index = player.inventory.indexOf(effect.itemId);
   if (effect.kind === 'grant-item') {
+    const wasHeld = player.inventory.includes(effect.itemId);
     // storage-schema.md §3.3(1): a grant makes the player the sole owner, so
     // the authored initialRoom copy and every other owner copy must be removed
     // before the player receives the item. inventoryOf() is the shared lookup.
@@ -94,15 +120,23 @@ function applyItemEffect(
       }
     }
     player.inventory.push(effect.itemId);
-  } else if (index !== -1) {
-    player.inventory.splice(index, 1);
+    const events: readonly GameEvent[] = [
+      {
+        type: 'item-moved',
+        itemId: effect.itemId,
+        fromOwnerId: 'world',
+        toOwnerId: 'player',
+      },
+    ];
+    return acquisitionEvents(state, bundle, effect.itemId, wasHeld, events);
   }
+  if (index !== -1) player.inventory.splice(index, 1);
   return [
     {
       type: 'item-moved',
       itemId: effect.itemId,
-      fromOwnerId: effect.kind === 'grant-item' ? 'world' : 'player',
-      toOwnerId: effect.kind === 'grant-item' ? 'player' : 'world',
+      fromOwnerId: 'player',
+      toOwnerId: 'world',
     },
   ];
 }
@@ -509,7 +543,8 @@ function applyEffect(
   random: Random,
 ): readonly GameEvent[] {
   const handlers = [
-    applyItemEffect,
+    (current: GameState, candidate: Effect) =>
+      applyItemEffect(current, candidate, bundle),
     (current: GameState, candidate: Effect) =>
       applyStateEffect(current, candidate, bundle),
     (current: GameState, candidate: Effect) =>

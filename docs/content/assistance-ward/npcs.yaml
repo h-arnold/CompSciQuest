@@ -47,6 +47,7 @@ authoring:
 actors:
   - id: npc-nia
     aliases: [nia]
+    displayName: Nia
     initialStateId: actorstate-ready
     authoring:
       role: >-
@@ -65,6 +66,7 @@ actors:
 
   - id: npc-mateo
     aliases: [mateo]
+    displayName: Mateo
     initialStateId: actorstate-ready
     authoring:
       role: >-
@@ -82,6 +84,7 @@ actors:
 
   - id: npc-priya
     aliases: [priya]
+    displayName: Priya
     initialStateId: actorstate-ready
     authoring:
       role: >-
@@ -101,6 +104,7 @@ actors:
 
   - id: npc-kofi
     aliases: [kofi]
+    displayName: Kofi
     initialStateId: actorstate-ready
     authoring:
       role: >-

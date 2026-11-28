@@ -19,9 +19,10 @@ export class ConversationPanel {
     if (conversation === undefined) {
       return;
     }
-    const name = conversation.actorName;
-    const displayName = name.charAt(0).toUpperCase() + name.slice(1);
-    appendMarkdownBlock(this.element, `Talking with ${displayName}.`);
+    appendMarkdownBlock(
+      this.element,
+      `Talking with ${conversation.actorName}.`,
+    );
     if (conversation.prompt !== undefined) {
       appendMarkdownBlock(this.element, conversation.prompt);
     }

@@ -15,4 +15,6 @@ export interface ItemDefinition {
     readonly success: string;
     readonly blocked?: string;
   };
+  // §12: an optional collectible duck; omit otherwise (bible §12).
+  readonly collection?: 'duck';
 }

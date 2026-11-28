@@ -74,6 +74,12 @@ The canonical reading is:
   the moment of absorption (§4.1). The Network Hub's 1990s label is in-world colour,
   never a course fact (§9).
 
+The teacher's duck collection is also missing: rubber, resin and wooden ducks,
+some in wellies and some on little wheels. The AI grew a duck-hoarding habit
+that its makers never noticed, because none of them collected ducks. The ducks
+are scattered through the machine, and the pupil can gather them as they go
+(§12).
+
 ## 3. Pillars (N1)
 
 Every area, character and hazard must trace to at least one pillar. A card that
@@ -277,6 +283,18 @@ the Resolution node. No actor ID is allocated. The expendable
 `item-comic-sans-cartridge` nods to the predecessor without requiring the teacher
 to appear.
 
+**Display names (approved 2026-11-28).** Every actor card carries an optional
+`displayName`: the exact form the engine prints when it names the actor in a
+generated transport line (`You hand X to <displayName>.`) or in conversation
+chrome (`Talking with <displayName>.`). It is authored prose, never derived from
+the ID — IDs carry `npc-` prefixes and dashes — and aliases stay lowercase for
+command resolution. Where `displayName` is absent, the engine applies a
+proper-casing fallback to the alias: capitalise word initials, keep leading
+articles lowercase and preserve words already in block capitals. A form the
+fallback cannot produce, such as the acronym `AI`, must be written on the card.
+The separate item rule is that a name in block capitals takes no article in
+transport lines: `You take CLIVE from the practice cabinet.`
+
 ## 7. Topic index
 
 Bare kebab-case IDs below are **spec topic IDs**: they become `## Topic: <id>` headings
@@ -343,10 +361,10 @@ nouns, costing one life and a bounded in-world comeuppance (narrative-principles
 
 ## 9. Tone guide
 
-All text is **second person, present tense, British English**, rendered as plain text
-via `textContent` — no HTML. `narrative-principles.md` remains authoritative for
-voice, humour, stakes, harm floor, fourth wall and Welsh references; the owning
-documents and subsystem contracts win on any conflict.
+All text is **second person, present tense, British English**.
+`narrative-principles.md` remains authoritative for voice, humour, stakes, harm
+floor, fourth wall and Welsh references; the owning documents and subsystem
+contracts win on any conflict.
 
 **Typography (N10).** Player-facing prose is constrained Markdown. Bold marks a
 thing the player can handle, bold italic a person they can address and italic a
@@ -412,3 +430,58 @@ Zone-specific questions are in the owning topic file.
 ## 11. Approval record
 
 - 2026-11-27 — **Typography convention recorded in the tone guide.** A pointer to the agreed Markdown affordance rule (narrative-principles.md, Markdown affordance formatting (N10)) documents the convention for writers. No creative decision, ID, alias, card, flag, gate, score, coverage entry or V4 trace changes.
+
+## 12. The duck collection (game-wide collectible)
+
+The teacher's ducks are the game's one optional collectible set. The set is
+flavour and completionism only: no duck is a gate, a score source, a quiz or
+hint target, a life-loss trigger or evidence for a spec topic, and the win
+condition in `application-and-ui.md` §11 is unchanged. A duck never displaces a
+technical term or carries a course fact.
+
+**One per area.** Every area carries exactly one unique, collectable duck: a
+named item with a one- or two-sentence description. The collection varies in
+material (rubber, resin, wood) and feature (wellies, wheels), so the ducks read
+as one teacher's hoard rather than a repeated prop. A duck is delivered in one
+of three ways: hidden in a container that must be opened, handed over by an
+NPC, or left in a room to be found. The item lives in the card of the area that
+uses it (§4.2).
+
+**Collected means acquired once.** A duck counts as collected on first
+acquisition, whichever path puts it in the player's inventory. Dropping it,
+giving it to an NPC, putting it in a container or leaving it behind never
+reduces the tally. The count is per save and survives reload; no duck is
+expendable and none can be lost permanently. A deliberate `restart` or new game
+starts a fresh save and therefore a fresh tally, because the settled single-slot
+fresh-start path overwrites the slot (application-and-ui.md §4,
+storage-schema.md §10). That is a new game, not a lost duck. For the same
+reason, a turn-advancing command after a manual Save overwrites that slot
+through the autosave seam (application-and-ui.md §4, storage-schema.md §11):
+Load restores the latest world state, including item locations and fixture
+state, rather than an earlier snapshot. A dated JSON download is the way to
+keep a snapshot.
+
+**Side panel.** The side panel carries one plain-text line,
+`Ducks collected: N / M`, whenever at least one duck is authored. `N` is the
+number collected and `M` is the number of authored ducks in the whole game;
+`M` grows as later areas are rewritten and stocked. The line is UI chrome, not
+game prose: characters never mention it (`narrative-principles.md` §9).
+
+**Voice and ownership.** The ducks are the teacher's, and the AI's hoarding is
+the emergent behaviour its makers missed because they did not collect ducks.
+The AI denies, deflects or files the ducks as resources; the predecessor is
+delighted and may hint at where one is. These are comedy beats, never course
+facts.
+
+| Area                   | Duck                        | Form                       | Delivery                                                                                       | Status                      |
+| ---------------------- | --------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------- |
+| `area-assistance-ward` | **CLIVE** (always all caps) | tiny yellow resin duckling | hidden inside the practice cabinet in the Demonstration Ward; found when the cabinet is opened | Approved 2026-11-28         |
+| every other built area | —                           | —                          | —                                                                                              | Pending that area's rewrite |
+
+**Container dependency.** CLIVE's placement needs the runtime to hold an item
+inside a non-portable fixture, keep it hidden until `container-open` is true,
+and announce the contents when the fixture is opened. The generated reveal
+marks the duck's name in bold, as a thing the player can handle
+(`narrative-principles.md` N10). Until that seam lands, the CLIVE card is not
+briefed. If the seam is deferred, CLIVE moves to an open room placement and this
+table records the change.

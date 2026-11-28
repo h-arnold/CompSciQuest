@@ -47,5 +47,12 @@ export class ScorePanel {
     if (currentArea !== undefined) {
       renderArea(this.element, currentArea);
     }
+    const ducksTotal = data.ducksTotal ?? 0;
+    if (ducksTotal > 0) {
+      appendLine(
+        this.element,
+        `Ducks collected: ${data.ducksCollected ?? 0} / ${ducksTotal}`,
+      );
+    }
   }
 }

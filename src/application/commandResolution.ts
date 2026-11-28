@@ -27,6 +27,11 @@ const USE_PREPOSITIONS: ReadonlySet<string> = new Set(['on', 'with', 'using']);
 const PUT_PREPOSITIONS: ReadonlySet<string> = new Set(['in', 'into', 'on']);
 const UNLOCK_PREPOSITIONS: ReadonlySet<string> = new Set(['with', 'using']);
 
+// The natural `unlock <target>` attempt names only the lock. Teach the
+// documented item-first form in voice rather than ending on a parser refusal
+// (application-and-ui.md §5.1/§5.2; areas.md N5).
+const UNLOCK_NUDGE = 'That lock wants a key in hand; try the key first.';
+
 function directionCommand(token: string | undefined): Command | undefined {
   const name = token === undefined ? undefined : DIRECTION_BY_TOKEN.get(token);
   return name === undefined
@@ -266,7 +271,7 @@ function resolveTokenPair(
 function unlockCommand(
   tokens: readonly string[],
   resolve: (phrase: string) => string | undefined,
-  unknown: () => Command,
+  unknown: (reply?: string) => Command,
 ): Command {
   const separated = splitAt(tokens, UNLOCK_PREPOSITIONS);
   // With a preposition the item comes first; in the bare form both names may
@@ -275,9 +280,21 @@ function unlockCommand(
     separated === undefined
       ? resolvePair(tokens, resolve)
       : resolveTokenPair(separated, resolve);
-  return pair === undefined
-    ? unknown()
-    : { kind: 'unlock', itemId: pair[0], targetId: pair[1] };
+  if (pair !== undefined) {
+    return { kind: 'unlock', itemId: pair[0], targetId: pair[1] };
+  }
+  // Only the bare form with exactly one resolvable visible object gets the
+  // in-voice nudge; a preposition, bare unlock or unresolvable phrase keeps the
+  // fixed unknown reply. The name resolver returns an ID only for one visible
+  // candidate, so this never guesses between several objects.
+  if (
+    separated === undefined &&
+    tokens.length > 0 &&
+    resolve(tokens.join(' ')) !== undefined
+  ) {
+    return unknown(UNLOCK_NUDGE);
+  }
+  return unknown();
 }
 
 function targetedCommand(
@@ -396,7 +413,10 @@ export function resolveGameCommand(
   const tokens = parsed.nounPhrases;
   const resolve = (phrase: string): string | undefined =>
     resolver.resolve(phrase, state, bundle);
-  const unknown = (): Command => ({ kind: 'unknown', raw });
+  const unknown = (reply?: string): Command =>
+    reply === undefined
+      ? { kind: 'unknown', raw }
+      : { kind: 'unknown', raw, reply };
 
   const simple = noArgumentCommand(parsed.verb);
   if (simple !== undefined) return simple;

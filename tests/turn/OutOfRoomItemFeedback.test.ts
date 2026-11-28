@@ -30,7 +30,10 @@ const KEY_ID = 'item-assistance-practice-key';
 const ABSENCE_LINE = 'You cannot see that here.';
 const UNKNOWN_LINE = "I don't understand that.";
 const NOT_CARRIED_LINE = 'You do not have that.';
-const HANDOVER_LINE = 'You hand the Practice key to mateo.';
+// TN pin update: no displayName is authored on this fixture actor, so the
+// approved 2026-11-28 fallback capitalises the lowercase alias (content-bible.md
+// §6). "Practice key" is mixed case and therefore keeps its article.
+const HANDOVER_LINE = 'You hand the Practice key to Mateo.';
 const GIVE_RAW = 'give mateo practice key';
 const SHOW_RAW = 'show mateo practice key';
 const ASK_RAW = 'ask mateo about card';

@@ -23,7 +23,7 @@ import {
 const ABSENCE = 'You cannot see that here.';
 const UNKNOWN = "I don't understand that.";
 const NOT_CARRIED = 'You do not have that.';
-const HANDOVER = 'You hand the practice key to mateo.';
+const HANDOVER = 'You hand the practice key to Mateo.';
 const KEY = 'item-assistance-practice-key';
 const MATEO = 'npc-mateo';
 const CABINET = 'item-assistance-practice-cabinet';

@@ -8,6 +8,7 @@ import {
 } from '../commands/TopicResolver';
 import type { Effect } from '../effects/Effect';
 import type { EffectApplier } from '../effects/EffectApplier';
+import { displayNameOf, withArticle } from '../displayNames';
 import type { GameEvent } from '../events/GameEvent';
 import type { GameState } from '../GameState';
 import type { TurnContext } from '../TurnContext';
@@ -202,10 +203,9 @@ function announceHandover(context: TurnContext, events: GameEvent[]): void {
   if (moved === -1) return;
   const itemName =
     context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
-  const actorAlias =
-    context.bundle.actors.getById(command.actorId)?.aliases[0] ??
-    command.actorId;
-  const text = `You hand the ${itemName} to ${actorAlias}.`;
+  const actor = context.bundle.actors.getById(command.actorId);
+  const actorName = displayNameOf(actor, actor?.aliases[0] ?? command.actorId);
+  const text = `You hand ${withArticle(itemName)} to ${actorName}.`;
   if (events.some((event) => event.type === 'message' && event.text === text)) {
     return;
   }

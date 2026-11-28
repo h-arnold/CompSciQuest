@@ -218,7 +218,10 @@ export interface ConversationNode {
 ```
 
 `ActorDefinition` (`src/content/ActorDefinition.ts`) supplies the authored `id`,
-`aliases` and `initialStateId`. Runtime state lives in `NpcStateDto`: `stateId`,
+`aliases` and `initialStateId`, plus an optional `displayName` used when the
+engine names the actor
+([application-and-ui.md §5.3](application-and-ui.md#53-display-names-in-generated-lines)).
+Runtime state lives in `NpcStateDto`: `stateId`,
 `knownTopics`, `inventory`, `activeNodeId?` and `topicUses`
 ([storage-schema.md §3.2](storage-schema.md#32-entity-and-system-state)).
 
@@ -383,6 +386,7 @@ actors:
   - id: npc-archivist
     aliases: [archivist, keeper]
     initialStateId: actorstate-ready
+    displayName: The Archivist # optional; exact form printed in generated lines
     authoring:
       role: tutor # A1
       voice: clipped, patient # A1
@@ -449,6 +453,7 @@ conversationNodes:
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Topic vocabulary    | Record `objectIds`, `itemIds` or `keywords` from the brief and approved cards; never duplicate their aliases. Resolve every topic ID to a `## Topic: <id>` heading in `COVERAGE.md` or a declared spec topic; `content-critic` checks conformance with the brief and cards ([§9](#9-reviewer-and-playtest-checks)).                                                                     |
 | Actor binding       | Authored topics and nodes carry an `actorId`; a global topic is valid only when the brief asks for one. A topic's `actorId` is emitted and validated; a node's `actorId` is authoring-only and dropped by the generator. Runtime node membership comes from `enter-node` effects; do not work around topic binding with node membership alone ([§3](#3-commands-and-topic-resolution)). |
+| Display name        | An actor may carry optional `displayName`, the exact form printed in transport lines and conversation chrome. Author it when the alias-derived fallback cannot produce the form (for example `AI`); aliases stay lowercase for command resolution ([application-and-ui.md §5.3](application-and-ui.md#53-display-names-in-generated-lines)).                                            |
 | Silent greeting     | `actorstate-ready` declares no `onEnter` effects; greetings live in topic responses. The schema admits `onEnter` on other states, but `npc-content` rejects a ready-state greeting.                                                                                                                                                                                                     |
 | Reserved nodes      | A node with no `enter-node` producer carries `authoring.reserved: true` and a reason in `authoring.note` or `authoring.reason`. Every `defaultTopicId` belongs to the same actor; a catch-all is an `askTell` topic with empty `objectIds`, whatever its ID. A `defaultTopicId` naming any other shape is ignored at runtime.                                                           |
 | Admitted variants   | Use any schema-admitted `TopicMatch`, `Condition`, `Effect` or `ResponseStrategy` kind, including `sequence`; an unused variant is not a finding.                                                                                                                                                                                                                                       |

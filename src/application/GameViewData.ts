@@ -59,4 +59,8 @@ export interface GameViewData {
   readonly activeQuiz?: QuizView;
   readonly conversation?: ConversationView;
   readonly hints: readonly HintView[];
+  // Supplied by Game.getViewData() on every view; optional so hand-built views
+  // can omit them (application-and-ui.md §7.2). No panel derives either value.
+  readonly ducksCollected?: number;
+  readonly ducksTotal?: number;
 }
