@@ -98,29 +98,30 @@ their documents.
 
 ### Application services
 
-| Module        | Responsibility                                                                                                                                                                                                            | Collaborators                                                                                                                  |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `Game`        | Façade: `submit`, `newGame`, `continueGame`, `restart`, `getViewData`; intercepts meta actions before core dispatch. Full signatures in [application-and-ui.md §4](application-and-ui.md#4-game-façade-and-meta-actions). | `Tokenizer`, `Parser`, `NameResolver`, verb handlers, `RuleEngine`, `ScoreTracker`, `EventBus`, `SaveManager`, `ContentBundle` |
-| `SaveManager` | Assemble `SaveDto` from `GameState.toDto()` with version and `savedAt`, then validate and restore; catches parse errors.                                                                                                  | `GameState`, `StorageAdapter`, `Clock`, `schema`                                                                               |
-| `Clock`       | Injectable `now()` used for `savedAt`.                                                                                                                                                                                    | —                                                                                                                              |
-| `schema`      | `SCHEMA_VERSION`; the migration rule is owned by [storage-schema.md §1](storage-schema.md#1-scope-and-authority).                                                                                                         | `SaveDto`                                                                                                                      |
+| Module        | Responsibility                                                                                                                                                                                                                                              | Collaborators                                                                                                                  |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `Game`        | Façade: `submit`, `newGame`, `continueGame`, `restart`, `getViewData`. It intercepts meta actions, including slot save and load, before core dispatch. Full signatures in [application-and-ui.md §4](application-and-ui.md#4-game-façade-and-meta-actions). | `Tokenizer`, `Parser`, `NameResolver`, verb handlers, `RuleEngine`, `ScoreTracker`, `EventBus`, `SaveManager`, `ContentBundle` |
+| `SaveManager` | Assemble `SaveDto` from `GameState.toDto()` with version and `savedAt`, then validate and restore. It catches parse errors and owns both slot banks and the auto cursor.                                                                                    | `GameState`, `StorageAdapter`, `Clock`, `schema`                                                                               |
+| `Clock`       | Injectable `now()` used for `savedAt`.                                                                                                                                                                                                                      | —                                                                                                                              |
+| `schema`      | `SCHEMA_VERSION`; the migration rule is owned by [storage-schema.md §1](storage-schema.md#1-scope-and-authority).                                                                                                                                           | `SaveDto`                                                                                                                      |
 
 ### Persistence and UI
 
-| Class / module                      | Responsibility                                                                                                                |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `StorageAdapter` / `BrowserStorage` | Abstract and implement `localStorage` access; the seam used by tests.                                                         |
-| `downloadFile` / `openSaveFile`     | Injected from `src/main.ts`; `GameWindow` owns the download and import controls.                                              |
-| `GameWindow`                        | Create the page shell, mount child views, own the overall layout.                                                             |
-| `TitleScreen`                       | Continue / New Game overlay shown at boot; Continue disabled without a valid save.                                            |
-| `Terminal`                          | Command input, prompt, submit handling and bounded in-memory command history.                                                 |
-| `OutputLog`                         | Append event text safely (`textContent`, never `innerHTML`), using `formatEvent`.                                             |
-| `formatEvent`                       | Pure `GameEvent` → transcript lines, using the bundle for labels.                                                             |
-| `ScorePanel`                        | Render visited worlds/areas, scores and the linked GCSE spec area from `GameViewData`, using `SpecTopicCatalogue` for labels. |
-| `ConversationPanel`                 | Render NPC dialogue and suggested topics from conversation events.                                                            |
-| `QuizPanel`                         | Render the current question and numbered options as text.                                                                     |
-| `HintPanel`                         | Render escalating hint text and the hint cooldown message.                                                                    |
-| `SaveControls`                      | Save/load/download/import buttons and user-facing error messages.                                                             |
+| Class / module                      | Responsibility                                                                                                                   |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `StorageAdapter` / `BrowserStorage` | Abstract and implement `localStorage` access; the seam used by tests.                                                            |
+| `downloadFile` / `openSaveFile`     | Injected from `src/main.ts`; `GameWindow` owns the download and import controls.                                                 |
+| `GameWindow`                        | Create the page shell, mount child views, own the overall layout.                                                                |
+| `TitleScreen`                       | Continue / New Game overlay shown at boot; Continue disabled without a valid save.                                               |
+| `Terminal`                          | Command input, prompt, submit handling and bounded in-memory command history.                                                    |
+| `OutputLog`                         | Append event text safely (`textContent`, never `innerHTML`), using `formatEvent`.                                                |
+| `formatEvent`                       | Pure `GameEvent` → transcript lines, using the bundle for labels.                                                                |
+| `ScorePanel`                        | Render visited worlds/areas, scores and the linked GCSE spec area from `GameViewData`, using `SpecTopicCatalogue` for labels.    |
+| `ConversationPanel`                 | Render NPC dialogue and suggested topics from conversation events.                                                               |
+| `QuizPanel`                         | Render the current question and numbered options as text.                                                                        |
+| `HintPanel`                         | Render escalating hint text and the hint cooldown message.                                                                       |
+| `SaveControls`                      | Save/load/download/import buttons and user-facing error messages.                                                                |
+| `SlotsPanel`                        | Render manual and auto slot rows from `GameViewData.slots`; its buttons produce the same meta actions as the typed slot aliases. |
 
 ## 6. Key flows
 
@@ -160,12 +161,17 @@ Puzzles and quizzes complete topics through the same `topic-completed` event.
 ### 6.4 Save, load, download and import
 
 `GameState.toDto()` produces the state shape; `SaveManager.buildDto()` adds the
-version and `savedAt`, and the JSON is written to the live save key and/or passed
-to the injected `downloadFile`. Import validates the text and restores a new
-state without touching storage on failure. The envelope, keys, validation
-reasons, quarantine and flow are canonical in
+version and `savedAt`, and the JSON is written to the live save key, a slot key
+or the injected `downloadFile`. Manual and auto slots use separate keys and the
+same envelope as the live save. Area arrival autosave writes one auto slot at
+the cursor position and overwrites the least recent entry when the bank is full.
+The cursor key survives reload. A slot load validates and restores without
+writing any key. Import validates the text and restores a new state without
+touching storage on failure. The envelope, keys, validation reasons, quarantine
+and flow are canonical in
 [storage-schema.md §8](storage-schema.md#8-validation-contract),
-[§9](storage-schema.md#9-quarantine) and
+[§9](storage-schema.md#9-quarantine),
+[§10](storage-schema.md#10-api-contracts) and
 [§11](storage-schema.md#11-flow).
 
 ### 6.5 Losing a life and winning
@@ -235,6 +241,5 @@ the app's behavioural guarantees are in
 
 ## 10. Out of scope
 
-Content of any kind; light/dark and time-of-day mechanics; multiple save slots
-and undo; localisation; audio; mobile-specific layouts; leaderboards and
-multiplayer.
+Content of any kind; light/dark and time-of-day mechanics; undo; localisation;
+audio; mobile-specific layouts; leaderboards and multiplayer.

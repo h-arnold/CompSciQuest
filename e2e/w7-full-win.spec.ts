@@ -165,13 +165,13 @@ test.describe('W7 full authored win', () => {
 
     // W7WIN-03…07, W7WIN-U01: the opening beats and their scoped answers.
     expect(joined(stepOf(record, 'verdict').lines)).toContain(
-      'The mark beside your name is tapped twice',
+      "I can see you haven't been paying attention in computer science",
     );
     expect(
       stepOf(record, 'why').state.npcs['npc-the-ai']?.knownTopics,
     ).toContain('ai-ethics-and-implications');
     expect(joined(stepOf(record, 'failure').lines)).toContain(
-      'The pupil has three lives',
+      'Programmers use it to silence a command',
     );
     // The merged ward content keeps both teaching sockets dark until the ward
     // mark is recorded; this is the pre-checkpoint hub state.
@@ -185,10 +185,10 @@ test.describe('W7 full authored win', () => {
       "The east and north teaching ports wait for the ward's completion mark",
     );
     expect(joined(stepOf(record, 'why-hub').lines)).toContain(
-      'The pointer rests on the record',
+      "Computer science hasn't had your full attention",
     );
     expect(joined(stepOf(record, 'failure-hub').lines)).toContain(
-      'Another tap lands on the record.',
+      'Take the east route to the Network Hub',
     );
     expect(joined(stepOf(record, 'interface-in').lines)).toContain(
       'The Interface',

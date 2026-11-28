@@ -311,33 +311,37 @@ test('W7 Beat B — AI topics answer in room-arrival and stay room-scoped', asyn
   const errors = watchConsole(page);
   await startNewGame(page);
   const why = await command(page, 'ask ai about why here');
-  expect(joined(why)).toContain('The classroom folded along its grid lines');
-  expect(joined(why)).toContain("The pupil's attendance mark is recorded");
+  expect(joined(why)).toContain("You've been pulled into the machine's world");
+  expect(joined(why)).toContain('shown me you understand every topic in Unit 1');
   await expect(page.locator('.conversation-panel')).toBeVisible();
   await expect(page.locator('.conversation-panel')).toContainText(
     'Talking with',
   );
   const failure = await command(page, 'ask ai about fail');
-  expect(joined(failure)).toContain('Failure is deletion');
-  expect(joined(failure)).toContain('The pupil has three lives');
+  expect(joined(failure)).toContain('Programmers use it to silence a command');
+  expect(joined(failure)).toContain("I'd rather you didn't end up there");
   const verdict = await command(page, 'ask ai about verdict');
   expect(joined(verdict)).toContain(
-    'The mark beside your name is tapped twice',
+    "I can see you haven't been paying attention in computer science",
   );
   await command(page, 'east');
   await expect(page.locator('.conversation-panel')).toBeHidden();
   const whyAtHub = await command(page, 'ask ai about why here');
   expect(joined(whyAtHub)).not.toContain(
-    'The classroom folded along its grid lines',
+    "You've been pulled into the machine's world",
   );
-  expect(joined(whyAtHub)).toContain('The pointer rests on the record');
+  expect(joined(whyAtHub)).toContain(
+    "Computer science hasn't had your full attention",
+  );
   const failureAtHub = await command(page, 'ask ai about fail');
-  expect(joined(failureAtHub)).not.toContain('Failure is deletion');
+  expect(joined(failureAtHub)).not.toContain(
+    'Programmers use it to silence a command',
+  );
   expect(joined(failureAtHub)).toContain(
-    'Another tap lands on the record. Ask about the attendance mark, what failure means, or the route out.',
+    'Take the east route to the Network Hub',
   );
   const globalTopic = await command(page, 'ask ai about unit two');
-  expect(joined(globalTopic)).toContain('A fresh sheet in the record');
+  expect(joined(globalTopic)).toContain('A fresh sheet lists what comes next');
   expect(errors()).toEqual([]);
 });
 
@@ -361,9 +365,11 @@ test('W7 Beat C — hub route text, scoped escape topic and interface detour', a
   expect(joined(escape)).toContain('Take south. Let the ward write the mark.');
   const whyAtHub = await command(page, 'ask ai about why here');
   expect(joined(whyAtHub)).not.toContain(
-    'The classroom folded along its grid lines',
+    "You've been pulled into the machine's world",
   );
-  expect(joined(whyAtHub)).toContain('The pointer rests on the record');
+  expect(joined(whyAtHub)).toContain(
+    "Computer science hasn't had your full attention",
+  );
   await enter(
     page,
     'in',

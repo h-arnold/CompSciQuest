@@ -266,6 +266,14 @@ state through the `saveGame()` → `SaveManager.save()` seam
 ([storage-schema.md §10](storage-schema.md#10-api-contracts)). Meta actions and
 commands rejected while `status !== 'playing'` do not trigger that autosave.
 
+`submit` also accepts the slot meta variants `save-slot` and `load-slot`. They
+reach the same interception seam as the SaveControls buttons and do not advance
+`turn`. Like every meta action, they are accepted while `status !== 'playing'`.
+The façade does not throw on slot input because the shared parser never produces
+a slot number outside 1 to 5. A slot load replaces the live game state from the
+slot text and publishes its confirmation, but writes no storage key, so the live
+save keeps its previous contents.
+
 `newGame`, `continueGame` and `restart` replace the current `GameState`, clear
 the views' transient state and emit the initial room batch. `newGame` and
 `restart` also write the freshly created state through the same seam, so
@@ -273,8 +281,10 @@ Continue after a reload starts the new game. A reloaded end state does not
 re-emit `game-won` or `game-over` ([storage-schema.md §7](storage-schema.md#7-restore-time-derivation)).
 
 While `status !== 'playing'`, `submit` accepts only `look`, `examine`,
-`inventory`, `score` and `help`; every other command returns a friendly "the
-adventure is over — start a new game" message and does not advance the turn.
+`inventory`, `score` and `help` from the core commands; every other core command
+returns a friendly "the adventure is over — start a new game" message and does
+not advance the turn. Meta actions, including slot save and load, remain
+available.
 
 ### 4.1 Meta actions
 
@@ -285,7 +295,13 @@ SaveControls buttons**, intercepted before core dispatch.
 // src/application/MetaAction.ts
 export type MetaAction =
   | { readonly kind: 'save' }
+  | { readonly kind: 'save-slot'; readonly slot: number }
   | { readonly kind: 'load' }
+  | {
+      readonly kind: 'load-slot';
+      readonly slot: number;
+      readonly bank: SlotBank; // defined in storage-schema.md §10
+    }
   | { readonly kind: 'download' }
   | { readonly kind: 'import'; readonly text: string }
   | { readonly kind: 'restart' };
@@ -294,15 +310,44 @@ export type MetaAction =
 `Game` owns interception so the behaviour is identical whether the action came
 from a button or the terminal. Meta actions never enter the core `Command`
 union and never advance `turn`. Typed `restart` starts a new game and writes
-that fresh state through the `saveGame()` → `SaveManager.save()` seam (§4);
-`download`, `load` and `import` do not autosave. `openSaveFile` is injected from
-`src/main.ts` and `GameWindow` owns the download and import controls; import
-from a button supplies `text` from `openSaveFile`. Typed `import` opens the same
-file picker rather than expecting pasted JSON. `load` rebinds the restored
-`GameState`, refreshes the views without re-emitting an end event, and
-publishes one canonical `message` event with the engine-authored line
-`Game loaded.` alongside the initial room batch. A failed load publishes only
+that fresh state through the `saveGame()` → `SaveManager.save()` seam (§4).
+`download`, `load`, `load-slot` and `import` do not autosave, and `save-slot`
+writes only its slot key. `openSaveFile` is injected from `src/main.ts` and
+`GameWindow` owns the download and import controls; import from a button
+supplies `text` from `openSaveFile`. Typed `import` opens the same file picker
+rather than expecting pasted JSON. `load` rebinds the restored `GameState`,
+refreshes the views without re-emitting an end event, and publishes one
+canonical `message` event with the engine-authored line `Game loaded.` alongside
+the initial room batch. A failed load publishes only
 `No saved game could be loaded.`
+
+Typed slot aliases resolve through a pure parser in `MetaAction`, so the
+terminal and the façade share one classification. `save 1` to `save 5` produce
+`save-slot` and write the manual bank. `load 1` to `load 5` produce `load-slot`
+with the manual bank. `load auto 1` to `load auto 5` select the auto bank. There
+is no `save auto` alias, and only area arrivals write the auto bank. The parser
+emits a slot meta action only for integers from 1 to 5. An out of range or non
+numeric token falls through to the normal `unknown` command, and panel buttons
+are generated only for valid numbers, so the façade keeps its no throw contract.
+Slot save and load meta actions run while `status !== 'playing'` like the other
+meta actions. A slot load rebinds the restored state, refreshes the views without
+re-emitting an end event and writes no storage key. A failed slot load leaves
+state and storage unchanged.
+
+Slot confirmation copy is engine authored in `Game` and published as one
+`message` event through the same channel as `Game loaded.`. The canonical lines
+are:
+
+| Outcome      | Copy                             |
+| ------------ | -------------------------------- |
+| Slot saved   | `Game saved to slot <n>.`        |
+| Slot loaded  | `Game loaded from slot <n>.`     |
+| Empty slot   | `No saved game in slot <n>.`     |
+| Invalid slot | `That slot could not be loaded.` |
+
+`<n>` is the slot number from 1 to 5. A slot overwrite uses the slot saved line
+above, the same as a fresh slot save. The live save keeps `Game saved.`,
+`Game loaded.` and `No saved game could be loaded.`
 
 ## 5. Canonical command union and verbs
 
@@ -748,13 +793,27 @@ The app uses plain DOM and one stylesheet (`src/ui/style.css`); no UI framework.
    │  │  └─ Terminal               (prompt + input + history)
    │  └─ aside
    │     ├─ ScorePanel             (worlds/areas, score, spec area)
-   │     └─ SaveControls           (Save, Load, Download, Import, Restart)
+   │     ├─ SaveControls           (Save, Load, Download, Import, Restart)
+   │     └─ SlotsPanel             (manual rows Save and Load, auto rows Load only)
    └─ .title-overlay               (TitleScreen: Continue / New Game)
 ```
 
 Panels are mounted once at bootstrap and toggled from the view model or event
 stream; they are never destroyed and recreated mid-turn. `index.html` keeps
 only `#app`; all markup is created by `GameWindow` and its children.
+
+`SlotsPanel` renders both banks from `GameViewData.slots`, one row per slot,
+showing status, `savedAt`, position and turn. Manual rows offer Save and Load.
+Auto rows offer Load only because area arrivals write that bank. The buttons
+produce the same `save-slot` and `load-slot` meta actions as the typed aliases
+(§4.1). The panel is mounted with the other aside panels and reads no storage
+itself.
+
+`SlotsPanel` uses the global accessibility rules. Tab order follows DOM order
+after the existing `SaveControls` buttons. The aside reflow uses the current
+narrow viewport rule, buttons take the same focus treatment as other buttons,
+and status text meets the same contrast rule as the rest of the panel. CSS owns
+layout, focus and contrast. The panel adds no styling of its own.
 
 `QuizPanel`'s pass requirement `<p>` is a polite live region
 (`aria-live="polite"`), so assistive technology announces it when a quiz
@@ -845,6 +904,8 @@ export interface GameViewData {
   readonly hints: readonly HintView[];
   readonly ducksCollected?: number;
   readonly ducksTotal?: number;
+  // Optional so hand-built views can omit it; Game.getViewData() always supplies it.
+  readonly slots?: readonly SlotSummary[];
 }
 ```
 
@@ -867,6 +928,16 @@ views can omit them; `Game.getViewData()` always supplies both. `ducksTotal` is
 the number of authored ducks in the game and `ducksCollected` is the number
 acquired in this save. `ScorePanel` presents them as the plain-text line
 `Ducks collected: N / M` and derives no counts or rules itself.
+
+`slots` is optional on the interface so hand-built views can omit it;
+`Game.getViewData()` always supplies it. It lists manual slots 1 to 5 first and
+then auto slots 1 to 5, using the `SlotSummary` shape from
+[storage-schema.md §10](storage-schema.md#10-api-contracts). A summary is
+`empty`, `valid` or `invalid`. A valid summary carries `savedAt`, `position` and
+`turn`. An invalid summary carries `status` `invalid` only, with those fields
+omitted even when they parse from the stored text. `Game.getViewData()` builds
+the list on every call, so `SlotsPanel` reads no storage and derives no slot
+state.
 
 `QuizView.passMark` is the authored `quiz.passMark` count.
 `QuizView.remainingWrong` is the wrong answers still affordable in the active

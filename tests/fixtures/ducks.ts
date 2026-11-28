@@ -29,6 +29,7 @@ import {
   makeStateDto,
   type GameDependencies,
 } from './persistence';
+import { noOpSlotStubs } from './slots';
 import { loadSeam } from './seams';
 import { makeViewData } from './ui';
 
@@ -283,6 +284,7 @@ export async function makeDuckGame(
 ): Promise<DuckGameHarness> {
   const savedStates: GameStateDto[] = [];
   const saveManager: SaveManager = {
+    ...noOpSlotStubs,
     buildDto: (state): SaveDto => ({ version: 1, savedAt: FIXED_ISO, state }),
     save: (state): void => {
       savedStates.push(state);

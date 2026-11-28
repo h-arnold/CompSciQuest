@@ -109,15 +109,16 @@ test.describe('generated zone-1 content', () => {
   test('E2E-CONTENT-01 — committed generated catalogues have the zone-1 counts and start room', async () => {
     // Counts come from the committed generated authored bundle after the
     // Assistance Ward and round-2 regeneration; every value below was checked
-    // against the exported array length.
+    // against the exported array length. The accepted cards now supply 65
+    // items, 127 conversation topics and 8 conversation nodes.
     expect(worlds).toHaveLength(1);
     expect(areas).toHaveLength(6);
     expect(rooms).toHaveLength(23);
-    expect(items).toHaveLength(64);
+    expect(items).toHaveLength(65);
     expect(actors).toHaveLength(20);
     expect(actorStates).toHaveLength(22);
-    expect(conversationTopics).toHaveLength(123);
-    expect(nodes).toHaveLength(7);
+    expect(conversationTopics).toHaveLength(127);
+    expect(nodes).toHaveLength(8);
     expect(quizzes).toHaveLength(15);
     expect(questions).toHaveLength(60);
     expect(puzzles).toHaveLength(24);

@@ -24,10 +24,12 @@ save feature.
 Use the owning documents and subsystem contracts as boundaries:
 
 - A new game starts with **three lives**. Save, load, download, import and
-  restart are **manual** controls; the engine also autosaves the single slot
-  after each turn, so a later turn replaces a manually saved snapshot
+  restart are **manual** controls. The engine also autosaves the live save
+  after each turn, so a later turn replaces the previous live snapshot
   ([application-and-ui.md §4](../developer/application-and-ui.md#4-game-façade-and-meta-actions), [storage-schema.md §§10–11](../developer/storage-schema.md#10-api-contracts)).
-  There is no undo or choice of slots. Recovery comes from the authored
+  Five manual slots and five auto slots are available through the slots panel
+  and the typed aliases. The auto bank keeps the last five area arrivals.
+  There is no undo. Recovery comes from the authored
   level-start return and preserved progress, not from a new checkpoint feature
   ([application-and-ui.md §3.2](../developer/application-and-ui.md#32-world-area-room-and-item-definitions), [storage-schema.md §11](../developer/storage-schema.md#11-flow)).
 - Quiz combat is the current combat system. Quizzes have no timer and retries are
@@ -306,10 +308,11 @@ the fixed-contract adaptation below is the CompSciQuest rule.
 
 **CompSciQuest application:**
 
-- Use the existing manual-save, three-life and level-start contracts. The single
-  slot autosaves after each turn, so do not treat a manual Save as a snapshot or
-  make success depend on saving at one exact moment. Do not promise undo, extra
-  save slots or new checkpoints.
+- Use the existing manual-save, three-life and level-start contracts. The live
+  save autosaves after each turn, so do not treat it as a snapshot or make
+  success depend on saving at one exact moment. Five manual slots offer stable
+  snapshots and the auto bank keeps the last five area arrivals. Do not promise
+  undo or new checkpoints.
 - Before a consequential quiz or hazard, provide the necessary teaching, question
   framing or telegraph and a reachable response. The level-start return is the
   existing recovery point, not a proposed checkpoint system.

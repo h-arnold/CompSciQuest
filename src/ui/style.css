@@ -271,15 +271,29 @@ body {
 }
 
 .score-panel,
-.save-controls {
+.save-controls,
+.slots-panel {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 
-.save-controls button {
+.save-controls button,
+.slots-panel button {
   padding: 0.4rem 0.6rem;
   cursor: pointer;
+}
+
+.slots-panel .slots-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #d3cdbc;
+}
+
+.slots-panel .slots-row button {
+  align-self: flex-start;
 }
 
 .title-overlay {

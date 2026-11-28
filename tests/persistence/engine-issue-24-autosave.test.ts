@@ -9,7 +9,7 @@ import type { GameState, GameStateDto } from '../../src/core/GameState';
 import type { Session } from '../../src/core/lifecycle/Session';
 import type { ScoreTracker } from '../../src/core/scoring/ScoreTracker';
 import type { SessionStatus } from '../../src/core/SessionStatus';
-import type { SaveDto } from '../../src/application/SaveDto';
+import type { LoadResult, SaveDto } from '../../src/application/SaveDto';
 import type { SaveManager } from '../../src/application/SaveManager';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import {
@@ -30,6 +30,11 @@ import {
   phaseFakes,
   type TurnGameDependencies,
 } from '../fixtures/turn';
+import {
+  noOpSlotStubs,
+  type SlotBank,
+  type SlotSummary,
+} from '../fixtures/slots';
 import type { DownloadCall } from '../fixtures/uiSetup';
 
 // A seed that differs from the DTO's initial seed makes recordSeed observable:
@@ -90,6 +95,18 @@ class RecordingSaveManager implements SaveManager {
 
   restore(dto: SaveDto): ReturnType<SaveManager['restore']> {
     return this.inner.restore(dto);
+  }
+
+  saveSlot(bank: SlotBank, slot: number, state: GameStateDto): void {
+    noOpSlotStubs.saveSlot(bank, slot, state);
+  }
+
+  loadSlot(bank: SlotBank, slot: number): LoadResult {
+    return noOpSlotStubs.loadSlot(bank, slot);
+  }
+
+  slotSummaries(): readonly SlotSummary[] {
+    return noOpSlotStubs.slotSummaries();
   }
 }
 

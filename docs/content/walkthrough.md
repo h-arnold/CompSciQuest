@@ -154,7 +154,7 @@ CLIVE.` with `CLIVE` in bold as a handleable thing (N10); `take clive` moves
   `Ducks collected: 1 / 1`. Dropping, giving or putting the duck away never
   lowers the tally, and the game survives save and load with it intact; a
   deliberate Restart begins a new game with a fresh tally by contract; autosave
-  uses the same single slot after each turn, so a command after Save replaces it
+  uses the live save after each turn, so a command after Save replaces it
   and Load restores the latest world state. No ward
   route, score, quiz, hint, life or win condition depends on this beat; skipping
   it cannot strand the player.

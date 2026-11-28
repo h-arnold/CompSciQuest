@@ -70,7 +70,7 @@ test.describe('UI-CONVPROMPT-01 single on-screen suggested prompt', () => {
     // visibility, not fake-DOM node shape.
     const panel = page.locator('.conversation-panel');
     await expect(panel).toBeVisible();
-    await expect(panel).toContainText('Talking with Ai.');
+    await expect(panel).toContainText('Talking with the AI.');
     await expect(panel).not.toContainText(PROMPT);
 
     // The transcript keeps its log semantics and owns the complete prompt.

@@ -1,9 +1,13 @@
 // Meta-action buttons (application-and-ui.md §4.1, §7.1, §7.2). All buttons
 // share the same action object as typed meta aliases, so button and terminal
 // behave identically. The copy table lives in loadFailureMessage.ts.
+import type { SlotBank } from '../application/SaveManager';
+
 export interface SaveActions {
   save(): void;
+  saveSlot(slot: number): void;
   load(): void;
+  loadSlot(bank: SlotBank, slot: number): void;
   download(): void;
   openImport(): Promise<void>;
   restart(): void;

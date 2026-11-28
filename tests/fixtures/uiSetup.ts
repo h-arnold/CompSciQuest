@@ -15,6 +15,7 @@ import {
   makeEnvelope,
   makeRuntimeState,
 } from './persistence';
+import { noOpSlotStubs, type SlotBank, type SlotSummary } from './slots';
 import {
   FakeBus,
   RecordingGame,
@@ -82,6 +83,18 @@ export class FakeSaveManager implements SaveManager {
 
   restore(dto: SaveDto): GameState {
     return makeRuntimeState(dto.state);
+  }
+
+  saveSlot(bank: SlotBank, slot: number, state: GameStateDto): void {
+    noOpSlotStubs.saveSlot(bank, slot, state);
+  }
+
+  loadSlot(bank: SlotBank, slot: number): LoadResult {
+    return noOpSlotStubs.loadSlot(bank, slot);
+  }
+
+  slotSummaries(): readonly SlotSummary[] {
+    return noOpSlotStubs.slotSummaries();
   }
 }
 

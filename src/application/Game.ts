@@ -10,7 +10,7 @@ import { displayNameOf } from '../core/displayNames';
 import type { Effect } from '../core/effects/Effect';
 import { createEffectApplier } from '../core/effects/EffectApplier';
 import type { EventBus } from '../core/events/EventBus';
-import type { GameEvent, RoomSummary } from '../core/events/GameEvent';
+import type { GameEvent } from '../core/events/GameEvent';
 import { createSession } from '../core/lifecycle/Session';
 import type { Session } from '../core/lifecycle/Session';
 import type { Random } from '../core/Random';
@@ -28,20 +28,20 @@ import type { ScoreTracker } from '../core/scoring/ScoreTracker';
 import type { TurnContext } from '../core/TurnContext';
 import type { StorageAdapter } from '../storage/StorageAdapter';
 import type { Clock } from './Clock';
-import type {
-  AreaProgressView,
-  GameViewData,
-  HintView,
-  QuizView,
-  SpecTopicView,
-} from './GameViewData';
-import type { MetaAction } from './MetaAction';
+import type { GameViewData } from './GameViewData';
+import { metaActionOf, type MetaAction } from './MetaAction';
+import {
+  areaViews,
+  hintViews,
+  initialBatch,
+  quizView,
+} from './game/viewBuilders';
 import {
   createComposedReaction,
   type ComposedReaction,
 } from './ComposedReaction';
 import type { LoadResult, SaveDto } from './SaveDto';
-import type { SaveManager } from './SaveManager';
+import type { SaveManager, SlotBank } from './SaveManager';
 import { resolveGameCommand } from './commandResolution';
 
 export interface Game {
@@ -90,115 +90,6 @@ function adoptSeed(random: Random, state: GameState): void {
 function recordSeed(random: Random, state: GameState): void {
   const { seed } = random;
   if (seed !== undefined) (state as { rngSeed: number }).rngSeed = seed >>> 0;
-}
-
-function initialBatch(
-  state: GameState,
-  bundle: ContentBundle,
-): readonly GameEvent[] {
-  const roomId = state.player.position.roomId;
-  const room = bundle.rooms.getById(roomId);
-  if (!room) {
-    return [{ type: 'message', text: 'The adventure begins.' }];
-  }
-  const summary: RoomSummary = {
-    id: room.id,
-    title: room.title,
-    description: room.description,
-    exits: room.exits.map((exit) => exit.direction),
-  };
-  return [{ type: 'room-entered', room: summary }];
-}
-
-function areaViews(
-  state: GameState,
-  bundle: ContentBundle,
-): readonly AreaProgressView[] {
-  return state.progress.map((entry) => {
-    const world = bundle.worlds.getById(entry.worldId);
-    const area = bundle.areas.all.find(
-      (candidate) =>
-        candidate.worldId === entry.worldId && candidate.id === entry.areaId,
-    );
-    const topics: SpecTopicView[] = [];
-    for (const topicId of entry.completedTopics) {
-      const topic = bundle.specTopics.getById(topicId);
-      if (!topic) continue;
-      topics.push({
-        id: topic.id,
-        title: topic.title,
-        specReference: topic.specReference,
-        status: topic.status,
-        complete: true,
-      });
-    }
-    return {
-      worldId: entry.worldId,
-      areaId: entry.areaId,
-      worldName: world?.name ?? entry.worldId,
-      areaName: area?.name ?? entry.areaId,
-      earnedScore: entry.earnedScore,
-      maxScore: entry.maxScore,
-      visitedRoomCount: Math.min(
-        entry.visitedRooms.length,
-        area?.roomIds.length ?? 0,
-      ),
-      roomCount: area?.roomIds.length ?? 0,
-      topics,
-    };
-  });
-}
-
-function quizView(
-  state: GameState,
-  bundle: ContentBundle,
-): QuizView | undefined {
-  const quizId = state.quiz.activeQuizId;
-  if (quizId === undefined) return undefined;
-  const questionId = state.quiz.questionIds[state.quiz.index];
-  const question =
-    questionId === undefined ? undefined : bundle.questions.getById(questionId);
-  if (question === undefined) return undefined;
-  const quiz = bundle.quizzes.getById(quizId);
-  if (quiz === undefined) return undefined;
-  const questionCount = state.quiz.questionIds.length;
-  return {
-    quizId,
-    prompt: question.prompt,
-    options: question.options,
-    questionNumber: state.quiz.index + 1,
-    questionCount,
-    passMark: quiz.passMark,
-    remainingWrong: Math.max(
-      0,
-      questionCount -
-        quiz.passMark -
-        (state.quiz.answers.length - state.quiz.correctCount),
-    ),
-  };
-}
-
-function hintViews(
-  state: GameState,
-  bundle: ContentBundle,
-): readonly HintView[] {
-  const views: Array<HintView & { readonly shownTurn: number }> = [];
-  for (const [hintId, record] of Object.entries(state.hints)) {
-    const level = record.levelsShown.at(-1);
-    if (level === undefined) continue;
-    const definition = bundle.hints
-      .getById(hintId)
-      ?.levels.find((entry) => entry.level === level);
-    if (definition === undefined) continue;
-    views.push({
-      hintId,
-      level,
-      text: definition.text,
-      shownTurn: record.lastShownTurn ?? 0,
-    });
-  }
-  views.sort((left, right) => left.shownTurn - right.shownTurn);
-  return views.map(({ hintId, level, text }) => ({ hintId, level, text }));
 }
 
 const END_STATE_COMMANDS: ReadonlySet<Command['kind']> = new Set([
@@ -408,6 +299,45 @@ export function createGame(dependencies: GameDependencies): Game {
     return publish([...batch, { type: 'message', text: 'Game loaded.' }]);
   };
 
+  // Slot meta actions (application-and-ui.md §4.1): the manual save writes
+  // only its slot key; a slot load validates, restores and writes no key.
+  const saveSlotMeta = (slot: number): readonly GameEvent[] => {
+    recordSeed(dependencies.random, state);
+    dependencies.saveManager.saveSlot(
+      'manual',
+      slot,
+      createFromDto(state).toDto(),
+    );
+    return metaMessage(`Game saved to slot ${slot}.`);
+  };
+
+  const loadSlotMeta = (bank: SlotBank, slot: number): readonly GameEvent[] => {
+    const result = dependencies.saveManager.loadSlot(bank, slot);
+    if (!result.ok) {
+      const isEmpty = dependencies.saveManager
+        .slotSummaries()
+        .some(
+          (summary) =>
+            summary.bank === bank &&
+            summary.number === slot &&
+            summary.status === 'empty',
+        );
+      return metaMessage(
+        isEmpty
+          ? `No saved game in slot ${slot}.`
+          : 'That slot could not be loaded.',
+      );
+    }
+    const batch = replaceState(
+      dependencies.saveManager.restore(result.dto),
+      false,
+    );
+    return publish([
+      ...batch,
+      { type: 'message', text: `Game loaded from slot ${slot}.` },
+    ]);
+  };
+
   const importMeta = (text: string): readonly GameEvent[] => {
     const result = importGame(text);
     return metaMessage(
@@ -421,8 +351,14 @@ export function createGame(dependencies: GameDependencies): Game {
         saveGame();
         return metaMessage('Game saved.');
       }
+      case 'save-slot': {
+        return saveSlotMeta(meta.slot);
+      }
       case 'load': {
         return loadMeta();
+      }
+      case 'load-slot': {
+        return loadSlotMeta(meta.bank, meta.slot);
       }
       case 'download': {
         downloadGame();
@@ -492,6 +428,9 @@ export function createGame(dependencies: GameDependencies): Game {
         ]);
       }
 
+      // Area arrival comparison starts from the state before the turn
+      // (storage-schema.md §11).
+      const { worldId, areaId } = state.player.position;
       (state as { turn: number }).turn += 1;
       const context: TurnContext = {
         turn: state.turn,
@@ -505,6 +444,15 @@ export function createGame(dependencies: GameDependencies): Game {
       const observed = session.observe(score.observe(events));
       // Autosave the final, post-observer state through the single save seam.
       saveGame();
+      const { worldId: finalWorldId, areaId: finalAreaId } =
+        state.player.position;
+      if (finalWorldId !== worldId || finalAreaId !== areaId) {
+        dependencies.saveManager.saveSlot(
+          'auto',
+          1,
+          createFromDto(state).toDto(),
+        );
+      }
       return publish(observed);
     },
     newGame(): void {
@@ -547,6 +495,7 @@ export function createGame(dependencies: GameDependencies): Game {
           : hintViews(state, dependencies.bundle),
         ducksCollected: collectionTally.collected(state, dependencies.bundle),
         ducksTotal: collectionTally.total(dependencies.bundle),
+        slots: dependencies.saveManager.slotSummaries(),
       };
     },
     save(): void {
@@ -564,31 +513,4 @@ export function createGame(dependencies: GameDependencies): Game {
       return result;
     },
   };
-}
-
-// Pure classification helper; a hoisted declaration stays available to submit()
-// wherever it is placed in the module.
-function metaActionOf(raw: string): MetaAction | undefined {
-  const trimmed = raw.trim();
-  const lowered = trimmed.toLowerCase();
-  switch (lowered) {
-    case 'save': {
-      return { kind: 'save' };
-    }
-    case 'load': {
-      return { kind: 'load' };
-    }
-    case 'download': {
-      return { kind: 'download' };
-    }
-    case 'restart': {
-      return { kind: 'restart' };
-    }
-    default: {
-      const prefix = 'import ';
-      return lowered.startsWith(prefix)
-        ? { kind: 'import', text: trimmed.slice(prefix.length) }
-        : undefined;
-    }
-  }
 }

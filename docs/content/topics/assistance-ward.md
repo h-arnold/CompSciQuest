@@ -199,9 +199,10 @@ practice cabinet` before any key hand-over, use the key for `show`/`give`
 
 The full tour covers every canonical command family without adding verbs. Quiz
 answers use `answer N`, a bare `N`, or exact option text. Save controls stay
-manual: there is no undo and no choice of save slots, and the engine autosaves
-the single slot after each turn, so a turn after a manual Save replaces that
-snapshot (storage-schema.md §§2, 10–11; application-and-ui.md §4).
+manual: there is no undo. Five manual slots and five auto slots are available
+through the slots panel and the typed aliases. The engine autosaves the live
+save after each turn, so a turn after a manual Save replaces that live snapshot
+(storage-schema.md §§2, 10–11; application-and-ui.md §4).
 
 ## 7. Conversation architecture
 

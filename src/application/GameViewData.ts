@@ -3,6 +3,7 @@
 import type { Position } from '../types/domain';
 import type { SpecStatus } from '../core/scoring/SpecTopic';
 import type { SessionStatus } from '../core/SessionStatus';
+import type { SlotSummary } from './SaveManager';
 
 export interface SpecTopicView {
   readonly id: string;
@@ -63,4 +64,7 @@ export interface GameViewData {
   // can omit them (application-and-ui.md §7.2). No panel derives either value.
   readonly ducksCollected?: number;
   readonly ducksTotal?: number;
+  // application-and-ui.md §7.2: optional so hand-built views can omit it;
+  // Game.getViewData() supplies ten fresh summaries on every call.
+  readonly slots?: readonly SlotSummary[];
 }
