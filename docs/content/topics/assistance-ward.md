@@ -12,6 +12,8 @@ closed that blocker with independent PASS; the default-prompt revision also
 validates. Final content-critic and focused PCK re-reviews are PASS with no findings.
 All six ward cards now carry `status: approved` and the full set revalidates. The final whole-set V4 review returned PASS WITH MINORS with no blocker or major; focused minor closure is complete at W5 (content-critic PASS WITH MINORS, PCK PASS, no blocker or major) and the conditional dial producer remains an accepted deferral.**
 
+**Gate 0 approved 2026-11-28 for the optional CLIVE duck collectible (§5.1 and bible §12). The `item-duck-clive` card is authored in `assistance-ward/rooms.yaml` and accepted; the container-hiding, collection-tally and bolded-reveal seams have landed. No other ward card changes are authorised by this decision.**
+
 This file holds the Assistance Ward's approved direction and ratified Gate 1
 contracts. The root bible remains the authority for game-wide rules and cast
 indexes; IDs and aliases are fixed in the approved briefs and cards (D2). Course facts come from
@@ -143,6 +145,31 @@ Every fixed item receives in-world take-refusal text or the approved fallback
 and stay at most two paragraphs, usually 200–300 words unless extra detail is
 warranted (N6, N8; narrative-principles §2).
 
+### 5.1 The ward duck — CLIVE (game-wide collectible, bible §12)
+
+**Gate 0 approved by the user on 2026-11-28.**
+
+- **Item:** `item-duck-clive`, assigned in the Gate 1 brief and ratified.
+- **Name:** `CLIVE`, always all caps. Aliases are writer-proposed and ratified
+  before acceptance: `clive`, `duckling`, `resin duckling`, `yellow duckling`.
+  No bare `duck` alias, because later areas will carry their own ducks.
+- **Form:** a tiny yellow resin duckling, deliberately smaller and cheaper than
+  the mill's china duck.
+- **Placement:** inside `item-assistance-practice-cabinet`, hidden until the
+  cabinet is opened. The player unlocks and opens the cabinet as part of the
+  existing object lesson; the open-time contents line is the reveal, with
+  `**CLIVE**` marked in bold as a handleable thing, so the room description does
+  not name CLIVE before that.
+- **Collection:** first acquisition counts permanently; the side panel reads
+  `Ducks collected: 0 / 1` from the first session. No score, gate, flag, hint,
+  quiz or route depends on it.
+- **Prose:** one or two sentences; the name is inked on the underside and nobody
+  has explained it. The reveal line is generated with `**CLIVE**` in bold, so
+  the card needs no authored styling for it.
+- **Fairness:** optional and unloseable. The cabinet is already the room's
+  practice fixture and the practice key is in the same room, so a missed duck
+  cannot strand progress and no hint targets it.
+
 ## 6. Three-room teaching spine
 
 Teach one mechanic at a time, give safe practice, then combine familiar actions.
@@ -171,9 +198,10 @@ practice cabinet` before any key hand-over, use the key for `show`/`give`
    depends on invoking a destructive or file-picker action.
 
 The full tour covers every canonical command family without adding verbs. Quiz
-answers use `answer N`, a bare `N`, or exact option text. Save controls remain
-manual; there is no undo, autosave or save slot (storage-schema.md §§2, 11;
-application-and-ui.md §5).
+answers use `answer N`, a bare `N`, or exact option text. Save controls stay
+manual: there is no undo and no choice of save slots, and the engine autosaves
+the single slot after each turn, so a turn after a manual Save replaces that
+snapshot (storage-schema.md §§2, 10–11; application-and-ui.md §4).
 
 ## 7. Conversation architecture
 
@@ -183,20 +211,20 @@ carries `actorId`; locality is expressed through `in-room`/`in-area` in
 
 ### 7.1 AI topics in `assistance-ward/npcs.yaml`
 
-| Topic                         | Match and scope                                                                                                                           | Role                                                                                            |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `topic-ai-ward-default`       | `askTell`, empty objects; `in-area` ward                                                                                                  | Ward greeting and catch-all in the weary guide voice.                                           |
-| `topic-ai-ward-intake`        | `special`; Intake                                                                                                                         | `look`, `examine`, carrying, movement, `score`, `help`.                                         |
-| `topic-ai-ward-demonstration` | `special`; Demonstration                                                                                                                  | `use`, `put`, `open`, `close`, `unlock`, `show`, `give`.                                        |
-| `topic-ai-ward-records`       | `special`; Records; `records`, `record`, `paperwork`                                                                                      | Weary framing of the office, recovery board and audit card.                                     |
-| `topic-ai-ward-conversation`  | `special`; Records; `talk`, `talk-to`, `ask`, `tell`, `bye`                                                                               | Conversation verbs: talk-to opens a conversation, ask/tell address a subject, bye ends it.      |
-| `topic-ai-ward-answers`       | `special`; Records; `answer`, `quiz answers`, `option`                                                                                    | Answer forms only — `answer N`, bare `N`, exact option text — without starting the audit.       |
-| `topic-ai-ward-hints`         | `special`; Records; `hint`, `hints`, `stuck`                                                                                              | The separate `hint` command, nudge-only behaviour, cooldown and zero score cost.                |
-| `topic-ai-ward-failure`       | `special`; Records; `fail`, `lives`, `retry`                                                                                              | Zero-life failure, no movement and unlimited retries.                                           |
-| `topic-ai-ward-save`          | `special`; Records; `save`, `load`, `download`, `import`, `restart`                                                                       | Manual browser storage and portable file; no undo, autosave or slots.                           |
-| `topic-ai-ward-quiz`          | `special`; Records; `orientation`, `audit`, `test`, `practice test`, `start quiz`, `begin quiz`; all four recovery flags; not quiz-passed | Explains the 3-of-4, zero-life, unlimited-retry audit and starts `quiz-assistance-orientation`. |
-| `topic-ai-ward-calibration`   | `special`; Records; quiz-passed; not puzzle-solved                                                                                        | Restates the dial goal, blocker and tools without supplying the final action.                   |
-| `topic-ai-ward-complete`      | `special`; ward; puzzle-solved                                                                                                            | Confirms the teaching-zone ports are open.                                                      |
+| Topic                         | Match and scope                                                                                                                           | Role                                                                                                       |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `topic-ai-ward-default`       | `askTell`, empty objects; `in-area` ward                                                                                                  | Ward greeting and catch-all in the weary guide voice.                                                      |
+| `topic-ai-ward-intake`        | `special`; Intake                                                                                                                         | `look`, `examine`, carrying, movement, `score`, `help`.                                                    |
+| `topic-ai-ward-demonstration` | `special`; Demonstration                                                                                                                  | `use`, `put`, `open`, `close`, `unlock`, `show`, `give`.                                                   |
+| `topic-ai-ward-records`       | `special`; Records; `records`, `record`, `paperwork`                                                                                      | Weary framing of the office, recovery board and audit card.                                                |
+| `topic-ai-ward-conversation`  | `special`; Records; `talk`, `talk-to`, `ask`, `tell`, `bye`                                                                               | Conversation verbs: talk-to opens a conversation, ask/tell address a subject, bye ends it.                 |
+| `topic-ai-ward-answers`       | `special`; Records; `answer`, `quiz answers`, `option`                                                                                    | Answer forms only — `answer N`, bare `N`, exact option text — without starting the audit.                  |
+| `topic-ai-ward-hints`         | `special`; Records; `hint`, `hints`, `stuck`                                                                                              | The separate `hint` command, nudge-only behaviour, cooldown and zero score cost.                           |
+| `topic-ai-ward-failure`       | `special`; Records; `fail`, `lives`, `retry`                                                                                              | Zero-life failure, no movement and unlimited retries.                                                      |
+| `topic-ai-ward-save`          | `special`; Records; `save`, `load`, `download`, `import`, `restart`                                                                       | Manual browser storage and portable file; no undo or slot choice, with one slot autosaved after each turn. |
+| `topic-ai-ward-quiz`          | `special`; Records; `orientation`, `audit`, `test`, `practice test`, `start quiz`, `begin quiz`; all four recovery flags; not quiz-passed | Explains the 3-of-4, zero-life, unlimited-retry audit and starts `quiz-assistance-orientation`.            |
+| `topic-ai-ward-calibration`   | `special`; Records; quiz-passed; not puzzle-solved                                                                                        | Restates the dial goal, blocker and tools without supplying the final action.                              |
+| `topic-ai-ward-complete`      | `special`; ward; puzzle-solved                                                                                                            | Confirms the teaching-zone ports are open.                                                                 |
 
 The existing global `topic-ai-default` must gain a negated ward `in-area`
 condition in `entry-interface/npcs.yaml`. The runtime selector now chooses the

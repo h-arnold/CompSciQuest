@@ -149,9 +149,17 @@ export interface ItemDefinition {
     readonly blocked?: string;
   }; // authored prose for a conditional `use` producer; omit when absent (§5.2)
   readonly description: string;
-  readonly initialRoom: string; // starting owner; ownership lives in state
+  readonly initialRoom: string; // a declared room or non-portable item fixture
+  readonly collection?: 'duck'; // a collectible duck; omit otherwise
 }
 ```
+
+An item's `initialRoom` may name a declared room or a declared non-portable item
+fixture as its starting owner. Ownership lives in state from then on;
+[areas.md §3](areas.md#3-exits-and-items) owns the authoring rule and
+[content-toolchain.md §4](content-toolchain.md#4-validation) validates the target.
+`collection: duck` marks an item as one of the game's optional ducks; the authoring
+shape is owned by [content-toolchain.md §2](content-toolchain.md#2-authoring-format).
 
 An exit in a rooms card carries `blockedText` as a plain string beside its other
 keys, omitted when absent. The card keys `direction`, `to` and `conditions`
@@ -201,8 +209,9 @@ mirrors of `content-ids`, `puzzle-graph`, `hazard-content` and `score-content`
 the interaction and scenery shape checks shared with authoring:
 
 - unique artefact IDs and globally unique object/NPC aliases;
-- every exit target, item `initialRoom`, `area.startRoomId` and `move-player`
-  target exists, with valid exit directions;
+- every exit target, `area.startRoomId` and `move-player` target names a declared
+  room, every item `initialRoom` names a declared room or non-portable fixture,
+  and exit directions are valid;
 - puzzle dependencies resolve and the graph is acyclic;
 - hazard authoring rules hold (telegraph present, no `set-puzzle-*`, positive
   schedule);
@@ -324,7 +333,7 @@ export type Command =
   | { readonly kind: 'inventory' }
   | { readonly kind: 'score' }
   | { readonly kind: 'help' }
-  | { readonly kind: 'unknown'; readonly raw: string }
+  | { readonly kind: 'unknown'; readonly raw: string; readonly reply?: string }
   // NPCs
   | { readonly kind: 'talk-to'; readonly actorId: string }
   | { readonly kind: 'ask'; readonly actorId: string; readonly topic: string }
@@ -351,12 +360,27 @@ Doors and containers have dedicated verbs in v1 rather than relying solely on
 | `unlock <item> <target>` / `unlock <item> with <target>` | Use a key-like item; sets the action flag but does not open | `door-unlocked:<itemId>` / `container-unlocked:<itemId>` = `true` |
 | `put <item> <target>` / `place <item> <target>`          | Place a visible item or scenery on a visible target         | `transfer-item` to the target owner (the room for scenery)        |
 
+A bare `unlock <target>` with one resolvable visible target and no acting item
+gets a friendly in-voice reply pointing at the needed key and the item-first
+order instead of the generic unparsed message; that reply is feedback only and
+leaves every flag, item and lock as it was.
+
 The `flags` convention and the one-owner-per-item rule are owned by
 [storage-schema.md §3.3](storage-schema.md#33-invariants). Handlers check their
 own preconditions; `RuleEngine` gates `go` through declared exit preconditions
 (§8). An invalid attempt emits a friendly in-voice message and leaves state
 unchanged. `use <item> on <target>` remains supported as a general interaction,
 including puzzle solutions.
+
+An item whose declared `initialRoom` names a non-portable fixture stays hidden
+from name resolution and `take` until `container-open:<fixtureId>` is true;
+opening the fixture emits one engine-generated line naming its contents, with
+each revealed handleable item name in bold Markdown through the existing
+Markdown-block `message` channel and no authored card prose for that reveal. An
+item placed into a fixture during play stays nameable and retrievable while the
+fixture is closed: `put` transfers it without setting
+`container-open:<fixtureId>`. The unlock/open/close/put/take cycle keeps its
+flags and item transfers as described above.
 
 ### 5.2 Verb table and handler signature
 
@@ -439,7 +463,9 @@ A small authored-use table handles bare `use <item>` with no target: the
 calibration dial in `room-assistance-records` and the practice bell in
 `room-assistance-demonstration`. The approved prose is carried by the accepted item cards in
 [rooms.yaml](../content/assistance-ward/rooms.yaml)
-(`item-assistance-calibration-dial`, `item-assistance-practice-bell`).
+(`item-assistance-calibration-dial`, `item-assistance-practice-bell`) and is
+summarised in
+[assistance-ward.md §9.2](../content/topics/assistance-ward.md#92-puzzle-calibrate-assistance).
 For these rows the table holds IDs, prerequisites and the flag to set; all
 player-facing text comes from the item (§3.2). With all five dial prerequisites
 set, the producer emits one `message` from `useText.success` and one
@@ -448,6 +474,27 @@ set, the producer emits one `message` from `useText.success` and one
 or flag and emits one `message` with its authored `description`. A producer
 without `useText` replies with its `description`; a blocked producer without
 `blocked` prose emits nothing.
+
+### 5.3 Display names in generated lines
+
+Take-from-container, `put`, `give`/`show` handover and the `Talking with ...`
+conversation chrome name actors and items through one shared display helper. The
+helper governs naming only: command resolution uses the lowercase aliases, and
+IDs are never a display source.
+
+An actor card may carry `displayName`, the exact form to print in a transport
+line (`You hand X to <displayName>.`) and in conversation chrome
+(`Talking with <displayName>.`). Cards without it remain valid. The fallback
+capitalises word initials of the alias, keeps leading articles (`the`, `a`,
+`an`) lowercase and preserves words already in block capitals. It is a
+best-effort default: a form it cannot derive, such as the acronym `AI`, must be
+authored on the card. No acronym exception table exists in code.
+
+For items the helper uses the authored `name:` verbatim and applies a separate
+article rule. A name in block capitals with at least one letter is a proper name
+and takes no `the`; every other name keeps `the`. Names are never derived from
+IDs and dashes are not replaced (`patch-bay legend` keeps its dash), so a
+take-from-container line reads `You take CLIVE from the practice cabinet.`
 
 ## 6. Canonical event union and rendering
 
@@ -622,7 +669,10 @@ Channels are split by whether the text may be interpreted as Markdown:
 
 The command echo stays plain: `> **look**` would otherwise be read as a
 blockquote and lose the `>` prompt. Status, sidebar and save text are never
-interpreted. The authored `blockedText` exit fallback, item `useText` replies and
+interpreted: the sidebar's `Ducks collected: N / M` line is plain text, with no
+Markdown interpretation. The generated fixture reveal line is Markdown block
+text through the same `message` channel; only the revealed handleable item names
+are bold. The authored `blockedText` exit fallback, item `useText` replies and
 `unseen-actor` replies are Markdown block text through the same `message`
 channel; no new channel is needed.
 
@@ -649,15 +699,18 @@ because `##` belongs to the location.
 
 The generated value lines are fixed:
 
-| Generated line   | Transcript text                             |
-| ---------------- | ------------------------------------------- |
-| Score gain       | `You earned **2** points.`                  |
-| `score` command  | `Your score is **12**.`                     |
-| Lives change     | `Lives: **2**.`                             |
-| Topic completion | `Topic completed: **Data representation**.` |
+| Generated line   | Transcript text                                       |
+| ---------------- | ----------------------------------------------------- |
+| Score gain       | `You earned **2** points.`                            |
+| `score` command  | `Your score is **12**.`                               |
+| Lives change     | `Lives: **2**.`                                       |
+| Topic completion | `Topic completed: **Data representation**.`           |
+| Fixture reveal   | `You open it. Inside: **CLIVE**, **Practice block**.` |
 
-Only the value is bold; the numbers are examples of the agreed copy, not
-constants.
+Only the value is bold: the interpolated number on the status lines, or each
+revealed item name on the fixture reveal line. The numbers and names are
+examples of the agreed copy, not constants. An empty fixture keeps the plain
+`You open it.` and closing keeps `You close it.`
 
 A **real gain** means a positive `delta` on `score-changed`; zero and negative
 deltas yield no line. The transcript is a player-facing view, not a complete
@@ -790,8 +843,13 @@ export interface GameViewData {
   readonly activeQuiz?: QuizView;
   readonly conversation?: ConversationView;
   readonly hints: readonly HintView[];
+  readonly ducksCollected?: number;
+  readonly ducksTotal?: number;
 }
 ```
+
+The `Talking with ...` chrome names the actor through the shared display rule in
+[§5.3](#53-display-names-in-generated-lines).
 
 The rule is: **transcript and transient panels read events; ScorePanel reads
 `GameViewData`.** No panel computes scores, resolves aliases or decides game
@@ -803,6 +861,12 @@ shows more visits than the area has rooms.
 `ConversationView.prompt` stays in the view model for other consumers and
 metadata. The suggested prompt reaches the player through the `topic-suggested`
 transcript line (§6.1); `ConversationPanel` renders only `Talking with X.`.
+
+`ducksCollected` and `ducksTotal` are optional on the interface so hand-built
+views can omit them; `Game.getViewData()` always supplies both. `ducksTotal` is
+the number of authored ducks in the game and `ducksCollected` is the number
+acquired in this save. `ScorePanel` presents them as the plain-text line
+`Ducks collected: N / M` and derives no counts or rules itself.
 
 `QuizView.passMark` is the authored `quiz.passMark` count.
 `QuizView.remainingWrong` is the wrong answers still affordable in the active

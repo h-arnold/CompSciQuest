@@ -1,10 +1,12 @@
 // Canonical façade from application-and-ui.md §4. The façade owns the turn
 // counter and the event buffer; it never computes game rules or scores itself.
 import type { ContentBundle } from '../content/ContentBundle';
+import { collectionTally } from '../core/collection/CollectionTally';
 import { createFromDto, createInitial } from '../core/GameState';
 import type { GameState } from '../core/GameState';
 import type { Command } from '../core/commands/Command';
 import { getCommandHandler } from '../core/commands/verbs/index';
+import { displayNameOf } from '../core/displayNames';
 import type { Effect } from '../core/effects/Effect';
 import { createEffectApplier } from '../core/effects/EffectApplier';
 import type { EventBus } from '../core/events/EventBus';
@@ -518,14 +520,16 @@ export function createGame(dependencies: GameDependencies): Game {
       const speaking = Object.entries(state.npcs).find(
         ([, npc]) => npc.stateId === TALKING_STATE,
       );
+      const actor =
+        speaking === undefined
+          ? undefined
+          : dependencies.bundle.actors.getById(speaking[0]);
       const conversation =
         speaking === undefined
           ? undefined
           : {
               actorId: speaking[0],
-              actorName:
-                dependencies.bundle.actors.getById(speaking[0])?.aliases[0] ??
-                speaking[0],
+              actorName: displayNameOf(actor, actor?.aliases[0] ?? speaking[0]),
               ...(conversationPrompt && { prompt: conversationPrompt }),
             };
       const activeQuiz = quizView(state, dependencies.bundle);
@@ -541,6 +545,8 @@ export function createGame(dependencies: GameDependencies): Game {
         hints: isHintViewSuppressed
           ? []
           : hintViews(state, dependencies.bundle),
+        ducksCollected: collectionTally.collected(state, dependencies.bundle),
+        ducksTotal: collectionTally.total(dependencies.bundle),
       };
     },
     save(): void {

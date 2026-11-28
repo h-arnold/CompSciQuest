@@ -63,7 +63,7 @@ export interface GameStateDto {
   readonly hints: Readonly<Record<string, HintStateDto>>;
   readonly quiz: QuizStateDto;
   readonly quizAttempts: Readonly<Record<string, number>>; // lifetime retries per quiz
-  readonly flags: Readonly<Record<string, boolean>>; // world + action + item flags
+  readonly flags: Readonly<Record<string, boolean>>; // world + action + item + collection flags
   readonly progress: readonly AreaProgress[];
   readonly turn: number;
   readonly status: SessionStatus;
@@ -147,8 +147,14 @@ export interface AreaProgress {
    quarantined when it is the live save at boot (§9).
 2. Mutable door/container/item state uses a kebab-case `flags` convention:
    `door-open:<itemId>`, `container-open:<itemId>`, `door-unlocked:<itemId>`,
-   `container-unlocked:<itemId>` and `item-used:<itemId>`. There is no separate
-   item-state record. Each item's starting room is declared in content (§6).
+   `container-unlocked:<itemId>`, `item-used:<itemId>` and
+   `collected:<itemId>`. `collected:<itemId>` is set on first acquisition of a
+   duck ([bible §12](../content/content-bible.md#12-the-duck-collection-game-wide-collectible))
+   and stays true through drops, gifts and transfers. It lives in the existing
+   `flags` record, so the v1 DTO shape and `SCHEMA_VERSION` in §§1–3.1 cover it.
+   A save without the flag is valid under §8.1 and shows a zero tally. There is
+   no separate item-state record. Each item's starting room or fixture owner is
+   declared in content (§6).
 3. `progress` entries are unique by `(worldId, areaId)`.
 4. `status` is `'playing'` during normal play and is set by `Session` on
    `game-over` (`'lost'`) or `game-won` (`'won'`).
@@ -184,7 +190,8 @@ omitted.
 
 The save stores IDs, not content. Content must therefore declare:
 
-- each item's `initialRoom` ([areas.md §3](areas.md#3-exits-and-items));
+- each item's `initialRoom`, naming a room or a non-portable fixture owner
+  ([areas.md §3](areas.md#3-exits-and-items));
 - each area's `startRoomId` for hazard and quiz-failure teleports, as defined in
   [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions);
 - each topic's `status` and `evidence` in `COVERAGE.md`, used for the covered +

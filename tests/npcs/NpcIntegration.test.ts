@@ -16,7 +16,6 @@ import {
   restoreDocument,
 } from '../fixtures/ui';
 import {
-  ACTOR_ALIAS,
   ACTOR_ID,
   actorState,
   defaultTopic,
@@ -30,6 +29,11 @@ import {
   TALKING,
   topic,
 } from '../fixtures/npcs';
+
+// §5.3: Game.getViewData() resolves the actor through the shared display
+// helper. This fixture actor has no authored displayName, so the lowercase
+// alias `guide` resolves to the fallback `Guide`.
+const ACTOR_DISPLAY_NAME = 'Guide';
 
 afterEach(() => {
   restoreDocument();
@@ -171,7 +175,7 @@ describe('NPC integration (application-and-ui.md §4, §8)', () => {
 
     const conversation = game.getViewData().conversation;
     expect(conversation?.actorId).toBe(ACTOR_ID);
-    expect(conversation?.actorName).toBe(ACTOR_ALIAS);
+    expect(conversation?.actorName).toBe(ACTOR_DISPLAY_NAME);
     expect(conversation?.prompt).toBe(prompt);
 
     game.submit('bye');

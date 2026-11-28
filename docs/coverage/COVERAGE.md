@@ -201,9 +201,9 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
   `hint-assistance-orientation` in `area-assistance-ward`; focused CC-04
   content-critic re-review returned FAIL on a runtime selector blocker; the
   code repair and both final focused content/PCK re-reviews are PASS.
-- Code location: planned `src/content/authored/rooms.ts`,
+- Code location: generated `src/content/authored/rooms.ts`,
   `src/content/authored/quizzes.ts`, `src/content/authored/puzzles.ts` and
-  `src/content/authored/hints.ts` after W6 generation.
+  `src/content/authored/hints.ts`.
 - Status: in progress
 - Evidence / notes: Gate 0 curated Assistance Ward set approved 2026-11-26;
   all cards returned and passed `content:validate` after W4 revision round 1.
@@ -243,11 +243,11 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
   `quiz-pattern-bureau`, `quiz-finished-rail`, `hint-pattern-bureau`,
   `hint-finished-rail`. The Mill Board (`room-warp-walk`) and the rota board
   (`room-finished-rail`) carry the dual-representation beats.
-- Code location: _planned_ `src/content/authored/rooms.ts`
+- Code location: generated `src/content/authored/rooms.ts`
   (`room-pattern-bureau`, `room-finished-rail`); `src/content/authored/quizzes.ts`
-  (`quiz-pattern-bureau`, `quiz-finished-rail`). Not yet generated (W6). The
-  ten trace-pinned verb-action rows (walkthrough §8.6) land in
-  `src/core/commands/InteractionRules.ts` (seam already there; W6 wiring).
+  (`quiz-pattern-bureau`, `quiz-finished-rail`). The ten trace-pinned verb-action
+  rows (walkthrough §8.6) land in
+  `src/core/commands/InteractionRules.ts` (wired).
 - Status: covered
 - Evidence / notes: Zone A — The Pattern Mill (cards accepted 2026-11-25, W4;
   V4 trace §8). Teaching — the five flowchart symbols stencilled in the
@@ -279,11 +279,10 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
   `quiz-selvedge`) and six puzzles, the pattern cards (`item-pattern-card-*`),
   `hint-threading-order`, `hint-colour-court`, `hint-weft-tally`,
   `hint-selvedge`, `hint-bobbin-window`.
-- Code location: _planned_ `src/content/authored/rooms.ts` (construct rooms);
-  `src/content/authored/puzzles.ts`; `src/content/authored/quizzes.ts`. Not yet
-  generated (W6). The ten trace-pinned verb-action rows (walkthrough §8.6)
-  land in `src/core/commands/InteractionRules.ts` (seam already there; W6
-  wiring).
+- Code location: generated `src/content/authored/rooms.ts` (construct rooms);
+  `src/content/authored/puzzles.ts`; `src/content/authored/quizzes.ts`. The ten
+  trace-pinned verb-action rows (walkthrough §8.6) land in
+  `src/core/commands/InteractionRules.ts` (wired).
 - Status: covered
 - Evidence / notes: Zone A — The Pattern Mill (cards accepted 2026-11-25, W4;
   V4 trace §8). Teaching — each resident's beat pairing the world term with
@@ -375,10 +374,9 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
   `algorithms-and-pseudocode` are `covered` with `maxScore` 14 + 5 = 19
   (recorded sums, topic file §11); the win set is ten topics and the end
   state is the rail quiz pass (trace §8 step 30). The ten verb-action rows
-  (trace §8.6) and four scenery declarations are the W6 contract;
-  `src/content/authored/*` for this area is still _planned_ until code-lead
-  generates them, and a W7 browser walkthrough follows that wiring and the zone-1 runtime
-  fixes.
+  (trace §8.6) and four scenery declarations are wired, and
+  `src/content/authored/*` for this area is generated; a W7 browser walkthrough
+  follows that wiring and the zone-1 runtime fixes.
 
 ## Open questions
 
@@ -389,12 +387,12 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
   it contributes nothing to this zone's win set. `network-hardware` (1.3.1) is a
   separate, unscoped zone. As new topics are created in this map, new zones and the
   routes between them must be created in the bible, their topic files, cards and the
-  V4 walkthrough; The Switchyard and the opening areas are authored, while The
-  Pattern Mill's accepted cards await W6 generation. See
+  V4 walkthrough; The Switchyard and the opening areas are authored, and The
+  Pattern Mill's accepted cards are generated. See
   `docs/content/content-bible.md` §4.1 and §5.
-- Code locations marked _planned_ remain targets under
-  `src/content/authored/`; code-lead must confirm the generated module names when
-  validated YAML is generated to TypeScript (W6).
+- Code locations under `src/content/authored/` are generated from the accepted
+  cards by `npm run content:generate`; generation has been confirmed for the
+  current card set.
 - **Assistance Ward (2026-11-26/27, Gate 0 approved; W4 PASS).**
   `tutorial-mechanics` is a non-assessed onboarding topic, `in progress`,
   `maxScore 0`, and outside the win set. All six ward cards and five owning-card

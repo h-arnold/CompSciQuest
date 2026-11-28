@@ -19,8 +19,11 @@ export class ConversationPanel {
     if (conversation === undefined) {
       return;
     }
-    const name = conversation.actorName;
-    const displayName = name.charAt(0).toUpperCase() + name.slice(1);
-    appendMarkdownBlock(this.element, `Talking with ${displayName}.`);
+    // View data already carries the shared display name (§5.3); the panel adds
+    // no casing of its own. The suggested prompt is owned by the transcript.
+    appendMarkdownBlock(
+      this.element,
+      `Talking with ${conversation.actorName}.`,
+    );
   }
 }

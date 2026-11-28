@@ -109,8 +109,7 @@ topics:
       flowchart (step 30). maxScore 5 = bureau 2 + rail 3 (recorded sums, topic
       file §11; placeholder 60 retired at W5). The ten trace-pinned verb-action
       rows (walkthrough §8.6) land in `src/core/commands/InteractionRules.ts`
-      (seam landed; W6 wiring pending); `src/content/authored/*` for this area
-      is *planned* until W6 generates it.
+      (wired); `src/content/authored/*` for this area is generated.
     roomIds: [room-pattern-bureau, room-warp-walk, room-finished-rail]
     maxScore: 5
 
@@ -146,9 +145,8 @@ topics:
       without a dedicated quiz/puzzle retrieval beat; the applying-and-
       extending beats belong to the 1.2.2 zone (maxScore 0 there if both are
       live). The ten trace-pinned verb-action rows (walkthrough §8.6) land in
-      `src/core/commands/InteractionRules.ts` (seam landed; W6 wiring
-      pending); `src/content/authored/*` for this area is *planned* until W6
-      generates it.
+      `src/core/commands/InteractionRules.ts` (wired);
+      `src/content/authored/*` for this area is generated.
     roomIds:
       [
         room-warp-walk,

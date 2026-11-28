@@ -120,6 +120,25 @@ export function createInitial(
   const roomState: Record<string, { inventory: string[] }> = Object.fromEntries(
     bundle.rooms.all.map((entry) => [entry.id, { inventory: [] as string[] }]),
   );
+  // storage-schema.md §3.3(1): a declared non-portable fixture owns its
+  // initial contents through a rooms entry keyed by the fixture's item ID.
+  // Seed those owners before assigning items so an item lands in the single
+  // owner its card declares.
+  const fixtures = new Set(
+    bundle.items.all
+      .filter((item) => item.portable === false)
+      .map((item) => item.id),
+  );
+  for (const item of bundle.items.all) {
+    // Seed only fixtures that actually own an authored item, so a bundle with
+    // no fixture-owned items keeps exactly its declared rooms in state.
+    if (
+      fixtures.has(item.initialRoom) &&
+      roomState[item.initialRoom] === undefined
+    ) {
+      roomState[item.initialRoom] = { inventory: [] };
+    }
+  }
   for (const item of bundle.items.all) {
     const owner = roomState[item.initialRoom];
     if (owner !== undefined) owner.inventory.push(item.id);

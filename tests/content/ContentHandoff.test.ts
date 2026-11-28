@@ -36,11 +36,44 @@ import {
   loadValidation,
   parsedCard,
   parsedSet,
+  type ParsedCardSet,
 } from '../fixtures/contentToolchain';
 import { zone1CardSet, zone1DeclaredStart } from '../fixtures/zone1';
 
 interface CreateInitial {
   (bundle?: ContentBundle): RuntimeGameState;
+}
+
+// storage-schema.md §3.3/§6: a fixture owner's key in state.rooms is the
+// fixture item's ID, declared as another item's initialRoom. Derive it from
+// the accepted cards so the expectation cannot drift to a hand-copied ID.
+function declaredFixtureOwners(cards: ParsedCardSet): string[] {
+  const items = cards.cards.flatMap((card) => {
+    const entries = card.data['items'];
+    return Array.isArray(entries)
+      ? entries.filter(
+          (entry): entry is Record<string, unknown> =>
+            typeof entry === 'object' &&
+            entry !== null &&
+            !Array.isArray(entry),
+        )
+      : [];
+  });
+  const fixtures = new Set(
+    items
+      .filter((item) => item['portable'] === false)
+      .map((item) => item['id'])
+      .filter((id): id is string => typeof id === 'string'),
+  );
+  return [
+    ...new Set(
+      items
+        .map((item) => item['initialRoom'])
+        .filter(
+          (id): id is string => typeof id === 'string' && fixtures.has(id),
+        ),
+    ),
+  ];
 }
 
 describe('runtime handoff (application-and-ui.md §3.3)', () => {
@@ -166,12 +199,13 @@ describe('runtime handoff (application-and-ui.md §3.3)', () => {
       parsed.findings,
       'the clean zone-1 card set must parse without findings',
     ).toEqual([]);
-    const declared = zone1DeclaredStart({
+    const cards: ParsedCardSet = {
       cards: Object.entries(parsed.parsed).map(([path, data]) => ({
         path,
         data,
       })),
-    });
+    };
+    const declared = zone1DeclaredStart(cards);
     expect(
       gameStateSource,
       'createInitial must default to loadContent(), never the retired stub',
@@ -197,7 +231,10 @@ describe('runtime handoff (application-and-ui.md §3.3)', () => {
     actualRoomIds.sort((left: string, right: string): number =>
       left < right ? -1 : Number(left > right),
     );
-    const expectedRoomIds = [...declared.roomIds];
+    const expectedRoomIds = [
+      ...declared.roomIds,
+      ...declaredFixtureOwners(cards),
+    ];
     expectedRoomIds.sort((left: string, right: string): number =>
       left < right ? -1 : Number(left > right),
     );

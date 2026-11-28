@@ -23,9 +23,12 @@ save feature.
 
 Use the owning documents and subsystem contracts as boundaries:
 
-- A new game starts with **three lives**. Saves are **manual**; there is no undo,
-  autosave or save-slot system. Recovery comes from the authored level-start
-  return and preserved progress, not from a new checkpoint feature
+- A new game starts with **three lives**. Save, load, download, import and
+  restart are **manual** controls; the engine also autosaves the single slot
+  after each turn, so a later turn replaces a manually saved snapshot
+  ([application-and-ui.md §4](../developer/application-and-ui.md#4-game-façade-and-meta-actions), [storage-schema.md §§10–11](../developer/storage-schema.md#10-api-contracts)).
+  There is no undo or choice of slots. Recovery comes from the authored
+  level-start return and preserved progress, not from a new checkpoint feature
   ([application-and-ui.md §3.2](../developer/application-and-ui.md#32-world-area-room-and-item-definitions), [storage-schema.md §11](../developer/storage-schema.md#11-flow)).
 - Quiz combat is the current combat system. Quizzes have no timer and retries are
   unlimited unless `attemptsAllowed` is explicitly authored. Failure follows the
@@ -303,9 +306,10 @@ the fixed-contract adaptation below is the CompSciQuest rule.
 
 **CompSciQuest application:**
 
-- Use the existing manual-save, three-life and level-start contracts. Do not
-  promise undo, autosave, save slots or new checkpoints, and do not make success
-  depend on saving at one exact moment.
+- Use the existing manual-save, three-life and level-start contracts. The single
+  slot autosaves after each turn, so do not treat a manual Save as a snapshot or
+  make success depend on saving at one exact moment. Do not promise undo, extra
+  save slots or new checkpoints.
 - Before a consequential quiz or hazard, provide the necessary teaching, question
   framing or telegraph and a reachable response. The level-start return is the
   existing recovery point, not a proposed checkpoint system.

@@ -15,7 +15,11 @@ import {
   w7TransferTopic,
 } from '../fixtures/wardW7Fixes';
 
-const EXPECTED_MESSAGE = `You hand the ${W7_TRANSFER_ITEM_NAME} to ${W7_AI_ALIAS}.`;
+// TN pin update: this fixture actor has no authored displayName, so the
+// lowercase alias `ai` takes the mechanical fallback `Ai` (content-bible.md §6).
+// The authored `the AI` form is covered by an in-memory fixture in
+// tests/turn/TransportNameLines.test.ts; no acronym exception table is added.
+const EXPECTED_MESSAGE = `You hand the ${W7_TRANSFER_ITEM_NAME} to Ai.`;
 
 function transferTopic(effects: readonly Effect[]) {
   return w7TransferTopic('topic-fixture-transfer', effects);

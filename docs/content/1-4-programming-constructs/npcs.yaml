@@ -58,6 +58,7 @@ authoring:
 actors:
   - id: npc-the-loomwright
     aliases: [loomwright, registrar]
+    displayName: the Loomwright
     initialStateId: actorstate-loomwright-witnessing
     authoring:
       role: >-
@@ -81,6 +82,7 @@ actors:
 
   - id: npc-the-warp-dresser
     aliases: [warp dresser, dresser]
+    displayName: the Warp Dresser
     initialStateId: actorstate-warp-dresser-flustered
     authoring:
       role: >-
@@ -103,6 +105,7 @@ actors:
 
   - id: npc-the-shed-opener
     aliases: [shed opener, opener]
+    displayName: the Shed Opener
     initialStateId: actorstate-shed-opener-dithering
     authoring:
       role: >-
@@ -123,6 +126,7 @@ actors:
 
   - id: npc-the-weft-tally
     aliases: [weft tally, tally]
+    displayName: the Weft Tally
     initialStateId: actorstate-weft-tally-counting
     authoring:
       role: >-
@@ -145,6 +149,7 @@ actors:
 
   - id: npc-the-selvedge-warden
     aliases: [selvedge warden, warden]
+    displayName: the Selvedge Warden
     initialStateId: actorstate-selvedge-warden-looping
     authoring:
       role: >-
@@ -166,6 +171,7 @@ actors:
 
   - id: npc-the-bobbin-lad
     aliases: [bobbin lad, lad]
+    displayName: Bobbin Lad
     initialStateId: actorstate-ready
     authoring:
       role: >-
@@ -186,6 +192,7 @@ actors:
 
   - id: npc-the-slop-cousin
     aliases: [slop cousin, cousin]
+    displayName: the slop cousin
     initialStateId: actorstate-slop-cousin-beaming
     authoring:
       role: >-

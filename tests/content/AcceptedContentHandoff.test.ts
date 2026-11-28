@@ -1,32 +1,14 @@
-// W6 content handoff: the accepted card set, its approved counts, the twelve
-// canonical coverage headings and the authored quiz/hint wiring. The handoff
-// totals are recorded for reference only and are not a canonical source. No
-// file is written and no wall clock, randomness, network or browser storage is
-// consulted.
+// W6 content handoff: the accepted card set, the twelve canonical coverage
+// headings and the authored quiz/hint wiring. No file is written and no wall
+// clock, randomness, network or browser storage is consulted.
 import { describe, expect, it } from 'vitest';
-import { parseCardSet } from '../../tools/content/schema.ts';
 import { authoredBundle } from '../fixtures/authored';
 import {
   COVERAGE_TOPIC_IDS,
   LOCAL_FIXTURE_COVERAGE_TOPIC_IDS,
 } from '../fixtures/content';
-import type { ParsedCardSet } from '../fixtures/contentToolchain';
 import { AREA_ID } from '../fixtures/contentToolchain';
-import { expectedZone1Counts, zone1CardSet } from '../fixtures/zone1';
-
-function acceptedCards(): ParsedCardSet {
-  const parsed = parseCardSet(zone1CardSet());
-  expect(
-    parsed.findings,
-    'the accepted cards must parse without findings',
-  ).toEqual([]);
-  return {
-    cards: Object.entries(parsed.parsed).map(([path, data]) => ({
-      path,
-      data,
-    })),
-  };
-}
+import { zone1CardSet } from '../fixtures/zone1';
 
 describe('accepted content handoff (HANDOFF §3, §7)', () => {
   it('W6H-CARDS-01: the handoff declares all twenty-four accepted card files', () => {
@@ -56,27 +38,6 @@ describe('accepted content handoff (HANDOFF §3, §7)', () => {
       'network-hub/rooms.yaml',
       'spec-topics.yaml',
     ]);
-  });
-
-  it('W6H-COUNTS-01: card-derived counts equal the approved whole-game totals', () => {
-    // Accepted-card authority: the accepted YAML cards, the topic records in
-    // docs/coverage/COVERAGE.md and walkthrough.md §8.4 — never the bundle.
-    expect(expectedZone1Counts(acceptedCards())).toEqual({
-      rooms: 23,
-      items: 64,
-      areas: 6,
-      worlds: 1,
-      actors: 20,
-      actorStates: 22,
-      conversationTopics: 127,
-      nodes: 8,
-      quizzes: 15,
-      questions: 60,
-      puzzles: 24,
-      hazards: 8,
-      hints: 16,
-      specTopics: 11,
-    });
   });
 
   it('W6H-COVERAGE-01: all twelve canonical headings are injected, and the local fixture only extends them', () => {

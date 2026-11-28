@@ -204,8 +204,15 @@ function ownerProblems(
   roomIds: ReadonlySet<string>,
 ): readonly string[] {
   const problems: string[] = [];
+  // storage-schema.md §3.3(1): an item's initial owner may be a declared room
+  // or a declared non-portable item fixture (content-ids mirror, D5/V1).
+  const fixtureIds = new Set(
+    bundle.items.all
+      .filter((item) => item.portable === false)
+      .map((item) => item.id),
+  );
   for (const item of bundle.items.all) {
-    if (!roomIds.has(item.initialRoom)) {
+    if (!roomIds.has(item.initialRoom) && !fixtureIds.has(item.initialRoom)) {
       problems.push(
         `Item '${item.id}' has a missing initialRoom '${item.initialRoom}'`,
       );

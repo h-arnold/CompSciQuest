@@ -9,6 +9,7 @@ import { helpText } from '../CommandTable';
 import { itemVisibility } from '../ItemVisibility';
 import { isActorOutOfRoom } from '../../npcs/TopicSelection';
 import { createConditionEvaluator } from '../../rules/ConditionEvaluator';
+import { withArticle } from '../../displayNames';
 import { npcHandler } from './npcHandlers';
 import {
   describeScenery,
@@ -119,6 +120,31 @@ function describeTarget(context: TurnContext, targetId: string): Effect {
   );
 }
 
+// §5.1: opening a container fixture reveals its held item names, in stored
+// order, on the canonical open line. Each resolved bundle name is wrapped in
+// engine-authored Markdown bold; an ID with no definition, or with a blank
+// name, is dropped so no internal ID can reach the player-facing line.
+function openResultText(
+  context: TurnContext,
+  targetId: string,
+  prefix: string,
+): string {
+  const line = 'You open it.';
+  if (prefix !== 'container') return line;
+  const item = context.bundle.items.getById(targetId);
+  if (item?.portable !== false) return line;
+  const names = (context.state.rooms[targetId]?.inventory ?? []).flatMap(
+    (heldId) => {
+      const name = context.bundle.items.getById(heldId)?.name;
+      return name !== undefined && name.trim().length > 0 ? [name] : [];
+    },
+  );
+  const boldNames = names.map((name) => `**${name}**`);
+  return boldNames.length === 0
+    ? line
+    : `${line} Inside: ${boldNames.join(', ')}.`;
+}
+
 function openOrClose(
   command: Command,
   context: TurnContext,
@@ -145,7 +171,9 @@ function openOrClose(
   }
   return [
     { kind: 'set-flag', flag: actionFlag, value: shouldOpen },
-    message(shouldOpen ? 'You open it.' : 'You close it.'),
+    message(
+      shouldOpen ? openResultText(context, targetId, prefix) : 'You close it.',
+    ),
   ];
 }
 
@@ -204,7 +232,7 @@ function putResultText(
 ): string {
   return itemName === undefined || containerName === undefined
     ? 'You put it down.'
-    : `You put the ${itemName} in the ${containerName}.`;
+    : `You put ${withArticle(itemName)} in the ${containerName}.`;
 }
 
 function putHandler(command: Command, context: TurnContext): readonly Effect[] {
@@ -313,6 +341,11 @@ function takeHandler(
         message(item.refusalText || 'You cannot take that item with you.'),
       ];
     }
+    // §5.2: hidden fixture contents are not a visible source for take. A
+    // refusal is in-voice and leaves every owner and flag untouched.
+    if (!isVisible(context, command.itemId)) {
+      return [message('You cannot see that here.')];
+    }
   }
   // A block placed in a fixture is owned by that fixture, not by the room.
   // Name the real source so the transfer removes it from the one owner it has.
@@ -330,7 +363,7 @@ function takeHandler(
         fromOwnerId: container.ownerId,
         toOwnerId: 'player',
       },
-      message(`You take the ${name} from the ${container.name}.`),
+      message(`You take ${withArticle(name)} from the ${container.name}.`),
     ];
   }
   // A closed fixture's contents are still owned by that fixture in state;
@@ -355,7 +388,15 @@ function takeHandler(
 }
 
 function fixedMessage(text: string): CommandHandler {
-  return () => [message(text)];
+  // The unknown handler honours a command-supplied in-voice reply (for example
+  // the one-target unlock nudge); every other path keeps the fixed line.
+  return (command) => [
+    message(
+      command.kind === 'unknown' && command.reply !== undefined
+        ? command.reply
+        : text,
+    ),
+  ];
 }
 
 function lookHandler(

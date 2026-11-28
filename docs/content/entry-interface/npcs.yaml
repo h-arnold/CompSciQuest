@@ -6,6 +6,7 @@ topicIds: [ai-ethics-and-implications]
 actors:
   - id: npc-the-ai
     aliases: [ai, tutor, the tutor]
+    displayName: the AI
     initialStateId: actorstate-ai-cold
     authoring:
       role: >-
