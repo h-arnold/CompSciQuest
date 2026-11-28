@@ -75,8 +75,8 @@ an update here.
 | Turn pipeline, conditions, triggers, effects  | `shared-rules.md` (§§2–5, §10)                                                |
 | Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T/D6 rules, card format and gates), `puzzles.md` — each owns its kind's authoring rules |
 | Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates); W1–W7 in `content-editor.md`, reviewer rubrics in `content-critic.md` and `pck-reviewer.md` |
-| Content difficulty and playability             | `docs/content/difficulty-and-fairness.md` (content-owned guidance)           |
-| Spec topics and coverage                      | `docs/coverage/COVERAGE.md` (coverage decisions owned by `content-editor`)    |
+| Content difficulty and playability             | `docs/content/difficulty-and-fairness.md` (docs-owned guidance)              |
+| Spec topics and coverage                      | `docs/coverage/COVERAGE.md` (states decided by `content-editor`, document owned by `docs`) |
 | Documentation writing rules                   | `docs/developer/documentation-style-guide.md`                                 |
 | Developer documentation index                 | `docs/developer/README.md`                                                    |
 

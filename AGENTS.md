@@ -60,12 +60,11 @@ build/test commands.
 
 There are three ownership areas with separate workflows. `content-editor` owns
 narrative decisions, content cards and coverage decisions; `code-lead` owns
-code, tests and browser QA; `docs` maintains all documentation (`docs/**`, root
-`README.md`, `AGENTS.md` and agent instruction files). Do not cross the
-code/content boundary: content agents never write TypeScript, and code agents
-never write design cards or invent course facts. The `docs` agent may edit
-content-owned documentation for accuracy and consistency but does not make
-creative decisions or invent course facts.
+code, tests and browser QA; `docs` owns all documentation (`docs/**`, root
+`README.md`, `AGENTS.md` and agent instruction files) and may edit it without
+clearance from another agent. Do not cross the code/content boundary: content
+agents never write TypeScript, and code agents never write design cards or
+invent course facts. Course facts remain the authority of `docs/exam-specs/**`.
 The default agent remains `content-editor`; select `code-lead` for code work.
 The workers are subagents, not primaries: `code-lead` dispatches them for code
 slices, except that `content-editor` dispatches `play-tester` directly for W7,
@@ -92,15 +91,15 @@ assessment.
 
 ### Agents and ownership
 
-| Agent              | Owns                                                                                                                                                | Scratchpad output                                   |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `test-planner`     | `branch-matrix.md` only                                                                                                                             | `branch-matrix.md`                                  |
-| `test-writer`      | `tests/**` (deterministic-core slices)                                                                                                              | `slices/<id>/red-report.md`                         |
-| `code-implementer` | `src/**`, `index.html`, `package.json`, `vite.config.ts`                                                                                            | `slices/<id>/implementation.md`                     |
-| `code-reviewer`    | nothing — read-only                                                                                                                                 | `slices/<id>/review.md`                             |
-| `browser-tester`   | `e2e/**`, `playwright.config.ts`                                                                                                                    | `slices/<id>/qa-report.md` and screenshots          |
-| `play-tester`      | Root `PLAYTEST*.md` and `playtest-*.png`; W7 playtest report and screenshots named in the brief                                                     | playtest findings and screenshots                   |
-| `docs`             | All documentation: `docs/developer/**`, `docs/content/**`, `docs/coverage/COVERAGE.md` form, root `README.md`, `AGENTS.md`, agent instruction files | `docs-audit/` findings and reviews (reconcile only) |
+| Agent              | Owns                                                                                                                                           | Scratchpad output                                   |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `test-planner`     | `branch-matrix.md` only                                                                                                                        | `branch-matrix.md`                                  |
+| `test-writer`      | `tests/**` (deterministic-core slices)                                                                                                         | `slices/<id>/red-report.md`                         |
+| `code-implementer` | `src/**`, `index.html`, `package.json`, `vite.config.ts`                                                                                       | `slices/<id>/implementation.md`                     |
+| `code-reviewer`    | nothing — read-only                                                                                                                            | `slices/<id>/review.md`                             |
+| `browser-tester`   | `e2e/**`, `playwright.config.ts`                                                                                                               | `slices/<id>/qa-report.md` and screenshots          |
+| `play-tester`      | Root `PLAYTEST*.md` and `playtest-*.png`; W7 playtest report and screenshots named in the brief                                                | playtest findings and screenshots                   |
+| `docs`             | All documentation: `docs/developer/**`, `docs/content/**`, `docs/coverage/COVERAGE.md`, root `README.md`, `AGENTS.md`, agent instruction files | `docs-audit/` findings and reviews (reconcile only) |
 
 The ESLint config (`eslint.config.*`) and TypeScript configs (`tsconfig*.json`)
 are user-owned. `opencode.json` denies edits to those paths for every agent;
@@ -198,9 +197,10 @@ requirement.
 - **Same-change documentation obligation.** A change that alters documented
   behaviour carries its documentation update in the same slice, delegated to
   the `docs` agent (`.opencode/agents/docs.md`). This binds `code-lead` and
-  `content-editor` alike. The `docs` agent maintains `docs/content/**` as well
-  as `docs/developer/**`; only creative decisions and course facts stay with
-  `content-editor` and the user.
+  `content-editor` alike. The `docs` agent owns `docs/content/**` as well as
+  `docs/developer/**` and may change either without clearance from another
+  agent. Design decisions stay with the user; course facts stay with
+  `docs/exam-specs/**`.
 - AGENTS files route; documentation files own policy; recorded design
   decisions in `docs/developer/**` remain user-owned
   (`content-toolchain.md` §6). Keep `AGENTS.md` cross-cutting: module rules
@@ -209,8 +209,9 @@ requirement.
   `docs/content/**`, and may update `AGENTS.md` when a workflow or delegation
   change requires it; `opencode.json` remains user-owned, and the `docs` agent
   proposes changes to it rather than applying edits.
-- `docs/coverage/COVERAGE.md` is split-governed: coverage decisions to
-  `content-editor`, form to the `docs` agent.
+- `docs/coverage/COVERAGE.md` is owned by the `docs` agent. Coverage states and
+  evidence are decided by `content-editor`; the document's form is decided by
+  `docs`.
 - `.opencode/agents/code-reviewer.md` keeps a "Key documentation references"
   section; the `docs` agent keeps it synchronised, along with
   `docs/developer/README.md`.
@@ -243,6 +244,10 @@ requirement.
   exception does not apply to room descriptions, quizzes, hints, other NPCs,
   documentation, agent prompts, code comments, commit messages or any other
   prose. The rest of the ban is unchanged.
+
+- **BANNED PUNCTUATION:** Do not use semicolons, hyphens, dashes or em dashes in
+  prose. They make writing dense and difficult to read. Rewrite the sentence to avoid
+  them. See `docs/content/narrative-principles.md` for the full prose rule.
 
 ## Host gotchas
 

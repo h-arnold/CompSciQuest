@@ -1,9 +1,11 @@
 # Narrative principles
 
-**Status: approved 2026-11-24 by the user.** This is a living document maintained
-by the content editor. The tone guide in `content-bible.md` points here, and writer
-briefs cite it as settled authority. The editor adds to the pattern log (§11) as the
-story develops; only `confirmed` entries influence writing.
+**All prose must be easy and enjoyable to read.** Students will not revise if the
+writing, the storyline and the narrative fail to engage them. This overarching
+goal outranks every rule below.
+
+Do not use semicolons, hyphens, dashes or em dashes in prose. They make writing
+dense and difficult to read, so rewrite the sentence to avoid them.
 
 ## 1. Purpose and authority
 
@@ -46,7 +48,7 @@ story develops; only `confirmed` entries influence writing.
   - Repetitions of what something is not. This is appropriate when used sparingly.
 - Technical language and plain language are not in competition: the term carries
   the marks, the gloss carries the meaning, and neither is padded out.
-- **A world term rides with the formal term (added by user instruction, 2026-11-25).**
+- **A world term rides with the formal term.**
   On first use, pair the world's name for a thing with the technical term it carries —
   "the rogue thread — the **rogue value**, the mill's name for it — reads −1". After the
   pairing, either may lead, but quizzes, hint targets and coverage evidence always use
@@ -306,26 +308,22 @@ worth promoting.
 
 ### Flair before the fact
 
-- Status: confirmed (user approved the full-scope tone revision, 2026-11-25)
-- First noticed in: `hints.yaml`, against arrival and NPC prose written under the
-  superseded "short, simple and punchy" wording.
+- Status: confirmed
+- First noticed in: `hints.yaml` and arrival and NPC prose.
 - Why it works: one concrete sensory or character beat before the technical payload
   gives the reader a reason to stay; the term still carries the marks and the gloss
   still carries the meaning (§2). It also stops the "not X, but Y" frame becoming
   the world's default rhythm.
 - Example: "An east route glows. It has the air of a clerk who has stamped the
-  form." — replaces "not a screen, not a voice, but..." and "not a door" in
-  `room-arrival`.
+  form." This is the shape for `room-arrival`.
 - Non-example: "It offers an east route, not a door." / "The machine offers routes
   through the work, not around it." — the contrast does all the work and the scene
   stays flat.
-- Use in: every tone-revision brief issued 2026-11-25, and all later room, NPC and
-  quiz-message prose.
+- Use in: all room, NPC and quiz-message prose.
 
 ### Presence, not labels
 
-- Status: confirmed (user approved the room briefs and this document's update,
-  2026-11-25)
+- Status: confirmed
 - First noticed in: seven Switchyard rooms whose resident item or NPC was absent
   from the room description, including `room-switch-floor` and `room-hex-deck`.
 - Why it works: `describeRoom()` emits only the room title and description, so the
@@ -336,64 +334,11 @@ worth promoting.
   clicks." — the player has two things to try, with no "Items here" line.
 - Non-example: "Items here: switch gauge, foreman. You can talk to the foreman."
   That is a labelled inventory, not a world (N3, §9).
-- Use in: all three rooms briefs in the 2026-11-25 revision. Keep H1 telegraph
-  strings and N6 clue strings byte-identical. Room length now follows N8 in
+- Use in: all room descriptions. Keep H1 telegraph strings and N6 clue strings
+  byte-identical. Room length follows N8 in
   [areas.md](../developer/areas.md#write-the-room-first): at most two paragraphs,
   usually 200–300 words, with extra detail where the area warrants it.
 - Formatting supplements presence
   ([N10](#markdown-affordance-formatting-n10)): a styled noun still sits in a
   physical clause, and no "Items here:" list or styled label stands in for
   prose. Screen readers flatten emphasis, so the words must work without it.
-
-## 12. Change control
-
-- This document was `draft` until the user approved it on 2026-11-24. Writer briefs
-  cite it as settled authority from that date.
-- Changes are recorded as dated notes below.
-- Pattern log entries (§11) may be added by the editor as the story develops;
-  only `confirmed` entries influence writing.
-
-### Change log
-
-- 2026-11-24 — Initial draft from the agreed principles: register, comic mode,
-  stakes, consequences, absurd options, NPCs, harm floor, fourth wall and Welsh
-  references.
-- 2026-11-24 — **Approved by the user.** Sign-off recorded; the document is now
-  settled authority for writer briefs. No principle text changed.
-- 2026-11-25 — **§2 amendment recorded retroactively.** The user replaced the old
-  "Everything else is short, simple and punchy. No waffle..." instruction with the
-  Pratchett/Adams line ("Short, and punchy but with a certain amount of flair") and
-  added a warning against repeated "not X, but Y" constructions and other repeated
-  effects (commit 3a8478f). This note records the change. No rule ID changed.
-- 2026-11-25 — **Full-scope tone revision approved.** After the editor showed
-  before/after examples, the user chose "Everything built so far". Ten prose-bearing
-  YAML cards are re-briefed; `spec-topics.yaml` is evidence metadata and is excluded.
-  IDs, aliases, flags, gates, scores, spec facts, the two N6 clues per gate and the
-  H1 telegraph strings are frozen. Briefs cite N4, N5, N8, C1, C2, N3, P2, H1 and N6.
-- 2026-11-25 — **N8 ceiling raised from 80 to 200 words by the user**, with an
-  explicit instruction that 200 is a limit, not a target. §2, the pattern log and
-  downstream agent instructions were updated the same day. Existing descriptions,
-  all under 80 words, stay valid; no re-brief is triggered by the change alone.
-- 2026-11-25 — **World-term pairing and craft/cultural glossing added to §2 by user
-  instruction** (during Zone A, The Pattern Mill scoping): world terms pair with the
-  formal terms on first use (rogue thread = rogue value); weaving and Welsh vocabulary
-  (warp, weft, shed, selvedge, carthen, paned) each get a short in-voice explanation
-  where a pupil may reasonably not know the word. Quizzes and evidence always use the
-  formal term. The Zone A topic file carries the glossary list; the bible's tone guide
-  records the same instruction.
-- 2026-11-25 — **World richness and examinables approved.** The user asked for vivid
-  descriptions and "lots of items to examine", including props with no puzzle or
-  story function. Added to §2 and the confirmed "Presence, not labels" pattern in
-  §11. Room briefs are paused pending user approval of new item IDs and aliases
-  (D2); no writer has been dispatched with unregistered nouns.
-- 2026-11-26 — **Assistance Ward guide voice approved.** The user chose a weary,
-  passive-aggressive AI for the mandatory onboarding area. Added the area-specific
-  voice to §7 and the bible tone guide. The AI remains clipped, bureaucratic and
-  third-person; the humour targets its excessive help, never the learner. The
-  four former pupils are recoverable people, and cognitive decline remains
-  satire rather than a course or medical claim.
-- 2026-11-27 — **Affordance formatting added to the "Presence, not labels"
-  pattern (§11).** The agreed Markdown convention
-  ([N10](#markdown-affordance-formatting-n10)) supplements physical presence: a
-  styled noun stays in a physical clause and no label
-  replaces prose. No story fact, ID, alias or card changes.

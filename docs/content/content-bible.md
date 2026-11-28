@@ -1,10 +1,11 @@
 # CompSciQuest content bible
 
-This bible owns game-wide creative decisions: the premise, pillars, key-node
+This bible records game-wide creative decisions: the premise, pillars, key-node
 spine, area and cast indexes, topic index, hazard palette and tone guide. Zone
 detail lives in `docs/content/topics/*.md`; authoring rules live in the owning
 documents and subsystem contracts; `docs/exam-specs/wjec-unit1.md` is the
-authority for course facts. The bible changes only with the user's agreement.
+authority for course facts. Its creative decisions change only with the user's
+agreement.
 
 ## 1. Authority and file map
 
@@ -21,7 +22,7 @@ rules.
 | `docs/content/topics/1-2-1-data-representation.md` | Everything specific to the first zone: spec references, room cluster, PDG, selected hazards, teaching beats, IDs and zone questions.                                        |
 | `docs/content/topics/assistance-ward.md`           | High-level onboarding outline: mandatory hub checkpoint, three-room loop, four recoverable pupils, full command tour, non-assessed practice systems and curation questions. |
 | `docs/content/topics/1-1-computer-architecture.md` | Parked detail for the former first zone; its IDs and topics remain unscoped.                                                                                                |
-| `docs/content/narrative-principles.md`             | Voice, humour, harm floor, fourth wall and Welsh references; settled authority for briefs.                                                                                  |
+| `docs/content/narrative-principles.md`             | Voice, humour, harm floor, fourth wall and Welsh references.                                                                                                                |
 
 The editor's process lives in `.opencode/agents/content-editor.md`; this file records the curated outcome.
 

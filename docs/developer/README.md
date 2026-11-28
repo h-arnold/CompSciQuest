@@ -45,9 +45,9 @@ contract docs and the toolchain.
 
 ## Documentation outside this folder
 
-- `docs/content/` — authored game content and its canonical records; maintained
-  by the `docs` agent, with creative decisions owned by `content-editor` and the
-  user. Governed by the content bible and the owning rule documents.
+- `docs/content/` — authored game content and its canonical records; owned and
+  edited by the `docs` agent without clearance from another agent. Design
+  decisions stay with the user; course facts stay with `docs/exam-specs/**`.
   [Difficulty and fairness](../content/difficulty-and-fairness.md) owns
   cross-content guidance on puzzle fairness, clue access, hints, combat
   readability, failure and playtest difficulty.
