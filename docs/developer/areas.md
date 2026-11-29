@@ -6,8 +6,8 @@ comes first, and the runtime contract serves it. The `area-writer` must read it
 in full before beginning work; its agent brief is only a workflow checklist.
 Rules are cited by ID from their owning documents; the W1–W7 workflow lives in
 [content-editor.md](../../.opencode/agents/content-editor.md). [Narrative
-principles](../content/narrative-principles.md) owns the shared voice, harm floor
-and confirmed prose patterns.
+principles](../content/narrative-principles.md) owns readability, the shared
+voice, harm floor and confirmed prose patterns.
 
 Rule map: [write the room first](#write-the-room-first),
 [card format](#7-card-format),

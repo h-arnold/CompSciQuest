@@ -1,8 +1,21 @@
 # Narrative principles
 
+## Prime directive
+
 **All prose must be easy and enjoyable to read.** Students will not revise if the
 writing, the storyline and the narrative fail to engage them. This overarching
-goal outranks every rule below.
+goal outranks every rule below except the harm floor in §8, which always comes
+first.
+
+**Easy to read** means a 14 year old reader with only basic inference skills
+understands the passage after a single reading. The reader never has to work out
+what a sentence must mean, fill in a missing step or guess at an unusual word.
+
+**Clarity always wins over brevity.** When the two compete, take the longer
+version. Three plain English sentences that a reader understands straight away
+are always better than one compressed sentence with odd word choices. This is a
+rule about understanding the text, not about the difficulty of the task. It never
+justifies padding, a repeated clue or an easier puzzle.
 
 Do not use semicolons, hyphens, dashes or em dashes in prose. They make writing
 dense and difficult to read. Prefer full stops and rewrite the sentence. Do not
@@ -10,16 +23,20 @@ replace a semicolon with a comma splice or a chain of "and".
 
 ## 1. Purpose and authority
 
-- These principles govern voice, humour, stakes and consequences in all game
-  text. They are not game content: no design cards and no TypeScript live here.
+- These principles govern readability, voice, humour, stakes and consequences in
+  all game text. They are not game content: no design cards and no TypeScript
+  live here.
 - Cross-cutting rules live with the documents that own their subject: N4, N5,
   N9 and N10 here; N1–N3 and N6 in `content-bible.md`; P1 and P2 in the bible's
   topic index, P6 in `application-and-ui.md` §10; D rules in
   `content-toolchain.md`; V rules in the editor and play-tester instructions.
   Kind-specific authoring rules live in the owning contract doc (`areas.md`,
   `npcs.md`, `combat.md`, `puzzles.md`, `hazards.md`, `hints.md`); `npcs.md`
-  owns the A/T rules. If a principle and a rule disagree, the rule wins and the
-  editor escalates rather than quietly choosing one.
+  owns the A/T rules.
+- If a principle and a rule disagree, the rule wins and the editor escalates
+  rather than quietly choosing one. The prime directive is the exception: its
+  readability rule outranks any length or brevity rule. The harm floor in §8
+  still comes first.
 - `docs/exam-specs/wjec-unit1.md` remains the authority for every course fact.
   Humour never changes a definition, an example, a number or a spec depth
   ("should know" versus "should be aware of"). A joke that teaches a wrong fact
@@ -31,8 +48,8 @@ replace a semicolon with a comma splice or a chain of "and".
   **first use** pair it with a short plain-English gloss in apposition; after
   that the term stands alone.
 - Adopt a voice closer to Terry Pratchett or Douglas Adams: flair, timing and a
-  comic beat, with comprehension setting the length. Cut padding, not
-  explanation; a short line earns its place by being clear, not by being short.
+  comic beat, with the prime directive setting the length. Cut padding, not
+  explanation.
 - Keep second person, present tense and one consistent register (N4).
   Failed commands, unknown topics and hint text stay in voice; the bible defines
   the register and a card that drifts from it is a major finding.

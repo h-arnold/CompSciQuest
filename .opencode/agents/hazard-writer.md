@@ -36,8 +36,8 @@ replaces the document. Then read these documents: the MUST/SHOULD/MUST NOT label
 legend in `docs/developer/content-toolchain.md` §2 (`#review-labels`), the
 W1–W7 workflow in `content-editor.md` Gates 0–3,
 `docs/developer/shared-rules.md` §3–§5, `docs/content/content-bible.md` §8
-(hazard palette) and `docs/content/narrative-principles.md` (§3 comic mode, §8
-harm floor). Read the brief as well. The rules named in your
+(hazard palette) and `docs/content/narrative-principles.md` in full. Read the
+brief as well. The rules named in your
 contract doc live in their owning documents (bible, narrative principles,
 toolchain, application-and-ui, editor and play-tester). In a card brief the output path is
 given in the brief and always ends in `hazards.yaml`; write only that file. Use
