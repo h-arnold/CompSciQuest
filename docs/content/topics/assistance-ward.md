@@ -70,7 +70,8 @@ This file holds the Assistance Ward's approved direction and ratified Gate 1
 contracts. The root bible remains the authority for game-wide rules and cast
 indexes; IDs and aliases are fixed in the approved briefs and cards (D2). Course facts come from
 `docs/exam-specs/wjec-unit1.md`; this area makes no assessed course claim.
-`docs/content/narrative-principles.md` governs voice and the harm floor, and
+`docs/content/narrative-principles.md` governs readability, voice and the harm
+floor, and
 `docs/content/difficulty-and-fairness.md` governs safe sequencing, clue access and
 retry friction.
 
@@ -1544,9 +1545,11 @@ information in full, pinned in §5.3, and Mateo and Priya are reframed on it.
 Mateo asks for the answer instead of reading the source. Priya reads everything
 and commits to nothing. Stage 5 is next.
 
-Writers must not compress the work to the point where it stops making sense. If a
-want, a relationship or a card needs two sentences, it gets two sentences. A
-shorter line that loses the sense is a failed brief.
+The [prime directive](../narrative-principles.md#prime-directive) applies to
+every card here: clarity wins over brevity. Writers must not compress the work to
+the point where it stops making sense. If a want, a relationship or a card needs
+two sentences, it gets two sentences. A shorter line that loses the sense is a
+failed brief.
 
 **Stage 5 selected the stalled step on 2026-11-28.** The nine hint texts are
 pinned in §9.3. The ladder IDs, targets, three levels, cooldowns and unlock

@@ -22,7 +22,7 @@ rules.
 | `docs/content/topics/1-2-1-data-representation.md` | Everything specific to the first zone: spec references, room cluster, PDG, selected hazards, teaching beats, IDs and zone questions.                                        |
 | `docs/content/topics/assistance-ward.md`           | High-level onboarding outline: mandatory hub checkpoint, three-room loop, four recoverable pupils, full command tour, non-assessed practice systems and curation questions. |
 | `docs/content/topics/1-1-computer-architecture.md` | Parked detail for the former first zone; its IDs and topics remain unscoped.                                                                                                |
-| `docs/content/narrative-principles.md`             | Voice, humour, harm floor, fourth wall and Welsh references.                                                                                                                |
+| `docs/content/narrative-principles.md`             | Readability, voice, humour, harm floor, fourth wall and Welsh references.                                                                                                   |
 
 The editor's process lives in `.opencode/agents/content-editor.md`; this file records the curated outcome.
 
@@ -389,9 +389,12 @@ nouns, costing one life and a bounded in-world comeuppance (narrative-principles
 ## 9. Tone guide
 
 All text is **second person, present tense, British English**.
-`narrative-principles.md` remains authoritative for voice, humour, stakes, harm
-floor, fourth wall and Welsh references; the owning documents and subsystem
-contracts win on any conflict.
+`narrative-principles.md` remains authoritative for
+[readability](narrative-principles.md#prime-directive), voice, humour, stakes,
+harm floor, fourth wall and Welsh references. Its prime directive on readability
+outranks any length or brevity rule in the owning documents and subsystem
+contracts. They win on every other conflict, but the harm floor always comes
+first.
 
 **Typography (N10).** Player-facing prose is constrained Markdown. Bold marks a
 thing the player can handle, bold italic a person they can address and italic a

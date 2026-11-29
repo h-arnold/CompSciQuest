@@ -36,8 +36,7 @@ Then read these documents: the MUST/SHOULD/MUST NOT label legend in
 `docs/developer/content-toolchain.md` §2 (`#review-labels`), the W1–W7 workflow
 in `content-editor.md` Gates 0–3, `docs/developer/shared-rules.md` §3,
 `docs/content/difficulty-and-fairness.md`, `docs/content/content-bible.md` §7
-and `docs/content/narrative-principles.md` (§2 register, §8 harm floor). Read
-the brief as well. The rules named in your contract doc live in
+and `docs/content/narrative-principles.md` in full. Read the brief as well. The rules named in your contract doc live in
 their owning documents (bible, narrative principles, toolchain,
 application-and-ui, editor and play-tester). In a card brief the output path is given in the
 brief and always ends in `hints.yaml`; write only that file. Use a literal `|`

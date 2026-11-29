@@ -9,11 +9,11 @@ and ownership rules.
 
 ## The three layers
 
-| Layer         | Location                                      | Owns                                                                                                                                                          |
-| ------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Agent file    | `.opencode/agents/<kind>-writer.md`           | Workflow passes, short operational checklists of rules that bear repeating, the mandatory-reading pointer, the final report and the escalation pointer.       |
-| Contract doc  | `docs/developer/<kind>.md`                    | Every authoring and technical rule for the kind, card format, gates, reviewer checks, definition of done and hard constraints. The single source of truth.    |
-| Cross-cutting | `narrative-principles.md`, `content-bible.md` | Rules and guidance that apply to all writing and all agents: the N rules, the voice and the harm floor in the narrative principles, the P rules in the bible. |
+| Layer         | Location                                      | Owns                                                                                                                                                                                                                                                         |
+| ------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Agent file    | `.opencode/agents/<kind>-writer.md`           | Workflow passes, short operational checklists of rules that bear repeating, the mandatory-reading pointer, the final report and the escalation pointer.                                                                                                      |
+| Contract doc  | `docs/developer/<kind>.md`                    | Every authoring and technical rule for the kind, card format, gates, reviewer checks, definition of done and hard constraints. The single source of truth.                                                                                                   |
+| Cross-cutting | `narrative-principles.md`, `content-bible.md` | Rules and guidance for all writing: the prime directive and the harm floor in the narrative principles, the shared N rules, which are split between the narrative principles and the bible, and the shared P rules in the bible and `application-and-ui.md`. |
 
 An agent file never restates a rule table, a research section or a worked
 example. It names the rule ID and links to the owning section. If a line in an
@@ -21,11 +21,13 @@ agent file would still be true when shortened to a link, shorten it.
 
 ## Mandatory reading
 
-A writer reads its contract document **in full before any other action**. The
-brief supplies workflow and a short operational checklist; it never replaces
-the contract doc. After the contract doc, the writer reads only the named
-cross-cutting sections, the bible, any difficulty document named by its kind,
-and the brief. Every writer names the same order in its agent file.
+A writer reads its contract document **in full before any other action**, and
+reads `docs/content/narrative-principles.md` in full before writing. The brief
+supplies workflow and a short operational checklist; it never replaces the
+contract doc. Alongside those two documents, the writer reads the named sections
+of the other cross-cutting documents, the bible, any difficulty document named
+by its kind, and the brief. Every writer names the same reading list in its
+agent file.
 
 Authoring rules come first in each contract doc: the reader starts with the
 exchange, scene or mechanic the player should experience, then meets the
@@ -64,9 +66,10 @@ You are the <kind> writer for CompSciQuest. <One sentence of role.>
 
 **Mandatory reading.** Before any other action, read `<contract doc>` in full.
 It owns every <kind> content and technical rule; this brief adds only workflow
-and a short operational checklist and never replaces the document. Then read
-<cross-cutting sections>, <bible>, <difficulty doc where relevant> and the
-brief. In a card brief the output path is given in the brief and always ends in
+and a short operational checklist and never replaces the document. Read
+`docs/content/narrative-principles.md` in full, along with <other cross-cutting
+sections>, <bible>, <difficulty doc where relevant> and the brief. In a card brief the
+output path is given in the brief and always ends in
 `<file>.yaml`; write only that file. Use block scalars for prose, keep
 authoring metadata under `authoring:`, and never edit the schema, validator,
 generator or generated TypeScript.

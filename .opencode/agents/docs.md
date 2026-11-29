@@ -242,6 +242,32 @@ After edits:
 
 Do not claim completion until the documentation reflects the implemented code.
 
+### Independent review for non-trivial changes
+
+A non-trivial change must pass review by another `docs` agent before you report
+it complete. A change is trivial only when it corrects spelling or grammar,
+repairs a link without changing its target, or fixes formatting without
+changing meaning. Every other change is non-trivial, including a document added,
+removed or repurposed, a rule or contract changed, ownership or delegation
+changed, and any edit that changes what a reader or agent must do.
+
+Dispatch the reviewer as a subagent. Its brief must be self-contained: the exact
+files changed, the behaviour or contract the change records, the canonical doc
+that owns it, and the focus of the review. Require a read-only review with no
+edits, a finding with a file and line for each issue, and a final verdict of
+`CLEAN` or `NOT CLEAN`. A reviewer that makes no edits does not trigger this rule
+itself.
+
+Resolve every finding, then send the updated diff back to the same reviewer
+session. Repeat until the verdict is `CLEAN`. Never report completion on an
+unreviewed change or one still `NOT CLEAN`. If two successive rounds return the
+same unresolved finding with no progress, stop and report the blocker to the
+user instead of claiming completion. For the periodic whole-repository audit,
+`.opencode/commands/docs-reconcile.md` §7 owns its own review loop.
+
+This review is internal to the docs role. It does not give another agent
+approval authority over documentation, and you still edit without clearance.
+
 ## 5. Reporting back
 
 Provide a concise handoff summary including:
@@ -254,6 +280,8 @@ Provide a concise handoff summary including:
 - Findings routed onward: code or JSDoc findings to `code-lead`, coverage
   decisions to `content-editor`, and design decisions to the user. Documentation
   edits need no clearance from another agent.
+- The independent review verdict for non-trivial changes, and the findings
+  closed before it was reached.
 - Any intentional omissions and why; potential policy drift risks; follow-up
   documentation gaps.
 
