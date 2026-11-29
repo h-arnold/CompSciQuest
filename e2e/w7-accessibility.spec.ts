@@ -6,7 +6,11 @@ import { quizzes } from '../src/content/authored/quizzes';
 import { startFromLiveSave } from './helpers';
 
 // prettier-ignore
-const CONTROL_ORDER = ['Command', 'Save', 'Load', 'Download', 'Import', 'Restart'];
+const CONTROL_ORDER = [
+  'Command', 'Save', 'Load', 'Download', 'Import', 'Restart',
+  ...[1, 2, 3, 4, 5].flatMap((slot) => [`Save slot ${slot}`, `Load slot ${slot}`]),
+  ...[1, 2, 3, 4, 5].map((slot) => `Load auto slot ${slot}`),
+];
 
 function parseColour(value: string): number[] {
   return (value.match(/[\d.]+/gu) ?? []).map(Number);

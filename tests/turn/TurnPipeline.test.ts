@@ -23,6 +23,7 @@ import {
   makeTurnDependencies,
   phaseFakes,
 } from '../fixtures/turn';
+import { noOpSlotStubs } from '../fixtures/slots';
 
 describe('one-command turn pipeline', () => {
   it('P-TURN-01: submit owns the pipeline and publishes the returned batch', async () => {
@@ -89,6 +90,7 @@ describe('one-command turn pipeline', () => {
     let downloads = 0;
     const base = makeGameDependencies();
     const saveManager: SaveManager = {
+      ...noOpSlotStubs,
       ...base.saveManager,
       save: (): void => {
         saves += 1;

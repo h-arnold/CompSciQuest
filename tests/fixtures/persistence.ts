@@ -17,6 +17,7 @@ import type { SpecTopic } from '../../src/core/scoring/SpecTopic';
 import type { SpecTopicCatalogue } from '../../src/core/scoring/SpecTopicCatalogue';
 import type { StorageAdapter } from '../../src/storage/StorageAdapter';
 import { localBundle } from './localBundle';
+import { noOpSlotStubs } from './slots';
 
 export const FIXED_ISO = '2026-11-24T12:06:00.000Z';
 export const IMPORTED_ISO = '2026-11-20T09:30:00.000Z';
@@ -438,6 +439,7 @@ export function makeGameDependencies(
   const bundle = makeBundle();
   return {
     saveManager: {
+      ...noOpSlotStubs,
       buildDto: () => makeEnvelope(),
       save: noop,
       load: () => ({ ok: false, reason: 'invalid-json' }),

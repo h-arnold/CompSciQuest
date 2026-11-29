@@ -1,14 +1,33 @@
-// View-model construction from GameState plus ContentBundle. This module only
-// reads state and authored content. It never mutates game state or scores.
-import type { ContentBundle } from '../content/ContentBundle';
-import type { GameState } from '../core/GameState';
-import { WARD_COMPLETE_LABEL } from './GameViewData';
-import type {
-  AreaProgressView,
-  HintView,
-  QuizView,
-  SpecTopicView,
-} from './GameViewData';
+// View builders from application-and-ui.md §7.2 and architecture.md §5. They
+// read state and the bundle only; the UI never builds or scores these views.
+import type { ContentBundle } from '../../content/ContentBundle';
+import type { GameState } from '../../core/GameState';
+import type { GameEvent, RoomSummary } from '../../core/events/GameEvent';
+import {
+  WARD_COMPLETE_LABEL,
+  type AreaProgressView,
+  type HintView,
+  type QuizView,
+  type SpecTopicView,
+} from '../GameViewData';
+
+export function initialBatch(
+  state: GameState,
+  bundle: ContentBundle,
+): readonly GameEvent[] {
+  const roomId = state.player.position.roomId;
+  const room = bundle.rooms.getById(roomId);
+  if (!room) {
+    return [{ type: 'message', text: 'The adventure begins.' }];
+  }
+  const summary: RoomSummary = {
+    id: room.id,
+    title: room.title,
+    description: room.description,
+    exits: room.exits.map((exit) => exit.direction),
+  };
+  return [{ type: 'room-entered', room: summary }];
+}
 
 export function areaViews(
   state: GameState,

@@ -77,7 +77,7 @@ test('ENG8-LOGID-01 — hazard, conversation and quiz-pass flows keep the log pl
 
   const question = await command(page, 'ask ai about why here');
   expect(question.join('\n')).toContain(
-    'The classroom folded along its grid lines',
+    "You've been pulled into the machine's world",
   );
   noInternalLeaks(question);
 

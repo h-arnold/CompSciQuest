@@ -6,6 +6,7 @@ import type { GameState, GameStateDto } from '../core/GameState';
 import { isWon } from '../core/lifecycle/Session';
 import type { SessionStatus } from '../core/SessionStatus';
 import type { StorageAdapter } from '../storage/StorageAdapter';
+import type { Position } from '../types/domain';
 import type { Clock } from './Clock';
 import type { QuarantineDto } from './QuarantineDto';
 import type { LoadFailureReason, LoadResult, SaveDto } from './SaveDto';
@@ -13,6 +14,11 @@ import { SCHEMA_VERSION } from './schema';
 
 const SAVE_KEY = 'compsciquest:save:v1';
 const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
+const SLOT_KEY_ROOT = 'compsciquest:slot:v1';
+const CURSOR_KEY = `${SLOT_KEY_ROOT}:auto:cursor`;
+const FIRST_SLOT = 1;
+const LAST_SLOT = 5;
+const SLOT_BANKS = ['manual', 'auto'] as const;
 const DOOR_FLAG_PREFIX = 'door-open:';
 const ENTITY_RECORD_KEYS = [
   'rooms',
@@ -30,12 +36,38 @@ export interface SaveManagerDependencies {
   readonly bundle: ContentBundle;
 }
 
+// Slot contracts from storage-schema.md §2 and §10.
+export type SlotBank = 'manual' | 'auto';
+export type SlotStatus = 'empty' | 'valid' | 'invalid';
+
+export interface SlotSummary {
+  readonly bank: SlotBank;
+  readonly number: number;
+  readonly status: SlotStatus;
+  readonly savedAt?: string;
+  readonly position?: Position;
+  readonly turn?: number;
+}
+
 export interface SaveManager {
   buildDto(state: GameStateDto): SaveDto;
   save(state: GameStateDto): void;
   load(): LoadResult;
   validate(text: string): LoadResult;
   restore(dto: SaveDto): GameState;
+  saveSlot(bank: SlotBank, slot: number, state: GameStateDto): void;
+  loadSlot(bank: SlotBank, slot: number): LoadResult;
+  slotSummaries(): readonly SlotSummary[];
+}
+
+function slotKey(bank: SlotBank, slot: number): string {
+  return `${SLOT_KEY_ROOT}:${bank}:${slot}`;
+}
+
+function assertSlotNumber(slot: number): void {
+  if (!Number.isSafeInteger(slot) || slot < FIRST_SLOT || slot > LAST_SLOT) {
+    throw new RangeError('Slot must be an integer from 1 to 5');
+  }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -388,6 +420,47 @@ export function createSaveManager(
     dependencies.storage.write(QUARANTINE_KEY, JSON.stringify(record));
   };
 
+  const nextAutoSlot = (): number => {
+    const raw = dependencies.storage.read(CURSOR_KEY);
+    const candidate = raw === null ? FIRST_SLOT : Number(raw);
+    const position =
+      Number.isSafeInteger(candidate) &&
+      candidate >= FIRST_SLOT &&
+      candidate <= LAST_SLOT
+        ? candidate
+        : FIRST_SLOT;
+    const following = position === LAST_SLOT ? FIRST_SLOT : position + 1;
+    dependencies.storage.write(CURSOR_KEY, String(following));
+    return position;
+  };
+
+  const slotSummaries = (): readonly SlotSummary[] => {
+    const summaries: SlotSummary[] = [];
+    for (const bank of SLOT_BANKS) {
+      for (let number = FIRST_SLOT; number <= LAST_SLOT; number += 1) {
+        const raw = dependencies.storage.read(slotKey(bank, number));
+        if (raw === null) {
+          summaries.push({ bank, number, status: 'empty' });
+          continue;
+        }
+        const result = validate(raw);
+        if (!result.ok) {
+          summaries.push({ bank, number, status: 'invalid' });
+          continue;
+        }
+        summaries.push({
+          bank,
+          number,
+          status: 'valid',
+          savedAt: result.dto.savedAt,
+          position: result.dto.state.player.position,
+          turn: result.dto.state.turn,
+        });
+      }
+    }
+    return summaries;
+  };
+
   return {
     buildDto,
     save(state: GameStateDto): void {
@@ -401,6 +474,22 @@ export function createSaveManager(
       return result;
     },
     validate,
+    saveSlot(bank: SlotBank, slot: number, state: GameStateDto): void {
+      assertSlotNumber(slot);
+      const position = bank === 'auto' ? nextAutoSlot() : slot;
+      dependencies.storage.write(
+        slotKey(bank, position),
+        JSON.stringify(buildDto(state)),
+      );
+    },
+    loadSlot(bank: SlotBank, slot: number): LoadResult {
+      assertSlotNumber(slot);
+      const raw = dependencies.storage.read(slotKey(bank, slot));
+      return raw === null
+        ? { ok: false, reason: 'invalid-json' }
+        : validate(raw);
+    },
+    slotSummaries,
     restore(dto: SaveDto): GameState {
       const restored = createFromDto(
         refreshMaxima(dto.state, dependencies.bundle),

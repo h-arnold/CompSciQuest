@@ -412,7 +412,7 @@ async function checkWardMechanics(
   expect(await newTurnLines(page, unlockCommand)).toEqual(['You unlock it.']);
   await submit(page, 'open practice cabinet');
   expect(await newTurnLines(page, 'open practice cabinet')).toEqual([
-    'You open it.',
+    'You open it. Inside: CLIVE.',
   ]);
 
   await submit(page, 'take practice block');

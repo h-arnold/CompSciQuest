@@ -22,7 +22,7 @@ import {
 const UNKNOWN = "I don't understand that.";
 const OUT_OF_RANGE = 'That answer is not one of the choices.';
 const AI_ID = 'npc-the-ai';
-const ARRIVAL_ANSWER = 'The classroom folded along its grid lines';
+const ARRIVAL_ANSWER = "You've been pulled into the machine's world";
 const BUREAU_ANSWER =
   "The five working shapes are stencilled in the counter's wood";
 

@@ -2,7 +2,9 @@
 // §2, §7.1). Panels are created once and toggled, never destroyed mid-turn.
 import type { Clock } from '../application/Clock';
 import type { Game } from '../application/Game';
+import { metaActionOf } from '../application/MetaAction';
 import type { LoadResult } from '../application/SaveDto';
+import type { SlotBank } from '../application/SaveManager';
 import type { ContentBundle } from '../content/ContentBundle';
 import type { EventBus } from '../core/events/EventBus';
 import type { GameEvent } from '../core/events/GameEvent';
@@ -16,6 +18,7 @@ import { OutputLog } from './OutputLog';
 import { QuizPanel } from './QuizPanel';
 import { SaveControls, type SaveActions } from './SaveControls';
 import { ScorePanel } from './ScorePanel';
+import { SlotsPanel } from './SlotsPanel';
 import { Terminal } from './Terminal';
 import { DEFAULT_TITLE_COPY, TitleScreen } from './TitleScreen';
 
@@ -40,6 +43,7 @@ export class GameWindow {
   private readonly quizPanel = new QuizPanel();
   private readonly hintPanel = new HintPanel();
   private readonly scorePanel: ScorePanel;
+  private readonly slotsPanel: SlotsPanel;
   private readonly workspace: HTMLElement;
   private readonly statusElement: HTMLElement;
   private readonly titleScreen: TitleScreen;
@@ -72,6 +76,7 @@ export class GameWindow {
 
     this.actions = this.makeActions(dependencies.openSaveFile);
     this.scorePanel = new ScorePanel(this.game);
+    this.slotsPanel = new SlotsPanel(this.actions);
     this.workspace = document.createElement('div');
     this.workspace.className = 'workspace';
     this.workspace.hidden = true;
@@ -112,6 +117,7 @@ export class GameWindow {
     aside.append(
       this.scorePanel.element,
       new SaveControls(this.actions).element,
+      this.slotsPanel.element,
     );
     this.workspace.append(main, aside);
   }
@@ -125,8 +131,16 @@ export class GameWindow {
       save: () => {
         this.game.submit('save');
       },
+      saveSlot: (slot: number) => {
+        this.game.submit(`save ${slot}`);
+      },
       load: () => {
         this.game.submit('load');
+      },
+      loadSlot: (bank: SlotBank, slot: number) => {
+        this.game.submit(
+          bank === 'auto' ? `load auto ${slot}` : `load ${slot}`,
+        );
       },
       download: () => {
         this.game.submit('download');
@@ -156,15 +170,18 @@ export class GameWindow {
   }
 
   private handleCommand(raw: string): void {
-    const lowered = raw.trim().toLowerCase();
-    const isImport = lowered === 'import' || lowered.startsWith('import ');
+    // application-and-ui.md §4.1: the façade and the terminal share one pure
+    // classification. A bare `import` is the file-picker control with no text.
+    const meta = metaActionOf(raw);
+    const isImport =
+      meta?.kind === 'import' || raw.trim().toLowerCase() === 'import';
     this.outputLog.appendPlain([`> ${isImport ? 'import' : raw}`]);
     this.outputLog.scrollToLatest();
     if (isImport) {
       void this.actions.openImport();
       return;
     }
-    switch (lowered) {
+    switch (meta?.kind) {
       case 'save': {
         this.actions.save();
         return;
@@ -217,6 +234,7 @@ export class GameWindow {
   private refreshPanels(): void {
     const data = this.game.getViewData();
     this.scorePanel.refresh();
+    this.slotsPanel.refresh(data);
     this.conversationPanel.refresh(data);
     this.quizPanel.refresh(data);
     this.hintPanel.refresh(data);

@@ -21,6 +21,7 @@ import {
   makeTurnDependencies,
   phaseFakes,
 } from '../fixtures/turn';
+import { noOpSlotStubs } from '../fixtures/slots';
 
 function scoreOf(total: number, calls: string[]): ScoreTracker {
   return {
@@ -211,6 +212,7 @@ describe('Game façade lifecycle', () => {
     );
     const restored = makeRuntimeState(dto.state);
     const saveManager: SaveManager = {
+      ...noOpSlotStubs,
       ...makeGameDependencies().saveManager,
       load: () => ({ ok: true, dto }),
       restore: () => restored,

@@ -30,6 +30,7 @@ import {
   makeRuntimeState,
   SAVE_KEY,
 } from '../fixtures/persistence';
+import { noOpSlotStubs } from '../fixtures/slots';
 import {
   findButton,
   installFakeDocument,
@@ -243,6 +244,7 @@ describe('ENG-LOADCONFIRM-01: typed and sidebar load (application-and-ui.md §4,
       }),
       overrides: {
         saveManager: {
+          ...noOpSlotStubs,
           ...base.dependencies.saveManager,
           load: () => ({ ok: true, dto: wonDto }),
           restore: () => makeRuntimeState(wonDto.state),

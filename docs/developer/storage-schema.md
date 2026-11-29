@@ -35,12 +35,23 @@ export interface SaveDto {
 
 - Live save key: `compsciquest:save:v1`.
 - Quarantine key: `compsciquest:save:v1:corrupt` (§9).
+- Manual slot keys: `compsciquest:slot:v1:manual:1` to
+  `compsciquest:slot:v1:manual:5`.
+- Auto slot keys: `compsciquest:slot:v1:auto:1` to
+  `compsciquest:slot:v1:auto:5`.
+- Auto cursor key: `compsciquest:slot:v1:auto:cursor`, a plain integer string
+  holding the next auto write position. It survives reload. When the key is
+  absent the cursor starts at `1`. The sequence is `1`, `2`, `3`, `4`, `5` and
+  then wraps to `1`.
 - `SaveManager.buildDto()` adds `version` and `savedAt` to `GameState.toDto()`;
   `JSON.stringify` produces the stored/imported text.
 - Download filename: `compsciquest-save-<ISO-timestamp>.json`, so successive
   exports do not overwrite one another.
 - On import the file's original `savedAt` is **preserved**; it is not restamped.
 - The UI renders every imported string via `textContent`, never as HTML.
+
+Every slot stores the same `SaveDto` envelope as the live save. The schema
+version stays at `1`, and slots add no persisted field to the DTO.
 
 ## 3. Persisted shape (canonical)
 
@@ -296,17 +307,49 @@ export interface StorageAdapter {
 }
 
 // src/application/SaveManager.ts
+export type SlotBank = 'manual' | 'auto';
+export type SlotStatus = 'empty' | 'valid' | 'invalid';
+
+export interface SlotSummary {
+  readonly bank: SlotBank;
+  readonly number: number; // 1 to 5
+  readonly status: SlotStatus;
+  readonly savedAt?: string; // omitted for empty and invalid slots
+  readonly position?: Position; // omitted for empty and invalid slots
+  readonly turn?: number; // omitted for empty and invalid slots
+}
+
 export interface SaveManager {
   buildDto(state: GameStateDto): SaveDto; // adds version + savedAt from Clock
   save(state: GameStateDto): void; // buildDto → stringify → storage.write
   load(): LoadResult; // read live save; quarantine on failure
   validate(text: string): LoadResult; // import path; never writes storage
   restore(dto: SaveDto): GameState; // derives score + maxScore (§7)
+  saveSlot(bank: SlotBank, slot: number, state: GameStateDto): void;
+  loadSlot(bank: SlotBank, slot: number): LoadResult; // read and validate only
+  slotSummaries(): readonly SlotSummary[];
 }
 ```
 
+`saveSlot` and `loadSlot` throw a `RangeError` whenever `slot` is not an integer
+from 1 to 5. That guard is in the backing store. The shared parser never emits
+a slot meta action with an invalid number, and panel buttons are generated only
+for valid numbers, so the façade keeps its no throw contract.
+
 Catalogues and `StorageAdapter`/`Clock` are injected into `SaveManager`, keeping
 it testable with in-memory fakes and a fake clock.
+
+`saveSlot` writes the slot key for its bank and number. For the auto bank it
+takes the next write position from the cursor key and advances that position
+after the write. An absent cursor key starts at `1`, and the position wraps from
+`5` back to `1`. `loadSlot` reads the slot key, passes the text through
+`validate` and returns its `LoadResult`. A slot whose text fails validation
+carries the canonical `LoadFailureReason` from `validate` and is reported as
+`invalid` in `slotSummaries()`. Slot reads never quarantine and write no key, so
+a failed slot load leaves all storage untouched. An invalid summary carries
+`status` `invalid` only, with `savedAt`, `position` and `turn` omitted even when
+those fields parse from the stored text. `slotSummaries()` returns manual slots
+1 to 5 first and then auto slots 1 to 5.
 
 `Game.submit` autosaves through `SaveManager.save()` after each core command
 that advances the turn, once the turn's events are final. Meta actions and
@@ -336,14 +379,32 @@ boot:     StorageAdapter.read(...) → validate()
 
 import:   File.text() → validate() → restore(dto) → GameState
           (no storage writes on success or failure)
+
+manual:   GameState.toDto() → buildDto() → JSON.stringify
+          → StorageAdapter.write('compsciquest:slot:v1:manual:<n>', json)
+
+auto:     area arrival → the same envelope → cursor key gives the position
+          → StorageAdapter.write('compsciquest:slot:v1:auto:<n>', json)
+          → advance the cursor to the next position
+
+slot load: StorageAdapter.read(slot key) → validate()
+          ├─ ok → restore(dto) → GameState, with no storage write
+          └─ fail → canonical LoadFailureReason, slot marked invalid,
+                    no quarantine and no write
 ```
 
-Meta actions (save, load, download, import, restart) are intercepted by `Game`
-before core command dispatch and do not advance the turn or trigger the
-turn-advancing autosave; commands rejected in an end state behave the same
+Area arrival autosave compares the world and area in the final post observer
+state with the state before the turn. It fires when either differs. The live
+save still autosaves after each core command that advances the turn.
+
+Meta actions (`save`, `save-slot`, `load`, `load-slot`, `download`, `import`,
+`restart`) are intercepted by `Game` before core command dispatch and do not
+advance the turn or trigger the autosave after a command. Game commands rejected
+in an end state behave the same
 ([application-and-ui.md §4.1](application-and-ui.md#41-meta-actions)). Typed
-`restart` is a fresh-start path and writes the new state as shown above, while
-`download`, `load` and `import` still write no live save.
+`restart` is a fresh start path and writes the new state as shown above.
+`download`, `load`, `load-slot` and `import` write no live save, and `save-slot`
+writes only its slot key.
 
 ## 12. Invariants the implementation must keep
 
@@ -365,10 +426,21 @@ turn-advancing autosave; commands rejected in an end state behave the same
   import leaves the live save and quarantine untouched.
 - Autosave writes only the live save key after a turn-advancing command; it
   never clears or overwrites the quarantine slot.
+- Slots reuse the v1 envelope and add no persisted field or schema version.
+- Slot numbers are integers from 1 to 5. `saveSlot` and `loadSlot` reject any
+  other value with a `RangeError`.
+- A slot read validates through `validate`. A bad slot carries the canonical
+  `LoadFailureReason`, is marked `invalid` and never enters quarantine. A failed
+  slot load writes no key.
+- Loading a slot never writes the live save.
+- The auto bank holds the last five area arrivals. Its cursor key survives
+  reload, and a full bank overwrites the least recent entry.
+- Area arrival autosave fires when the world or area in the final post observer
+  state differs from the state before the turn.
 - The seeded sequence is identical across save and load (`rngSeed` round-trip).
 
 ## 13. Out of scope
 
 Checksums/integrity hashes and multi-tab concurrency protection are explicitly
 not in v1: shape validation is considered sufficient. Also out of scope:
-schema migration, multiple save slots and undo.
+schema migration and undo.

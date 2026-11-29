@@ -18,6 +18,8 @@ import {
 
 // Real IDs from the generated authored content bundles.
 const BLOCK = 'item-assistance-practice-block';
+// Bible §12 places CLIVE inside the practice cabinet from the start.
+const DUCK = 'item-duck-clive';
 const CABINET = 'item-assistance-practice-cabinet';
 const INSTRUCTION_CARD = 'item-assistance-instruction-card';
 const DEMONSTRATION = 'room-assistance-demonstration';
@@ -102,7 +104,7 @@ async function toPlaced(page: Page): Promise<void> {
   await submit(page, 'unlock practice key practice cabinet');
   await waitForLine(page, 'You unlock it.');
   await submit(page, 'open practice cabinet');
-  await waitForLine(page, 'You open it.');
+  await waitForLine(page, 'You open it. Inside: CLIVE.');
 }
 
 async function lastLines(page: Page): Promise<readonly string[]> {
@@ -134,7 +136,7 @@ test('WR4-B1 — place names the cabinet, moves the block there and changes no s
 
   const after = await persisted(page);
   expect(blockOwners(after)).toEqual([CABINET]);
-  expect(after.state.rooms[CABINET]?.inventory).toEqual([BLOCK]);
+  expect(after.state.rooms[CABINET]?.inventory).toEqual([DUCK, BLOCK]);
   expect(stableState(after)).toEqual(before);
   expect(errors()).toEqual([]);
 });
@@ -241,7 +243,7 @@ test('WR4-B2 — put form, open/close, bell and plain take/drop keep their accep
   await submit(page, 'open practice cabinet');
   expect(await lastLines(page)).toEqual([
     '> open practice cabinet',
-    'You open it.',
+    'You open it. Inside: CLIVE.',
   ]);
 
   const beforeScenery = await persisted(page);

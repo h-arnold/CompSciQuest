@@ -9,6 +9,23 @@ import { worlds } from '../src/content/authored/worlds';
 
 export const SAVE_KEY = 'compsciquest:save:v1';
 export const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
+export const AUTO_CURSOR_KEY = 'compsciquest:slot:v1:auto:cursor';
+
+export type SlotBank = 'manual' | 'auto';
+
+// Slot keys come from storage-schema.md §2. Keep them here so browser specs
+// do not repeat string construction or selector bookkeeping.
+export function slotKey(bank: SlotBank, slot: number): string {
+  return `compsciquest:slot:v1:${bank}:${slot}`;
+}
+
+export function slotRow(page: Page, bank: SlotBank, slot: number): Locator {
+  const label = bank === 'manual' ? 'Manual' : 'Auto';
+  return page
+    .locator('.slots-row')
+    .filter({ hasText: `${label} slot ${slot}:` })
+    .first();
+}
 
 export const SAVED_AT = '2026-11-24T12:06:00.000Z';
 
@@ -74,6 +91,7 @@ export const START_POSITION = {
 };
 
 export const START_ROOM_TITLE = authoredStartRoom.title;
+export const START_AREA_NAME = authoredArea.name;
 
 // A second real room id from the authored start room's exits keeps the
 // multi-room fixture valid without pinning any generated content ID.

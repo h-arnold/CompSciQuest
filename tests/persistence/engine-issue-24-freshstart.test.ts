@@ -6,7 +6,7 @@
 // with a non-playing status, so the fresh turn-0 write is observable.
 import { describe, expect, it } from 'vitest';
 import type { Game } from '../../src/application/Game';
-import type { SaveDto } from '../../src/application/SaveDto';
+import type { LoadResult, SaveDto } from '../../src/application/SaveDto';
 import type { SaveManager } from '../../src/application/SaveManager';
 import type { GameState, GameStateDto } from '../../src/core/GameState';
 import type { SessionStatus } from '../../src/core/SessionStatus';
@@ -27,6 +27,11 @@ import {
   phaseFakes,
   type TurnGameDependencies,
 } from '../fixtures/turn';
+import {
+  noOpSlotStubs,
+  type SlotBank,
+  type SlotSummary,
+} from '../fixtures/slots';
 
 const START_ROOM_ID = 'room-stub-start';
 
@@ -69,6 +74,18 @@ class RecordingSaveManager implements SaveManager {
 
   restore(dto: SaveDto): ReturnType<SaveManager['restore']> {
     return this.inner.restore(dto);
+  }
+
+  saveSlot(bank: SlotBank, slot: number, state: GameStateDto): void {
+    noOpSlotStubs.saveSlot(bank, slot, state);
+  }
+
+  loadSlot(bank: SlotBank, slot: number): LoadResult {
+    return noOpSlotStubs.loadSlot(bank, slot);
+  }
+
+  slotSummaries(): readonly SlotSummary[] {
+    return noOpSlotStubs.slotSummaries();
   }
 }
 
