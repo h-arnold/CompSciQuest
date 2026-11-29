@@ -13,18 +13,18 @@ puzzles:
     dependsOn: []
     authoring:
       pillar: >-
-        P-b, P-c — the five types are physical bins; one correct filing opens the next floor.
+        P-b, P-c. The five types are physical bins. One correct filing opens the next floor.
       task: >-
-        You take the sixth sample, marked with a decimal value, and file it in the bin whose characteristic fits. The bins already hold a Boolean condition, a single letter, a whole number, a temperature and an email; the whole-number bin keeps age 15, while the temperature bin's own label carries a decimal point. That label is your cue. (authoring) The five type labels and their examples are the spec's own list (§1.2.1); its `real` example is a temperature of 36.4.
+        You take the sixth sample. It shows a decimal value. File it in the bin whose characteristic fits. The bins hold a Boolean condition, one letter, a whole number, a temperature and an email. The bin for whole numbers keeps age 15. The temperature bin carries a decimal point. That label is your cue. The five labels and their examples come from section 1.2.1. Its `real` example is a temperature of 36.4.
       producedBy: >-
-        `PUT the sample on the matching bin` sets `types-sorted`; owner: the type bins fixture in `room-binary-hall` (topic file §3.1). `put` is a canonical verb (application-and-ui §5.1).
+        `PUT the sample on the matching bin` sets `types-sorted`. The owner is the type bins fixture in `room-binary-hall` (topic file §3.1). `put` is a canonical verb (application-and-ui §5.1).
       clues:
         - >-
-          `room-binary-hall` description: "Five type bins: "if Valid = True", letter "A", age 15, temperature 36.4, email "computer.science@wjec.co.uk"; a sixth unlabelled decimal sample has no bin name." The five labels are the specification's own examples of Boolean, character, integer, real and string (§1.2.1), and "temperature 36.4" is its `real` example.
+          `room-binary-hall` description, counted clue. Five type bins stand in a row. Their labels read "if Valid = True", letter "A", age 15, temperature 36.4 and email "computer.science@wjec.co.uk". A sixth sample has no bin name. It shows 36.4. The five labels are the specification's own examples (§1.2.1). Temperature 36.4 is its `real` example.
         - >-
-          `room-binary-hall` type bins fixture (editor correction 2026-11-24, topic file §3.1; real source): the sixth item is an unlabelled sample bearing a decimal value; it belongs to one of the five types, and its characteristic points to the `real` bin beside the temperature 36.4.
+          `room-binary-hall` type bins fixture, counted clue (editor correction of 24 November 2026, topic file §3.1). The sixth item is an unlabelled sample with a decimal value. It belongs to one of the five types. Its characteristic points to the `real` bin beside the temperature 36.4.
         - >-
-          `hint-data-types` level 2 (real source): a Boolean holds a True/False condition, a character is a single number, letter or symbol, an integer is a whole number, a real is a number with a decimal point, and a string is a run of characters. The foreman's `topic-foreman-lift` response gives the same five labels in brief ("Boolean for a switch state, character for one letter, integer for a whole number, real for a decimal, string for a run of characters"), so the definitions are placed, not assumed.
+          `hint-data-types` level 2, counted clue. It reads "Boolean holds a True or False condition. Character holds one number, letter or symbol. Integer holds a whole number. Real holds a number with a decimal point. String holds a run of characters. Each bin carries one of these labels. Compare the sample's own characteristic with them. Make the choice yourself." The foreman's `topic-foreman-lift` response gives the same five labels briefly. The definitions are placed in the world.
 
   - id: puzzle-set-the-switches
     requirements: [{ kind: flag-set, flag: switches-set }]
@@ -35,20 +35,20 @@ puzzles:
     dependsOn: []
     authoring:
       pillar: >-
-        P-b, P-c — each switch is a bit, and setting the line opens the north arch.
+        P-b, P-c. Each switch is a bit. Setting the line opens the north arch.
       task: >-
-        You read the denary value on the gauge and set the belt to its binary pattern so the hall's north arch opens. The stair above the belt stays shut under a push; the arch responds to the converted value held by the switches. (authoring) This exercises the spec verb "convert between denary, binary and hexadecimal" (L534–536) with the spec's own worked value (L598). The converted pattern is the key you work out, so no clue prints it.
+        You read the denary value on the gauge. You set the belt to its binary pattern. The hall's north arch opens. The stair above the belt stays shut under a push. The arch responds to the converted value held by the switches. This exercises the spec verb "convert between denary, binary and hexadecimal" (L534 to L536). It uses the spec's own worked value (L598). The converted pattern is yours to work out, so no clue prints it.
       producedBy: >-
-        `USE the switch gauge on the belt of tiny black switches` sets `switches-set`; the action wording comes from `item-switch-gauge` useNotes, where the same action also sets `switch-cooled`. The editor's re-brief adds the denary 37 marking (topic file §3.1). Flag names stay as recorded.
+        `USE the switch gauge on the belt of tiny black switches` sets `switches-set`. The action wording comes from `item-switch-gauge` useNotes. The same action also sets `switch-cooled`. The editor's brief update adds the denary 37 marking (topic file §3.1). Flag names stay as recorded.
       clues:
         - >-
-          `item-switch-gauge` description (editor re-brief recorded in topic file §3.1; real source): its stamped line reads "SET EVERY SWITCH, THEN TAKE THE NORTH STAIR", a small dial marked COOL is stuck at red, and a stamped tab asks "denary 37 — what binary pattern?" The tab offers a denary value for you to convert into the switch pattern.
+          `item-switch-gauge` description, counted clue (editor brief update recorded in topic file §3.1). The description reads as follows. A brass gauge on a leather strap. Its needle rests against a stamped line reading SET EVERY SWITCH, THEN TAKE THE NORTH STAIR. A small dial marked COOL is stuck at red. A stamped tab reads "denary 37, what binary pattern?" The tab offers a denary value to convert into the switch pattern.
         - >-
-          `room-switch-floor` description: "Each switch is a transistor — a tiny switch that decides whether a line carries a one or a zero." The belt stores binary digits, so the denary marking must be converted before the switches can be set.
+          `room-switch-floor` description, counted clue. The belt uses transistors instead. Each is a tiny switch. It decides whether a line carries a one or a zero. The belt stores binary digits. The denary marking must be converted before the switches can be set.
         - >-
-          `hint-number-systems` level 2 (real source): "Write a place-value row under the digits: powers of two for binary ... work from the right and fill one group at a time." That place-value method builds the switch pattern, and no result is printed. The divide-by-2 / record-the-remainder / reverse-the-order wording attributed to `topic-foreman-switches` / `node-foreman-switch-lesson` is a candidate placement: neither card carries it, `node-foreman-switch-lesson` is reserved and never entered, and it is not counted toward the two-clue gate. The only card text with that divide-by-2 procedure is `quiz-number-systems` q-dr-08's explanation, which prints 100101 and opens after this gate, so it is not used here.
+          `hint-number-systems` level 2, counted clue. It reads "Under the digits, write each column's place value. Binary columns grow in powers of two. Hexadecimal columns grow in powers of sixteen. On the nibble card the squares sit in groups of four. Work from the right. Fill one group at a time. A hexadecimal digit takes exactly one group of four beads." That place value method builds the switch pattern. No result is printed. The divide and remainder procedure attributed to `topic-foreman-switches` and `node-foreman-switch-lesson` is a candidate only. Neither card carries it. The node is reserved and never entered. It is not counted toward the gate that needs two clues. The only card text with that procedure is the explanation for `q-dr-08` in `quiz-number-systems`. That quiz opens after this gate, so it is not used here.
         - >-
-          `room-binary-hall` description and painted route diagram: "A painted route diagram names each gate: north switches-set, east hex-read, south characters-matched, up picture-built, in sound-sampled, out stacks-sorted. The arches repeat: switches, nibbles, tiles, image, sound, stacks." The north pair is the one for this gate.
+          `room-binary-hall` description and painted route diagram, counted clue. A painted route diagram shows six arches, one for each way out. Each arch carries a painted name. The names are switches, nibbles, tiles, image, sound and stacks. The north arch is the one for this gate.
 
   - id: puzzle-add-with-carries
     requirements: [{ kind: flag-set, flag: carries-added }]
@@ -59,18 +59,18 @@ puzzles:
     dependsOn: [puzzle-set-the-switches]
     authoring:
       pillar: >-
-        P-b, P-c — binary addition is a track with moving parts, and doing it accurately moves you on.
+        P-b, P-c. Binary addition is a track with moving parts. Accurate work moves you on.
       task: >-
-        With the north arch open, you work the carry track so the rightmost column adds correctly. The painted rule reads 1 + 1 = 0 with a carry of 1, so the chained token has a second column to visit.
+        The north arch is open. You work the carry track. The rightmost column must add correctly. The painted rule reads 1 + 1 = 0 with a carry of 1. The chained token has a second column to visit.
       producedBy: >-
-        `USE the carry token on the rightmost column` sets `carries-added`; owner: the carry track fixture in `room-hex-deck` (topic file §3.1).
+        `USE the carry token on the rightmost column` sets `carries-added`. The owner is the carry track fixture in `room-hex-deck` (topic file §3.1).
       clues:
         - >-
-          `room-hex-deck` description: "A carry track reads "1 + 1 = 0, carry 1"; a token waits at the rightmost column."
+          `room-hex-deck` description, counted clue. A carry track reads "1 + 1 = 0, carry 1". A token waits at the rightmost column.
         - >-
-          `npc-nibble-clerk` dialogue `topic-clerk-carries` (real source): a carry is passed to the next column, taught as method only; §1.2.1 gives the rule 1 + 1 = 10 (0 with a carry of 1).
+          `npc-nibble-clerk` dialogue `topic-clerk-carries`, counted clue. It teaches that a carry passes to the next column, as method only. §1.2.1 gives the rule 1 + 1 = 10, written as 0 with a carry of 1.
         - >-
-          `item-hex-nibble-card` description: "A hollow at the top fits the carry token" — the token has a named resting place on the card.
+          `item-hex-nibble-card` description, counted clue. A hollow at the top fits the carry token. The token has a named resting place on the card.
 
   - id: puzzle-shift-the-row
     requirements: [{ kind: flag-set, flag: row-shifted }]
@@ -81,16 +81,16 @@ puzzles:
     dependsOn: [puzzle-add-with-carries]
     authoring:
       pillar: >-
-        P-b, P-c — an arithmetic shift is a physical row you move, and explaining its effect is the gate.
+        P-b, P-c. An arithmetic shift is a physical row you move. Explaining its effect is the gate.
       task: >-
-        You work the shift gutter in the direction the arrow notches indicate and name the effect of the shift. The lever moves the row, while the card beside it sets out what a left shift and a right shift do; the effect is yours to report. (authoring) The effect is qualitative only: §1.2.1 has no worked shift or overflow numbers, so no numeric result is asserted.
+        You work the shift gutter. The arrow notches give the direction. You name the effect of the shift. The lever moves the row. The card beside it sets out what a left shift and a right shift do. The effect is yours to report. The effect is qualitative only. §1.2.1 has no worked shift or overflow numbers, so no numeric result is asserted.
       producedBy: >-
-        `USE the shift lever on the row` sets `row-shifted`; owner: the shift gutter fixture in `room-hex-deck` (topic file §3.1). That fixture carries the brief's spec-check flag: teach the effect, assert no number.
+        `USE the shift lever on the row` sets `row-shifted`. The owner is the shift gutter fixture in `room-hex-deck` (topic file §3.1). That fixture carries the brief's spec check flag. Teach the effect and assert no number.
       clues:
         - >-
-          `room-hex-deck` description: "Arrow notches and a lever line the shift gutter; its rule card reads: left shift multiplies by a multiple of 2, right shift divides by a multiple of 2; a bit past the end is overflow."
+          `room-hex-deck` description, counted clue. Arrow notches and a lever line the shift gutter. Its rule card gives the rule. A left shift multiplies by a multiple of 2. A right shift divides by a multiple of 2. A bit past the end is overflow.
         - >-
-          `npc-nibble-clerk` dialogue `topic-clerk-shifts` (real): "An arithmetic shift moves the row the way the notch points"; he asks you to decide what overflow and underflow do, and states no multiply/divide rule. The multiplication and division wording is on the room's shift-gutter rule card quoted in the first clue, so the clerk line is not its source and adds no worked result.
+          `npc-nibble-clerk` dialogue `topic-clerk-shifts`, counted clue. It reads "An arithmetic shift moves the row the way the notch points." He asks you to decide what overflow and underflow do. He states no multiplication or division rule. That wording is on the room's rule card, quoted above. The clerk line is not its source. No worked result is added.
 
   - id: puzzle-read-nibbles
     requirements: [{ kind: flag-set, flag: hex-read }]
@@ -101,20 +101,20 @@ puzzles:
     dependsOn: [puzzle-set-the-switches]
     authoring:
       pillar: >-
-        P-b, P-c — hexadecimal is a case of groups of four, and reading it opens the east door.
+        P-b, P-c. Hexadecimal is a case of groups of four. Reading it opens the east door.
       task: >-
-        You read the nibble card's groups of four so the east door opens. The card keeps its squares in fours, one group per line, so a long string of digits has a natural place to stop.
+        You read the nibble card's groups of four. The east door opens. The card keeps its squares in fours, one group per line. A long string of digits has a natural place to stop.
       producedBy: >-
-        `USE the nibble card on the nibble groups` sets `hex-read`; owner: `item-hex-nibble-card` useNotes and the nibble groups in `room-hex-deck` (accepted `rooms.md`; topic file §3.1).
+        `USE the nibble card on the nibble groups` sets `hex-read`. The owner is `item-hex-nibble-card` useNotes and the nibble groups in `room-hex-deck` (accepted `rooms.yaml`, topic file §3.1).
       clues:
         - >-
-          `item-hex-nibble-card` description: "A card divided into nibble groups of four squares, one group per line. Its back is stamped READ THE NIBBLES BEFORE THE EAST DOOR OPENS."
+          `item-hex-nibble-card` description, counted clue. A card divided into nibble groups of four squares, one group per line. Its back is stamped READ THE NIBBLES BEFORE THE EAST DOOR OPENS.
         - >-
-          `room-hex-deck` description: "A carry track reads "1 + 1 = 0, carry 1"; a token waits at the rightmost column." The card's four-square groups are the reading frame here, and the east arch in `room-binary-hall` repeats "nibbles".
+          `room-hex-deck` description, counted clue. A carry track reads "1 + 1 = 0, carry 1". A token waits at the rightmost column. The card's groups of four squares are the reading frame here. The east arch in `room-binary-hall` repeats "nibbles".
         - >-
-          `npc-nibble-clerk` dialogue `topic-clerk-bases` (candidate placement, not in the card and not counted): the response teaches "Columns of four" and the three bases but prints no worked grouping. The worked `10100101` → `1010` (A) and `0101` (5) → `A5` example is in `quiz-number-systems` q-dr-09's explanation, which opens after this gate; the counted clues are the card's four-square groups and its stamped back.
+          `npc-nibble-clerk` dialogue `topic-clerk-bases`, candidate only. The response teaches "Columns of four" and the three bases. It prints no worked grouping. The worked example 10100101 → 1010 (A) and 0101 (5) → A5 appears in the explanation for `q-dr-09` in `quiz-number-systems`. That quiz opens after this gate. The counted clues are the card's groups of four squares and its stamped back.
         - >-
-          `room-binary-hall` painted route diagram and east arch: "east hex-read"; "The arches repeat: switches, nibbles, tiles, image, sound, stacks."
+          `room-binary-hall` description and painted route diagram, counted clue. A painted route diagram shows six arches, one for each way out. Each arch carries a painted name. The names are switches, nibbles, tiles, image, sound and stacks. The east arch carries the nibbles name.
 
   - id: puzzle-match-characters
     requirements: [{ kind: flag-set, flag: characters-matched }]
@@ -125,18 +125,18 @@ puzzles:
     dependsOn: [puzzle-read-nibbles]
     authoring:
       pillar: >-
-        P-b, P-c — a character set is a case of marks, and matching them opens the gallery.
+        P-b, P-c. A character set is a case of marks. Matching them opens the gallery.
       task: >-
-        You match the tiles in the character case so the south door opens. Each tile holds a single mark, so a whole word needs a sequence of tiles; the case shows that distinction before you stamp.
+        You match the tiles in the character case. The south door opens. Each tile holds a single mark. A whole word needs a sequence of tiles. The case shows that distinction before you stamp.
       producedBy: >-
-        `USE the ascii stamp on the tiles in the character case` sets `characters-matched`; owner: `item-ascii-stamp` useNotes and the tiles in the character case in `room-character-tiles` (accepted `rooms.md`; topic file §3.1). Verify the tiles first: using the stamp before verification triggers `hazard-glyph-corruption`.
+        `USE the ascii stamp on the tiles in the character case` sets `characters-matched`. The owner is `item-ascii-stamp` useNotes and the tiles in the character case in `room-character-tiles` (accepted `rooms.yaml`, topic file §3.1). Verify the tiles first. Using the stamp before verification triggers `hazard-glyph-corruption`.
       clues:
         - >-
-          `item-ascii-stamp` description: "A wooden stamp with a character list on its case lid: "ASCII and Unicode: standardised character sets." The case is scratched MATCH THE TILES, THEN GO SOUTH."
+          `item-ascii-stamp` description, counted clue. A wooden stamp carries a character list on its case lid. It reads "ASCII and Unicode, standardised character sets." The case is scratched MATCH THE TILES, THEN GO SOUTH.
         - >-
-          `room-character-tiles` description: "A character case lies open, each tile holding a single mark."
+          `room-character-tiles` description, counted clue. A character case lies open, each tile holding a single mark.
         - >-
-          `npc-the-typesetter` dialogue `topic-setter-ascii` (real source): one symbol versus a word — character versus string — the fully spec-backed distinction (§1.2.1).
+          `npc-the-typesetter` dialogue `topic-setter-ascii`, counted clue. It gives the distinction between a character and a string. That distinction is fully supported under §1.2.1.
 
   - id: puzzle-build-mosaic
     requirements: [{ kind: flag-set, flag: picture-built }]
@@ -147,18 +147,18 @@ puzzles:
     dependsOn: [puzzle-match-characters]
     authoring:
       pillar: >-
-        P-b, P-c — stored pixels become a buildable image, and building it opens the choir.
+        P-b, P-c. Stored pixels become a buildable image. Building it opens the choir.
       task: >-
-        You build the image from its stored squares so the up stair opens. The room's label measures colour depth in bits per channel: 8 bits for each of R, G and B makes 24 bits per pixel, so one square carries more than a single bit.
+        You build the image from its stored squares. The up stair opens. The room's label defines colour depth in bits per channel. The worked example uses 8 bits for each of R, G and B. That makes 24 bits per pixel. One square carries more than a single bit.
       producedBy: >-
-        `USE the pixel lens on the mosaic` sets `picture-built`; owner: `item-pixel-lens` useNotes and the mosaic in `room-picture-mosaic` (accepted `rooms.md`; topic file §3.1).
+        `USE the pixel lens on the mosaic` sets `picture-built`. The owner is `item-pixel-lens` useNotes and the mosaic in `room-picture-mosaic` (accepted `rooms.yaml`, topic file §3.1).
       clues:
         - >-
-          `item-pixel-lens` description: "A glass lens in a cork holder, ground with a fine square grid. Through it, the mosaic squares turn into a tidy row of numbers. Its cap reads BUILD THE IMAGE, THEN CLIMB."
+          `item-pixel-lens` description, counted clue. A glass lens in a cork holder, ground with a fine square grid. Its cap reads BUILD THE IMAGE, THEN CLIMB. Through it, the mosaic squares turn into a tidy row of numbers.
         - >-
-          `room-picture-mosaic` description: "A vector sheet in the drafting corner shows curves scaling cleanly; a pixel grid squares off, and a mosaic ruler marks width and height. A label states: bit depth is the number of bits used for the colour of each pixel; colour depth is measured in bits per channel, or bpc."
+          `room-picture-mosaic` description, counted clue. A vector sheet in the drafting corner shows curves scaling cleanly. A pixel grid squares off nearby, and a mosaic ruler marks width and height. A label gives two definitions. Bit depth is the number of bits used for the colour of each pixel. Colour depth is measured in bits per channel, or bpc.
         - >-
-          `quiz-graphics-representation` q-dr-19 explanation (real quiz key; it opens later than this gate): the worked image is 1920 × 1080 at 24 bits per pixel, giving 2,073,600 pixels and 49,766,400 bits, with 6,220,800 bytes after dividing by eight. `npc-mosaic-critic` dialogue `topic-critic-storage` is a candidate placement, not in the card and not counted: it gives the method ("price the grid by its depth, then account for the missing squares") but no worked figures. The counted gate clues are the lens description and the room's bit-depth label.
+          `quiz-graphics-representation` q-dr-19 explanation, real quiz key and later than this gate. The worked image is 1920 × 1080 at 24 bits per pixel. It gives 2,073,600 pixels and 49,766,400 bits. Dividing by eight gives 6,220,800 bytes. `npc-mosaic-critic` dialogue `topic-critic-storage` is a candidate only. It gives the method. It reads "Price the grid by its depth. Then account for the missing squares." It gives no worked figures. The counted gate clues are the lens description and the room's label about bit depth.
 
   - id: puzzle-tune-sampling
     requirements: [{ kind: flag-set, flag: sound-sampled }]
@@ -169,18 +169,18 @@ puzzles:
     dependsOn: [puzzle-build-mosaic]
     authoring:
       pillar: >-
-        P-b, P-c — sound becomes timed measurements, and sampling one opens the stacks.
+        P-b, P-c. Sound becomes timed measurements. Sampling one opens the stacks.
       task: >-
-        You patch the blank dial and sample the sound so the in arch opens. The choir sings in evenly spaced bursts; one dial counts samples per second and another counts bits per sample, so each measurement takes its place in a timed series.
+        You patch the blank dial and sample the sound. The in arch opens. The choir sings in evenly spaced bursts. One dial counts samples per second. Another counts bits per sample. Each measurement takes its place in a timed series.
       producedBy: >-
-        `USE the sample fork on the bit-rate desk` sets `sound-sampled`; owner: `item-sample-fork` useNotes (verbatim).
+        `USE the sample fork on the bit-rate desk` sets `sound-sampled`. The owner is `item-sample-fork` useNotes (verbatim).
       clues:
         - >-
-          `item-sample-fork` description: "A tuning fork with two patch prongs and a paper tag: SAMPLE A SOUND, THEN GO IN. Its handle lists "samples per second, bits per sample, channels" in faded ink."
+          `item-sample-fork` description, counted clue. A tuning fork with two patch prongs and a paper tag reading SAMPLE A SOUND, THEN GO IN. Its handle lists "samples per second, bits per sample, channels" in faded ink.
         - >-
-          `room-sound-choir` description: "A choir of glass pipes sings in flat, evenly spaced bursts. At the bit-rate desk, one dial is marked "samples per second", another "bits per sample"; a third dial is blank, waiting for a patch lead. A card defines a sample as one measurement at a point in time, and lists channels, sample rate, bit depth and bit rate."
+          `room-sound-choir` description, counted clue. A choir of glass pipes sings in flat, evenly spaced bursts. At the bit rate desk, one dial is marked "samples per second". Another reads "bits per sample". A third dial is blank, waiting for a patch lead. A card defines a sample as one measurement at a point in time. It also lists channels and sample rate. Bit depth and bit rate appear too.
         - >-
-          `quiz-sound-representation` q-dr-23 explanation (real quiz key; it opens later than this gate): storage is sample rate × bit depth × channels × duration, here 44,100 samples per second × 16 bits × 2 channels × 180 seconds, and the key prints no final bit total. `npc-choirmaster` dialogue `topic-conductor-storage` is a candidate placement, not in the card and not counted: it states the method but carries no worked figures. The counted gate clues are the fork's tag and the desk card in the room description.
+          `quiz-sound-representation` q-dr-23 explanation, real quiz key and later than this gate. Storage is sample rate × bit depth × channels × duration. Here that is 44,100 samples per second × 16 bits × 2 channels × 180 seconds. The key prints no final bit total. `npc-choirmaster` dialogue `topic-conductor-storage` is a candidate only. It states the method and carries no worked figures. The counted gate clues are the fork's tag and the desk card in the room description.
 
   - id: puzzle-stack-the-bytes
     requirements: [{ kind: flag-set, flag: stacks-sorted }]
@@ -191,18 +191,18 @@ puzzles:
     dependsOn: [puzzle-tune-sampling]
     authoring:
       pillar: >-
-        P-b, P-c — capacity is a chain of shelves, and sorting it opens the press.
+        P-b, P-c. Capacity is a chain of shelves. Sorting it opens the press.
       task: >-
-        You sort the crates onto the unit ladder so the out arch opens. The joints from byte upward are marked ×1024, and the brass plate gives the first step: one kilobyte holds 1,024 bytes.
+        You sort the crates onto the unit ladder. The out arch opens. The joints from byte upward are marked ×1024. The brass plate gives the first step. One kilobyte holds 1,024 bytes.
       producedBy: >-
-        `USE the sample fork on the unit ladder` sets `stacks-sorted`; owner: `item-sample-fork` useNotes in the accepted `rooms.md`. Flag names stay as recorded.
+        `USE the sample fork on the unit ladder` sets `stacks-sorted`. The owner is `item-sample-fork` useNotes in the accepted `rooms.yaml`. Flag names stay as recorded.
       clues:
         - >-
-          `room-storage-stacks` description: "A unit ladder rises in eight rungs: bit, nibble, byte, KB, MB, GB, TB, PB; from byte upward, each joint is marked ×1024."
+          `room-storage-stacks` description, counted clue. A unit ladder rises in eight rungs. They run from bit to nibble to byte, then KB, MB, GB, TB and PB. From byte upward, each joint is marked ×1024.
         - >-
-          `room-storage-stacks` description: "The labels flake at the corners, and the air is dry and dusty. A brass plate states that one kilobyte holds 1,024 bytes." The plate gives the exact figure among the flaking labels.
+          `room-storage-stacks` description, counted clue. The labels flake at the corners, and the air is dry and dusty. A brass plate states that one kilobyte holds 1,024 bytes. The plate gives the exact figure among the flaking labels.
         - >-
-          `npc-stack-keeper` dialogue `topic-keeper-units` (real source): "Count twice, stack once" and the rung chain "bit, nibble, byte, then KB, MB, GB, TB, PB"; from byte upward every joint is ×1024, and the brass plate says one kilobyte holds 1,024 bytes. The 4-bits/8-bits wording is not his: it is in `hint-storage-capacity` level 2 ("A nibble is four bits and a byte is eight bits").
+          `npc-stack-keeper` dialogue `topic-keeper-units`, counted clue. It reads "Count twice, stack once. Bit, nibble, byte, KB, MB, GB, TB, PB. Each rung is a little dustier than the last. From byte upward every joint is ×1024. The brass plate says one kilobyte holds 1,024 bytes. I seal the shelves because the labels are flaking." The four bits and eight bits wording is in `hint-storage-capacity` level 2. It reads "A nibble is four bits. A byte is eight bits." It is not in the keeper's line.
 
   - id: puzzle-pack-the-archive
     requirements: [{ kind: flag-set, flag: archive-packed }]
@@ -213,18 +213,18 @@ puzzles:
     dependsOn: [puzzle-stack-the-bytes]
     authoring:
       pillar: >-
-        P-b, P-c, P-d — the press is a physical trade-off, delivered with a straight-faced sales pitch.
+        P-b, P-c, P-d. The press sets one physical choice against another. A deadpan sales pitch sells it.
       task: >-
-        You pack the archive with the die so the press finishes the zone. Two trays come back different: one exactly as it went in, the other smaller and softer. The ratio window shows what each setting did, so size alone tells only part of the story.
+        You pack the archive with the die. The press finishes the zone. Two trays come back different. One returns exactly as it went in. The other is smaller and softer. The ratio window shows what each setting did. Size alone tells only part of the story.
       producedBy: >-
-        `USE the compression die` sets `archive-packed`; owner: `item-compression-die` useNotes (verbatim).
+        `USE the compression die` sets `archive-packed`. The owner is `item-compression-die` useNotes (verbatim).
       clues:
         - >-
-          `item-compression-die` description: "A steel die with two settings cut into its rim, LOSSLESS and LOSSY. A small window shows an original column beside a compressed one."
+          `item-compression-die` description, counted clue. A steel die with two settings cut into its rim, LOSSLESS and LOSSY. A small window shows an original column beside a compressed one.
         - >-
-          `room-compression-press` description: "Two trays feed a press with a glass ratio window: one column reads "original", the other "compressed". A sample tray slides out with the file exactly as it went in; a second returns smaller and a little blurred. A lever is labelled lossless at one end and lossy at the other."
+          `room-compression-press` description, counted clue. Two trays feed a press with a glass ratio window. One column reads "original". The other reads "compressed". A sample tray slides out with the file exactly as it went in. A second returns smaller and a little blurred. A lever is labelled lossless at one end and lossy at the other.
         - >-
-          `quiz-data-compression` q-dr-31 and q-dr-32 explanations (real quiz keys; they open after this gate): the worked ratio is 1000 ÷ 200 = 10:2, and 2000 KB at 10:2 gives 400 KB. The press operator's `topic-operator-ratio` line is a candidate placement, not in the card and not counted: it gives the rule but no worked numbers. The counted gate clues are the die's rim and the two sample trays in the room description.
+          `quiz-data-compression` q-dr-31 and q-dr-32 explanations, real quiz keys and later than this gate. The worked ratio is 1000 ÷ 200, written 10:2. A 2000 KB file at 10:2 gives 400 KB. The press operator's `topic-operator-ratio` line is a candidate only. It gives the rule but no worked numbers. It reads "The ratio is the original divided by the compressed." The counted gate clues are the die's rim and the two sample trays in the room description.
 
   - id: puzzle-check-the-overflow-register
     requirements: [{ kind: flag-set, flag: overflow-checked }]
@@ -235,20 +235,20 @@ puzzles:
     dependsOn: [puzzle-add-with-carries]
     authoring:
       pillar: >-
-        P-b, P-c — a spare bit is a physical object in a tray, and accounting for it is the gate.
+        P-b, P-c. A spare bit is a physical object in a tray. Accounting for it is the gate.
       task: >-
-        You show the foreman the gauge when a carry runs off the register so the spare bits are accounted for. The deck's lamp drips 1s into the tray below it; each one has a place there instead of disappearing.
+        You show the foreman the gauge when a carry runs off the register. The spare bits are accounted for. The deck's lamp drips 1s into the tray below it. Each one has a place there instead of disappearing.
       producedBy: >-
-        `SHOW the switch gauge to npc-the-foreman after the carry runs off the register` sets `overflow-checked`; owner: `item-switch-gauge` useNotes (verbatim).
+        `SHOW the switch gauge to npc-the-foreman after the carry runs off the register` sets `overflow-checked`. The owner is `item-switch-gauge` useNotes (verbatim).
       clues:
         - >-
-          `room-hex-deck` description: "A stuck carry lamp drips 1s into an OVERFLOW tray."
+          `room-hex-deck` description, counted clue. A stuck carry lamp drips 1s into an OVERFLOW tray.
         - >-
-          `item-overflow-tray` description (real): "A shallow tin overflow tray beneath the carry lamp, scratched OVERFLOW along its rim. A few bright 1s have collected in its bottom." The foreman's response to SHOWing the gauge (`topic-foreman-show-gauge`, always active) is a real producer but only logs the gauge ("I'll log it against the register, needle and all"); it does not ask about a carry running off the end and does not explain overflow, so it is not counted as an explanation clue.
+          `item-overflow-tray` description, counted clue. A shallow tin overflow tray beneath the carry lamp, scratched OVERFLOW along its rim. A few bright 1s have collected in its bottom. The foreman's response when you SHOW the gauge (`topic-foreman-show-gauge`, always active) is the real producer. It reads "I'll log it against the register, needle and all." It asks nothing about a carry running off the end. It explains no overflow, so it is not counted as an explanation clue.
         - >-
-          `hint-number-systems` level 4 (real source): "A bit pushed past the last column drops into the tray scratched OVERFLOW under the carry lamp instead of vanishing." That names the tray and the spare bit, with no numeric result.
+          `hint-number-systems` level 4, counted clue. It reads "A bit pushed past the last column does not vanish. It drops into the tray scratched OVERFLOW under the carry lamp." That names the tray and the spare bit, with no numeric result.
         - >-
-          `item-switch-gauge` useNotes (authoring producer record, not a player-discoverable clue): "SHOW the switch gauge to the foreman after a carry runs off the register sets `overflow-checked`" — the condition and the target are both named (§1.2.1 asks only for the concept of overflow and underflow; no worked number is asserted).
+          `item-switch-gauge` useNotes, producer record and not a clue a player can discover. It reads "SHOW the switch gauge to the foreman after a carry runs off the register sets `overflow-checked`." The condition and the target are both named. §1.2.1 asks only for the concept of overflow and underflow. No worked number is asserted.
 
   - id: puzzle-weigh-the-pixels
     requirements: [{ kind: flag-set, flag: pixels-weighed }]
@@ -259,20 +259,20 @@ puzzles:
     dependsOn: [puzzle-build-mosaic]
     authoring:
       pillar: >-
-        P-b, P-c — stored squares can be compared against a nibble card, and the comparison is the gate.
+        P-b, P-c. Stored squares can be compared with a nibble card. The comparison is the gate.
       task: >-
-        You weigh the mosaic's stored squares against the nibble card's groups of four. The lens turns each square into a row of numbers; bit depth and the number of channels decide how many bits that row holds.
+        You weigh the mosaic's stored squares against the nibble card's groups of four. The lens turns each square into a row of numbers. Bit depth and the number of channels decide how many bits that row holds.
       producedBy: >-
-        `USE the pixel lens on the nibble card` sets `pixels-weighed`; owner: `item-pixel-lens` and `item-hex-nibble-card` useNotes (verbatim, same action in both).
+        `USE the pixel lens on the nibble card` sets `pixels-weighed`. The owner is `item-pixel-lens` and `item-hex-nibble-card` useNotes. Both record the same action (verbatim).
       siblingCheck: >-
-        No prose mentions the sibling leaf `puzzle-scale-the-badge`; either may be solved first (N7).
+        No prose mentions the sibling leaf `puzzle-scale-the-badge`. Either leaf may be solved first (N7).
       clues:
         - >-
-          `item-pixel-lens` description: "Through it, the mosaic squares turn into a tidy row of numbers."
+          `item-pixel-lens` description, counted clue. Through it, the mosaic squares turn into a tidy row of numbers.
         - >-
-          `item-hex-nibble-card` description: "A card divided into nibble groups of four squares, one group per line" — a row of stored groups to compare with.
+          `item-hex-nibble-card` description, counted clue. A card divided into nibble groups of four squares, one group per line. That gives a row of stored groups to compare with.
         - >-
-          `room-picture-mosaic` description: "bit depth is the number of bits used for the colour of each pixel; colour depth is measured in bits per channel, or bpc."
+          `room-picture-mosaic` description, counted clue. Bit depth is the number of bits used for the colour of each pixel. Colour depth is measured in bits per channel, or bpc.
 
   - id: puzzle-scale-the-badge
     requirements: [{ kind: flag-set, flag: badge-scaled }]
@@ -283,20 +283,20 @@ puzzles:
     dependsOn: [puzzle-build-mosaic]
     authoring:
       pillar: >-
-        P-b, P-c — vector curves are a material you can scale, and the clean edge is the gate.
+        P-b, P-c. Vector curves are a material you can scale. The clean edge is the gate.
       task: >-
-        You show the foreman the lens at the drafting corner and scale the smooth badge without losing its clean edge. The curves there redraw cleanly at any size; beside them, the pixel grid shows its squares.
+        You show the foreman the lens at the drafting corner. You scale the smooth badge without losing its clean edge. The curves there redraw cleanly at any size. Beside them, the pixel grid shows its squares.
       producedBy: >-
-        `SHOW the pixel lens to npc-the-foreman` sets `badge-scaled`; owner: `item-pixel-lens` useNotes (verbatim).
+        `SHOW the pixel lens to npc-the-foreman` sets `badge-scaled`. The owner is `item-pixel-lens` useNotes (verbatim).
       siblingCheck: >-
-        No prose mentions the sibling leaf `puzzle-weigh-the-pixels`; either may be solved first (N7).
+        No prose mentions the sibling leaf `puzzle-weigh-the-pixels`. Either leaf may be solved first (N7).
       clues:
         - >-
-          `room-picture-mosaic` description: "A vector sheet in the drafting corner shows curves scaling cleanly; a pixel grid squares off, and a mosaic ruler marks width and height."
+          `room-picture-mosaic` description, counted clue. A vector sheet in the drafting corner shows curves scaling cleanly. A pixel grid squares off nearby, and a mosaic ruler marks width and height.
         - >-
-          `npc-mosaic-critic` dialogue `topic-critic-vectors` (real): "A vector image comes from maths and scales cleanly; a raster image is a grid of stored pixels that squares off when stretched." The response does not name logos or icons, so that clause is dropped rather than attributed to him.
+          `npc-mosaic-critic` dialogue `topic-critic-vectors`, counted clue. It reads "A vector image comes from maths. It scales cleanly. A raster image is a grid of stored pixels. It squares off when stretched." He names no logos or icons, so no such clause is attributed to him.
         - >-
-          `npc-the-foreman`'s response to SHOWing the lens (`topic-foreman-show-lens`, always active): he wants to see the lens before signing off a scaled badge.
+          `npc-the-foreman`'s response when you SHOW the lens (`topic-foreman-show-lens`, always active), counted clue. He wants the lens before filing the badge measurements.
 
   - id: puzzle-make-room-for-the-welsh-letter
     requirements: [{ kind: flag-set, flag: unicode-tile-cut }]
@@ -307,18 +307,18 @@ puzzles:
     dependsOn: [puzzle-match-characters]
     authoring:
       pillar: >-
-        P-b, P-c — a standardised set is a case with room for every mark; the Welsh touch is unobtrusive (topic file §8).
+        P-b, P-c. A standardised set is a case with room for every mark. The Welsh touch stays unobtrusive (topic file §8).
       task: >-
-        You ask the typesetter to cut a tile for the spare mark so it has a place too. The drawer keeps ŵ with the label "a different character", and the typesetter makes room for every mark.
+        You ask the typesetter to cut a tile for the spare mark. It gets a place too. The drawer keeps ŵ with the label "a different character". The typesetter makes room for every mark.
       producedBy: >-
-        `topic-setter-unicode` on `npc-the-typesetter` sets `unicode-tile-cut`; owner: NPC card, `topic-setter-unicode` (brief; no new conversation topic is introduced).
+        `topic-setter-unicode` on `npc-the-typesetter` sets `unicode-tile-cut`. The owner is the NPC card, `topic-setter-unicode`. No new conversation topic is introduced.
       specCheck: >-
-        Do not state which characters ASCII covers and which Unicode covers; the ŵ is only "a different character" and no coverage claim is made.
+        Do not state which characters ASCII covers and which Unicode covers. The ŵ is only "a different character". No coverage claim is made.
       clues:
         - >-
-          `room-character-tiles` description: "A spare drawer holds a tile bearing ŵ, labelled "a different character"."
+          `room-character-tiles` description, counted clue. A spare drawer holds a tile bearing ŵ, labelled "a different character".
         - >-
-          `npc-the-typesetter` dialogue `topic-setter-unicode` (real source): "Every mark has its place" and no character is refused a tile; Unicode is named as a standardised character set (§1.2.1).
+          `npc-the-typesetter` dialogue `topic-setter-unicode`, counted clue. It reads "Every mark has its place." No character is refused a tile. Unicode is named as a standardised character set (§1.2.1).
 
   - id: puzzle-count-the-bit-rate
     requirements: [{ kind: flag-set, flag: bit-rate-counted }]
@@ -329,18 +329,18 @@ puzzles:
     dependsOn: [puzzle-tune-sampling]
     authoring:
       pillar: >-
-        P-b, P-c — the blank dial is a missing quantity, and working it out is the gate.
+        P-b, P-c. The blank dial is a missing quantity. Working it out is the gate.
       task: >-
-        You show the foreman the fork with the blank dial worked out. The desk already gives samples per second and bits per sample; multiplying the two fills the empty dial.
+        You show the foreman the fork with the blank dial worked out. The desk already gives samples per second and bits per sample. Multiplying the two fills the empty dial.
       producedBy: >-
-        `SHOW the sample fork to npc-the-foreman` sets `bit-rate-counted`; owner: `item-sample-fork` useNotes (verbatim).
+        `SHOW the sample fork to npc-the-foreman` sets `bit-rate-counted`. The owner is `item-sample-fork` useNotes (verbatim).
       clues:
         - >-
-          `room-sound-choir` description: "At the bit-rate desk, one dial is marked "samples per second", another "bits per sample"; a third dial is blank, waiting for a patch lead."
+          `room-sound-choir` description, counted clue. At the bit rate desk, one dial is marked "samples per second". Another reads "bits per sample". A third dial is blank, waiting for a patch lead.
         - >-
-          `item-sample-fork` description: "Its handle lists "samples per second, bits per sample, channels" in faded ink."
+          `item-sample-fork` description, counted clue. Its handle lists "samples per second, bits per sample, channels" in faded ink.
         - >-
-          `hint-representation` level 2 (real source): "bit rate multiplies sample rate by bit depth." The choirmaster's `topic-conductor-samples` response defines a sample and channels only and does not state that rule, so it is not cited as the source.
+          `hint-representation` level 2, counted clue. It reads "Bit rate multiplies sample rate by bit depth." The choirmaster's `topic-conductor-samples` response defines a sample and channels only. It does not state that rule, so it is not cited as the source.
 
   - id: puzzle-label-the-capacity
     requirements: [{ kind: flag-set, flag: capacity-labelled }]
@@ -351,20 +351,20 @@ puzzles:
     dependsOn: [puzzle-stack-the-bytes]
     authoring:
       pillar: >-
-        P-b, P-c — the ladder is a base-2 chain, and relabelling it accurately is the gate.
+        P-b, P-c. The ladder climbs in base two. Relabelling it accurately is the gate.
       task: >-
-        You show the foreman the nibble card and relabel the unit ladder accurately. The ×1024 joints and the brass plate give the base-2 chain; the flaking labels have slipped towards round thousands.
+        You show the foreman the nibble card. You relabel the unit ladder accurately. The ×1024 joints and the brass plate give the base two chain. The flaking labels have slipped towards round thousands.
       producedBy: >-
-        `SHOW the nibble card to npc-the-foreman` sets `capacity-labelled`; owner: `item-hex-nibble-card` useNotes (verbatim).
+        `SHOW the nibble card to npc-the-foreman` sets `capacity-labelled`. The owner is `item-hex-nibble-card` useNotes (verbatim).
       specCheck: >-
-        Use the base-2 prose chain at §1.2.1 L566–570 only; the "Equivalent" column at L683–685 is inconsistent and is not used.
+        Use the base two prose chain at §1.2.1 L566 to L570 only. The "Equivalent" column at L683 to L685 is inconsistent. It is not used.
       clues:
         - >-
-          `room-storage-stacks` description: "A unit ladder rises in eight rungs: bit, nibble, byte, KB, MB, GB, TB, PB; from byte upward, each joint is marked ×1024. The labels flake at the corners, and the air is dry and dusty. A brass plate states that one kilobyte holds 1,024 bytes."
+          `room-storage-stacks` description, counted clue. A unit ladder rises in eight rungs. They run from bit to nibble to byte, then KB, MB, GB, TB and PB. From byte upward, each joint is marked ×1024. The labels flake at the corners, and the air is dry and dusty. A brass plate states that one kilobyte holds 1,024 bytes.
         - >-
-          `item-hex-nibble-card` description: "A card divided into nibble groups of four squares, one group per line" — the nibble as four bits, the first reliable rung above a bit.
+          `item-hex-nibble-card` description, counted clue. A card divided into nibble groups of four squares, one group per line. The nibble is four bits, the first reliable rung above a bit.
         - >-
-          `hint-storage-capacity` level 2 (real source): a nibble is four bits and a byte is eight bits; from the byte upward each joint is ×1024, and the plate states one kilobyte holds 1,024 bytes. The keeper's `topic-keeper-capacity` line is a candidate placement, not in the card and not counted: it gives the method ("read the rung you are on, then climb one joint at a time") but no figures.
+          `hint-storage-capacity` level 2, counted clue. It reads "A nibble is four bits. A byte is eight bits. From the byte upward, each joint carries a multiplier of ×1024. The plate states that one kilobyte holds 1,024 bytes." The keeper's `topic-keeper-capacity` line is a candidate only. It reads "Count twice, stack once. Read the rung you are on. Climb one joint at a time. Do not skip a rung. The shelves notice. I send the AI the figure exactly as I find it. Flaking labels and all." It gives no figures.
 
   - id: puzzle-choose-the-compression
     requirements: [{ kind: flag-set, flag: compression-chosen }]
@@ -375,17 +375,17 @@ puzzles:
     dependsOn: [puzzle-pack-the-archive]
     authoring:
       pillar: >-
-        P-b, P-c, P-d — the exact-preserving setting is a physical choice, sold in deadpan euphemisms.
+        P-b, P-c, P-d. The setting that keeps a file exact is a physical choice. A deadpan sales pitch sells it.
       task: >-
-        You choose the exact-preserving setting for the text stamp so the file comes back exactly. The die carries LOSSLESS and LOSSY on its rim; the smaller sample in the second tray has lost a little quality on the way.
+        You choose the setting that keeps the text stamp exact. The file comes back exactly. The die carries LOSSLESS and LOSSY on its rim. The smaller sample in the second tray has lost a little quality.
       producedBy: >-
-        `USE the compression die on the ascii stamp` sets `compression-chosen`; owner: `item-compression-die` and `item-ascii-stamp` useNotes (verbatim, same action in both).
+        `USE the compression die on the ascii stamp` sets `compression-chosen`. The owner is `item-compression-die` and `item-ascii-stamp` useNotes. Both record the same action (verbatim).
       clues:
         - >-
-          `item-compression-die` description: "A steel die with two settings cut into its rim, LOSSLESS and LOSSY. A small window shows an original column beside a compressed one."
+          `item-compression-die` description, counted clue. A steel die with two settings cut into its rim, LOSSLESS and LOSSY. A small window shows an original column beside a compressed one.
         - >-
-          `room-compression-press` description: "Two trays feed a press with a glass ratio window: one column reads "original", the other "compressed". A sample tray slides out with the file exactly as it went in; a second returns smaller and a little blurred."
+          `room-compression-press` description, counted clue. Two trays feed a press with a glass ratio window. One column reads "original". The other reads "compressed". A sample tray slides out with the file exactly as it went in. A second returns smaller and a little blurred.
         - >-
-          `npc-press-operator` dialogue `topic-operator-lossy` (real): "Lossless gives the file back exactly; lossy keeps less and looks a little softer." The response stops there and does not state the relative size saving or the original-form wording.
+          `npc-press-operator` dialogue `topic-operator-lossy`, counted clue. It reads "Lossless gives the file back exactly. Lossy keeps less and looks a little softer, like a photograph left in the sun." The response gives no relative size saving. It gives no wording about the original form.
         - >-
-          `quiz-data-compression` q-dr-31 and q-dr-32 explanations (real quiz keys; they open after this gate): the worked ratio is 1000 ÷ 200 = 10:2, and 2000 KB at 10:2 gives 400 KB. The press operator's `topic-operator-ratio` line is a candidate placement, not in the card and not counted: it gives the rule ("the ratio is the original divided by the compressed") but no worked numbers. The counted gate clues are the die's rim and the two sample trays in the room description.
+          `quiz-data-compression` q-dr-31 and q-dr-32 explanations, real quiz keys and later than this gate. The worked ratio is 1000 ÷ 200, written 10:2. A 2000 KB file at 10:2 gives 400 KB. The press operator's `topic-operator-ratio` line is a candidate only. It reads "The ratio is the original divided by the compressed." It gives no worked numbers. The counted gate clues are the die's rim and the two sample trays in the room description.

@@ -119,9 +119,12 @@ card must require the conversion in its task and clues.
 - **Foreman's round.** `npc-the-foreman` may appear in spoke rooms using
   `actorstate-foreman-helpful`, so teaching beats (P2) land where puzzles happen.
   Owned by the NPC card; no new exit (A1, T2, N3).
-- **Floor diagram.** A painted route diagram in `room-binary-hall` names each spoke
-  direction and the gate flag that opens it (hex → characters → picture → sound →
-  storage → compression). Pure text; an extra navigation clue (N2, N5, N6, N8).
+- **Floor diagram.** A painted route diagram in `room-binary-hall` shows six named
+  arches, one for each spoke direction. The painted names are switches (north),
+  nibbles (east), tiles (south), image (up), sound (in) and stacks (out). Authoring
+  note (flag each arch opens): switches → `switches-set`, nibbles → `hex-read`,
+  tiles → `characters-matched`, image → `picture-built`, sound → `sound-sampled`,
+  stacks → `stacks-sorted`. Pure text; an extra navigation clue (N2, N5, N6, N8).
 
 ## 4. Cast addition
 

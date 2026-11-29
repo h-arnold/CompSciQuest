@@ -202,7 +202,7 @@ actors:
 actorStates:
   - id: actorstate-ready
     stateDesc: >-
-      At ease, hands idle, turning towards you; ready to speak.
+      Hands idle, turning towards you. Ready to speak.
     specialDesc: >-
       Here and available to talk, with nowhere else to be.
     authoring:
@@ -211,7 +211,7 @@ actorStates:
 
   - id: actorstate-predecessor-glitch
     stateDesc: >-
-      Flickers mid-sentence; a word or two arrives out of order, like a page turned too fast.
+      Flickers as you watch. A word or two arrives out of order, like a page turned too fast.
     specialDesc: >-
       A torn outline of a pupil, half a step out of register, its edges shivering.
 
@@ -225,7 +225,7 @@ actorStates:
     stateDesc: >-
       Strolling a spoke floor with a wrench, happy to explain whatever the floor has thrown up.
     specialDesc: >-
-      On a round of the upper floors; calls out before you get a word out.
+      On a round of the upper floors. Calls out before you get a word out.
     authoring:
       note: >-
         Approved "foreman's round" from the topic file §3.1. This state is entered when `topic-foreman-lift` fires; since that topic now gates on `not quiz-passed quiz-data-types`, a retried lift beat re-enters the state until the type test passes. `quiz-ended` then returns the actor to its declared `initialStateId`, `actorstate-foreman-busy` (npcs.md §6), because the state is presentational and no quiz effect restores it. It is a presentational state only: it changes this state's `stateDesc`/`specialDesc` and lets the foreman's teaching topics work unchanged, but it gates no flag, quiz, puzzle, topic or exit, so no V4 walkthrough requirement depends on it.
@@ -237,7 +237,7 @@ conversationTopics:
     isActive: { kind: not, of: { kind: flag-set, flag: predecessor-cartridge-heard } }
     responses:
       - >-
-        That cartridge. Warm still. On everything I used it — every label, every poster. The AI called it a compliance infringement. I called it a Tuesday.
+        That cartridge. Warm still. I used it on everything. Every label, every poster. The AI called it a compliance infringement. I called it a Tuesday.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: predecessor-cartridge-heard, value: true }
@@ -265,7 +265,7 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: flag-set, flag: predecessor-cartridge-heard }, { kind: not, of: { kind: npc-knows, actorId: npc-predecessor, topicId: data-types } }] }
     responses:
       - >-
-        A switch is on or off. I used to draw a duck for on and an empty pond for off. It is a Boolean either way, duck or no duck. Don't tell the clerk I drew the pond.
+        A switch is on or off. I drew a duck for on, an empty pond for off. That is a Boolean, a value with just two states. Duck or no duck. Don't tell the clerk I drew the pond.
     strategy: { kind: once }
     effects:
       - { kind: learn-topic, actorId: npc-predecessor, topicId: data-types }
@@ -282,7 +282,7 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        You're the new pupil. Good — the record was going stale. I left it half-finished; please don't tell the AI I said that.
+        You're the new pupil. Good. The record was going stale. I left it half done. Please don't tell the AI I said that.
       - >-
         Ask me about the cartridge, or the geese. Those are the parts I got right. The rest got away from me.
       - >-
@@ -301,7 +301,7 @@ conversationTopics:
     isActive: { kind: not, of: { kind: quiz-passed, quizId: quiz-switchyard } }
     responses:
       - >-
-        Bore da. Each switch on that belt is a transistor — a tiny switch that decides whether a line carries a one or a zero. Listen to the clicks; that is the belt counting. The retired tubes on the wall came first; today's switches arrive packed onto chips. Your gauge says set every switch, then take the north stair, and the painted diagram agrees. Write me the switch figure and I'll sign the paperwork.
+        Bore da. Each switch on that belt is a transistor, a tiny switch. It decides whether a line carries a one or a zero. Listen to the clicks. That is the belt counting. The tubes on the wall came first. Today's switches arrive packed onto chips. Your gauge says set every switch, then take the north stair. The painted diagram agrees. Write me the switch figure and I'll sign the paperwork.
     strategy: { kind: sequence }
     effects:
       - { kind: learn-topic, actorId: npc-the-foreman, topicId: switch-to-bit }
@@ -318,7 +318,7 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: quiz-passed, quizId: quiz-switchyard }, { kind: flag-set, flag: switches-set }, { kind: not, of: { kind: quiz-passed, quizId: quiz-data-types } }] }
     responses:
       - >-
-        Bore da. Upstairs, five bins wait with their lids propped: Boolean for a switch state, character for one letter, integer for a whole number, real for a decimal, string for a run of characters. The stack keeper sends word that the labels are flaking and asks for the shelves to be sealed first. I need the types in writing before I sign the AI's paperwork.
+        Bore da. Five bins wait upstairs with their lids propped. Boolean means a switch state. Character means one letter. Integer means a whole number. Real means a decimal. String means a run of characters. The stack keeper says the labels are flaking. Seal the shelves first. I need the types in writing before I sign the paperwork.
     strategy: { kind: sequence }
     effects:
       - { kind: learn-topic, actorId: npc-the-foreman, topicId: data-types }
@@ -337,11 +337,11 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        Aye, I knew the predecessor. Good with switches, hopeless with fonts — could short out a whole floor and still be smiling. Ask me about them or the lift, and leave the paperwork to me.
+        Aye, I knew the predecessor. Good with switches, hopeless with fonts. Could short out a whole floor and still be smiling. Ask me about them or the lift. Leave the paperwork to me.
       - >-
         That's not on the rota, and the rota does not bend. Switches, then the stair, then whatever the AI wants signed. Ask about the switches.
       - >-
-        Don't worry about the last pupil. Worry about the gauge in your hand; it tells the truth before anyone does.
+        Don't worry about the last pupil. Worry about the gauge in your hand. It tells the truth before anyone does.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -356,7 +356,7 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        Bore da. Let me have the gauge a moment — I'll log it against the register, needle and all, then get back to the belt.
+        Bore da. Let me have the gauge a moment. I'll log it against the register, needle and all. Then I'll get back to the belt.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: overflow-checked, value: true }
@@ -372,7 +372,7 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        Aye, the glass grid — it catches the light in squares. Leave it with me; I'll file it with the badge measurements and you can carry on.
+        Aye, the glass grid. It catches the light in squares. Leave it with me. I'll file it with the badge measurements. You can carry on.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: badge-scaled, value: true }
@@ -388,7 +388,7 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        The fork's in tune; I can hear it humming. I'll take the reading off your hands and write it in the ledger.
+        The fork's in tune. I can hear it humming. I'll take the reading off your hands. Then I'll write it in the ledger.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: bit-rate-counted, value: true }
@@ -420,7 +420,7 @@ conversationTopics:
     isActive: { kind: not, of: { kind: npc-knows, actorId: npc-nibble-clerk, topicId: number-conversion } }
     responses:
       - >-
-        Columns of four, please. Denary, binary and hexadecimal are three ways of writing the same value, each in its own tidy row. Your card is divided into groups of four; its back says read the nibbles before the east door opens. Read them.
+        Columns of four, please. Denary is the counting you know. Binary writes the same value in ones and zeros. Hexadecimal groups those ones and zeros in fours. Your card has groups of four bits, called nibbles. Its back says read the nibbles before the east door opens. Read them.
     strategy: { kind: once }
     effects:
       - { kind: learn-topic, actorId: npc-nibble-clerk, topicId: number-conversion }
@@ -436,7 +436,7 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-nibble-clerk, topicId: number-conversion }, { kind: flag-set, flag: switches-set }, { kind: not, of: { kind: flag-set, flag: carries-added } }, { kind: not, of: { kind: flag-set, flag: clerk-carry-heard } }] }
     responses:
       - >-
-        Columns of four, please. The rule card reads '1 + 1 = 0, carry 1', in ink still sharp. Put the token in the rightmost column; whatever is left moves to the next column along. Tidy.
+        Columns of four, please. The rule card reads '1 + 1 = 0, carry 1'. The ink is still sharp. Put the token in the rightmost column. Whatever is left moves to the next column along. Tidy.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: clerk-carry-heard, value: true }
@@ -452,7 +452,7 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-nibble-clerk, topicId: number-conversion }, { kind: flag-set, flag: carries-added }, { kind: flag-set, flag: clerk-carry-heard }, { kind: not, of: { kind: quiz-passed, quizId: quiz-number-systems } }] }
     responses:
       - >-
-        Columns of four, please. The gutter has arrow notches and a question card; the answers are yours to supply. An arithmetic shift moves the row the way the notch points; decide what happens when overflow puts a bit past the end, and when underflow drops one off the other end. Then the audit.
+        Columns of four, please. The gutter has arrow notches and a question card. The answers are yours to supply. An arithmetic shift moves the row the way the notch points. Overflow is a bit pushed past the end. Underflow is one dropped off the other end. Decide what happens in each case. Then the audit.
     strategy: { kind: sequence }
     effects:
       - { kind: start-quiz, quizId: quiz-number-systems, actorId: npc-nibble-clerk }
@@ -468,7 +468,7 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-nibble-clerk, topicId: number-conversion }, { kind: any, of: [{ kind: has-item, itemId: item-hex-nibble-card }, { kind: flag-set, flag: hex-read }] }, { kind: not, of: { kind: flag-set, flag: carries-added } }, { kind: flag-set, flag: clerk-carry-heard }] }
     responses:
       - >-
-        Columns of four, please. You already have the card, ink and all; read the back yourself. READ THE NIBBLES BEFORE THE EAST DOOR OPENS. I shan't write it out twice.
+        Columns of four, please. You have the card already, ink and all. Read the back yourself. It says read the nibbles before the east door opens. I shan't write it out twice.
     strategy: { kind: once }
     effects: []
     prompt: >-
@@ -483,7 +483,7 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-nibble-clerk, topicId: number-conversion }, { kind: flag-set, flag: carries-added }, { kind: not, of: { kind: flag-set, flag: clerk-carry-heard } }] }
     responses:
       - >-
-        Columns of four, please. You have added the carries already; the columns look almost respectable. The notch gives the direction; the tray under the lamp catches what runs past. Take that to the audit.
+        Columns of four, please. You have added the carries already. The columns look almost respectable. The notch gives the direction. The tray under the lamp catches what runs past. Take that to the audit.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: clerk-carry-heard, value: true }
@@ -499,11 +499,11 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        Columns of four, please. Ask about bases, carries or shifts; I keep the ledger tidy and the ink dry.
+        Columns of four, please. Ask about bases, carries or shifts. I keep the ledger tidy. The ink stays dry.
       - >-
         A confident sum in the wrong base is still wrong. The AI should learn to check its columns. Ask me about the deck.
       - >-
-        The foreman's switches are very neat, all in a row. Mine are exact. Ask about the card in your hand.
+        The foreman's switches are neat, all in a row. Mine are exact. Ask about the card in your hand.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -518,7 +518,7 @@ conversationTopics:
     isActive: { kind: not, of: { kind: npc-knows, actorId: npc-typesetter, topicId: character-representation } }
     responses:
       - >-
-        Every mark has its place. ASCII is a standardised character set; the stamp lists its characters in a neat row, each one cut with care. One tile holds one character, and a word needs a run of tiles. Match the tiles before you use the stamp.
+        Every mark has its place. ASCII is a standardised character set. The stamp lists its characters in a neat row, each cut with care. One tile holds one character. A word needs a run of tiles. Match the tiles before you use the stamp.
     strategy: { kind: once }
     effects:
       - { kind: learn-topic, actorId: npc-typesetter, topicId: character-representation }
@@ -534,7 +534,7 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-typesetter, topicId: character-representation }, { kind: flag-set, flag: characters-matched }, { kind: not, of: { kind: quiz-passed, quizId: quiz-character-representation } }] }
     responses:
       - >-
-        Every mark has its place. Unicode is another standardised character set. In the spare drawer, behind the velvet, I keep a tile bearing ŵ, labelled 'a different character'. No character is refused a tile here; ask and I shall cut it for you.
+        Every mark has its place. Unicode is another standardised character set. In the spare drawer, behind the velvet, I keep a tile bearing ŵ. Its label reads 'a different character'. No character is refused a tile here. Ask me. I shall cut it for you.
     strategy: { kind: sequence }
     effects:
       - { kind: set-flag, flag: unicode-tile-cut, value: true }
@@ -551,7 +551,7 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-typesetter, topicId: character-representation }, { kind: flag-set, flag: unicode-tile-cut }, { kind: quiz-passed, quizId: quiz-character-representation }] }
     responses:
       - >-
-        Every mark has its place. A character is one tile; a string is several tiles set in order, reading left to right. The case lid says match the tiles, then go south.
+        Every mark has its place. A character is one tile. A string is several tiles set in order, reading left to right. The case lid says match the tiles, then go south.
     strategy: { kind: once }
     effects: []
     prompt: >-
@@ -566,7 +566,7 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        Every mark has its place. The case, the stamp, the spare drawer — all in good order; ask about any of them.
+        Every mark has its place. The case, the stamp, the spare drawer are all in good order. Ask about any of them.
       - >-
         The clerk counts quantities. I keep marks, each with its own edge and ink. Ask about a character or a string.
       - >-
@@ -585,7 +585,7 @@ conversationTopics:
     isActive: { kind: not, of: { kind: npc-knows, actorId: npc-mosaic-critic, topicId: graphics-representation } }
     responses:
       - >-
-        Show me the pixels. A vector image comes from maths and scales cleanly; a raster image is a grid of stored pixels that squares off when stretched. In the drafting corner the two hang side by side — one curve smooth, one cornered. Judge them yourself.
+        Show me the pixels. A vector image comes from maths. It scales cleanly. A raster image is a grid of stored pixels. It squares off when stretched. In the drafting corner the two hang side by side. One curve is smooth. One is cornered. Judge them yourself.
     strategy: { kind: once }
     effects:
       - { kind: learn-topic, actorId: npc-mosaic-critic, topicId: graphics-representation }
@@ -601,7 +601,7 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-mosaic-critic, topicId: graphics-representation }, { kind: flag-set, flag: picture-built }, { kind: not, of: { kind: flag-set, flag: critic-depth-heard } }] }
     responses:
       - >-
-        Show me the pixels. Bit depth is the number of bits used for each pixel's colour. Colour depth is measured in bits per channel, bpc; the label says so plainly. I deal in what is written down.
+        Show me the pixels. Bit depth is the number of bits used for each pixel's colour. Colour depth is measured in bits per channel, bpc. The label says so plainly. I deal in what is written down.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: critic-depth-heard, value: true }
@@ -617,12 +617,12 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-mosaic-critic, topicId: graphics-representation }, { kind: flag-set, flag: pixels-weighed }, { kind: flag-set, flag: critic-depth-heard }, { kind: not, of: { kind: quiz-passed, quizId: quiz-graphics-representation } }] }
     responses:
       - >-
-        Show me the pixels. Resolution is how many pixels the grid holds, and every stored colour costs bits. Price the grid by its depth, then account for the missing squares. The ruler gives width and height; the figure is yours to work out.
+        Show me the pixels. Resolution is how many pixels the grid holds. Every stored colour costs bits. Price the grid by its depth. Then account for the missing squares. The ruler gives width and height. The figure is yours to work out.
     strategy: { kind: sequence }
     effects:
       - { kind: start-quiz, quizId: quiz-graphics-representation, actorId: npc-mosaic-critic }
     prompt: >-
-      (You could ask what an image costs to store, or ask for the gallery audit.)
+      (You could ask what an image costs to store, or ask for the audit.)
     authoring:
       note: >-
         Method only: no worked storage total. Third beat on `graphics-representation`, gated on the puzzle flag `pixels-weighed` rather than `npc-knows` (T2). Post-quiz state: `actorstate-ready` on `quiz-ended`; this card sets no different state in the quiz. T2 ladder: requires `critic-depth-heard`, so it never competes with the bit-depth beat. The `not quiz-passed quiz-graphics-representation` term keeps the handoff askable after a failed attempt and retires it on the pass (P5).
@@ -633,9 +633,9 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        Show me the pixels. Ask about vectors, depth or storage, and reckon the counts squarely; the grid will tell on you.
+        Show me the pixels. Ask about vectors, depth or storage. Reckon the counts squarely. The grid will tell on you.
       - >-
-        The press operator calls blur kindness. I call it storage; there is a price for every square. Ask me what an image costs.
+        The press operator calls blur kindness. I call it storage. There is a price for every square. Ask me what an image costs.
       - >-
         I distrust a quality score nobody defines. Give me a grid I can count.
     strategy: { kind: rotating }
@@ -652,7 +652,7 @@ conversationTopics:
     isActive: { kind: not, of: { kind: npc-knows, actorId: npc-choirmaster, topicId: sound-representation } }
     responses:
       - >-
-        Again, from the top. A sample is one measurement at a point in time; channels are the separate lines being measured. Drop one pipe and the whole bar lies — the choir goes flat. No, don't apologise on its behalf; read the card on the desk before you touch the fork.
+        Again, from the top. A sample is one measurement at a point in time. Channels are the separate lines being measured. Drop one pipe and the whole bar lies. The choir goes flat. Read the card on the desk. Check the fork's tag before you touch it.
     strategy: { kind: once }
     effects:
       - { kind: learn-topic, actorId: npc-choirmaster, topicId: sound-representation }
@@ -668,7 +668,7 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-choirmaster, topicId: sound-representation }, { kind: flag-set, flag: sound-sampled }, { kind: not, of: { kind: flag-set, flag: conductor-depth-heard } }] }
     responses:
       - >-
-        Again, from the top. Bit depth is the bits per sample; sample rate is the number of samples each second. Both dials sit on the desk, and the pipes do the shouting for me.
+        Again, from the top. Bit depth is the bits per sample. Sample rate is the number of samples each second. Both dials sit on the desk. The pipes do the shouting for me.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: conductor-depth-heard, value: true }
@@ -684,7 +684,7 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-choirmaster, topicId: sound-representation }, { kind: flag-set, flag: bit-rate-counted }, { kind: flag-set, flag: conductor-depth-heard }, { kind: not, of: { kind: quiz-passed, quizId: quiz-sound-representation } }] }
     responses:
       - >-
-        Again, from the top. The blank dial wants the bit rate; the other dials give samples per second and bits per sample, and the card lists the channels. Quality follows from those choices. Work it at the desk — I leave the singing to the pipes — and I will take the audio test when you are ready.
+        Again, from the top. Bit rate is the bits used each second. The blank dial wants that figure. The other dials give samples per second and bits per sample. The card lists the channels. Quality follows from those choices. Work it at the desk. I leave the singing to the pipes. I will take the audio test when you are ready.
     strategy: { kind: sequence }
     effects:
       - { kind: start-quiz, quizId: quiz-sound-representation, actorId: npc-choirmaster }
@@ -700,7 +700,7 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        Again, from the top. Ask about samples, depth or storage, and keep time — the baton is waiting.
+        Again, from the top. Ask about samples, depth or storage. Keep time. The baton is waiting.
       - >-
         The press operator would drop half the choir and call it smaller. I remain patient, beat by beat. Ask about the pipes.
       - >-
@@ -719,7 +719,7 @@ conversationTopics:
     isActive: { kind: not, of: { kind: npc-knows, actorId: npc-stack-keeper, topicId: data-storage-units } }
     responses:
       - >-
-        Count twice, stack once. Bit, nibble, byte, then KB, MB, GB, TB, PB, each rung a little dustier than the last. From byte upward every joint is ×1024; the brass plate says one kilobyte holds 1,024 bytes. I seal the shelves because the labels are flaking.
+        Count twice, stack once. Bit, nibble, byte, KB, MB, GB, TB, PB. Each rung is a little dustier than the last. From byte upward every joint is ×1024. The brass plate says one kilobyte holds 1,024 bytes. I seal the shelves because the labels are flaking.
     strategy: { kind: once }
     effects:
       - { kind: learn-topic, actorId: npc-stack-keeper, topicId: data-storage-units }
@@ -736,12 +736,12 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-stack-keeper, topicId: data-storage-units }, { kind: flag-set, flag: stacks-sealed }, { kind: not, of: { kind: quiz-passed, quizId: quiz-storage-units } }] }
     responses:
       - >-
-        Count twice, stack once. Read the rung you are on, then climb one joint at a time; do not skip a rung — the shelves notice. I send the AI the figure exactly as I find it, flaking labels and all.
+        Count twice, stack once. Read the rung you are on. Climb one joint at a time. Do not skip a rung. The shelves notice. I send the AI the figure exactly as I find it. Flaking labels and all.
     strategy: { kind: sequence }
     effects:
       - { kind: start-quiz, quizId: quiz-storage-units, actorId: npc-stack-keeper }
     prompt: >-
-      (You could ask how to move between the rungs, or ask for the capacity tally.)
+      (You could ask how to move between rungs, or ask for the tally.)
     authoring:
       note: >-
         Method only; no worked capacity. Prose chain only, not the inconsistent equivalence column (topic file §6). Second beat on `data-storage-units`, gated on the puzzle flag `stacks-sealed` rather than `npc-knows` (T2). Post-quiz state: `actorstate-ready` on `quiz-ended`; this card sets no different state in the quiz. T2 ladder: the `npc-knows` complement against `topic-keeper-units` keeps the two mutually exclusive. The `not quiz-passed quiz-storage-units` term keeps the handoff askable after a failed attempt and retires it on the pass (P5).
@@ -752,9 +752,9 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        Count twice, stack once. Ask about the rungs or the capacity; I keep both in order, dust and all.
+        Count twice, stack once. Ask about the rungs or the capacity. I keep both in order, dust and all.
       - >-
-        The labels are flaking. I have not sealed the top shelf yet; it gives a little sigh when the air moves. Please don't climb it unannounced.
+        The labels are flaking. I have not sealed the top shelf yet. It gives a little sigh when the air moves. Please don't climb it unannounced.
       - >-
         I send the AI a tally every turn, neat as I can make it. It has never once replied thank you.
     strategy: { kind: rotating }
@@ -771,7 +771,7 @@ conversationTopics:
     isActive: { kind: not, of: { kind: npc-knows, actorId: npc-press-operator, topicId: data-compression } }
     responses:
       - >-
-        Nobody will miss it. Lossless gives the file back exactly; lossy keeps less and looks a little softer, like a photograph left in the sun. Both ends of the lever are labelled, plain as day. Choose before you commit a file — the critic and the choirmaster will argue whichever you pick.
+        Nobody will miss it. Lossless gives the file back exactly. Lossy keeps less and looks a little softer, like a photograph left in the sun. Both ends of the lever are labelled, plain as day. Two sample trays sit in the ratio window. Choose before you commit a file. The critic and the choirmaster will argue whichever you pick.
     strategy: { kind: once }
     effects:
       - { kind: learn-topic, actorId: npc-press-operator, topicId: data-compression }
@@ -788,12 +788,12 @@ conversationTopics:
     isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-press-operator, topicId: data-compression }, { kind: flag-set, flag: archive-packed }, { kind: not, of: { kind: quiz-passed, quizId: quiz-data-compression } }] }
     responses:
       - >-
-        Nobody will miss it. Through the glass window you get an original column and a compressed column. The ratio is the original divided by the compressed; the window shows the columns only. Fill it in yourself, then take the compliance figure to the audit.
+        Nobody will miss it. Through the glass window you get an original column and a compressed column. The ratio is the original divided by the compressed. The window shows the columns only. Fill it in yourself. Then take the compliance figure to the audit.
     strategy: { kind: sequence }
     effects:
       - { kind: start-quiz, quizId: quiz-data-compression, actorId: npc-press-operator }
     prompt: >-
-      (You could ask how the ratio is worked out, or ask for the final audit.)
+      (You could ask how the ratio is worked out, or ask for the audit.)
     authoring:
       note: >-
         Ratio definition as given in the brief; no worked numbers. Second beat on `data-compression`, gated on the puzzle flag `archive-packed` rather than `npc-knows` (T2). Post-quiz state: `actorstate-ready` on `quiz-ended`; this card sets no different state in the quiz. The `not quiz-passed quiz-data-compression` term keeps the handoff askable after a failed attempt and retires it on the pass (P5).
@@ -804,9 +804,9 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        Nobody will miss it. Ask about lossy, lossless or the ratio window — the press is running sweet today.
+        Nobody will miss it. Ask about lossy, lossless or the ratio window. The press is running sweet today.
       - >-
-        The critic wants every pixel; the choirmaster wants every sample. I want the smaller tray — who can blame me?
+        The critic wants every pixel. The choirmaster wants every sample. I want the smaller tray. Who can blame me?
       - >-
         The AI praised my last report. Embarrassing, really. Ask about the press instead.
     strategy: { kind: rotating }

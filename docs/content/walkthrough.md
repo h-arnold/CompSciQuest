@@ -365,12 +365,12 @@ changes the ten-topic win set or the score budget.
 | Orientation quiz start                     | four recovery flags                      | C2.2, C2.4, C2.6   | Recovery board; AI quiz topic                                |
 | Dial success                               | four recoveries + quiz pass              | C2.2–C2.8          | Recovery board; dial labels; early-use blocker               |
 | Final ward puzzle                          | all six flags including dial calibration | C2.9               | Recovery board; dial labels                                  |
-| Binary Hall north → `room-hex-deck`        | `switches-set`                           | step 3 gauge-use   | route diagram "north switches-set"; north arch "switches"    |
-| Binary Hall east → `room-character-tiles`  | `hex-read`                               | step 7 nibble-use  | route diagram "east hex-read"; east arch "nibbles"           |
-| Binary Hall south → `room-picture-mosaic`  | `characters-matched`                     | step 9 stamp-use   | route diagram "south characters-matched"; south arch "tiles" |
-| Binary Hall up → `room-sound-choir`        | `picture-built`                          | step 11 lens-use   | route diagram "up picture-built"; up arch "image"            |
-| Binary Hall in → `room-storage-stacks`     | `sound-sampled`                          | step 13 fork-use   | route diagram "in sound-sampled"; in arch "sound"            |
-| Binary Hall out → `room-compression-press` | `stacks-sorted`                          | step 15 ladder-use | route diagram "out stacks-sorted"; out arch "stacks"         |
+| Binary Hall north → `room-hex-deck`        | `switches-set`                           | step 3 gauge-use   | painted route diagram; north arch "switches"                 |
+| Binary Hall east → `room-character-tiles`  | `hex-read`                               | step 7 nibble-use  | painted route diagram; east arch "nibbles"                   |
+| Binary Hall south → `room-picture-mosaic`  | `characters-matched`                     | step 9 stamp-use   | painted route diagram; south arch "tiles"                    |
+| Binary Hall up → `room-sound-choir`        | `picture-built`                          | step 11 lens-use   | painted route diagram; up arch "image"                       |
+| Binary Hall in → `room-storage-stacks`     | `sound-sampled`                          | step 13 fork-use   | painted route diagram; in arch "sound"                       |
+| Binary Hall out → `room-compression-press` | `stacks-sorted`                          | step 15 ladder-use | painted route diagram; out arch "stacks"                     |
 
 The Binary Hall's `down` and `west` exits are ungated; the six gated exits form the PDG chain
 with no cycle (topic file §5).

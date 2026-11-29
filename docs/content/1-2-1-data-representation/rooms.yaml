@@ -33,7 +33,7 @@ rooms:
     title: The Interface
     aliases: [interface, entry, hub]
     description: >-
-      A narrow interface glows around you, a single arrow painted east on its rim. Beyond it, a machine clears its throat and reads out your attendance record in a flat, well-practised voice. A strip of text scrolls past: MASTERY OF THE WHOLE OF UNIT 1, OR DELETION. The east arrow is dark until the Assistance Ward's calibration mark is on record and live once it is; the opening behind you still returns to the hub. An interface plaque is bolted beneath the arrow. The machine has clearly said all this before.
+      A narrow interface glows around you, with a single arrow painted east on its rim. Beyond it, a machine clears its throat and reads your attendance record in a flat voice. A strip of text scrolls past. It reads MASTERY OF THE WHOLE OF UNIT 1, OR DELETION. The east arrow stays dark until the Assistance Ward records your calibration mark. Then it lights. The opening behind you still leads back to the hub. An interface plaque is bolted beneath the arrow. The machine has clearly said all this before.
     topicIds: [ai-ethics-and-implications]
     exits:
       - {
@@ -54,7 +54,7 @@ rooms:
     title: The Switch Floor
     aliases: [switch floor, foundry, workshop]
     description: >-
-      Heat haze shimmers off a belt of tiny black switches, and the clicks are getting faster. A brass gauge hangs by the belt, needle at red; the foreman checks the clicks, oil can in hand. Glass vacuum tubes carry a before label. Each switch is a transistor — a tiny switch that decides whether a line carries a one or a zero. A sign says modern ones arrive packed onto chips. A stair climbs up; west leads to the Network Hub.
+      Heat haze shimmers off a belt of tiny black switches. The clicks are getting faster. A brass gauge hangs by the belt, its needle at red. The foreman checks the clicks, oil can in hand. Glass vacuum tubes carry a before label. The belt uses transistors instead. Each is a tiny switch. It decides whether a line carries a one or a zero. A sign says modern ones arrive packed onto chips. A stair climbs up. West leads to the Network Hub.
     topicIds: [switch-to-bit]
     exits:
       - { direction: west, to: room-network-hub }
@@ -84,7 +84,7 @@ rooms:
     title: The Binary Hall
     aliases: [binary hall, hall, counting hall]
     description: >-
-      Five type bins: "if Valid = True", letter "A", age 15, temperature 36.4, email "computer.science@wjec.co.uk"; a sixth unlabelled decimal sample has no bin name. A painted route diagram names each gate: north switches-set, east hex-read, south characters-matched, up picture-built, in sound-sampled, out stacks-sorted. The arches repeat: switches, nibbles, tiles, image, sound, stacks. The foreman ticks the bins. A comic sans cartridge warms and hums; its notice reads "Unauthorised font use is a compliance infringement". Down leads to the switch floor.
+      Five type bins stand in a row. Their labels read "if Valid = True", letter "A", age 15, temperature 36.4 and email "computer.science@wjec.co.uk". A sixth sample has no bin name. It shows 36.4. A painted route diagram shows six arches, one for each way out. Each arch carries a painted name. The names are switches, nibbles, tiles, image, sound and stacks. The foreman ticks the bins. A comic sans cartridge warms and hums. Its notice reads "Unauthorised font use is a compliance infringement". Down leads to the switch floor.
     topicIds: [data-types, number-conversion]
     exits:
       - { direction: down, to: room-switch-floor }
@@ -141,12 +141,12 @@ rooms:
         H1 — the comic sans cartridge is warm and humming, as if it would like to be used, beside the compliance notice.
       clues: |-
         N6 — two in-world clues per gated exit, both discoverable in this room before the gate opens:
-        - `switches-set` (north): the painted route diagram names the gate "switches-set"; the north arch repeats "switches".
-        - `hex-read` (east): the route diagram names "hex-read"; the east arch repeats "nibbles".
-        - `characters-matched` (south): the route diagram names "characters-matched"; the south arch repeats "tiles".
-        - `picture-built` (up): the route diagram names "picture-built"; the up arch repeats "image".
-        - `sound-sampled` (in): the route diagram names "sound-sampled"; the in arch repeats "sound".
-        - `stacks-sorted` (out): the route diagram names "stacks-sorted"; the out arch repeats "stacks".
+        - `switches-set` (north): the painted north arch reads "switches"; the route diagram shows the six arch names.
+        - `hex-read` (east): the painted east arch reads "nibbles"; the route diagram shows the six arch names.
+        - `characters-matched` (south): the painted south arch reads "tiles"; the route diagram shows the six arch names.
+        - `picture-built` (up): the painted up arch reads "image"; the route diagram shows the six arch names.
+        - `sound-sampled` (in): the painted in arch reads "sound"; the route diagram shows the six arch names.
+        - `stacks-sorted` (out): the painted out arch reads "stacks"; the route diagram shows the six arch names.
       fixtureNotes: >-
         PUTTING the unlabelled decimal sample on the `real` bin sets `types-sorted`; the spec's real example is temperature 36.4, a number with a decimal point.
 
@@ -154,7 +154,7 @@ rooms:
     title: The Hex Deck
     aliases: [hex deck, deck, hexadecimal]
     description: >-
-      A carry track reads "1 + 1 = 0, carry 1"; a token waits at the rightmost column. Arrow notches and a lever line the shift gutter; its rule card reads: left shift multiplies by a multiple of 2, right shift divides by a multiple of 2; a bit past the end is overflow. A stuck carry lamp drips 1s into an OVERFLOW tray. The nibble card lies open; the clerk tidies its four-square groups. South returns to the hall.
+      A carry track reads "1 + 1 = 0, carry 1". A token waits at the rightmost column. Arrow notches and a lever line the shift gutter. Its rule card gives the rule. A left shift multiplies by a multiple of 2. A right shift divides by a multiple of 2. A bit past the end is overflow. A stuck carry lamp drips 1s into an OVERFLOW tray. The nibble card lies open. The clerk tidies the groups of four. South returns to the hall.
     topicIds: [number-conversion]
     exits:
       - { direction: south, to: room-binary-hall }
@@ -223,7 +223,7 @@ rooms:
     title: The Character Tiles
     aliases: [character tiles, tiles, characters]
     description: >-
-      A character case lies open, each tile holding a single mark. The typesetter slides a tile into place with a courtly nod; beside it, the ASCII stamp lists its characters in a neat row. A spare drawer holds a tile bearing ŵ, labelled "a different character". One tile has lost the corner of its glyph. Grey dust coats the stamp. The door west leads back to the hall.
+      A character case lies open, each tile holding a single mark. The typesetter slides a tile into place with a courtly nod. Beside it, the ASCII stamp lists its characters in a neat row. A spare drawer holds a tile bearing ŵ, labelled "a different character". One tile has lost the corner of its glyph. Grey dust coats the stamp. The door west leads back to the hall.
     topicIds: [character-representation]
     exits:
       - { direction: west, to: room-binary-hall }
@@ -257,7 +257,7 @@ rooms:
     title: The Picture Mosaic
     aliases: [picture mosaic, mosaic, gallery]
     description: >-
-      A pixel mosaic covers one wall, each square a stored colour value. A vector sheet in the drafting corner shows curves scaling cleanly; a pixel grid squares off, and a mosaic ruler marks width and height. A label states: bit depth is the number of bits used for the colour of each pixel; colour depth is measured in bits per channel, or bpc. The critic lifts the lens to missing squares where resolution runs out. North returns to the hall.
+      A pixel mosaic covers one wall, each square a stored colour value. A vector sheet in the drafting corner shows curves scaling cleanly. A pixel grid squares off nearby, and a mosaic ruler marks width and height. A label gives two definitions. Bit depth is the number of bits used for the colour of each pixel. Colour depth is measured in bits per channel, or bpc. The critic lifts the lens and checks the missing squares, where resolution runs out. North returns to the hall.
     topicIds: [graphics-representation]
     exits:
       - { direction: north, to: room-binary-hall }
@@ -290,7 +290,7 @@ rooms:
     title: The Sound Choir
     aliases: [sound choir, choir, sampling]
     description: >-
-      A choir of glass pipes sings in flat, evenly spaced bursts. At the bit-rate desk, one dial is marked "samples per second", another "bits per sample"; a third dial is blank, waiting for a patch lead. A card defines a sample as one measurement at a point in time, and lists channels, sample rate, bit depth and bit rate. A sample fork lies on the desk; the choirmaster taps the time with his baton. Down returns to the hall.
+      A choir of glass pipes sings in flat, evenly spaced bursts. At the bit rate desk, one dial is marked "samples per second". Another reads "bits per sample". A third dial is blank, waiting for a patch lead. A card defines a sample as one measurement at a point in time. It also lists channels and sample rate. Bit depth and bit rate appear too. A sample fork lies on the desk. The choirmaster taps the time with his baton. Down returns to the hall.
     topicIds: [sound-representation]
     exits:
       - { direction: down, to: room-binary-hall }
@@ -298,7 +298,7 @@ rooms:
       - name: bit-rate desk
         aliases: [bit rate desk, bit-rate desk, desk]
         description: >-
-          The desk carries sampling dials and a blank bit-rate dial.
+          The desk carries sampling dials and a blank bit rate dial.
     interactions:
       - kind: use
         itemId: item-sample-fork
@@ -317,7 +317,7 @@ rooms:
     title: The Storage Stacks
     aliases: [storage stacks, stacks, capacity]
     description: >-
-      A unit ladder rises in eight rungs: bit, nibble, byte, KB, MB, GB, TB, PB; from byte upward, each joint is marked ×1024. The labels flake at the corners, and the air is dry and dusty. A brass plate states that one kilobyte holds 1,024 bytes. The stack keeper wipes a rung and checks his tally; crates wait by the open arch. The way out returns to the hall.
+      A unit ladder rises in eight rungs. They run from bit to nibble to byte, then KB, MB, GB, TB and PB. From byte upward, each joint is marked ×1024. The labels flake at the corners, and the air is dry and dusty. A brass plate states that one kilobyte holds 1,024 bytes. The stack keeper wipes a rung and checks his tally. Crates wait by the open arch. The way out returns to the hall.
     topicIds: [data-storage-units]
     exits:
       - { direction: out, to: room-binary-hall }
@@ -346,7 +346,7 @@ rooms:
     title: The Compression Press
     aliases: [compression press, press, squash]
     description: >-
-      Two trays feed a press with a glass ratio window: one column reads "original", the other "compressed". A sample tray slides out with the file exactly as it went in; a second returns smaller and a little blurred. A lever is labelled lossless at one end and lossy at the other. The press operator sets the compression die and smiles at the smaller tray. The arch in leads back to the hall.
+      Two trays feed a press with a glass ratio window. One column reads "original". The other reads "compressed". A sample tray slides out with the file exactly as it went in. A second returns smaller and a little blurred. A lever is labelled lossless at one end and lossy at the other. The press operator sets the compression die and smiles at the smaller tray. The arch in leads back to the hall.
     topicIds: [data-compression]
     exits:
       - { direction: in, to: room-binary-hall }
@@ -377,7 +377,7 @@ items:
     refusalText: >-
       You tug at the interface plaque, but its rusted bolts hold it fast to the rim. The warning stays where it is.
     description: >-
-      A steel interface plaque is bolted beneath the east arrow, its four bolts furred with rust. Raised lettering across its face reads: NO SIGNAL UNTIL ASSISTANCE WARD CALIBRATION. THE ROUTE BACK REMAINS OPEN.
+      A steel interface plaque is bolted beneath the east arrow, its four bolts furred with rust. Raised lettering across its face reads NO SIGNAL UNTIL ASSISTANCE WARD CALIBRATION. THE ROUTE BACK REMAINS OPEN.
     initialRoom: room-entry-interface
     authoring:
       useNotes: >-
@@ -388,7 +388,7 @@ items:
     aliases: [switch gauge, gauge]
     portable: true
     description: >-
-      A brass gauge on a leather strap. Its needle rests against a stamped line: SET EVERY SWITCH, THEN TAKE THE NORTH STAIR. A small dial marked COOL is stuck at red. A stamped tab reads "denary 37 — what binary pattern?"
+      A brass gauge on a leather strap. Its needle rests against a stamped line reading SET EVERY SWITCH, THEN TAKE THE NORTH STAIR. A small dial marked COOL is stuck at red. A stamped tab reads "denary 37, what binary pattern?"
     initialRoom: room-switch-floor
     authoring:
       useNotes: >-
@@ -399,7 +399,7 @@ items:
     aliases: [before label, tube label]
     portable: false
     description: >-
-      A stiff paper label wired to the vacuum-tube rack, its ink bleached to "before". The wire is twisted tight; the label has hung here longer than the belt has run.
+      A stiff paper label wired to the vacuum tube rack, its ink bleached to "before". The wire is twisted tight. The label has hung here longer than the belt has run.
     initialRoom: room-switch-floor
     authoring:
       useNotes: >-
@@ -432,7 +432,7 @@ items:
     aliases: [rule card, sum card]
     portable: true
     description: >-
-      A dog-eared rule card pinned beside the shift gutter, its worked sum pressed deep into the paper. One corner is torn where a clip has held it for years.
+      A worn rule card pinned beside the shift gutter, its worked sum pressed deep into the paper. One corner is torn where a clip has held it for years.
     initialRoom: room-hex-deck
     authoring:
       useNotes: >-
@@ -454,7 +454,7 @@ items:
     aliases: [ascii stamp, stamp]
     portable: true
     description: >-
-      A wooden stamp with a character list on its case lid: "ASCII and Unicode: standardised character sets." The case is scratched MATCH THE TILES, THEN GO SOUTH. Grey dust sits in the grooves.
+      A wooden stamp carries a character list on its case lid. It reads "ASCII and Unicode, standardised character sets." The case is scratched MATCH THE TILES, THEN GO SOUTH. Grey dust sits in the grooves.
     initialRoom: room-character-tiles
     authoring:
       useNotes: >-
@@ -487,7 +487,7 @@ items:
     aliases: [mosaic ruler, ruler]
     portable: true
     description: >-
-      A polished mosaic ruler with fine width-and-height marks, its edges worn from measuring grids. A notch marks where the missing squares begin.
+      A polished mosaic ruler with fine width and height marks, its edges worn from measuring grids. A notch marks where the missing squares begin.
     initialRoom: room-picture-mosaic
     authoring:
       useNotes: >-
@@ -509,7 +509,7 @@ items:
     aliases: [sample fork, fork]
     portable: true
     description: >-
-      A tuning fork with two patch prongs and a paper tag: SAMPLE A SOUND, THEN GO IN. Its handle lists "samples per second, bits per sample, channels" in faded ink.
+      A tuning fork with two patch prongs and a paper tag reading SAMPLE A SOUND, THEN GO IN. Its handle lists "samples per second, bits per sample, channels" in faded ink.
     initialRoom: room-sound-choir
     authoring:
       useNotes: >-
@@ -520,7 +520,7 @@ items:
     aliases: [patch lead, lead]
     portable: true
     description: >-
-      A short patch lead with two brass plugs, one end taped where the insulation has frayed. It lies beside the blank dial on the bit-rate desk.
+      A short patch lead with two brass plugs, one end taped where the insulation has frayed. It lies beside the blank dial on the bit rate desk.
     initialRoom: room-sound-choir
     authoring:
       useNotes: >-
@@ -575,7 +575,7 @@ items:
     aliases: [decimal sample, sample]
     portable: true
     description: >-
-      You find a small unlabelled sample among the bins, showing 36.4. No type-bin name marks its face.
+      You find a small unlabelled sample among the bins, showing 36.4. No type bin name marks its face.
     initialRoom: room-binary-hall
     authoring:
       useNotes: >-
