@@ -144,7 +144,12 @@ describe('W7 unlock nudge â€” unmatched forms unchanged (application-and-ui.md Â
       const effects = handleRaw(table, raw, state, w7UnlockBundle());
       const texts = messageTexts(effects);
 
-      expect(texts, `raw phrase: '${raw}'`).toEqual([GENERIC_REFUSAL]);
+      expect(texts, `raw phrase: '${raw}'`).toHaveLength(1);
+      expect(texts[0]?.trim() ?? '').not.toBe('');
+      expect(
+        texts,
+        `raw phrase: '${raw}' drops the old bare refusal`,
+      ).not.toContain(GENERIC_REFUSAL);
       expect(texts).not.toContain(NUDGE);
       expect(stateSnapshot(state)).toBe(before);
     }

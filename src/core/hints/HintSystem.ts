@@ -24,8 +24,16 @@ export interface HintSystemDependencies {
 }
 
 const NO_CONTEXT = 'No hints available here.';
-const COOLDOWN = 'Think about it for a moment.';
 const EXHAUSTED = 'There is nothing more to suggest just now.';
+
+export function hintCooldownMessage(cooldownTurns: number): string {
+  // The hint request itself consumed a turn, so the remaining ordinary commands
+  // are one fewer than the sequence's total cooldown window.
+  const remaining = Math.max(1, cooldownTurns - 1);
+  const commands =
+    remaining === 1 ? 'One ordinary command' : `${remaining} ordinary commands`;
+  return `Think about it for a moment. Give it ${cooldownTurns} turns. ${commands} and you can ask again.`;
+}
 
 function sequenceForTarget(
   bundle: ContentBundle,
@@ -150,7 +158,10 @@ function explicitHint(
     sequence.cooldownTurns !== undefined &&
     context.turn - lastShownTurn < sequence.cooldownTurns
   ) {
-    return applyMessage(dependencies.applier, COOLDOWN);
+    return applyMessage(
+      dependencies.applier,
+      hintCooldownMessage(sequence.cooldownTurns),
+    );
   }
   const level = nextLevel(
     sequence,

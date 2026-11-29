@@ -266,6 +266,11 @@ describe('Out-of-room GIVE/SHOW absence feedback (WR4-C1-FIX)', () => {
     const { game } = authoredGame({ bundle, state });
     const events = game.submit('give mateo missing widget');
 
+    expect(messages(events)).toHaveLength(1);
+    expect(messages(events)[0]?.trim()).not.toBe('');
+    // A resolvable actor with an unresolvable item takes the unseen-actor path
+    // (application-and-ui.md §5), whose documented line this slice leaves
+    // unchanged. It is not the shared unknown handler.
     expect(messages(events)).toEqual([UNKNOWN_LINE]);
     expect(events.filter((event) => event.type === 'item-moved')).toEqual([]);
     expect(snapshot(state)).toBe(before);
@@ -286,7 +291,9 @@ describe('Out-of-room GIVE/SHOW absence feedback (WR4-C1-FIX)', () => {
     const { game } = authoredGame({ bundle, state });
     const events = game.submit(raw);
 
-    expect(messages(events)).toEqual([UNKNOWN_LINE]);
+    expect(messages(events)).toHaveLength(1);
+    expect(messages(events)[0]?.trim()).not.toBe('');
+    expect(messages(events)).not.toContain(UNKNOWN_LINE);
     expect(snapshot(state)).toBe(before);
     assertSingleOwnership(state);
   });

@@ -285,8 +285,17 @@ describe('WR3 exact quiz option text', () => {
     for (const raw of ['download, then import', '2']) {
       const batch = game.submit(raw);
       expect
-        .soft(messageTexts(batch), `${raw} gets the existing friendly refusal`)
-        .toContain(UNKNOWN_MESSAGE);
+        .soft(messageTexts(batch), `${raw} gets exactly one friendly message`)
+        .toHaveLength(1);
+      expect
+        .soft(
+          messageTexts(batch)[0]?.trim() ?? '',
+          `${raw} message is not empty`,
+        )
+        .not.toBe('');
+      expect
+        .soft(messageTexts(batch), `${raw} drops the old bare refusal`)
+        .not.toContain(UNKNOWN_MESSAGE);
       expect
         .soft(
           batch.some(

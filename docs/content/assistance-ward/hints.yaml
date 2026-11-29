@@ -14,9 +14,14 @@ hintSequences:
     levels:
       - level: 1
         text: >-
-          In the Records Office, Priya's exchange has two halves: a choice and
-          then a reason. Name which half is still open before you speak to her
-          again.
+          If the audit has been passed, the only open job is the calibration at
+          the dial in the Records Office. If the audit has not been passed, the
+          Records Office has three jobs in order: Priya's choice and reason, the
+          four question audit, then the calibration. If Priya's column is marked
+          and her reason is written, the open job is the audit, so
+          `ask AI about the orientation` to begin. If it is not, `talk-to Priya`,
+          then `ask Priya about the audit card`. That card prints a claim and its
+          evidence for the reason.
         unlock:
           {
             kind: counter-at-least,
@@ -25,9 +30,14 @@ hintSequences:
           }
       - level: 2
         text: >-
-          The practice audit sets its options out in a numbered list. Read them
-          against what you observed in the ward, one at a time, and decide which
-          one you could defend when Priya asks for her reason.
+          If the audit has been passed, all five records are complete and the last
+          job is the calibration dial in the Records Office. If the audit has not
+          been passed, the ORIENTATION PASS record is the four question audit, and
+          each question comes back to something the ward has already shown you.
+          Match the question to its source before you choose: the bench for locks
+          and doors, and the Records Office for answer forms, hints, failure and
+          saving. Look at the options one at a time and pick the one you can
+          explain.
         unlock:
           {
             kind: counter-at-least,
@@ -36,10 +46,14 @@ hintSequences:
           }
       - level: 3
         text: >-
-          Line up the recovery board's five records with the five sockets on the
-          calibration dial. Check which record is still unfilled, settle that
-          one, then try the dial again; the adjustment you make is yours to
-          choose.
+          The five records are the checklist, and the calibration is the last
+          step after them. The recovery board lists all five, the dial carries
+          the same five labels, and all five sockets are lit once those records
+          are complete. If a socket is still dark, that record is the one to
+          finish. When every socket is lit in the Records Office, use
+          `ask AI about the calibration` before you turn the dial and it will
+          name the last step. The dial is the last thing between you and the
+          teaching ports.
         unlock:
           {
             kind: counter-at-least,
@@ -48,13 +62,16 @@ hintSequences:
           }
     cooldownTurns: 2
   - id: hint-assistance-intake
-    targets: [room-assistance-intake]
+    targets: [room-assistance-intake, tutorial-mechanics]
     levels:
       - level: 1
         text: >-
-          In the Intake Bay the observation card is clipped flat beside you,
-          and Nia is waiting on a detail. Look closely at the card before you
-          tell her what it shows.
+          If Nia's record is written, the OBSERVE step is complete and the open
+          job is east to the Demonstration Ward. If it is not, the observation
+          card is clipped flat on the counter and Nia asks the AI to describe it
+          first. Examine the card yourself with `examine observation card`, then
+          `ask Nia about the observation card`. Looking is your job, and the AI
+          will not do it for her.
         unlock:
           {
             kind: counter-at-least,
@@ -63,9 +80,9 @@ hintSequences:
           }
       - level: 2
         text: >-
-          The tally token is there for carrying practice: take it, check your
-          inventory, then drop it again. Its scratches and peeled label are
-          worth a closer look as well.
+          The OBSERVE step asks for one feature, the detail that would pick this
+          card out of a drawer of otherwise identical cards. Compare the card in
+          front of you with that question before you speak to Nia.
         unlock:
           {
             kind: counter-at-least,
@@ -74,9 +91,12 @@ hintSequences:
           }
       - level: 3
         text: >-
-          Once you have looked around and examined what is fixed in place, take
-          the east route into the Demonstration Ward. Nothing here asks you to
-          guess a name; the labels tell you what each thing is.
+          If Nia's record is written, the OBSERVE step is already finished and
+          the open job is east through the doorway to the Demonstration Ward.
+          The tally token is optional carrying practice, not part of the record.
+          If her record is not written, use `examine observation card`, then
+          `ask Nia about the observation card`, and she writes the record when
+          you ask. Looking is your job, and the AI will not do it for her.
         unlock:
           {
             kind: counter-at-least,
@@ -85,13 +105,15 @@ hintSequences:
           }
     cooldownTurns: 2
   - id: hint-assistance-demonstration
-    targets: [room-assistance-demonstration]
+    targets: [room-assistance-demonstration, tutorial-mechanics]
     levels:
       - level: 1
         text: >-
-          In the Demonstration Ward the practice cabinet offers a lock and a
-          door, and they are two separate jobs. Say which one is holding you up
-          before you act.
+          You are stuck on the reading step and the turning step, and the
+          cabinet adds a lock and a door that are two separate jobs. The
+          instruction card is in Mateo's grip, with his thumb over the last two
+          words, and the practice crank has two chalk marks facing each other.
+          Look at each source before you act.
         unlock:
           {
             kind: counter-at-least,
@@ -100,9 +122,11 @@ hintSequences:
           }
       - level: 2
         text: >-
-          Mateo's instruction card has four words in a row. The first one
-          belongs to the lock, not the door; read it and fit the key to that
-          step yourself.
+          The reading step is printed as four numbered commands, and the second
+          line carries the important information. It separates turning the lock
+          from opening the door. The turning step has two chalk marks that meet
+          after one full turn, so the cycle has a clear start and a clear
+          finish.
         unlock:
           {
             kind: counter-at-least,
@@ -111,10 +135,15 @@ hintSequences:
           }
       - level: 3
         text: >-
-          Two props wait on the bench. The key serves the lock step and the
-          showing step that follows it; the block is for putting something
-          inside. Decide which prop your current step needs, then try it on the
-          cabinet and leave the wording to your own reasoning.
+          The reading step and the turning step are both finished by asking
+          Mateo or Kofi at the source. Examine the instruction card, then ask
+          Mateo about it. Examine the practice crank, then ask Kofi about it.
+          Take the practice key from its thread, then work the cabinet in the
+          order the card prints: turn the lock with the key, open the door, put
+          the practice block inside, then close the door. The block is the
+          spare. It is the thing to place inside, and the thing to lift out and
+          hand over if you want that practice. The key is not used up, so it
+          stays in your hand after the lock turns.
         unlock:
           {
             kind: counter-at-least,

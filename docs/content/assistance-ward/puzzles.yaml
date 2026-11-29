@@ -23,7 +23,6 @@ puzzles:
         text: >-
           The teaching-zone ports brighten. Your mandatory Assistance Ward
           orientation checkpoint is complete.
-      - { kind: complete-topic, topicId: tutorial-mechanics }
     topicId: tutorial-mechanics
     score: 0
     hintSequenceId: hint-assistance-orientation
@@ -66,5 +65,5 @@ puzzles:
           required."
         - >-
           `room-assistance-records`, `item-assistance-calibration-dial` labels:
-          "OBSERVE, READ, REASON, OPERATE, ORIENTATION PASS. Empty sockets keep
-          the teaching ports dark."
+          "OBSERVE, READ, REASON, OPERATE, ORIENTATION PASS. The sockets light as
+          records arrive."

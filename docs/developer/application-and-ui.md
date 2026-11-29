@@ -796,6 +796,7 @@ export interface SpecTopicView {
   readonly title: string;
   readonly specReference: string;
   readonly status: SpecStatus;
+  readonly label?: string; // Display override supplied by the view builder. The status field stays canonical.
   readonly complete: boolean;
 }
 
@@ -847,6 +848,14 @@ export interface GameViewData {
   readonly ducksTotal?: number;
 }
 ```
+
+When the `tutorial-complete` flag is set, the sidebar shows the label `ward
+complete` on the tutorial topic that is not assessed, for example `Game
+orientation — ward complete`. This is display only: `SpecTopicView.status` stays `in progress`,
+`SpecTopic.status` stays `in progress`, and the topic makes no coverage claim.
+`GameViewData` carries the label derived from the flag when the view is built,
+and `ScorePanel` presents it as supplied. The flag is already persisted, so the
+label needs no save or load path of its own.
 
 The `Talking with ...` chrome names the actor through the shared display rule in
 [§5.3](#53-display-names-in-generated-lines).

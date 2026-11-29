@@ -246,8 +246,9 @@ requirement.
   prose. The rest of the ban is unchanged.
 
 - **BANNED PUNCTUATION:** Do not use semicolons, hyphens, dashes or em dashes in
-  prose. They make writing dense and difficult to read. Rewrite the sentence to avoid
-  them. See `docs/content/narrative-principles.md` for the full prose rule.
+  prose. They make writing dense and difficult to read. Prefer full stops.
+  Rewrite the sentence. Do not replace a semicolon with a comma splice or a chain
+  of "and". See `docs/content/narrative-principles.md` for the full prose rule.
 
 ## Host gotchas
 

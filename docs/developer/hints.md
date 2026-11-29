@@ -109,9 +109,14 @@ lower unshown level. With no resolved sequence it emits a friendly "no hints
 available here" message.
 
 Repeated requests are rate-limited: after a hint shown on an earlier turn, a
-request before `cooldownTurns` turns have passed returns a short "think about it
-for a moment" message. A hint already shown this turn is not repeated: the
-command produces no new output.
+request before `cooldownTurns` turns have passed gets a refusal that names the
+wait. It opens with `Think about it for a moment.`, states the turn count from
+the sequence's `cooldownTurns`, and says how many ordinary commands clear the
+wait. For the ward ladders (`cooldownTurns: 2`) the line reads `Think about it
+for a moment. Give it 2 turns. One ordinary command and you can ask again.`
+The wait advances on ordinary commands. A refused request leaves the cooldown
+anchor untouched. A hint already shown this turn is not repeated: the command
+produces no new output.
 
 Explicit delivery runs in **phase 4**, after the puzzle system, so a puzzle
 solved in the same turn is reported before its hint

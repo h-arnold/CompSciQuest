@@ -104,9 +104,11 @@ export function makeTurnDependencies(
   };
 }
 
-// Stand-ins for the documented phases. The unknown-command handler emits the
-// documented friendly message; effect application is deliberately trivial here
-// so the assertion is about phase behaviour, not effect semantics.
+// Stand-ins for the documented phases. The unknown-command stand-in emits a
+// neutral sentinel so assertions pin the event shape and phase order, not any
+// product copy; effect application is deliberately trivial here.
+const UNKNOWN_FAKE_SENTINEL = 'UNKNOWN_COMMAND_FAKE_SENTINEL';
+
 export function phaseFakes(calls: string[]): Partial<TurnGameDependencies> {
   return {
     resolve: (raw: string): Command => {
@@ -120,7 +122,7 @@ export function phaseFakes(calls: string[]): Partial<TurnGameDependencies> {
     dispatch: (command: Command): readonly Effect[] => {
       calls.push('execute');
       const text =
-        command.kind === 'unknown' ? "I don't understand that." : 'command ran';
+        command.kind === 'unknown' ? UNKNOWN_FAKE_SENTINEL : 'command ran';
       return [{ kind: 'message', text }];
     },
     apply: (effect: Effect): readonly GameEvent[] => {

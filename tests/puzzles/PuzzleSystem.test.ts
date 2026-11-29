@@ -225,9 +225,21 @@ describe('puzzle completion and ordering (puzzles.md §3)', () => {
   });
 
   it('Z-COMP-01: solving emits puzzle-solved, applies onSolve in order and completes the topic', async () => {
+    // Start with no completed topics so this is a first transition: a topic
+    // already in progress at turn start publishes no completion notice.
     const state = mechanicsState({
       flags: { [DOOR_FLAG]: true },
       puzzles: { [PUZZLE_ID]: { phase: 'unsolved' } },
+      progress: [
+        {
+          worldId: 'world-stub',
+          areaId: 'area-stub',
+          visitedRooms: ['room-stub-start'],
+          completedTopics: [],
+          earnedScore: 3,
+          maxScore: 10,
+        },
+      ],
     });
     const definition = puzzle({
       topicId: TOPIC_ID,

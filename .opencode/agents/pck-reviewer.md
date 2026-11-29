@@ -50,6 +50,10 @@ One per line:
 | `PCK-DIALOGUE` | A 14–16 learner can restate what an NPC told them, why it helps and what to do next. See [npcs.md §9](../../docs/developer/npcs.md#9-reviewer-and-playtest-checks). |
 | `PCK-EVIDENCE` | A spec reference and evidence note exist; a topic is not treated as covered without them. |
 
+**Cognitive load (PCK-LOAD).** Review cognitive load at the level of the reply
+or passage. A single setup sentence is allowed. Do not flag a sentence for
+lacking a new fact if the passage as a whole is clear.
+
 End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. FAIL means at least one blocker or major finding.
 
 You do **not** review voice, alias uniqueness, ID conventions or data shape — `content-critic` owns those. You do not design the fix: point to the spec section and state what the correct claim or appropriate depth is.

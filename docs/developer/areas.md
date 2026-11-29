@@ -47,6 +47,10 @@ of the place. See the
 | D3  | Runtime shape          | Use the exact field names from [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions); omit optional fields. Prose uses block scalars.                    | Set `portable` from real-world plausibility.                                                                                                                       | Set `null` or `undefined` on an optional field, or author `roomIds`.       | D4      |
 | D4  | Authoring metadata     | Keep `interesting`, `useNotes` and clues under `authoring:`. A room's `topicIds` stay beside the room, not under `authoring:`.                                                                 | State in `useNotes` which action sets which flag.                                                                                                                  | Expect authoring keys to reach the runtime bundle.                         | D3      |
 
+A room description may open with a setup sentence or a character beat before the
+technical payload. The room must be clear as a whole. Do not force every
+sentence to carry a clue.
+
 **Example — a gate with two placed clues.** The notice reads "Storfa — staff
 only" and a sticky key is pinned beside it; `EXAMINE key` says it fits the
 cupboard; `USE key on cupboard` sets `store-open`, the gate's requirement. The

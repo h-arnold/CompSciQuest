@@ -41,9 +41,22 @@ type CompletionEvent = Extract<GameEvent, { type: 'topic-completed' }>;
 type SolvedEvent = Extract<GameEvent, { type: 'puzzle-solved' }>;
 
 function freshState(): GameState {
+  // Start with no completed topics so every solve below is a first transition.
+  // The default fixture progress already lists TOPIC_ID, which would make the
+  // published transcript suppress its completion notice.
   return mechanicsState({
     flags: { [DOOR_FLAG]: true },
     puzzles: { [PUZZLE_ID]: { phase: 'unsolved' } },
+    progress: [
+      {
+        worldId: 'world-stub',
+        areaId: 'area-stub',
+        visitedRooms: ['room-stub-start'],
+        completedTopics: [],
+        earnedScore: 3,
+        maxScore: 10,
+      },
+    ],
   });
 }
 

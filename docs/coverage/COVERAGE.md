@@ -195,32 +195,26 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
   ethical, social and legal implications of automated systems and effects on
   human interaction (`wjec-unit1.md` L760–816), with an AI-impact discussion
   activity at L2052–2059; this topic does not teach or complete that material.
-- Game content / room ID: authored and validated `room-assistance-intake`,
-  `room-assistance-demonstration`, `room-assistance-records`,
-  `quiz-assistance-orientation`, `puzzle-calibrate-assistance` and
-  `hint-assistance-orientation` in `area-assistance-ward`; focused CC-04
-  content-critic re-review returned FAIL on a runtime selector blocker; the
-  code repair and both final focused content/PCK re-reviews are PASS.
+- Game content / room ID: `room-assistance-intake`,
+  `room-assistance-demonstration` and `room-assistance-records`, with `npc-nia`,
+  `npc-mateo`, `npc-priya`, `npc-kofi` and the ward topics on `npc-the-ai`, plus
+  `quiz-assistance-orientation`, `puzzle-calibrate-assistance`,
+  `hint-assistance-intake`, `hint-assistance-demonstration` and
+  `hint-assistance-orientation` in `area-assistance-ward`.
 - Code location: generated `src/content/authored/rooms.ts`,
   `src/content/authored/quizzes.ts`, `src/content/authored/puzzles.ts` and
   `src/content/authored/hints.ts`.
 - Status: in progress
-- Evidence / notes: Gate 0 curated Assistance Ward set approved 2026-11-26;
-  all cards returned and passed `content:validate` after W4 revision round 1.
-  Both independent reviewers returned FAIL on 2026-11-26; their content
-  findings are revised and CC-01 closed in code on 2026-11-27. PCK re-review
-  returned PASS with no findings on 2026-11-27; content-critic returned PASS WITH
-  MINORS. The CC-04 NPC revision validates, but focused content-critic re-review
-  returned FAIL because the runtime could not then reach its empty-object `tell`
-  reason producer; `code-lead` closed the blocker with independent PASS and both
-  final focused content/PCK re-reviews returned PASS with no findings. The final
-  whole-set V4 review returned PASS WITH MINORS with no blocker or major; focused
-  minor closure is complete at W5 (content-critic PASS WITH MINORS, PCK PASS, no
-  blocker or major). This entry exists so the practice systems have a valid topic
-  reference (P1, H2).
-  `maxScore 0`; all ward activities score 0; excluded from the win set because it
-  is not `covered` with evidence. It must never be cited as evidence for
-  `ai-ethics-and-implications` or any other specification topic.
+- Evidence / notes: The ward is a non-assessed controls tutorial. Each room
+  prints its first command. The AI's room topic gives the command family with
+  exact syntax and a worked example. The four recovery scenes are the teaching
+  beat: Nia observes, Mateo reads, Priya reasons and Kofi operates, and each pupil
+  does the step the AI refuses to do for them. The four-question audit is the
+  retrieval beat and the calibration checklist names the final command. The three
+  hint ladders escalate from the stalled step to a procedure without giving an
+  answer. `maxScore 0`; all ward activities score 0; excluded from the win set
+  because it is not `covered` with evidence. It must never be cited as evidence
+  for `ai-ethics-and-implications` or any other specification topic.
 
 ## Topic: ai-ethics-and-implications
 

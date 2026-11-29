@@ -42,15 +42,14 @@ describe('noun resolution and unknown commands', () => {
     const batch = await game.submit('flibble the glimmering orb');
 
     expect(calls.filter((call) => call === 'resolve')).toHaveLength(1);
-    expect(batch.some((event) => event.type === 'message')).toBe(true);
-    const text = batch
-      .filter(
-        (event): event is Extract<GameEvent, { type: 'message' }> =>
-          event.type === 'message',
-      )
-      .map((event) => event.text)
-      .join(' ');
-    expect(text).toContain("I don't understand that");
+    const messages = batch.filter(
+      (event): event is Extract<GameEvent, { type: 'message' }> =>
+        event.type === 'message',
+    );
+    expect(messages).toHaveLength(1);
+    expect(messages[0]?.text.trim()).not.toBe('');
+    expect(messages[0]?.text).not.toContain("I don't understand that");
+    const text = messages.map((event) => event.text).join(' ');
     expect(text).not.toMatch(/which one|did you mean/iu);
     expect(snapshot(state)).toBe(before);
   });

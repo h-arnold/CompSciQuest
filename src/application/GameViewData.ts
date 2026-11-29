@@ -4,12 +4,15 @@ import type { Position } from '../types/domain';
 import type { SpecStatus } from '../core/scoring/SpecTopic';
 import type { SessionStatus } from '../core/SessionStatus';
 
+export const WARD_COMPLETE_LABEL = 'ward complete';
+
 export interface SpecTopicView {
   readonly id: string;
   readonly title: string;
   readonly specReference: string;
   readonly status: SpecStatus;
   readonly complete: boolean;
+  readonly label?: string;
 }
 
 export interface AreaProgressView {

@@ -29,7 +29,7 @@ Read this rubric and the relevant contract doc(s), `docs/content/difficulty-and-
 
 Check, in order:
 
-1. **Rule conformance** — every N/P/H/D/V rule that applies to the card kind and, for NPC cards, every A/T/D6 rule, cited by ID.
+1. **Rule conformance** — every N/P/H/D/V rule that applies to the card kind and, for NPC cards, every A/T/D6 rule, cited by ID. For A3, A4 and N9, review the reply or short passage as a whole. A setup sentence is allowed. Do not require every sentence to carry a new fact or a separate takeaway. Flag a reply that has no clear point, not a sentence that supports the point.
 2. **Voice** — second person present; failures, defaults and hints stay in voice; no "parser error" phrasing (N4, A5, T1).
 3. **Fairness** — apply `docs/content/difficulty-and-fairness.md`: the player can identify the goal, blocker and tools; clues are discoverable before they are needed; no maze or guess-the-verb gate; hints address the stalled step without revealing the answer; quiz and hazard consequences are readable; failure and retry friction are proportionate; puzzle prose references only ancestors in the PDG (N5–N7, H1–H3, P4–P5).
 4. **Authoring practice** — spec reference present; teaching/retrieval/application beats where required; misconception distractors; explanation after every answer; AO1 and AO2 present; no answer revealed by a hint (P1–P4, H2).

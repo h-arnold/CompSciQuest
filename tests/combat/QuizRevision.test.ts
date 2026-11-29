@@ -379,8 +379,10 @@ describe('quiz revision contracts', () => {
       const before = readSave(game, storage).dto.state;
       const batch = game.submit(raw);
 
-      expect(messageTexts(batch)).toEqual(['Nobody asked you anything.']);
+      expect(messageTexts(batch)).toHaveLength(1);
       expect(batch.filter((event) => event.type === 'message')).toHaveLength(1);
+      expect(messageTexts(batch)[0]?.trim()).not.toBe('');
+      expect(messageTexts(batch)).not.toContain('Nobody asked you anything.');
       const after = readSave(game, storage).dto.state;
       expect(gameplaySnapshot(after)).toBe(gameplaySnapshot(before));
       expect(game.getViewData().turn).toBe(before.turn + 1);

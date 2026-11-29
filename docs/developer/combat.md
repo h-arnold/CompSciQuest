@@ -143,9 +143,10 @@ is the 1-based number shown beside each option (the answer step in [§3](#3-flow
 Only these forms are accepted: there are no letter shortcuts. A bare number
 outside a quiz takes the `unknown` path.
 
-`answer` outside a quiz is allowed and emits a friendly "nobody asked you
-anything" message. Quizzes have no time limit: the game is turn-based, and no
-clock exists in core.
+`answer` outside a quiz is allowed and emits the in-world line `That attempt is
+closed. Ask the AI about the orientation to begin again.`, telling the player
+the attempt has ended and how to start another. Quizzes have no time limit: the
+game is turn-based, and no clock exists in core.
 
 The quiz events (`quiz-started`, `question-asked`, `answer-evaluated`,
 `quiz-ended`) belong to the canonical union in

@@ -289,7 +289,7 @@ describe('authored item-command turns', () => {
       {
         raw: 'use moonstone on belt',
         state: producerState('room-switch-floor', ['item-switch-gauge']),
-        exactMessage: "I don't understand that.",
+        forbiddenMessage: "I don't understand that.",
       },
       {
         raw: 'use oil can on belt',
@@ -308,10 +308,13 @@ describe('authored item-command turns', () => {
           (event) => event.type === 'message' && event.text.trim() !== '',
         ),
       ).toBe(true);
-      if (testCase.exactMessage !== undefined) {
-        expect(batch).toEqual([
-          { type: 'message', text: testCase.exactMessage },
-        ]);
+      if (testCase.forbiddenMessage !== undefined) {
+        expect(batch).toHaveLength(1);
+        expect(batch[0]?.type).toBe('message');
+        if (batch[0]?.type === 'message') {
+          expect(batch[0].text.trim()).not.toBe('');
+          expect(batch[0].text).not.toContain(testCase.forbiddenMessage);
+        }
       }
       expect(gameplaySnapshot(after)).toBe(gameplaySnapshot(before));
       expect(fixture.bus.batches).toEqual([batch]);

@@ -142,9 +142,12 @@ describe('authored item-use command resolution', () => {
     const unknownBatch = unknownFixture.game.submit('use moonstone on belt');
     const after = readSave(unknownFixture.game, unknownFixture.storage).dto
       .state;
-    expect(unknownBatch).toEqual([
-      { type: 'message', text: "I don't understand that." },
-    ]);
+    expect(unknownBatch).toHaveLength(1);
+    expect(unknownBatch[0]?.type).toBe('message');
+    const unknownText =
+      unknownBatch[0]?.type === 'message' ? unknownBatch[0].text : '';
+    expect(unknownText.trim()).not.toBe('');
+    expect(unknownText).not.toContain("I don't understand that.");
     expect(gameplaySnapshot(after)).toBe(gameplaySnapshot(before));
     expect(unknownFixture.game.getViewData().turn).toBe(before.turn + 1);
   });

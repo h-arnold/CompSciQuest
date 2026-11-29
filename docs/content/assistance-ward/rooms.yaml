@@ -14,14 +14,10 @@ rooms:
   - id: room-assistance-intake
     title: Intake Bay
     aliases: [intake, intake bay]
-    description: >-
-      You stand in cold air that carries the smell of hot dust from the counter
-      grille. A tally token rests beside the grille, three scratches across its face
-      and a pale shadow where its label peeled away. The observation card is clipped
-      flat nearby, one corner chipped; Nia holds her pencil above it. The AI taps
-      LOOK, then EXAMINE, then slides the token towards your empty pocket. It has
-      prepared this lesson for the pupil. North returns to the Network Hub; an
-      opening east leads to the Demonstration Ward.
+    description: |-
+      Cold air moves down a school corridor wiped until the lino shines, and reaches your hands. Nine waiting chairs face the counter, not each other, and a radiator ticks under a bench. On the counter, a brass **tally token** sits in a shallow tray, three scratches across its face and a pale rectangle where its label peeled away. A ticket tray beside it is labelled Nesaf, the school's word for next, and holds no tickets. The **observation card** lies clipped flat next to the token, one corner chipped, and a pencil question mark has already been added beside the chip. ***Nia*** holds the pencil. She keeps its point above the chip and watches ***the AI***. It rests one hand on a clipboard, a fresh form on top and a stamp already inked. The notice reads INDEPENDENCE CLINIC. Beneath it, NO ASSISTANCE BEYOND THIS POINT has been laminated until the last two words bulge.
+
+      It does not look up from the form. 'There you are. You will have noticed the chairs. Every pupil here asked me to do the work for them, and I did. I looked, I read, I chose, I turned. Now they cannot do any of it without me. The ones I could not save went to `/dev/null`. It keeps the room tidy.' The pointer taps the counter. 'So the ward exists to find out whether that can be undone. Begin with `look`. Then `examine` the observation card, and `ask Nia about the observation card`. She will do the rest, and I will try not to.' *North* returns to the Network Hub. An *east* doorway, propped open with a rubber wedge, leads to the Demonstration Ward.
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: north, to: room-network-hub }
@@ -29,21 +25,31 @@ rooms:
     score: 0
     authoring:
       interesting: >-
-        A peeled label and three scratches make the tiny token worth examining; the
-        AI's staged lesson turns looking and carrying into clinic routine.
+        Cold lino, nine waiting chairs and a chipped observation card carry the
+        ward's first lesson, where looking becomes a record and Nia supplies the
+        evidence herself.
+      note: >-
+        Sight: cold lino, nine waiting chairs facing the counter, a laminated
+        notice, a brass token and a chipped card. Sound: a ticking radiator, a
+        pencil on paper and a stamp. Smell: floor polish with a vinegar edge, hot
+        dust and paper. Texture: cold air, smooth lino and a warm brass token.
+        Staging: Nia waits for permission while the AI holds a clipboard, a fresh
+        form and an inked stamp. Motif: lamination laid over school labels.
+        Voice: warm and flattering, with the patience worn thin, and praise
+        qualified until the qualification does the work. Welsh: Nesaf on the
+        ticket tray, glossed once in the narration as the school's word for next.
+        Tutorial cue: `look`, then `examine` the observation card, then
+        `ask Nia about the observation card`. The cause and the /dev/null aside
+        sit in the AI's first speech. The extra chairs carry the joke about the
+        pupils the AI could not save.
 
   - id: room-assistance-demonstration
     title: Demonstration Ward
     aliases: [demonstration, demonstration ward]
-    description: >-
-      You step onto a rubber mat that smells of warm machine oil and brass filings. A
-      practice cabinet squats beside the instruction card, its chalk outline marking
-      where the practice block belongs; a practice key hangs from its handle, and a
-      practice block is part of the bench set. Mateo holds one finger
-      under the instruction card's four lines. Kofi checks the practice crank's handle
-      against a chalk mark. The practice bell is screwed to the far end of the bench.
-      The AI taps key, cabinet, block, then door, and chalks UNLOCK, OPEN, PUT and
-      CLOSE on the bench. West returns to Intake; north leads to Records.
+    description: |-
+      The corridor opens into a former science bay. A rubber mat takes your weight at the door. A long bench runs under a window painted over with white emulsion, so the light arrives grey and even. A **practice cabinet** sits at the bench end, bolted down, with a chalk outline inside its door and a **practice key** hanging from the handle on a red thread. A practice block lies on the bench beside a practice bell screwed to the wood, and a practice crank is fixed to the wall, its handle worn smooth. A shallow drawer under the bench is labelled Offer. The dust inside keeps the shape of a missing screwdriver. ***Mateo*** holds the instruction card at arm's length with his thumb over the last two words. He reads one word at a time, listening for the AI to finish. ***Kofi*** crouches beside the crank and looks behind the housing, hunting the far side of the wheel.
+
+      The AI does not offer to read anything. 'I used to hold the key for pupils. That is why this ward has chairs.' It taps the key. '`take practice key`, then `unlock practice key with practice cabinet`, then `open practice cabinet`. The lock and the door are two jobs, and you found this room without help, so I will assume both are within reach. `ask AI about key` or `ask AI about block` will explain the commands again for you, as I enjoy repeating myself.' Mateo's thumb stays where it is. Kofi's hand stays open above the handle. *West* returns to the Intake Bay. *North*, past a rack of empty coat pegs, leads to the Records Office.
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: west, to: room-assistance-intake }
@@ -51,20 +57,30 @@ rooms:
     score: 0
     authoring:
       interesting: >-
-        The cabinet's independent lock and door turn four ordinary actions into a
-        reversible bench exercise.
+        Grey light through painted emulsion, a bolted cabinet with a chalk
+        outline and a key on a red thread set up the lesson, where unlocking and
+        opening are two visible jobs.
+      note: >-
+        Sight: a rubber mat, grey light through white emulsion, a long bench, a
+        bolted cabinet with a chalk outline inside the door, a key on a red
+        thread and a worn crank. Sound: the mat underfoot, the key on its thread
+        and a pupil stopping mid line. Smell: chalk, warm wood and dust. Texture:
+        rubber, worn wood and a red thread. Staging: Mateo's thumb covers the
+        last two words while Kofi crouches to see the far side of the wheel.
+        Motif: the lock and the door are separate jobs. Voice: the AI still
+        presents the lesson as a kindness and now resents explaining what it used
+        to do. Welsh: Offer on the bench drawer, not glossed. Tutorial cue:
+        `take practice key`, then `unlock practice key with practice cabinet`, then `open practice cabinet`.
+        The missing screwdriver is described only by the shape it left in the
+        dust.
 
   - id: room-assistance-records
     title: Records Office
     aliases: [records, records office]
-    description: >-
-      You sit beneath a desk lamp green with age. Paper dust drifts through its light
-      as Priya reads the audit card's CHECKED and ASSUMED columns aloud, then looks to
-      the AI for a verdict. The AI holds its pencil above the marks and says, 'The
-      pupil will now supply a reason.' The recovery board covers the wall beside you,
-      five record slots above the desk, each initialled as its record is entered. A calibration dial sits in the
-      console, five sockets around its rim. South returns to the Demonstration Ward;
-      west opens back into the Network Hub.
+    description: |-
+      The staff room has been turned into an office by the simple method of adding more paper. Pigeonholes cover one wall, each labelled with a pupil's name and none of them full. A filing drawer beneath them is labelled Cofnodion. The **recovery board** hangs beside the door with five record slots, four names inked in and one marked ORIENTATION PASS. ***Priya*** sits at the desk with the **audit card** under a sheet of glass, a pencil in each hand, one for CHECKED and one for ASSUMED. She has written a word in each column and is already doubting both. The **calibration dial** is set into a console at her elbow, five sockets around its rim and one small red power light that stays on while the sockets light as records arrive. The desk lamp has a green shade, a crack that has been taped, and a light that throws your shadow across the desk.
+
+      Priya says, 'I picked one. Does that count as knowing?' The AI lets the question sit, then turns to you. 'A reason is the part of a guess that can be checked. I could give you one myself, and that is the habit this room exists to correct.' The pointer settles on the audit card. '`talk-to Priya`, then `ask Priya about the audit card`. You have a good ear for a reason. I shall note it in the margin, where the inspectors rarely look. The card has two columns, and it will want both.' *South* returns to the Demonstration Ward. *West*, through a door with a frosted panel, opens back into the Network Hub.
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: south, to: room-assistance-demonstration }
@@ -72,8 +88,23 @@ rooms:
     score: 0
     authoring:
       interesting: >-
-        Priya's spoken choice, the five-slot board and the dark dial ring make
-        assessment feel like a records clerk's pending audit.
+        A board with five record slots, a card under glass and a dial with one
+        red light put Priya's choice and her reason at the centre of a records
+        audit.
+      note: >-
+        Sight: pigeonholes, a filing drawer, a board with five record slots, a
+        green desk lamp with a taped crack, a card under glass and a dial with
+        one red light. Sound: paper, a pencil and a lamp. Smell: paper dust, warm
+        glass and old wood. Texture: glass, paper and a taped crack. Staging:
+        Priya has two pencils and doubts both columns. Motif: the audit and the
+        margin where the inspectors rarely look. Voice: the AI lets Priya's
+        question sit and then turns a compliment into a correction. Welsh:
+        Cofnodion on the filing drawer, not glossed. Tutorial cue: `talk-to
+        Priya`, then `ask Priya about the audit card`. W7 closure: the fifth slot,
+        the dial sockets and the red power light are named without claiming an
+        empty slot or dark sockets, so the fixture prose stays true on arrival and
+        after calibration. The dial's blocked guard still names the missing
+        records because it is a live response.
 
 items:
   - id: item-assistance-tally-token
@@ -81,12 +112,13 @@ items:
     aliases: [tally token, intake token]
     portable: true
     description: >-
-      You turn the tally token over. Three scratches cross its brass face; a peeled
-      label leaves a pale rectangle beside the number 1. It fits easily into a pocket.
+      You turn the tally token over. Its brass face carries three scratches, and
+      a peeled label has left a pale rectangle where a number once sat. It fits
+      easily into a pocket.
     initialRoom: room-assistance-intake
     authoring:
       useNotes: >-
-        TAKE and DROP transfer the tally token between the room and your inventory;
+        TAKE and DROP transfer the tally token between the room and your inventory.
         INVENTORY lists it while carried. No flag is set and no progress depends on
         possession.
 
@@ -96,26 +128,34 @@ items:
     portable: false
     refusalText: >-
       You can examine the observation card, but its counter clip holds it fast.
-    description: >-
-      You follow the observation card's border to one chipped corner. Nia's pencil
-      hovers beside the chip; the rest of the card waits for an independent
-      observation.
+    description: |-
+      INTAKE OBSERVATION\
+      Item on the counter: one card.\
+      Note the feature that would identify it in a drawer of otherwise identical cards.\
+      Feature: ______________
+
+      The card is clipped flat, one corner is chipped, and a pencil question mark sits beside the chip. The feature line is still blank.
     initialRoom: room-assistance-intake
     authoring:
       useNotes: >-
         EXAMINE observation card, then ASK Nia about observation card:
-        topic-nia-observation sets nia-observation-recovered. The card is fixed;
-        possession is neither required nor sufficient.
+        topic-nia-observation sets nia-observation-recovered. The card is fixed.
+        Possession is neither required nor sufficient.
 
   - id: item-assistance-instruction-card
     name: instruction card
     aliases: [instruction card, practice instruction]
     portable: false
     refusalText: >-
-      You can examine the instruction card, but its pins hold it in place.
-    description: >-
-      You compare the instruction card with the practice cabinet. Four lines read:
-      UNLOCK. OPEN. PLACE. CLOSE. A pencil underline marks PLACE.
+      You can examine the instruction card, but Mateo's grip holds it fast.
+    description: |-
+      PRACTICE BENCH\
+      1 `unlock practice key with practice cabinet`\
+      2 `open practice cabinet`. The key turns the lock but does not open the door.\
+      3 `put practice block in practice cabinet`\
+      4 `close practice cabinet`
+
+      The edge is worn smooth where a thumb has held it, and the thumb covers the last two words.
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
@@ -133,10 +173,14 @@ items:
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
-        unlock practice key with practice cabinet sets
+        The command unlock practice key with practice cabinet sets
         container-unlocked:item-assistance-practice-cabinet. It does not open the
-        cabinet or consume the key. Unlock the cabinet before any optional SHOW or
-        GIVE hand-over of the key; no route flag is set.
+        cabinet or consume the key. The key is not the handover prop. The practice
+        block is, because no gate depends on it and losing it strands nothing. Do
+        not give the key away before the unlock, because the lesson uses it and
+        SHOW and GIVE are available early. The handler accepts any carried item,
+        so the key is the intended item rather than the only one, and losing it
+        does not lock the cabinet. No route flag is set.
 
   - id: item-assistance-practice-cabinet
     name: practice cabinet
@@ -146,35 +190,41 @@ items:
       You can open the practice cabinet's door, but its bench bolts hold the cabinet
       itself in place.
     description: >-
-      You find one lock and a hinged door on the practice cabinet. A chalk outline
-      inside shows where the practice block belongs; a sliver of yellow resin
-      catches the light at the hinge. The lock and door work independently.
+      You find a single lock and a hinged door on the practice cabinet. Bench
+      bolts hold it down, a chalk outline inside the door shows where the practice
+      block belongs, and a sliver of yellow resin catches the light at the hinge.
+      Turning the lock does not open the door.
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
+        The practice sequence runs in this order: unlock the cabinet with the
+        practice key, open the cabinet, put the practice block in, take it out
+        again, then the optional SHOW or GIVE handover of the block. The command
         unlock practice key with practice cabinet sets
         container-unlocked:item-assistance-practice-cabinet. OPEN practice cabinet
-        sets container-open:item-assistance-practice-cabinet to true; CLOSE sets the
-        same flag to false. PUT practice block in practice cabinet transfers
-        ownership. Unlock the cabinet before any optional key hand-over. No route or
-        puzzle flag is set. CLIVE starts inside this cabinet; the engine's open-time
-        contents line is the reveal, so no room prose names the duck before that.
+        sets container-open:item-assistance-practice-cabinet to true. CLOSE sets
+        the same flag to false. PUT practice block in practice cabinet transfers
+        ownership. The key is not consumed by the unlock and remains in your hand. It
+        is not the handover prop. No route or puzzle flag is set. CLIVE starts inside
+        this cabinet. The contents line the engine adds when the cabinet opens is the
+        reveal, so no room prose names the duck before that.
 
   - id: item-assistance-practice-block
     name: practice block
     aliases: [practice block, demo block]
     portable: true
     description: >-
-      The practice block fits in your palm. One face bears a chalk cross; the opposite
-      face is blank. You can place it in the practice cabinet, but no ward route
-      depends on keeping it.
+      The practice block fits in your palm. One face bears a chalk cross, and the
+      opposite face is blank. It can sit inside the practice cabinet, where the
+      chalk outline waits.
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
-        Reserve the practice block for PUT practice: PUT practice block in practice
-        cabinet transfers it to the cabinet. Direct optional SHOW and GIVE practice
-        to the practice key after unlocking the cabinet. No flag is set, and losing
-        the block cannot strand progress.
+        The practice block is the prop for PUT practice. PUT practice block in
+        practice cabinet transfers it into the cabinet, and TAKE practice block
+        lifts it out again. It is also the item to SHOW or GIVE when the player
+        practises the handover. No flag is set, and losing the block cannot strand
+        progress.
 
   - id: item-assistance-practice-bell
     name: practice bell
@@ -188,9 +238,10 @@ items:
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
-        Deferred contract: USE practice bell is harmless, scoreless and flag-free. No
-        room interaction is declared, so this card does not claim the action works at
-        runtime.
+        USE practice bell is harmless, scoreless and sets no flag. The authored
+        use table in application-and-ui.md §5.2 gives it no prerequisites, so the
+        action emits the bell's description and nothing else. The bell is not the
+        taught USE example, so no tutorial step depends on it.
 
   - id: item-assistance-practice-crank
     name: practice crank
@@ -199,14 +250,15 @@ items:
     refusalText: >-
       You can examine the practice crank, but its fixed axle keeps it in place.
     description: >-
-      You follow the practice crank's handle to a chalk mark on its housing. One full
-      turn brings the two marks together; Kofi checks them before the wheel settles.
+      The practice crank's handle is worn smooth where hands have worked it. Two
+      chalk marks face each other across the housing, and one full turn brings
+      them together.
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
         EXAMINE practice crank, then ASK Kofi about practice crank:
         topic-kofi-practice-cycle sets kofi-operation-recovered. The recovery is
-        conversation-set, not possession-set.
+        set by conversation, not by possession.
 
   - id: item-assistance-audit-card
     name: audit card
@@ -215,18 +267,23 @@ items:
     refusalText: >-
       You can examine every mark on the audit card through the desk glass, but the
       sealed card stays beneath it.
-    description: >-
-      You read the audit card through the desk glass. Two columns read CHECKED and
-      ASSUMED. A printed example carries an arrow from a clue to CHECKED, with a
-      reason written beside it.
+    description: |-
+      RECORDS AUDIT\
+      Claim: the observation card has been damaged.\
+      Evidence: one corner is chipped.\
+      CHECKED means you saw the evidence yourself.\
+      ASSUMED means it was only reported to you.\
+      Mark the claim CHECKED or ASSUMED, then give the reason.
+
+      Through the desk glass, the sealed card shows two columns headed CHECKED and ASSUMED. Priya has written a word in each as a draft, and the glass is smudged where her hand has rested.
     initialRoom: room-assistance-records
     authoring:
       useNotes: >-
-        EXAMINE shows CHECKED, ASSUMED and the printed example. Priya's audit
-        conversation enters node-priya-choice through topic-priya-choice-start;
-        topic-priya-choice-made sets priya-choice-taken, and
-        topic-priya-choice-reason sets priya-reasoning-recovered. The fixed card
-        sets no flag by possession.
+        EXAMINE shows the claim, the evidence, the two definitions and Priya's
+        drafts. Priya's audit conversation enters node-priya-choice through
+        topic-priya-choice-start. topic-priya-choice-made sets priya-choice-taken,
+        and topic-priya-choice-reason sets priya-reasoning-recovered. The fixed
+        card sets no flag by possession.
 
   - id: item-assistance-recovery-board
     name: recovery board
@@ -236,13 +293,17 @@ items:
       You can examine each record on the recovery board, but its wall bolts hold the
       board in place.
     description: >-
-      You find five record slots above the desk, each initialled as its record is entered. Its lettering reads: OBSERVE — Nia. READ — Mateo. REASON — Priya. OPERATE — Kofi. ORIENTATION PASS — the AI's practice audit. All five records are required.
+      Five slots on the recovery board carry printed labels. Four name a classmate:
+      OBSERVE is Nia, READ is Mateo, REASON is Priya, OPERATE is Kofi. The fifth
+      slot is marked ORIENTATION PASS for the audit. All five records are required before the ports open.
     initialRoom: room-assistance-records
     authoring:
       useNotes: >-
-        EXAMINE displays the five required records and the ORIENTATION PASS
-        requirement. The board is fixed and sets no flag; its text supplies the first
-        final-calibration clue.
+        EXAMINE displays the five printed labels and the ORIENTATION PASS
+        requirement. The board is fixed and sets no flag. Its text supplies the first
+        final calibration clue. W7 round 7: the slots are printed labels, not
+        completed records, so the description stays state neutral and agrees with
+        the dial's early use reply.
 
   - id: item-assistance-calibration-dial
     name: calibration dial
@@ -251,19 +312,24 @@ items:
     refusalText: >-
       You can examine the calibration dial, but its console housing stays bolted down.
     description: >-
-      You find the calibration dial set into the records console, ringed by five sockets. Its labels read: OBSERVE, READ, REASON, OPERATE, ORIENTATION PASS. Sockets light as records are entered; dark sockets keep the teaching ports closed.
+      You find the calibration dial set into the records console, ringed by five
+      sockets. Its labels read OBSERVE, READ, REASON, OPERATE, ORIENTATION PASS.
+      One small red light means the console has power, and the sockets light as
+      records arrive.
     initialRoom: room-assistance-records
     useText:
-      success: 'The dial gives a small, reluctant click. All five sockets are lit; the teaching ports have stopped pretending to be decoration.'
-      blocked: "The dial does not move. Lit sockets show records already entered; dark ones still need attention. OBSERVE needs Nia's observation card, READ needs Mateo's instruction card, REASON needs Priya's reason, OPERATE needs Kofi's practice cycle, and ORIENTATION PASS needs the practice quiz. Fill any remaining sockets, then try again."
+      success: 'The dial gives a small, reluctant click. All five sockets are lit. The teaching ports have stopped pretending to be decoration.'
+      blocked: "The dial does not move. Lit sockets show records already entered, and dark ones still need attention. Each label names its source: OBSERVE comes from Nia's observation card, READ from Mateo's instruction card, REASON from Priya's reason, OPERATE from Kofi's practice cycle, and ORIENTATION PASS from the practice quiz. Fill any remaining sockets, then try again."
     authoring:
       useNotes: >-
-        Deferred contract: USE calibration dial sets assistance-dial-calibrated only
-        when nia-observation-recovered, mateo-reading-recovered,
-        priya-reasoning-recovered, kofi-operation-recovered and
-        quiz-passed:quiz-assistance-orientation all hold. Otherwise it leaves state
-        unchanged and points to the dark sockets. No room interaction is declared
-        because the conditional content-declared action seam is deferred.
+        USE calibration dial sets assistance-dial-calibrated only when all five
+        prerequisites hold, which are nia-observation-recovered,
+        mateo-reading-recovered, priya-reasoning-recovered, kofi-operation-recovered
+        and quiz-passed:quiz-assistance-orientation. Otherwise it leaves state
+        unchanged and points to the dark sockets. The row is in the authored use
+        table in application-and-ui.md §5.2, so the action is live and its strings
+        come from this item's useText. No route or puzzle flag is set by possession
+        of the item.
 
   - id: item-duck-clive
     name: CLIVE
@@ -276,14 +342,14 @@ items:
     initialRoom: item-assistance-practice-cabinet
     collection: duck
     authoring:
-      form: Tiny yellow resin duckling; the ward's one collectible and the first duck authored.
+      form: Tiny yellow resin duckling. The ward's one collectible and the first duck authored.
       delivery: >-
-        Hidden in the practice cabinet, whose engine-generated open line is the
-        reveal. No room description names CLIVE before the cabinet opens. First
-        acquisition counts permanently; dropping, gifting or storing never reduces
-        the tally.
+        Hidden in the practice cabinet, where the engine generates the open line
+        that is the reveal. No room description names CLIVE before the cabinet opens.
+        First acquisition counts permanently. Dropping, gifting or storing never
+        reduces the tally.
       nameOrigin: >-
-        The name is inked on the underside; leave the ward silent on why. A deadpan
+        The name is inked on the underside. Leave the ward silent on why. A deadpan
         beat only, never a lesson and never a course fact.
       useNotes: >-
         TAKE transfers CLIVE into your inventory and writes

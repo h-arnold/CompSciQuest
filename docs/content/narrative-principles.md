@@ -5,7 +5,8 @@ writing, the storyline and the narrative fail to engage them. This overarching
 goal outranks every rule below.
 
 Do not use semicolons, hyphens, dashes or em dashes in prose. They make writing
-dense and difficult to read, so rewrite the sentence to avoid them.
+dense and difficult to read. Prefer full stops and rewrite the sentence. Do not
+replace a semicolon with a comma splice or a chain of "and".
 
 ## 1. Purpose and authority
 
@@ -39,10 +40,17 @@ dense and difficult to read, so rewrite the sentence to avoid them.
   clue, a sensory detail, a character reaction — never a bare "you can't" or
   "nothing happens". This includes `use` on the wrong target and `answer`
   outside a quiz (N5).
-- A typical 14–16 year-old can identify the point of a line and its bearing on
-  the current situation without authoring vocabulary or engine knowledge.
-  Merely restating an instruction, listing global mechanics or exposing design
-  constraints is a major finding (N9).
+
+  N5 is about the response to a command. It does not require every sentence
+  inside the response to carry a separate clue. A response may use a setup
+  sentence and a landing sentence.
+
+- A typical GCSE learner can identify the point of the reply or short passage and
+  its bearing on the current situation without authoring vocabulary or engine
+  knowledge. A single sentence may be setup, texture or a character beat. The
+  passage must be clear, not every sentence has to stand alone. Merely restating
+  an instruction, listing global mechanics or exposing design constraints is a
+  major finding (N9).
 - Avoid repetition of sentence structures or writing effects. Especially cliches such as:
   - It's not x it y.
   - Repetitions of what something is not. This is appropriate when used sparingly.
@@ -261,6 +269,15 @@ diegetic (N3).
   humiliated by the situation; the reader is never addressed.
 - This sits alongside T1 and A5: no "parser error" phrasing and no out-of-character
   defaults.
+
+**Scoped tutorial exception.** The Assistance Ward is the game's controls
+tutorial, and its lesson topics may name the controls they teach, including the
+save, load, download, import and restart commands and the lives and score terms
+tied to them. Those controls are the subject of the lesson, so this section is
+read with that exception inside the ward. The ward default and every other area
+keep this section unchanged. The authorised topics and the scope are pinned in
+[assistance-ward.md §6.2](topics/assistance-ward.md#62-explicit-command-guide-contract-2026-11-28)
+and [§9.1](topics/assistance-ward.md#91-quiz-assistance-orientation).
 
 **Non-example:** "Nice try — the author never planned for that." Fun in a
 different game; forbidden here.

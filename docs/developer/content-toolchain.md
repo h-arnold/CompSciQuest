@@ -42,6 +42,23 @@ literal block are indented consistently with the rest of the block; YAML strips
 that indentation, so the Markdown reaches the transcript unchanged. No schema
 change is required: descriptions and responses are already strings.
 
+A literal block keeps its newlines in the string, but the Markdown boundary
+joins single newlines into spaces, so a printed form, a list of steps or an
+address block still arrives as one line. End every line except the last with a
+backslash hard break. A blank line still starts a new paragraph and needs no
+backslash. Use the backslash rather than two trailing spaces, which formatters
+and editors strip. A folded scalar cannot carry the structure because it removes
+the newlines before rendering. The rule applies to item descriptions, room
+descriptions and every other authored block that renders as Markdown, through
+[application-and-ui.md §6.1](application-and-ui.md#61-event-to-view-mapping).
+
+```yaml
+description: |-
+  Name: ______________\
+  Date: ______________\
+  Signed: ____________
+```
+
 Card allocation follows the ownership rule in
 [bible §4.2](../content/content-bible.md#42-card-ownership-by-area):
 an artefact belongs in the card of the area that uses it. The validator and

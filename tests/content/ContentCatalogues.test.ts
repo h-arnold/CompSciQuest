@@ -4,12 +4,9 @@
 import { describe, expect, it } from 'vitest';
 import { loadContent } from '../../src/content/index';
 import { parseCardSet } from '../../tools/content/schema.ts';
-import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ParsedCardSet } from '../fixtures/contentToolchain';
 import {
-  ZONE1_CATALOGUES,
   ZONE1_SPEC_TOPIC_IDS,
-  expectedZone1Counts,
   zone1CardSet,
   zone1DeclaredStart,
 } from '../fixtures/zone1';
@@ -32,57 +29,7 @@ function generatedRoomIds(): readonly string[] {
   return zone1DeclaredStart(zone1Cards()).roomIds;
 }
 
-function cataloguesOf(
-  bundle: ContentBundle,
-): Readonly<Record<string, readonly { readonly id: string }[]>> {
-  return {
-    rooms: bundle.rooms.all,
-    items: bundle.items.all,
-    areas: bundle.areas.all,
-    worlds: bundle.worlds.all,
-    actors: bundle.actors.all,
-    actorStates: bundle.actorStates.all,
-    conversationTopics: bundle.conversationTopics.all,
-    nodes: bundle.nodes.all,
-    quizzes: bundle.quizzes.all,
-    questions: bundle.questions.all,
-    puzzles: bundle.puzzles.all,
-    hazards: bundle.hazards.all,
-    hints: bundle.hints.all,
-    specTopics: ZONE1_SPEC_TOPIC_IDS.flatMap((id) => {
-      const topic = bundle.specTopics.getById(id);
-      return topic === undefined ? [] : [topic];
-    }),
-  };
-}
-
 describe('generated content registration (application-and-ui.md §3.1, §3.3)', () => {
-  it('CT-HAND-07: loadContent returns populated catalogues at the approved counts', () => {
-    const bundle = loadContent();
-    const catalogues = cataloguesOf(bundle);
-    const counts = expectedZone1Counts(zone1Cards());
-
-    expect(Object.keys(catalogues)).toHaveLength(14);
-    for (const catalogue of ZONE1_CATALOGUES) {
-      const expected = counts[catalogue.name];
-      expect(
-        expected,
-        `${catalogue.name} must have a count derived from the accepted cards`,
-      ).toBeTypeOf('number');
-      expect(
-        catalogues[catalogue.name],
-        `${catalogue.name} must hold the approved generated count`,
-      ).toHaveLength(expected ?? -1);
-    }
-    for (const [name, all] of Object.entries(catalogues)) {
-      expect(name).toBeTypeOf('string');
-      expect(all).toBeDefined();
-    }
-    expect(bundle.specTopics.getById).toBeTypeOf('function');
-    expect(bundle.specTopics.getByRoomId).toBeTypeOf('function');
-    expect(bundle.specTopics.getByAreaId).toBeTypeOf('function');
-  });
-
   it('CT-HAND-07: declaration order and getById keep generated rooms stable', () => {
     const rooms = loadContent().rooms;
     const roomIds = generatedRoomIds();

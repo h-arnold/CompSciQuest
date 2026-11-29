@@ -13,7 +13,8 @@ export interface QuizSystemDependencies {
   readonly bundle: ContentBundle;
 }
 
-const NO_QUESTION = 'Nobody asked you anything.';
+export const NO_QUESTION_MESSAGE =
+  'That attempt is closed. Ask the AI about the orientation to begin again.';
 const OUT_OF_RANGE = 'That answer is not one of the choices.';
 
 function message(text: string): Effect {
@@ -27,7 +28,7 @@ export function createQuizSystem(
     handle(command, state): readonly Effect[] {
       if (command.kind !== 'answer') return [];
       const quizId = state.quiz.activeQuizId;
-      if (quizId === undefined) return [message(NO_QUESTION)];
+      if (quizId === undefined) return [message(NO_QUESTION_MESSAGE)];
       const quiz = dependencies.bundle.quizzes.getById(quizId);
       const questionId = state.quiz.questionIds[state.quiz.index];
       const question =
@@ -35,7 +36,7 @@ export function createQuizSystem(
           ? undefined
           : dependencies.bundle.questions.getById(questionId);
       if (quiz === undefined || question === undefined) {
-        return [message(NO_QUESTION)];
+        return [message(NO_QUESTION_MESSAGE)];
       }
       // The player types a 1-based number; the stored choice is 0-based.
       const option = command.option - 1;

@@ -387,6 +387,9 @@ function takeHandler(
   ];
 }
 
+export const UNKNOWN_COMMAND_MESSAGE =
+  'Nothing here answers to that. Have a look around, or type help for the controls.';
+
 function fixedMessage(text: string): CommandHandler {
   // The unknown handler honours a command-supplied in-voice reply (for example
   // the one-target unlock nudge); every other path keeps the fixed line.
@@ -459,7 +462,7 @@ const HANDLERS: { readonly [K in Command['kind']]: CommandHandler } = {
   inventory: inventoryHandler,
   score: scoreHandler,
   help: () => [message(helpText())],
-  unknown: fixedMessage("I don't understand that."),
+  unknown: fixedMessage(UNKNOWN_COMMAND_MESSAGE),
   'talk-to': npcHandler,
   ask: npcHandler,
   tell: npcHandler,

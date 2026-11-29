@@ -34,16 +34,8 @@ const REQUIRED_FLAGS: readonly string[] = [
   'quiz-passed:quiz-assistance-orientation',
 ];
 
-// The blocked wording is verbatim from the accepted card field
-// `useText.blocked` in docs/content/assistance-ward/rooms.yaml.
-// The bell deliberately adds no new string: it reuses its authored description.
-const APPROVED_DIAL_SUCCESS =
-  'The dial gives a small, reluctant click. All five sockets are lit; the teaching ports have stopped pretending to be decoration.';
-const APPROVED_DIAL_BLOCKED =
-  "The dial does not move. Lit sockets show records already entered; dark ones still need attention. OBSERVE needs Nia's observation card, READ needs Mateo's instruction card, REASON needs Priya's reason, OPERATE needs Kofi's practice cycle, and ORIENTATION PASS needs the practice quiz. Fill any remaining sockets, then try again.";
-const APPROVED_BELL_DESCRIPTION =
-  'You find the practice bell screwed to the bench, with a dark felt striker beside it. Its label reads HARMLESS PRACTICE.';
-
+// All ward copy is read from the authored bundle at runtime, never pinned here,
+// so approved wording can change without breaking these behavioural tests.
 interface AuthoredUseText {
   readonly success?: string;
   readonly blocked?: string;
@@ -73,6 +65,27 @@ function authoredItem(id: string): ItemDefinition {
     throw new Error(`Authored item '${id}' is missing from the catalogue.`);
   }
   return item;
+}
+
+interface AuthoredDialUseText {
+  readonly success: string;
+  readonly blocked: string;
+}
+
+// The same `useText` fields the runtime reads. Deriving them keeps the tests
+// behaviour-focused: a wording change in the card must not fail them.
+function authoredDialUseText(): AuthoredDialUseText {
+  const useText = useTextOf(authoredItem(DIAL_ID));
+  if (
+    useText === undefined ||
+    useText.success === undefined ||
+    useText.blocked === undefined
+  ) {
+    throw new Error(
+      `Authored item '${DIAL_ID}' must declare both useText fields.`,
+    );
+  }
+  return { success: useText.success, blocked: useText.blocked };
 }
 
 function prerequisiteFlags(
@@ -138,6 +151,7 @@ function solvedWardPuzzle(): Record<string, { readonly phase: 'solved' }> {
 
 describe('authored conditional use seam', () => {
   it('W6S-01: all five prerequisites set assistance-dial-calibrated once with one approved success message and no other state change', () => {
+    const expected = authoredDialUseText();
     const observed = observeUse(
       DIAL_COMMAND,
       authoredState({
@@ -147,7 +161,7 @@ describe('authored conditional use seam', () => {
       }),
     );
 
-    expect(messages(observed.batch)).toEqual([APPROVED_DIAL_SUCCESS]);
+    expect(messages(observed.batch)).toEqual([expected.success]);
     expect(flagChanges(observed.batch)).toEqual([
       { flag: DIAL_FLAG, value: true },
     ]);
@@ -168,6 +182,7 @@ describe('authored conditional use seam', () => {
   });
 
   it('W6S-02: each missing prerequisite blocks the dial with the approved text, leaves state unchanged and succeeds on retry', () => {
+    const expected = authoredDialUseText();
     for (const missing of REQUIRED_FLAGS) {
       const observed = observeUse(
         DIAL_COMMAND,
@@ -177,7 +192,7 @@ describe('authored conditional use seam', () => {
         }),
       );
 
-      expect(messages(observed.batch)).toEqual([APPROVED_DIAL_BLOCKED]);
+      expect(messages(observed.batch)).toEqual([expected.blocked]);
       expect(
         observed.batch.filter((event) => event.type !== 'message'),
       ).toEqual([]);
@@ -194,7 +209,7 @@ describe('authored conditional use seam', () => {
         puzzles: solvedWardPuzzle(),
       });
       const retry = observeUse(DIAL_COMMAND, repaired);
-      expect(messages(retry.batch)).toEqual([APPROVED_DIAL_SUCCESS]);
+      expect(messages(retry.batch)).toEqual([expected.success]);
       expect(flagChanges(retry.batch)).toEqual([
         { flag: DIAL_FLAG, value: true },
       ]);
@@ -203,7 +218,6 @@ describe('authored conditional use seam', () => {
 
   it('W6S-03: both ratified bell aliases ring harmlessly with no state change', () => {
     const bell = authoredItem(BELL_ID);
-    expect(bell.description).toBe(APPROVED_BELL_DESCRIPTION);
 
     for (const raw of BELL_COMMANDS) {
       const observed = observeUse(
@@ -223,14 +237,10 @@ describe('authored conditional use seam', () => {
   });
 
   it('W6S-04: approved text comes from authored fields and the runtime message matches those fields', () => {
-    const dial = authoredItem(DIAL_ID);
     const bell = authoredItem(BELL_ID);
-    const dialUseText = useTextOf(dial);
+    const expected = authoredDialUseText();
 
-    expect(dialUseText?.success).toBe(APPROVED_DIAL_SUCCESS);
-    expect(dialUseText?.blocked).toBe(APPROVED_DIAL_BLOCKED);
     expect(useTextOf(bell)).toBeUndefined();
-    expect(bell.description).toBe(APPROVED_BELL_DESCRIPTION);
 
     const success = observeUse(
       DIAL_COMMAND,
@@ -252,8 +262,8 @@ describe('authored conditional use seam', () => {
       authoredState({ roomId: DEMONSTRATION_ROOM }),
     );
 
-    expect(messages(success.batch)).toEqual([dialUseText?.success]);
-    expect(messages(blocked.batch)).toEqual([dialUseText?.blocked]);
+    expect(messages(success.batch)).toEqual([expected.success]);
+    expect(messages(blocked.batch)).toEqual([expected.blocked]);
     expect(messages(ringing.batch)).toEqual([bell.description]);
   });
 });

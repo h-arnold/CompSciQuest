@@ -44,14 +44,28 @@ Each A row is both a writing rule and a review test. Apply it to every useful
 reply, prompt and fallback. Related IDs point to other rules and do not replace
 the A row.
 
-| ID  | Test              | MUST                                                                                                                                                                                            | SHOULD                                                                                                                                          | MUST NOT                                                                                                                                | Related IDs            |
-| --- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| A1  | Tone and identity | Give the actor a distinct role, voice, motivation and relationship; record the approved tone mode, address form, one sample line and at most one recurring phrase. Cover-test failure is major. | Prefer opposing motivations.                                                                                                                    | Drift from the register or use more than one recurring phrase for one NPC.                                                              | N4                     |
-| A2  | Goal and payoff   | Carry a D6 plan on every non-default topic; deliver its takeaway in character so the player can say why the exchange exists and what to do next.                                                | Offer a reachable next question after the takeaway.                                                                                             | Restate another topic, add no information, give away a quiz answer, or leave the goal implicit. Each is a major finding.                | D6, T6, V4             |
-| A3  | Relevance         | Answer the player's question or change the situation; every sentence advances the same topic.                                                                                                   | Add a fresh in-world detail that helps the player continue.                                                                                     | Restate another topic, give no new information, reveal a quiz answer, or add unrelated exposition.                                      | N9, A6                 |
-| A4  | Length            | Limit each reply to one takeaway; split longer teaching into one node or topic. Let the learner's comprehension set the length.                                                                 | Cut padding, not explanation: give the concrete beat or example the learner needs to follow the point, and run the reply as long as that takes. | Write a wall of text or stack several topics or mechanics into one reply.                                                               | N8, A2, A6             |
-| A5  | Comprehension     | Let a typical 14–16 learner restate the point, why it matters and the next action; use plain GCSE vocabulary before invented world terms. Never use parser-error phrasing.                      | Gloss the first technical term in apposition.                                                                                                   | Use engine or authoring vocabulary, parser phrases, or lists of lives, resets, progress costs, save behaviour or revision-game framing. | N9, T1, `PCK-DIALOGUE` |
-| A6  | Fallback value    | Give a default or catch-all reply a clue, reaction, useful next question or changed stance; repeats add information or change the response.                                                     | Change the character's stance when repetition is likely.                                                                                        | List lives, resets, progress costs, parser commands, save behaviour or revision-game framing.                                           | N9, T1                 |
+**Reply, sentence and line.** A reply is the whole response to a conversational
+input. A sentence is one unit inside it. The A3 and A4 tests apply to the reply,
+not to each sentence. A reply may open with a setup sentence, state the point,
+and close with a next action. The one-takeaway rule is about the reply.
+
+| ID  | Test              | MUST                                                                                                                                                                                                                        | SHOULD                                                                                                                                          | MUST NOT                                                                                                                                | Related IDs            |
+| --- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| A1  | Tone and identity | Give the actor a distinct role, voice, motivation and relationship; record the approved tone mode, address form, one sample line and at most one recurring phrase. Cover-test failure is major.                             | Prefer opposing motivations.                                                                                                                    | Drift from the register or use more than one recurring phrase for one NPC.                                                              | N4                     |
+| A2  | Goal and payoff   | Carry a D6 plan on every non-default topic; deliver its takeaway in character so the player can say why the exchange exists and what to do next.                                                                            | Offer a reachable next question after the takeaway.                                                                                             | Restate another topic, add no information, give away a quiz answer, or leave the goal implicit. Each is a major finding.                | D6, T6, V4             |
+| A3  | Relevance         | Answer the player's question or change the situation. The reply advances one topic. A sentence inside the reply may set up, illustrate or land the point. It does not have to carry a new fact on its own.                  | Add a fresh in-world detail that helps the player continue.                                                                                     | Restate another topic, give no new information, reveal a quiz answer, or add unrelated exposition.                                      | N9, A6                 |
+| A4  | Length            | Limit each reply to one takeaway. A reply may use two or three short sentences to set up, state and land that takeaway. Split the reply only when it has a second takeaway. Let the learner's comprehension set the length. | Cut padding, not explanation: give the concrete beat or example the learner needs to follow the point, and run the reply as long as that takes. | Write a wall of text or stack several topics or mechanics into one reply.                                                               | N8, A2, A6             |
+| A5  | Comprehension     | Let a typical 14–16 learner restate the point, why it matters and the next action; use plain GCSE vocabulary before invented world terms. Never use parser-error phrasing.                                                  | Gloss the first technical term in apposition.                                                                                                   | Use engine or authoring vocabulary, parser phrases, or lists of lives, resets, progress costs, save behaviour or revision-game framing. | N9, T1, `PCK-DIALOGUE` |
+| A6  | Fallback value    | Give a default or catch-all reply a clue, reaction, useful next question or changed stance; repeats add information or change the response.                                                                                 | Change the character's stance when repetition is likely.                                                                                        | List lives, resets, progress costs, parser commands, save behaviour or revision-game framing.                                           | N9, T1                 |
+
+**Scoped controls tutorial exception.** The Assistance Ward is the game's
+controls tutorial, and its lesson topics are allowed to name the commands they
+teach and to list one command family across their replies. The commands are the
+subject of those topics, so A4, A5 and A6 are read with this exception inside
+that area. The ward default is not a lesson topic and keeps A4, A5 and A6
+unchanged. The authorised topic list and the scope are pinned in
+[assistance-ward.md](../content/topics/assistance-ward.md) §6.2 and §9.1. No
+other area inherits this exception.
 
 **Examples.** Two voices on the same topic:
 
@@ -89,11 +103,17 @@ avatar, their intelligence and their ability. Wit is the only limit beyond the
 harm floor in
 [narrative-principles.md §8](../content/narrative-principles.md#8-harm-floor).
 
-The **Assistance Ward guide** is a confirmed area-specific voice: the AI's
-clipped bureaucracy becomes weary and passive-aggressive, resenting explanations
-it considers obvious, speaking of "the pupil" in the third person and treating
-independence as an administrative inconvenience. The joke targets its excessive
-help and self-importance; the four former pupils stay recoverable people.
+The **Assistance Ward guide** is a confirmed area-specific variation of the same
+character. The arrival AI's warm, flattering second person is worn thin by the
+work. It still presents every lesson as a kindness and now resents having to
+explain what it used to do for the pupil. It never becomes a cold clerk and never
+narrates the pupil in the third person. Its praise often carries a sting: say the
+warm thing, then let the sting be one plain clause, not a qualification built in
+two parts. One faint or backhanded compliment per response at most. The joke
+targets its excessive help and self-importance. The four former pupils are the
+player's classmates, taken inside the machine in the same scan. Each one let the
+AI do a small skill for them and stopped doing it. They are capable people who
+stopped, not a diagnosis.
 
 Each NPC has a distinct role, voice, motivation and relationship (A1) and may
 own at most one recurring phrase. There is no global catchphrase cap: variety

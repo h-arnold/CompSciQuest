@@ -74,10 +74,10 @@ and its examples.
    topic from the pinned intents (A2, D6;
    [D6](../../docs/developer/npcs.md#dialogue-plan-metadata-d6)).
 3. **Draft responses** before `match`, `isActive` and `effects`; apply A3–A5
-   from `npcs.md` to every line. Bold italic marks a person the player can
+   from `npcs.md` to every reply. Bold italic marks a person the player can
    address; quoted speech takes no style; inline code inside speech is allowed
    only when an NPC dictates code or a value ([N10](../../docs/content/narrative-principles.md#markdown-affordance-formatting-n10)).
-4. **Test** each line against A1/A5 and each plan against A2; revise until the
+4. **Test** each reply against A1/A5 and each plan against A2. Revise until the
    takeaway survives without the plan.
 5. **Write the fallback** against A6, then move to pass 2.
 

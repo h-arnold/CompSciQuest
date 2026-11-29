@@ -257,7 +257,22 @@ describe('one-command turn pipeline', () => {
 
   it('P-TURN-09: every applied effect yields at least one buffered event', async () => {
     const calls: string[] = [];
-    const state = makeRuntimeState(makeStateDto());
+    // Start with no completed topics so complete-topic is a genuine first
+    // transition and its notice survives the pre-turn publish filter.
+    const state = makeRuntimeState(
+      makeStateDto({
+        progress: [
+          {
+            worldId: 'world-stub',
+            areaId: 'area-stub',
+            visitedRooms: ['room-stub-start'],
+            completedTopics: [],
+            earnedScore: 3,
+            maxScore: 10,
+          },
+        ],
+      }),
+    );
     const applier = await loadEffectApplier(state, {
       random: new FakeRandom(),
     });

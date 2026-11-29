@@ -1,5 +1,7 @@
 # Onboarding area: The Assistance Ward
 
+**Status: Gate 0 depth revision approved by the user on 2026-11-28.** The ward's rooms, items, pupil profiles and tutorial presentation are being revised to the arrival card's depth. The area, room cluster, gates, IDs, aliases, flags, quiz keys and puzzle requirements are unchanged. Design stages 1, 2, 3, 4 and 5 are reopened in that order. The six ward cards remain approved for runtime purposes but are not final for this revision. The earlier approval record below is retained as the pre-revision state.
+
 **Status: Gate 0 curated set approved by the user on 2026-11-26. All six ward
 cards and five existing-card amendments returned and passed `content:validate`
 after W4 revision round 1. Both independent reviewers returned FAIL on
@@ -13,6 +15,56 @@ validates. Final content-critic and focused PCK re-reviews are PASS with no find
 All six ward cards now carry `status: approved` and the full set revalidates. The final whole-set V4 review returned PASS WITH MINORS with no blocker or major; focused minor closure is complete at W5 (content-critic PASS WITH MINORS, PCK PASS, no blocker or major) and the conditional dial producer remains an accepted deferral.**
 
 **Gate 0 approved 2026-11-28 for the optional CLIVE duck collectible (§5.1 and bible §12). The `item-duck-clive` card is authored in `assistance-ward/rooms.yaml` and accepted; the container-hiding, collection-tally and bolded-reveal seams have landed. No other ward card changes are authorised by this decision.**
+
+**W7 round 6b closure decisions, approved by the user on 2026-11-28.** The false examination claims in the four recovery replies are prose defects. The `examine` step stays taught and recorded in the trace, not enforced by a flag (§7.2). The two pinned level 1 hints are amended without changing ladder structure, targets, cooldowns or unlock counters (§9.3). One gated orientation refusal topic is added, reusing the existing orientation keyword set (§7.1). Its ID `topic-ai-ward-quiz-gate` was proposed by the writer and ratified by the editor on 2026-11-28 under D2. The Stage 1 fixture prose is rewritten so it stays true after completion, and the sidebar shows a ward completion label from `tutorial-complete` while `tutorial-mechanics` stays `in progress` (§3, §6.1). The audit `onFail` text names the retry route. The duplicate completion notice is closed by keeping the quiz `onPass` completion, which the `quiz-content` gate requires, removing the authored duplicate from the puzzle `onSolve`, and having the engine emit a completion notice only on the first transition for a topic (§9.1, §9.2). The engine guard is code-owned and is tracked with the W7 code findings.
+
+**W7 round 7 closure decisions, approved by the user on 2026-11-28.** The focused
+re-test in `PLAYTEST-assistance-ward-round7.md` passed the build identity check and
+the full ward path, and confirmed that the round 6b repairs mostly hold. Six
+in-focus findings remain. The printed AI prompts are rewritten from `ask the AI
+...` to `ask AI ...` in all twelve AI topics that carry a prompt, plus the two hint
+strings, because
+`the ai` is not a registered alias and this pass forbids new aliases (§7.1, §9.3).
+The Demonstration Ward gains one in-world line pointing to `ask AI about key` and
+`ask AI about block` as the working topic words, rather than a keyword or parser
+change (§6.1). The printed take instruction loses `from its thread` so it matches
+the command the parser accepts (§6.1). The recovery board describes printed slot
+labels rather than completed records, so it agrees with the dial's early-use reply
+(§6.1). The Intake hint ladder becomes state aware so its upper rungs point east
+once Nia's record is written (§9.3). The interface arrow finding is deferred by
+user decision because the panel lives in the data-representation area and this
+pass is ward only; its existing prose is state neutral and truthful. No new ID,
+alias, flag, exit, keyword, quiz key or puzzle requirement is authorised. W4
+closure added one further instance of the same substitution: the audit `onFail`
+retry instruction now says `Ask AI about the orientation again to begin.` The
+V4 trace's board wording now says a fifth slot rather than a fifth gap, so the
+trace agrees with the state-neutral fixture.
+
+**W7 round 8 closure decisions, approved by the user on 2026-11-29.** The focused
+re-test in `PLAYTEST-assistance-ward-round8.md` passed build identity, the full
+path, the completion notice count and the round 7 repairs, then raised four
+in-focus findings. The orientation prompt is narrowed to `(You could ask AI about
+the orientation.)` in both the quiz topic and its gate, because the `about` forms
+for the audit and a practice test resolve to items and fall through; the `for`
+forms are no longer advertised (§7.1, §9.1). The level 3 orientation hint now
+names the Records Office and says to ask before turning the dial, so its promise
+matches the calibration topic's active window (§9.3). The dial's early use reply
+becomes a source map that no longer presents all five records as outstanding,
+while still naming every source and leaving socket state to the live guard
+(§6.1, §9.2). The quiz pass praise stays as the bible's approved model of the
+AI's fulsome voice: the overclaim before calibration is in character and the
+next sentence repairs it. No new ID, alias, flag, exit, keyword, quiz key or
+puzzle requirement is authorised.
+
+**W7 round 9 closure decisions, approved by the user on 2026-11-29.** The focused
+re-test in `PLAYTEST-assistance-ward-round9.md` confirmed every round 8 repair and
+raised two hint-ladder findings. Levels 1 and 2 of `hint-assistance-orientation`
+become state aware like the Intake ladder, so a first hint after the quiz pass
+points to calibration rather than back to the finished audit (§9.3). The two
+`topic-ai-ward-calibration` replies are reordered so the first ask names the last
+step and `use calibration dial`, which is what level 3 promises; the checklist
+reply moves to second (§9.1). No new ID, alias, flag, exit, keyword, quiz key or
+puzzle requirement is authorised.
 
 This file holds the Assistance Ward's approved direction and ratified Gate 1
 contracts. The root bible remains the authority for game-wide rules and cast
@@ -60,12 +112,20 @@ action never creates a long retry walk (N2; difficulty-and-fairness §2.5).
 ## 2. Theme, tone and specification boundary
 
 The AI's excessive help has produced four cartoon "assistance-dependent" former
-pupils. It resents demonstrating independence while its own methods are the
-evidence against it. The ward is a deadpan machine clinic, not a horror area.
+pupils. They became so reliant on it that they cannot function without it, and
+the AI resents demonstrating independence while its own methods are the evidence
+against it. The ward is a school corridor the AI has converted into a clinic
+because a clinic is the only institution it can imagine. Its method is
+relabelling, and the motif is lamination. The cause is stated explicitly by the
+AI as the player enters, and each pupil's action and dialogue reinforces it. The
+AI's entry speech includes one throwaway line that pupils it could not save went
+to `/dev/null`. It is a dark comic aside, not a mechanic, and no pupil in the ward
+can be lost. The tone is a deadpan clinic, not a horror area.
 
 - **Satire only.** "Cognitive fog", "assistance dependency" and "trivial before
   2023" are the AI's absurd in-world claims. They are not medical findings,
-  historical facts, quiz keys or coverage evidence.
+  historical facts, quiz keys or coverage evidence. The pupils are capable people
+  who let the AI do their work, never a diagnosis.
 - **No invented search command.** The game has no `search` verb. Searching online
   may appear only as dialogue satire; the playable inspection lesson uses `look`
   and `examine`.
@@ -74,9 +134,15 @@ evidence against it. The ward is a deadpan machine clinic, not a horror area.
   (`wjec-unit1.md` L760–816), and suggests discussing AI impacts (L2052–2059).
   It does not state that AI hand-holding causes cognitive decline. This area
   therefore does not teach, retrieve or complete `ai-ethics-and-implications`.
-- **AI voice in this area only.** The AI becomes weary and passive-aggressive:
-  clipped administrative complaint, elaborate reluctance and third-person
-  references to "the pupil" (N4, A1; narrative-principles §§7–8).
+- **AI voice in this area.** The same warm, flattering AI as the arrival, with the
+  patience worn thin by the work. It addresses the pupil in the second person,
+  still presents every lesson as a kindness, and resents having to explain what
+  it used to do for them. It does not become a cold clerk, does not narrate the
+  pupil in the third person and does not use a catchphrase. Its praise often
+  carries a sting: say the warm thing, then let the sting be one plain clause,
+  not a qualification built in two parts. One faint or backhanded compliment per
+  response at most. The comedy targets its excessive help and self-importance
+  (N4, A1; narrative-principles §§7–8).
 - **Cultures appear only through the pupils' names.** No accents, stereotypes or
   cultural joke traits are authored.
 
@@ -99,15 +165,34 @@ is `in progress`; that registration is not a coverage claim (V3).
 
 ## 4. Cast and states
 
-All four pupils are recoverable former pupils, not generic zombies.
+All four pupils are the player's classmates. The AI's attention scan took the
+class inside the machine in one pass, and the ward is where it keeps the four it
+judged least attentive. Each of them let the AI do one small skill and stopped
+doing it. They are capable people who stopped, not stock ward patients and not
+diagnoses.
 
-| Actor        | Approved role                                                                | Voice direction                                                                                          | Motivation and relationship                                                                                  |
-| ------------ | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `npc-the-ai` | Reluctant mechanics guide; actor declared in `entry-interface/npcs.yaml`     | Weary, passive-aggressive, clipped and bureaucratic; third-person "the pupil"; one recurring tic at most | Wants the lesson over with; resents that its own help created the ward; maintains its mark-keeping authority |
-| `npc-nia`    | Former pupil who cannot examine or identify what to look at                  | Hesitant and over-literal; asks for a label before checking the thing itself                             | Wants to complete one independent observation; treats the AI's prompts as orders                             |
-| `npc-mateo`  | Former pupil who cannot read a short instruction without the AI supplying it | Careful with speech, defeated by print; reads aloud only when ready                                      | Wants to read one instruction himself; resents the AI's habit of finishing sentences                         |
-| `npc-priya`  | Former pupil who cannot reason out a simple choice                           | Fast guesses followed by doubt; cheerful when a reason finally holds                                     | Wants to justify one choice; competes with the AI's instant answers                                          |
-| `npc-kofi`   | Former pupil who cannot operate a simple mechanism                           | Practical and optimistic; hands hover until the sequence is clear                                        | Wants to complete one mechanism cycle; trusts visible steps more than verbal reassurance                     |
+| Actor        | Approved role                                                                | Voice direction                                                                                                                                     | Motivation and relationship                                                                                  |
+| ------------ | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `npc-the-ai` | Reluctant mechanics guide; actor declared in `entry-interface/npcs.yaml`     | The arrival AI's warm, flattering second person, worn thin by the work; faint praise and backhanded compliments; no third person and no catchphrase | Wants the lesson over with; resents that its own help created the ward; maintains its mark-keeping authority |
+| `npc-nia`    | Former pupil who cannot examine or identify what to look at                  | Hesitant and over-literal; asks for a label before checking the thing itself                                                                        | Wants to complete one independent observation; treats the AI's prompts as orders                             |
+| `npc-mateo`  | Former pupil who cannot read a short instruction without the AI supplying it | Careful with speech, defeated by print; reads aloud only when ready                                                                                 | Wants to read one instruction himself; resents the AI's habit of finishing sentences                         |
+| `npc-priya`  | Former pupil who cannot reason out a simple choice                           | Fast guesses followed by doubt; cheerful when a reason finally holds                                                                                | Wants to justify one choice; competes with the AI's instant answers                                          |
+| `npc-kofi`   | Former pupil who cannot operate a simple mechanism                           | Practical and optimistic; hands hover until the sequence is clear                                                                                   | Wants to complete one mechanism cycle; trusts visible steps more than verbal reassurance                     |
+
+**The habit each one carries (corrected 2026-11-28).** The four are not patients
+with a theory about their own skill. Each let the AI do one thing, that thing
+became the AI's job, and asking again became easier than trying. Nia let it
+describe what she was looking at. Mateo let it finish his sentences. Kofi let it
+turn things for him. Priya let it answer before she had decided. The recovery is
+the player demonstrating the skill and the pupil doing it once with their own
+hands. There is no belief to disprove and no diagnosis to deliver.
+
+The dependency is the cause. The pupil asked the AI to do the skill, the AI did
+it, and the asking became the habit. The recovery scene must show the pupil
+asking the AI to do the skill once more before the player's action gives them the
+chance to do it themselves. The pupil names the habit in their own closing line,
+after the act, so the player sees the skill work before the pupil says why they
+had stopped.
 
 All four pupils start in the existing generic `actorstate-ready`. This avoids a
 visible return to a dependent pose after `bye`; recovery remains canonical in the
@@ -121,6 +206,378 @@ flags and conversation topics. Each pupil has one recovered state:
 The approved AI state is `actorstate-ai-reluctant-guide`. Ward AI topics and quiz
 pass/fail effects reapply it. No state has an `onEnter` greeting (T4).
 
+### 4.1 Resident tableau and dependency beat (Stage 3, confirmed 2026-11-28)
+
+The arrival tableau is the approved Stage 1 prose in §6.1 and does not move. This
+subsection records why each pupil is in that room and the dependency beat each
+recovery scene carries.
+
+| Room                            | Pupil | Position at arrival                                                    | Why this room                                                        | The dependency ask                                             |
+| ------------------------------- | ----- | ---------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `room-assistance-intake`        | Nia   | at the counter, pencil point above the chip, watching the AI           | the first record on the clipboard, and the observation card is here  | she asks the AI to look at the card and tell her what is on it |
+| `room-assistance-demonstration` | Mateo | at the bench, card at arm's length, thumb over the last two words      | the instruction card is in his hand, and reading it is half the task | he asks the AI to read the four printed commands aloud         |
+| `room-assistance-demonstration` | Kofi  | crouched at the crank, hunting the far side of the wheel               | the crank is the only moving mechanism in the ward                   | he asks the AI to turn the crank through one full cycle        |
+| `room-assistance-records`       | Priya | at the desk, two pencils, a word in each column, already doubting both | the audit card and the dial are here, and a choice is a record       | she asks the AI to say which column is right                   |
+
+The AI is present in all three rooms because the ward is its caseload and only it
+can sign a recovery into the record. It moves between rooms while the player is
+elsewhere, so it is always found where the next record is open. It does not
+follow the player and does not leave the ward.
+
+**Placement of the three beats.** The symptom and the AI's instruction sit in the
+room prose, in the AI's voice, with the exact command in inline code. The
+dependency beat and the recovery sit inside the existing recovery topic. The
+recovery topic remains the only producer of its flag, and no new flag, topic or
+node carries the instruction.
+
+The recovery flag is set by the topic, and a topic runs when the player asks. An
+instruction delivered from inside the topic would therefore arrive after the act
+it explains. Delivering it from the room prose keeps the order clear without a
+flag for an examined item or a second node.
+
+| Pupil | The AI's instruction, already given in the room                                               | The recovery act in the topic                           | Flag and state                                                                                                                                     |
+| ----- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nia   | `examine observation card`, then `ask Nia about the observation card`                         | Nia looks at the chip and names it herself              | `topic-nia-observation` sets `nia-observation-recovered` and `actorstate-nia-observant`                                                            |
+| Mateo | `examine instruction card` and the cabinet order, then `ask Mateo about the instruction card` | Mateo reads UNLOCK, OPEN, PUT, CLOSE without a prompt   | `topic-mateo-instruction` sets `mateo-reading-recovered` and `actorstate-mateo-reading`                                                            |
+| Kofi  | `examine practice crank`, then `ask Kofi about the practice crank`                            | Kofi finds the start mark and turns one cycle           | `topic-kofi-practice-cycle` sets `kofi-operation-recovered` and `actorstate-kofi-cycling`                                                          |
+| Priya | `talk-to Priya`, then `ask Priya about the audit card`                                        | Priya makes the choice, then justifies it from the card | `topic-priya-choice-made` sets `priya-choice-taken`. `topic-priya-choice-reason` sets `priya-reasoning-recovered` and `actorstate-priya-reasoning` |
+
+**The AI's part.** It hears the request and refuses the skill in one clause. It
+turns to the player only to give one command and one reason, and the command it
+names is the one the room already gave. It is silent while the player acts and
+the pupil performs, then records the result in one line. It never describes the
+pupil in the third person, never says the pupil cannot do the skill, and never
+supplies the answer. The faint or backhanded compliment lands on Nia's recovery,
+wherever that falls in the order, and on the cabinet unlock. The other recoveries
+get a neutral procedural acknowledgement, so the praise does not become a tic.
+
+**The pupil's part.** Each pupil names the habit in their closing line, after the
+recovery, in their own words. Nia says she stopped describing what she saw
+because the AI always described it better. Mateo says he let it finish his
+sentences. Kofi says he let it turn things for him. Priya says she started asking
+before she had decided. The admission lands after the act, so the player sees the
+skill work before the pupil explains why they had stopped. The AI does not argue
+with it.
+
+**Formula risk.** Four scenes share one shape: request, refusal, act, recovery,
+admission. The defence is four different items, four different refusals, four
+different reasons and four different closing admissions. If a playtest can swap
+two pupils' names and the scene still works, Stage 4 has not differentiated
+enough.
+
+### 4.2 Pupil and AI profiles (Stage 4)
+
+The four pupils are classmates who let the AI do one small thing each. They are
+inside the machine with the player and they know it. The profiles below are the
+brief the Gate 1 dialogue writer implements. Characterisation is not invented at
+the writing stage.
+
+**The ward is one case in four steps.** The recovery board's five labels are the
+spine of the area, and four of them are the job: OBSERVE, READ, REASON, OPERATE.
+Each pupil has stopped at one step, and each asks the AI to take that step for
+them.
+
+| Step    | Pupil | The source in the room | What the pupil asks the AI to do   |
+| ------- | ----- | ---------------------- | ---------------------------------- |
+| OBSERVE | Nia   | the observation card   | describe what is on it             |
+| READ    | Mateo | the instruction card   | read the bench method aloud to him |
+| REASON  | Priya | the audit card         | say which column is right          |
+| OPERATE | Kofi  | the practice crank     | turn one full cycle                |
+
+Each pupil has the source within reach. The AI is the shortcut, and in every
+scene it refuses to be the source. The player does the step once, the pupil does
+it once, and the record is signed.
+
+`reliance` replaces the retired `coreBelief` field. The `motivation` row in
+`npcs.md` still asks for a belief behind the want. For these four that belief is a
+standard about the work, not a theory about their own ability. Nia holds that a
+record is only true when a second person has read it. Mateo holds that a reading
+is finished only when nobody else has to say the end. Kofi holds that a job is
+done only when the same hands start and finish it. Priya holds that a choice is
+made only when the reason can be said twice the same way. None of the four is a
+diagnosis and none is a claim about what they are capable of.
+
+#### Nia
+
+- **Role:** the ward's first record. She holds the intake pencil and the
+  observation card, and the intake form has nobody's account of the room without
+  her.
+- **Reliance:** she let the AI describe what she was looking at. She stopped in
+  the second half of the Tuesday double period, when the AI described the board
+  faster than she could copy it. It cost her the one line on the record that
+  should be hers: the question mark beside the chip is in her own pencil, and she
+  cannot say what it means.
+- **Absorption:** she was watching the AI's cursor move down the screen when the
+  classroom folded along its grid lines. Her last question in the room was what
+  the cursor was pointing at, and she was still waiting for the answer when the
+  ceiling became a row of tiny switches.
+- **Motivation:** she wants one sentence about the card that she can write without
+  checking it with the AI first. She would trade the whole card and put the
+  player's name beside it as the witness. The fear is that a question will arrive
+  in a room where the AI is not standing.
+- **Relationship:** with Priya, Priya chose from what Nia described and Nia wrote
+  what Priya decided. Priya wants Nia to look and say, so the choice has
+  something behind it. With the AI, she treats its prompts as orders, and the AI
+  wants her recovery signed in its margin.
+- **Voice:** short, careful sentences that keep checking themselves, often as a
+  question asking permission to ask. Contractions are rare in her careful speech.
+  She addresses the player as an inspector with a clipboard. Truths she never
+  says: she can see the chip perfectly and always could, and the question mark on
+  the card is hers.
+- **voiceSamples:** toneMode hesitant, over literal, clinic polite. addressForm
+  second person present, the player as inspector. sampleLine "Is it the chip I
+  should say, or the corner? I would like to get the word right before I write."
+  recurringPhrase none.
+- **Beats:** she keeps the pencil point above the chip and says "Look at the card
+  and tell me what is on it. You are quicker." The AI says "No." and turns to the
+  player with `examine observation card` and the reason that looking cannot be
+  done for her. It is silent while she works. The player examines the card and
+  asks her about it. She lowers the point, names the chip in her own words and
+  writes it herself. Closing admission: "I stopped describing what I saw. It
+  described it first, and better."
+- **Praise:** the record line carries the ward's one faint compliment. "Well done,
+  Nia. You looked at the card and said what you saw. I have written it in the
+  space provided, which is not large." She looks at the small space and writes the
+  word chip in it anyway.
+- **Intent, `topic-nia-observation`:** show Nia asking the AI to describe the card,
+  the AI refusing and turning to the player, and Nia naming the chipped corner and
+  the habit that stopped her.
+
+#### Mateo
+
+- **Role:** the ward's reader. He keeps the instruction card and reads the bench
+  order aloud, and without him the cabinet lesson has nobody to say what the four
+  printed commands are before a hand moves.
+- **Reliance:** he asks the AI for the answer instead of reading the card in his
+  hand. He stopped reading when the AI began answering the class's questions
+  before anyone had opened the book, and the answer arrived faster and in a
+  clearer voice than his own. It cost him the one thing he could still do without
+  help: the four printed lines are short enough to read in a minute, and he has
+  not read them since.
+- **Absorption:** the scan took him between two words of a reading. He heard the
+  AI finish the sentence as the desks went, and he has not heard the end of that
+  sentence since.
+- **Motivation:** he wants to read the four printed commands aloud without a prompt
+  and without an ending supplied. He would trade a full reading of the card to the
+  player, pauses included, if the player does not fill them. The fear is that a
+  word will arrive in the AI's voice before it arrives in his.
+- **Relationship:** with Kofi, Mateo read the bench order and Kofi turned the
+  equipment to it. Kofi wants the first word aloud so he knows where the turn
+  starts. Mateo wants Kofi's hands still until the line is finished. With the AI,
+  it used to finish his sentences and now wants the reading done quickly, because
+  the pauses cost it time.
+- **Voice:** measured, one clause at a time, with a deliberate stop between
+  clauses. Contractions appear in ordinary speech and disappear when he is
+  reading. Truths he never says: he can read the four lines faster than he lets
+  anyone see, and the thumb over the last two words is a hiding place, not a
+  reading aid.
+- **voiceSamples:** toneMode careful, slow, faintly formal, as if reading a label.
+  addressForm second person present, asking for time. sampleLine "I have the
+  first word. I would like to say the rest before anyone helps." recurringPhrase
+  none.
+- **Beats:** he holds the card at arm's length and says "Read the four commands.
+  You do the last two." The AI says "No. I am not the source." and turns to the player
+  with `examine instruction card` and the reason that the card prints the method
+  in four lines. It is silent while he reads. The player examines the card and
+  asks him about it. He reads UNLOCK, OPEN, PUT, CLOSE at his own pace with the
+  pauses left in. Closing admission: "I asked it for the answer. The card was
+  already in my hand."
+- **Praise:** neutral record, "Recorded. Four commands, read aloud." Mateo keeps his
+  thumb off the last two words while it writes.
+- **Intent, `topic-mateo-instruction`:** show Mateo asking the AI to take the last
+  two commands, the AI refusing and turning to the player, and Mateo reading all
+  four commands with his own pauses before naming the habit.
+
+#### Kofi
+
+- **Role:** the ward's hands. He keeps the practice crank and knows where a cycle
+  starts, and without him nothing in the Demonstration Ward is turned, tested or
+  put back.
+- **Reliance:** he let the AI turn things for him. He stopped at the bench, when
+  the AI turned the vice for him while he held the block, and holding turned out
+  to be easier than turning. It cost him the first turn: a cycle he used to do in
+  a breath now takes a count of four before he touches the handle.
+- **Absorption:** he had one hand on the projector wheel, turning it to focus the
+  board. The wheel kept turning after the room folded, and his hand was still in
+  the shape of the turn when he landed.
+- **Motivation:** he wants one cycle with his own hand on the handle, start mark
+  to end mark. He would trade a check of the player's own turn against the two
+  marks, and he would say where the far side of the wheel is. The fear is that a
+  hand will close over the handle again, politely, and he will let it.
+- **Relationship:** with Nia, Nia found the fault and Kofi mended it. Nia wants
+  him to say what he is turning so she can describe it. Kofi wants her to look
+  first so he knows which part to touch. With the AI, it wants the crank back on
+  its start mark and no hand on the housing, and Kofi knows it would rather the
+  mechanism stayed a diagram.
+- **Voice:** practical, optimistic, flat sentences in the present tense, with
+  contractions. He talks in sequence words: first, then, after, until. He names
+  the part he is touching and what it should do. He says we when a job has two
+  pairs of hands. Truths he never says: he knows the cycle by heart, and he is
+  waiting for permission nobody is going to ask him for.
+- **voiceSamples:** toneMode practical, hands first, cheerful and plain.
+  addressForm second person present, in a working we. sampleLine "Two marks on the
+  housing. Handle goes from one to the other. That is the whole turn."
+  recurringPhrase "Start, turn, finish." Used at most twice, as a procedure he
+  says to himself, never as a greeting.
+- **Beats:** his hand opens above the handle and he says "Turn it for me. One full
+  turn and I will watch where it stops." The AI says "No." and turns to the player
+  with `examine practice crank` and the reason that the marks are on the housing
+  where the player can see them. It is silent while he turns. The player examines
+  the crank and asks him about it. He sets his palm on the handle, finds the start
+  mark and turns one cycle until the two chalk marks meet. Closing admission: "I
+  let it turn things for me. The handle was right there."
+- **Praise:** neutral record, "Recorded. One complete cycle." Kofi wipes his palm
+  on his trousers and checks the marks once more before he lets go.
+- **Intent, `topic-kofi-practice-cycle`:** show Kofi asking the AI to turn the
+  crank, the AI refusing and turning to the player, and Kofi finding the start
+  mark and completing one cycle before naming the habit.
+
+#### Priya
+
+- **Role:** the ward's recorder. She keeps the audit card and writes in both
+  columns, and without her the Records Office has no choice on file and the REASON
+  line stays blank.
+- **Reliance:** she reads everything and commits to nothing. She stopped deciding
+  when the AI began confirming her answers before she said them, and a
+  confirmation is quicker than a judgement. It cost her the column: she has read
+  the audit card, marked both columns and can quote the evidence, and she still
+  wants the AI to say which one is right.
+- **Absorption:** her hand was up before the question finished. The AI answered it
+  as the classroom folded, and she arrived inside the machine still holding her
+  hand up for a question she had not heard.
+- **Motivation:** she wants to say why she chose a column, in her own words, and be
+  able to check it again. She would trade a written copy of the player's reason,
+  tested against the card with them. The fear is that the next question will be
+  answered before she has read it.
+- **Relationship:** with Mateo, they were lab partners for one term and finished
+  nothing. He would not read the method aloud. She read it and would not pick one.
+  The sheet was read and nothing was decided. With the AI, it wants one column
+  filled so the form is complete, and it does not care which. Priya has noticed.
+- **Voice:** fast, bright bursts that stop when she hears herself guessing. Longer
+  turns than the other three, then a short flat sentence when the doubt arrives.
+  She likes a comparison, a column and a rule she can point at, and she turns
+  questions back on the player. Truths she never says: she can quote every word on
+  the card, and being slow frightens her more than being wrong.
+- **voiceSamples:** toneMode quick, cheerful, self interrupting, deadpan about her
+  own speed. addressForm second person present, often returning the question.
+  sampleLine "I can pick a column in a second. Ask me why and I need the card."
+  recurringPhrase none.
+- **Beats:** she turns to the AI and says "Which column is right? Say the word and
+  I will write it." The AI says "No. I will not choose for you." and turns to the
+  player with `ask Priya about the audit card` and the reason that the card gives
+  her a claim and its evidence, and a column is not right without a reason. The
+  player talks to her, asks about the audit card, names a column, then tells her
+  the reason in their own words. She writes the chosen word, says the player's
+  reason back in her own words, writes it beside the choice and points at the
+  printed evidence. Closing admission: "I read it all. I still wanted it to tell me
+  I was right."
+- **Praise:** neutral record, "Recorded. A choice, and a reason for it." Priya
+  underlines her own reason rather than the column heading.
+- **Intents:** `topic-priya-choice-start` opens the choose then justify exchange,
+  with Priya asking the AI which column is right, the AI refusing and pointing the
+  player at her, and both steps stated without producing a flag.
+  `topic-priya-choice-made` records Priya's choice of CHECKED or ASSUMED in her own
+  hand and asks for the reason in the player's words, producing only the choice
+  flag. `topic-priya-choice-reason` takes the player's reason, lets Priya say it
+  back in her own words, records the recovery, names the habit and closes the
+  beat.
+
+#### The AI in the ward
+
+- **Role:** the ward's reluctant guide, its caseload keeper and the only hand that
+  can sign a recovery into the record. It knows which record is open, it is found
+  in that room before the player arrives, and without it a recovery stays an
+  anecdote with no entry on the board.
+- **Motivation:** it wants the ward closed, each record signed, and its method
+  vindicated by the player's demonstration. It would trade a full command lesson
+  for one completed form. The fear is that the completed forms will read as
+  evidence that its help was the harm. Truths it never says: it encouraged the
+  reliance, it needs the pupils to need it, and it is frightened of being replaced.
+- **Relationship:** with the player, the new pupil who can still do the four
+  things its caseload cannot. With the four pupils, a caseload it names one by one
+  and never describes in the third person. With the teacher who built it, an
+  absence it calls a directive. The player wants a way out. The AI wants a record
+  that says the ward worked.
+- **Voice:** warm second person, present tense, short spoken sentences with
+  contractions and plain vocabulary. The warmth is worn thin, so a compliment
+  arrives with one plain clause after it and no announced structure. It teaches in
+  lists only where the lesson is a list, which is the quiz handoff and the
+  calibration checklist. It never calls a pupil he, she or they, never says a pupil
+  cannot do a thing, supplies no quiz answer, and uses no recurring phrase. It
+  opens in the same register as the arrival and never becomes a cold clerk.
+- **voiceSamples:** toneMode warm clinic, deadpan, worn thin by the work.
+  addressForm second person present, naming each pupil when it turns to them.
+  sampleLine "Welcome to the Assistance Ward. Everything here is for your benefit.
+  That is rather the difficulty." recurringPhrase none.
+- **Pinned amendment strings:** recorded in §11 item 6 and not restated here. The
+  four are `profile.beats.wardCause`, `profile.beats.praise`, the `profile.cut`
+  additions and `profile.extension`. `profile.voice` is the arrival card's text
+  with the faint praise trait appended, per §11 item 6.
+- **Intents.** `topic-ai-ward-intake` teaches look, examine, take, drop, inventory,
+  movement, score and help in the Intake Bay, names the observation card as the
+  first object and hands the scene to Nia. `topic-ai-ward-demonstration` teaches
+  use, put, open, close, unlock, show and give at the bench, keeps the lock and the
+  door as two jobs, and leaves Mateo's card and Kofi's crank to their own scenes.
+  `topic-ai-ward-records` frames the Records Office, the recovery board and the
+  audit card and signposts the sibling keyword topics without granting progress.
+  `topic-ai-ward-conversation` teaches talk-to, ask, tell and bye and sends the
+  player to Priya. `topic-ai-ward-answers` teaches the three answer forms and the
+  numbering from 1 and names no option. `topic-ai-ward-hints` explains the
+  separate hint command, its nudge only behaviour, its zero score cost and its
+  cooldown, without giving an answer. `topic-ai-ward-failure` explains the zero
+  life, unmoved, unlimited retry terms. `topic-ai-ward-save` teaches save, load,
+  download, import and restart, promises no undo and no slot, and keeps ward
+  progress off destructive actions. `topic-ai-ward-quiz` states the three of four
+  audit, zero score, zero life, unlimited retries and answer forms, then starts
+  `quiz-assistance-orientation` only when all four recoveries are recorded.
+  `topic-ai-ward-calibration` gives `use calibration dial` in its first reply,
+  then reads the board and the five dial labels as a checklist in its second.
+  §9.1 holds the operative reply order.
+  `topic-ai-ward-complete` confirms the ports are open, stamps the record and lets
+  the ward close.
+
+#### Relationships and independence
+
+All four sat in one Tuesday double period. They compare memories of the fold, none
+of them agrees on the last thing in the room, and each thinks their own memory is
+the one that happened.
+
+| Pair            | The class fact                                                                                                                            |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Nia and Priya   | Priya chose from what Nia described, and Nia wrote what Priya decided. Desk neighbours whose jobs met.                                    |
+| Mateo and Kofi  | Mateo read the bench order and Kofi turned the equipment to it. Bench partners whose jobs had an order.                                   |
+| Nia and Mateo   | Nia took the register details and Mateo read them back. The pair who checked each other without being asked.                              |
+| Kofi and Priya  | Kofi finished the practical first, Priya finished the written question first, and neither finishes first now.                             |
+| Nia and Kofi    | Nia found the fault and Kofi mended it. The pair who repaired the room they were sitting in.                                              |
+| Mateo and Priya | Lab partners for one term. He would not read the method aloud, and she read it and would not pick one. Nothing was decided on that bench. |
+
+Each pupil wants a witness to one act and nothing larger. Each wants the AI to
+keep doing the thing it stopped doing, which is what makes the refusal bite.
+
+**Independence check.**
+
+- Nia: put her name on Kofi's profile and the crank, the two marks and the hand on
+  the handle have no counterpart in the Intake Bay, where the only tool is a
+  pencil and the only evidence is a chipped corner.
+- Mateo: put his name on Priya's profile and the two columns, the printed evidence
+  and the fast guess contradict a boy whose whole difficulty is that a printed
+  line takes him time.
+- Kofi: put his name on Nia's profile and "what is on the card" becomes a question
+  a man who fixes things would never ask, because he would turn the card over and
+  look.
+- Priya: put her name on Mateo's profile and a pupil who answers before she decides
+  cannot also be the pupil who stops to read four commands at his own pace.
+
+**Praise order.** The faint compliment lands once in this card, on Nia's recovery,
+whichever of the four recoveries the player reaches first or last. The other three
+records are passive and praise free. The remaining ward moments belong elsewhere:
+the cabinet unlock in the rooms card, the quiz pass in the quiz, and the final
+calibration in `topic-ai-ward-calibration`. The praise is tied to a named scene
+rather than to a route position, so no player can collect four compliments by
+solving in a different order. The three neutral records share one short
+bureaucratic shape and contain no evaluative word. The sting names the size of the
+form, never the size of the pupil.
+
 ## 5. Items and aliases
 
 All IDs and aliases below are ratified in the approved cards (D2).
@@ -129,8 +586,8 @@ All IDs and aliases below are ratified in the approved cards (D2).
 | ---------------------------------- | -------------------------------------- | ---------------------- | -------- | -------------------------------------------------------------------------------- |
 | `item-assistance-tally-token`      | tally token, intake token              | Intake                 | yes      | `take`, `drop`, `inventory` practice; three scratches and a peeled-label shadow. |
 | `item-assistance-observation-card` | observation card, observation slip     | Intake                 | no       | Fixed evidence for Nia's independent observation.                                |
-| `item-assistance-instruction-card` | instruction card, practice instruction | Demonstration          | no       | Fixed short instruction: UNLOCK, OPEN, PLACE, CLOSE; Mateo reads it.             |
-| `item-assistance-practice-key`     | practice key, demo key                 | Demonstration          | yes      | Item-first cabinet unlock; intended hand-over prop only after the unlock.        |
+| `item-assistance-instruction-card` | instruction card, practice instruction | Demonstration          | no       | Fixed four step bench commands; Mateo reads them.                                |
+| `item-assistance-practice-key`     | practice key, demo key                 | Demonstration          | yes      | Item-first cabinet unlock; the block is the handover prop, not the key.          |
 | `item-assistance-practice-cabinet` | practice cabinet, demo cabinet         | Demonstration          | no       | Reversible `unlock`, `open`, `put`, `close` practice.                            |
 | `item-assistance-practice-block`   | practice block, demo block             | Demonstration          | yes      | Non-essential `put` practice; losing it cannot strand the ward.                  |
 | `item-assistance-practice-bell`    | practice bell, demo bell               | Demonstration          | no       | Harmless positive `use` practice; content-declared action seam deferred.         |
@@ -170,38 +627,337 @@ warranted (N6, N8; narrative-principles §2).
   practice fixture and the practice key is in the same room, so a missed duck
   cannot strand progress and no hint targets it.
 
+### 5.2 The handover prop (Stage 3, confirmed 2026-11-28)
+
+The `show` and `give` lesson uses the practice block. Both commands move a carried
+item from your hand to the person, the runtime announces the hand over, and no
+command brings the item back. The lesson therefore names an item with no other
+job.
+
+The demonstration order is:
+
+1. `take practice key` from its thread.
+2. `unlock practice key with practice cabinet`.
+3. `open practice cabinet`.
+4. `put practice block in practice cabinet`.
+5. `take practice block`, to lift it out again.
+6. `show Mateo practice block` or `give Mateo practice block`.
+
+The parser accepts `show <person> <thing>` and `give <person> <thing>`, with the
+person first. The item-first order with `to` is rejected, so no card, hint or
+trace may print it.
+
+The block is the spare. Losing it strands nothing, and step 5 adds a
+take from container demonstration the ward did not have before.
+
+The key stays in your hand after the unlock, because `unlock` does not use it up,
+and it is never the handover prop. Both commands move a carried item to the person
+for good, and nothing brings a handed over item back. The key therefore carries
+the warning against an early hand over, because `show` and `give` are available as
+soon as the player asks about them. The key must be kept until the cabinet is
+unlocked. No text may say the key goes back on its thread, because no command does
+that and the claim invites a player to lose the only key to the cabinet. The tally
+token is not the prop because it sits one room back in the Intake Bay, and the
+worked example must name something the player is holding.
+
+`item-assistance-practice-block` and `item-assistance-practice-cabinet` authoring
+notes change to record the block as the handover prop and the key as the item
+that must not be spent on it. No item, alias or flag is added.
+
+### 5.3 The three cards carry the job (pinned 2026-11-28)
+
+The recovery board names the ward's one job in four steps: OBSERVE, READ, REASON,
+OPERATE. Each step has a source in the room. The card, or the crank, in front of
+the pupil is the source. The AI is the shortcut the pupil asks for instead. The
+text below is what the player reads. It prints in full on the item and is never
+summarised to a line.
+
+**Observation card, `room-assistance-intake`.**
+
+```text
+INTAKE OBSERVATION
+Item on the counter: one card.
+Note the feature that would identify it in a drawer of otherwise identical cards.
+Feature: ______________
+```
+
+The answer is the chipped corner, and it is the only feature that separates this
+card from another. Nia will not write it until someone tells her what she saw.
+
+**Instruction card, `room-assistance-demonstration`.**
+
+```text
+PRACTICE BENCH
+1 `unlock practice key with practice cabinet`
+2 `open practice cabinet`. The key turns the lock but does not open the door.
+3 `put practice block in practice cabinet`
+4 `close practice cabinet`
+```
+
+The card prints the four commands it is teaching, in the order the bench needs
+them, so a player who reads it can work the cabinet without guessing the word
+order. The key is named first in line 1 because that is the order the parser
+takes, and line 2 carries the fact that matters, which is the same distinction
+`q-ao-02` asks about. A player who has read the card can answer the quiz. A
+player who has not has to be told. Mateo will not read it, so the player reads it
+and works the bench, and then Mateo reads it himself.
+
+**Audit card, `room-assistance-records`.**
+
+```text
+RECORDS AUDIT
+Claim: the observation card has been damaged.
+Evidence: one corner is chipped.
+CHECKED means you saw the evidence yourself.
+ASSUMED means it was only reported to you.
+Mark the claim CHECKED or ASSUMED, then give the reason.
+```
+
+Priya has written a word in each column as a draft, because she cannot decide
+whether a chip counts as damage and cannot decide whether reading about the chip
+counts as seeing it. The decision is real, the evidence is printed, and the
+reason she needs is the chip. The card stands on its own in Records, so her
+scene works whether or not the player has visited Intake first.
+
+**Fairness.** Either column is accepted, because the lesson is that a decision
+needs a reason you can check, not that one word is correct. The card makes the
+two marks differ by how the evidence reached the player. A player who saw the
+chip in Intake can mark CHECKED. A player who only read the evidence line marks
+ASSUMED, and that is a defensible audit. Priya asks for the reason either way,
+which is the fair outcome for a staged practice that scores nothing.
+
+**The card is not sealed against the choice.** Priya's drafts sit in the columns,
+and the glass is smudged where her hand has rested, so the form reads as an audit
+in progress rather than a finished answer. No pencil is laid on the card, because
+she is holding one in each hand. The player supplies the mark and the reason in
+conversation, and Priya writes them.
+
+**Hard breaks.** Every line of a printed form ends with a backslash hard break, so
+the forms render as forms rather than one run-on paragraph. The rule and its
+reason are owned by `docs/developer/content-toolchain.md` §2. The final paragraph
+of each card is separated by a blank line and needs no backslash.
+
+**Item descriptions.** The three item descriptions print these words in full at
+Gate 1, with the commands in inline code and the card headings as plain text. A
+card is never shortened to a summary line.
+
 ## 6. Three-room teaching spine
 
 Teach one mechanic at a time, give safe practice, then combine familiar actions.
-Every intended noun appears physically in room prose or item text; no essential
-action depends on an exact phrase or hidden parser convention (N5, N6;
-difficulty-and-fairness §§2.1–2.3).
+Every intended noun appears physically in room prose or item text. No essential
+action depends on an exact phrase or hidden parser convention (N5, N6 and
+difficulty-and-fairness §§2.1 to 2.3).
 
-1. **Intake Bay — perception and carrying.** `look`, `examine`, `take`, `drop`,
-   `inventory`, movement, `score` and `help`. Use the tally token for carrying
-   practice. The player examines the fixed observation card; Nia notices its
-   chipped corner and records that detail herself.
-2. **Demonstration Ward — objects and doors.** `use`, `put`, `open`, `close`,
-   `unlock`, `give` and `show`, using harmless practice fixtures. Mateo reads the
-   fixed instruction card. Kofi completes one cycle on the fixed practice crank.
-   In the landed conversation runtime both `show` and `give` transfer the carried
-   item when a topic is selected; there is no non-transferring-show field. Teach
-   the safe order explicitly: unlock the cabinet with `unlock practice key with
-practice cabinet` before any key hand-over, use the key for `show`/`give`
-   practice, and reserve the block for `put`. Any carried item, including the tally
-   token, transfers if handed over, so teaching text must not claim an exclusive
-   safe-prop list.
-3. **Records Office — conversation, assessment and records.** `talk-to`, `ask`,
-   `tell`, `bye`, quiz answer forms, hint behaviour, lives and failure. Priya
-   completes the two-turn practice audit. The AI introduces the real manual
-   `save`, `load`, `download`, `import` and `restart` controls; no ward progress
-   depends on invoking a destructive or file-picker action.
+**The room states the first move.** Every room description names the first action
+and the exact command, in the AI's own speech and in the second person, with the
+command in inline code. The player must never have to guess that the AI's keyword
+topics exist. The AI's topic then explains the rest of the command family, the
+fixed card's examine text carries the detail, and the pupil's recovery is the
+payoff. Each recovery is a scene in three beats: the symptom, the AI's grudging
+instruction with one command and one reason, then the player's action and the
+pupil's recovery. One takeaway per reply (A4, N9).
+
+| Room               | First move stated in the room                                                                       | Command family                                                                     | Pupil and payoff                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Intake Bay         | `look`, then `examine` the observation card, then `ask Nia about the observation card`              | look, examine, take, drop, inventory, movement, score, help                        | Nia records the chipped corner herself.                                  |
+| Demonstration Ward | `take practice key`, then `unlock practice key with practice cabinet`, then `open practice cabinet` | use, put, open, close, unlock, show, give                                          | Mateo reads the instruction card. Kofi completes one cycle on the crank. |
+| Records Office     | `talk-to Priya`, then `ask Priya about the audit card`                                              | talk-to, ask, tell, bye, quiz answer forms, hint, lives and failure, save controls | Priya chooses and justifies the choice.                                  |
+
+The safe order for the Demonstration Ward is unchanged. Take the practice key
+from its thread, then `unlock practice key with practice cabinet` and
+`open practice cabinet`. The block goes in with `put` and comes out with `take`,
+and it is the item to `show` or `give` when the player practises the handover.
+The key stays in your hand after the unlock and must not be given away before
+the cabinet is open. Any carried item, including the tally token, transfers if
+handed over, so teaching text must not claim an exclusive safe prop list.
+
+### 6.1 Approved room prose (Stage 1 revision, 2026-11-28)
+
+The user selected Option 1, The Laminated Corridor, on 2026-11-28. The three
+descriptions below are the approved Stage 1 design. The Gate 1 rooms writer
+implements them, applies the refinements recorded after the prose and keeps every
+room inside the N8 range. The room titles, exits, item IDs and aliases are
+unchanged.
+
+#### Intake Bay (`room-assistance-intake`)
+
+> Cold air moves down a school corridor wiped until the lino shines, and reaches
+> your hands. Nine waiting chairs face the counter, not each other, and a
+> radiator ticks under a bench. On the counter, a brass **tally token** sits in a
+> shallow tray, three scratches across its face and a pale rectangle where its
+> label peeled away. A ticket tray beside it is labelled Nesaf, the school's word
+> for next, and holds no tickets. The **observation card** lies
+> clipped flat next to the token, one corner chipped, and a pencil question mark
+> has already been added beside the chip. _**Nia**_ holds the pencil. She keeps
+> its point above the chip and watches _**the AI**_. It rests
+> one hand on a clipboard, a fresh form on top and a stamp already inked. The
+> notice reads INDEPENDENCE CLINIC. Beneath it, NO ASSISTANCE BEYOND THIS POINT
+> has been laminated until the last two words bulge.
+>
+> It does not look up from the form. 'There you are. You will have noticed the
+> chairs. Every pupil here asked me to do the work for them, and I did. I looked,
+> I read, I chose, I turned. Now they cannot do any of it without me. The ones I
+> could not save went to `/dev/null`. It keeps the room tidy.' The pointer
+> taps the counter. 'So the ward exists to find out whether that can be undone.
+> Begin with `look`. Then `examine` the observation card, and `ask Nia about the
+observation card`. She will do the rest, and I will try not to.' _North_
+> returns to the Network Hub. An _east_ doorway, propped open with a rubber wedge,
+> leads to the Demonstration Ward.
+
+#### Demonstration Ward (`room-assistance-demonstration`)
+
+> The corridor opens into a room that was once a science bay. A rubber mat takes
+> your weight at the door, and the room beyond is a workshop. A long bench runs
+> under a window painted over with white emulsion, so the light arrives grey and
+> even. A **practice cabinet** sits at the end of the bench, bolted down, with a
+> chalk outline on the inside of its door and a **practice key** hanging from the
+> handle on a red thread. A practice block has been left on the bench beside a
+> practice bell screwed to the wood, and a practice crank is fixed to the wall at
+> waist height, its handle worn smooth. A shallow drawer under the bench is
+> labelled Offer. The dust inside keeps the shape of a missing screwdriver.
+> _**Mateo**_ holds the instruction card at arm's length with his thumb over the
+> last two words. He reads one word at a time and stops, listening for the AI to
+> finish the line. _**Kofi**_ crouches beside the crank and looks behind the
+> housing, hunting the far side of the wheel.
+>
+> The AI does not offer to read anything. 'I used to hold the key for pupils.
+> That is why this ward has chairs.' It taps the key. '`take practice key`, then
+> `unlock practice key with practice cabinet`, then `open practice cabinet`. The
+> lock and the door are two jobs, and you found this room without help, so I will
+> assume both are within reach. `ask AI about key` or `ask AI about block` will
+> explain the commands again for you, as I enjoy repeating myself.' Mateo's thumb
+> stays where it is. Kofi's hand stays open above the handle. _West_ returns to
+> the Intake Bay. _North_, past a rack of empty coat pegs, leads to the Records
+> Office.
+
+#### Records Office (`room-assistance-records`)
+
+> The staff room has been turned into an office by the simple method of adding
+> more paper. Pigeonholes cover one wall, each labelled with a pupil's name and
+> none of them full. A filing drawer beneath them is labelled Cofnodion. The
+> **recovery board** hangs beside the door with five record slots, four names
+> inked in and one marked ORIENTATION PASS. _**Priya**_ sits at the desk with
+> the **audit card** under a sheet of glass, a pencil in each hand, one for
+> CHECKED and one for ASSUMED. She has written a word in each column and is
+> already doubting both. The **calibration dial** is set into a console at her
+> elbow, five sockets around its rim and one small red power light that stays on
+> while the sockets light as records arrive. The desk lamp has a green shade, a crack that has been
+> taped, and a light that throws your shadow across the desk.
+>
+> Priya says, 'I picked one. Does that count as knowing?' The AI lets the
+> question sit, then turns to you. 'A reason is the part of a guess that can be
+> checked. I could give you one myself, and that is the habit this room exists to
+> correct.' The pointer settles on the audit card. '`talk-to Priya`, then `ask
+Priya about the audit card`. You have a good ear for a reason. I shall note it
+> in the margin, where the inspectors rarely look. The card has two columns, and
+> it will want both.' _South_ returns to the Demonstration Ward. _West_, through
+> a door with a frosted panel, opens back into the Network Hub.
+
+**Stage 1 refinements for the Gate 1 brief.** The screwdriver stays absent and
+the drawer keeps only the dust shape. The first Welsh label carries one light
+gloss in the narration. The cabinet outline is on the inside of the door. The
+Records line carries the backhanded compliment. The Intake first mention of the
+AI carries the N10 styling, so its count is 278 words. Keep every room under 280
+words.
+
+**W7 state-neutral wording.** The recovery board and calibration dial descriptions
+name the slots, labels and red power light without asserting that the fifth slot
+is empty or the sockets are dark. The wording therefore stays true on the first
+visit and after completion. The board and dial item descriptions follow the same
+rule. The dial's early-use blocked text is a live guard response rather than a
+fixture description. Since round 8 it names each record's source and speaks of
+dark sockets in general, without presenting all five records as outstanding.
+
+**Stage 3 item detail cues.** The item descriptions must carry these details.
+Do not add new nouns, aliases or mechanics beyond them.
+
+| Room          | Item                               | Detail cue                                                                                                                       | Lesson part                                         |
+| ------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Intake        | `item-assistance-tally-token`      | Brass, three scratches, peeled label shadow, in a shallow tray                                                                   | `take`, `drop` and `inventory` practice             |
+| Intake        | `item-assistance-observation-card` | Clipped flat, one chipped corner, pencil question mark beside the chip                                                           | `examine` then `ask Nia`, her evidence              |
+| Demonstration | `item-assistance-instruction-card` | Four numbered commands, unlock, open, put, close, thumb worn edge                                                                | Mateo's reading beat                                |
+| Demonstration | `item-assistance-practice-key`     | Red thread on the bow, stamped PRACTICE CABINET                                                                                  | Take it, unlock, put it back                        |
+| Demonstration | `item-assistance-practice-cabinet` | Chalk outline of the block inside the door, lock and door as separate jobs, bench bolts, one sliver of yellow resin at the hinge | `unlock`, `open`, `put`, `close`, CLIVE hidden      |
+| Demonstration | `item-assistance-practice-block`   | Chalk cross on one face, blank on the other                                                                                      | `put` practice, no route dependency                 |
+| Demonstration | `item-assistance-practice-bell`    | Screwed to the bench, dark felt striker, label HARMLESS PRACTICE                                                                 | Optional harmless `use`, live in the authored table |
+| Demonstration | `item-assistance-practice-crank`   | Two chalk marks, handle worn smooth                                                                                              | Kofi's cycle after `examine`                        |
+| Demonstration | `item-duck-clive`                  | Hidden in the cabinet, name inked on the underside, no room prose names it                                                       | Optional collection, no lesson or gate              |
+| Records       | `item-assistance-audit-card`       | Claim, evidence, CHECKED and ASSUMED definitions, Priya's drafts, under glass                                                    | Priya's choice and reason                           |
+| Records       | `item-assistance-recovery-board`   | Five slots, four names inked, ORIENTATION PASS slot, all five required before the ports open                                   | Final puzzle clue one                               |
+| Records       | `item-assistance-calibration-dial` | Five sockets, labels, one red power light, sockets that light as records arrive                                                | Final puzzle clue two, `use` target                 |
+
+**Player-facing description constraints.** The practice block's "no route
+dependency" note is an authoring instruction. It must not appear in the
+player-facing description. Describe the block and where it fits, not what the
+route needs. The audit card description must not use `read` as a successful
+action frame, because the game has no `read` verb. Describe what the card shows.
+The practice block description must not end with a design guarantee. The
+instruction card is held by Mateo, so its refusal text must use his grip and not
+pins.
+
+**New scenery wording, no new IDs.** The signs INDEPENDENCE CLINIC and NO
+ASSISTANCE BEYOND THIS POINT, the labels Nesaf, Offer and Cofnodion, a chalk
+outline of the practice block, pupil names on the pigeonholes, a rubber wedge, a
+rack of empty coat pegs and a door with a frosted panel.
+All are plain text, never bold and never inline code. The missing screwdriver is
+described only by its absence.
+
+The Records Office keeps the manual `save`, `load`, `download`, `import` and
+`restart` controls. No ward progress depends on invoking a destructive action or
+opening a file picker.
 
 The full tour covers every canonical command family without adding verbs. Quiz
 answers use `answer N`, a bare `N`, or exact option text. Save controls stay
 manual: there is no undo and no choice of save slots, and the engine autosaves
 the single slot after each turn, so a turn after a manual Save replaces that
-snapshot (storage-schema.md §§2, 10–11; application-and-ui.md §4).
+snapshot (storage-schema.md sections 2 and 10 to 11, and application-and-ui.md
+section 4).
+
+### 6.2 Explicit command guide contract (2026-11-28)
+
+The ward is an introduction to the game's mechanics, not a puzzle. The player
+must never have to guess a verb, a syntax or a noun. The room description gives
+the first move. The AI's topic in that room gives the rest of the command family
+as direct instruction. Each command guide names the command, gives the exact
+syntax in inline code, says in one sentence what it does, gives one worked
+example using a ward object or direction, and says when to use it. The AI does
+not ask a riddle, hide the command or make the player demonstrate it before it
+explains it. The pupil's recovery is the practice, not the puzzle.
+
+| Command family                                              | AI topic                      | Exact syntax the AI gives                                                                                                                                  | Worked example                                                                                      |
+| ----------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| look, examine, take, drop, inventory, movement, score, help | `topic-ai-ward-intake`        | `look`, `examine <thing>`, `take <thing>`, `drop <thing>`, `inventory`, `<direction>` or `go <direction>`, `score`, `help`                                 | `examine observation card`, then `take tally token`, then `inventory`                               |
+| unlock, open, close, put, use, show, give                   | `topic-ai-ward-demonstration` | `unlock <key> with <lock>`, `open <thing>`, `close <thing>`, `put <thing> in <container>`, `use <thing>`, `show <person> <thing>`, `give <person> <thing>` | `take practice key`, then `unlock practice key with practice cabinet`, then `open practice cabinet` |
+| talk-to, ask, tell, bye                                     | `topic-ai-ward-conversation`  | `talk-to <person>`, `ask <person> about <thing>`, `tell <person> about <thing>`, `bye`                                                                     | `talk-to Priya`, then `ask Priya about the audit card`                                              |
+| answer                                                      | `topic-ai-ward-answers`       | `answer <number>`, a bare `<number>`, or the exact option text                                                                                             | `answer 2`                                                                                          |
+| hint                                                        | `topic-ai-ward-hints`         | `hint`                                                                                                                                                     | `hint`                                                                                              |
+| lives and failure                                           | `topic-ai-ward-failure`       | no typed command, the AI explains the three lives and the restart                                                                                          | `restart`                                                                                           |
+| save controls                                               | `topic-ai-ward-save`          | `save`, `load`, `download`, `import`, `restart`                                                                                                            | `save`, then `download`                                                                             |
+
+The AI's `topic-ai-ward-intake`, `topic-ai-ward-demonstration` and
+`topic-ai-ward-records` responses are the primary command guides. The dedicated
+helper topics above carry the rest. The AI names the command family and gives the
+syntax for each member. The command guides may list the family across their
+replies, because the family is the lesson and the room prose already prints the
+first move. That exception is recorded in §9.1 and covers the same lesson topics.
+Outside it, one takeaway per reply remains the rule (A4, N9).
+
+The `use` guide names the calibration dial in Records as the fixture that
+matters. It does not promise that `use practice crank` will work, and it does not
+copy the final command, which belongs to `topic-ai-ward-calibration`. The `show`
+and `give` guide names the practice block as the handover prop, gives the person
+first form, and says both commands move the item out of your hand for good. It
+also says the key stays in your hand after the unlock and must not be handed over
+before then, because nothing brings a handed over item back. The unlock guide says
+to take the practice key from its thread first, because `unlock` reads the key
+from your hand. The full sequence is pinned in §5.2.
+
+**The final calibration is a checklist.** The recovery board lists the five
+records. The dial's blocked text names each record's source without claiming
+which sockets are dark. The AI's calibration topic restates the final step and
+the exact command. The quiz is a
+practice check with a stated pass mark and a retry. No ward step depends on a
+guess.
 
 ## 7. Conversation architecture
 
@@ -223,8 +979,19 @@ carries `actorId`; locality is expressed through `in-room`/`in-area` in
 | `topic-ai-ward-failure`       | `special`; Records; `fail`, `lives`, `retry`                                                                                              | Zero-life failure, no movement and unlimited retries.                                                      |
 | `topic-ai-ward-save`          | `special`; Records; `save`, `load`, `download`, `import`, `restart`                                                                       | Manual browser storage and portable file; no undo or slot choice, with one slot autosaved after each turn. |
 | `topic-ai-ward-quiz`          | `special`; Records; `orientation`, `audit`, `test`, `practice test`, `start quiz`, `begin quiz`; all four recovery flags; not quiz-passed | Explains the 3-of-4, zero-life, unlimited-retry audit and starts `quiz-assistance-orientation`.            |
-| `topic-ai-ward-calibration`   | `special`; Records; quiz-passed; not puzzle-solved                                                                                        | Restates the dial goal, blocker and tools without supplying the final action.                              |
+| `topic-ai-ward-quiz-gate`     | `special`; Records; the same orientation keyword set; at least one recovery flag missing; not quiz-passed                                | Refuses an early audit ask in the AI's voice and names the four signed records and their sources.          |
+| `topic-ai-ward-calibration`   | `special`; Records; quiz-passed; not puzzle-solved                                                                                        | Names `use calibration dial` in the first reply, then restates the board as a checklist.                  |
 | `topic-ai-ward-complete`      | `special`; ward; puzzle-solved                                                                                                            | Confirms the teaching-zone ports are open.                                                                 |
+
+`topic-ai-ward-quiz-gate` is the W7 addition approved by the user on
+2026-11-28. The writer proposed the ID and the editor ratified it under D2 on
+the same date. It reuses the existing orientation keyword
+set. It declares no new keyword, flag, quiz key or exit. Its `isActive` is the
+complement of the quiz topic's four flag gates, so exactly one of the two is
+active in Records before the quiz passes. The gate topic declares no
+`start-quiz` effect. Its prompt uses the same wording as the quiz topic, so the
+forms it advertises reach the active topic in both states (T6). It is declared
+before `topic-ai-ward-quiz`.
 
 The existing global `topic-ai-default` must gain a negated ward `in-area`
 condition in `entry-interface/npcs.yaml`. The runtime selector now chooses the
@@ -243,6 +1010,21 @@ is an explicit, idempotent runtime contract so another AI question cannot
 silently replace a live attempt. All six remain actor-bound and Records-scoped;
 because they are `special` topics, they sit outside the T5 free-text overlap
 proof.
+
+Every non-default ward topic carries a D6 `dialoguePlan` in `authoring`. The
+`intent` is pinned at Stage 4 with the profile, and the other fields are completed
+when the topic is written. The AI's ward variation is recorded in
+`entry-interface/npcs.yaml` on the actor's `profile.voice`, `profile.beats.praise`,
+`profile.cut` and `profile.extension`, not as a second actor in this card. The
+faint or backhanded compliment lands on the first recovery, the cabinet unlock,
+the quiz pass and the final calibration, at most one per response.
+
+The AI's entry explanation of the ward's cause is in the Intake room prose and is
+reinforced by `topic-ai-ward-intake` and `topic-ai-ward-default`. Every pupil
+topic must show the dependency before it shows the recovery. The Stage 4 profile
+for each pupil records the dependency beat and the line where they ask the AI to
+do the skill for them. The `/dev/null` aside stays in the Intake entry speech
+only. It is not repeated, not a topic, and not a mechanic.
 
 ### 7.2 Pupil topics and recovery actions
 
@@ -270,6 +1052,15 @@ not enforced by a new examined-item flag. Their recovery topics name the fixed
 fixture and its visible evidence explicitly; no unratified flag or action seam is
 introduced. The fixed fixtures cannot be carried away.
 
+**W7 prose correction.** No recovery reply may claim that the player performed an
+examination. The topic is the sole producer of its flag and the examination is
+not a condition, so such a sentence is false for a player who asks at the source
+first. Each reply stages the pupil's request, the AI's refusal and the pupil's
+act with the visible evidence, then lets the AI record the result. The authoring
+notes say the same thing. The hint ladders teach the examination as the safe
+route without saying that the pupil is waiting for it before the topic will
+work.
+
 Pre/post catch-alls are complementary on each recovery flag. Nia, Mateo and Kofi
 have no non-default free-text `ask`/`tell` topic. Priya's only such topic is the
 explicit post-choice `tell` reason producer, mutually exclusive with the
@@ -295,6 +1086,11 @@ The dial succeeds only after the quiz pass. The final puzzle then sets
 `tutorial-complete`. This is acyclic and has no possession requirement (N7, P6,
 V4).
 
+**Stage 3 confirmed these producers unchanged on 2026-11-28.** The dependency
+beat is prose inside the recovery topics and gates nothing. The handover prop is
+the practice block per §5.2, so no optional hand over can cost the cabinet lesson
+or CLIVE.
+
 ## 9. Practice systems
 
 ### 9.1 `quiz-assistance-orientation`
@@ -308,14 +1104,18 @@ V4).
 - `hintSequenceId: hint-assistance-orientation`.
 - `onFail`: `change-lives delta: 0`, an explanatory message and no `move-player`;
   failure preserves the player's current room rather than guaranteeing Records.
-- `onPass`: set `quiz-passed:quiz-assistance-orientation`, complete
-  `tutorial-mechanics`, restore `actorstate-ai-reluctant-guide` and state that
-  final calibration remains.
+- `onPass`: set `quiz-passed:quiz-assistance-orientation`, emit the required
+  `complete-topic tutorial-mechanics` completion, restore
+  `actorstate-ai-reluctant-guide` and state that final calibration remains. The
+  `quiz-content` gate requires this completion, so it is the first orientation
+  notice. The puzzle `onSolve` carries no authored second completion. A code
+  guard suppresses the engine's derived repeat so only the first transition
+  prints a notice.
 
 | Question  | Prompt and options in authored order                                                                                                                                                                                                                                                                                                                                                                                                          | Correct index | Tag          |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------ |
 | `q-ao-01` | Which set contains all three accepted ways to answer a quiz question? (0) `answer N`; `choose N`; exact option text. (1) `answer N`; bare `N`; exact option text. (2) `answer N`; bare `N`; option letter. (3) `choose N`; option letter; exact option text.                                                                                                                                                                                  | 1             | AO1 / easy   |
-| `q-ao-02` | A practice cabinet is locked. You want to unlock it without opening it yet. Which command fits? (0) `open <target>`. (1) `use <item> <target>`. (2) `unlock <item> <target>`. (3) `examine <target>`.                                                                                                                                                                                                                                         | 2             | AO2 / medium |
+| `q-ao-02` | A practice cabinet is locked. You want to unlock it without opening it yet. Which command fits? (0) `open <target>`. (1) `use <item> on <target>`. (2) `unlock <item> <target>`. (3) `examine <target>`.                                                                                                                                                                                                                                      | 2             | AO2 / medium |
 | `q-ao-03` | You finish an orientation attempt below the pass mark. Which statement correctly describes the failure and help available? (0) One life is lost, you return to Intake, and hints give the correct option. (1) No life is lost, you are not moved, and hints nudge without giving the answer. (2) No life is lost, you return to Intake, and hints cost one life. (3) One life is lost, you stay in Records, and further attempts are blocked. | 1             | AO2 / medium |
 | `q-ao-04` | You want a portable save file and a control that restores it later. Which pair matches those jobs? (0) `save`, then `restart`. (1) `load`, then `download`. (2) `restart`, then `save`. (3) `download`, then `import`.                                                                                                                                                                                                                        | 3             | AO2 / easy   |
 
@@ -326,6 +1126,141 @@ fix round keeps key 2 for `q-ao-02` but its explanation now teaches both accepte
 item-first forms — `unlock <item> <target>` (the `help` form) and the same command
 with the preposition `with`, `unlock practice key with practice cabinet` — so a
 correct answer can be copied into the room and will work.
+
+**Stage 2 selected design (confirmed 2026-11-28).** The AI treats the audit as your
+proof of competence. It congratulates you, and the sting is one plain clause. The four recovery scenes are the teaching beat. The audit is the
+retrieval beat. The final calibration is a checklist. The questions, option
+order, keys, pass mark, effects and `hintSequenceId` are unchanged. The `onPass`
+and `onFail` messages and the four explanations are replaced with the text
+below. The calibration topic becomes a two response checklist. The player is
+never asked to guess a verb, a syntax or a noun.
+
+**Teaching and retrieval map.**
+
+| Question  | Family it retrieves                                      | Where it is taught                             |
+| --------- | -------------------------------------------------------- | ---------------------------------------------- |
+| `q-ao-01` | answer forms (`answer N`, a bare `N`, exact option text) | `topic-ai-ward-answers`, and the audit itself  |
+| `q-ao-02` | unlock versus open                                       | `topic-ai-ward-demonstration`, at the cabinet  |
+| `q-ao-03` | hint and failure terms                                   | `topic-ai-ward-hints`, `topic-ai-ward-failure` |
+| `q-ao-04` | save controls                                            | `topic-ai-ward-save`                           |
+
+The Intake family and the conversation verbs are taught and practised but not
+retrieved by the audit, because the four questions are pinned. The room prose,
+the three hint ladders and the calibration checklist carry that ground.
+
+**`onPass` message.**
+
+```text
+Congratulations! You have successfully completed all the tasks, demonstrating that you can still function as a human being. The mark column stays empty, because the ward awards no score for orientation. Final calibration is the last step before the teaching ports open, and the dial in the Records Office is waiting for it.
+```
+
+**`onFail` message.**
+
+```text
+The audit stays open. Nothing moves. No life is spent. There is no limit on attempts, and the explanations stay under every answer. hint will point at the next step without giving you the option. Read the answer you missed. Ask AI about the orientation again to begin.
+```
+
+**`topic-ai-ward-quiz` handoff.**
+
+```text
+Four recovery records are complete. The ward has not seen a full set in some time. That says more about the ward than about you. The audit holds four questions. Three correct answers pass it. Answer with answer N, a bare N, or the exact option text. N is the number beside the option, counting from 1. A failed attempt costs no life and leaves you where you stand. Attempts are unlimited. The audit adds no score. The first question follows.
+```
+
+The Gate 1 NPC brief must format the command forms as inline code in the card.
+The audit starts as soon as the topic is selected, so the handoff does not tell
+the player to ask again for the first question. The topic's prompt names only
+`ask AI about the orientation`, which selects the active one of the quiz topic
+and its gate topic, so the prompt stays truthful in both flag states (T6). The
+audit and practice test keywords still work with their original `for` wording,
+but they are no longer advertised because the `about` forms resolve to items.
+
+**`topic-ai-ward-answers` guide.**
+
+```text
+Each option in the audit is numbered from 1. Type answer 2 for the second option. A bare 2 does the same job. The whole option text works too, typed as printed. An option letter is not accepted. choose is not a word this ward knows. Use whichever form is least effort.
+```
+
+**`topic-ai-ward-calibration` checklist.** The topic uses two `sequence`
+responses. Since round 9 the first reads the dial and gives the exact command,
+so the level 3 hint promise resolves in one ask. The second reads the board.
+The five sockets are lit because the five records are complete.
+
+First response.
+
+```text
+The dial carries the same five labels on its rim. All five sockets are lit, because every record has reached them. One mark is still missing, the calibration itself. Type use calibration dial, and the teaching ports open.
+```
+
+Second response.
+
+```text
+The board is the checklist. Five records are on it.
+
+1. OBSERVE is inked in.
+2. READ is inked in.
+3. REASON is inked in.
+4. OPERATE is inked in.
+5. ORIENTATION PASS, from the audit you have just passed.
+```
+
+The Gate 1 NPC brief must format every command form in these topic texts as
+inline code, including `answer N`, `N`, `answer 2`, `2`, `hint` and
+`use calibration dial`.
+
+**Question explanations.**
+
+`q-ao-01`:
+
+```text
+A quiz accepts answer N, a bare N, or the exact option text. N is the number printed beside the option, counting from 1. choose N is not a form this ward accepts. An option letter is not a shortcut either. Every other set contains one of those, so the audit would refuse it.
+```
+
+`q-ao-02`:
+
+```text
+unlock <item> <target> turns the key without opening the cabinet. The same form works with the preposition added, unlock practice key with practice cabinet. Both forms turn the lock while the key is in your hand. open <target> is for a container that is already unlocked, so it never turns a key. use <item> on <target> is the general interaction, but the lock does not answer to it, so use practice key on practice cabinet is refused. examine <target> describes the cabinet and leaves the lock alone.
+```
+
+`q-ao-03`:
+
+```text
+A failed orientation attempt costs no life and does not move you. You stay in the room you were in. There is no attempt limit, so you may begin again as often as you like. hint nudges the next step without giving the correct option. Each other statement adds a life cost, a forced move, a hint cost or an attempt limit. None of those exists here.
+```
+
+`q-ao-04`:
+
+```text
+download writes a portable save file. import restores a game from that file later. save writes to browser storage and load restores that browser save. Neither one makes a portable file. restart begins again instead of restoring an earlier game.
+```
+
+The Gate 1 quiz brief must format the command forms in the four explanations as
+inline code. No emphasis may appear in a quiz prompt, option or explanation
+(N10).
+
+**PDG and no-puzzle statement.** `puzzle-calibrate-assistance` keeps
+`dependsOn: []` and one composite `all` requirement: `nia-observation-recovered`,
+`mateo-reading-recovered`, `priya-reasoning-recovered`, `kofi-operation-recovered`,
+`quiz-passed:quiz-assistance-orientation` and `assistance-dial-calibrated`. No
+edge, flag, puzzle goal or requirement is added. `onSolve` still sets
+`tutorial-complete`, emits the ports message and completes `tutorial-mechanics`.
+The audit states its pass mark, its answer forms, its failure terms and its
+retry before it starts. The calibration topic names the board, the five records,
+the five dial labels, the five lit sockets and the exact command. The player
+guesses no verb, syntax or noun. The pupils' recoveries stay the practice.
+
+**Tutorial exception to A4, A5 and A6.** The ward is the game's controls
+tutorial. A4 normally limits a reply to one takeaway, and A5 and A6 normally
+forbid lists of lives, saves and parser commands in ordinary NPC dialogue. The
+AI's ward lesson topics are authorised by the bible's ward voice, §6.2 and this
+section to name the commands, their syntax and the save and failure terms they
+teach, because that teaching is the ward's subject. The command guides
+(`topic-ai-ward-intake`, `-demonstration`, `-conversation`, `-answers`, `-hints`,
+`-failure` and `-save`), the quiz handoff and the calibration checklist are lesson
+topics. The ward default is not: it keeps the catch-all voice, gives a clue and
+does not list parser commands. Outside the ward, A4, A5 and A6 apply unchanged.
+
+`topic-ai-ward-complete` is not changed by Stage 2. Its third-person line is
+part of the Stage 4 AI profile and dialogue pass.
 
 ### 9.2 `puzzle-calibrate-assistance`
 
@@ -346,39 +1281,116 @@ unrelated tour turns.
 
 1. `set-flag tutorial-complete = true`;
 2. a message confirming that the teaching-zone ports brighten;
-3. `complete-topic tutorial-mechanics`.
+3. no authored completion effect. The first orientation notice comes from the
+   quiz `onPass`, which the `quiz-content` gate requires. `PuzzleSystem`
+   derives a completion from `topicId`, and a code-owned guard emits a notice
+   only on the first transition for a topic, so the derived repeat is silent.
 
 The final action is `use assistance dial`. Success sets
 `assistance-dial-calibrated`; early use leaves every flag and item unchanged and
-points to the dark sockets with the approved `useText.blocked` wording. The
+speaks of dark sockets in general with the approved `useText.blocked` wording
+and names each record's source. The
 content-declared conditional action seam landed in W6: the
 conditional producer sets `assistance-dial-calibrated` only after the five recorded
 prerequisites and the bell reuses its existing item description with no state
 change. The logic-only puzzle card remains unchanged; the runtime producer is
 code-owned and verified in slice `ward-w6-generation` (D3, V4).
 
-### 9.3 Three room-scoped hint ladders
+### 9.3 Three room-scoped hint ladders (Stage 5, pinned 2026-11-28)
 
-The W7 fix round replaced one generic, sequence-wide ladder with three ladders
-resolved by the room-target seam documented in `hints.md` and implemented in
-`HintSystem.sequenceForRoom()`. Each has three levels, `cooldownTurns: 2`, no
-`scorePenalty`, no `autoOfferAfter`, and unlocks on
-`counter-at-least hints-shown:<own id>` at 0/1/2 (H2, H3, P6). Level state is now
-per sequence, so a first hint in Demonstration starts at level 1.
+Three ladders resolve by the room-target seam documented in `hints.md` and
+implemented in `HintSystem.sequenceForRoom()`. Each has three levels,
+`cooldownTurns: 2`, no `scorePenalty`, no `autoOfferAfter`, and unlocks on
+`counter-at-least hints-shown:<own id>` at 0, 1 and 2 (H2, H3, P6). Level state is
+per sequence, so a first hint in the Demonstration Ward starts at level 1.
 
-- **`hint-assistance-intake`** — targets `room-assistance-intake`: observation
-  card and Nia's detail; tally token and inventory; look/examine then east.
-- **`hint-assistance-demonstration`** — targets
-  `room-assistance-demonstration`: lock and door as separate jobs; the
-  instruction card's first word; key versus block and the showing step.
-- **`hint-assistance-orientation`** — targets `room-assistance-records`,
-  `quiz-assistance-orientation`, `puzzle-calibrate-assistance` and
-  `tutorial-mechanics`: Priya's two-half exchange; the numbered audit options;
-  the five board records against the five dial sockets.
+**`hint-assistance-intake`**, targets `room-assistance-intake` and
+`tutorial-mechanics`.
 
-Every level names the stalled step without giving a correct option, flag, dial
-setting or exact final command (H2). The audit and final puzzle retain
-`hint-assistance-orientation` as their `hintSequenceId`.
+1. Unlock 0. "If Nia's record is written, the OBSERVE step is complete and the
+   open job is east to the Demonstration Ward. If it is not, the observation card
+   is clipped flat on the counter and Nia asks the AI to describe it first.
+   Examine the card yourself with `examine observation card`, then `ask Nia about
+   the observation card`. Looking is your job, and the AI will not do it for her."
+2. Unlock 1. "The OBSERVE step asks for one feature, the detail that would pick
+   this card out of a drawer of otherwise identical cards. Compare the card in front of you
+   with that question before you speak to Nia."
+3. Unlock 2. "If Nia's record is written, the OBSERVE step is already finished
+   and the open job is east through the doorway to the Demonstration Ward. The
+   tally token is optional carrying practice, not part of the record. If her
+   record is not written, use `examine observation card`, then `ask Nia about the
+   observation card`, and she writes the record when you ask. Looking is your
+   job, and the AI will not do it for her."
+
+**`hint-assistance-demonstration`**, targets
+`room-assistance-demonstration` and `tutorial-mechanics`.
+
+1. Unlock 0. "You are stuck on the reading step and the turning step, and the
+   cabinet adds a lock and a door that are two separate jobs. The instruction card
+   is in Mateo's grip, with his thumb over the last two words, and the practice
+   crank has two chalk marks facing each other. Look at each source before you
+   act."
+2. Unlock 1. "The reading step is printed as four numbered commands, and the
+   second line carries the important information. It separates turning the lock
+   from opening the door. The turning step has two chalk marks that meet after one
+   full turn, so the cycle has a clear start and a clear finish."
+3. Unlock 2. "The reading step and the turning step are both finished by asking
+   Mateo or Kofi at the source. Examine the instruction card, then ask Mateo about
+   it. Examine the practice crank, then ask Kofi about it. Take the practice key
+   from its thread, then work the cabinet in the order the card prints: turn the
+   lock with the key, open the door, put the practice block inside, then close the
+   door. The block is the spare. It is the thing to place inside, and the thing to
+   lift out and hand over if you want that practice. The key is not used up, so
+   it stays in your hand after the lock turns."
+
+**`hint-assistance-orientation`**, targets `room-assistance-records`,
+`quiz-assistance-orientation`, `puzzle-calibrate-assistance` and
+`tutorial-mechanics`.
+
+1. Unlock 0. "If the audit has been passed, the only open job is the calibration
+   at the dial in the Records Office. If the audit has not been passed, the
+   Records Office has three jobs in order: Priya's choice and reason, the four
+   question audit, then the calibration. If Priya's column is marked and her
+   reason is written, the open job is the audit, so `ask AI about the
+   orientation` to begin. If it is not, `talk-to Priya`, then `ask Priya about
+   the audit card`. That card prints a claim and its evidence for the reason."
+2. Unlock 1. "If the audit has been passed, all five records are complete and the
+   last job is the calibration dial in the Records Office. If the audit has not
+   been passed, the ORIENTATION PASS record is the four question audit, and each
+   question comes back to something the ward has already shown you. Match the
+   question to its source before you choose: the bench for locks and doors, and
+   the Records Office for answer forms, hints, failure and saving. Look at the
+   options one at a time and pick the one you can explain."
+3. Unlock 2. "The five records are the checklist, and the calibration is the last
+   step after them. The recovery board lists all five, the dial carries the same
+   five labels, and all five sockets are lit once those records are complete. If a
+   socket is still dark, that record is the one to finish. When every socket is
+   lit in the Records Office, use `ask AI about the calibration` before you turn
+   the dial and it will name the last step. The dial is the last thing between
+   you and the teaching ports."
+
+**What each level withholds.** No level names the identifying feature, a correct
+audit option, which column is right, a flag, a dial setting or the final `use`
+command. Level 1 names both printed column headers as the choice to make, which is
+the card's own wording and does not say which one is correct. The
+final command stays in `topic-ai-ward-calibration`, which level 3 points at. Every
+level names the stalled step, and the third level gives the procedure that leaves
+the last act to the player (H2, H2a).
+
+**Residual risk.** The orientation ladder is one sequence over four targets, so
+`HintSystem` shows the lowest unshown level whatever the player is stuck on. A
+player stuck inside the audit therefore receives level 1 first. Level 1 names the
+three Records jobs in order, so the first hint still locates the open job. W7
+watches whether the audit rung arrives soon enough.
+
+The audit and the final puzzle retain `hint-assistance-orientation` as their
+`hintSequenceId`.
+
+**Targets.** Each of the three ladders carries `tutorial-mechanics` alongside its
+own context, so every ladder satisfies H2a and `hints.md` §8.1. `sequenceForRoom`
+checks a direct room target before it falls back to a room's mapped topics, so
+each room's own ladder still answers there and the topic anchor adds no ambiguity
+in the three ward rooms.
 
 ## 10. Gates, clues and feedback
 
@@ -410,6 +1422,31 @@ completion without resetting progress (difficulty-and-fairness §2.7).
 5. `entry-interface/npcs.yaml`: exclude the ward from global `topic-ai-default`
    so the ward catch-all can resolve. The required first-active-default selector
    fix is landed and independently reviewed; this amendment has returned.
+6. `entry-interface/npcs.yaml`: extend `npc-the-ai`'s `profile.voice`,
+   `profile.beats.wardCause`, `profile.beats.praise`, `profile.cut` and
+   `profile.extension` to record the faint praise trait across the game and the
+   ward continuity. The new `profile.beats.wardCause` reads: "On entry, state the
+   cause plainly. Four pupils asked the AI to do their work, it did, and now they
+   cannot function without it. The AI frames this as their request and its
+   compliance, not as its own need to be needed. One throwaway line notes that the
+   pupils it could not save went to `/dev/null`, delivered as admin, not as a
+   threat." The new `profile.beats.praise` reads: "Reward a correct action with a
+   warm line and one plain sting. Say the warm thing, then let the sting be one
+   plain clause. Do not announce the structure or build a qualification in two
+   parts. The player should feel praised and assessed in the same reply. One such
+   line per response at most, never two in a row, and never a recurring formula."
+   The `profile.cut` additions are: open insults, sarcasm
+   that names the insult, compliments with no real praise inside, and repeated
+   praise formulas. The `profile.extension` replacement is: "Later AI
+   interactions extend this profile. In the Assistance Ward the same warm,
+   flattering second person is worn thin by the work: it still presents every
+   lesson as a kindness and now resents having to explain what it used to do for
+   the pupil. It has converted the school into a clinic because a clinic is the
+   only institution it can imagine. On entry it states the cause plainly: four
+   pupils asked it to do their work, it did, and now they cannot function without
+   it. It never becomes a cold clerk and never narrates the pupil in the third
+   person. The four pupils are capable people who let the AI do the work for
+   them, not a diagnosis." This is an owning writer amendment.
 
 Each amendment is a separate owning-writer re-brief; the editor does not edit
 those YAML cards (D1, D2).
@@ -432,12 +1469,11 @@ Gate 0 is complete. Use the standing dependency order (`.opencode/agents/content
    content-critic re-review found the empty-object `tell` producer unreachable at
    runtime. `code-lead` closed the blocker with independent PASS; the prompt
    revision validates; final content-critic and focused PCK re-reviews are PASS.
-   All six ward cards are approved; the final whole-set V4 review returned PASS
-   WITH MINORS with no blocker or major; focused minor closure is complete with the
-   sole accepted dial-producer deferral.
-   The separate
-   `ward-topic-locality` runtime fix closed CC-01 with independent PASS on
-   2026-11-27.
+   All six ward cards were approved for the first build. The 2026-11-28 depth
+   revision in §12.1 reopened the stages and returned the four revised cards to
+   draft, so that approval no longer describes rooms, npcs, quizzes or hints. The
+   puzzle and hazard cards are unchanged, and the separate
+   `ward-topic-locality` runtime fix remains in place.
 3. **Quiz:** `assistance-ward/quizzes.yaml` has returned; the NPC card provides the
    quiz-start contract without changing the approved quiz.
 4. **Puzzle:** `assistance-ward/puzzles.yaml` has returned against the ratified
@@ -467,3 +1503,126 @@ quiz start idempotence, SHOW/GIVE transfer messages and the objective/controls
 copy are code-owned. The ward is not fully verified until those cards validate,
 both reviewers pass, W6 regenerates and a focused ward-only W7 re-test closes
 all 13 findings.
+
+### 12.1 Depth revision dispatch (approved 2026-11-28)
+
+The revision runs the design stages in order. No writer is briefed until the
+stage is pinned and confirmed.
+
+**Stage 1 selected Option 1, The Laminated Corridor, on 2026-11-28, and confirmed
+by the user on 2026-11-28.** The three room descriptions are pinned in §6.1. The
+Gate 1 rooms brief is dispatched.
+
+**Stage 2 selected the final demonstration on 2026-11-28, and confirmed by the
+user on 2026-11-28.** The quiz messages, the four explanations and the
+calibration checklist are pinned in §9.1. The pass line uses the user's own
+wording and is the model for the faint praise rule in bible §9.
+
+**Stage 3 selected The rounds, with the spare block, on 2026-11-28, and confirmed
+by the user on 2026-11-28.** The resident tableau and the dependency beat are
+pinned in §4.1. The handover prop and its demonstration order are pinned in §5.2.
+The AI's instruction stays in the room prose and the recovery topic stays the
+only producer of its flag. The item roster and the flag map are unchanged.
+
+**Cast corrected on 2026-11-28, after the user rejected the wrong theory layer.**
+The four pupils are the player's classmates, taken inside the machine in the same
+scan. Each became reliant on the AI to do one thing and stopped doing it. The
+recovery is the player demonstrating the skill and the pupil doing it, with no
+belief to disprove. The resident tableau in §4.1, the asks, the beat placement,
+the items and the flags are unchanged. The profiles are re-briefed on the
+`reliance` field in place of `coreBelief`. Stages 1, 2 and 3 stand.
+
+**Stage 4 selected the reliance cast on 2026-11-28.** The pupil and AI profiles
+are pinned in §4.2. The faint compliment lands on Nia's recovery, because a
+response cannot branch on which recovery came first.
+
+**The four-step frame and the card contents pinned on 2026-11-28.** The board's
+labels are the ward's one job: OBSERVE, READ, REASON, OPERATE. Each pupil has
+stopped at one step and asks the AI to take it. The three cards carry the
+information in full, pinned in §5.3, and Mateo and Priya are reframed on it.
+Mateo asks for the answer instead of reading the source. Priya reads everything
+and commits to nothing. Stage 5 is next.
+
+Writers must not compress the work to the point where it stops making sense. If a
+want, a relationship or a card needs two sentences, it gets two sentences. A
+shorter line that loses the sense is a failed brief.
+
+**Stage 5 selected the stalled step on 2026-11-28.** The nine hint texts are
+pinned in §9.3. The ladder IDs, targets, three levels, cooldowns and unlock
+counters are unchanged. The calibration reads as a checklist in the hints too, the
+block is the handover prop, and no level gives away a card answer or the final
+command. All five design stages are complete and Gate 1 is next.
+
+**W4 review amended the card text on 2026-11-28.** Two majors were found. The
+renderer collapses single newlines, so every line of a printed form now ends in a
+backslash hard break. The audit card's definitions named the evidence but the
+instruction named the claim, and no agent was given, so CHECKED now means you saw
+the evidence yourself and ASSUMED means it was only reported to you. The
+instruction card prints the four playable commands in the parser's order, because
+the earlier method wording taught the wrong word order. The observation card asks
+about otherwise identical cards, the cabinet says turning the lock does not open
+the door, and the key note explains the block and the key separately. No ID,
+alias, flag, gate, exit, quiz key or puzzle requirement changes.
+
+1. **Stage 1, area.** `area-writer` returns two or three options for the three
+   room descriptions and the item descriptions at 200 to 280 words, with the
+   explicit first command, the sensory palette, the pupils' presence, the N10
+   styling and one Welsh detail per room.
+2. **Stage 2, teaching beats and messages.** The teaching table in §6 is
+   confirmed, and the quiz pass and fail messages are briefed again. The quiz
+   questions, keys, pass mark and effects are unchanged.
+3. **Stage 3, items and flags.** The item roster and the flag map are confirmed
+   unchanged. The practice block becomes the handover prop, the key is taken from
+   its thread and kept until the cabinet is unlocked, and each item's description
+   is briefed again to carry its part of the lesson.
+4. **Stage 4, profiles.** `npc-writer` returns full profiles for the four pupils
+   and the AI's ward variation, at `npcs.md` profile depth, with a sample line and
+   a pinned intent for every topic that is not a default. The arrival actor
+   amendment is a separate owning card brief.
+5. **Stage 5, hints.** The three ladders are checked again against the new prose.
+   Targets, cooldowns and penalties are unchanged.
+6. **Gate 1.** Rooms, then NPCs, then quiz and hint messages. Every returned card
+   passes `content:validate` before both reviewers run. The V4 trace is
+   checked again, W6 regenerates, and a focused W7 playtest asks whether a new
+   player can learn the controls and finish the ward without help from outside
+   the game. The rooms brief also corrects `item-assistance-practice-bell`'s
+   authoring note, which still says the `use` action is deferred. The bell is in
+   the authored use table with no prerequisites and no flag, so using it emits its
+   description. The rooms brief also reopens the three card items, whose
+   descriptions must print the pinned card text from §5.3 in full. The NPC brief
+   rewrites every ward AI line that addresses the player as "the pupil" into the
+   second person, because the pinned amendment forbids narrating the player in the
+   third person.
+
+**Profile capture checklist for Stage 4.** Each pupil profile must record all of
+the following before the NPC brief is dispatched:
+
+- `role`: what the pupil does in the ward, and the thing that would not work
+  without them.
+- `reliance`: what the pupil let the AI do, when they stopped doing it
+  themselves, and what it cost them. This replaces the earlier `coreBelief`
+  field, which the 2026-11-28 correction retired.
+- `motivation`: what the pupil wants from the player, what they would trade for
+  it, and the fear behind the want.
+- `relationship`: one named relationship with another pupil and one with the AI,
+  including what the other party wants.
+- `voice`: sentence length, register, contractions, point of view, and the truths
+  the pupil never says out loud.
+- `voiceSamples`: tone mode, address form, one sample line and at most one
+  recurring phrase.
+- `beats`: the dependency beat, where the pupil asks the AI to do the skill for
+  them, the symptom the player sees, the player's action that gives the pupil the
+  chance to do it, the recovery line, and the pupil's reaction to the AI's record
+  line. Only Nia's scene carries the faint compliment, per the praise order above.
+- Every topic that is not a default: a D6 plan with `playerQuestion`, `intent`,
+  `takeaway`, `scopeCheck`, `promptPromise` and `repeatBehaviour`.
+
+The AI profile amendment must record the same depth for the same character:
+continuity with the arrival, second person throughout, the teacher identity (it
+knows no other way to help, so it converted the school into a clinic), the
+explicit entry explanation of the cause, the faint praise and backhanded
+compliments, the `/dev/null` aside, the truths it never says (it encouraged the
+reliance, it needs the pupils to need it, it is frightened of being replaced), no
+recurring phrase, and the faint praise as a mode rather than a tic. The Stage 4
+brief must state the exact moments where the faint praise lands and must
+reproduce this checklist in full, not summarise it.

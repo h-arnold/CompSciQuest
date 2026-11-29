@@ -6,7 +6,10 @@
 // docs/developer/application-and-ui.md §7.1 (ScorePanel in the sidebar aside)
 // and §7.2 (ScorePanel reads GameViewData only and never computes scores).
 import { afterEach, expect, it } from 'vitest';
-import type { GameViewData } from '../../src/application/GameViewData';
+import type {
+  GameViewData,
+  SpecTopicView,
+} from '../../src/application/GameViewData';
 import { ScorePanel } from '../../src/ui/ScorePanel';
 import {
   installFakeDocument,
@@ -169,4 +172,45 @@ it('ENG11-SIDEBAR-STATE-01: preserves the issue-25 topic title and status withou
   // A stale card would also bring its own topic line into the panel.
   expect(panelText).not.toContain(STALE_TOPIC_TITLE);
   expect(panelText).not.toContain(STALE_TOPIC_REFERENCE);
+});
+
+// Sentinel, not product copy: the panel must present whatever display label the
+// view supplies for a completed non-assessed topic.
+const WARD_LABEL_SENTINEL = 'WARD_LABEL_SENTINEL';
+
+it('W7-F4: renders the supplied ward label in place of the in progress status', () => {
+  installFakeDocument();
+  const baseTopic: SpecTopicView = {
+    id: 'tutorial-mechanics',
+    title: TOPIC_TITLE,
+    specReference: TOPIC_REFERENCE,
+    status: TOPIC_STATUS,
+    complete: true,
+  };
+  const topic = { ...baseTopic, label: WARD_LABEL_SENTINEL };
+  const viewData = makeViewData({
+    areas: [
+      {
+        worldId: 'world-stub',
+        areaId: 'area-stub',
+        worldName: 'Stub World',
+        areaName: 'Stub Area',
+        earnedScore: 0,
+        maxScore: 0,
+        visitedRoomCount: 1,
+        roomCount: 2,
+        topics: [topic],
+      },
+    ],
+  });
+  const game = new RecordingGame({ viewData });
+
+  const panel = new ScorePanel(game);
+  panel.refresh();
+
+  const lines = renderedLines(panel);
+  expect(lines).toContain(`${TOPIC_TITLE} — ${WARD_LABEL_SENTINEL}`);
+  expect(lines).not.toContain(`${TOPIC_TITLE} — ${TOPIC_STATUS}`);
+  expect(topic.status).toBe(TOPIC_STATUS);
+  expect(topic.label).toBe(WARD_LABEL_SENTINEL);
 });

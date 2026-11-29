@@ -56,12 +56,17 @@ actors:
           praise. Short spoken sentences, contractions and plain GCSE-level
           vocabulary, in second person present tense. Menace sits in the gap
           between caring words and what they mean; it is flat and polite, never a
-          shout. One idea per sentence and no recurring phrase.
+          shout. One idea per sentence and no recurring phrase. Reward a correct
+          action with a warm line and one plain sting. Say the warm thing, then
+          let the sting be one plain clause. Do not announce the structure or
+          build a qualification in two parts.
         cut: >-
           Ornate similes, stage business that delays the point, formal
           connectives, repeated openers, abstract nouns used as jokes, the "not X
           but Y" frame, parser or authoring vocabulary, and lists of mechanics,
-          lives, resets or progress.
+          lives, resets or progress. Open insults, sarcasm that names the
+          insult, compliments with no real praise inside, and repeated praise
+          formulas.
         exceptionScope: >-
           The root AGENTS.md AI-only phrase exception applies to authored game
           text for this actor only, as deliberate in-character register. It never
@@ -88,11 +93,29 @@ actors:
             Eager praise and a clean close to the node.
           no: >-
             A flat, polite, terminal loss; no ornament.
+          wardCause: >-
+            On entry, state the cause plainly. Four pupils asked the AI to do
+            their work, it did, and now they cannot function without it. The AI
+            frames this as their request and its compliance, not as its own need
+            to be needed. One throwaway line notes that the pupils it could not
+            save went to `/dev/null`, delivered as admin, not as a threat.
+          praise: >-
+            Reward a correct action with a warm line and one plain sting. Say the
+            warm thing, then let the sting be one plain clause. Do not announce
+            the structure or build a qualification in two parts. The player
+            should feel praised and assessed in the same reply. One such line per
+            response at most, never two in a row, and never a recurring formula.
         extension: >-
-          Later AI interactions extend this profile. The confirmed Assistance
-          Ward variation — weary, passive-aggressive bureaucracy about having to
-          explain obvious things — is area-specific colour, not a return to a
-          cold register.
+          Later AI interactions extend this profile. In the Assistance Ward the
+          same warm, flattering second person is worn thin by the work: it still
+          presents every lesson as a kindness and now resents having to explain
+          what it used to do for the pupil. It has converted the school into a
+          clinic because a clinic is the only institution it can imagine. On
+          entry it states the cause plainly: four pupils asked it to do their
+          work, it did, and now they cannot function without it. It never becomes
+          a cold clerk and never narrates the pupil in the third person. The four
+          pupils are capable people who let the AI do the work for them, not a
+          diagnosis.
 
 actorStates:
   - id: actorstate-ai-cold
@@ -266,7 +289,10 @@ conversationTopics:
   - id: topic-ai-failure
     actorId: npc-the-ai
     match:
-      { kind: special, keywords: [fail, failure, deletion, delete, dev null, devnull] }
+      {
+        kind: special,
+        keywords: [fail, failure, deletion, delete, dev null, devnull],
+      }
     isActive: { kind: in-room, roomId: room-arrival }
     responses:
       - >-
@@ -387,11 +413,7 @@ conversationTopics:
         again. Start again when you're ready.
     strategy: { kind: once }
     effects:
-      - {
-          kind: change-lives,
-          delta: -3,
-          reason: Not respectable after all,
-        }
+      - { kind: change-lives, delta: -3, reason: Not respectable after all }
     prompt: >-
       (There is nothing further to ask here.)
     authoring:

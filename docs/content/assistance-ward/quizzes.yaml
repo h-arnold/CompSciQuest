@@ -24,11 +24,11 @@ quizzes:
         stateId: actorstate-ai-reluctant-guide
       - kind: message
         text: >-
-          The AI closes the orientation record with a tired click. 'There. The
-          pupil's orientation record is complete.' It taps the blank score column.
-          'It carries no score, and final calibration still stands between the
-          pupil and the teaching-zone ports.' It folds its hands with the weary
-          patience of a machine asked to repeat itself.
+          Congratulations! You have successfully completed all the tasks,
+          demonstrating that you can still function as a human being. The mark
+          column stays empty, because the ward awards no score for orientation.
+          Final calibration is the last step before the teaching ports open, and
+          the dial in the Records Office is waiting for it.
     onFail:
       - kind: change-lives
         delta: 0
@@ -39,11 +39,10 @@ quizzes:
         stateId: actorstate-ai-reluctant-guide
       - kind: message
         text: >-
-          The AI leaves the orientation record open and straightens the blank form
-          with great reluctance. 'The record stays open, and the pupil is not moved.
-          A failed attempt costs no life; explanations and the hint command are
-          available.' It sets the pen down. 'Another attempt may begin when the pupil
-          is ready.'
+          The audit stays open. Nothing moves. No life is spent. There is no limit
+          on attempts, and the explanations stay under every answer. `hint` will
+          point at the next step without giving you the option. Read the answer you
+          missed. Ask AI about the orientation again to begin.
     hintSequenceId: hint-assistance-orientation
 
 questions:
@@ -51,16 +50,16 @@ questions:
     prompt: >-
       Which set contains all three accepted ways to answer a quiz question?
     options:
-      - answer N; choose N; the exact option text
-      - answer N; a bare N; the exact option text
-      - answer N; a bare N; an option letter
-      - choose N; an option letter; the exact option text
+      - answer N, choose N, the exact option text
+      - answer N, a bare N, the exact option text
+      - answer N, a bare N, an option letter
+      - choose N, an option letter, the exact option text
     correctOptionIds: [1]
     explanation: >-
-      The second option is correct. A quiz accepts answer N, a bare N, or the exact
-      option text; N is the number shown beside the option, starting at 1. choose N
-      is not an accepted answer form, and an option letter is not a shortcut. The
-      other options each include at least one unsupported form.
+      A quiz accepts `answer N`, a bare `N`, or the exact option text. `N` is the
+      number printed beside the option, counting from 1. `choose N` is not a form
+      this ward accepts. An option letter is not a shortcut either. Every other set
+      contains one of those, so the audit would refuse it.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -76,28 +75,27 @@ questions:
       Which command fits?
     options:
       - open <target>
-      - use <item> <target>
+      - use <item> on <target>
       - unlock <item> <target>
       - examine <target>
     correctOptionIds: [2]
     explanation: >-
-      The third option is correct, naturally. unlock <item> <target> is the form
-      shown in help, and it uses a key-like item to change the lock without opening
-      the cabinet. The same item-first command also works when the preposition with
-      is added: unlock practice key with practice cabinet. Both forms turn the lock;
-      the AI could have mentioned that sooner. open <target> is for a container already
-      unlocked, so it never turns a key; use <item> <target> is the general
-      interaction and not the dedicated lock command; examine <target> only describes
-      the cabinet and leaves the lock exactly as it found it.
+      `unlock <item> <target>` turns the key without opening the cabinet. The
+      same form works with the preposition added,
+      `unlock practice key with practice cabinet`. Both forms turn the lock
+      while the key is in your hand. `open <target>` is for a container that is
+      already unlocked, so it never turns a key. `use <item> on <target>` is the
+      general interaction, but the lock does not answer to it, so
+      `use practice key on practice cabinet` is refused. `examine <target>`
+      describes the cabinet and leaves the lock alone.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
       misconception: >-
-        Learners may treat open as a synonym for unlock, expect the general use
-        verb to stand in for the dedicated key command, or think examining a locked
-        object operates it. They may also assume only one item-first form is accepted
-        — taking the with form as the sole command, or the no-with form as the sole
-        command — and so fail to recognise that both forms unlock the cabinet.
+        Learners may treat `use <item> on <target>` as the dedicated lock command,
+        expect `open` to turn a key, or think examining a locked cabinet operates
+        it. They may also take one item-first form as the only accepted one, when
+        both `unlock <item> <target>` and the same command with `with` work.
 
   - id: q-ao-03
     prompt: >-
@@ -110,11 +108,11 @@ questions:
       - One life is lost, you stay in Records, and further attempts are blocked.
     correctOptionIds: [1]
     explanation: >-
-      The second option is correct. A failed orientation attempt costs no life and
-      does not force the pupil to move, so the current room is preserved. No attempt
-      limit is set, so retries are unlimited. Hints nudge the next step without
-      giving the correct option. The other options incorrectly add life loss, forced
-      movement, a hint cost or an attempt limit.
+      A failed orientation attempt costs no life and does not move you. You stay in
+      the room you were in. There is no attempt limit, so you may begin again as
+      often as you like. `hint` nudges the next step without giving the correct
+      option. Each other statement adds a life cost, a forced move, a hint cost or
+      an attempt limit. None of those exists here.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
@@ -134,10 +132,10 @@ questions:
       - download, then import
     correctOptionIds: [3]
     explanation: >-
-      The fourth option is correct. download creates a portable saved-game data file
-      in JSON format, and import restores a game from that file later. save writes to
-      browser storage and load restores that browser save; neither creates a portable
-      file. restart replaces the current game instead of restoring an earlier one.
+      `download` writes a portable save file. `import` restores a game from that
+      file later. `save` writes to browser storage and `load` restores that
+      browser save. Neither one makes a portable file. `restart` begins again
+      instead of restoring an earlier game.
     authoring:
       assessmentObjective: AO2
       difficulty: easy
