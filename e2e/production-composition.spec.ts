@@ -17,28 +17,29 @@ import {
   submit,
   transcript,
   watchConsole,
+  selectSavesTab,
 } from './helpers';
 
 const noConsoleErrors: () => readonly string[] = () => [];
 
-// Targets the real authored hazard: repeatable (no `once`/`cooldownTurns`) and
-// driven by a USE command, so the first reaction pass emits a non-message
-// `hazard-triggered` event and the second pass is guaranteed to run.
-const repeatableHazard = hazards.find(
+// Authoritative fixture: the Relay Tower reauthor retired repeatable hazards by
+// design (content-facts.md Group 3), so this one-shot on-item-used hazard is
+// the guard. One typed use still proves both reaction passes ran: the first
+// pass emits the hazard events and the second renders the single announcement
+// and lives change without an internal debug line.
+const oneShotHazard = hazards.find(
   (hazard) =>
+    hazard.id === 'hazard-glyph-flake' &&
     hazard.trigger.kind === 'on-item-used' &&
-    hazard.once !== true &&
-    hazard.cooldownTurns === undefined,
+    hazard.once === true,
 );
 if (
-  repeatableHazard === undefined ||
-  repeatableHazard.trigger.kind !== 'on-item-used'
+  oneShotHazard === undefined ||
+  oneShotHazard.trigger.kind !== 'on-item-used'
 ) {
-  throw new Error(
-    'E2E-BOOT-18 needs a repeatable on-item-used authored hazard',
-  );
+  throw new Error('E2E-BOOT-18 needs the authored one-shot item-used hazard');
 }
-const hazardItemId: string = repeatableHazard.trigger.itemId;
+const hazardItemId: string = oneShotHazard.trigger.itemId;
 
 function occurrences(lines: readonly string[], needle: string): number {
   return lines.filter((line) => line === needle).length;
@@ -109,7 +110,7 @@ test.describe('production composition through the real browser', () => {
     await expect(scorePanel(page)).toContainText('Lives:');
   });
 
-  test('E2E-BOOT-18 — a repeatable authored hazard fires once across both reaction passes', async ({
+  test('E2E-BOOT-18 — an authored one-shot item hazard announces once and costs one life', async ({
     page,
   }) => {
     const item = items.find((entry) => entry.id === hazardItemId);
@@ -135,6 +136,7 @@ test.describe('production composition through the real browser', () => {
 
     await startNewGame(page);
     const chooser = page.waitForEvent('filechooser');
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Import', exact: true }).click();
     const fileChooser = await chooser;
     await fileChooser.setFiles({
@@ -144,25 +146,26 @@ test.describe('production composition through the real browser', () => {
     });
     await expect(page.locator('.save-status')).toHaveText('Game imported.');
 
+    // The full authored alias resolves the carried stamp pad. Repeatable
+    // hazards were retired by accepted design, so one use is the whole run.
     const alias = item.aliases[0] ?? item.name;
-    const noun = alias.trim().toLowerCase().split(/\s+/u).at(-1) ?? alias;
-    await submit(page, `use ${noun}`);
+    await submit(page, `use ${alias}`);
 
     const lines = await transcript(page);
-    expect(occurrences(lines, `> use ${noun}`)).toBe(1);
+    expect(occurrences(lines, `> use ${alias}`)).toBe(1);
     // ENG8-LOGID-01: `hazard-triggered` is internal-state and emits no
     // transcript line. This production spec injects no dispatch/observe seam,
     // so the single announcement and single Lives line below are the available
-    // event-count evidence that both reaction passes still ran once.
+    // event-count evidence that both reaction passes still ran on first use.
     expect(
       lines.some(
         (line) =>
           line.startsWith('Hazard ') ||
-          line === `Hazard ${repeatableHazard.id}: ${repeatableHazard.id}.`,
+          line === `Hazard ${oneShotHazard.id}: ${oneShotHazard.id}.`,
       ),
       'no internal hazard debug line is rendered',
     ).toBe(false);
-    const announcement = repeatableHazard.effects.find(
+    const announcement = oneShotHazard.effects.find(
       (effect) => effect.kind === 'message',
     );
     if (announcement !== undefined && announcement.kind === 'message') {

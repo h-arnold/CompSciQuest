@@ -40,7 +40,9 @@ replace a semicolon with a comma splice or a chain of "and".
 - `docs/exam-specs/wjec-unit1.md` remains the authority for every course fact.
   Humour never changes a definition, an example, a number or a spec depth
   ("should know" versus "should be aware of"). A joke that teaches a wrong fact
-  is a `PCK-ACC` blocker, not a gag.
+  is a `PCK-ACC` blocker, not a gag. Where the guidance's own prose or worked
+  examples are garbled, teach the coherent correction of its own rules and
+  record it ([Teachable interactions](#teachable-interactions)).
 
 ## 2. Register and technical language
 
@@ -152,16 +154,19 @@ Guardrails:
 
 Where each format belongs:
 
-| Context                   | Paragraphs                                  | Bold / bold italic / italic    | Inline code              | Lists          | Tables                 | Fences                | Links                             |
-| ------------------------- | ------------------------------------------- | ------------------------------ | ------------------------ | -------------- | ---------------------- | --------------------- | --------------------------------- |
-| Room description          | Yes                                         | Yes, within the density budget | Sparingly                | No             | No                     | No                    | No                                |
-| Item or actor description | Yes                                         | Yes                            | Yes                      | Sparingly      | Reference objects only | No                    | No                                |
-| NPC dialogue or node text | Yes                                         | No                             | Yes, for code and values | Sparingly      | No                     | Machine readouts only | No                                |
-| Hint                      | Yes                                         | No                             | Yes                      | Yes, for steps | Yes, for comparisons   | Yes, for code         | No                                |
-| Quiz prompt and options   | Prompt yes; options no                      | No                             | Yes, for expressions     | No             | No                     | No                    | No                                |
-| Quiz explanation          | Yes                                         | No                             | Yes                      | Yes            | Yes                    | Yes                   | No                                |
-| Help, title and credits   | Yes                                         | Group headings and the legend  | Yes, for syntax          | Yes            | Directions if useful   | No                    | GitHub Pages only, when requested |
-| Anywhere                  | No raw HTML, no images, no decorative rules |                                |                          |                |                        |                       |                                   |
+| Context                   | Paragraphs                                  | Bold / bold italic / italic    | Inline code              | Lists                                         | Tables                                      | Fences                                                     | Links                             |
+| ------------------------- | ------------------------------------------- | ------------------------------ | ------------------------ | --------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------- | --------------------------------- |
+| Room description          | Yes                                         | Yes, within the density budget | Sparingly                | No                                            | No                                          | No                                                         | No                                |
+| Item or actor description | Yes                                         | Yes                            | Yes                      | Yes when it teaches, otherwise sparingly      | Reference objects, or a teaching comparison | ASCII diagram when it teaches                              | No                                |
+| NPC dialogue or node text | Yes                                         | No                             | Yes, for code and values | Yes in a teachable reply, otherwise sparingly | Yes in a teachable reply                    | Machine readouts, or an ASCII diagram in a teachable reply | No                                |
+| Hint                      | Yes                                         | No                             | Yes                      | Yes, for steps                                | Yes, for comparisons                        | Yes, for code                                              | No                                |
+| Quiz prompt and options   | Prompt yes; options no                      | No                             | Yes, for expressions     | No                                            | No                                          | No                                                         | No                                |
+| Quiz explanation          | Yes                                         | No                             | Yes                      | Yes                                           | Yes                                         | Yes                                                        | No                                |
+| Help, title and credits   | Yes                                         | Group headings and the legend  | Yes, for syntax          | Yes                                           | Directions if useful                        | No                                                         | GitHub Pages only, when requested |
+| Anywhere                  | No raw HTML, no images, no decorative rules |                                |                          |                                               |                                             |                                                            |                                   |
+
+A **teachable reply** or **teaching item text** is one whose job is to teach or
+clarify a topic point (see [Teachable interactions](#teachable-interactions)).
 
 **Links.** The renderer permits only the GitHub Pages site
 `https://h-arnold.github.io/CompSciQuest/` and paths beneath it. Links are
@@ -172,6 +177,72 @@ Disallowed links render as plain label text.
 
 Content headings start at `###`, because `##` is reserved for the location
 heading in the transcript ([application-and-ui.md §6.1](../developer/application-and-ui.md#61-event-to-view-mapping)).
+
+### Teachable interactions
+
+A teachable interaction is any reply, item text, quiz explanation or hint whose
+job is to teach or clarify a topic point. An NPC's lesson chain, an item whose
+examine text explains its concept and a quiz explanation teach the topic. A
+hint level or a fallback clarifies a point already taught. In both jobs the
+teaching comes first. The prime directive already puts clarity above brevity.
+In a teachable interaction it outranks voice as well.
+
+- **Teaching content and clarity come first.** The interaction must be
+  complete, correct and clear before anything else about it is judged. Voice,
+  humour and brevity never truncate, garble or displace the teaching. A reply
+  that is charming but incomplete, or accurate but confusing, fails.
+- **Work the voice in around the teaching.** The character delivers the
+  explanation in their own words and the framing may carry the joke, but every
+  fact survives in the order the learner needs it. Voice is the wrapper, never
+  the content.
+- **Match or exceed the Teacher guidance.** Read the topic's **Teacher
+  guidance** section in `docs/exam-specs/wjec-unit1.md` directly rather than a
+  second-hand summary, and teach to at least its depth. The amplification verbs
+  set the ceiling ("should know" versus "should be aware of"). One reply still
+  carries one takeaway (A4), so depth is a property of the topic's teaching
+  chain: the replies, item text and quiz explanations that together deliver it.
+  A hint stays inside H2 and never becomes the topic's only full explanation.
+- **Correct or clarify the guidance where it is garbled.** The Unit 1 teacher
+  guidance has not been rigorously copy edited. Where its worked examples break
+  mid-calculation, its arithmetic contradicts its own rules, its markup is
+  broken or its terminology drifts, teach the coherent correction. Record what
+  was corrected and why in the card's `authoring:` evidence note. `pck-reviewer`
+  verifies corrections against the guidance's own definitions under
+  `PCK-TEACH`. Never reproduce the garbled version for the sake of fidelity.
+- **Choose the clearest structure.** Use prose, bulleted or numbered lists,
+  tables and ASCII diagrams wherever the structure explains better than
+  sentences alone. Lists suit ordered procedures. Tables suit comparisons.
+  Fenced blocks suit ASCII diagrams, such as a place-value ladder or a worked
+  sum with carries. The
+  structure stays diegetic (N3): the character presents the table or diagram as
+  a thing in the world they show, print or chalk up. Plain prose remains right
+  for a short point. Structure is a tool, not an obligation.
+- **Room descriptions stay under N8.** A room that cues a topic keeps its
+  two-paragraph prose shape. The formats above belong to teachable
+  interactions, not to room prose.
+
+**Example:** The capacity auditor stamps a storage ladder into your notebook:
+
+> "The machine counts in twos, and the ladder runs like this."
+>
+> | Unit     | Equivalent      |
+> | -------- | --------------- |
+> | byte     | 8 bits          |
+> | kilobyte | 1,024 bytes     |
+> | megabyte | 1,024 kilobytes |
+> | gigabyte | 1,024 megabytes |
+>
+> "Each row up, times by 1,024. Every time."
+
+The table carries the comparison and the voice frames it. The guidance's own
+storage table carries a copy-paste slip in its Equivalent column from the
+gigabyte row up, so the card teaches the corrected ladder and the evidence note
+says so.
+
+**Non-example:** "The machine counts in twos, my love, in units you would
+scarcely believe. Ask me again when the shelves are sealed." That is voice
+displacing teaching. Equally wrong is reproducing the guidance's broken worked
+example verbatim because it is the source.
 
 ## 3. Comic mode
 
@@ -348,10 +419,9 @@ worth promoting.
   gives the reader a reason to stay; the term still carries the marks and the gloss
   still carries the meaning (§2). It also stops the "not X, but Y" frame becoming
   the world's default rhythm.
-- Example: "An east route glows. It has the air of a clerk who has stamped the
-  form." This is the shape for `room-arrival`.
+- Example: "One paper finger taps the mark beside your name. An east route glows." This is the shape for `room-arrival`.
 - Non-example: "It offers an east route, not a door." / "The machine offers routes
-  through the work, not around it." — the contrast does all the work and the scene
+  through the work, not around it." The contrast does all the work and the scene
   stays flat.
 - Use in: all room, NPC and quiz-message prose.
 

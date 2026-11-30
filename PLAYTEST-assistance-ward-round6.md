@@ -43,6 +43,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 ## Findings in focus
 
 ### 1. The unlock puzzle accepts only item first order and refuses natural English with false feedback
+
 - Scope: in focus (C2.3, the ward's first controls lesson)
 - Owner: content-editor for the printed command order and feedback text, code-lead for parser acceptance
 - Commands and observed text:
@@ -57,6 +58,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 - Evidence: the unlock attempts in run 1, the fresh cabinet attempts in run 2, and the article forms in run 3. Screenshots `playtest-ward-r6-04-demonstration.png` and `playtest-ward-r6-05-clive-duck.png`.
 
 ### 2. Unknown verbs and nouns return a bare parser refusal
+
 - Scope: in focus (command teaching)
 - Owner: code-lead for the degradation text, content-editor if the line is authored
 - Commands and observed text:
@@ -72,6 +74,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 - Evidence: run 1, the `turn` attempts in the Demonstration Ward and the pre-open CLIVE attempts in run 2. Screenshot `playtest-ward-r6-04-demonstration.png`.
 
 ### 3. The AI is a cold clerk in the third person, with no cause explanation and no warm line plus sting
+
 - Scope: in focus (the revision's voice claim)
 - Owner: content-editor
 - Command and observed text:
@@ -88,6 +91,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 - Evidence: screenshots `playtest-ward-r6-02-intake.png`, `playtest-ward-r6-08-records.png` and `playtest-ward-r6-12-audit-pass.png`.
 
 ### 4. The rooms do not print their first move as an exact command
+
 - Scope: in focus (C2.1, C2.3, C2.5)
 - Owner: content-editor
 - Commands and observed text:
@@ -98,6 +102,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 - Evidence: screenshots `playtest-ward-r6-02-intake.png`, `playtest-ward-r6-04-demonstration.png`, `playtest-ward-r6-08-records.png`.
 
 ### 5. Four named AI topics do not answer, and the suggested topic loops
+
 - Scope: in focus (C2.7, C2.8, C2.10, reachability of the twelve AI ward topics)
 - Owner: content-editor for topic keys and replies, code-lead if the resolver is dropping them
 - Commands and observed text:
@@ -112,6 +117,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 - Evidence: run 1, the topic questions after the calibration and the completed ward, and run 2, `ask AI about demonstration` inside the Demonstration Ward.
 
 ### 6. The optional handover refuses natural English too
+
 - Scope: in focus (C2.3, optional block handover)
 - Owner: content-editor for the taught form, code-lead for parsing
 - Command and observed text:
@@ -121,6 +127,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 - Evidence: run 2, the block handover attempt in both word orders.
 
 ### 7. The hint ladders have a dead level, and the orientation ladder targets the wrong step
+
 - Scope: in focus (C2.7, hint usefulness)
 - Owner: content-editor
 - Commands and observed text:
@@ -132,6 +139,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 - Evidence: run 1, the Demonstration Ward ladder, run 2, the intake ladder and the three requests during the active audit. Screenshot `playtest-ward-r6-10-audit-start.png`.
 
 ### 8. The audit gate answers an early request with an unrelated lecture
+
 - Scope: in focus (quiz start gate)
 - Owner: content-editor
 - Command and observed text: with only the Kofi and Mateo records entered, `ask AI about orientation` → `A stamped form slides under the pointer. 'Questions are accepted. Corrections are also accepted, provided they arrive in the approved order.' Fixed ward fixtures stay put. The practice key and block are the intended practice props; any carried item, including the tally token, is handed over if you show or give it.`
@@ -139,6 +147,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 - Evidence: run 3, the request in the Records Office with only the Kofi and Mateo records entered.
 
 ### 9. The recovery prompts repeat the step that has just been completed
+
 - Scope: in focus (recovery feedback)
 - Owner: content-editor
 - Commands and observed text:
@@ -148,6 +157,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 - Evidence: screenshots `playtest-ward-r6-03-recovery-nia.png` and `playtest-ward-r6-09-recovery-priya.png`.
 
 ### 10. The ward rooms carry no affordance formatting
+
 - Scope: in focus (clue discoverability)
 - Owner: content-editor
 - Observed: the intake, demonstration and records paragraphs contain no bold or italic spans. `observation card`, `practice cabinet`, `practice key`, `audit card`, `recovery board` and `calibration dial` are all plain text, so the reading key in `help` has nothing to work with in the rooms that teach it.
@@ -155,6 +165,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 - Evidence: DOM innerHTML for the intake and demonstration entries, and screenshots `playtest-ward-r6-02-intake.png`, `playtest-ward-r6-04-demonstration.png`, `playtest-ward-r6-08-records.png`.
 
 ### 11. Item handling is lenient in ways that make inventory messages unreliable
+
 - Scope: in focus (C2.1 inventory and item practice)
 - Owner: code-lead
 - Commands and observed text:
@@ -167,6 +178,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 ## Incidental findings (out of scope)
 
 ### I1. Restart begins a new game but leaves the previous log on screen
+
 - Scope: incidental, out of scope (Restart sits beside the named save, load and download controls, but the brief does not name it)
 - Command or click: Restart button
 - Observed: the side panel reset to `The Machine — The Arrival`, `Rooms visited: 1 / 1`, `Ducks collected: 0 / 1`, but the log above still showed the previous run's hub and score output, ending with a fresh Arrival Bay entry.
@@ -174,6 +186,7 @@ The ward's state machine works: all three rooms, all four recoveries, the audit,
 - Confirmation: one restart, then read the document text. Not investigated further.
 
 ### I2. The interface quotes Unit 1 as all or nothing
+
 - Scope: incidental, out of scope
 - Command or click: `in`
 - Observed: `MASTERY OF THE WHOLE OF UNIT 1, OR DELETION.`

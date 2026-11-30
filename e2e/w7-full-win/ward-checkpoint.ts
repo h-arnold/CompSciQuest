@@ -185,7 +185,10 @@ export async function playWardCheckpoint(
 
   await run('ward-dial', 'use assistance dial', {
     flags: ['assistance-dial-calibrated', 'tutorial-complete'],
-    puzzles: ['puzzle-calibrate-assistance'],
+    // The dial's solve is silent in the transcript: the quiz pass above
+    // already completed tutorial-mechanics, so Game.ts suppresses the repeat
+    // topic-completed event here (verified in the live app and pinned by the
+    // ward-give-feedback spec). The phase and flags carry the state contract.
     solvedPuzzles: ['puzzle-calibrate-assistance'],
     position: ['room-assistance-records', 3],
   });

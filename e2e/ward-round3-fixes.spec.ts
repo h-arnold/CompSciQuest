@@ -20,7 +20,9 @@ import {
 
 const QUIZ_ID = 'quiz-assistance-orientation';
 const COMPLETED_TOPIC = 'tutorial-mechanics';
-const UNKNOWN = "I don't understand that.";
+// Group 6: the canonical unknown line replaced the unseen-actor fallback.
+const UNKNOWN =
+  'Nothing here answers to that. Have a look around, or type help for the controls.';
 const OUT_OF_RANGE = 'That answer is not one of the choices.';
 const PASSABLE = [
   'download, then import',
@@ -69,6 +71,11 @@ function authoredQuestion(questionId: string): AuthoredQuestion {
   if (found === undefined)
     throw new Error(`No authored question ${questionId}`);
   return found;
+}
+
+// Group 7: authored backticks mark inline code; the renderer strips them.
+function renderedExplanation(question: AuthoredQuestion): string {
+  return question.explanation.replaceAll('`', '');
 }
 
 function currentQuestion(state: QuizState): AuthoredQuestion {
@@ -205,7 +212,7 @@ test.describe('ward round 3 — exact displayed quiz options', () => {
       const lines = await transcript(page);
       const at = lines.indexOf(`> ${raw}`);
       expect(at).toBeGreaterThanOrEqual(0);
-      expect(lines[at + 1]).toBe(`${verdict}${question.explanation}`);
+      expect(lines[at + 1]).toBe(`${verdict}${renderedExplanation(question)}`);
 
       const after = await savedQuiz(page);
       if (after.activeQuizId === undefined) {
@@ -237,7 +244,7 @@ test.describe('ward round 3 — exact displayed quiz options', () => {
     await waitForLine(page, `> answer ${index + 1}`);
     const numeric = await savedQuiz(page);
     expect(await transcript(page)).toContain(
-      `Correct. ${question.explanation}`,
+      `Correct. ${renderedExplanation(question)}`,
     );
 
     // A second quiz run substitutes only the answer form; the seeded save gives
@@ -248,7 +255,7 @@ test.describe('ward round 3 — exact displayed quiz options', () => {
     await waitForLine(page, `> ${raw}`);
     const exact = await savedQuiz(page);
     expect(await transcript(page)).toContain(
-      `Correct. ${question.explanation}`,
+      `Correct. ${renderedExplanation(question)}`,
     );
 
     expect(exact.answers).toEqual(numeric.answers);
@@ -268,7 +275,7 @@ test.describe('ward round 3 — exact displayed quiz options', () => {
     await submit(page, `answer ${index + 1}`);
     await waitForLine(page, `> answer ${index + 1}`);
     expect(await transcript(page)).toContain(
-      `Correct. ${question.explanation}`,
+      `Correct. ${renderedExplanation(question)}`,
     );
     const numericState = await liveState(page);
 
@@ -280,7 +287,9 @@ test.describe('ward round 3 — exact displayed quiz options', () => {
     const exactState = await liveState(page);
 
     expect(
-      exactLines.filter((line) => line === `Correct. ${question.explanation}`),
+      exactLines.filter(
+        (line) => line === `Correct. ${renderedExplanation(question)}`,
+      ),
     ).toHaveLength(1);
     expect(exactLines).toContain(authoredPassMessage().text);
     expect(exactState.flags).toEqual(numericState.flags);
@@ -302,7 +311,7 @@ test.describe('ward round 3 — exact displayed quiz options', () => {
       await submit(page, option);
       await waitForLine(page, `> ${option}`);
       expect(await transcript(page)).toContain(
-        `Correct. ${question.explanation}`,
+        `Correct. ${renderedExplanation(question)}`,
       );
     }
 
@@ -357,7 +366,7 @@ test.describe('ward round 3 — exact displayed quiz options', () => {
       await submit(page, option);
       await waitForLine(page, `> ${option}`);
       expect(await transcript(page)).toContain(
-        `${verdict}${question.explanation}`,
+        `${verdict}${renderedExplanation(question)}`,
       );
     }
 
@@ -368,7 +377,7 @@ test.describe('ward round 3 — exact displayed quiz options', () => {
     if (failMessage === undefined || failMessage.kind !== 'message') {
       throw new Error('Authored quiz has no fail message');
     }
-    expect(lines).toContain(failMessage.text);
+    expect(lines.join('\n')).toContain(failMessage.text.replaceAll('`', ''));
     const state = await liveState(page);
     expect(state.quiz.activeQuizId).toBeUndefined();
     expect(state.flags[`quiz-passed:${QUIZ_ID}`]).toBeUndefined();

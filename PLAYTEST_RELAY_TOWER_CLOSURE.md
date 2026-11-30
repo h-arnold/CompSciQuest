@@ -64,6 +64,7 @@ I played with ordinary player wording taken from the room text. I loaded the doc
 ## Findings
 
 ### 1. Bold paper tape cannot be examined
+
 - Scope: in focus
 - Command or click: `examine paper tape`, `examine tape`, `read paper tape`, `examine printed tape`, `read tape`
 - Observed: `Nothing here answers to that. Have a look around, or type help for the controls.` for all five. The room says `Paper tape threads the wall in a loose loop, its newest strip headed CROESO` and `The paper tape says the tower is strict about proofs. It does not say what happens if you ignore it.` The help legend says `Bold marks something you can examine or use.`
@@ -72,6 +73,7 @@ I played with ordinary player wording taken from the room text. I loaded the doc
 - Player goal and information: learn the tower rule before risking a life. The warning was available in the arrival text, so progress was not blocked, but recall was not possible.
 
 ### 2. Wrong key costs a life without identifying the cause
+
 - Scope: in focus
 - Command or click: `take key`, then `up` from the dock while carrying the ward practice key
 - Observed: `take key` gave the generic refusal. `inventory` gave `You are carrying practice key.` `examine key` gave `its only stamped label reads PRACTICE CABINET.` `up` gave `A relay cover pops loose and drops at your feet... You are back in the relay hall... Lives: 2.`
@@ -80,6 +82,7 @@ I played with ordinary player wording taken from the room text. I loaded the doc
 - Failure and retry: the return was short, score and duck were preserved, so friction was low. The explanation was absent.
 
 ### 3. The Boolean tag handover phrase points at a dead topic
+
 - Scope: in focus
 - Command or click: `ask bin warden about boolean tag`, then `ask bin warden about the Boolean tag`, then `ask bin warden about tag`
 - Observed: the first phrase started the data types quiz. The exact suggested phrase gave `She glances towards the counting deck... Ask me what goes in each bin.` The bare phrase gave `She takes a small tag from her apron...` and added `boolean type tag` to inventory. The NPC side note said `(You could ask the bin warden about the Boolean tag.)`
@@ -88,6 +91,7 @@ I played with ordinary player wording taken from the room text. I loaded the doc
 - Next attempt changed: yes, after dropping the article and adjective the tag arrived.
 
 ### 4. Bare `registrar` does not reach the local registrar
+
 - Scope: in focus
 - Command or click: `registrar`, `character registrar`, `talk registrar`
 - Observed: the first two gave `Nothing here answers to that. Have a look around, or type help for the controls.` `talk registrar` gave `Talking with Character Registrar.` and `ask registrar about characters` opened the characters quiz.
@@ -96,6 +100,7 @@ I played with ordinary player wording taken from the room text. I loaded the doc
 - Next attempt changed: yes, `talk registrar` worked.
 
 ### 5. Hints lag the room and outlive the puzzle
+
 - Scope: in focus
 - Command or click: `hint`, plus automatic `Hint 1` lines after ordinary commands
 - Observed: the surveyor and tally rod hint followed me into the Mark Racks. The framer and chipped tile hint followed me into the Signal Vault. `hint` in the vault after the sample was complete said `The sampler sets a wedge on the bench... A loose wedge lets a sample drift.` Hint 3 about the packer followed me into the Counting Deck and the Switch Gallery.
@@ -104,6 +109,7 @@ I played with ordinary player wording taken from the room text. I loaded the doc
 - Note: the Hint 3 chain did help me solve the archive puzzle. It pointed at the capacity link without giving the command, which matches the difficulty guidance.
 
 ### 6. Accepted trace mismatch: integer tag on tally
+
 - Scope: in focus
 - Command or click: `use integer type tag on tally rod`
 - Observed: `That does not fit the mechanism here.` The next `east` from the hall opened the Mark Racks, so `counting-done` was already set by the lamp action.
@@ -112,6 +118,7 @@ I played with ordinary player wording taken from the room text. I loaded the doc
 - Evidence: steps 25 and 26, screenshot `playtest-relay-closure-08.png`.
 
 ### 7. Accepted trace mismatch: glyph tile into frame wording
+
 - Scope: in focus
 - Command or click: `use glyph tile in mosaic frame`, then `use glyph tile on mosaic frame`
 - Observed: `use glyph tile in mosaic frame` gave the generic refusal. `use glyph tile on mosaic frame` gave `You set the checked tile into the frame... The south arch opens by itself.`
@@ -120,6 +127,7 @@ I played with ordinary player wording taken from the room text. I loaded the doc
 - Evidence: steps 29 and 32.
 
 ### 8. Accepted trace mismatch: ratio measure target
+
 - Scope: in focus
 - Command or click: `use ratio measure on press`, then `use ratio measure on ladder` in the Signal Vault
 - Observed: the loft command gave `That does not fit the mechanism here.` The vault command gave `The measure reads the original against the packed size... The way out opens.` and earned a point.
@@ -128,6 +136,7 @@ I played with ordinary player wording taken from the room text. I loaded the doc
 - Evidence: steps 40, 43 and 44, screenshots `playtest-relay-closure-11.png` and `playtest-relay-closure-12.png`.
 
 ### 9. Painted route diagram cannot be re-read
+
 - Scope: in focus
 - Command or click: `examine route diagram`, `examine diagram`
 - Observed: both gave `Nothing here answers to that. Have a look around, or type help for the controls.`

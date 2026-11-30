@@ -1,5 +1,5 @@
 // Window chrome and single mount point for all views (application-and-ui.md
-// §2, §7.1). Panels are created once and toggled, never destroyed mid-turn.
+// §2, §7.1). Panels are created once and toggled, never destroyed during a turn.
 import type { Clock } from '../application/Clock';
 import type { Game } from '../application/Game';
 import { metaActionOf } from '../application/MetaAction';
@@ -12,6 +12,7 @@ import type { StorageAdapter } from '../storage/StorageAdapter';
 import { appendMarkdownInline } from './appendMarkdown';
 import { ConversationPanel } from './ConversationPanel';
 import { formatEvent } from './formatEvent';
+import { HelpPanel } from './HelpPanel';
 import { HintPanel } from './HintPanel';
 import { loadFailureMessage } from './loadFailureMessage';
 import { OutputLog } from './OutputLog';
@@ -19,6 +20,7 @@ import { QuizPanel } from './QuizPanel';
 import { SaveControls, type SaveActions } from './SaveControls';
 import { ScorePanel } from './ScorePanel';
 import { SlotsPanel } from './SlotsPanel';
+import { TabBar } from './TabBar';
 import { Terminal } from './Terminal';
 import { DEFAULT_TITLE_COPY, TitleScreen } from './TitleScreen';
 
@@ -31,6 +33,7 @@ export interface GameWindowDependencies {
   readonly loadResult: LoadResult;
   readonly downloadFile: (filename: string, text: string) => void;
   readonly openSaveFile: () => Promise<string>;
+  readonly themeToggle?: HTMLElement;
 }
 
 export class GameWindow {
@@ -42,9 +45,15 @@ export class GameWindow {
   private readonly conversationPanel = new ConversationPanel();
   private readonly quizPanel = new QuizPanel();
   private readonly hintPanel = new HintPanel();
+  private readonly helpPanel = new HelpPanel();
   private readonly scorePanel: ScorePanel;
   private readonly slotsPanel: SlotsPanel;
   private readonly workspace: HTMLElement;
+  private readonly gamePanel: HTMLElement;
+  private readonly main: HTMLElement;
+  private readonly aside: HTMLElement;
+  private readonly savesPanel: HTMLElement;
+  private readonly tabBar: TabBar;
   private readonly statusElement: HTMLElement;
   private readonly titleScreen: TitleScreen;
   private overlayDismissed = false;
@@ -73,14 +82,41 @@ export class GameWindow {
     this.statusElement = document.createElement('span');
     this.statusElement.className = 'save-status';
     titlebar.append(title, this.statusElement);
+    if (dependencies.themeToggle !== undefined) {
+      titlebar.append(dependencies.themeToggle);
+    }
 
     this.actions = this.makeActions(dependencies.openSaveFile);
     this.scorePanel = new ScorePanel(this.game);
     this.slotsPanel = new SlotsPanel(this.actions);
+    this.gamePanel = document.createElement('div');
+    this.gamePanel.id = 'game-panel';
+    this.main = document.createElement('main');
+    this.gamePanel.append(this.main);
+    this.savesPanel = document.createElement('div');
+    this.savesPanel.id = 'saves-panel';
+    this.savesPanel.append(
+      new SaveControls(this.actions).element,
+      this.slotsPanel.element,
+    );
+    this.aside = document.createElement('aside');
     this.workspace = document.createElement('div');
     this.workspace.className = 'workspace';
     this.workspace.hidden = true;
     this.mountWorkspace();
+
+    this.tabBar = new TabBar(
+      [
+        { id: 'tab-game', label: 'Game', panel: this.gamePanel },
+        { id: 'tab-help', label: 'Help', panel: this.helpPanel.element },
+        { id: 'tab-saves', label: 'Saves', panel: this.savesPanel },
+      ],
+      'tab-game',
+      (id) => {
+        this.aside.hidden = id === 'tab-help';
+        this.scorePanel.element.hidden = id !== 'tab-game';
+      },
+    );
 
     this.titleScreen = new TitleScreen(
       this.loadResult.ok,
@@ -91,7 +127,13 @@ export class GameWindow {
         this.game.newGame();
       },
     );
-    this.element.append(titlebar, this.workspace, this.titleScreen.element);
+    this.element.append(
+      titlebar,
+      this.tabBar.element,
+      this.helpPanel.element,
+      this.workspace,
+      this.titleScreen.element,
+    );
 
     dependencies.bus.subscribe((event) => {
       this.publishCount += 1;
@@ -105,21 +147,15 @@ export class GameWindow {
     const terminal = new Terminal((raw) => {
       this.handleCommand(raw);
     });
-    const main = document.createElement('main');
-    main.append(
+    this.main.append(
       this.outputLog.element,
       this.conversationPanel.element,
       this.quizPanel.element,
       this.hintPanel.element,
       terminal.element,
     );
-    const aside = document.createElement('aside');
-    aside.append(
-      this.scorePanel.element,
-      new SaveControls(this.actions).element,
-      this.slotsPanel.element,
-    );
-    this.workspace.append(main, aside);
+    this.aside.append(this.scorePanel.element, this.savesPanel);
+    this.workspace.append(this.gamePanel, this.aside);
   }
 
   private makeActions(openSaveFile: () => Promise<string>): SaveActions {
@@ -158,6 +194,10 @@ export class GameWindow {
         }
       },
       restart: () => {
+        // application-and-ui.md §4, §6.1: restart alone clears the transcript,
+        // so the synchronous initial batch renders into an empty log and the
+        // typed echo, end message and old commands are gone.
+        this.outputLog.clear();
         this.game.restart();
       },
     };
@@ -171,7 +211,7 @@ export class GameWindow {
 
   private handleCommand(raw: string): void {
     // application-and-ui.md §4.1: the façade and the terminal share one pure
-    // classification. A bare `import` is the file-picker control with no text.
+    // classification. A bare `import` is the file picker control with no text.
     const meta = metaActionOf(raw);
     const isImport =
       meta?.kind === 'import' || raw.trim().toLowerCase() === 'import';
@@ -213,7 +253,7 @@ export class GameWindow {
     for (const event of events) {
       const lines = formatEvent(event, this.bundle);
       if (event.type === 'question-asked') {
-        // The prompt is transcript prose (block channel); the numbered options
+        // The prompt is transcript prose (block channel). The numbered options
         // are short inline lines whose literal "1. " prefix is the answer cue
         // (application-and-ui.md §6.1, spec §4.5).
         const prompt = lines[0];

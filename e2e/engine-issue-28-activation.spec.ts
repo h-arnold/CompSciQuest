@@ -10,6 +10,8 @@
 // a crafted valid v1 save that carries one of the puzzle's real requirement
 // flags, and state is observed through the game's own Save button.
 import { expect, test, type Page } from 'playwright/test';
+import { questions } from '../src/content/authored/questions';
+import { quizzes } from '../src/content/authored/quizzes';
 import {
   expectWorkspace,
   readStorage,
@@ -20,6 +22,7 @@ import {
   submit,
   transcript,
   watchConsole,
+  selectSavesTab,
 } from './helpers';
 
 const SELVEDGE_PUZZLE = 'puzzle-close-the-selvedge';
@@ -80,6 +83,7 @@ async function continueFromCraftedSave(
   mutate: (state: State) => void,
 ): Promise<void> {
   await startNewGame(page);
+  await selectSavesTab(page);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   const raw = await readStorage(page, SAVE_KEY);
   expect(raw, 'New Game wrote a valid save to browser storage').not.toBeNull();
@@ -98,6 +102,7 @@ async function continueFromCraftedSave(
 }
 
 async function savedState(page: Page): Promise<State> {
+  await selectSavesTab(page);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   const raw = await readStorage(page, SAVE_KEY);
   expect(raw, 'Save button wrote the current state').not.toBeNull();
@@ -216,20 +221,47 @@ test('ENG28-ACTIVATION-01 — no activation notice while a quiz is in progress',
   const errors = watchConsole(page);
   await continueFromCraftedSave(page, (state) => {
     state.flags['card-condition-given'] = true;
+    // Group 1: the hub east port needs the ward calibration mark.
+    state.flags['tutorial-complete'] = true;
   });
 
   await command(page, 'ask ai about why here');
   await command(page, 'east');
   await command(page, 'east');
-  await command(page, 'down');
-  const questions = await command(page, 'ask foreman about switch to bit');
-  expect(questions.join('\n')).toContain('Bore da.');
-  expect(questions.some((line) => /^\d+\. /u.test(line))).toBe(true);
-  expectNoActivation(questions);
+  await command(page, 'take winding key');
+  await command(page, 'up');
+  const quizStart = await command(page, 'ask engineer about switch to bit');
+  // Group 1: the retired foreman preamble is the engineer's warm-cap reply.
+  expect(quizStart.join('\n')).toContain(
+    'The brass cap of the lever is warm under your palm.',
+  );
+  expect(quizStart.some((line) => /^\d+\. /u.test(line))).toBe(true);
+  expectNoActivation(quizStart);
 
-  for (let index = 0; index < 3; index += 1) {
-    const answer = await command(page, 'answer 1');
-    expect(answer).toContain('> answer 1');
+  const prologue = quizzes.find((quiz) => quiz.id === 'quiz-relay-prologue');
+  if (prologue === undefined) throw new Error('Missing quiz-relay-prologue');
+  for (let index = 0; index < prologue.questionIds.length; index += 1) {
+    const promptLine = await page
+      .locator('.quiz-panel > p')
+      .first()
+      .textContent();
+    const prompt = (promptLine ?? '').replace(/^Question \d+ of \d+: /u, '');
+    const question = prologue.questionIds
+      .map((id) => questions.find((entry) => entry.id === id))
+      .find((entry) => entry?.prompt === prompt);
+    if (question === undefined) throw new Error(`No question for ${prompt}`);
+    const options = await page.locator('.quiz-panel > div').allTextContents();
+    const correct = question.correctOptionIds[0];
+    if (correct === undefined) throw new Error(`No answer for ${question.id}`);
+    const shown = options.findIndex((line) => {
+      const match = /^\d+\. (.+)$/u.exec(line.trim());
+      return match?.[1] === question.options[correct];
+    });
+    if (shown === -1)
+      throw new Error(`Correct option not displayed for ${prompt}`);
+    const raw = `answer ${shown + 1}`;
+    const answer = await command(page, raw);
+    expect(answer).toContain(`> ${raw}`);
     expect(answer.length).toBeGreaterThan(1);
     expectNoActivation(answer);
   }

@@ -443,7 +443,7 @@ completed all the tasks, demonstrating that you can still function as a human
 being." The surface stays warm enough to pass as kindness. It never insults
 directly and never explains its own joke. Its approved sample line,
 recorded in `authoring.voiceSamples`, is: “What a pleasure to meet you. I do hope
-you're a respectable computer scientist — I should hate for this to end in
+you're a respectable computer scientist. I should hate for this to end in
 `/dev/null`.” The user-approved exception in the root `AGENTS.md` BANNED WORDS/PHRASES
 section permits its listed phrases in authored game text for `npc-the-ai` only, as
 deliberate in-character slop; they stay out of room prose, quizzes, hints, other

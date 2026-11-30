@@ -16,6 +16,7 @@ import {
   submit,
   transcript,
   watchConsole,
+  selectSavesTab,
 } from './helpers';
 
 const MARKUP = '<img src=x onerror="window.__csqXss=1">';
@@ -23,6 +24,7 @@ const noConsoleErrors: () => readonly string[] = () => [];
 
 async function importText(page: Page, text: string): Promise<void> {
   const chooser = page.waitForEvent('filechooser');
+  await selectSavesTab(page);
   await page.getByRole('button', { name: 'Import' }).click();
   const fileChooser = await chooser;
   await fileChooser.setFiles({
@@ -57,6 +59,7 @@ test.describe('save, import and quarantine', () => {
     await startNewGame(page);
 
     const pending = page.waitForEvent('download');
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Download', exact: true }).click();
     const download = await pending;
     expect(download.suggestedFilename()).toMatch(DOWNLOAD_NAME);

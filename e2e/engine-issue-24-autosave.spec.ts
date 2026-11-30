@@ -16,6 +16,7 @@ import {
   submit,
   transcript,
   watchConsole,
+  selectSavesTab,
 } from './helpers';
 
 interface LiveEnvelope {
@@ -87,6 +88,7 @@ test.describe('autosave on accepted commands', () => {
     page,
   }) => {
     await startNewGame(page);
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     const manual = await liveEnvelope(page);
     expect(manual.dto.state.turn).toBe(0);

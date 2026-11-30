@@ -44,10 +44,10 @@ Three `hint` requests, separated by `look` and `inventory`:
 
 > hint
 > If Nia's record is written, the OBSERVE step is complete and the open job is east to the Demonstration Ward. If it is not, the observation card is clipped flat on the counter and Nia asks the AI to describe it first. Examine the card yourself with `examine observation card`, then `ask Nia about the observation card`. Looking is your job, and the AI will not do it for her.
-
+>
 > hint
 > The OBSERVE step asks for one feature, the detail that would pick this card out of a drawer of otherwise identical cards. Compare the card in front of you with that question before you speak to Nia.
-
+>
 > hint
 > If Nia's record is written, the OBSERVE step is already finished and the open job is east through the doorway to the Demonstration Ward. The tally token is optional carrying practice, not part of the record. If her record is not written, use `examine observation card`, then `ask Nia about the observation card`, and she writes the record when you ask. Looking is your job, and the AI will not do it for her.
 
@@ -248,6 +248,7 @@ Combat readability was good. The quiz stated the challenger context, the four qu
 Pass. The Assistance Ward round nine closure revision behaves as the accepted path expects in the running app. Both named repairs are confirmed. The final orientation hints point to calibration after the quiz pass, the not passed branch still guides the player to Priya and the audit, and the first `ask AI about the calibration` supplies `use calibration dial` in a single ask. Gates, items, topics, quiz forms, puzzle solve, completion notice, sidebar label, save, load and download all matched. No in focus content or code defect was found.
 
 Priority list from the player's point of view:
+
 1. None in focus. No repair requested for this focus.
 2. Optional polish only. Consider trimming the alternate branch wording in the early hint levels so players who have already passed read less text.
 3. Out of scope items remain with their named owners. The interface arrow wording stays with data representation and the Switch Floor hazard stays outside this ward review.

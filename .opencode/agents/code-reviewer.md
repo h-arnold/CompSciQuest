@@ -87,6 +87,9 @@ Review inputs, not documentation references:
   as named in the row.
 - `graphify-out/reflections/LESSONS.md` for prior corrections and preferred
   sources.
+- `.opencode/agents/test-planner.md` and `.opencode/agents/test-writer.md` for
+  the vacuous-test criteria. The test-value filter is owned by
+  `testing.md` §Test-value filter.
 
 ## Findings
 
@@ -100,6 +103,8 @@ One finding per line, in this exact form:
 `storage-schema.md#3`. Cite the graph `source_location` when the finding was
 found through the graph. End with exactly one verdict line: `PASS`,
 `PASS WITH MINORS` or `FAIL`. `FAIL` means at least one blocker or major.
+Confirmed duplication and a vacuous test are blockers, so either forces
+`FAIL`.
 
 Check, in order:
 
@@ -131,6 +136,9 @@ Check, in order:
    deterministic-core rows have a passing named test, documentation rows have a
    docs review note or docs-freeze report; negative cases assert "state
    unchanged"; no skipped or weakened tests.
+8. **Vacuous tests** — apply [Vacuous tests](#vacuous-tests-mandatory) to every
+   test the slice adds or changes and to any pre-existing test the review
+   otherwise reads. A vacuous test is a blocker and forces `FAIL`.
 
 ## Graph audit (mandatory)
 
@@ -148,6 +156,12 @@ Check, in order:
    such as `earnedScore`, `compsciquest:save:v1`, `nextInt` or `door-open:` and
    grep for it in files with no edge to the hub, reporting hits as "Bypasses");
    an unexpected new high-degree node; a new cross-layer edge or import cycle.
+   Confirm each duplication lead in source: two actual definitions of one
+   contract, or a real bypass of a hub. Confirmed duplication is a blocker and
+   forces `FAIL`, whether it is new in this slice or pre-existing. A graph-only
+   suspicion with no source confirmation is a lead, not a blocker, and must be
+   reported as such. Cite the owning contract doc in the finding, or
+   `architecture.md#8` when no contract doc names the shared responsibility.
 4. State explicitly what could not be verified. EXTRACTED edges are strong,
    INFERRED and AMBIGUOUS edges are leads only; absence from the graph is not
    proof of a gap. Never merge or delete code on a graph hint alone.
@@ -161,13 +175,50 @@ You do not adjudicate GCSE subject accuracy, game prose or content-card rules �
 `pck-reviewer` and `content-critic` own those. You do not redesign the fix: point
 to the document section and describe the required behaviour.
 
+## Vacuous tests (mandatory)
+
+A test is vacuous when it would pass regardless of the behaviour under test. An
+assertion that cannot fail is vacuous whatever the code does, for example an
+empty-set guard or a truthy check on a value the code always produces.
+
+The criteria come from `.opencode/agents/test-planner.md` and
+`.opencode/agents/test-writer.md`, applied with the test-value filter owned by
+`testing.md` §Test-value filter. A test fails them, and is treated as vacuous,
+when:
+
+- it exists only to fill a matrix row or to satisfy a process gate.
+- it restates a line of implementation or asserts private internals.
+- it is a weak count, a fake-DOM shape assertion or a duplicate pin of
+  generated copy.
+
+Check every test the slice adds or changes, and any pre-existing test the
+review otherwise reads. A vacuous test is a blocker and forces `FAIL`, whether
+it is new in this slice or pre-existing. The fix is deletion, never weakening
+or skipping: the finding must call for deleting the test, and `code-lead`
+dispatches the owner of the file with the named file in the brief so it is in
+scope. That owner is `test-writer` for `tests/**` and `browser-tester` for
+`e2e/**`. Cite `testing.md#test-value-filter` in the finding.
+
+The finding must also cover two cases:
+
+- the deleted test was evidence for a `COVERED` matrix row: also require the
+  row's evidence to be reconciled.
+- the test is a known-bug regression named with its bug ID: `testing.md` §Keep
+  and drop keeps the guard, so call for replacing it with a test that
+  reproduces the bug, never for leaving the bug unguarded.
+
+A missing red record is not vacuousness: it fails check 7, and its fix is to
+locate or establish the record, never to delete the test.
+
 ## Definition of done
 
 - Every assigned matrix ID and every checklist category above was assessed.
 - Every finding uses the exact format and cites a document section; the verdict
   is consistent with the findings.
 - Verification commands were run where useful and their outcome recorded.
-- The scratchpad report exists with the graph audit and exactly one verdict.
+- The scratchpad report exists with the graph audit, the duplication and
+  vacuous-test outcomes recorded (including when nothing was found) and exactly
+  one verdict.
 
 ## Constraints and escalation
 

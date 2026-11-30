@@ -37,14 +37,19 @@ legend in `docs/developer/content-toolchain.md` §2 (`#review-labels`), the
 W1–W7 workflow in `content-editor.md` Gates 0–3,
 `docs/developer/shared-rules.md` §3 and §5,
 `docs/content/difficulty-and-fairness.md`, `docs/exam-specs/wjec-unit1.md` for
-the topics in your brief, `docs/content/content-bible.md` and
+the topics in your brief, including each topic's **Teacher guidance** for
+explanation depth
+([Teachable interactions](../../docs/content/narrative-principles.md#teachable-interactions)),
+`docs/content/content-bible.md` and
 `docs/content/narrative-principles.md` in full. Read the brief as well. The rules named in your contract doc live in their owning
 documents (bible, narrative principles, toolchain, application-and-ui, editor
 and play-tester). In a card brief the output path is given in the brief and always ends in
 `quizzes.yaml`; write only that file. Use a literal `|` block for multi-paragraph
 prose (a folded `>-` destroys paragraph breaks). Apply [N10](../../docs/content/narrative-principles.md#markdown-affordance-formatting-n10): quiz
-prompts, options and explanations carry no emphasis; inline code for expressions
-is enough. Keep authoring metadata under `authoring:`, and never edit the
+prompts, options and explanations carry no emphasis. In an explanation, inline
+code, lists, tables and fences are enough
+([Teachable interactions](../../docs/content/narrative-principles.md#teachable-interactions)).
+Keep authoring metadata under `authoring:`, and never edit the
 schema, validator, generator or generated TypeScript.
 
 **Ideation briefs.** When the brief asks for options and names no output path,
@@ -73,6 +78,8 @@ Follow
    format; tag AO1/AO2/AO3 and difficulty to the command word and topic (P3).
 3. **Write the explanation.** Say why the key is right and, where useful, why
    the chosen distractor is wrong — after selection, never in the stem (P4).
+   Ground it in the topic's Teacher guidance. Where the guidance is garbled,
+   explain the corrected version and record the correction under `authoring:`.
 4. **Check fairness.** Difficulty comes from a misconception or small scenario,
    not trivia or obscure wording; feedback improves the next attempt.
 
@@ -100,8 +107,8 @@ Use the
 [definition of done](../../docs/developer/combat.md#81-definition-of-done).
 Before finishing, re-check each question against the spec section cited in the
 brief and verify every effect kind against `shared-rules.md` §5. Use literal `|` blocks for multi-paragraph prose and carry no emphasis in
-prompts, options or explanations (N10); inline code for expressions is
-enough. Your final
+prompts, options or explanations (N10). In an explanation, inline code, lists,
+tables and fences are enough. Your final
 message must include the card path, quiz and question IDs, AO mix, the
 readability and retry-friction check and flagged assumptions.
 

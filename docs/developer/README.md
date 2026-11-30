@@ -17,6 +17,7 @@ and writing rules.
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [architecture.md](architecture.md)             | Layer boundaries and dependency direction, module layout, module responsibilities and code conventions.                                                                            |
 | [testing.md](testing.md)                       | Testing strategy: verification evidence, red-first scope, test-value filter, generated-copy pinning and committed save fixtures.                                                   |
+| [ci.md](ci.md)                                 | Push-to-main CI pipeline: trigger set, gate order, generated-content drift check and Pages deployment gating.                                                                      |
 | [shared-rules.md](shared-rules.md)             | Conditions, triggers, effects, scheduler, seeded Random; owns the turn-pipeline contract (phase order, event batching and observer ordering).                                      |
 | [application-and-ui.md](application-and-ui.md) | Application shell and canonical content bundle: boot, Game façade, Command/GameEvent unions, UI layout and view model, behavioural signatures, effect/event mapping and win check. |
 | [storage-schema.md](storage-schema.md)         | Save DTOs, validation, `LoadResult`, quarantine, restore-time derivation.                                                                                                          |
@@ -51,6 +52,8 @@ contract docs and the toolchain.
   [Difficulty and fairness](../content/difficulty-and-fairness.md) owns
   cross-content guidance on puzzle fairness, clue access, hints, combat
   readability, failure and playtest difficulty.
+  [narrative-principles.md](../content/narrative-principles.md) owns
+  readability, voice, the harm floor and the teachable-interaction doctrine.
 - `docs/coverage/COVERAGE.md` — the spec → topic → room → code mapping;
   split-governed (see
   [documentation-style-guide.md](documentation-style-guide.md#coveragemd-is-split-governed)).

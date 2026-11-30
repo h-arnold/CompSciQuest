@@ -110,18 +110,20 @@ function optionNumber(
   return index + 1;
 }
 
-async function enterSwitchFloorQuiz(page: Page): Promise<void> {
+async function enterPrologueQuiz(page: Page): Promise<void> {
+  // Group 1 seam: take the winding key in the dock before going up, then ask
+  // the engineer for the switch rehearsal in the gallery.
   await startFromLiveSave(page, { 'tutorial-complete': true });
   await submit(page, 'east');
   await waitForLine(page, 'The Network Hub');
   await submit(page, 'east');
-  // The second east lands on The Switch Floor, whose scheduled overheat moves
-  // the party on to The Binary Hall. Waiting for both titles proves the room
-  // entry effects finished before the foreman is asked (ENG10 correction).
-  await waitForLine(page, 'The Switch Floor');
-  await waitForLine(page, 'The Binary Hall');
-  await submit(page, 'ask foreman about switch-to-bit');
-  await waitForLine(page, '> ask foreman about switch-to-bit');
+  await waitForLine(page, 'The Relay Dock');
+  await submit(page, 'take winding key');
+  await waitForLine(page, '> take winding key');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Switch Gallery');
+  await submit(page, 'ask engineer about switch to bit');
+  await waitForLine(page, '> ask engineer about switch to bit');
   // `quiz-started` is a suppressed internal-ID event, so the rendered panel
   // is the stable seam for an active quiz.
   await expect(quizPanel(page)).toBeVisible();
@@ -177,11 +179,11 @@ test.describe('ENG30-PASSMARK-01 — quiz pass requirement and wrong allowance',
     expect(errors(), 'no console errors during the flow').toEqual([]);
   });
 
-  test('ENG30-PASSMARK-01 — a real switchyard quiz shows the derived pass line beside the unchanged prompt and numbered options', async ({
+  test('ENG30-PASSMARK-01 — a real relay rehearsal shows the derived pass line beside the unchanged prompt and numbered options', async ({
     page,
   }) => {
-    const quiz = authoredQuiz('quiz-switchyard');
-    await enterSwitchFloorQuiz(page);
+    const quiz = authoredQuiz('quiz-relay-prologue');
+    await enterPrologueQuiz(page);
 
     const displayed = await displayedQuestion(page, quiz);
     const promptLine = await quizPanel(page)
@@ -199,14 +201,14 @@ test.describe('ENG30-PASSMARK-01 — quiz pass requirement and wrong allowance',
   test('ENG30-PASSMARK-01 — the wrong-answer allowance drops by one after an incorrect answer while the question advances', async ({
     page,
   }) => {
-    const quiz = authoredQuiz('quiz-switchyard');
+    // Group 1 row 16: the two-question prologue has no spare wrong answer, so
+    // the 1 → 0 drop uses the authored orientation quiz instead.
+    const quiz = authoredQuiz('quiz-assistance-orientation');
     const questionCount = quiz.questionIds.length;
-    await enterSwitchFloorQuiz(page);
+    await enterQuizFromSave(page, quiz);
     const displayed = await displayedQuestion(page, quiz);
     const raw = String(optionNumber(displayed, false));
     const before = await transcript(page);
-    // The settled switchyard allowance starts at one spare wrong answer
-    // (passMark 2 of 3). This is derived from the authored bundle, not pinned.
     const startingAllowance = questionCount - quiz.passMark;
     expect(startingAllowance).toBe(1);
     await expectRequirement(page, quiz, questionCount);
@@ -218,7 +220,9 @@ test.describe('ENG30-PASSMARK-01 — quiz pass requirement and wrong allowance',
     const feedback = added.filter(
       (line) => line.startsWith('Correct.') || line.startsWith('Incorrect.'),
     );
-    expect(feedback).toEqual([`Incorrect. ${displayed.question.explanation}`]);
+    expect(feedback).toEqual([
+      `Incorrect. ${displayed.question.explanation.replaceAll('`', '')}`,
+    ]);
 
     await expect(quizPanel(page)).toBeVisible();
     const promptLine = await quizPanel(page)
@@ -247,8 +251,8 @@ test.describe('ENG30-PASSMARK-01 — quiz pass requirement and wrong allowance',
   });
 
   for (const quizId of [
-    'quiz-switchyard',
-    'quiz-data-compression',
+    'quiz-relay-prologue',
+    'quiz-relay-compression',
     'quiz-pattern-bureau',
   ] as const) {
     test(`ENG30-PASSMARK-01 — a crafted valid save for ${quizId} shows its own derived numbers`, async ({
@@ -258,13 +262,15 @@ test.describe('ENG30-PASSMARK-01 — quiz pass requirement and wrong allowance',
       const questionCount = quiz.questionIds.length;
       await enterQuizFromSave(page, quiz);
 
-      const firstQuestion = authoredQuestion(quiz.questionIds[0] ?? '');
+      // Question order is shuffled at runtime, so the displayed prompt picks
+      // the authored question rather than the catalogue's first entry.
+      const displayed = await displayedQuestion(page, quiz);
       const promptLine = await quizPanel(page)
         .locator('> p')
         .first()
         .textContent();
       expect(promptLine).toBe(
-        `Question 1 of ${questionCount}: ${firstQuestion.prompt}`,
+        `Question 1 of ${questionCount}: ${displayed.question.prompt}`,
       );
       await expectRequirement(page, quiz, questionCount);
       expect(questionCount - quiz.passMark).toBeGreaterThanOrEqual(0);

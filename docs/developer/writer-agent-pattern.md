@@ -26,7 +26,11 @@ reads `docs/content/narrative-principles.md` in full before writing. The brief
 supplies workflow and a short operational checklist; it never replaces the
 contract doc. Alongside those two documents, the writer reads the named sections
 of the other cross-cutting documents, the bible, any difficulty document named
-by its kind, and the brief. Every writer names the same reading list in its
+by its kind, and the brief. When the brief includes teachable interactions, the
+writer also reads the relevant **Teacher guidance** sections of
+`docs/exam-specs/wjec-unit1.md` directly and teaches to at least their depth
+([Teachable interactions](../content/narrative-principles.md#teachable-interactions)).
+Every writer names the same reading list in its
 agent file.
 
 Authoring rules come first in each contract doc: the reader starts with the
@@ -68,7 +72,11 @@ You are the <kind> writer for CompSciQuest. <One sentence of role.>
 It owns every <kind> content and technical rule; this brief adds only workflow
 and a short operational checklist and never replaces the document. Read
 `docs/content/narrative-principles.md` in full, along with <other cross-cutting
-sections>, <bible>, <difficulty doc where relevant> and the brief. In a card brief the
+sections>, <bible>, <difficulty doc where relevant> and the brief. When the
+brief includes teachable interactions, read the relevant **Teacher guidance**
+sections in `docs/exam-specs/wjec-unit1.md` directly and teach to at least
+their depth ([Teachable interactions](../content/narrative-principles.md#teachable-interactions)).
+In a card brief the
 output path is given in the brief and always ends in
 `<file>.yaml`; write only that file. Use block scalars for prose, keep
 authoring metadata under `authoring:`, and never edit the schema, validator,

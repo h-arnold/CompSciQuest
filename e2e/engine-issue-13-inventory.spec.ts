@@ -4,6 +4,7 @@
 // seam is injected.
 import { expect, test, type Page } from 'playwright/test';
 import {
+  reachRelayHall,
   seedStorage,
   startFromLiveSave,
   startNewGame,
@@ -14,7 +15,6 @@ import {
 
 const CARTRIDGE_ID = 'item-comic-sans-cartridge';
 const CARTRIDGE_NAME = 'comic sans cartridge';
-const BINARY_HALL = 'The Binary Hall';
 
 // Wordings reported in PLAYTEST_ISSUES #5/#8/#13 and settled for suppression.
 // These must remain absent from the pickup batch and the later inventory reply.
@@ -84,27 +84,30 @@ test('ENG13-INVENTORY-01 — the carried cartridge is named, never shown as an I
     'You are carrying nothing.',
   );
 
-  // The authored overheat hazard returns the player to the level start, so
-  // two ordinary east moves land in the Binary Hall deterministically.
-  const toHall = [
-    ...(await command(page, 'east')),
-    ...(await command(page, 'east')),
-  ];
-  expect(toHall.join('\n')).toContain(BINARY_HALL);
+  // Groups 1 and 4 seam: the winding key prevents the gallery hazard, the
+  // engineer's rehearsal opens the up arch, and the cartridge starts in the
+  // Relay Hall.
+  await reachRelayHall(page, true);
 
   const pickup = await command(page, 'take cartridge');
   expect(pickup).toContain('Taken.');
   noDebugFragments(pickup);
 
   const reply = await command(page, 'inventory');
-  expect(reply).toEqual(['> inventory', `You are carrying ${CARTRIDGE_NAME}.`]);
+  // Group 1: the seam also carries the dock's winding key, so the reply names
+  // both items. The assertion still pins that the cartridge is named in the
+  // friendly line and never rendered as its catalogue ID.
+  expect(reply).toHaveLength(2);
+  expect(reply[0]).toBe('> inventory');
+  expect(reply[1]).toContain(CARTRIDGE_NAME);
+  expect(reply[1]).toContain('winding key');
   expect(reply.join('\n')).not.toContain(CARTRIDGE_ID);
   noDebugFragments(reply);
 
   const full = await transcript(page);
   noDebugFragments(full);
   expect(full.join('\n')).not.toContain(
-    `${CARTRIDGE_NAME} moved from room-binary-hall to player.`,
+    `${CARTRIDGE_NAME} moved from room-relay-hall to player.`,
   );
 
   await page.locator('.output-log').evaluate((element) => {

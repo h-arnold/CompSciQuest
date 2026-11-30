@@ -71,7 +71,10 @@ Follow
    hidden wording.
 2. **Place the clues.** Write at least two discoverable clues under
    `authoring.clues` and name the room or NPC text where each appears, so the
-   area and NPC writers can place them (N6).
+   area and NPC writers can place them (N6). When clue or response prose
+   teaches a topic point, ground it in that point's **Teacher guidance** in
+   `docs/exam-specs/wjec-unit1.md`
+   ([Teachable interactions](../../docs/content/narrative-principles.md#teachable-interactions)).
 3. **Name the action.** Record the action that sets each required flag; keep
    prose to plot points from the puzzle's ancestor set (N7).
 4. **Test fairness.** Reasonable wrong actions must give useful feedback and

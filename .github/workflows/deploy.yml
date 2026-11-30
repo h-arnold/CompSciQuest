@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: CI and GitHub Pages deploy
 
 on:
   push:
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,10 +32,38 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Build the static site directly: `npm run build` also runs a typecheck
-      # that currently fails on unrelated test files.
+      - name: Validate authored content
+        run: npm run content:validate
+
+      - name: Regenerate authored content
+        run: npm run content:generate
+
+      - name: Fail if generated content is out of date
+        run: |
+          if [ -n "$(git status --porcelain -- src/content/authored)" ]; then
+            echo "Generated content drifted from the committed bundle:"
+            git status --porcelain -- src/content/authored
+            git diff -- src/content/authored
+            exit 1
+          fi
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Lint (Markdown)
+        run: npm run lint:md
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E tests
+        run: npm run test:e2e
+
       - name: Build site
-        run: npx vite build
+        run: npm run build
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
@@ -46,7 +74,8 @@ jobs:
           path: dist
 
   deploy:
-    needs: build
+    needs: ci
+    if: success()
     runs-on: ubuntu-latest
     environment:
       name: github-pages

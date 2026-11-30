@@ -16,6 +16,8 @@ import {
   transcript,
   waitForLine,
   watchConsole,
+  selectGameTab,
+  selectSavesTab,
 } from './helpers';
 
 const SAVED = 'Game saved.';
@@ -76,7 +78,9 @@ test.describe('ENG16-SAVECONFIRM-01 — Save/Download log confirmation', () => {
     const statusBefore = await statusText(page);
     expect(countExact(before, SAVED)).toBe(0);
 
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await selectGameTab(page);
     await waitForLine(page, SAVED);
 
     expect(await delta(page, before)).toEqual([SAVED]);
@@ -96,11 +100,13 @@ test.describe('ENG16-SAVECONFIRM-01 — Save/Download log confirmation', () => {
     const statusBefore = await statusText(page);
 
     const pending = page.waitForEvent('download');
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Download', exact: true }).click();
     const download = await pending;
     expect(download.suggestedFilename()).toMatch(DOWNLOAD_NAME);
     expectSaveEnvelope(await downloadJson(download));
 
+    await selectGameTab(page);
     await waitForLine(page, DOWNLOADED);
     expect(await delta(page, before)).toEqual([DOWNLOADED]);
     expect(countExact(await transcript(page), DOWNLOADED)).toBe(1);
@@ -114,6 +120,7 @@ test.describe('ENG16-SAVECONFIRM-01 — Save/Download log confirmation', () => {
     await startNewGame(page);
 
     await submit(page, 'save');
+    await selectGameTab(page);
     await waitForLine(page, SAVED);
     let lines = await transcript(page);
     expect(lines).toContain('> save');
@@ -123,17 +130,20 @@ test.describe('ENG16-SAVECONFIRM-01 — Save/Download log confirmation', () => {
     await submit(page, 'download');
     const download = await pending;
     expect(download.suggestedFilename()).toMatch(DOWNLOAD_NAME);
+    await selectGameTab(page);
     await waitForLine(page, DOWNLOADED);
     lines = await transcript(page);
     expect(lines).toContain('> download');
     expect(countExact(lines, DOWNLOADED)).toBe(1);
 
     // The button path must reuse exactly the same wording as the terminal.
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await expect
       .poll(async () => countExact(await transcript(page), SAVED))
       .toBe(2);
     const pendingButton = page.waitForEvent('download');
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Download', exact: true }).click();
     const buttonDownload = await pendingButton;
     expect(buttonDownload.suggestedFilename()).toMatch(DOWNLOAD_NAME);

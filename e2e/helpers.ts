@@ -4,12 +4,15 @@
 // items, NPCs, quizzes and spec topics stay empty. No real clock/random value.
 import { expect, type Locator, type Page } from 'playwright/test';
 import { areas } from '../src/content/authored/areas';
+import { questions } from '../src/content/authored/questions';
+import { quizzes } from '../src/content/authored/quizzes';
 import { rooms } from '../src/content/authored/rooms';
 import { worlds } from '../src/content/authored/worlds';
 
 export const SAVE_KEY = 'compsciquest:save:v1';
 export const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
 export const AUTO_CURSOR_KEY = 'compsciquest:slot:v1:auto:cursor';
+export const THEME_KEY = 'compsciquest:theme:v1';
 
 export type SlotBank = 'manual' | 'auto';
 
@@ -211,6 +214,39 @@ export async function expectWorkspace(page: Page): Promise<void> {
   await expect(page.locator('.workspace')).toBeVisible();
 }
 
+// The terminal theme moves the save controls into the Saves tab and leaves the
+// Command input inside the Game tab. Browser flows select the owning tab before
+// driving either control; tabs are selected in the confirmed Game, Help, Saves
+// DOM order. These helpers keep that setup in one place.
+export async function selectTab(page: Page, name: 'Game' | 'Help' | 'Saves') {
+  await page.getByRole('tab', { name, exact: true }).click();
+}
+
+export async function selectSavesTab(page: Page): Promise<void> {
+  await selectTab(page, 'Saves');
+}
+
+export async function selectGameTab(page: Page): Promise<void> {
+  await selectTab(page, 'Game');
+}
+
+// One-shot theme seed for a fresh context. The flag lives in sessionStorage so
+// a later toggle and reload keep the player's choice instead of being reset.
+export async function seedTheme(
+  page: Page,
+  theme: 'light' | 'dark',
+): Promise<void> {
+  await page.addInitScript(
+    ({ key, value }) => {
+      const flag = '__csq_theme_seeded';
+      if (sessionStorage.getItem(flag) === '1') return;
+      sessionStorage.setItem(flag, '1');
+      localStorage.setItem(key, value);
+    },
+    { key: THEME_KEY, value: theme },
+  );
+}
+
 export async function startNewGame(page: Page): Promise<void> {
   await page.goto('./');
   await page.getByRole('button', { name: 'New Game' }).click();
@@ -239,6 +275,10 @@ export async function startFromLiveSave(
 }
 
 export async function submit(page: Page, raw: string): Promise<void> {
+  // A typed command always belongs to the Game tab, which owns the Command
+  // input. Selecting it here lets a flow move between the Saves tab buttons
+  // and typed commands without either control being hidden.
+  await selectGameTab(page);
   await page.getByRole('textbox', { name: 'Command' }).fill(raw);
   await page.getByRole('textbox', { name: 'Command' }).press('Enter');
 }
@@ -251,6 +291,66 @@ export async function waitForLine(page: Page, text: string): Promise<void> {
 
 export function scorePanel(page: Page): Locator {
   return page.locator('.score-panel');
+}
+
+// Questions are shuffled at runtime (decision escalation 4), so a correct
+// answer is located from the displayed prompt and verbatim option text rather
+// than from a question number or catalogue position.
+export async function passAuthoredQuiz(
+  page: Page,
+  quizId: string,
+): Promise<void> {
+  const quiz = quizzes.find((entry) => entry.id === quizId);
+  if (quiz === undefined)
+    throw new Error(`Authored quiz '${quizId}' is missing`);
+  for (let index = 0; index < quiz.questionIds.length; index += 1) {
+    const promptLine = await page
+      .locator('.quiz-panel > p')
+      .first()
+      .textContent();
+    const prompt = (promptLine ?? '').replace(/^Question \d+ of \d+: /u, '');
+    const question = quiz.questionIds
+      .map((id) => questions.find((entry) => entry.id === id))
+      .find((entry) => entry?.prompt === prompt);
+    if (question === undefined) throw new Error(`No question for ${prompt}`);
+    const options = await page.locator('.quiz-panel > div').allTextContents();
+    const correct = question.correctOptionIds[0];
+    if (correct === undefined) throw new Error(`No answer for ${question.id}`);
+    const shown = options.findIndex((line) => {
+      const match = /^\d+\. (.+)$/u.exec(line.trim());
+      return match?.[1] === question.options[correct];
+    });
+    if (shown === -1)
+      throw new Error(`Correct option not displayed for ${prompt}`);
+    await submit(page, `answer ${shown + 1}`);
+  }
+  await expect(page.locator('.quiz-panel')).toBeHidden();
+}
+
+// Accepted Group 1 seam from the hub: take the dock's winding key, rehearse in
+// the gallery, then use the key on the lever before taking the up arch to the
+// Relay Hall. The key prevents the one-shot entry hazard.
+export async function reachRelayHall(
+  page: Page,
+  requiresArrivalStep = false,
+): Promise<void> {
+  if (requiresArrivalStep) {
+    await submit(page, 'east');
+    await waitForLine(page, 'The Network Hub');
+  }
+  await submit(page, 'east');
+  await waitForLine(page, 'The Relay Dock');
+  await submit(page, 'take winding key');
+  await waitForLine(page, '> take winding key');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Switch Gallery');
+  await submit(page, 'ask engineer about switch to bit');
+  await waitForLine(page, '> ask engineer about switch to bit');
+  await expect(page.locator('.quiz-panel')).toBeVisible();
+  await passAuthoredQuiz(page, 'quiz-relay-prologue');
+  await submit(page, 'use winding key on operating lever');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Relay Hall');
 }
 
 // No console errors are permitted during any verified flow.
