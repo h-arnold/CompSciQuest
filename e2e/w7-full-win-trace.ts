@@ -6,7 +6,7 @@ import { questions } from '../src/content/authored/questions';
 import { quizzes } from '../src/content/authored/quizzes';
 import { specTopics } from '../src/content/authored/spec-topics';
 import type { Position } from '../src/types/domain';
-import { expectWorkspace } from './helpers';
+import { expectWorkspace, selectGameTab, selectSavesTab } from './helpers';
 import { hazardAnnouncement } from './w7-hazard-assertions';
 import {
   playWardCheckpoint,
@@ -480,6 +480,7 @@ export async function playFullWin(page: Page): Promise<FullWinRecord> {
     accepted.push({ raw, lines: await command(page, raw) });
   }
   const chooser = page.waitForEvent('filechooser');
+  await selectSavesTab(page);
   await page.getByRole('button', { name: 'Import', exact: true }).click();
   const fileChooser = await chooser;
   await fileChooser.setFiles({
@@ -488,6 +489,7 @@ export async function playFullWin(page: Page): Promise<FullWinRecord> {
     buffer: Buffer.from(JSON.stringify(winEnvelope)),
   });
   await expect(page.locator('.save-status')).toHaveText('Game imported.');
+  await selectGameTab(page);
   const importedEnvelope = await envelope(page);
   const importLines = await command(page, 'look');
   const importedScore =

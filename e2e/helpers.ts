@@ -10,6 +10,7 @@ import { worlds } from '../src/content/authored/worlds';
 export const SAVE_KEY = 'compsciquest:save:v1';
 export const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
 export const AUTO_CURSOR_KEY = 'compsciquest:slot:v1:auto:cursor';
+export const THEME_KEY = 'compsciquest:theme:v1';
 
 export type SlotBank = 'manual' | 'auto';
 
@@ -211,6 +212,39 @@ export async function expectWorkspace(page: Page): Promise<void> {
   await expect(page.locator('.workspace')).toBeVisible();
 }
 
+// The terminal theme moves the save controls into the Saves tab and leaves the
+// Command input inside the Game tab. Browser flows select the owning tab before
+// driving either control; tabs are selected in the confirmed Game, Help, Saves
+// DOM order. These helpers keep that setup in one place.
+export async function selectTab(page: Page, name: 'Game' | 'Help' | 'Saves') {
+  await page.getByRole('tab', { name, exact: true }).click();
+}
+
+export async function selectSavesTab(page: Page): Promise<void> {
+  await selectTab(page, 'Saves');
+}
+
+export async function selectGameTab(page: Page): Promise<void> {
+  await selectTab(page, 'Game');
+}
+
+// One-shot theme seed for a fresh context. The flag lives in sessionStorage so
+// a later toggle and reload keep the player's choice instead of being reset.
+export async function seedTheme(
+  page: Page,
+  theme: 'light' | 'dark',
+): Promise<void> {
+  await page.addInitScript(
+    ({ key, value }) => {
+      const flag = '__csq_theme_seeded';
+      if (sessionStorage.getItem(flag) === '1') return;
+      sessionStorage.setItem(flag, '1');
+      localStorage.setItem(key, value);
+    },
+    { key: THEME_KEY, value: theme },
+  );
+}
+
 export async function startNewGame(page: Page): Promise<void> {
   await page.goto('./');
   await page.getByRole('button', { name: 'New Game' }).click();
@@ -239,6 +273,10 @@ export async function startFromLiveSave(
 }
 
 export async function submit(page: Page, raw: string): Promise<void> {
+  // A typed command always belongs to the Game tab, which owns the Command
+  // input. Selecting it here lets a flow move between the Saves tab buttons
+  // and typed commands without either control being hidden.
+  await selectGameTab(page);
   await page.getByRole('textbox', { name: 'Command' }).fill(raw);
   await page.getByRole('textbox', { name: 'Command' }).press('Enter');
 }

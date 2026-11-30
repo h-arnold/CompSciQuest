@@ -18,6 +18,8 @@ import {
   submit,
   waitForLine,
   watchConsole,
+  selectGameTab,
+  selectSavesTab,
 } from './helpers';
 
 type AuthoredQuiz = (typeof quizzes)[number];
@@ -243,8 +245,10 @@ test.describe('ENG-HINTRETRY-01 — transient hint view clears on a quiz retry',
     await continueFromSave(page, stale);
     await expect(hintPanel(page)).toBeVisible();
 
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Restart', exact: true }).click();
     await expect(page.locator('.workspace')).toBeVisible();
+    await selectGameTab(page);
     await expectHintHidden(page);
 
     // A live save carrying a hint exists, but New Game starts fresh.

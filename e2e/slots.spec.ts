@@ -9,6 +9,7 @@ import {
   SAVE_KEY,
   scorePanel,
   seedStorage,
+  selectSavesTab,
   slotKey,
   slotRow,
   START_AREA_NAME,
@@ -63,6 +64,7 @@ test.describe('slots panel', () => {
     page,
   }) => {
     await startNewGame(page);
+    await selectSavesTab(page);
 
     await submit(page, 'save 3');
     await waitForLine(page, savedSlot(3));
@@ -84,6 +86,7 @@ test.describe('slots panel', () => {
     await page.goto('./');
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.locator('.workspace')).toBeVisible();
+    await selectSavesTab(page);
 
     const liveBeforeLoad = await readStorage(page, SAVE_KEY);
     await submit(page, 'load 3');
@@ -103,6 +106,7 @@ test.describe('slots panel', () => {
     page,
   }) => {
     await startNewGame(page);
+    await selectSavesTab(page);
 
     await submit(page, 'save 1');
     await waitForLine(page, savedSlot(1));
@@ -136,6 +140,7 @@ test.describe('slots panel', () => {
     page,
   }) => {
     await startNewGame(page);
+    await selectSavesTab(page);
     for (let slot = 1; slot <= 5; slot += 1) {
       await expect(slotRow(page, 'auto', slot)).toContainText(
         `Auto slot ${slot}: empty`,

@@ -17,6 +17,7 @@ import {
   submit,
   transcript,
   watchConsole,
+  selectSavesTab,
 } from './helpers';
 
 const noConsoleErrors: () => readonly string[] = () => [];
@@ -135,6 +136,7 @@ test.describe('production composition through the real browser', () => {
 
     await startNewGame(page);
     const chooser = page.waitForEvent('filechooser');
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Import', exact: true }).click();
     const fileChooser = await chooser;
     await fileChooser.setFiles({

@@ -22,6 +22,7 @@ import {
   transcript,
   waitForLine,
   watchConsole,
+  selectSavesTab,
 } from './helpers';
 
 interface SaveEnvelope {
@@ -155,6 +156,7 @@ test.describe('engine follow-ups — fresh start and live allowance', () => {
       START_POSITION.roomId,
     );
 
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Restart', exact: true }).click();
     const fresh = await savedGame(page);
     expect(fresh.savedAt).not.toBe(progressed.savedAt);

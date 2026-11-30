@@ -5,12 +5,24 @@ import { expect, test, type Page } from 'playwright/test';
 import { quizzes } from '../src/content/authored/quizzes';
 import { startFromLiveSave } from './helpers';
 
+// The terminal theme puts the save controls in the Saves tab. Once that tab is
+// selected the Game tab (and its Command input) is hidden, so the keyboard pass
+// below walks the Saves panel controls in their confirmed DOM order.
 // prettier-ignore
-const CONTROL_ORDER = [
-  'Command', 'Save', 'Load', 'Download', 'Import', 'Restart',
+const SAVES_CONTROL_ORDER = [
+  'Save', 'Load', 'Download', 'Import', 'Restart',
   ...[1, 2, 3, 4, 5].flatMap((slot) => [`Save slot ${slot}`, `Load slot ${slot}`]),
   ...[1, 2, 3, 4, 5].map((slot) => `Load auto slot ${slot}`),
 ];
+
+function activeControl(page: Page): Promise<string> {
+  return page.evaluate(
+    () =>
+      document.activeElement?.getAttribute('aria-label') ??
+      document.activeElement?.textContent?.trim() ??
+      '',
+  );
+}
 
 function parseColour(value: string): number[] {
   return (value.match(/[\d.]+/gu) ?? []).map(Number);
@@ -69,10 +81,14 @@ test('W7 accessibility — labels, live transcript, keyboard order, focus, contr
   expect(
     await page.getByRole('button', { name: 'Continue' }).isDisabled(),
   ).toBe(true);
+  // Keyboard-only start: the Dark mode toggle precedes the tab strip, and the
+  // selected Game tab precedes the overlay's enabled New Game button.
   await page.keyboard.press('Tab');
-  expect(
-    await page.evaluate(() => document.activeElement?.textContent?.trim()),
-  ).toBe('New Game');
+  expect(await activeControl(page)).toBe('Dark mode');
+  await page.keyboard.press('Tab');
+  expect(await activeControl(page)).toBe('Game');
+  await page.keyboard.press('Tab');
+  expect(await activeControl(page)).toBe('New Game');
   await page.keyboard.press('Enter');
   await expect(page.locator('.workspace')).toBeVisible();
   const attributes = await page.evaluate(() => ({
@@ -81,19 +97,15 @@ test('W7 accessibility — labels, live transcript, keyboard order, focus, contr
     label: document.querySelector('input')?.getAttribute('aria-label'),
   }));
   expect(attributes).toEqual({ role: 'log', live: 'polite', label: 'Command' });
-  await page.keyboard.press('Tab');
+
+  // Select the Saves tab so its buttons and slot rows enter the tab order.
+  await page.getByRole('tab', { name: 'Saves', exact: true }).click();
   const order: string[] = [];
-  for (let index = 0; index < CONTROL_ORDER.length; index += 1) {
+  for (let index = 0; index < SAVES_CONTROL_ORDER.length; index += 1) {
     await page.keyboard.press('Tab');
-    order.push(
-      (await page.evaluate(
-        () =>
-          document.activeElement?.getAttribute('aria-label') ??
-          document.activeElement?.textContent?.trim(),
-      )) ?? '',
-    );
+    order.push(await activeControl(page));
   }
-  expect(order).toEqual(CONTROL_ORDER);
+  expect(order).toEqual(SAVES_CONTROL_ORDER);
   const focus = await page.evaluate(() => {
     const style = getComputedStyle(document.activeElement ?? document.body);
     return { style: style.outlineStyle, width: style.outlineWidth };

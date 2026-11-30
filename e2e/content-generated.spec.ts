@@ -2,6 +2,7 @@
 // The shared Playwright config owns test-time server startup and baseURL.
 // No YAML is fetched at runtime: the catalogues are TS modules.
 import { readFile } from 'node:fs/promises';
+import { selectSavesTab } from './helpers';
 import { expect, test, type Page } from 'playwright/test';
 import { actorStates } from '../src/content/authored/actor-states';
 import { actors } from '../src/content/authored/actors';
@@ -171,6 +172,7 @@ test.describe('generated zone-1 content', () => {
       renderedDescription(startRoom.description),
     );
 
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     const raw = await page.evaluate(
       (key) => localStorage.getItem(key),
@@ -191,6 +193,7 @@ test.describe('generated zone-1 content', () => {
     await enterGeneratedGame(page);
 
     const pending = page.waitForEvent('download');
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Download', exact: true }).click();
     const download = await pending;
     const path = await download.path();
@@ -211,6 +214,7 @@ test.describe('generated zone-1 content', () => {
     expect(envelope.state.player.position).toEqual(START_POSITION);
 
     const chooser = page.waitForEvent('filechooser');
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Import', exact: true }).click();
     const fileChooser = await chooser;
     await fileChooser.setFiles({

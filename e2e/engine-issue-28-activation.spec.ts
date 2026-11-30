@@ -20,6 +20,7 @@ import {
   submit,
   transcript,
   watchConsole,
+  selectSavesTab,
 } from './helpers';
 
 const SELVEDGE_PUZZLE = 'puzzle-close-the-selvedge';
@@ -80,6 +81,7 @@ async function continueFromCraftedSave(
   mutate: (state: State) => void,
 ): Promise<void> {
   await startNewGame(page);
+  await selectSavesTab(page);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   const raw = await readStorage(page, SAVE_KEY);
   expect(raw, 'New Game wrote a valid save to browser storage').not.toBeNull();
@@ -98,6 +100,7 @@ async function continueFromCraftedSave(
 }
 
 async function savedState(page: Page): Promise<State> {
+  await selectSavesTab(page);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   const raw = await readStorage(page, SAVE_KEY);
   expect(raw, 'Save button wrote the current state').not.toBeNull();

@@ -16,6 +16,8 @@ import {
   transcript,
   waitForLine,
   watchConsole,
+  selectGameTab,
+  selectSavesTab,
 } from './helpers';
 
 const LOADED = 'Game loaded.';
@@ -72,6 +74,7 @@ test.describe('ENG-LOADCONFIRM-01 — one friendly confirmation from both load p
     const before = await transcript(page);
 
     await submit(page, 'load');
+    await selectGameTab(page);
     await waitForLine(page, LOADED);
 
     const lines = await transcript(page);
@@ -97,7 +100,9 @@ test.describe('ENG-LOADCONFIRM-01 — one friendly confirmation from both load p
     await continueSavedGame(page, 4);
     const before = await transcript(page);
 
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Load', exact: true }).click();
+    await selectGameTab(page);
     await waitForLine(page, LOADED);
 
     let lines = await transcript(page);
@@ -140,6 +145,7 @@ test.describe('ENG-LOADCONFIRM-01 — one friendly confirmation from both load p
     expect(countExact(lines, FAILED)).toBe(1);
     expect(countExact(lines, LOADED)).toBe(0);
 
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Load', exact: true }).click();
     await expect
       .poll(async () => countExact(await transcript(page), FAILED))

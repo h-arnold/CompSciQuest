@@ -14,12 +14,14 @@ import {
   submit,
   transcript,
   watchConsole,
+  selectSavesTab,
 } from './helpers';
 
 const GATED = 'The adventure is over — start a new game.';
 const noConsoleErrors: () => readonly string[] = () => [];
 
 async function persistedTurn(page: Page): Promise<number> {
+  await selectSavesTab(page);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   const raw = await readStorage(page, SAVE_KEY);
   expect(raw).not.toBeNull();
@@ -55,6 +57,7 @@ test.describe('meta actions and end states', () => {
     for (const route of ['button', 'typed'] as const) {
       await page.evaluate((key) => localStorage.removeItem(key), SAVE_KEY);
       if (route === 'button') {
+        await selectSavesTab(page);
         await page.getByRole('button', { name: 'Save', exact: true }).click();
       } else {
         await submit(page, 'save');
@@ -71,6 +74,7 @@ test.describe('meta actions and end states', () => {
 
     // Load / "load" — both restore the same live save.
     const beforeLoad = await transcript(page);
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Load', exact: true }).click();
     const afterButton = await transcript(page);
     expect(afterButton.length).toBeGreaterThan(beforeLoad.length);
@@ -81,6 +85,7 @@ test.describe('meta actions and end states', () => {
 
     // Download / "download" — identical filename shape and identical JSON.
     const buttonDownload = page.waitForEvent('download');
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Download', exact: true }).click();
     const buttonFile = await buttonDownload;
     expect(buttonFile.suggestedFilename()).toMatch(DOWNLOAD_NAME);
@@ -125,6 +130,7 @@ test.describe('meta actions and end states', () => {
       const before = await countLines(page, 'Game imported.');
       const chooser = page.waitForEvent('filechooser');
       if (route === 'button') {
+        await selectSavesTab(page);
         await page.getByRole('button', { name: 'Import', exact: true }).click();
       } else {
         await submit(page, 'import');
@@ -144,9 +150,11 @@ test.describe('meta actions and end states', () => {
     expect(await persistedTurn(page)).toBe(0);
 
     // Restart / "restart" — both reset to the initial state.
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Restart', exact: true }).click();
     await expect(scorePanel(page)).toContainText('Score: 0');
     const chooser = page.waitForEvent('filechooser');
+    await selectSavesTab(page);
     await page.getByRole('button', { name: 'Import', exact: true }).click();
     const fileChooser = await chooser;
     await fileChooser.setFiles({
@@ -199,6 +207,7 @@ test.describe('meta actions and end states', () => {
       // Restart follows the same path as New Game. §4 clears transient view
       // state but does not pin transcript retention, so assert that no NEW
       // gated line appears after restart rather than requiring a wipe.
+      await selectSavesTab(page);
       await page.getByRole('button', { name: 'Restart', exact: true }).click();
       await expect(scorePanel(page)).toContainText('Score: 0');
       expect(await countLines(page, 'Exits:')).toBeGreaterThan(0);
