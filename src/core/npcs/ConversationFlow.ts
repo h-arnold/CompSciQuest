@@ -96,7 +96,7 @@ function speakIdleTopic(
       text: topic.prompt,
     });
   }
-  applyTopicEffects(topic, npc, dependencies, events, state);
+  applyTopicEffects(topic, npc, actorId, dependencies, events, state);
 }
 
 function responseFor(
@@ -127,6 +127,7 @@ function applyAll(
 function applyTopicEffects(
   topic: ConversationTopic,
   npc: MutableNpcState,
+  actorId: string,
   dependencies: NpcDependencies,
   events: GameEvent[],
   state: GameState,
@@ -164,10 +165,17 @@ function applyTopicEffects(
     applyAll(node?.onEnterEffects ?? [], applier, events);
     // A nested transition inside onEnterEffects is a real transition (user
     // ruling, DM-NEST-1): the applier is the sole writer of activeNodeId, so
-    // no re-write follows here, and a nested exit counts as an exit for the
-    // turn so the special exit path cannot fire a second node-exited.
+    // no re-write follows here. A nested exit for this conversation's own
+    // actor counts as an exit for the turn so the special exit path cannot
+    // fire a second node-exited. Exits for other actors are still applied and
+    // emitted, but they belong to another conversation and never suppress
+    // this one's special exit (DM-NEST-1 hardening).
     if (
-      events.slice(nestedStart).some((event) => event.type === 'node-exited')
+      events
+        .slice(nestedStart)
+        .some(
+          (event) => event.type === 'node-exited' && event.actorId === actorId,
+        )
     ) {
       isExited = true;
     }
@@ -364,6 +372,7 @@ export function handleConversationTopic(
   const { exited: isExitedDuringEffects } = applyTopicEffects(
     topic,
     npc,
+    actorId,
     dependencies,
     events,
     context.state,

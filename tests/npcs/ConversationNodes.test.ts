@@ -355,4 +355,37 @@ describe('conversation nodes (npcs.md §5)', () => {
     expect(exitsFor(events)).toHaveLength(1);
     expect(state.npcs[ACTOR_ID]).not.toHaveProperty('activeNodeId');
   });
+
+  it('DM-NEST-1: an exit for another actor does not suppress the special exit', async () => {
+    const foreign = topic({
+      id: 'topic-foreign-exit',
+      match: { kind: 'special', keywords: ['why'] },
+      responses: ['Because the lesson ends.'],
+      effects: [
+        { kind: 'enter-node', actorId: ACTOR_ID, nodeId: NESTED_NODE_ID },
+      ],
+    });
+    const bundle = npcBundle({
+      topics: [foreign, defaultTopic()],
+      nodes: [
+        node({ id: NODE_ID, topics: [foreign] }),
+        node({
+          id: NESTED_NODE_ID,
+          onEnterEffects: [{ kind: 'exit-node', actorId: 'npc-2' }],
+        }),
+      ],
+    });
+
+    const { events, state } = await submitNpc(asks('why'), {
+      bundle,
+      state: activeState(),
+    });
+
+    expect(exitsFor(events)).toHaveLength(1);
+    expect(events).toContainEqual({
+      type: 'node-exited',
+      actorId: 'npc-2',
+    });
+    expect(state.npcs[ACTOR_ID]).not.toHaveProperty('activeNodeId');
+  });
 });
