@@ -24,28 +24,26 @@ rooms:
       Around you, brass sockets crowd the hub, each with a little label, all
       humming one low note. A yellowed card reads 'since the 1990s' in fading
       ink. The hub copies every packet to every port, so every route shows at
-      once. ***The AI*** calls it 'on the record'; nobody unplugged it.
+      once. ***The AI*** calls it 'on the record'. Nobody unplugged it.
 
       South opens into the Assistance Ward. The east and north teaching sockets
       are dark until the ward's calibration mark is on record, and carry traffic
-      once it is; their labels carry the same notice. A **port label** clings to
-      the east socket; *east* leads to the Switchyard. A **patch-bay legend** is
+      once it is. Their labels carry the same notice. A **port label** clings to
+      the east socket. *east* leads to the Relay Tower. A **patch-bay legend** is
       clipped to the frame above the sockets. A fresh paper label on the north
-      socket reads THE RULE MACHINE; *north* leads to the rule quarters and the
-      mill beyond them. *west* leads to arrival; *in*, to the interface.
+      socket reads THE RULE MACHINE. *north* leads to the rule quarters and the
+      mill beyond them. *west* leads to arrival.
     topicIds: []
     exits:
       - direction: west
         to: room-arrival
       - direction: east
-        to: room-switch-floor
+        to: room-relay-dock
         conditions:
           - { kind: flag-set, flag: tutorial-complete }
         blockedText: >-
           The east socket gives no signal. Its label names the ward mark that
           must be recorded before this route carries traffic.
-      - direction: in
-        to: room-entry-interface
       - direction: north
         to: room-1-4-concourse
         conditions:
@@ -80,7 +78,7 @@ items:
     authoring:
       useNotes: >-
         Purely decorative and examinable only. EXAMINING the port label sets no
-        flag and opens no gate; it simply lets you read the worn LIVE stamp and
+        flag and opens no gate. It simply lets you read the worn LIVE stamp and
         the Assistance Ward calibration notice. The label is fixed to its
         socket, so it is never a required item.
   - id: item-patch-bay-legend
@@ -94,12 +92,11 @@ items:
       | --- | --- | --- |
       | west | ARRIVAL | dark |
       | east | LIVE | bright |
-      | in | INTERFACE | dark |
       | north | THE RULE MACHINE | bright |
     initialRoom: room-network-hub
     authoring:
       useNotes: >-
         Purely decorative and examinable only. The table restates the port labels
-        and lights already visible in the room; it sets no flag, opens no gate and
+        and lights already visible in the room. It sets no flag, opens no gate and
         carries no score or course fact. It exists to exercise table rendering in
         the pilot.

@@ -30,12 +30,12 @@ function activeQuiz(quizId: string): GameStateDto['quiz'] {
   };
 }
 
-function hintLevelText(hintId: string, level: number): string {
+function firstHintText(hintId: string): string {
   const definition = authoredBundle.hints
     .getById(hintId)
-    ?.levels.find((entry) => entry.level === level);
+    ?.levels.find((entry) => entry.level === 1);
   if (definition === undefined) {
-    throw new Error(`Authored hint '${hintId}' has no level ${level}.`);
+    throw new Error(`Authored hint '${hintId}' has no level 1.`);
   }
   return definition.text;
 }
@@ -43,60 +43,86 @@ function hintLevelText(hintId: string, level: number): string {
 describe('hint revision contracts', () => {
   it('QUIZ-HINT-07: a typed hint argument goes through the resolver; an unknown phrase acts as a bare hint', () => {
     const quizContext = authoredState({
-      roomId: 'room-binary-hall',
-      counters: { 'turns-since:puzzle-sort-the-data-types': 3 },
-      quiz: activeQuiz('quiz-data-types'),
+      roomId: 'room-relay-hall',
+      counters: { 'turns-since:puzzle-bin-the-values': 3 },
+      quiz: activeQuiz('quiz-relay-types'),
       progress: [switchyardProgress()],
     });
     const bare = authoredGame({ state: quizContext });
     const bareBatch = bare.game.submit('hint');
     expect(bareBatch).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-data-types',
+      hintId: 'hint-bin-values',
       level: 1,
-      text: hintLevelText('hint-data-types', 1),
+      text: firstHintText('hint-bin-values'),
     });
 
     const typed = authoredGame({
       state: authoredState({
-        roomId: 'room-binary-hall',
-        counters: { 'turns-since:puzzle-sort-the-data-types': 3 },
-        quiz: activeQuiz('quiz-data-types'),
+        roomId: 'room-relay-hall',
+        counters: { 'turns-since:puzzle-bin-the-values': 3 },
+        quiz: activeQuiz('quiz-relay-prologue'),
         progress: [switchyardProgress()],
       }),
     });
-    const typedBatch = typed.game.submit('hint quiz-switchyard');
+    // A quiz ID is not a name-resolvable hint target, so this typed argument
+    // must fall back to the bare context order rather than become a parser error.
+    const typedBatch = typed.game.submit('hint quiz-relay-prologue');
     expect(typedBatch).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-data-types',
+      hintId: 'hint-bin-values',
       level: 1,
-      text: hintLevelText('hint-data-types', 1),
+      text: firstHintText('hint-bin-values'),
     });
     expect(messageTexts(typedBatch)).not.toContain("I don't understand that.");
 
     const roomContext = authoredGame({
       state: authoredState({
-        roomId: 'room-switch-floor',
-        counters: { 'failed-attempts:quiz-switchyard': 1 },
+        roomId: 'room-counting-deck',
+        counters: { 'turns-since:puzzle-tally-the-carries': 3 },
         progress: [switchyardProgress()],
       }),
     });
     const roomBatch = roomContext.game.submit('hint wibble wobble');
     expect(roomBatch).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-switchyard',
+      hintId: 'hint-tally-carries',
       level: 1,
-      text: hintLevelText('hint-switchyard', 1),
+      text: firstHintText('hint-tally-carries'),
     });
     expect(messageTexts(roomBatch)).not.toContain("I don't understand that.");
   });
 
   it('E-HINT-05: a later turn with no new wrong answer delivers no further automatic level', () => {
+    // The accepted Relay ladders carry a two-turn cooldown, so a controlled
+    // ladder keeps this cadence contract isolated from that card-level choice.
+    const ladder: HintSequence = {
+      id: 'hint-quiz-retry',
+      targets: ['quiz-relay-types'],
+      levels: [
+        {
+          level: 1,
+          text: 'Read the label beside the first bin.',
+          unlock: { kind: 'all', of: [] },
+        },
+        {
+          level: 2,
+          text: 'Match the second sample to its legend entry.',
+          unlock: { kind: 'all', of: [] },
+        },
+      ],
+      autoOfferAfter: 1,
+    };
+    const bundle: ContentBundle = {
+      ...authoredBundle,
+      hints: catalogueOf([ladder]),
+    };
     const { game, storage } = authoredGame({
+      bundle,
       state: authoredState({
-        roomId: 'room-switch-floor',
-        counters: { 'failed-attempts:quiz-switchyard': 0 },
-        quiz: activeQuiz('quiz-switchyard'),
+        roomId: 'room-relay-hall',
+        counters: { 'failed-attempts:quiz-relay-types': 0 },
+        quiz: activeQuiz('quiz-relay-types'),
         progress: [switchyardProgress()],
       }),
     });
@@ -104,35 +130,35 @@ describe('hint revision contracts', () => {
     const firstWrong = game.submit('answer 2');
     expect(firstWrong).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-switchyard',
+      hintId: 'hint-quiz-retry',
       level: 1,
-      text: hintLevelText('hint-switchyard', 1),
+      text: ladder.levels[0]?.text,
     });
 
     const quietTurn = game.submit('look');
     expect(quietTurn.some((event) => event.type === 'hint-shown')).toBe(false);
     expect(
-      readSave(game, storage).dto.state.hints['hint-switchyard']?.levelsShown,
+      readSave(game, storage).dto.state.hints['hint-quiz-retry']?.levelsShown,
     ).toEqual([1]);
 
     const secondWrong = game.submit('answer 2');
     expect(secondWrong).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-switchyard',
+      hintId: 'hint-quiz-retry',
       level: 2,
-      text: hintLevelText('hint-switchyard', 2),
+      text: ladder.levels[1]?.text,
     });
     expect(
-      readSave(game, storage).dto.state.hints['hint-switchyard']?.levelsShown,
+      readSave(game, storage).dto.state.hints['hint-quiz-retry']?.levelsShown,
     ).toEqual([1, 2]);
   });
 
   it('E-HINT-05: the stuck-turn counter delivers once on the crossing turn only', () => {
     const { game, storage } = authoredGame({
       state: authoredState({
-        roomId: 'room-binary-hall',
-        counters: { 'turns-since:puzzle-sort-the-data-types': 1 },
-        puzzles: { 'puzzle-sort-the-data-types': { phase: 'active' } },
+        roomId: 'room-relay-hall',
+        counters: { 'turns-since:puzzle-bin-the-values': 3 },
+        puzzles: { 'puzzle-bin-the-values': { phase: 'active' } },
         progress: [switchyardProgress()],
       }),
     });
@@ -143,14 +169,14 @@ describe('hint revision contracts', () => {
     const crossing = game.submit('look');
     expect(crossing).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-data-types',
+      hintId: 'hint-bin-values',
       level: 1,
-      text: hintLevelText('hint-data-types', 1),
+      text: firstHintText('hint-bin-values'),
     });
     const quietTurn = game.submit('look');
     expect(quietTurn.some((event) => event.type === 'hint-shown')).toBe(false);
     expect(
-      readSave(game, storage).dto.state.hints['hint-data-types']?.levelsShown,
+      readSave(game, storage).dto.state.hints['hint-bin-values']?.levelsShown,
     ).toEqual([1]);
   });
 

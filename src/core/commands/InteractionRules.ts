@@ -432,10 +432,33 @@ function authoredUseEffects(
   return effects;
 }
 
+// Card-authored targeted uses are read from the used item itself, so the item
+// match is inherent and no content identifier is embedded here. A matching row
+// with an unmet prerequisite contributes nothing, not even a partial effect.
+function targetedUseEffects(
+  command: Extract<TurnContext['command'], { kind: 'use' }>,
+  context: TurnContext,
+): readonly Effect[] | undefined {
+  if (command.targetId === undefined) return undefined;
+  const item = context.bundle.items.getById(command.itemId);
+  const row = item?.targetedUses?.find(
+    (entry) =>
+      entry.roomId === context.state.player.position.roomId &&
+      entry.targetId === command.targetId,
+  );
+  if (row === undefined) return undefined;
+  const allFlagsSet = (row.requires ?? []).every(
+    (flag) => context.state.flags[flag] === true,
+  );
+  return allFlagsSet ? row.effects : [];
+}
+
 export function useInteraction(
   command: Extract<TurnContext['command'], { kind: 'use' }>,
   context: TurnContext,
 ): readonly Effect[] | undefined {
+  const targeted = targetedUseEffects(command, context);
+  if (targeted !== undefined) return targeted;
   const authored =
     command.targetId === undefined
       ? AUTHORED_USES.find(

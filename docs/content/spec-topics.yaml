@@ -8,8 +8,8 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Awareness depth only — a transistor is a tiny switch, early transistors replaced vacuum tubes, and transistors are packed onto chips (teaching in the accepted `rooms.md` room description and `topic-foreman-switches`; retrieval in `quiz-switchyard`, `q-dr-01`–`q-dr-03`). No transistor physics, thresholds or truth tables. `maxScore 0` so it is not double-scored against the parked `hardware-ethics-and-history` topic. Prologue quiz scores 0 with no life loss (user-approved).
-    roomIds: [room-switch-floor]
+      Teaching — the relay engineer's switch lesson in `room-switch-gallery` and the stamped housing line in `room-relay-hall` keep the prologue at awareness depth. Retrieval — `quiz-relay-prologue` (`q-relay-pro-1` and `q-relay-pro-2`), unscored with no life loss, returning to the gallery. No transistor physics, thresholds or truth tables. `maxScore 0` so it is not double-scored against the parked `hardware-ethics-and-history` topic.
+    roomIds: [room-switch-gallery]
     maxScore: 0
 
   - id: data-types
@@ -19,8 +19,8 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — five labelled bins using the spec's own examples plus one unlabelled decimal sample matched to `real` (`rooms.md` fixtureNotes); foreman's five-type beat with formal terms and glosses (`npcs.md` `topic-foreman-lift`). Retrieval — `quiz-data-types` (`q-dr-04`–`q-dr-07`). Application — `puzzle-sort-the-data-types` (PUT the decimal sample on the `real` bin sets `types-sorted`). The sixth item is a sample bearing a decimal value, never a sixth type or bin.
-    roomIds: [room-binary-hall]
+      Teaching — five labelled bins in `room-relay-hall` with `item-type-legend` and the bin warden's lesson at `topic-warden-types-lesson`. Retrieval — `quiz-relay-types` (`q-relay-typ-1` to `q-relay-typ-4`). Application — `puzzle-bin-the-values` after the legend sort sets `type-sorted` and the Boolean quest link sets `boolean-bit-linked`. Each kind is paired with its spec example.
+    roomIds: [room-relay-hall]
     maxScore: 2
 
   - id: number-conversion
@@ -30,8 +30,8 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — carry rule "1 + 1 = 0, carry 1", shift gutter (qualitative effect only), gauge tab "denary 37 — what binary pattern?" (`rooms.md`); clerk topics (`npcs.md`). Retrieval — `quiz-number-systems` (`q-dr-08`–`q-dr-11`), including 37 → `100101` and `10100101` → `A5`. Application — `puzzle-set-the-switches` (convert 37 to `100101`), `puzzle-add-with-carries`, `puzzle-shift-the-row`, `puzzle-read-nibbles`, `puzzle-check-the-overflow-register`. No worked shift or overflow number is asserted anywhere (spec-check flag). Base 2 used in the prose chain only.
-    roomIds: [room-binary-hall, room-hex-deck]
+      Teaching — the carry lamp and tally rod in `room-counting-deck` with the surveyor's conversion lesson at `topic-surveyor-conversion-lesson`. Retrieval — `quiz-relay-conversion` (`q-relay-con-1` to `q-relay-con-4`). Application — `puzzle-tally-the-carries` after the carry action sets `counting-done` and the integer quest link sets `integer-binary-linked`. Shift, overflow and underflow stay qualitative with no invented result.
+    roomIds: [room-counting-deck]
     maxScore: 6
 
   - id: character-representation
@@ -41,8 +41,8 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — character case with single-mark tiles, ASCII stamp case lid, spare `ŵ` tile labelled only "a different character" (`rooms.md`); typesetter topics (`npcs.md`). Retrieval — `quiz-character-representation` (`q-dr-12`–`q-dr-15`), character-vs-string and standardised-set items. Application — `puzzle-match-characters` (sets `characters-matched`) and `puzzle-make-room-for-the-welsh-letter` (sets `unicode-tile-cut`). No claim about which characters ASCII or Unicode covers is asserted; `ŵ` is a subtle Welsh reference, never a lesson or punchline (spec-check flag).
-    roomIds: [room-character-tiles]
+      Teaching — the glyph tile and registrar at `room-mark-racks` with `topic-registrar-characters-lesson`. Retrieval — `quiz-relay-characters` (`q-relay-cha-1` to `q-relay-cha-4`), including the character data type question backed by spec line 587. Application — `puzzle-verify-the-glyphs` after verification and the character quest link, then the `puzzle-file-the-marks` sign off writing `marks-done`. No character set membership and no `ŵ` key is fixed.
+    roomIds: [room-mark-racks]
     maxScore: 3
 
   - id: graphics-representation
@@ -52,8 +52,8 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — pixel mosaic, vector-versus-raster drafting corner, ruler and bit-depth/colour-depth label in bits per channel (`rooms.md`); critic topics (`npcs.md`). Retrieval — `quiz-graphics-representation` (`q-dr-16`–`q-dr-19`). Application — `puzzle-build-mosaic`, `puzzle-weigh-the-pixels`, `puzzle-scale-the-badge`. Bits-per-channel convention stated explicitly; no older bits-per-pixel material (spec-check flag).
-    roomIds: [room-picture-mosaic]
+      Teaching — the mosaic frame and framer at `room-mark-racks` with `topic-framer-graphics-lesson`, covering resolution, bit depth and colour depth in bits per channel. Retrieval — `quiz-relay-graphics` (`q-relay-gra-1` to `q-relay-gra-4`). Application — `puzzle-frame-the-mosaic` after framing and the pixel quest link. No bits-per-pixel figure appears.
+    roomIds: [room-mark-racks]
     maxScore: 4
 
   - id: sound-representation
@@ -63,8 +63,8 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — bit-rate desk with samples-per-second and bits-per-sample dials plus a blank dial, and the sample definition card (`rooms.md`); choirmaster topics (`npcs.md`). Retrieval — `quiz-sound-representation` (`q-dr-20`–`q-dr-23`). Application — `puzzle-tune-sampling` and `puzzle-count-the-bit-rate` (bit rate = sample rate × bit depth). Spec sound terms only; no Nyquist, aliasing or codec internals.
-    roomIds: [room-sound-choir]
+      Teaching — the sound bench and sampler at `room-signal-vault` with `topic-sampler-sound-lesson`, covering the sample definition, sample rate and bit depth. Retrieval — `quiz-relay-sound` (`q-relay-sou-1` to `q-relay-sou-4`). Application — `puzzle-sample-the-wave` after sampling and the depth quest link, then the `puzzle-sign-the-signals` sign off writing `signals-done`. No Nyquist, aliasing or codec internals appear.
+    roomIds: [room-signal-vault]
     maxScore: 3
 
   - id: data-storage-units
@@ -74,8 +74,8 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — eight-rung unit ladder marked ×1024 from byte upward and a brass plate stating 1 KB = 1,024 bytes (`rooms.md`); keeper topics (`npcs.md`). Retrieval — `quiz-storage-units` (`q-dr-24`–`q-dr-27`). Application — `puzzle-stack-the-bytes` and `puzzle-label-the-capacity`. Base-2 prose chain only; the inconsistent "Equivalent" column is not used (spec-check flag).
-    roomIds: [room-storage-stacks]
+      Teaching — the capacity ladder and auditor at `room-signal-vault` with `topic-auditor-capacity-lesson`, using the base 2 prose chain with 1 KB as 1,024 bytes. Retrieval — `quiz-relay-capacity` (`q-relay-cap-1` to `q-relay-cap-4`). Application — `puzzle-climb-the-ladder` after sealing and the storage quest link. No 1000 based figure and no decimal prefix chain appears.
+    roomIds: [room-signal-vault]
     maxScore: 3
 
   - id: data-compression
@@ -85,8 +85,8 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — two sample trays, lossless/lossy lever and glass ratio window (`rooms.md`); press operator topics (`npcs.md`). Retrieval — `quiz-data-compression` (`q-dr-28`–`q-dr-32`), ratio 10:2 and 2,000 KB → 400 KB. Application — `puzzle-pack-the-archive` and `puzzle-choose-the-compression`. Spec compression examples only; no codec internals.
-    roomIds: [room-compression-press]
+      Teaching — the bale press and packer at `room-archive-loft` with `topic-packer-compression-lesson`, separating lossless from lossy and stating the ratio as original size divided by compressed size. Retrieval — `quiz-relay-compression` (`q-relay-com-1` to `q-relay-com-5`). Application — `puzzle-bale-the-archive` after baling and the ratio quest link. No codec internals appear.
+    roomIds: [room-archive-loft]
     maxScore: 3
 
   - id: algorithms-and-pseudocode

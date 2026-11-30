@@ -77,7 +77,15 @@ describe('authored win transition', () => {
     expect(createSession(restored, authoredBundle).observe([])).toEqual([]);
   });
 
-  it('W7R-QUIZ-01: E2E-4 follows walkthrough §8 steps 1–30, including teaching beats, two zone-one hazard lives, fourteen quiz handoffs, ten completed topics and one game-won', () => {
+  // Rewritten after the Relay Tower regeneration. The retired trace took a
+  // first-entry overheat and a carry overflow, and used Switchyard NPCs, rooms,
+  // items and flags. The accepted §2 trace carries the clock key into the
+  // gallery, the carry token into the deck and the capacity rule into the vault
+  // before entering, so steps 1–18 lose no life. The comparison card and slip
+  // start in the vault in the accepted cards, so the two link uses are made on
+  // a return visit to the mark racks. The Zone A continuation and every final
+  // assertion are unchanged.
+  it('W7R-QUIZ-01: E2E-4 follows walkthrough §8 steps 1–30, including teaching beats, one scripted hazard life, fourteen quiz handoffs, ten completed topics and one game-won', () => {
     const run = new AuthoredRun();
     // Fixture precondition only: the mandatory Assistance Ward checkpoint is
     // already complete, so the hub's teaching-port gates are open before this
@@ -100,8 +108,8 @@ describe('authored win transition', () => {
       ),
     );
 
-    // Opening beats A–C (walkthrough §2): the verdict, the scoped AI topics
-    // and the hub's two live ports before the Switchyard is entered.
+    // Opening beats A–C (walkthrough §2): the verdict and the two scoped AI
+    // topics, then east to the hub and the escape beat before the tower.
     run.submit('ask ai about verdict');
     run.submit('ask ai about why here');
     run.submit('ask ai about failure');
@@ -109,101 +117,165 @@ describe('authored win transition', () => {
     run.expectRoom('the east route', 'room-network-hub');
     run.submit('ask ai about escape');
 
-    // Beat E: the first switch-floor entry overheats and ejects to the hall.
-    run.expectHazard('east', 'hazard-switch-overheat');
-    run.expectRoom('the overheat ejection', 'room-binary-hall');
-
-    // Steps 1–5: read the bins, prove the six closed gates, then set the
-    // switches and pass the foreman's two handoffs.
-    run.attemptGates();
-    run.submit('down');
-    run.expectRoom('the safe switch-floor re-entry', 'room-switch-floor');
-    run.step('take switch gauge');
-    run.step('use switch gauge on belt', 'switch-cooled', 'switches-set');
-    run.startQuiz('ask foreman about switches', 'quiz-switchyard');
-    run.startQuiz('ask foreman about lift', 'quiz-data-types', 'stacks-sealed');
-    run.submit('up');
-    run.expectRoom('step 4', 'room-binary-hall');
-    run.step('take decimal sample');
-    run.step('put decimal sample on real bin', 'types-sorted');
-
-    // Step 6: the first hex-deck entry overflows and ejects to the hall.
-    run.expectHazard('north', 'hazard-carry-overflow');
-    run.expectRoom('the overflow ejection', 'room-binary-hall');
-    run.submit('north');
-    run.expectRoom('the safe hex-deck re-entry', 'room-hex-deck');
-    run.step('take nibble card');
-
-    // Step 7: nibble counterplay, the clerk's teaching ladder, then the audit.
-    run.step('use nibble card on carry lamp', 'carry-cleared');
-    run.step('use nibble card on nibble groups', 'hex-read');
-    run.submit('ask clerk about bases');
-    run.step('ask clerk about carries', 'clerk-carry-heard');
-    run.submit('ask clerk about the back'); // topic-clerk-bases-known
-    run.step('use carry token on rightmost column', 'carries-added');
-    run.step('use shift lever on row', 'row-shifted');
-    run.step('show foreman switch gauge', 'overflow-checked');
-    run.startQuiz('ask clerk about shifts', 'quiz-number-systems');
-
-    // Steps 8–9: the character case, tiles verified before the stamp, and
-    // the typesetter's ascii → unicode ladder.
-    run.submit('south');
+    // Step 1: the hub's east teaching port opens into the relay dock. The
+    // winding key is the pre-entry countermeasure for the gallery heat.
     run.submit('east');
-    run.expectRoom('step 8', 'room-character-tiles');
-    run.step('take ascii stamp');
-    run.step('examine tiles', 'tiles-verified');
-    run.step('use ascii stamp on tiles', 'characters-matched');
-    run.submit('ask typesetter about ascii');
-    run.startQuiz(
-      'ask typesetter about unicode',
-      'quiz-character-representation',
+    run.expectRoom('step 1', 'room-relay-dock');
+    run.step('take clock key');
+
+    // Step 2: carrying the key prevents the overheat. The engineer's rehearsal
+    // is an unscored pass that completes switch-to-bit.
+    run.submit('up');
+    run.expectRoom('step 2', 'room-switch-gallery');
+    run.attemptGates(['master-set']);
+    run.startQuiz('ask engineer about switch-to-bit', 'quiz-relay-prologue');
+    run.submit('ask engineer about lever');
+
+    // Step 3: the targeted key use writes both gallery flags in one turn.
+    run.step(
+      'use clock key on operating lever',
+      'master-set',
+      'gallery-cooled',
     );
 
-    // Steps 10–11: mosaic, leaf actions, and the critic's depth ladder.
-    run.submit('west');
-    run.submit('south');
-    run.expectRoom('step 10', 'room-picture-mosaic');
-    run.step('take pixel lens');
-    run.step('use pixel lens on mosaic', 'picture-built');
-    run.step('use pixel lens on nibble card', 'pixels-weighed');
-    run.step('show foreman pixel lens', 'badge-scaled');
-    run.submit('ask critic about vectors');
-    run.step('ask critic about depth', 'critic-depth-heard');
-    run.startQuiz('ask critic about storage', 'quiz-graphics-representation');
-
-    // Steps 12–13: sample first; the audio quiz waits for step 15's SHOW.
-    run.submit('north');
+    // Steps 4–5: the hall's teaching and bins, then the C1 Boolean link and
+    // the types puzzle back in the gallery.
     run.submit('up');
-    run.expectRoom('step 12', 'room-sound-choir');
-    run.step('take sample fork');
-    run.step('use sample fork on bit-rate desk', 'sound-sampled');
-    run.submit('ask choirmaster about samples');
-    run.step('ask choirmaster about depth', 'conductor-depth-heard');
-
-    // Steps 14–15: stacks sorted, fork SHOW, audio quiz, capacity SHOW and
-    // the keeper's unit ladder before the capacity quiz.
+    run.expectRoom('step 4', 'room-relay-hall');
+    run.attemptGates(['counting-done', 'marks-done', 'signals-done']);
+    run.step('take type legend');
+    run.step('take carry token');
+    run.step('take boolean type tag');
+    run.submit('ask predecessor about duck');
+    run.startQuiz('ask bin warden about data-types', 'quiz-relay-types');
+    run.step('use type legend on type bins', 'type-sorted');
     run.submit('down');
+    run.expectRoom('step 5 gallery', 'room-switch-gallery');
+    run.step(
+      'use boolean type tag on training bit switch',
+      'boolean-bit-linked',
+    );
+    run.expectFlag('type-sorted', 'step 5 bins');
+    run.submit('up');
+    run.expectRoom('step 5 hall return', 'room-relay-hall');
+
+    // Step 6: the carry token prevents the deck surge; the integer tag and
+    // token uses clear the carries puzzle.
+    run.submit('north');
+    run.expectRoom('step 6', 'room-counting-deck');
+    run.startQuiz(
+      'ask surveyor about number-conversion',
+      'quiz-relay-conversion',
+    );
+    run.step('take integer type tag');
+    run.step('use carry token on carry lamp', 'counting-done');
+    run.expectFlag('counting-done', 'step 6 lamp');
+
+    // Steps 7–8: the integer tag links to the hall's type bins (the accepted
+    // card's target), then the mark racks teach characters and graphics and
+    // the verified tile is framed.
+    run.submit('south');
+    run.expectRoom('step 7 hall', 'room-relay-hall');
+    run.step('use integer type tag on type bins', 'integer-binary-linked');
+    run.expectFlag('integer-binary-linked', 'step 7 integer link');
+    run.submit('east');
+    run.expectRoom('step 7', 'room-mark-racks');
+    run.step('take stamp pad');
+    run.step('take glyph tile');
+    run.step('take character code slip');
+    run.step('take colour code chip');
+    run.step('take capacity rule');
+    run.startQuiz(
+      'ask character registrar about character-representation',
+      'quiz-relay-characters',
+    );
+    run.startQuiz(
+      'ask framer about graphics-representation',
+      'quiz-relay-graphics',
+    );
+    run.step('use stamp pad on glyph tile', 'glyphs-verified');
+    run.step('use glyph tile on mosaic frame', 'mosaic-framed');
+    run.submit('west');
+    run.expectRoom('step 8 hall', 'room-relay-hall');
+    run.submit('north');
+    run.expectRoom('step 8 deck', 'room-counting-deck');
+    run.step('use character code slip on tally rod', 'character-code-binary');
+    run.step('use colour code chip on tally rod', 'pixel-colour-binary');
+
+    // Step 9: filing both result sheets writes marks-done and opens the
+    // hall's south arch.
+    run.submit('south');
+    run.expectRoom('step 9', 'room-relay-hall');
+    run.expectFlag('marks-done', 'step 9');
+
+    // Steps 10–11: the capacity rule prevents bit rot; the vault teaches
+    // sound and capacity. The comparison card and slip start in the vault and
+    // target the racks, so their two link uses are made on the return visit.
+    run.submit('south');
+    run.expectRoom('step 10', 'room-signal-vault');
+    run.step('take tone wedge');
+    run.step('take depth comparison card');
+    run.step('take capacity comparison slip');
+    run.startQuiz('ask sampler about sound-representation', 'quiz-relay-sound');
+    run.startQuiz(
+      'ask auditor about data-storage-units',
+      'quiz-relay-capacity',
+    );
+    run.step('use tone wedge on sound bench', 'wave-sampled');
+    run.step('use capacity rule on capacity ladder', 'capacity-sealed');
+    run.submit('north');
+    run.expectRoom('step 11 hall', 'room-relay-hall');
+    run.submit('east');
+    run.expectRoom('step 11 racks', 'room-mark-racks');
+    run.step(
+      'use depth comparison card on glyph tile',
+      'bit-depth-sound-image',
+    );
+    run.step(
+      'use capacity comparison slip on mosaic frame',
+      'storage-units-image',
+    );
+
+    // Step 12: with both vault siblings complete, the sign off writes
+    // signals-done and opens the hall's in arch.
+    run.submit('west');
+    run.expectRoom('step 12 hall', 'room-relay-hall');
+    run.submit('south');
+    run.expectRoom('step 12 vault', 'room-signal-vault');
+    run.expectFlag('signals-done', 'step 12');
+
+    // Steps 13–15: the loft teaches compression and the cord opens the west
+    // port; the ratio link is made back in the vault before the bale puzzle.
+    run.submit('north');
+    run.expectRoom('step 13 hall', 'room-relay-hall');
     run.submit('in');
-    run.expectRoom('step 14', 'room-storage-stacks');
-    run.step('use sample fork on unit ladder', 'stacks-sorted');
-    run.step('show foreman sample fork', 'bit-rate-counted');
-    run.startQuiz('ask choirmaster about storage', 'quiz-sound-representation');
-    run.step('show foreman nibble card', 'capacity-labelled');
-    run.submit('ask keeper about units');
-    run.startQuiz('ask keeper about capacity', 'quiz-storage-units');
-
-    // Steps 16–18: lossy teaching before the die uses, then the ratio quiz.
+    run.expectRoom('step 13', 'room-archive-loft');
+    run.attemptGates(['archive-packed']);
+    run.step('take bale cord');
+    run.step('take ratio measure');
+    run.startQuiz(
+      'ask packer about data-compression',
+      'quiz-relay-compression',
+    );
+    run.step('use bale cord on bale press', 'archive-packed');
     run.submit('out');
-    run.submit('out');
-    run.expectRoom('step 16', 'room-compression-press');
-    run.step('take compression die');
-    run.submit('ask operator about lossy');
-    run.step('use compression die', 'archive-packed');
-    run.step('use compression die on ascii stamp', 'compression-chosen');
-    run.startQuiz('ask operator about ratio', 'quiz-data-compression');
+    run.expectRoom('step 14 hall', 'room-relay-hall');
+    run.submit('south');
+    run.expectRoom('step 14 vault', 'room-signal-vault');
+    run.step('use ratio measure on capacity ladder', 'ratio-size-units');
+    run.submit('north');
+    run.expectRoom('step 14 hall return', 'room-relay-hall');
+    run.submit('in');
+    run.expectRoom('step 15 loft', 'room-archive-loft');
+    run.expectFlag('archive-packed', 'step 15');
 
-    // The zone-one milestone at step 18: two lives lost, eight topics and
-    // eight quizzes complete, and no end event yet.
+    // Step 16: the gated west port returns to the hub with every Relay Tower
+    // topic complete and no life spent.
+    run.submit('west');
+    run.expectRoom('step 16', 'room-network-hub');
+
+    // Steps 17–18: eight Relay Tower topics and eight quizzes complete, all
+    // lives intact, no hazards fired and no end event yet.
     // The eight canonical Zone A topics from walkthrough §1, not a slice of
     // the quiz catalogue: the non-assessed ward orientation quiz now precedes
     // them in declaration order.
@@ -224,23 +296,19 @@ describe('authored win transition', () => {
     );
     expect(completedAt18).toEqual(zoneOneTopics);
     expect(run.passedQuizzes.size).toBe(8);
-    run.expectLives('step 18', 1);
-    expect(run.game.getViewData().lives).toBe(1);
+    run.expectLives('step 18', 3);
+    expect(run.game.getViewData().lives).toBe(3);
     expect(
       run.events
         .filter((event) => event.type === 'hazard-triggered')
         .map((event) =>
           event.type === 'hazard-triggered' ? event.hazardId : '',
         ),
-    ).toEqual(['hazard-switch-overheat', 'hazard-carry-overflow']);
+    ).toEqual([]);
     expect(run.events.filter((event) => event.type === 'game-won')).toEqual([]);
 
     // Step 19–20: back through the hall to the hub, then north to the
     // concourse; step 21 enters the mill at its start room.
-    run.submit('in');
-    run.expectRoom('step 19 hall return', 'room-binary-hall');
-    run.submit('west');
-    run.expectRoom('step 19 hub return', 'room-network-hub');
     run.submit('north');
     run.expectRoom('step 20', 'room-1-4-concourse');
     run.expectLives('step 20 area-change reset', 3);
@@ -347,13 +415,9 @@ describe('authored win transition', () => {
       (event) => event.type === 'hazard-triggered',
     );
     expect(new Set(hazards.map((event) => event.hazardId))).toEqual(
-      new Set([
-        'hazard-switch-overheat',
-        'hazard-carry-overflow',
-        'hazard-dye-pad',
-      ]),
+      new Set(['hazard-dye-pad']),
     );
-    expect(hazards).toHaveLength(3);
+    expect(hazards).toHaveLength(1);
     expect(run.game.getViewData().lives).toBe(2);
     expect(run.game.getViewData().status).toBe('won');
     expect(run.passedQuizzes.size).toBe(14);
@@ -367,7 +431,7 @@ describe('authored win transition', () => {
     for (const flag of [...TRACE_FLAGS, ...MILL_FLAGS])
       expect(run.flags.has(flag)).toBe(true);
     const solved = allEvents.filter((event) => event.type === 'puzzle-solved');
-    expect(solved).toHaveLength(23);
+    expect(solved).toHaveLength(authoredBundle.puzzles.all.length - 1);
     expect(new Set(solved.map((event) => event.puzzleId))).toEqual(
       new Set(
         authoredBundle.puzzles.all
@@ -406,7 +470,10 @@ describe('authored win transition', () => {
       (total, entry) => total + entry.earnedScore,
       0,
     );
-    expect(finalScore).toBe(43);
+    // The accepted earned total is 35: seven scored Relay Tower quizzes, nine
+    // Relay Tower puzzles, five two-point and one three-point Zone A quizzes,
+    // and six Zone A puzzles. The retired literal of 43 was the topic cap.
+    expect(finalScore).toBe(35);
     expect(wins).toEqual([{ type: 'game-won', finalScore }]);
 
     const manager = createSaveManager({
@@ -416,7 +483,7 @@ describe('authored win transition', () => {
     });
     const restored = manager.restore(savedDto);
     expect(restored.status).toBe('won');
-    expect(restored.score).toBe(43);
+    expect(restored.score).toBe(35);
     expect(createSession(restored, authoredBundle).observe([])).toEqual([]);
   });
 });

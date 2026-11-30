@@ -60,32 +60,33 @@ interface PassMarkQuizView extends QuizView {
 
 describe('ENG30-PASSMARK-01: quiz view data (application-and-ui.md §7.2)', () => {
   it('ENG30-PASSMARK-01: activeQuiz carries passMark and remainingWrong derived from the authored quiz', () => {
-    // quiz-switchyard is authored with passMark 2 and three questions, so the
-    // two derived numbers are distinct: 2 to pass, 1 wrong answer affordable.
+    // quiz-relay-prologue is authored with passMark 2 across two questions,
+    // so the harmless rehearsal has no affordable wrong answer. The distinct
+    // 4-of-5 case is covered by the compression attempt below.
     const { game } = authoredGame({
       state: authoredState({
-        quiz: activeQuizState('quiz-switchyard'),
+        quiz: activeQuizState('quiz-relay-prologue'),
       }),
     });
-    const question = firstQuestion('quiz-switchyard');
+    const question = firstQuestion('quiz-relay-prologue');
 
     expect(game.getViewData().activeQuiz).toEqual({
-      quizId: 'quiz-switchyard',
+      quizId: 'quiz-relay-prologue',
       prompt: question.prompt,
       options: question.options,
       questionNumber: 1,
-      questionCount: 3,
+      questionCount: 2,
       passMark: 2,
-      remainingWrong: 1,
+      remainingWrong: 0,
     });
   });
 
   it('ENG30-REANCHOR-UNIT-01: attempts, lives, score and flags are ignored while the crafted attempt has no wrong answers left', () => {
-    // quiz-data-compression is authored with passMark 4 across five questions:
+    // quiz-relay-compression is authored with passMark 4 across five questions:
     // 4 to pass and 1 wrong answer affordable at the start of an attempt.
     // The second state has spent that allowance (answers.length - correctCount
     // is 1), so max(0, (5 - 4) - 1) is 0; passMark stays the authored count.
-    const quizId = 'quiz-data-compression';
+    const quizId = 'quiz-relay-compression';
     const question = firstQuestion(quizId);
     const basePlayer = authoredState().player;
     const expectedBase = {
@@ -103,7 +104,12 @@ describe('ENG30-PASSMARK-01: quiz view data (application-and-ui.md §7.2)', () =
           quiz: activeQuizState(quizId),
           flags: {},
           player: { ...basePlayer, lives: 3 },
-          progress: [switchyardProgress({ earnedScore: 0 })],
+          progress: [
+            switchyardProgress({
+              earnedScore: 0,
+              visitedRooms: ['room-relay-hall'],
+            }),
+          ],
           quizAttempts: {},
         }),
         expected: expectedBase,
@@ -114,9 +120,14 @@ describe('ENG30-PASSMARK-01: quiz view data (application-and-ui.md §7.2)', () =
             correctCount: 2,
             answers: [0, 1, 0],
           }),
-          flags: { 'failed-attempts:quiz-data-compression': true },
+          flags: { 'failed-attempts:quiz-relay-compression': true },
           player: { ...basePlayer, lives: 1 },
-          progress: [switchyardProgress({ earnedScore: 99 })],
+          progress: [
+            switchyardProgress({
+              earnedScore: 99,
+              visitedRooms: ['room-relay-hall'],
+            }),
+          ],
           quizAttempts: { [quizId]: 7 },
         }),
         expected: { ...expectedBase, remainingWrong: 0 },

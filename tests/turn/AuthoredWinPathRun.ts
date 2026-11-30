@@ -10,13 +10,15 @@ import {
   changedFlags,
 } from '../fixtures/authored';
 
+// The accepted Relay Tower gate flags from walkthrough §2 steps 3, 6, 9, 12
+// and 15. Each is produced before the arch it opens is used, so a closed-gate
+// check is made in the room that owns that arch.
 export const TRACE_FLAGS: readonly string[] = [
-  'switches-set',
-  'hex-read',
-  'characters-matched',
-  'picture-built',
-  'sound-sampled',
-  'stacks-sorted',
+  'master-set',
+  'counting-done',
+  'marks-done',
+  'signals-done',
+  'archive-packed',
 ];
 
 // Walkthrough §8 steps 21–30: the mill's quiz, puzzle and end-state flags.
@@ -192,7 +194,10 @@ export class AuthoredRun {
     );
   }
 
-  attemptGates(): void {
+  // Each accepted gate lives in a different room, and reaching a later room
+  // needs the earlier gates already open, so the trace checks each subset in
+  // the room where it is still closed.
+  attemptGates(flags: readonly string[] = TRACE_FLAGS): void {
     const gated = authoredBundle.rooms.all.flatMap((room) =>
       room.exits
         .filter((exit) =>
@@ -200,10 +205,10 @@ export class AuthoredRun {
         )
         .map((exit) => ({ roomId: room.id, exit })),
     );
-    const ordered = TRACE_FLAGS.flatMap((flag) =>
+    const ordered = flags.flatMap((flag) =>
       gated.filter((entry) => gateFlag(entry.exit) === flag),
     );
-    expect(ordered).toHaveLength(6);
+    expect(ordered).toHaveLength(flags.length);
     for (const { roomId, exit } of ordered) {
       this.travelTo(roomId);
       const before = this.game.getViewData();

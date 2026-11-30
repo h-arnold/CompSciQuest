@@ -6,6 +6,14 @@
 // spoken phrases are the row's own literals; every topic ID, actor ID, authored
 // response and producer flag below comes from the generated authored bundle.
 // Storage, clock and randomness stay injected through the W7 fixtures.
+//
+// Re-anchored after the Relay Tower regeneration. Each retired Switchyard handoff
+// has been mapped to its accepted teaching beat and quiz ID. The accepted NPC
+// cards carry one teaching beat, one clue, one quest and one catch all per actor,
+// so the retired known-state "AltTopic" decoy has been replaced by the accepted
+// clue topic. The decoy still occupies the same role: a second compatible topic
+// that must not answer when the exact handoff is inactive. No assertion about
+// quiz-started, flags, topic uses or state snapshots has been weakened.
 import { describe, expect, it } from 'vitest';
 import type { GameState } from '../../src/core/GameState';
 import { authoredBundle } from '../fixtures/authored';
@@ -33,56 +41,57 @@ interface HandoffCase {
 
 // IDs verified against src/content/authored/conversation-topics.ts and
 // src/content/authored/quizzes.ts; no card or course fact is invented here.
+// The phrase is the accepted teaching topic's declared askTell object ID.
 const HANDOFFS = [
   {
-    phrase: 'shifts',
-    actorId: 'npc-nibble-clerk',
-    actorAlias: 'clerk',
-    exactTopicId: 'topic-clerk-shifts',
-    decoyTopicId: 'topic-clerk-shifts-known',
-    incompatibleTopicId: 'topic-clerk-carries',
-    exactFlag: 'carries-added',
-    authoredQuizId: 'quiz-number-systems',
+    phrase: 'number-conversion',
+    actorId: 'npc-carry-surveyor',
+    actorAlias: 'surveyor',
+    exactTopicId: 'topic-surveyor-conversion-lesson',
+    decoyTopicId: 'topic-surveyor-lamp-clue',
+    incompatibleTopicId: 'topic-surveyor-quest-c2',
+    exactFlag: 'counting-done',
+    authoredQuizId: 'quiz-relay-conversion',
   },
   {
-    phrase: 'unicode',
-    actorId: 'npc-typesetter',
-    actorAlias: 'typesetter',
-    exactTopicId: 'topic-setter-unicode',
-    decoyTopicId: 'topic-setter-string',
-    incompatibleTopicId: 'topic-setter-ascii',
-    exactFlag: 'unicode-tile-cut',
-    authoredQuizId: 'quiz-character-representation',
+    phrase: 'character-representation',
+    actorId: 'npc-character-registrar',
+    actorAlias: 'character registrar',
+    exactTopicId: 'topic-registrar-characters-lesson',
+    decoyTopicId: 'topic-registrar-glyph-clue',
+    incompatibleTopicId: 'topic-registrar-quest-c3',
+    exactFlag: 'glyphs-verified',
+    authoredQuizId: 'quiz-relay-characters',
   },
   {
-    phrase: 'storage',
-    actorId: 'npc-mosaic-critic',
-    actorAlias: 'critic',
-    exactTopicId: 'topic-critic-storage',
-    decoyTopicId: 'topic-critic-depth',
-    incompatibleTopicId: 'topic-critic-vectors',
-    exactFlag: 'critic-depth-heard',
-    authoredQuizId: 'quiz-graphics-representation',
+    phrase: 'graphics-representation',
+    actorId: 'npc-mosaic-framer',
+    actorAlias: 'framer',
+    exactTopicId: 'topic-framer-graphics-lesson',
+    decoyTopicId: 'topic-framer-frame-clue',
+    incompatibleTopicId: 'topic-framer-quest-c4',
+    exactFlag: 'mosaic-framed',
+    authoredQuizId: 'quiz-relay-graphics',
   },
   {
-    phrase: 'capacity',
-    actorId: 'npc-stack-keeper',
-    actorAlias: 'keeper',
-    exactTopicId: 'topic-keeper-capacity',
-    decoyTopicId: 'topic-keeper-units',
-    incompatibleTopicId: 'topic-keeper-default',
-    exactFlag: 'stacks-sealed',
-    authoredQuizId: 'quiz-storage-units',
+    phrase: 'data-storage-units',
+    actorId: 'npc-capacity-auditor',
+    actorAlias: 'auditor',
+    exactTopicId: 'topic-auditor-capacity-lesson',
+    decoyTopicId: 'topic-auditor-ladder-clue',
+    incompatibleTopicId: 'topic-auditor-quest-c6',
+    exactFlag: 'capacity-sealed',
+    authoredQuizId: 'quiz-relay-capacity',
   },
   {
-    phrase: 'ratio',
-    actorId: 'npc-press-operator',
-    actorAlias: 'operator',
-    exactTopicId: 'topic-operator-ratio',
-    decoyTopicId: 'topic-operator-lossy',
-    incompatibleTopicId: 'topic-operator-default',
+    phrase: 'data-compression',
+    actorId: 'npc-archive-packer',
+    actorAlias: 'packer',
+    exactTopicId: 'topic-packer-compression-lesson',
+    decoyTopicId: 'topic-packer-press-clue',
+    incompatibleTopicId: 'topic-packer-quest-c7',
     exactFlag: 'archive-packed',
-    authoredQuizId: 'quiz-data-compression',
+    authoredQuizId: 'quiz-relay-compression',
   },
 ] as const satisfies readonly HandoffCase[];
 

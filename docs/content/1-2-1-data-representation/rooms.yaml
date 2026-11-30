@@ -2,372 +2,289 @@ kind: area
 areaId: 1-2-1-data-representation
 status: approved
 topicIds:
-  [
-    switch-to-bit,
-    data-types,
-    number-conversion,
-    character-representation,
-    graphics-representation,
-    sound-representation,
-    data-storage-units,
-    data-compression,
-    ai-ethics-and-implications,
-  ]
+  - switch-to-bit
+  - data-types
+  - number-conversion
+  - character-representation
+  - graphics-representation
+  - sound-representation
+  - data-storage-units
+  - data-compression
 
 definition:
   id: area-1-2-1-data-representation
   worldId: world-wjec-gcse-computer-science-2025-spec
-  name: The Switchyard
-  startRoomId: room-binary-hall
+  name: The Relay Tower
+  startRoomId: room-relay-hall
   lives: 3
   authoring:
     pillar: >-
-      P-a, P-b, P-c, P-d; the AI's "compliance" framing, each abstraction as a floor, competence gates, and deadpan machinery
+      P-b leads, with each abstraction a literal storey of relay racks. P-a comes
+      through the compliance tape and the attention audits. P-c comes through
+      gates that are conceptual tasks at the master switch. P-d comes through a
+      lift that rises only after a proof. P-e comes through the notices the
+      residents file and resent.
     notes: >-
-      `startRoomId` is the runtime successor to the old `levelStart: true` authoring note (content-toolchain D4; application-and-ui §3.2). It is declared once, here. Rooms are navigation and setting, so every room declares `score: 0` (P6; topic file §3). Entry effects are empty and therefore omitted (D3).
+      `startRoomId` is declared once, here, as the level start for hazard and quiz
+      returns (D4, application-and-ui §3.2). Every room scores 0 as setting and
+      navigation (P6, topic file §3). Entry effects are empty and omitted (D3).
+      Room `topicIds` are authoring references and the generator drops them.
     worldIdNote: >-
-      `worldId: world-wjec-gcse-computer-science-2025-spec` is the single world for the machine, resolved and declared once by `area-entry-interface` (decision 2026-11-25). This area names it only.
+      The single world for the machine is declared by `area-entry-interface`, the
+      area its `startAreaId` names. This area names the world only and declares no
+      second world (areas.md §2, D3).
 
 rooms:
-  - id: room-entry-interface
-    title: The Interface
-    aliases: [interface, entry, hub]
-    description: >-
-      A narrow interface glows around you, with a single arrow painted east on its rim. Beyond it, a machine clears its throat and reads your attendance record in a flat voice. A strip of text scrolls past. It reads MASTERY OF THE WHOLE OF UNIT 1, OR DELETION. The east arrow stays dark until the Assistance Ward records your calibration mark. Then it lights. The opening behind you still leads back to the hub. An interface plaque is bolted beneath the arrow. The machine has clearly said all this before.
-    topicIds: [ai-ethics-and-implications]
+  - id: room-relay-dock
+    title: The Relay Dock
+    aliases: [relay dock, dock]
+    description: |-
+      A goods lift stands open in a bay of warm dust, and the brass rail into it is polished by years of hands. **Paper tape** threads the wall in a loose loop, its newest strip headed CROESO, a welcome printed for anyone who arrives. Heat haze off the racks and faster clicks. The clicks come from somewhere above, though the shaft is dark until the gallery is satisfied. A **winding key** lies on the bench, its teeth bright and its bow worn smooth. A steel **interface plaque** is bolted under the bay arch with four rusted bolts.
+
+      A notice beside the plaque carries a stamped line in a hand that has written it a thousand times. A taped tag on the key reads SET EVERY SWITCH, THEN TAKE THE UP STAIR. *West* returns to the Network Hub through a door that still smells of older cable. *Up* goes to the switch gallery, where the racks tick, but the lift will not move until a switch has been rehearsed. The paper tape says the tower is strict about proofs. It does not say what happens if you ignore it.
+    topicIds: []
     exits:
-      - {
-          direction: east,
-          to: room-switch-floor,
-          conditions: [{ kind: flag-set, flag: tutorial-complete }],
-          blockedText: The east arrow stays dark. The plaque beneath it names the calibration mark it waits for.,
-        }
-      - { direction: out, to: room-network-hub }
+      - { direction: west, to: room-network-hub }
+      - { direction: up, to: room-switch-gallery }
     score: 0
     authoring:
       interesting: >-
-        The attendance record and the worn, repeated verdict; a machine that already knows who you are.
-      pillar: >-
-        P-a, P-e; the AI's attention metric and its dry, official framing.
+        A goods lift in warm dust, a paper tape that prints a greeting, and a
+        winding key whose tag carries the first gate's stamped line.
+      notes: >-
+        Sight: an open lift, a polished brass rail, looping paper tape, a bench,
+        a bolted steel plaque and a bright toothed key. Sound: relay clicks from
+        above and tape feeding. Smell: warm dust and old cable. Texture: brass,
+        rusted bolts and a worn key bow. Staging: nothing moves until the gallery
+        rehearsal is done. The key waits on the bench and the plaque stays bolted.
+        Motif: the tape, the bench and the lift that needs a proof. Welsh: CROESO
+        on the tape header, glossed in narration as welcome, never a joke target.
+        Navigation only, with empty topicIds as the bible's navigation-only mark.
+      telegraph: Heat haze off the racks and faster clicks.
+      clues:
+        - SET EVERY SWITCH, THEN TAKE THE UP STAIR.
+        - Heat haze off the racks and faster clicks.
 
-  - id: room-switch-floor
-    title: The Switch Floor
-    aliases: [switch floor, foundry, workshop]
-    description: >-
-      Heat haze shimmers off a belt of tiny black switches. The clicks are getting faster. A brass gauge hangs by the belt, its needle at red. The foreman checks the clicks, oil can in hand. Glass vacuum tubes carry a before label. The belt uses transistors instead. Each is a tiny switch. It decides whether a line carries a one or a zero. A sign says modern ones arrive packed onto chips. A stair climbs up. West leads to the Network Hub.
+  - id: room-switch-gallery
+    title: The Switch Gallery
+    aliases: [switch gallery, gallery]
+    description: |-
+      Heat haze off the racks and faster clicks. A brass rail runs the length of the gallery and a **training bit switch** sits by it on a little stand, its lever loose enough to flop either way. Paper tape from the compliance line curls into a bin at your feet, every strip stamped with a tick. ***The engineer*** is crouched at the master switch, one hand on the rail and the other counting under their breath, and does not look up when you arrive. 'Throw the lever once to rehearse. The tick counts even when nothing is scored.' A glazed case holds a before label from the days of vacuum tubes, and a small card explains that each transistor is a tiny switch, which decides whether a line carries a one or a zero. Modern ones arrive packed onto chips, the card says.
+
+      The **operating lever** is the only part of the master switch that moves, and it is warm from the engineer's hand. Above it a shaft climbs to the relay hall, but *up* stays shut until the rehearsal tick has been logged. *Down* returns you to the dock. The paper tape says an unlogged switch is an unattended pupil. The engineer says nothing about that, only that the tower likes a clean tick.
     topicIds: [switch-to-bit]
     exits:
-      - { direction: west, to: room-network-hub }
-      - { direction: up, to: room-binary-hall }
-    scenery:
-      - name: belt
-        aliases: [belt, switch belt]
-        description: >-
-          The belt clicks as its tiny switches settle into place.
-    interactions:
-      - kind: use
-        itemId: item-switch-gauge
-        target: { kind: scenery, name: belt }
-        flags: [switch-cooled, switches-set]
-        text: >-
-          The gauge cools the belt and clicks every switch into place.
+      - { direction: down, to: room-relay-dock }
+      - {
+          direction: up,
+          to: room-relay-hall,
+          conditions: [{ kind: flag-set, flag: master-set }],
+          blockedText: 'The shaft stays dark. The lever has not been rehearsed, and the tower logs nothing that was not ticked.',
+        }
     score: 0
     authoring:
       interesting: >-
-        The retired "before" rack beside the accelerating belt; a switch small enough to miss.
-      pillar: >-
-        P-b, P-d; the switch becomes a physical machine part, delivered straight.
-      telegraph: >-
-        H1 — heat haze off the belt and accelerating clicks, read before `hazard-switch-overheat` can fire.
+        A loose training switch and a crouched engineer counting ticks give the
+        prologue a physical rehearsal before any technical payload.
+      notes: >-
+        Sight: heat haze, a brass rail, a loose switch, curling paper tape, a
+        glass case with a before label and a warm lever. Sound: faster clicks and
+        a counted tick. Smell: hot dust and warm brass. Texture: brass, glass and
+        paper tape. Staging: the engineer crouches and counts, and the lever waits.
+        Motif: the tick, the tape, the bench and the lift that rises after a
+        proof. Awareness depth only for the transistor (1.1.1), with no physics.
+        Welsh: none here, since the area keeps its greeting in the dock and its
+        place aside in the hall.
+      telegraph: Heat haze off the racks and faster clicks.
+      clues:
+        - Throw the lever once to rehearse. The tick counts even when nothing is scored.
+        - SET EVERY SWITCH, THEN TAKE THE UP STAIR.
 
-  - id: room-binary-hall
-    title: The Binary Hall
-    aliases: [binary hall, hall, counting hall]
-    description: >-
-      Five type bins stand in a row. Their labels read "if Valid = True", letter "A", age 15, temperature 36.4 and email "computer.science@wjec.co.uk". A sixth sample has no bin name. It shows 36.4. A painted route diagram shows six arches, one for each way out. Each arch carries a painted name. The names are switches, nibbles, tiles, image, sound and stacks. The foreman ticks the bins. A comic sans cartridge warms and hums. Its notice reads "Unauthorised font use is a compliance infringement". Down leads to the switch floor.
-    topicIds: [data-types, number-conversion]
+  - id: room-relay-hall
+    title: The Relay Hall
+    aliases: [relay hall, hall]
+    description: |-
+      An old stencilled word, Tŵr, tower, still names the lift door on this storey, painted before the compliance notices arrived. Five bins stand open in a row, each with a flaking shelf label, and a paper sleeve near them hums with a warm, comic sans cartridge. A **stamped housing** sits under the lift shaft with a brass plate that reads SET EVERY SWITCH, THEN TAKE THE UP STAIR. A route diagram painted on the floor shows five arches, one for each way out, with the names written beneath them in a careful hand. A notice calls unauthorised font use a breach. ***The predecessor*** is tipping ducks out of a coat pocket onto the bench, rubber, resin, wooden, some in wellies and some on little wheels, and keeps one back for you. 'Ah, there you are. I saved this one. It has never settled on a single pond. Duck, definitely duck.'
+
+      Beside the bins, ***the bin warden*** fusses over the open samples and lifts one from each, then holds a small **type legend** against the shelf labels. 'A switch is a Boolean, a whole number is an integer. Right bin, right sample.' The legend names five kinds, and the bin warden expects each sample matched to its kind. *North* goes to the counting deck, and a strip of tape beside that route reads A stuck lamp drips spare ones into a tray. A **carry token** lies on the bench just under the tape, its face stamped with a small one and an arrow to the next column. *East* stays shut until the carries are counted, *south* until the marks are filed, and *in* until the vault is signed off. A notice beside the lift door reads Flaking labels and a dry smell. The way down returns to the gallery and is always open. The paper tape says every arch is earned.
+    topicIds: [data-types]
     exits:
-      - { direction: down, to: room-switch-floor }
-      - { direction: west, to: room-network-hub }
-      - {
-          direction: north,
-          to: room-hex-deck,
-          conditions: [{ kind: flag-set, flag: switches-set }],
-        }
+      - { direction: down, to: room-switch-gallery }
+      - { direction: north, to: room-counting-deck }
       - {
           direction: east,
-          to: room-character-tiles,
-          conditions: [{ kind: flag-set, flag: hex-read }],
+          to: room-mark-racks,
+          conditions: [{ kind: flag-set, flag: counting-done }],
+          blockedText: 'The east arch stays shut. The carries have not been cleared, and the lamp is still dripping.',
         }
       - {
           direction: south,
-          to: room-picture-mosaic,
-          conditions: [{ kind: flag-set, flag: characters-matched }],
-        }
-      - {
-          direction: up,
-          to: room-sound-choir,
-          conditions: [{ kind: flag-set, flag: picture-built }],
+          to: room-signal-vault,
+          conditions: [{ kind: flag-set, flag: marks-done }],
+          blockedText: The south arch stays shut. Two mark results are still missing from the file.,
         }
       - {
           direction: in,
-          to: room-storage-stacks,
-          conditions: [{ kind: flag-set, flag: sound-sampled }],
+          to: room-archive-loft,
+          conditions: [{ kind: flag-set, flag: signals-done }],
+          blockedText: The lift door stays shut. The vault has not been signed off.,
         }
-      - {
-          direction: out,
-          to: room-compression-press,
-          conditions: [{ kind: flag-set, flag: stacks-sorted }],
-        }
-    scenery:
-      - name: real bin
-        aliases: [real bin, bin]
-        description: >-
-          The real bin is labelled for a number with a decimal point.
-    interactions:
-      - kind: put
-        itemId: item-decimal-sample
-        target: { kind: scenery, name: real bin }
-        flags: [types-sorted]
-        text: >-
-          You place the decimal sample in the real bin.
     score: 0
     authoring:
       interesting: >-
-        The painted diagram that turns navigation into a list of conditions, plus one decimal sample with no bin name.
-      pillar: >-
-        P-b, P-c, P-d; concepts are mechanisms, gates are conceptual, and the cartridge is a bounded joke.
-      telegraph: >-
-        H1 — the comic sans cartridge is warm and humming, as if it would like to be used, beside the compliance notice.
-      clues: |-
-        N6 — two in-world clues per gated exit, both discoverable in this room before the gate opens:
-        - `switches-set` (north): the painted north arch reads "switches"; the route diagram shows the six arch names.
-        - `hex-read` (east): the painted east arch reads "nibbles"; the route diagram shows the six arch names.
-        - `characters-matched` (south): the painted south arch reads "tiles"; the route diagram shows the six arch names.
-        - `picture-built` (up): the painted up arch reads "image"; the route diagram shows the six arch names.
-        - `sound-sampled` (in): the painted in arch reads "sound"; the route diagram shows the six arch names.
-        - `stacks-sorted` (out): the painted out arch reads "stacks"; the route diagram shows the six arch names.
-      fixtureNotes: >-
-        PUTTING the unlabelled decimal sample on the `real` bin sets `types-sorted`; the spec's real example is temperature 36.4, a number with a decimal point.
+        Five bins, a stamped housing, a painted route diagram and a predecessor
+        tipping ducks from a pocket make the start room both a hub and a joke.
+      notes: >-
+        Sight: a stencilled lift door, five flaking bin labels, a brass housing,
+        a floor diagram with five arches, a humming paper sleeve and a bench of
+        ducks. Sound: the hum and the bin warden's fussing. Smell: warm dust and ink.
+        Texture: flaking paper, brass and rubber ducks. Staging: the predecessor
+        keeps one duck back. The bin warden holds the legend to the labels, and the
+        cartridge hums beside the notice. Motif: the bench, the tape and the
+        tower's stamped instructions. Welsh: Tŵr on the lift door, glossed as
+        tower, an unobtrusive place aside and never a joke target. Tone: comic
+        whimsical with one dry bureaucratic notice.
+      telegraph: A notice calls unauthorised font use a breach.
+      clues:
+        - A switch is a Boolean, a whole number is an integer. Right bin, right sample.
+        - The legend names five kinds. Match each sample to its kind.
+        - SET EVERY SWITCH, THEN TAKE THE UP STAIR.
+        - Marks run in threes. A carried one joins the next column.
+        - Clear the lamp first. It keeps dripping spare ones until you do.
+        - Two empty slots wait for two results.
+        - Put both results in the two slots. The south arch opens on its own. There is no signing to do.
+        - Two empty columns wait for two signatures.
+        - Write both results in the two columns. The lift door opens on its own. There is no signing to do.
 
-  - id: room-hex-deck
-    title: The Hex Deck
-    aliases: [hex deck, deck, hexadecimal]
-    description: >-
-      A carry track reads "1 + 1 = 0, carry 1". A token waits at the rightmost column. Arrow notches and a lever line the shift gutter. Its rule card gives the rule. A left shift multiplies by a multiple of 2. A right shift divides by a multiple of 2. A bit past the end is overflow. A stuck carry lamp drips 1s into an OVERFLOW tray. The nibble card lies open. The clerk tidies the groups of four. South returns to the hall.
+  - id: room-counting-deck
+    title: The Counting Deck
+    aliases: [counting deck, deck]
+    description: |-
+      A stuck lamp drips spare ones into a tray. A **carry lamp** hangs above a catch tray and keeps dropping little spare ones into it, one after another, each with a small tick. Paper tape from the compliance line is pinned to the rail, and a strip has been folded into a makeshift shim under the lamp. ***The surveyor*** is crouched by a **tally rod**, marking groups in threes on its face and saying 'Easy. It is just a carry' each time a spare one lands. 'Clear the lamp first. It keeps dripping spare ones until you do.' The catch tray holds nothing but damp rings. The spare ones go missing as they land, and an integer type tag is clipped to the surveyor's sleeve. Marks run in threes. A carried one joins the next column. The surveyor wants the carry proved, not guessed.
+
+      A bench under the rail holds the surveyor's worked sheets. One shows denary 37 becoming binary 100101, worked by dividing by two and reversing the remainders. Another shows denary 213 becoming hexadecimal D5. A third groups the binary pattern 10100101 into fours and reads A5. The surveyor speaks of arithmetic shifts, overflow and underflow but gives no numbers for the last two. *South* returns to the hall once the lamp is clear.
     topicIds: [number-conversion]
     exits:
-      - { direction: south, to: room-binary-hall }
-    scenery:
-      - name: carry lamp
-        aliases: [carry lamp, lamp]
-        description: >-
-          A carry lamp hangs above a scratched overflow tray.
-      - name: carry token
-        aliases: [carry token, token]
-        description: >-
-          A bright carry token waits beside the addition columns.
-      - name: nibble groups
-        aliases: [nibble groups, nibbles, groups]
-        description: >-
-          The card groups its marks into nibbles of four.
-      - name: rightmost column
-        aliases: [rightmost column, column]
-        description: >-
-          The rightmost column is marked for the first carry.
-      - name: shift lever
-        aliases: [shift lever, lever]
-        description: >-
-          The shift lever has notches for moving the marked row.
-      - name: row
-        aliases: [row, marked row]
-        description: >-
-          A row of bits waits beside the shift gutter.
-    interactions:
-      - kind: use
-        itemId: item-hex-nibble-card
-        target: { kind: scenery, name: carry lamp }
-        flags: [carry-cleared]
-        text: >-
-          The card fits the lamp socket and clears its carry warning.
-      - kind: use
-        itemId: item-hex-nibble-card
-        target: { kind: scenery, name: nibble groups }
-        flags: [hex-read]
-        text: >-
-          You read the card in nibbles and mark the groups on the deck.
-      - kind: use
-        item: { kind: scenery, name: carry token }
-        target: { kind: scenery, name: rightmost column }
-        flags: [carries-added]
-        text: >-
-          You place the carry token in the rightmost column.
-      - kind: use
-        item: { kind: scenery, name: shift lever }
-        target: { kind: scenery, name: row }
-        flags: [row-shifted]
-        text: >-
-          You move the lever and shift the marked row.
+      - { direction: south, to: room-relay-hall }
     score: 0
     authoring:
       interesting: >-
-        A dripping lamp whose spilled 1s land in a tray already named OVERFLOW.
-      pillar: >-
-        P-b, P-c; arithmetic is a track with moving parts, and reading it opens the next layer.
-      telegraph: >-
-        H1 — the stuck carry lamp dripping spare 1s into the OVERFLOW tray, read before `hazard-carry-overflow` can fire.
-      fixtureNotes: >-
-        USING the carry token on the rightmost column sets `carries-added`; USING the shift lever on the row in the shift gutter sets `row-shifted`.
+        A lamp dripping spare ones and a surveyor marking threes on a tally rod
+        turn binary addition into a physical, slightly damp chore.
+      notes: >-
+        Sight: a lamp over a catch tray, dripping ones, pinned tape, a marked
+        rod, worked sheets and the empty tray on the bench. Sound: drips and small
+        ticks. Smell: warm dust and hot glass. Texture: damp paper, brass and
+        glossy tape. Staging: the surveyor crouches and marks threes while the
+        lamp keeps dripping, and the tag stays on the sleeve. Motif: the bench, the
+        tick and the paper tape. PCK: spec worked examples only, with no invented
+        shift or overflow result.
+      telegraph: A stuck lamp drips spare ones into a tray.
+      clues:
+        - Marks run in threes. A carried one joins the next column.
+        - Clear the lamp first. It keeps dripping spare ones until you do.
 
-  - id: room-character-tiles
-    title: The Character Tiles
-    aliases: [character tiles, tiles, characters]
-    description: >-
-      A character case lies open, each tile holding a single mark. The typesetter slides a tile into place with a courtly nod. Beside it, the ASCII stamp lists its characters in a neat row. A spare drawer holds a tile bearing ŵ, labelled "a different character". One tile has lost the corner of its glyph. Grey dust coats the stamp. The door west leads back to the hall.
-    topicIds: [character-representation]
+  - id: room-mark-racks
+    title: The Mark Racks
+    aliases: [mark racks, racks]
+    description: |-
+      A glyph corner missing and grey dust. The racks here hold shallow trays, and a **glyph tile** sits in each one. A **mosaic frame** leans against the wall with two empty slots cut into its backing. At the type rack side, ***the character registrar*** sits lining tiles up with a neat little ruler, while ***the framer*** kneels at the frame side, apologising to it under their breath and wiping its glass with a sleeve. A **stamp pad** and a **mark file** lie between them. 'Lovely. Another mark to file. Every mark gets a number,' says the character registrar, then, softer, 'Verify a tile before you lift a tool. The dust gets into everything.' A spare tile bearing ŵ lies in the tray with no set name written on it, and an ASCII sheet is pinned flat beside it.
+
+      'The frame has two empty slots and refuses a chipped glyph,' says the framer. 'A vector outline scales. A raster grid holds its pixels.' A character code slip and a colour code chip wait on the rack ledge, each with a destination written on its back. A note under the tray reads A glyph corner missing and grey dust. The mark file lies open between the two residents, and the framer adds, 'Put both results in the two slots. The south arch opens on its own. There is no signing to do.' A capacity rule leans against the rack end beside the way out toward the hall and the vault, its brass notches marked in steps of 1024. *West* returns to the hall.
+    topicIds: [character-representation, graphics-representation]
     exits:
-      - { direction: west, to: room-binary-hall }
-    scenery:
-      - name: tiles
-        aliases: [tiles, character tiles, character case]
-        description: >-
-          The character case holds ordered rows of marked tiles.
-    interactions:
-      - kind: examine
-        target: { kind: scenery, name: tiles }
-        flags: [tiles-verified]
-        text: >-
-          You check the marked tiles and verify their order.
-      - kind: use
-        itemId: item-ascii-stamp
-        target: { kind: scenery, name: tiles }
-        flags: [characters-matched]
-        text: >-
-          The stamp matches each character to its place in the case.
+      - { direction: west, to: room-relay-hall }
     score: 0
     authoring:
       interesting: >-
-        A spare tile kept carefully in its own drawer, beside a stamp that has seen better days.
-      pillar: >-
-        P-b, P-c; a character set is a physical case of marks, and matching them opens the gallery.
-      telegraph: >-
-        H1 — a tile missing the corner of its glyph and grey dust on the stamp, read before `hazard-glyph-corruption` can fire.
+        Two residents on opposite sides of one storey, a chipped glyph and a
+        frame that refuses it make character and image storage a single scene.
+      notes: >-
+        Sight: shallow trays of tiles, a leaning frame with two slots, a ruler,
+        a stamp pad, an open mark file, an ASCII sheet and a spare tile bearing ŵ
+        with no set name. Sound: paper, a sleeve on glass and two distinct
+        voices. Smell: grey dust and warm paper. Texture: chipped tile, glass and
+        flaking labels. Staging: the character registrar lines tiles up, and the framer kneels
+        and apologises. The two work opposite sides of one rack. Motif: the
+        bench, the tape and the two-slot form. Welsh: ŵ as a spare tile, never a
+        lesson or a joke, with no claim about which character set covers it.
+        PCK: colour depth is bits per channel. No set membership asserted.
+      telegraph: A glyph corner missing and grey dust.
+      clues:
+        - A glyph corner missing and grey dust.
+        - Verify a tile before you lift a tool. The dust gets into everything.
+        - The frame has two empty slots and refuses a chipped glyph.
+        - A vector outline scales. A raster grid holds its pixels.
+        - Two empty slots wait for two results.
+        - Put both results in the two slots. The south arch opens on its own. There is no signing to do.
 
-  - id: room-picture-mosaic
-    title: The Picture Mosaic
-    aliases: [picture mosaic, mosaic, gallery]
-    description: >-
-      A pixel mosaic covers one wall, each square a stored colour value. A vector sheet in the drafting corner shows curves scaling cleanly. A pixel grid squares off nearby, and a mosaic ruler marks width and height. A label gives two definitions. Bit depth is the number of bits used for the colour of each pixel. Colour depth is measured in bits per channel, or bpc. The critic lifts the lens and checks the missing squares, where resolution runs out. North returns to the hall.
-    topicIds: [graphics-representation]
+  - id: room-signal-vault
+    title: The Signal Vault
+    aliases: [signal vault, vault]
+    description: |-
+      Flaking labels and a dry smell. The vault is warmer than the storeys above, and the air over the benches moves in a faint haze. A **sound bench** sits on one side with a row of loose tone wedges beside it. A **capacity ladder** leans on the other with shelf labels peeling at the top. A **signal ledger** lies open on a stand between them, its two columns empty. ***The sampler*** sits at the bench, barely moving, and says, 'Noted. Seat the wedge before you take a sample. The rate is the point.' ***The auditor*** checks the ladder with a pencil and says, 'I already checked. Seal the shelves with the rule. Bit rot only gets in where a label is missing.' A depth comparison card and a capacity comparison slip lie together on the bench.
+
+      A label on the bench edge reads The wedges are loose. A sample taken without one drifts. A smaller card by the ladder reads Labels flake on the upper shelves. Bits and bytes climb in steps of 1024. The ledger waits with two empty columns for two results, and the auditor says, 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.' *North* returns to the hall when both results are entered.
+    topicIds: [sound-representation, data-storage-units]
     exits:
-      - { direction: north, to: room-binary-hall }
-    scenery:
-      - name: mosaic
-        aliases: [mosaic, picture mosaic]
-        description: >-
-          A square mosaic waits for its missing coloured squares.
-    interactions:
-      - kind: use
-        itemId: item-pixel-lens
-        target: { kind: scenery, name: mosaic }
-        flags: [picture-built]
-        text: >-
-          Through the lens, the numbered squares form a complete picture.
-      - kind: use
-        itemId: item-pixel-lens
-        target: { kind: item, id: item-hex-nibble-card }
-        flags: [pixels-weighed]
-        text: >-
-          You compare the pixel grid with the values on the nibble card.
+      - { direction: north, to: room-relay-hall }
     score: 0
     authoring:
       interesting: >-
-        Smooth curves and a squaring grid side by side; the same picture stored two ways.
-      pillar: >-
-        P-b, P-c; storage methods are materials you can compare, and building the image opens the choir.
+        One storey, two clearly separated teaching beats, and two residents who
+        communicate in clipped notes beside a bench and a ladder.
+      notes: >-
+        Sight: warm haze, flaking shelf labels, a bench with loose wedges, a
+        leaning ladder, an open two-column ledger and two comparison cards.
+        Sound: paper, a pencil and very short speeches. Smell: warm dust.
+        Texture: dry paper, peeling labels and cool steel. Staging: the sampler
+        stays almost still at the bench, the auditor checks the ladder, and the
+        ledger lies between them. Motif: the bench, the tape, the ladder and the
+        two-column form. PCK: base two chain from the prose, so 1 KB is 1024
+        bytes. Sound terms are named once and glossed. No 1000 based unit and no
+        bits per pixel figure here.
+      telegraph: Flaking labels and a dry smell.
+      clues:
+        - The wedges are loose. A sample taken without one drifts.
+        - Seat the wedge before you take a sample. The rate is the point.
+        - Labels flake on the upper shelves. Bits and bytes climb in steps of 1024.
+        - Seal the shelves with the rule. Bit rot only gets in where a label is missing.
+        - Two empty columns wait for two signatures.
+        - Write both results in the two columns. The lift door opens on its own. There is no signing to do.
 
-  - id: room-sound-choir
-    title: The Sound Choir
-    aliases: [sound choir, choir, sampling]
-    description: >-
-      A choir of glass pipes sings in flat, evenly spaced bursts. At the bit rate desk, one dial is marked "samples per second". Another reads "bits per sample". A third dial is blank, waiting for a patch lead. A card defines a sample as one measurement at a point in time. It also lists channels and sample rate. Bit depth and bit rate appear too. A sample fork lies on the desk. The choirmaster taps the time with his baton. Down returns to the hall.
-    topicIds: [sound-representation]
-    exits:
-      - { direction: down, to: room-binary-hall }
-    scenery:
-      - name: bit-rate desk
-        aliases: [bit rate desk, bit-rate desk, desk]
-        description: >-
-          The desk carries sampling dials and a blank bit rate dial.
-    interactions:
-      - kind: use
-        itemId: item-sample-fork
-        target: { kind: scenery, name: bit-rate desk }
-        flags: [sound-sampled]
-        text: >-
-          The fork sounds a clear sample and the desk records it.
-    score: 0
-    authoring:
-      interesting: >-
-        A blank dial with a patch lead beside it; the recording is missing one measurement.
-      pillar: >-
-        P-b, P-c; sound becomes timed measurements, and sampling one opens the stacks.
+  - id: room-archive-loft
+    title: The Archive Loft
+    aliases: [archive loft, loft]
+    description: |-
+      The gloom of the archive loft is cut by a single lamp over a **bale press**. Paper tape hangs in festoons from the rafters, and every strip carries the same compliance stamp. A **bale cord** is coiled on the floor beside a **ratio measure** whose scale is marked in original size and compressed size. ***The packer*** is tying a bale with the gloom of someone who expects it to burst, and mutters, 'It will never fit.' They look up only when the cord is pulled tight. 'Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.' A plate on the press reads The press rejects loose files. Tie them first. The packer says only that a smaller file is no use if it cannot be opened again, and that the ratio comes from dividing the original size by the compressed size.
 
-  - id: room-storage-stacks
-    title: The Storage Stacks
-    aliases: [storage stacks, stacks, capacity]
-    description: >-
-      A unit ladder rises in eight rungs. They run from bit to nibble to byte, then KB, MB, GB, TB and PB. From byte upward, each joint is marked ×1024. The labels flake at the corners, and the air is dry and dusty. A brass plate states that one kilobyte holds 1,024 bytes. The stack keeper wipes a rung and checks his tally. Crates wait by the open arch. The way out returns to the hall.
-    topicIds: [data-storage-units]
-    exits:
-      - { direction: out, to: room-binary-hall }
-    scenery:
-      - name: unit ladder
-        aliases: [unit ladder, ladder]
-        description: >-
-          The unit ladder climbs from bit to byte and beyond.
-    interactions:
-      - kind: use
-        itemId: item-sample-fork
-        target: { kind: scenery, name: unit ladder }
-        flags: [stacks-sorted]
-        text: >-
-          The fork marks each unit as you order the stacks on the ladder.
-    score: 0
-    authoring:
-      interesting: >-
-        A ladder of capacities you can climb, with one exact plate among the flaking labels.
-      pillar: >-
-        P-b, P-c; capacity is a physical chain of shelves, and sorting it opens the press.
-      telegraph: >-
-        H1 — flaking labels and a dry, dusty smell, read before `hazard-bit-rot` can fire.
-
-  - id: room-compression-press
-    title: The Compression Press
-    aliases: [compression press, press, squash]
-    description: >-
-      Two trays feed a press with a glass ratio window. One column reads "original". The other reads "compressed". A sample tray slides out with the file exactly as it went in. A second returns smaller and a little blurred. A lever is labelled lossless at one end and lossy at the other. The press operator sets the compression die and smiles at the smaller tray. The arch in leads back to the hall.
+      A shelf of rejected bales leans sideways under the lamp, each tagged with a ratio that did not satisfy the press. The packer taps the plate again. 'The press rejects loose files. Tie them first.' *West* to the Network Hub stays shut until the archive is packed and the ratio is stated. *Out* returns to the hall.
     topicIds: [data-compression]
     exits:
-      - { direction: in, to: room-binary-hall }
-    interactions:
-      - kind: use
-        itemId: item-compression-die
-        flags: [archive-packed]
-        text: >-
-          You set the die and pack the archive into its smaller column.
-      - kind: use
-        itemId: item-compression-die
-        target: { kind: item, id: item-ascii-stamp }
-        flags: [compression-chosen]
-        text: >-
-          You compare the stamped characters and choose the compression setting.
+      - { direction: out, to: room-relay-hall }
+      - {
+          direction: west,
+          to: room-network-hub,
+          conditions: [{ kind: flag-set, flag: archive-packed }],
+          blockedText: The west port stays dark. The archive is not packed and the ratio is not stated.,
+        }
     score: 0
     authoring:
       interesting: >-
-        One tray gives the file back unchanged, the other keeps less and looks softer.
-      pillar: >-
-        P-b, P-c, P-d; the choice is physical and consequential, with a straight-faced sales pitch to follow.
+        One lamp over a press in a gloomy loft, with bales that lean and a packer
+        who expects each one to fail.
+      notes: >-
+        Sight: one lamp, festooned paper tape, a press plate, coiled cord, a
+        ratio measure and a shelf of leaning bales. Sound: cord on paper and a
+        dry mutter. Smell: warm dust and old paper. Texture: cord, rough paper
+        and a cold press plate. Staging: the packer ties a bale and looks up only
+        when the cord is tight. Motif: the tape, the bench, the press and the
+        lift that rises after a proof. Voice: gloomy and dry, aimed at objects
+        and the situation rather than the pupil. PCK: ratio is original divided
+        by compressed. Lossy reduces more and loses quality. Lossless unpacks.
+      clues:
+        - The press rejects loose files. Tie them first.
+        - Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.
 
 items:
   - id: item-assistance-interface-plaque
@@ -377,206 +294,661 @@ items:
     refusalText: >-
       You tug at the interface plaque, but its rusted bolts hold it fast to the rim. The warning stays where it is.
     description: >-
-      A steel interface plaque is bolted beneath the east arrow, its four bolts furred with rust. Raised lettering across its face reads NO SIGNAL UNTIL ASSISTANCE WARD CALIBRATION. THE ROUTE BACK REMAINS OPEN.
-    initialRoom: room-entry-interface
+      A steel interface plaque is bolted beneath the bay arch, its four bolts furred with rust. Raised lettering across its face reads NO SIGNAL UNTIL ASSISTANCE WARD CALIBRATION. THE ROUTE BACK REMAINS OPEN.
+    initialRoom: room-relay-dock
     authoring:
       useNotes: >-
-        EXAMINE the interface plaque to read its fixed warning. Purely decorative: examining or attempting to take it sets no flag and opens no gate.
+        EXAMINE the interface plaque to read its fixed warning. Kept with its
+        existing ID and aliases from the retired card and moved to this area's
+        entry room under the topic file curation. Purely decorative and required
+        by no gate or puzzle.
 
-  - id: item-switch-gauge
-    name: switch gauge
-    aliases: [switch gauge, gauge]
-    portable: true
-    description: >-
-      A brass gauge on a leather strap. Its needle rests against a stamped line reading SET EVERY SWITCH, THEN TAKE THE NORTH STAIR. A small dial marked COOL is stuck at red. A stamped tab reads "denary 37, what binary pattern?"
-    initialRoom: room-switch-floor
-    authoring:
-      useNotes: >-
-        USE the switch gauge on the belt of tiny black switches sets `switch-cooled`, which disarms `hazard-switch-overheat`. SHOW the switch gauge to the foreman after a carry runs off the register sets `overflow-checked`. Taking the gauge sets no flag. SETTING every switch on the belt (USE the switch gauge on the belt of tiny black switches) also sets `switches-set`.
-
-  - id: item-before-label
-    name: before label
-    aliases: [before label, tube label]
+  - id: item-paper-tape
+    name: paper tape
+    aliases: [paper tape, tape, heat tape]
     portable: false
+    refusalText: >-
+      The tape is threaded through the wall and will not come free. You can examine
+      it where it runs and leave the rest of the loop in place.
     description: >-
-      A stiff paper label wired to the vacuum tube rack, its ink bleached to "before". The wire is twisted tight. The label has hung here longer than the belt has run.
-    initialRoom: room-switch-floor
+      A strip of paper tape threads the wall in a loose loop, its newest length
+      headed CROESO, a welcome printed for anyone who arrives. Heat haze off the
+      racks and faster clicks. The paper tape says the tower is strict about
+      proofs.
+    initialRoom: room-relay-dock
     authoring:
+      fixtureNotes: >-
+        Non portable fixture in `room-relay-dock`. It exists so the printed
+        warning is examinable, and it carries the pinned telegraph and the line
+        about proofs that the room also shows. It is not a course fact, a gate,
+        a score source, a quiz target, a hint target or coverage evidence. The
+        paper tape in `room-switch-gallery` and the notice stay as scenery and
+        are not items.
       useNotes: >-
-        EXAMINE the before label to read its faded lettering. Purely decorative: examining it sets no flag.
-
-  - id: item-oil-can
-    name: oil can
-    aliases: [oil can, oilcan]
-    portable: true
-    description: >-
-      A dented oil can with a long bent spout, warm from the foreman's hand. A dark smear on the belt marks where it has been set down between rounds.
-    initialRoom: room-switch-floor
-    authoring:
-      useNotes: >-
-        EXAMINE the oil can to see the bent spout and the oil smear. Purely decorative: examining or carrying it sets no flag.
-
-  - id: item-hex-nibble-card
-    name: nibble card
-    aliases: [nibble card, hex card]
-    portable: true
-    description: >-
-      A card divided into nibble groups of four squares, one group per line. Its back is stamped READ THE NIBBLES BEFORE THE EAST DOOR OPENS. A hollow at the top fits the carry token.
-    initialRoom: room-hex-deck
-    authoring:
-      useNotes: >-
-        USE the nibble card on the carry lamp sets `carry-cleared`, which disarms `hazard-carry-overflow`. USE the pixel lens on the nibble card sets `pixels-weighed`. SHOW the nibble card to the foreman sets `capacity-labelled`. READING the nibbles (USE the nibble card on the nibble groups) sets `hex-read`.
-
-  - id: item-rule-card
-    name: rule card
-    aliases: [rule card, sum card]
-    portable: true
-    description: >-
-      A worn rule card pinned beside the shift gutter, its worked sum pressed deep into the paper. One corner is torn where a clip has held it for years.
-    initialRoom: room-hex-deck
-    authoring:
-      useNotes: >-
-        EXAMINE the rule card to read its worked sum. Purely decorative: examining or carrying it sets no flag.
-
-  - id: item-overflow-tray
-    name: overflow tray
-    aliases: [overflow tray, catch tray]
-    portable: false
-    description: >-
-      A shallow tin overflow tray beneath the carry lamp, scratched OVERFLOW along its rim. A few bright 1s have collected in its bottom.
-    initialRoom: room-hex-deck
-    authoring:
-      useNotes: >-
-        EXAMINE the overflow tray to see the scratches on its rim. Purely decorative: examining it sets no flag.
-
-  - id: item-ascii-stamp
-    name: ascii stamp
-    aliases: [ascii stamp, stamp]
-    portable: true
-    description: >-
-      A wooden stamp carries a character list on its case lid. It reads "ASCII and Unicode, standardised character sets." The case is scratched MATCH THE TILES, THEN GO SOUTH. Grey dust sits in the grooves.
-    initialRoom: room-character-tiles
-    authoring:
-      useNotes: >-
-        EXAMINE the tiles in the character case to verify them before using the stamp sets `tiles-verified`, which disarms `hazard-glyph-corruption`; using the stamp before verifying triggers that hazard. USE the compression die on the ASCII stamp sets `compression-chosen`. MATCHING the tiles (USE the ASCII stamp on the tiles in the character case) sets `characters-matched`.
-
-  - id: item-spare-drawer
-    name: spare drawer
-    aliases: [spare drawer, drawer]
-    portable: false
-    description: >-
-      A shallow spare drawer slid into the base of the character case, lined with felt. A single tile rests in it, kept apart from the ordered rows above.
-    initialRoom: room-character-tiles
-    authoring:
-      useNotes: >-
-        EXAMINE the spare drawer to see its felt lining and the tile kept inside. Purely decorative: examining it sets no flag.
-
-  - id: item-pixel-lens
-    name: pixel lens
-    aliases: [pixel lens, lens]
-    portable: true
-    description: >-
-      A glass lens in a cork holder, ground with a fine square grid. Its cap reads BUILD THE IMAGE, THEN CLIMB. Through it, the mosaic squares turn into a tidy row of numbers.
-    initialRoom: room-picture-mosaic
-    authoring:
-      useNotes: >-
-        USE the pixel lens in the drafting corner would set `mosaic-calibrated`, a proposal only: no card implements this action and no hazard, puzzle or exit consumes the flag; it is recorded here so the idea is not lost. SHOW the pixel lens to the foreman sets `badge-scaled`. USE the pixel lens on the nibble card sets `pixels-weighed`. BUILDING the image (USE the pixel lens on the mosaic) sets `picture-built`.
-
-  - id: item-mosaic-ruler
-    name: mosaic ruler
-    aliases: [mosaic ruler, ruler]
-    portable: true
-    description: >-
-      A polished mosaic ruler with fine width and height marks, its edges worn from measuring grids. A notch marks where the missing squares begin.
-    initialRoom: room-picture-mosaic
-    authoring:
-      useNotes: >-
-        EXAMINE the mosaic ruler to read its width and height marks. Purely decorative: examining or carrying it sets no flag.
-
-  - id: item-vector-sheet
-    name: vector sheet
-    aliases: [vector sheet, curve sheet]
-    portable: true
-    description: >-
-      A translucent vector sheet of smooth curves, each drawn as one clean line. Held up to the light, the curves stay smooth however far you tilt it.
-    initialRoom: room-picture-mosaic
-    authoring:
-      useNotes: >-
-        EXAMINE the vector sheet to trace its clean curves. Purely decorative: examining or carrying it sets no flag.
-
-  - id: item-sample-fork
-    name: sample fork
-    aliases: [sample fork, fork]
-    portable: true
-    description: >-
-      A tuning fork with two patch prongs and a paper tag reading SAMPLE A SOUND, THEN GO IN. Its handle lists "samples per second, bits per sample, channels" in faded ink.
-    initialRoom: room-sound-choir
-    authoring:
-      useNotes: >-
-        USE the sample fork on the bit-rate desk sets `sound-sampled`. SHOW the sample fork to the foreman sets `bit-rate-counted`. USING the fork on the unit ladder (USE the sample fork on the unit ladder) sets `stacks-sorted`.
-
-  - id: item-patch-lead
-    name: patch lead
-    aliases: [patch lead, lead]
-    portable: true
-    description: >-
-      A short patch lead with two brass plugs, one end taped where the insulation has frayed. It lies beside the blank dial on the bit rate desk.
-    initialRoom: room-sound-choir
-    authoring:
-      useNotes: >-
-        EXAMINE the patch lead to see its taped plug. Purely decorative: examining or carrying it sets no flag.
-
-  - id: item-brass-plate
-    name: brass plate
-    aliases: [brass plate, plate]
-    portable: false
-    description: >-
-      A small brass plate bolted to the unit ladder, its engraving polished by passing thumbs. It gives the byte count for one kilobyte.
-    initialRoom: room-storage-stacks
-    authoring:
-      useNotes: >-
-        EXAMINE the brass plate to read its engraved capacity. Purely decorative: examining it sets no flag.
-
-  - id: item-compression-die
-    name: compression die
-    aliases: [compression die, die]
-    portable: true
-    description: >-
-      A steel die with two settings cut into its rim, LOSSLESS and LOSSY. A small window shows an original column beside a compressed one.
-    initialRoom: room-compression-press
-    authoring:
-      useNotes: >-
-        USE the compression die sets `archive-packed`. USE the compression die on the ASCII stamp sets `compression-chosen`.
-
-  - id: item-sample-tray
-    name: sample tray
-    aliases: [sample tray, output tray]
-    portable: false
-    description: >-
-      A metal sample tray fixed below the press, its lip bent from years of use. A faint ghost of an older, smaller file marks its base.
-    initialRoom: room-compression-press
-    authoring:
-      useNotes: >-
-        EXAMINE the sample tray to see its bent lip and faint mark. Purely decorative: examining it sets no flag.
+        EXAMINE the paper tape to read the pinned warning. TAKE is refused in
+        world because the tape runs through the wall. Examining it sets no flag.
 
   - id: item-comic-sans-cartridge
     name: comic sans cartridge
     aliases: [comic sans cartridge, cursed cartridge]
     portable: true
     description: >-
-      A warm, humming cartridge in a paper sleeve. A handwritten sticker reads "Unauthorised font use is a compliance infringement". It looks as if it would like to be used.
-    initialRoom: room-binary-hall
+      A warm, humming cartridge in a paper sleeve. A handwritten sticker reads Unauthorised font use is a compliance infringement. A notice on the hall wall repeats the same words. It looks as if it would like to be used.
+    initialRoom: room-relay-hall
     authoring:
       useNotes: >-
-        USING the comic sans cartridge triggers `hazard-detention-bell` and costs one life; `once: true` on that hazard. It is required by no puzzle and is expendable, so using it never strands the player.
+        USING the comic sans cartridge triggers `hazard-detention-bell` once and
+        costs one life, returning to `room-relay-hall`. Kept with its existing ID
+        and aliases. It is expendable and required by no puzzle, so leaving it
+        alone avoids the hazard and using it can never strand the player.
+      telegraph: A notice calls unauthorised font use a breach.
 
-  - id: item-decimal-sample
-    name: decimal sample
-    aliases: [decimal sample, sample]
+  - id: item-clock-key
+    name: winding key
+    aliases: [clock key, winding key]
     portable: true
     description: >-
-      You find a small unlabelled sample among the bins, showing 36.4. No type bin name marks its face.
-    initialRoom: room-binary-hall
+      A small brass winding key with a bright toothed head and a bow worn smooth by hands. A paper tag tied to it reads SET EVERY SWITCH, THEN TAKE THE UP STAIR. The tag has been folded and unfolded until the corners are soft. The brass bow stays cool in your hand while the racks breathe heat.
+    initialRoom: room-relay-dock
+    targetedUses:
+      - targetId: item-master-switch-lever
+        roomId: room-switch-gallery
+        effects:
+          - { kind: set-flag, flag: master-set, value: true }
+          - { kind: set-flag, flag: gallery-cooled, value: true }
+          - kind: message
+            text: >-
+              The key turns. The lever settles, the tick lands, and the gallery
+              air cools off the racks. The shaft above unlocks.
     authoring:
       useNotes: >-
-        PUTTING the unlabelled decimal sample on the `real` bin sets `types-sorted`; the spec's real example is temperature 36.4, a number with a decimal point.
+        USE the clock key on the operating lever in `room-switch-gallery` sets
+        `master-set`, which opens that room's up exit, and `gallery-cooled`, which
+        disarms `hazard-relay-overheat`, in one unscored matched row. This is the
+        mechanical binding correction: a bare USE has no authored flag writer.
+        Taking the key sets no flag.
+      clues:
+        - SET EVERY SWITCH, THEN TAKE THE UP STAIR.
+
+  - id: item-master-switch-lever
+    name: operating lever
+    aliases: [operating lever, master lever]
+    portable: false
+    refusalText: >-
+      The operating lever is pinned to its housing. It moves only when the tower has logged the rehearsal.
+    description: >-
+      A brass lever set into the master switch, warm from the engineer's hand. It has one clean notch for a rehearsal tick and no other markings. The lever will settle once and then hold, as if the tower were keeping count.
+    initialRoom: room-switch-gallery
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture in `room-switch-gallery`. It is the target of the
+        clock key rehearsal that sets `master-set` and `gallery-cooled`. The
+        housing and the stamped line stay in `room-relay-hall`, so an action only
+        possible in the hall can never open the hall gate.
+
+  - id: item-training-bit-switch
+    name: training bit switch
+    aliases: [training bit switch, practice switch]
+    portable: false
+    refusalText: >-
+      The training switch is screwed to its stand. It is there to be tried, not to be pocketed.
+    description: >-
+      A small switch on a screwed down stand beside the brass rail. Its lever flops easily between two marks, one for on and one for off, and a paper tag beside it says a switch of this kind belongs in the Boolean bin.
+    initialRoom: room-switch-gallery
+    authoring:
+      fixtureNotes: >-
+        Non portable quest fixture in `room-switch-gallery`. It is the C1
+        destination for the boolean type tag. Its text and the bin warden's line give
+        the destination clue for the cross room link.
+
+  - id: item-boolean-type-tag
+    name: boolean type tag
+    aliases: [boolean type tag, true false tag]
+    portable: true
+    description: >-
+      A stiff paper tag with two positions printed on it, one for true and one for false. A hand has written the gallery switch's name on the back. The bin warden keeps it ready for a question about bins.
+    initialRoom: room-relay-hall
+    targetedUses:
+      - targetId: item-training-bit-switch
+        roomId: room-switch-gallery
+        effects:
+          - { kind: set-flag, flag: boolean-bit-linked, value: true }
+          - kind: message
+            text: >-
+              The tag fits the practice switch. A switch that is on or off belongs
+              in the Boolean bin.
+    authoring:
+      useNotes: >-
+        USE the boolean type tag on the training bit switch in
+        `room-switch-gallery` sets `boolean-bit-linked`, the C1 action flag the
+        bin puzzle requires. Starts with the bin warden in `room-relay-hall`.
+      clues:
+        - A switch that is on or off belongs in the Boolean bin.
+
+  - id: item-switch-housing
+    name: stamped housing
+    aliases: [switch housing, stamped housing]
+    portable: false
+    refusalText: >-
+      The stamped housing is bolted to the shaft. Its plate stays exactly where you can read it.
+    description: >-
+      A fixed brass housing under the lift shaft in the hall. A stamped plate across its face reads SET EVERY SWITCH, THEN TAKE THE UP STAIR. The stamp is deep enough that no amount of dust has softened it.
+    initialRoom: room-relay-hall
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture in `room-relay-hall`. It holds the byte identical
+        `master-set` clue string. The rehearsing lever is in the gallery, so this
+        housing is a clue surface and a target for no authored flag producer.
+      clues:
+        - SET EVERY SWITCH, THEN TAKE THE UP STAIR.
+
+  - id: item-bin-rack
+    name: type bins
+    aliases: [bin rack, type bins]
+    portable: false
+    refusalText: >-
+      The bin rack is too heavy to lift, and the samples need their bins where they are.
+    description: >-
+      Five open bins bolted together in a row, each with a flaking shelf label. A switch sample, a whole number, a decimal, a single letter and a sequence of characters sit in separate compartments. The bin warden keeps the labels in order with a practised hand.
+    initialRoom: room-relay-hall
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture in `room-relay-hall`. It is the target of the type
+        legend that sets `type-sorted` and of the integer type tag that sets
+        `integer-binary-linked` (C2). The legend's byte identical string is the
+        first clue for the type sorting task.
+
+  - id: item-type-legend
+    name: type legend
+    aliases: [type legend, bin legend]
+    portable: true
+    description: >-
+      A folded card the bin warden holds against the bin labels. Printed across it are the words The legend names five kinds. Match each sample to its kind. The card is creased where a hand has pressed it against the rack many times.
+    initialRoom: room-relay-hall
+    targetedUses:
+      - targetId: item-bin-rack
+        roomId: room-relay-hall
+        effects:
+          - { kind: set-flag, flag: type-sorted, value: true }
+          - kind: message
+            text: >-
+              You hold the legend to the five labels and each sample finds its
+              kind. The bin warden nods.
+    authoring:
+      useNotes: >-
+        USE the type legend on the type bins in `room-relay-hall` sets
+        `type-sorted`, the flag the bin sorting task requires. Taking the legend
+        sets no flag.
+      clues:
+        - The legend names five kinds. Match each sample to its kind.
+
+  - id: item-integer-type-tag
+    name: integer type tag
+    aliases: [integer type tag, whole number tag]
+    portable: true
+    description: >-
+      A narrow tag printed with a whole number and nothing after the point. The surveyor clips it to a sleeve while counting carries, and a hand has written the hall's bin name on its back.
+    initialRoom: room-counting-deck
+    targetedUses:
+      - targetId: item-bin-rack
+        roomId: room-relay-hall
+        effects:
+          - { kind: set-flag, flag: integer-binary-linked, value: true }
+          - kind: message
+            text: >-
+              The tag sits on the integer bin. Whole numbers carry straight into
+              binary addition.
+    authoring:
+      useNotes: >-
+        USE the integer type tag on the type bins in `room-relay-hall` sets
+        `integer-binary-linked`, the C2 action flag the counting puzzle requires.
+        Starts with the carry surveyor on `room-counting-deck`.
+      clues:
+        - Whole numbers carry straight into binary addition.
+
+  - id: item-carry-lamp
+    name: carry lamp
+    aliases: [carry lamp, spare-one lamp]
+    portable: false
+    refusalText: >-
+      The carry lamp is wired into the tray. It keeps dripping whether you carry it or not.
+    description: >-
+      A lamp fixed above a shallow catch tray. A stuck valve drips small spare ones into the tray, one every few ticks, and each drop leaves a damp ring. A folded strip of paper tape props up the valve without stopping it.
+    initialRoom: room-counting-deck
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture on `room-counting-deck`. It is the target of the
+        carry token that sets `counting-done` and it carries the deck's H1
+        telegraph. Its stuck valve is also the surveyor's byte identical clue.
+      telegraph: A stuck lamp drips spare ones into a tray.
+      clues:
+        - A stuck lamp drips spare ones into a tray.
+        - Clear the lamp first. It keeps dripping spare ones until you do.
+
+  - id: item-tally-rod
+    name: tally rod
+    aliases: [tally rod, marked rod]
+    portable: false
+    refusalText: >-
+      The tally rod is clipped to the rail. Its marks are the surveyor's record.
+    description: >-
+      A brass rod clipped to the rail and marked in groups of three with a fine point. A card wired to it reads Marks run in threes. A carried one joins the next column. The surveyor adds a new group whenever the lamp drips.
+    initialRoom: room-counting-deck
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture on `room-counting-deck`. It holds the byte identical
+        `counting-done` clue string. It is the C3 destination for the character
+        code slip and the C4 destination for the colour code chip.
+      clues:
+        - Marks run in threes. A carried one joins the next column.
+
+  - id: item-carry-token
+    name: carry token
+    aliases: [carry token, spare-one token]
+    portable: true
+    description: >-
+      A flat metal token kept on the hall bench just under the north route tape. One face shows a small one and an arrow to the next column. The surveyor keeps a spare in a pocket and says the catch tray has more than enough already.
+    initialRoom: room-relay-hall
+    targetedUses:
+      - targetId: item-carry-lamp
+        roomId: room-counting-deck
+        effects:
+          - { kind: set-flag, flag: counting-done, value: true }
+          - kind: message
+            text: >-
+              The token slots into the lamp and the spare ones stop dripping. The
+              surveyor marks the last carry.
+    authoring:
+      useNotes: >-
+        USE the carry token on the carry lamp on `room-counting-deck` sets
+        `counting-done`, which opens the hall's east exit and disarms
+        `hazard-carry-surge`. Taking the token sets no flag.
+      clues:
+        - Clear the lamp first. It keeps dripping spare ones until you do.
+
+  - id: item-character-code-slip
+    name: character code slip
+    aliases: [character code slip, code slip]
+    portable: true
+    description: >-
+      A thin slip with a binary pattern printed on one side and a single character on the other. The character registrar keeps it on the rack ledge and says the deck has the pattern it needs.
+    initialRoom: room-mark-racks
+    targetedUses:
+      - targetId: item-tally-rod
+        roomId: room-counting-deck
+        effects:
+          - { kind: set-flag, flag: character-code-binary, value: true }
+          - kind: message
+            text: >-
+              You lay the slip beside the marks. A binary pattern can stand for
+              one character.
+    authoring:
+      useNotes: >-
+        USE the character code slip on the tally rod on `room-counting-deck`
+        sets `character-code-binary`, the C3 action flag the glyph verification
+        task requires. Starts with the character registrar on `room-mark-racks`.
+      clues:
+        - A binary pattern can stand for one character.
+
+  - id: item-colour-code-chip
+    name: colour code chip
+    aliases: [colour code chip, pixel chip]
+    portable: true
+    description: >-
+      A small square chip that catches the light in bands of colour. A note on its back points to the deck's tally rod and says the same patterns set a pixel's colour.
+    initialRoom: room-mark-racks
+    targetedUses:
+      - targetId: item-tally-rod
+        roomId: room-counting-deck
+        effects:
+          - { kind: set-flag, flag: pixel-colour-binary, value: true }
+          - kind: message
+            text: >-
+              The chip catches the light. Those same binary patterns set a
+              pixel's colour.
+    authoring:
+      useNotes: >-
+        USE the colour code chip on the tally rod on `room-counting-deck` sets
+        `pixel-colour-binary`, the C4 action flag the mosaic framing task
+        requires. Starts with the mosaic framer on `room-mark-racks`.
+      clues:
+        - Those same binary patterns set a pixel's colour.
+
+  - id: item-glyph-tile
+    name: glyph tile
+    aliases: [glyph tile, character tile]
+    portable: true
+    description: >-
+      A small tile bearing one character, lifted from the tray by the character registrar. One corner is chipped and a film of grey dust clings to it. A line under the tray reads A glyph corner missing and grey dust.
+    initialRoom: room-mark-racks
+    targetedUses:
+      - targetId: item-mosaic-frame
+        roomId: room-mark-racks
+        effects:
+          - { kind: set-flag, flag: mosaic-framed, value: true }
+          - kind: message
+            text: >-
+              You set the checked tile into the frame. It settles into the first
+              slot and holds.
+    authoring:
+      useNotes: >-
+        Taking the glyph tile sets no flag. It is the target of the stamp pad that
+        sets `glyphs-verified` and of the depth comparison card that sets
+        `bit-depth-sound-image` (C5). USE the glyph tile on the mosaic frame on
+        `room-mark-racks` sets `mosaic-framed`. The chipped corner and grey dust
+        are the byte identical clue and telegraph for the racks.
+      clues:
+        - A glyph corner missing and grey dust.
+        - Verify a tile before you lift a tool. The dust gets into everything.
+
+  - id: item-stamp-pad
+    name: stamp pad
+    aliases: [stamp pad, ink pad]
+    portable: true
+    description: >-
+      A square ink pad on the character registrar's desk, its felt dark with use. A strip of paper beside it carries the character registrar's warning about verifying a tile before lifting a tool. The pad presses cleanly even on a chipped corner.
+    initialRoom: room-mark-racks
+    targetedUses:
+      - targetId: item-glyph-tile
+        roomId: room-mark-racks
+        effects:
+          - { kind: set-flag, flag: glyphs-verified, value: true }
+          - kind: message
+            text: >-
+              You press the pad to the tile. The stamp covers the chipped corner
+              and the grey dust stays put.
+    authoring:
+      useNotes: >-
+        USE the stamp pad on the glyph tile on `room-mark-racks` sets
+        `glyphs-verified`, which disarms `hazard-glyph-flake`. Taking the pad sets
+        no flag.
+      clues:
+        - Verify a tile before you lift a tool. The dust gets into everything.
+
+  - id: item-mosaic-frame
+    name: mosaic frame
+    aliases: [mosaic frame, picture frame]
+    portable: false
+    refusalText: >-
+      The frame is too large to carry, and its two slots must stay where the tiles can reach them.
+    description: >-
+      A deep frame propped against the wall with two empty slots cut into its backing. A card on its edge reads The frame has two empty slots and refuses a chipped glyph. The framer wipes its glass with a sleeve and apologises to it.
+    initialRoom: room-mark-racks
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture on `room-mark-racks`. It holds the byte identical
+        framing clue and is the C6 destination for the capacity comparison slip.
+      clues:
+        - The frame has two empty slots and refuses a chipped glyph.
+        - A vector outline scales. A raster grid holds its pixels.
+
+  - id: item-mark-file
+    name: mark file
+    aliases: [mark file, two-slot form]
+    portable: false
+    refusalText: >-
+      The mark file is chained to the desk. Two empty slots wait for two results.
+    description: >-
+      An open form chained to the rack desk, with two empty slots for two results. Its heading says Two empty slots wait for two results. The framer points at the second slot each time a result goes in.
+    initialRoom: room-mark-racks
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture on `room-mark-racks`. Its byte identical string is
+        the first clue for `marks-done`. The second clue is the framer's line.
+        The actual sign off flag is produced by the framer's puzzle card, not by
+        this item.
+      clues:
+        - Two empty slots wait for two results.
+        - Put both results in the two slots. The south arch opens on its own. There is no signing to do.
+
+  - id: item-capacity-comparison-slip
+    name: capacity comparison slip
+    aliases: [capacity comparison slip, unit slip]
+    portable: true
+    description: >-
+      A narrow slip that sets an image storage total beside the ladder's chain of units. The auditor keeps it on the bench and says the two use the same chain of steps.
+    initialRoom: room-signal-vault
+    targetedUses:
+      - targetId: item-mosaic-frame
+        roomId: room-mark-racks
+        effects:
+          - { kind: set-flag, flag: storage-units-image, value: true }
+          - kind: message
+            text: >-
+              The slip totals the pixels. An image's storage climbs the same
+              base two chain as the ladder.
+    authoring:
+      useNotes: >-
+        USE the capacity comparison slip on the mosaic frame on `room-mark-racks`
+        sets `storage-units-image`, the C6 action flag the ladder puzzle
+        requires. Starts with the capacity auditor in `room-signal-vault`.
+      clues:
+        - An image's storage climbs the same base two chain as the ladder.
+
+  - id: item-depth-comparison-card
+    name: depth comparison card
+    aliases: [depth comparison card, sample depth card]
+    portable: true
+    description: >-
+      A card with two rows of bits, one labelled for a pixel and one for a sound sample. The sampler keeps it beside the bench and says the comparison works in both directions.
+    initialRoom: room-signal-vault
+    targetedUses:
+      - targetId: item-glyph-tile
+        roomId: room-mark-racks
+        effects:
+          - { kind: set-flag, flag: bit-depth-sound-image, value: true }
+          - kind: message
+            text: >-
+              The card matches the glyph's bits to a sound sample's bits. More
+              bits, more detail, in either storey.
+    authoring:
+      useNotes: >-
+        USE the depth comparison card on the glyph tile on `room-mark-racks`
+        sets `bit-depth-sound-image`, the C5 action flag the sound sampling task
+        requires. Starts with the wave sampler in `room-signal-vault`.
+      clues:
+        - More bits, more detail, in either storey.
+
+  - id: item-tone-wedge
+    name: sampling wedge
+    aliases: [tone wedge, sampling wedge]
+    portable: true
+    description: >-
+      A small wedge of soft metal that fits a slot on the sound bench. One wedge lies loose beside the bench, and a label reads The wedges are loose. A sample taken without one drifts.
+    initialRoom: room-signal-vault
+    targetedUses:
+      - targetId: item-sound-bench
+        roomId: room-signal-vault
+        effects:
+          - { kind: set-flag, flag: wave-sampled, value: true }
+          - kind: message
+            text: >-
+              You seat the wedge and take a clean sample. The ledger has a rate
+              to record.
+    authoring:
+      useNotes: >-
+        USE the tone wedge on the sound bench in `room-signal-vault` sets
+        `wave-sampled`, which feeds the vault sign off. Taking the wedge sets no
+        flag.
+      clues:
+        - The wedges are loose. A sample taken without one drifts.
+        - Seat the wedge before you take a sample. The rate is the point.
+
+  - id: item-sound-bench
+    name: sound bench
+    aliases: [sound bench, sampling bench]
+    portable: false
+    refusalText: >-
+      The sound bench is bolted to the floor. The wedges are the parts you can lift.
+    description: >-
+      A bench fixed to the vault floor with a row of empty slots along its edge and a dial marked in samples per second. A card pinned to the bench reads The wedges are loose. A sample taken without one drifts. The sampler sits beside it and says very little.
+    initialRoom: room-signal-vault
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture on `room-signal-vault`. It holds the byte identical
+        `wave-sampled` clue string and is the target of the tone wedge.
+      clues:
+        - The wedges are loose. A sample taken without one drifts.
+        - Seat the wedge before you take a sample. The rate is the point.
+
+  - id: item-capacity-rule
+    name: capacity rule
+    aliases: [capacity rule, base-two rule]
+    portable: true
+    description: >-
+      A marked strip of brass kept against the rack end on the mark storey. Its notches climb in steps of 1024, and the auditor uses it to check each shelf before sealing them.
+    initialRoom: room-mark-racks
+    targetedUses:
+      - targetId: item-capacity-ladder
+        roomId: room-signal-vault
+        effects:
+          - { kind: set-flag, flag: capacity-sealed, value: true }
+          - kind: message
+            text: >-
+              You lay the rule along the ladder. Every step is 1024 of the one
+              below, and the shelves are sealed.
+    authoring:
+      useNotes: >-
+        USE the capacity rule on the capacity ladder in `room-signal-vault` sets
+        `capacity-sealed`, which feeds the vault sign off and disarms
+        `hazard-bit-rot`. Taking the rule sets no flag.
+      clues:
+        - Labels flake on the upper shelves. Bits and bytes climb in steps of 1024.
+        - Seal the shelves with the rule. Bit rot only gets in where a label is missing.
+
+  - id: item-capacity-ladder
+    name: capacity ladder
+    aliases: [capacity ladder, shelf ladder]
+    portable: false
+    refusalText: >-
+      The ladder is fixed to the racks. Its upper labels flake as you look at them.
+    description: >-
+      A ladder fixed to the vault racks with a label at every rung. The upper labels are flaking away, and a card wired to the foot reads Labels flake on the upper shelves. Bits and bytes climb in steps of 1024. The auditor checks each label with a pencil.
+    initialRoom: room-signal-vault
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture on `room-signal-vault`. It holds the byte identical
+        capacity clue string, is the target of the capacity rule and is the C7
+        destination for the ratio measure.
+      telegraph: Flaking labels and a dry smell.
+      clues:
+        - Labels flake on the upper shelves. Bits and bytes climb in steps of 1024.
+        - Seal the shelves with the rule. Bit rot only gets in where a label is missing.
+
+  - id: item-signal-ledger
+    name: signal ledger
+    aliases: [signal ledger, two-column ledger]
+    portable: false
+    refusalText: >-
+      The ledger is chained to its stand. Two empty columns wait for two signatures.
+    description: >-
+      An open ledger chained to a stand between the bench and the ladder. Two empty columns wait for two signatures, and the auditor points to each in turn. The paper tape beside it says both columns are required before the vault signs off.
+    initialRoom: room-signal-vault
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture on `room-signal-vault`. Its byte identical string
+        is the first clue for `signals-done`. The second clue is the auditor's
+        line. The sign off flag itself is produced by the vault sign off puzzle
+        card, not by this item.
+      clues:
+        - Two empty columns wait for two signatures.
+        - Write both results in the two columns. The lift door opens on its own. There is no signing to do.
+
+  - id: item-ratio-measure
+    name: ratio measure
+    aliases: [ratio measure, compression measure]
+    portable: true
+    description: >-
+      A sliding brass measure with a scale for original size and a scale for compressed size. The packer keeps it by the press and says the ratio needs both numbers in the same units.
+    initialRoom: room-archive-loft
+    targetedUses:
+      - targetId: item-capacity-ladder
+        roomId: room-signal-vault
+        effects:
+          - { kind: set-flag, flag: ratio-size-units, value: true }
+          - kind: message
+            text: >-
+              The measure reads the original against the packed size. The ratio
+              needs both, in the same units.
+    authoring:
+      useNotes: >-
+        USE the ratio measure on the capacity ladder in `room-signal-vault` sets
+        `ratio-size-units`, the C7 action flag the bale puzzle requires. Starts
+        with the archive packer in `room-archive-loft`.
+      clues:
+        - The ratio needs both, in the same units.
+
+  - id: item-bale-cord
+    name: baling cord
+    aliases: [bale cord, baling cord]
+    portable: true
+    description: >-
+      A coil of rough cord beside the press, frayed where a hand has pulled it tight. A tag reads The press rejects loose files. Tie them first. The packer keeps a second coil in a pocket in case the first snaps.
+    initialRoom: room-archive-loft
+    targetedUses:
+      - targetId: item-bale-press
+        roomId: room-archive-loft
+        effects:
+          - { kind: set-flag, flag: archive-packed, value: true }
+          - kind: message
+            text: >-
+              The cord tightens and the press accepts the bale. The packer writes
+              the ratio without a word.
+    authoring:
+      useNotes: >-
+        USE the bale cord on the bale press in `room-archive-loft` sets
+        `archive-packed`, which opens that room's west port to the Network Hub.
+        Taking the cord sets no flag.
+      clues:
+        - The press rejects loose files. Tie them first.
+        - Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.
+
+  - id: item-bale-press
+    name: bale press
+    aliases: [bale press, baling press]
+    portable: false
+    refusalText: >-
+      The press is bolted down. Its plate reads clearly from where you stand.
+    description: >-
+      An iron press bolted to the loft floor under a single lamp. A plate on its front reads The press rejects loose files. Tie them first. A shelf of rejected bales leans beside it, each tagged with a ratio the press would not accept.
+    initialRoom: room-archive-loft
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture in `room-archive-loft`. It holds the byte identical
+        `archive-packed` clue string and is the target of the bale cord. Its
+        second clue is the packer's line in the loft description.
+      clues:
+        - The press rejects loose files. Tie them first.
+        - Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.
+
+  - id: item-superposition-duck
+    name: Super(position) Duck
+    aliases: [superposition duck, qbit duck, super duck]
+    portable: true
+    description: >-
+      A small yellow rubber duck that has never settled on a single pond. It sits on the bench and in your hand at the same time, and its squeak arrives a moment before you squeeze it, as if it has already tried both outcomes and kept the better one. A paper tag on it reads QBIT, with 0 and 1 written on the same line.
+    initialRoom: room-relay-hall
+    collection: duck
+    authoring:
+      form: >-
+        A small yellow rubber duck, damp, never settled on a single pond. The
+        relay tower's one collectible and the second duck authored.
+      nameOrigin: >-
+        The name keeps the user's exact form. The joke is a bit that is 0 and 1
+        at the same time, delivered deadpan and never explained as a lesson.
+      delivery: >-
+        Handed over by `npc-predecessor`, delighted, in `room-relay-hall` as a
+        comedy beat. First acquisition counts permanently. Dropping, gifting or
+        storing never reduces the tally.
+      useNotes: >-
+        TAKE delivers the duck into your inventory and writes
+        collected:item-superposition-duck on first acquisition. It is never a
+        gate, score, quiz, hint target, life trigger or coverage evidence, and
+        required by no puzzle, so it can never strand the player.
+      notes: >-
+        No course fact. Qubit and superposition stay outside assessable Unit 1
+        content. The spec mentions quantum computing only as awareness under
+        1.1.1 at `wjec-unit1.md` L328. The duck is never taught, quizzed, hinted,
+        scored, gated or used as evidence and never displaces the formal term
+        Boolean. There is no physical Boolean duck prop. That teaching beat stays
+        a drawing in predecessor dialogue.

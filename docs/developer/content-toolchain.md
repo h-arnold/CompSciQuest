@@ -35,6 +35,15 @@ unresolved `todo` placeholder. Field names come from the subsystem documents
 §4, not the schema. An item may declare a top-level `useText` with required
 `success` and optional `blocked` prose; the Zod item shape enforces that.
 
+An item may also declare an optional top-level `targetedUses` array. The schema
+fixes its explicit shape. Each entry has a required string `targetId` naming an
+item ID, a required string `roomId`, an optional `requires` array of flag names
+and a required `effects` array. The `effects` records are drawn from the pinned
+`Effect` union ([shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier)).
+A `set-flag` record carries an arbitrary flag name. The Zod item shape enforces
+the field shape but assigns no values, and the item card author supplies the
+entries and their prose.
+
 Multi-paragraph prose uses a literal YAML block scalar (`|`). A folded scalar
 (`>-`) joins its lines into one paragraph and destroys paragraph breaks, so it
 is reserved for single-paragraph strings. Fenced code and tables inside a
@@ -278,7 +287,15 @@ runtime types declare. For exits that declare it, `bundleOf()` copies the option
 `src/content/authored/rooms.ts` and omitted when the card has no value. For items
 that includes `useText`: `bundleOf()` maps the
 card's `success` and any `blocked` prose into `ItemDefinition.useText`, omitting
-the field when the card has none. A top-level `collection: duck` is copied into
+the field when the card has none. An authored `targetedUses` array is copied
+mechanically into the canonical `ItemDefinition` in the same way, with every
+`targetId`, `roomId`, `requires` and `effects` value taken verbatim from the card
+and nothing invented. The field is omitted when the card has none. Validation
+owns the two meaning checks for this field before generation. An `effects` record
+whose kind is outside the pinned `Effect` union
+([shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier)) is rejected. A
+`targetId` that names no item in the card set is rejected. A top-level
+`collection: duck` is copied into
 the canonical `ItemDefinition`, so generated items in `items.ts` carry it. An
 authored actor `displayName` is copied verbatim into `ActorDefinition` and
 omitted when the card has none; its naming rule is owned by

@@ -38,7 +38,7 @@ interface Evaluation {
 
 const QUIZ_ID = 'quiz-stub';
 const QUESTION_ID = 'question-stub';
-const AUTHORED_QUIZ_ID = 'quiz-data-types';
+const AUTHORED_QUIZ_ID = 'quiz-relay-types';
 const OPTIONS: readonly string[] = [
   'open <target>',
   'use <item> <target>',
@@ -129,7 +129,7 @@ function evaluationsFor(raw: string): readonly Evaluation[] {
   const { game } = authoredGame({
     bundle: downstreamBundle(),
     state: authoredState({
-      roomId: 'room-binary-hall',
+      roomId: 'room-relay-hall',
       progress: [switchyardProgress()],
       quiz: {
         activeQuizId: AUTHORED_QUIZ_ID,

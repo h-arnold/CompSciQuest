@@ -10,7 +10,11 @@ import type {
 } from './contracts.ts';
 import { parseCardSet } from './schema.ts';
 import { sharedFindings } from './adapt.ts';
-import { finding, normalisedCards } from './gates/common.ts';
+import {
+  finding,
+  normalisedCards,
+  targetedUseFindings,
+} from './gates/common.ts';
 import { checkContentIds } from './gates/contentIds.ts';
 import { checkQuiz } from './gates/quiz.ts';
 import { checkPuzzle } from './gates/puzzle.ts';
@@ -61,6 +65,7 @@ export function validateCards(
     ...checkHazard(normalised),
     ...checkNpc(normalised, options),
     ...checkScore(normalised),
+    ...targetedUseFindings(normalised),
     ...sharedFindings(normalised, options),
     ...uncheckedFindings(normalised, options),
   ];

@@ -69,9 +69,9 @@ function hintFixture(
 // fixture's delivery into the later ones.
 function freshState(): ReturnType<typeof authoredState> {
   return authoredState({
-    roomId: 'room-switch-floor',
+    roomId: 'room-relay-hall',
     turn: 4,
-    flags: { 'switch-cooled': true },
+    flags: { 'master-set': true },
     progress: [switchyardProgress({ earnedScore: 5 })],
   });
 }
@@ -84,40 +84,40 @@ describe('authored hint delivery', () => {
       readonly hintId?: string;
     }[] = [
       {
-        command: { kind: 'hint', targetId: 'quiz-switchyard' },
+        command: { kind: 'hint', targetId: 'puzzle-tally-the-carries' },
         state: authoredState({
-          roomId: 'room-hex-deck',
-          flags: { 'carry-cleared': true },
+          roomId: 'room-relay-hall',
+          flags: { 'master-set': true },
           counters: {
-            'failed-attempts:quiz-switchyard': 1,
-            'turns-since:puzzle-sort-the-data-types': 3,
-            'turns-since:puzzle-set-the-switches': 3,
+            'failed-attempts:quiz-relay-types': 2,
+            'turns-since:puzzle-bin-the-values': 3,
+            'turns-since:puzzle-tally-the-carries': 3,
           },
-          quiz: activeQuiz('quiz-data-types'),
+          quiz: activeQuiz('quiz-relay-prologue'),
           progress: [switchyardProgress()],
         }),
-        hintId: 'hint-switchyard',
+        hintId: 'hint-tally-carries',
       },
       {
         command: { kind: 'hint' },
         state: authoredState({
-          roomId: 'room-hex-deck',
-          flags: { 'carry-cleared': true },
-          counters: { 'turns-since:puzzle-sort-the-data-types': 3 },
-          quiz: activeQuiz('quiz-data-types'),
+          roomId: 'room-relay-hall',
+          flags: { 'master-set': true },
+          counters: { 'turns-since:puzzle-bin-the-values': 3 },
+          quiz: activeQuiz('quiz-relay-types'),
           progress: [switchyardProgress()],
         }),
-        hintId: 'hint-data-types',
+        hintId: 'hint-bin-values',
       },
       {
         command: { kind: 'hint' },
         state: authoredState({
-          roomId: 'room-hex-deck',
-          flags: { 'carry-cleared': true },
-          counters: { 'turns-since:puzzle-set-the-switches': 3 },
+          roomId: 'room-counting-deck',
+          flags: { 'counting-done': true },
+          counters: { 'turns-since:puzzle-tally-the-carries': 3 },
           progress: [switchyardProgress()],
         }),
-        hintId: 'hint-number-systems',
+        hintId: 'hint-tally-carries',
       },
       {
         command: { kind: 'hint', targetId: 'missing-target' },
@@ -156,16 +156,16 @@ describe('authored hint delivery', () => {
 
   it('QUIZ-HINT-08: unlocked levels ascend without skipping, cooldown blocks early repeats and allows the boundary', () => {
     const state = authoredState({
-      roomId: 'room-switch-floor',
+      roomId: 'room-relay-hall',
       turn: 6,
-      flags: { 'switch-cooled': true },
+      flags: { 'master-set': true },
       counters: {
-        'failed-attempts:quiz-switchyard': 1,
-        'hints-shown:hint-switchyard': 1,
+        'hints-shown:hint-bin-values': 1,
+        'turns-since:puzzle-bin-the-values': 3,
       },
       progress: [switchyardProgress()],
     });
-    const command: Command = { kind: 'hint', targetId: 'quiz-switchyard' };
+    const command: Command = { kind: 'hint', targetId: 'hint-bin-values' };
     const { game, storage, bus } = hintFixture(command, state);
     const puzzlesBefore = state.puzzles;
     const quizBefore = state.quiz;
@@ -173,16 +173,16 @@ describe('authored hint delivery', () => {
     const first = game.submit('hint');
     expect(first).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-switchyard',
+      hintId: 'hint-bin-values',
       level: 1,
-      text: levelOf(authoredBundle, 'hint-switchyard', 1).text,
+      text: levelOf(authoredBundle, 'hint-bin-values', 1).text,
     });
     const afterFirst = readSave(game, storage).dto;
-    expect(afterFirst.state.hints['hint-switchyard']).toEqual({
+    expect(afterFirst.state.hints['hint-bin-values']).toEqual({
       levelsShown: [1],
       lastShownTurn: 7,
     });
-    expect(afterFirst.state.counters['hints-shown:hint-switchyard']).toBe(2);
+    expect(afterFirst.state.counters['hints-shown:hint-bin-values']).toBe(2);
 
     game.continueGame({
       ...afterFirst,
@@ -197,41 +197,61 @@ describe('authored hint delivery', () => {
     ).toBe(true);
     expect(early.some((event) => event.type === 'hint-shown')).toBe(false);
     const afterEarly = readSave(game, storage).dto.state;
-    expect(afterEarly.hints['hint-switchyard']).toEqual(
-      afterFirst.state.hints['hint-switchyard'],
+    expect(afterEarly.hints['hint-bin-values']).toEqual(
+      afterFirst.state.hints['hint-bin-values'],
     );
 
+    // The accepted ladder's cooldown is two turns, so the boundary is turn 9
+    // after a level-one show on turn 7.
     game.continueGame({
       ...afterFirst,
-      state: { ...afterEarly, turn: 8 },
+      state: { ...afterEarly, turn: 9 },
     });
     bus.batches.length = 0;
     const boundary = game.submit('hint');
     expect(boundary).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-switchyard',
+      hintId: 'hint-bin-values',
       level: 2,
-      text: levelOf(authoredBundle, 'hint-switchyard', 2).text,
+      text: levelOf(authoredBundle, 'hint-bin-values', 2).text,
     });
     expect(bus.batches).toEqual([boundary]);
     const afterBoundary = readSave(game, storage).dto.state;
-    expect(afterBoundary.hints['hint-switchyard']).toEqual({
+    expect(afterBoundary.hints['hint-bin-values']).toEqual({
       levelsShown: [1, 2],
-      lastShownTurn: 9,
+      lastShownTurn: 10,
     });
     expect(afterBoundary.puzzles).toEqual(puzzlesBefore);
     expect(afterBoundary.quiz).toEqual(quizBefore);
   });
 
   it('QUIZ-HINT-09: automatic hints wait for the wrong-answer or stuck-turn threshold and never consume the answer', () => {
+    // The accepted Relay quizzes have no quiz-declared ladder and a two-turn
+    // cooldown, so a controlled ladder keeps the wrong-answer cadence contract.
+    const ladder: HintSequence = {
+      id: 'hint-quiz-cadence',
+      targets: ['quiz-relay-types'],
+      levels: [
+        {
+          level: 1,
+          text: 'Nudge towards the first bin without naming the option.',
+          unlock: { kind: 'all', of: [] },
+        },
+      ],
+      autoOfferAfter: 1,
+    };
+    const bundle: ContentBundle = {
+      ...authoredBundle,
+      hints: catalogueOf([ladder]),
+    };
     const quizState = authoredState({
-      roomId: 'room-switch-floor',
-      flags: { 'switch-cooled': true },
-      counters: { 'failed-attempts:quiz-switchyard': 0 },
-      quiz: activeQuiz('quiz-switchyard'),
+      roomId: 'room-relay-hall',
+      flags: { 'master-set': true },
+      counters: { 'failed-attempts:quiz-relay-types': 0 },
+      quiz: activeQuiz('quiz-relay-types'),
       progress: [switchyardProgress()],
     });
-    const quizFixture = authoredGame({ state: quizState });
+    const quizFixture = authoredGame({ state: quizState, bundle });
     expect(
       quizFixture.game
         .submit('look')
@@ -244,25 +264,25 @@ describe('authored hint delivery', () => {
     const shown = wrong.find((event) => event.type === 'hint-shown');
     expect(shown).toEqual({
       type: 'hint-shown',
-      hintId: 'hint-switchyard',
+      hintId: 'hint-quiz-cadence',
       level: 1,
-      text: levelOf(authoredBundle, 'hint-switchyard', 1).text,
+      text: ladder.levels[0]?.text,
     });
     const afterWrong = readSave(quizFixture.game, quizFixture.storage).dto
       .state;
-    expect(afterWrong.counters['failed-attempts:quiz-switchyard']).toBe(1);
+    expect(afterWrong.counters['failed-attempts:quiz-relay-types']).toBe(1);
     expect(afterWrong.quiz.index).toBe(1);
     expect(afterWrong.quiz.correctCount).toBe(0);
     expect(afterWrong.quiz.answers).toEqual([1]);
-    const question = authoredBundle.questions.getById('q-dr-01');
+    const question = authoredBundle.questions.getById('q-relay-typ-1');
     if (question !== undefined && shown?.type === 'hint-shown') {
       expect(shown.text).not.toContain(question.options[0] ?? '');
     }
 
     const stuckState = authoredState({
-      roomId: 'room-binary-hall',
-      counters: { 'turns-since:puzzle-sort-the-data-types': 1 },
-      puzzles: { 'puzzle-sort-the-data-types': { phase: 'active' } },
+      roomId: 'room-relay-hall',
+      counters: { 'turns-since:puzzle-bin-the-values': 3 },
+      puzzles: { 'puzzle-bin-the-values': { phase: 'active' } },
       progress: [switchyardProgress()],
     });
     const stuck = authoredGame({ state: stuckState });
@@ -272,15 +292,15 @@ describe('authored hint delivery', () => {
     const threshold = stuck.game.submit('look');
     expect(threshold).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-data-types',
+      hintId: 'hint-bin-values',
       level: 1,
-      text: levelOf(authoredBundle, 'hint-data-types', 1).text,
+      text: levelOf(authoredBundle, 'hint-bin-values', 1).text,
     });
     expect(
       readSave(stuck.game, stuck.storage).dto.state.counters[
-        'turns-since:puzzle-sort-the-data-types'
+        'turns-since:puzzle-bin-the-values'
       ],
-    ).toBe(3);
+    ).toBe(5);
   });
 });
 

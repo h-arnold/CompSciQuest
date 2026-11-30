@@ -376,3 +376,38 @@ worth promoting.
   ([N10](#markdown-affordance-formatting-n10)): a styled noun still sits in a
   physical clause, and no "Items here:" list or styled label stands in for
   prose. Screen readers flatten emphasis, so the words must work without it.
+
+### Cross room concept links
+
+- Status: provisional
+- First noticed in: the Relay Tower reauthoring brief.
+- Why it works: one decision so far, not yet through a playtest, so this is an
+  observation rather than a confirmed pattern. A resident may send the player to
+  another room to connect two spec topics. Teaching and retrieval are then not
+  confined to that actor's own room.
+- Example: a `room-mark-racks` resident sends the player back to the earlier
+  `room-counting-deck` to connect a stored character code to the binary pattern
+  taught there. The trip teaches a real link between
+  `character-representation` and `number-conversion`. The receiving puzzle prose
+  still names only its ancestors.
+- Non-example: sending the player to an earlier room to fetch a token that opens
+  a gate back in the current room. Nothing is taught about how the two topics
+  connect. That is a fetch errand, not a concept link.
+- Use in: Relay Tower room, NPC and puzzle cards. Seven concept link quests are
+  authored in the accepted cards. The pattern stays provisional until W7
+  playtest.
+
+Additional constraints for a cross room task:
+
+- Teach a real link between two spec topics from
+  `docs/exam-specs/wjec-unit1.md`. A fetch errand is not a concept link. A topic
+  the spec does not assess at Unit 1 is not a teaching or retrieval target.
+- Send the player only to a room earlier in the pinned room chain, so the trip
+  cannot softlock a gate.
+- Keep the receiving puzzle prose to ancestor plot points only
+  ([N7](../developer/puzzles.md#4-puzzle-dependency-graph)).
+- Keep two discoverable clues on every gate
+  ([N6](../content/content-bible.md#3-pillars-n1)).
+- Fixture led actions are authored as `targetedUses` rows; their shape is owned by
+  [content-toolchain.md §2](../developer/content-toolchain.md#2-authoring-format).
+  Keep the item and its target as registered nouns.

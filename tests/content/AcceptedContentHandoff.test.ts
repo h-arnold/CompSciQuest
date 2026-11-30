@@ -66,7 +66,7 @@ describe('accepted content handoff (HANDOFF §3, §7)', () => {
     // Regenerated from the accepted cards, not invented: see
     // docs/content/assistance-ward/hints.yaml and walkthrough.md §8.4.
     expect(authoredBundle.quizzes.all).toHaveLength(15);
-    expect(authoredBundle.hints.all).toHaveLength(16);
+    expect(authoredBundle.hints.all).toHaveLength(19);
     for (const quiz of authoredBundle.quizzes.all) {
       expect(authoredBundle.quizzes.getById(quiz.id)).toBe(quiz);
     }

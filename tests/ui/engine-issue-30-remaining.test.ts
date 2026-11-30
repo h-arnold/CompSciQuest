@@ -37,8 +37,8 @@ function viewFor(
 }
 
 describe('ENG30-REMAINING-02: remainingWrong follows the live attempt (application-and-ui.md §7.2)', () => {
-  it('ENG30-REMAINING-02: a correct answer leaves the wrong-answer allowance unchanged and passMark stays 2 of 3', () => {
-    const quizId = 'quiz-switchyard';
+  it('ENG30-REMAINING-02: a correct answer leaves the wrong-answer allowance unchanged and passMark stays 2 of 2', () => {
+    const quizId = 'quiz-relay-prologue';
     const question = authoredQuestionAt(quizId);
 
     expect(
@@ -48,14 +48,14 @@ describe('ENG30-REMAINING-02: remainingWrong follows the live attempt (applicati
       prompt: question.prompt,
       options: question.options,
       questionNumber: 2,
-      questionCount: 3,
+      questionCount: 2,
       passMark: 2,
-      remainingWrong: 1,
+      remainingWrong: 0,
     });
   });
 
-  it('ENG30-REMAINING-02: one wrong answer reduces the allowance by one while passMark stays the authored count', () => {
-    const quizId = 'quiz-switchyard';
+  it('ENG30-REMAINING-02: a wrong answer keeps the rehearsal allowance at zero while passMark stays the authored count', () => {
+    const quizId = 'quiz-relay-prologue';
     const question = authoredQuestionAt(quizId);
 
     expect(
@@ -65,17 +65,17 @@ describe('ENG30-REMAINING-02: remainingWrong follows the live attempt (applicati
       prompt: question.prompt,
       options: question.options,
       questionNumber: 2,
-      questionCount: 3,
+      questionCount: 2,
       passMark: 2,
       remainingWrong: 0,
     });
   });
 
   it('ENG30-REMAINING-02: multiple wrong answers keep reducing the allowance and clamp it at zero', () => {
-    // quiz-data-compression is authored with passMark 4 of 5, so a single
+    // quiz-relay-compression is authored with passMark 4 of 5, so a single
     // wrong answer spends the whole allowance and further wrong answers must
     // not turn the view into a negative number.
-    const quizId = 'quiz-data-compression';
+    const quizId = 'quiz-relay-compression';
 
     const twoWrong = viewFor(quizId, {
       index: 4,
@@ -96,14 +96,16 @@ describe('ENG30-REMAINING-02: remainingWrong follows the live attempt (applicati
   });
 
   it('ENG30-REMAINING-02: a fresh QuizStateDto resets the allowance for a new attempt', () => {
-    const quizId = 'quiz-switchyard';
+    // quiz-relay-compression has one affordable wrong answer when fresh, so
+    // spending it and starting again gives an observable 0 to 1 reset.
+    const quizId = 'quiz-relay-compression';
 
     const spent = viewFor(quizId, { answers: [1], correctCount: 0 });
-    expect(spent?.passMark).toBe(2);
+    expect(spent?.passMark).toBe(4);
     expect(spent?.remainingWrong).toBe(0);
 
     const newAttempt = viewFor(quizId);
-    expect(newAttempt?.passMark).toBe(2);
+    expect(newAttempt?.passMark).toBe(4);
     expect(newAttempt?.remainingWrong).toBe(1);
   });
 });

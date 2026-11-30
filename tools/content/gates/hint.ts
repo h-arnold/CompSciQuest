@@ -21,6 +21,19 @@ const UNLOCK_PREFIXES: readonly string[] = [
 ];
 const ANSWER_PATTERN = /the answer|answer is|correct option|correct answer/u;
 
+function unlockCounterKeys(value: unknown): readonly string[] {
+  const condition = asRecord(value);
+  if (condition === undefined) return [];
+  const kind = asText(condition['kind']);
+  if (kind === 'counter-at-least') return [asText(condition['key'])];
+  if (kind === 'any' || kind === 'all') {
+    return asObjectArray(condition['of']).flatMap((child) =>
+      unlockCounterKeys(child),
+    );
+  }
+  return [];
+}
+
 function levelFindings(
   hint: CardEntry,
   levels: readonly Record<string, unknown>[],
@@ -38,17 +51,19 @@ function levelFindings(
         ),
       );
     }
-    const unlock = asRecord(level['unlock']);
-    const key = asText(unlock?.['key']);
-    const hasValidKey = UNLOCK_PREFIXES.some(
-      (prefix) => key.startsWith(prefix) && key.length > prefix.length,
-    );
-    if (!hasValidKey) {
+    const keys = unlockCounterKeys(level['unlock']);
+    const invalidKey =
+      keys.find((key) =>
+        UNLOCK_PREFIXES.every(
+          (prefix) => !key.startsWith(prefix) || key.length <= prefix.length,
+        ),
+      ) ?? (keys.length === 0 ? '' : undefined);
+    if (invalidKey !== undefined) {
       found.push(
         finding(
           hint.path,
           hint.entry,
-          `unlock key '${key}' is not an agreed counter key`,
+          `unlock key '${invalidKey}' is not an agreed counter key`,
           'hint-content',
         ),
       );

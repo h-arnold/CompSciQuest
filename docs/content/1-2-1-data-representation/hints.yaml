@@ -1,254 +1,408 @@
 kind: hint
 areaId: 1-2-1-data-representation
 status: approved
-topicIds: [switch-to-bit, data-types, number-conversion, character-representation, graphics-representation, sound-representation, data-storage-units, data-compression]
+topicIds: [data-types, number-conversion, character-representation, graphics-representation, sound-representation, data-storage-units, data-compression]
 
 hintSequences:
-  - id: hint-switchyard
-    targets: [switch-to-bit, quiz-switchyard]
+  - id: hint-bin-values
+    targets: [data-types, puzzle-bin-the-values]
     levels:
       - level: 1
-        text: >-
-          The foreman worked the belt in front of you.
-          He then went back to his paperwork.
-          Each switch on it settled into one of two places.
-          Cast your mind back to that demonstration.
-          Turn to the gauge when you are ready.
-        unlock: { kind: counter-at-least, key: failed-attempts:quiz-switchyard, value: 1 }
-      - level: 2
-        text: >-
-          Those two places are called on and off.
-          A line carries a mark or it carries none.
-          Now read the switch gauge.
-          Its needle rests against a stamped line.
-          That line is the marking you need.
-          Hold both ideas together.
-          See what the needle says.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-switchyard, value: 1 }
-      - level: 3
-        text: >-
-          Work one switch at a time.
-          Set the switch.
-          Watch where the needle settles against the stamp.
-          Write down the mark it names.
-          Repeat until the belt agrees with you.
-          Give the foreman your own answer.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-switchyard, value: 2 }
-    autoOfferAfter: 1
-    cooldownTurns: 2
-
-  - id: hint-data-types
-    targets: [data-types, quiz-data-types, puzzle-sort-the-data-types]
-    levels:
-      - level: 1
-        text: >-
-          Look at the five labelled bins in the hall.
-          A single loose sample sits beside them.
-          It has no type name on it.
-          Each bin keeps one kind of value.
-          You must file the loose sample into one of them.
-          Decide what each bin will accept before you put the sample anywhere.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-sort-the-data-types, value: 3 }
-      - level: 2
-        text: >-
-          Boolean holds a True or False condition.
-          Character holds one number, letter or symbol.
-          Integer holds a whole number.
-          Real holds a number with a decimal point.
-          String holds a run of characters.
-          Each bin carries one of these labels.
-          Compare the sample's own characteristic with them.
-          Make the choice yourself.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-data-types, value: 1 }
-      - level: 3
-        text: >-
-          Now file the sample yourself.
-          Ask one question at a time.
-          Does it show a True or False condition?
-          Is it a single mark or a whole number?
-          Does it carry a decimal point?
-          Is it a run of marks?
-          Look closely for the decimal point.
-          Match what you find against the five bin labels.
-          Put the sample in the bin whose description fits.
-          One of the five is its home.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-data-types, value: 2 }
-    autoOfferAfter: 3
-    cooldownTurns: 2
-
-  - id: hint-number-systems
-    targets: [number-conversion, quiz-number-systems, puzzle-set-the-switches, puzzle-add-with-carries, puzzle-shift-the-row, puzzle-read-nibbles]
-    levels:
-      - level: 1
-        text: >-
-          Look at the carry track before you convert anything.
-          Its beads stand in columns.
-          The nibble card shows groups of squares.
-          Each position has a weight based on the base.
-          The rightmost position is the smallest.
-          Let that tell you what a digit in a place is worth.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-set-the-switches, value: 3 }
-      - level: 2
-        text: >-
-          Under the digits, write each column's place value.
-          Binary columns grow in powers of two.
-          Hexadecimal columns grow in powers of sixteen.
-          On the nibble card the squares sit in groups of four.
-          Work from the right.
-          Fill one group at a time.
-          A hexadecimal digit takes exactly one group of four beads.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-number-systems, value: 1 }
-      - level: 3
-        text: >-
-          Add from the rightmost column leftwards.
-          In each column add the two bits and any carry already waiting.
-          Follow the rule card.
-          1 + 1 gives zero.
-          Carry the one forward.
-          With a carry already waiting, the column reads one.
-          It still carries one forward.
-          Pass each carry into the next column before you move on.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-number-systems, value: 2 }
-      - level: 4
-        text: >-
-          For a shift, draw the row before you move it.
-          Draw it again afterwards.
-          Count how many columns it has.
-          A bit pushed past the last column does not vanish.
-          It drops into the tray scratched OVERFLOW under the carry lamp.
-          A bit brought in at the other end has to come from somewhere.
-          Say whether the value grows or shrinks.
-          Leave the exact figure to your own working.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-number-systems, value: 3 }
-    autoOfferAfter: 3
-    cooldownTurns: 2
-
-  - id: hint-representation
-    targets: [character-representation, graphics-representation, sound-representation, quiz-character-representation, quiz-graphics-representation, quiz-sound-representation, puzzle-match-characters, puzzle-build-mosaic, puzzle-tune-sampling]
-    levels:
-      - level: 1
-        text: >-
-          Every room here keeps its content as many small pieces.
-          Find the smallest piece first.
-          Look for one mark on a tile in the character case.
-          Look for one square in the mosaic.
-          Look for one measurement in the choir.
-          Hold that piece in view before you begin to count.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-match-characters, value: 3 }
+        text: |-
+          Bore da. The warden smooths a paper tag with her thumb and sets it beside the bins. The legend in her hand and her own remark at the rack both describe what each bin will keep. Read the two surfaces together before you decide where a sample goes.
+        unlock:
+          kind: any
+          of:
+            - kind: counter-at-least
+              key: turns-since:puzzle-bin-the-values
+              value: 0
+            - kind: counter-at-least
+              key: failed-attempts:quiz-relay-types
+              value: 2
       - level: 2
         text: |-
-          The labels in each room supply the formal terms.
-          A single mark on a tile is a character.
-          A run of characters is a string.
-          ASCII and Unicode are standardised character sets named on the stamp.
-
-          In the mosaic, resolution is the width and height in pixels.
-          Bit depth is the bits used for each pixel's colour.
-          Colour depth is measured in bits per channel (bpc).
-
-          At the desk, a sample is one measurement at a point in time.
-          Sample rate counts samples per second.
-          Bit depth counts bits per sample.
-          Bit rate multiplies sample rate by bit depth.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-representation, value: 1 }
+          The warden strokes the rim of one bin and nods at the switch on the wall. A switch settles into a True or False condition, and that kind has its own bin. The legend sorts the rest by the same idea. Match each sample to the description that fits it.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 1 }
       - level: 3
-        text: >-
-          Take one tile at a time.
-          Hold its mark against the character list on the stamp.
-          Is that exact mark in the set you are checking?
-          The spare drawer holds a tile labelled 'a different character'.
-          Test it the same way rather than trusting its label.
-          File a tile only after you have compared its mark.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-representation, value: 2 }
+        text: |-
+          The warden glances down the stair towards the switch gallery. Down there a tiny switch settles into one of two states, and up here a bin keeps that kind of value. The two ideas meet in the small tag she pressed into your hand. Work out what that tag is for and why she gave it to you.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 2 }
       - level: 4
         text: |-
-          For the mosaic, multiply width by height to get the pixels.
-          Then multiply by the bits used for each pixel.
-          That is the bits per channel times the number of channels.
-
-          For the choir, multiply sample rate by bit depth by channels by seconds.
-          Both answers arrive in bits.
-          Change unit one step at a time.
-          Divide by eight for bytes, then by 1024 for KB.
-          Stop when the unit matches what was asked.
-          The machinery hands you no ready total.
-          The figure is yours.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-representation, value: 3 }
-    autoOfferAfter: 3
+          The warden folds her arms and waits. Right bin, right sample. Take one sample at a time and read the five kinds on the legend. Ask which one describes the value in your hand. Set it down where that description points. Repeat with the next sample. If a bin refuses it, read the legend again and try another description. You do the matching.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 3 }
+    autoOfferAfter: 5
     cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: sort five samples into the five type bins. Obstacle: the bins carry no
+        useful labels until the legend is read. Misconception: a sample looks as if
+        it belongs somewhere by its appearance alone, without matching the kind a
+        bin accepts.
+      deliverer: npc-bin-warden
+      fairness: >-
+        The legend text and the warden line are the two discoverable N6 surfaces and
+        neither is quoted. The any unlock helps a player stalled before the puzzle
+        activates, and wrong answers on quiz-relay-types feed the second branch.
+        Level 2 connects the switch to the Boolean kind. Level 3 names only the
+        ancestor gallery and the switch to bin link. Level 4 gives a procedure and
+        leaves every choice to the player. W7 must record whether a wrong answer
+        changes the next attempt, as the difficulty and fairness guidance requires.
+      counterProducers:
+        "turns-since:puzzle-bin-the-values": PuzzleSystem
+        "failed-attempts:quiz-relay-types": wrong quiz answers
+        "hints-shown:hint-bin-values": show-hint
 
-  - id: hint-storage-capacity
-    targets: [data-storage-units, quiz-storage-units, puzzle-stack-the-bytes]
+  - id: hint-tally-carries
+    targets: [number-conversion, puzzle-tally-the-carries]
     levels:
       - level: 1
-        text: >-
-          Look at the eight rungs on the shelves.
-          Read the brass plate too.
-          Each rung names an amount of storage.
-          It has a neighbour above and below.
-          Notice the mark on the joint between two rungs before you convert anything.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-stack-the-bytes, value: 3 }
+        text: |-
+          The surveyor taps the lamp and watches a drop fall into the tray. The tally rod by his elbow and his own remark about the lamp both tell you how the marks behave. Read them before you work the columns. He sounds certain. The lamp keeps disagreeing with him.
+        unlock:
+          kind: any
+          of:
+            - kind: counter-at-least
+              key: turns-since:puzzle-tally-the-carries
+              value: 0
+            - kind: counter-at-least
+              key: failed-attempts:quiz-relay-conversion
+              value: 2
       - level: 2
-        text: >-
-          Write the units in order.
-          The chain reads bit, nibble, byte, kilobyte, megabyte, gigabyte, terabyte, petabyte.
-          A nibble is four bits.
-          A byte is eight bits.
-          From the byte upward, each joint carries a multiplier of ×1024.
-          The plate states that one kilobyte holds 1,024 bytes.
-          Set each multiplier beside its joint.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-storage-capacity, value: 1 }
-      - level: 3
-        text: >-
-          Move one rung at a time.
-          Never skip a joint.
-          Going up, multiply by the factor marked on the joint.
-          Going down, divide by it.
-          Those factors are powers of two.
-          Use 1024 at every joint.
-          The stack keeper counts by the marked factors.
-          A decimal answer will not do.
-          Write each step down until the unit matches the one requested.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-storage-capacity, value: 2 }
-    autoOfferAfter: 3
-    cooldownTurns: 2
-
-  - id: hint-compression-ratio
-    targets: [data-compression, quiz-data-compression, puzzle-pack-the-archive]
-    levels:
-      - level: 1
-        text: >-
-          The press is meant to make a file smaller while leaving it usable.
-          Two settings are cut into the die.
-          Lossless sits at one end.
-          Lossy sits at the other.
-          Before you choose, decide what 'usable' means for the file in your tray.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-pack-the-archive, value: 3 }
-      - level: 2
-        text: >-
-          In the glass window one column is labelled original.
-          The other is labelled compressed.
-          Write down both sizes.
-          Be clear which is the starting size and which is the result.
-          The ratio compares the original against the compressed size.
-          Watch what each tray does.
-          The first returns the file exactly.
-          The second comes back a little blurred.
-          That difference separates the two settings.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-compression-ratio, value: 1 }
+        text: |-
+          The surveyor straightens, then glances at the rod again. The marks on the rod run in a pattern, and a value pushed past one column moves into the next. That is the link between the two clues you have read. Work each column with that in mind. The lamp only stops when the extra value has a proper home.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-tally-carries, value: 1 }
       - level: 3
         text: |-
-          Form the ratio as original divided by compressed.
-          Cancel it down as you would a fraction.
-          If a size is missing, rearrange the ratio.
-          Compressed equals original divided by the ratio.
-          Original equals compressed multiplied by the ratio.
-
-          At the lever, justify your setting.
-          Ask whether the file must return exactly.
-          Ask whether it may lose a little quality.
-          Say why you chose as you did.
-          The figure and the choice are yours.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-compression-ratio, value: 2 }
-    autoOfferAfter: 3
+          The surveyor points back towards the relay hall, where whole numbers sit in their own bin. Those integer values become binary patterns when you add them here. The marker he handed you belongs to that connection. Work out what it is for before you use the tray.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-tally-carries, value: 2 }
+      - level: 4
+        text: |-
+          The surveyor says it again, plainly pleased with himself. It is just a carry. Begin at the rightmost column and write the total there. If a value has nowhere left to sit, pass it into the next column and include it in that column's total. Move left one column at a time. When the tray goes still, describe the carry that cleared it. The figures come from your own working.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-tally-carries, value: 3 }
+    autoOfferAfter: 5
     cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: work the addition and clear the stray carry so the lamp stops.
+        Obstacle: the lamp drips spare ones into the tray while the surveyor talks
+        over it. Misconception: the columns can be added without giving the extra
+        value somewhere to go.
+      deliverer: npc-carry-surveyor
+      fairness: >-
+        The tally rod marks and the surveyor line are the two N6 surfaces. The any
+        unlock covers a player stalled before activation and the conversion quiz
+        branch covers wrong answers. Level 2 joins the mark pattern to the carry.
+        Level 3 names only the ancestor hall and the integer to binary link. No
+        shift or overflow number appears. W7 must check that the next attempt
+        changes after a wrong answer.
+      counterProducers:
+        "turns-since:puzzle-tally-the-carries": PuzzleSystem
+        "failed-attempts:quiz-relay-conversion": wrong quiz answers
+        "hints-shown:hint-tally-carries": show-hint
+
+  - id: hint-verify-glyphs
+    targets: [character-representation, puzzle-verify-the-glyphs]
+    levels:
+      - level: 1
+        text: |-
+          The registrar draws a ruler along a tile and stops at a chipped corner. The tile's own label and her remark about tools at the rack both warn you what happens to loose glyphs. Read them before you reach for anything. The dust has opinions.
+        unlock:
+          kind: any
+          of:
+            - kind: counter-at-least
+              key: turns-since:puzzle-verify-the-glyphs
+              value: 0
+            - kind: counter-at-least
+              key: failed-attempts:quiz-relay-characters
+              value: 2
+      - level: 2
+        text: |-
+          The registrar sets the ruler down and straightens the tray. A mark is stored as a number, and a standardised set is the agreed list that gives each mark its number. The tile carries a mark, and a damaged one troubles her because it can pass as a different mark. Compare the tile against the list before you call it safe.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-verify-glyphs, value: 1 }
+      - level: 3
+        text: |-
+          The registrar nods towards the counting deck below, where patterns of bits stand for numbers. A stored character gets its own number from an agreed list, and that is what the binary patterns there can express. The slip she pressed on you belongs to that link. Work out what it is for before you lift a tool.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-verify-glyphs, value: 2 }
+      - level: 4
+        text: |-
+          The registrar looks at the tray without smiling. Lovely. Take one tile at a time and check its mark against the list in front of you. If the corner is damaged, set the tile aside and find a clean one. Only a tile you have checked earns a place under the tool. Work through the tray at your own pace. Your eye makes the judgement.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-verify-glyphs, value: 3 }
+    autoOfferAfter: 5
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: verify the tiles before a mark tool is lifted. Obstacle: a chipped
+        corner and grey dust make an unchecked tile look usable. Misconception:
+        a tile can be trusted from its label rather than checked against the list.
+      deliverer: npc-character-registrar
+      fairness: >-
+        The tile label and the registrar line are the two N6 surfaces. The any
+        unlock covers pre activation stalling and the characters quiz branch. Level
+        2 connects the stored mark to the agreed list. Level 3 names only the
+        ancestor deck and the binary to character code link. No set membership and
+        no particular character key is fixed. W7 must confirm the next attempt
+        changes after a wrong answer.
+      counterProducers:
+        "turns-since:puzzle-verify-the-glyphs": PuzzleSystem
+        "failed-attempts:quiz-relay-characters": wrong quiz answers
+        "hints-shown:hint-verify-glyphs": show-hint
+
+  - id: hint-frame-mosaic
+    targets: [graphics-representation, puzzle-frame-the-mosaic]
+    levels:
+      - level: 1
+        text: |-
+          The framer tilts the frame until its empty spaces catch the light. The frame's own notice and her remark beside it both explain why a damaged mark cannot go in. Read the two surfaces before you choose a tile. She apologises to the frame. It stays stubborn.
+        unlock:
+          kind: any
+          of:
+            - kind: counter-at-least
+              key: turns-since:puzzle-frame-the-mosaic
+              value: 0
+            - kind: counter-at-least
+              key: failed-attempts:quiz-relay-graphics
+              value: 2
+      - level: 2
+        text: |-
+          The framer sets a clean cloth on the bench. A vector image is stored as a mathematical outline and scales without losing its shape. A raster image is stored as a grid of pixels, and each pixel holds a colour value. The frame wants a tile whose mark has been checked, because an unchecked mark would put the wrong value in that grid. Bring the two ideas together before you set anything.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-frame-mosaic, value: 1 }
+      - level: 3
+        text: |-
+          The framer looks down towards the counting deck, where binary patterns stand for numbers. A pixel's colour is stored as a binary value, so those patterns are the same idea in a different setting. The chip she gave you belongs to that link. Work out what it is for before you set a tile.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-frame-mosaic, value: 2 }
+      - level: 4
+        text: |-
+          The framer whispers to the frame. Forgive the frame. Choose a tile you have already checked. Hold its mark up to the light and compare it with the outline you want. Set it into an empty space and see whether the frame accepts it. If it balks, try the other checked tile. The final arrangement is yours.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-frame-mosaic, value: 3 }
+    autoOfferAfter: 5
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: set verified tiles in the frame and name the storage model.
+        Obstacle: the frame rejects a chipped glyph. Misconception: any tile that
+        looks right can be set, and image storage needs no reason.
+      deliverer: npc-mosaic-framer
+      fairness: >-
+        The frame notice and the framer line are the two N6 surfaces. The any
+        unlock covers pre activation stalling and the graphics quiz branch. Level
+        2 connects vector and raster to a checked tile. Level 3 names only the
+        ancestor deck and the binary to pixel colour link. No bits per pixel figure
+        is stated. W7 must confirm that wrong answers change the next attempt.
+      counterProducers:
+        "turns-since:puzzle-frame-the-mosaic": PuzzleSystem
+        "failed-attempts:quiz-relay-graphics": wrong quiz answers
+        "hints-shown:hint-frame-mosaic": show-hint
+
+  - id: hint-file-marks
+    targets: [character-representation, puzzle-file-the-marks]
+    levels:
+      - level: 1
+        text: |-
+          The framer smooths the form on the rack with the flat of her hand. Its own notice describes two results waiting for a place, and her remark beside it says what happens once both are there. Read the two surfaces together. The arch answers to the results themselves, and one of those results may still be missing.
+        unlock: { kind: counter-at-least, key: turns-since:puzzle-file-the-marks, value: 0 }
+      - level: 2
+        text: |-
+          The framer straightens the form and reads the two notices again. One result comes from a tile you checked at the type rack. The other comes from the frame once it accepted a checked glyph. The storey opens by itself when both results exist. Work out which of the two has not happened yet.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 1 }
+      - level: 3
+        text: |-
+          The framer smooths a corner of the form and steps back. Forgive the frame. Return to the mark racks and check both results at their source. Was the glyph tile stamped with the pad you were given, and was a checked tile set into the frame you have seen? If one of those two actions has not happened, that is the result still missing. Do it there and the storey will settle itself.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 2 }
+    autoOfferAfter: 4
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: open the south arch by having both mark storey results in place.
+        Obstacle: one of the two sibling actions is still missing, so the sign off
+        never fires and the arch stays shut. Misconception: both results are
+        already in place. The player must check that the stamp pad was used on the
+        glyph tile and that the glyph tile was set in the frame.
+      deliverer: npc-mosaic-framer
+      fairness: >-
+        The form notice and the framer line are the two N6 surfaces and neither is
+        quoted. The sign off names both real sibling actions because a player
+        stalls when one of them is still missing, and level 2 joins them without
+        assuming either is done. Level 1 uses turns-since alone and its
+        autoOfferAfter of 4 is genuine stuck evidence. The rungs add no paperwork
+        step and give no course fact or solution.
+      counterProducers:
+        "turns-since:puzzle-file-the-marks": PuzzleSystem
+        "hints-shown:hint-file-marks": show-hint
+
+  - id: hint-sample-wave
+    targets: [sound-representation, puzzle-sample-the-wave]
+    levels:
+      - level: 1
+        text: |-
+          The sampler sets a wedge on the bench and does not look up. Noted. The bench notice and her short remark both mention the wedge and the sample rate, the number of measurements taken each second. Read them together. A loose wedge lets a sample drift.
+        unlock:
+          kind: any
+          of:
+            - kind: counter-at-least
+              key: turns-since:puzzle-sample-the-wave
+              value: 0
+            - kind: counter-at-least
+              key: failed-attempts:quiz-relay-sound
+              value: 2
+      - level: 2
+        text: |-
+          The sampler slides the wedge a little and waits. A sample is one measurement taken at a point in time. The sample rate counts how many of those measurements happen each second, and a higher rate keeps more of the original sound. The bit depth counts the bits used for each measurement. The wedge keeps that measurement from drifting. Put those ideas together before you take anything.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-sample-wave, value: 1 }
+      - level: 3
+        text: |-
+          The sampler glances towards the mark racks, where each pixel carries a colour value stored in a fixed number of bits. Sound uses bits for each measurement in the same way. The card she handed you is for that comparison. Work out what it is for before you seat anything on the bench.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-sample-wave, value: 2 }
+      - level: 4
+        text: |-
+          The sampler writes one line in her notebook. Seat the wedge firmly. Take one measurement at a chosen moment and note when you took it. Take a second measurement a little later and compare the two. Decide what the gap between them does to the quality of the result. Then name the rate that produced them. The figures are yours.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-sample-wave, value: 3 }
+    autoOfferAfter: 5
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: take a clean sample and name the rate effect. Obstacle: the wedge is
+        not seated and an unseated sample drifts. Misconception: the wedge can be
+        skipped, or the bit rate and the bit depth are the same thing.
+      deliverer: npc-wave-sampler
+      fairness: >-
+        The bench notice and the sampler line are the two N6 surfaces. The any
+        unlock covers pre activation stalling and the sound quiz branch. Level 2
+        links sample, sample rate and bit depth with short glosses. Level 3 names
+        only the ancestor racks and the pixel to sound bit depth link. No higher
+        rate is called free and no wedge is called optional. W7 must record whether
+        a wrong answer changes the next attempt.
+      counterProducers:
+        "turns-since:puzzle-sample-the-wave": PuzzleSystem
+        "failed-attempts:quiz-relay-sound": wrong quiz answers
+        "hints-shown:hint-sample-wave": show-hint
+
+  - id: hint-climb-ladder
+    targets: [data-storage-units, puzzle-climb-the-ladder]
+    levels:
+      - level: 1
+        text: |-
+          The auditor flicks a flaking label with a fingernail and smiles at the gap. The ladder's stamped line and his remark about sealing both tell you where a missing label leaves a weakness. Read the two surfaces before you climb. The shelves keep their own record.
+        unlock:
+          kind: any
+          of:
+            - kind: counter-at-least
+              key: turns-since:puzzle-climb-the-ladder
+              value: 0
+            - kind: counter-at-least
+              key: failed-attempts:quiz-relay-capacity
+              value: 2
+      - level: 2
+        text: |-
+          The auditor checks a tally against the ladder and looks pleased with it. I already checked. The units climb in a chain. From the byte upward, each step uses the same multiplier, because the prefixes are based on two. A missing label is where rot gets in.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-climb-ladder, value: 1 }
+      - level: 3
+        text: |-
+          The auditor looks across at the mark racks, where an image's storage is worked out from its dimensions and its bits. A total like that has to be expressed somewhere on a chain of units. The slip he handed you belongs to that connection. Work out what it is for before you touch a shelf.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-climb-ladder, value: 2 }
+      - level: 4
+        text: |-
+          The auditor folds his arms and waits for a total. Start at the unit you have and write it down. Move one step along the chain at a time. Multiply when you climb and divide when you come down, using the multiplier marked at each step. Stop when the unit matches the one you were asked for. Seal the shelves once the labels make sense. The number you reach is your own work.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-climb-ladder, value: 3 }
+    autoOfferAfter: 5
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: climb the base two chain and seal the shelves. Obstacle: upper labels
+        flake, so the multipliers have to be recovered from the chain itself.
+        Misconception: a decimal step will serve, or a label is decoration only.
+      deliverer: npc-capacity-auditor
+      fairness: >-
+        The ladder line and the auditor line are the two N6 surfaces. The any unlock
+        covers pre activation stalling and the capacity quiz branch. Level 2 states
+        the base two multiplier from the byte upward without a 1000 based unit.
+        Level 3 names only the ancestor racks and the image to capacity link. No
+        numeric result is fixed. W7 must record whether a wrong answer changes the
+        next attempt.
+      counterProducers:
+        "turns-since:puzzle-climb-the-ladder": PuzzleSystem
+        "failed-attempts:quiz-relay-capacity": wrong quiz answers
+        "hints-shown:hint-climb-ladder": show-hint
+
+  - id: hint-sign-signals
+    targets: [sound-representation, puzzle-sign-the-signals]
+    levels:
+      - level: 1
+        text: |-
+          The auditor draws a finger down the ledger's two empty columns and hums. Its own notice describes two results the vault expects, and his remark at the ladder tells you what opens when both are present. Read them together. The lift door answers to the results themselves, and one of the two may still be outstanding.
+        unlock: { kind: counter-at-least, key: turns-since:puzzle-sign-the-signals, value: 0 }
+      - level: 2
+        text: |-
+          The auditor taps the bench side of the vault and then the ladder. One result comes from the sample at the sound bench. The other comes from sealing the shelves with the rule. The lift door opens by itself once both results exist. I already checked. Work out which of those two actions is still missing.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-sign-signals, value: 1 }
+      - level: 3
+        text: |-
+          The auditor folds his arms and steps back. Return to the vault and check both results at their source. Was the tone wedge seated on the sound bench, and was the capacity rule used on the ladder? If either action has not happened, that is the result still missing. Use the tools you already hold there and the lift door opens by itself.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-sign-signals, value: 2 }
+    autoOfferAfter: 4
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: open the lift door by having both vault results in place. Obstacle:
+        one of the two sibling actions is still missing, so the sign off never
+        fires and the door stays shut. Misconception: both results are already in
+        place. The player must check the tone wedge on the sound bench and the
+        capacity rule on the capacity ladder.
+      deliverer: npc-capacity-auditor
+      fairness: >-
+        The ledger notice and the auditor line are the two N6 surfaces and neither
+        is quoted. The sign off names both real sibling actions because a player
+        stalls when one of them is still missing, and level 2 joins them without
+        assuming either is done. Level 1 uses turns-since alone and autoOfferAfter
+        4 is genuine stuck evidence. The rungs add no paperwork step and give no
+        solution.
+      counterProducers:
+        "turns-since:puzzle-sign-the-signals": PuzzleSystem
+        "hints-shown:hint-sign-signals": show-hint
+
+  - id: hint-bale-archive
+    targets: [data-compression, puzzle-bale-the-archive]
+    levels:
+      - level: 1
+        text: |-
+          The packer tests the cord with both hands and sighs at it. It will never fit. The press notice and his remark beside it both name the two things he wants from you. Read them before you choose a setting. The old plate above the press still reads Eryri, from when someone thought the loft had a view.
+        unlock:
+          kind: any
+          of:
+            - kind: counter-at-least
+              key: turns-since:puzzle-bale-the-archive
+              value: 0
+            - kind: counter-at-least
+              key: failed-attempts:quiz-relay-compression
+              value: 2
+      - level: 2
+        text: |-
+          The packer turns a dial and immediately turns it back. Compression shrinks a file while keeping it usable. Lossless lets you unpack the file again exactly as it was. Lossy reduces more but gives back a changed file. The press wants both the method and the ratio, which sets the original size against the compressed size. Decide what your file needs before you commit.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-bale-archive, value: 1 }
+      - level: 3
+        text: |-
+          The packer nods down towards the signal vault, where capacity is measured in units along a chain. A compressed file has a size that belongs on that chain, and the ratio relates that size to the original. The measure in your hand belongs to that link. Work out what it is for before you use the press.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-bale-archive, value: 2 }
+      - level: 4
+        text: |-
+          The packer shrugs and holds out a length of cord. Tie the file first, so the press receives something it can measure. Note the size before compression and the size afterwards. Form the ratio from the original size and the compressed size, in that order. State the method you chose and why the file will still be usable. The figure is yours to give.
+        unlock: { kind: counter-at-least, key: hints-shown:hint-bale-archive, value: 3 }
+    autoOfferAfter: 5
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: bale by a lossless method and state the ratio. Obstacle: the press
+        rejects loose files and will not choose a method. Misconception: a smaller
+        file is always a better one, or the ratio takes the compressed size first.
+      deliverer: npc-archive-packer
+      fairness: >-
+        The press notice and the packer line are the two N6 surfaces. The any unlock
+        covers pre activation stalling and the compression quiz branch. Level 2
+        separates lossless from lossy without saying lossy keeps everything, and
+        states the ratio in the right order. Level 3 names only the ancestor vault
+        and the storage to ratio link. Eryri is one unobtrusive place aside. W7 must
+        record whether a wrong answer changes the next attempt.
+      counterProducers:
+        "turns-since:puzzle-bale-the-archive": PuzzleSystem
+        "failed-attempts:quiz-relay-compression": wrong quiz answers
+        "hints-shown:hint-bale-archive": show-hint

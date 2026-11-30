@@ -1,4 +1,6 @@
 // Canonical definition from application-and-ui.md §3.2.
+import type { Effect } from '../core/effects/Effect';
+
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
@@ -17,6 +19,14 @@ export interface ItemDefinition {
     readonly success: string;
     readonly blocked?: string;
   };
+  // Optional targeted `use <item> on <target>` rows; omit when absent (§5.2,
+  // areas.md §7). The card author supplies every identifier and effect.
+  readonly targetedUses?: readonly {
+    readonly targetId: string;
+    readonly roomId: string;
+    readonly requires?: readonly string[];
+    readonly effects: readonly Effect[];
+  }[];
   // §12: an optional collectible duck; omit otherwise (bible §12).
   readonly collection?: 'duck';
 }

@@ -84,18 +84,16 @@ retry friction.
   hazard and costs no life.
 - **Role:** a mandatory first lesson before the teaching-zone ports open. The
   player may leave and re-enter, but `tutorial-complete` is required to enter
-  The Switchyard or The Pattern Mill.
+  The Relay Tower or The Pattern Mill.
 - **Hub connection:** `room-network-hub` gains an ungated **south** exit to the
   Intake Bay. South keeps the route on the same two-dimensional plane as the hub
   for any future map feature.
-- **Teaching-zone gates:** the hub's east exit to `room-switch-floor`, the hub's
-  north exit to `room-1-4-concourse`, and `room-entry-interface`'s east exit to
-  `room-switch-floor` require `tutorial-complete` (N6). Returns to the hub and the
-  optional older-interface detour remain ungated.
-- **Ownership correction:** `room-entry-interface` is declared in
-  `docs/content/1-2-1-data-representation/rooms.yaml`. Its gate, clue prose and
-  plaque therefore belong to the Switchyard rooms writer. The arrival rooms card
-  receives only the world `areaIds` addition.
+- **Teaching-zone gates:** the hub's east exit to `room-relay-dock` and its north
+  exit to `room-1-4-concourse` require `tutorial-complete` (N6). The south route
+  and the west return to arrival stay ungated.
+- **Ownership:** `item-assistance-interface-plaque` is declared in
+  `docs/content/1-2-1-data-representation/rooms.yaml`, fixed in `room-relay-dock`.
+  The arrival rooms card carries only the world declaration.
 
 ### 1.1 Room cluster and two-dimensional loop
 
@@ -583,20 +581,20 @@ form, never the size of the pupil.
 
 All IDs and aliases below are ratified in the approved cards (D2).
 
-| ID                                 | Aliases                                | Room                   | Portable | Purpose                                                                          |
-| ---------------------------------- | -------------------------------------- | ---------------------- | -------- | -------------------------------------------------------------------------------- |
-| `item-assistance-tally-token`      | tally token, intake token              | Intake                 | yes      | `take`, `drop`, `inventory` practice; three scratches and a peeled-label shadow. |
-| `item-assistance-observation-card` | observation card, observation slip     | Intake                 | no       | Fixed evidence for Nia's independent observation.                                |
-| `item-assistance-instruction-card` | instruction card, practice instruction | Demonstration          | no       | Fixed four step bench commands; Mateo reads them.                                |
-| `item-assistance-practice-key`     | practice key, demo key                 | Demonstration          | yes      | Item-first cabinet unlock; the block is the handover prop, not the key.          |
-| `item-assistance-practice-cabinet` | practice cabinet, demo cabinet         | Demonstration          | no       | Reversible `unlock`, `open`, `put`, `close` practice.                            |
-| `item-assistance-practice-block`   | practice block, demo block             | Demonstration          | yes      | Non-essential `put` practice; losing it cannot strand the ward.                  |
-| `item-assistance-practice-bell`    | practice bell, demo bell               | Demonstration          | no       | Harmless positive `use` practice; content-declared action seam deferred.         |
-| `item-assistance-practice-crank`   | practice crank, demo crank             | Demonstration          | no       | Fixed mechanism Kofi cycles after examining it.                                  |
-| `item-assistance-audit-card`       | audit card, choice card                | Records                | no       | Priya's CHECKED/ASSUMED choice and its printed evidence.                         |
-| `item-assistance-recovery-board`   | recovery board, pupil record board     | Records                | no       | Essential clue: four pupil records plus ORIENTATION PASS.                        |
-| `item-assistance-calibration-dial` | calibration dial, assistance dial      | Records                | no       | Final `use` target and second essential puzzle clue.                             |
-| `item-assistance-interface-plaque` | ward port plaque, teaching-port plaque | `room-entry-interface` | no       | Second clue for the older interface's gated east exit.                           |
+| ID                                 | Aliases                                | Room              | Portable | Purpose                                                                          |
+| ---------------------------------- | -------------------------------------- | ----------------- | -------- | -------------------------------------------------------------------------------- |
+| `item-assistance-tally-token`      | tally token, intake token              | Intake            | yes      | `take`, `drop`, `inventory` practice; three scratches and a peeled-label shadow. |
+| `item-assistance-observation-card` | observation card, observation slip     | Intake            | no       | Fixed evidence for Nia's independent observation.                                |
+| `item-assistance-instruction-card` | instruction card, practice instruction | Demonstration     | no       | Fixed four step bench commands; Mateo reads them.                                |
+| `item-assistance-practice-key`     | practice key, demo key                 | Demonstration     | yes      | Item-first cabinet unlock; the block is the handover prop, not the key.          |
+| `item-assistance-practice-cabinet` | practice cabinet, demo cabinet         | Demonstration     | no       | Reversible `unlock`, `open`, `put`, `close` practice.                            |
+| `item-assistance-practice-block`   | practice block, demo block             | Demonstration     | yes      | Non-essential `put` practice; losing it cannot strand the ward.                  |
+| `item-assistance-practice-bell`    | practice bell, demo bell               | Demonstration     | no       | Harmless positive `use` practice; content-declared action seam deferred.         |
+| `item-assistance-practice-crank`   | practice crank, demo crank             | Demonstration     | no       | Fixed mechanism Kofi cycles after examining it.                                  |
+| `item-assistance-audit-card`       | audit card, choice card                | Records           | no       | Priya's CHECKED/ASSUMED choice and its printed evidence.                         |
+| `item-assistance-recovery-board`   | recovery board, pupil record board     | Records           | no       | Essential clue: four pupil records plus ORIENTATION PASS.                        |
+| `item-assistance-calibration-dial` | calibration dial, assistance dial      | Records           | no       | Final `use` target and second essential puzzle clue.                             |
+| `item-assistance-interface-plaque` | ward port plaque, teaching-port plaque | `room-relay-dock` | no       | Kept clue surface for the teaching port in the Relay Tower entry room.           |
 
 Every fixed item receives in-world take-refusal text or the approved fallback
 (N5, D3). Room descriptions name resident actors and intended nouns physically
@@ -884,8 +882,8 @@ Do not add new nouns, aliases or mechanics beyond them.
 | Demonstration | `item-assistance-practice-crank`   | Two chalk marks, handle worn smooth                                                                                              | Kofi's cycle after `examine`                        |
 | Demonstration | `item-duck-clive`                  | Hidden in the cabinet, name inked on the underside, no room prose names it                                                       | Optional collection, no lesson or gate              |
 | Records       | `item-assistance-audit-card`       | Claim, evidence, CHECKED and ASSUMED definitions, Priya's drafts, under glass                                                    | Priya's choice and reason                           |
-| Records       | `item-assistance-recovery-board`   | Five slots, four names inked, ORIENTATION PASS slot, all five required before the ports open                                   | Final puzzle clue one                               |
-| Records       | `item-assistance-calibration-dial` | Five sockets, labels, one red power light, sockets that light as records arrive                                                | Final puzzle clue two, `use` target                 |
+| Records       | `item-assistance-recovery-board`   | Five slots, four names inked, ORIENTATION PASS slot, all five required before the ports open                                     | Final puzzle clue one                               |
+| Records       | `item-assistance-calibration-dial` | Five sockets, labels, one red power light, sockets that light as records arrive                                                  | Final puzzle clue two, `use` target                 |
 
 **Player-facing description constraints.** The practice block's "no route
 dependency" note is an authoring instruction. It must not appear in the
@@ -981,8 +979,8 @@ carries `actorId`; locality is expressed through `in-room`/`in-area` in
 | `topic-ai-ward-failure`       | `special`; Records; `fail`, `lives`, `retry`                                                                                              | Zero-life failure, no movement and unlimited retries.                                                      |
 | `topic-ai-ward-save`          | `special`; Records; `save`, `load`, `download`, `import`, `restart`                                                                       | Manual browser storage and portable file; no undo or slot choice, with one slot autosaved after each turn. |
 | `topic-ai-ward-quiz`          | `special`; Records; `orientation`, `audit`, `test`, `practice test`, `start quiz`, `begin quiz`; all four recovery flags; not quiz-passed | Explains the 3-of-4, zero-life, unlimited-retry audit and starts `quiz-assistance-orientation`.            |
-| `topic-ai-ward-quiz-gate`     | `special`; Records; the same orientation keyword set; at least one recovery flag missing; not quiz-passed                                | Refuses an early audit ask in the AI's voice and names the four signed records and their sources.          |
-| `topic-ai-ward-calibration`   | `special`; Records; quiz-passed; not puzzle-solved                                                                                        | Names `use calibration dial` in the first reply, then restates the board as a checklist.                  |
+| `topic-ai-ward-quiz-gate`     | `special`; Records; the same orientation keyword set; at least one recovery flag missing; not quiz-passed                                 | Refuses an early audit ask in the AI's voice and names the four signed records and their sources.          |
+| `topic-ai-ward-calibration`   | `special`; Records; quiz-passed; not puzzle-solved                                                                                        | Names `use calibration dial` in the first reply, then restates the board as a checklist.                   |
 | `topic-ai-ward-complete`      | `special`; ward; puzzle-solved                                                                                                            | Confirms the teaching-zone ports are open.                                                                 |
 
 `topic-ai-ward-quiz-gate` is the W7 addition approved by the user on
@@ -1081,7 +1079,7 @@ straightforward. Prompts name the actor and registered fixture explicitly; bare
 | `priya-choice-taken`                      | `topic-priya-choice-made`               | `topic-priya-choice-reason`; `topic-priya-choice-start` activity/resume. |
 | `quiz-passed:quiz-assistance-orientation` | Quiz `onPass`                           | Dial guard and final puzzle.                                             |
 | `assistance-dial-calibrated`              | Successful `use assistance dial`        | Final puzzle only.                                                       |
-| `tutorial-complete`                       | `puzzle-calibrate-assistance` `onSolve` | Hub east, hub north, older-interface east.                               |
+| `tutorial-complete`                       | `puzzle-calibrate-assistance` `onSolve` | Hub east, hub north.                                                     |
 
 The four recoveries may occur in any order. The quiz starts only after all four.
 The dial succeeds only after the quiz pass. The final puzzle then sets
@@ -1313,7 +1311,7 @@ per sequence, so a first hint in the Demonstration Ward starts at level 1.
    open job is east to the Demonstration Ward. If it is not, the observation card
    is clipped flat on the counter and Nia asks the AI to describe it first.
    Examine the card yourself with `examine observation card`, then `ask Nia about
-   the observation card`. Looking is your job, and the AI will not do it for her."
+the observation card`. Looking is your job, and the AI will not do it for her."
 2. Unlock 1. "The OBSERVE step asks for one feature, the detail that would pick
    this card out of a drawer of otherwise identical cards. Compare the card in front of you
    with that question before you speak to Nia."
@@ -1321,7 +1319,7 @@ per sequence, so a first hint in the Demonstration Ward starts at level 1.
    and the open job is east through the doorway to the Demonstration Ward. The
    tally token is optional carrying practice, not part of the record. If her
    record is not written, use `examine observation card`, then `ask Nia about the
-   observation card`, and she writes the record when you ask. Looking is your
+observation card`, and she writes the record when you ask. Looking is your
    job, and the AI will not do it for her."
 
 **`hint-assistance-demonstration`**, targets
@@ -1354,8 +1352,8 @@ per sequence, so a first hint in the Demonstration Ward starts at level 1.
    Records Office has three jobs in order: Priya's choice and reason, the four
    question audit, then the calibration. If Priya's column is marked and her
    reason is written, the open job is the audit, so `ask AI about the
-   orientation` to begin. If it is not, `talk-to Priya`, then `ask Priya about
-   the audit card`. That card prints a claim and its evidence for the reason."
+orientation` to begin. If it is not, `talk-to Priya`, then `ask Priya about
+the audit card`. That card prints a claim and its evidence for the reason."
 2. Unlock 1. "If the audit has been passed, all five records are complete and the
    last job is the calibration dial in the Records Office. If the audit has not
    been passed, the ORIENTATION PASS record is the four question audit, and each
@@ -1399,11 +1397,10 @@ in the three ward rooms.
 Every locked teaching-zone route and the final puzzle has an in-fiction
 justification and at least two discoverable clues (N6).
 
-| Gate or puzzle       | Clue 1                                                                                                                                                    | Clue 2                                                                                                                                                                  |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hub east and north   | Hub prose: "South opens into the Assistance Ward. The east and north teaching sockets stay dark until the ward's calibration mark is entered."            | `item-port-label`: "TEACHING PORTS: LIVE AFTER ASSISTANCE WARD CALIBRATION." Reinforced by amended `topic-ai-escape`.                                                   |
-| Older-interface east | Room prose: "The east arrow is dark until the Assistance Ward's calibration mark is entered; the opening behind you still returns to the hub."            | `item-assistance-interface-plaque`: "NO SIGNAL UNTIL ASSISTANCE WARD CALIBRATION. THE ROUTE BACK REMAINS OPEN."                                                         |
-| Final calibration    | Recovery board: "OBSERVE — Nia. READ — Mateo. REASON — Priya. OPERATE — Kofi. ORIENTATION PASS — the AI's practice audit. All five records are required." | Dial labels: "OBSERVE, READ, REASON, OPERATE, ORIENTATION PASS. Empty sockets keep the teaching ports dark." Early-use feedback repeats the blocker without solving it. |
+| Gate or puzzle     | Clue 1                                                                                                                                                    | Clue 2                                                                                                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hub east and north | Hub prose: "South opens into the Assistance Ward. The east and north teaching sockets stay dark until the ward's calibration mark is entered."            | `item-port-label`: "TEACHING PORTS: LIVE AFTER ASSISTANCE WARD CALIBRATION." Reinforced by `topic-ai-escape`.                                                           |
+| Final calibration  | Recovery board: "OBSERVE — Nia. READ — Mateo. REASON — Priya. OPERATE — Kofi. ORIENTATION PASS — the AI's practice audit. All five records are required." | Dial labels: "OBSERVE, READ, REASON, OPERATE, ORIENTATION PASS. Empty sockets keep the teaching ports dark." Early-use feedback repeats the blocker without solving it. |
 
 Failure text gives a changed hypothesis, not a bare refusal (N5). Quiz failure
 explains the result, costs no life, does not move the pupil and permits another
@@ -1417,8 +1414,8 @@ completion without resetting progress (difficulty-and-fairness §2.7).
    and north; revise dark/live prose and `item-port-label`.
 2. `network-hub/npcs.yaml`: amend `topic-ai-escape` to name the ward checkpoint and
    safe south route.
-3. `1-2-1-data-representation/rooms.yaml`: add `tutorial-complete` to
-   `room-entry-interface` east; add the clue prose and interface plaque.
+3. `1-2-1-data-representation/rooms.yaml`: `room-relay-dock` is the entry room and
+   keeps the interface plaque as a clue surface.
 4. `entry-interface/rooms.yaml`: add `area-assistance-ward` to the single world's
    `areaIds`.
 5. `entry-interface/npcs.yaml`: exclude the ward from global `topic-ai-default`
@@ -1493,7 +1490,7 @@ Every returned batch must pass `content:validate` before `content-critic` and
 `pck-reviewer` run in parallel (D5, V1, V2). The PCK review checks that the
 satire creates no false AI or cognitive claim and that the tutorial is
 age-appropriate. The accepted V4 trace must then route through the ward before
-The Switchyard and prove the three teaching-zone gates, every practice system
+The Relay Tower and prove the teaching-zone gates, every practice system
 and the unchanged whole-game win path (V4). W6 generation and the W7 content
 playtest follow only after acceptance and the required runtime seams.
 

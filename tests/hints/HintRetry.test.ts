@@ -23,7 +23,6 @@ import {
   authoredNpc,
   authoredState,
   eventTypes,
-  FOREMAN_ID,
   messageTexts,
   readSave,
   switchyardProgress,
@@ -33,9 +32,12 @@ import { installFakeDocument, restoreDocument } from '../fixtures/ui';
 
 type AuthoredFixture = ReturnType<typeof authoredGame>;
 
+const ENGINEER_ID = 'npc-relay-engineer';
+const WARDEN_ID = 'npc-bin-warden';
+
 const STALE_HINTS: GameStateDto['hints'] = {
-  'hint-switchyard': { levelsShown: [1], lastShownTurn: 1 },
-  'hint-data-types': { levelsShown: [1], lastShownTurn: 2 },
+  'hint-tally-carries': { levelsShown: [1], lastShownTurn: 1 },
+  'hint-bin-values': { levelsShown: [1], lastShownTurn: 2 },
 };
 
 function authoredLevelOneHintText(hintId: string): string {
@@ -89,14 +91,14 @@ function retryState(
   hints: GameStateDto['hints'] = STALE_HINTS,
 ): ReturnType<typeof authoredState> {
   return authoredState({
-    roomId: 'room-switch-floor',
+    roomId: 'room-switch-gallery',
     progress: [switchyardProgress()],
-    quizAttempts: { 'quiz-switchyard': 1 },
+    quizAttempts: { 'quiz-relay-prologue': 1 },
     hints,
     npcs: {
-      [FOREMAN_ID]: authoredNpc(FOREMAN_ID, {
-        stateId: 'talking',
-        activeNodeId: 'node-foreman-switch-lesson',
+      [ENGINEER_ID]: authoredNpc(ENGINEER_ID, {
+        stateId: 'actorstate-ready',
+        activeNodeId: 'node-engineer-rehearsal',
       }),
     },
   });
@@ -108,7 +110,11 @@ function retryFixture(
   return authoredGame({
     state: retryState(hints),
     overrides: {
-      resolve: () => ({ kind: 'ask', actorId: FOREMAN_ID, topic: 'switches' }),
+      resolve: () => ({
+        kind: 'ask',
+        actorId: ENGINEER_ID,
+        topic: 'switch-to-bit',
+      }),
     },
   });
 }
@@ -125,9 +131,9 @@ function hintCounters(dto: GameStateDto): Readonly<Record<string, number>> {
 function staleHintGame(): AuthoredFixture {
   return authoredGame({
     state: authoredState({
-      roomId: 'room-switch-floor',
+      roomId: 'room-relay-hall',
       progress: [switchyardProgress()],
-      hints: { 'hint-switchyard': { levelsShown: [1], lastShownTurn: 1 } },
+      hints: { 'hint-bin-values': { levelsShown: [1], lastShownTurn: 1 } },
     }),
   });
 }
@@ -140,19 +146,19 @@ describe('ENG-HINTRETRY-01: hint delivery and quiz failure (hints.md §3, §5; c
   it('E-HINTRETRY-01: a hint during quiz 1 emits both canonical events and persists the shown level', () => {
     const { game, storage, bus } = authoredGame({
       state: authoredState({
-        roomId: 'room-binary-hall',
+        roomId: 'room-relay-hall',
         progress: [switchyardProgress()],
         quiz: {
-          activeQuizId: 'quiz-data-types',
+          activeQuizId: 'quiz-relay-types',
           questionIds: [
-            ...(authoredBundle.quizzes.getById('quiz-data-types')
+            ...(authoredBundle.quizzes.getById('quiz-relay-types')
               ?.questionIds ?? []),
           ],
           index: 0,
           correctCount: 0,
           answers: [],
         },
-        counters: { 'turns-since:puzzle-sort-the-data-types': 3 },
+        counters: { 'turns-since:puzzle-bin-the-values': 3 },
       }),
     });
 
@@ -160,17 +166,17 @@ describe('ENG-HINTRETRY-01: hint delivery and quiz failure (hints.md §3, §5; c
 
     expect(batch).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-data-types',
+      hintId: 'hint-bin-values',
       level: 1,
-      text: authoredLevelOneHintText('hint-data-types'),
+      text: authoredLevelOneHintText('hint-bin-values'),
     });
     expect(batch).toContainEqual({
       type: 'hint-penalty-applied',
-      hintId: 'hint-data-types',
+      hintId: 'hint-bin-values',
       delta: 0,
     });
     const saved = readSave(game, storage).dto.state;
-    expect(saved.hints['hint-data-types']).toEqual({
+    expect(saved.hints['hint-bin-values']).toEqual({
       levelsShown: [1],
       lastShownTurn: game.getViewData().turn,
     });
@@ -181,28 +187,28 @@ describe('ENG-HINTRETRY-01: hint delivery and quiz failure (hints.md §3, §5; c
     installFakeDocument();
     const { game } = authoredGame({
       state: authoredState({
-        roomId: 'room-binary-hall',
+        roomId: 'room-relay-hall',
         progress: [switchyardProgress()],
         quiz: {
-          activeQuizId: 'quiz-data-types',
+          activeQuizId: 'quiz-relay-types',
           questionIds: [
-            ...(authoredBundle.quizzes.getById('quiz-data-types')
+            ...(authoredBundle.quizzes.getById('quiz-relay-types')
               ?.questionIds ?? []),
           ],
           index: 0,
           correctCount: 0,
           answers: [],
         },
-        counters: { 'turns-since:puzzle-sort-the-data-types': 3 },
+        counters: { 'turns-since:puzzle-bin-the-values': 3 },
       }),
     });
 
     game.submit('hint');
 
     const expected = {
-      hintId: 'hint-data-types',
+      hintId: 'hint-bin-values',
       level: 1,
-      text: authoredLevelOneHintText('hint-data-types'),
+      text: authoredLevelOneHintText('hint-bin-values'),
     };
     expect(game.getViewData().hints).toContainEqual(expected);
     const panel = new HintPanel();
@@ -213,7 +219,7 @@ describe('ENG-HINTRETRY-01: hint delivery and quiz failure (hints.md §3, §5; c
 
   it('C-HINTRETRY-01: a failed quiz ends with passed false and applies only the authored fail effects', () => {
     const initial = authoredState({
-      roomId: 'room-compression-press',
+      roomId: 'room-archive-loft',
       progress: [
         switchyardProgress({
           completedTopics: ['data-types'],
@@ -221,9 +227,9 @@ describe('ENG-HINTRETRY-01: hint delivery and quiz failure (hints.md §3, §5; c
         }),
       ],
       quiz: {
-        activeQuizId: 'quiz-data-compression',
+        activeQuizId: 'quiz-relay-compression',
         questionIds: [
-          ...(authoredBundle.quizzes.getById('quiz-data-compression')
+          ...(authoredBundle.quizzes.getById('quiz-relay-compression')
             ?.questionIds ?? []),
         ],
         index: 0,
@@ -234,7 +240,7 @@ describe('ENG-HINTRETRY-01: hint delivery and quiz failure (hints.md §3, §5; c
         position: {
           worldId: 'world-wjec-gcse-computer-science-2025-spec',
           areaId: 'area-1-2-1-data-representation',
-          roomId: 'room-compression-press',
+          roomId: 'room-archive-loft',
         },
         inventory: [],
         lives: 3,
@@ -251,7 +257,7 @@ describe('ENG-HINTRETRY-01: hint delivery and quiz failure (hints.md §3, §5; c
       .find((event) => event.type === 'quiz-ended');
     expect(ended).toMatchObject({
       type: 'quiz-ended',
-      quizId: 'quiz-data-compression',
+      quizId: 'quiz-relay-compression',
       passed: false,
     });
     const after = readSave(game, storage).dto.state;
@@ -260,7 +266,7 @@ describe('ENG-HINTRETRY-01: hint delivery and quiz failure (hints.md §3, §5; c
     expect(after.quiz.correctCount).toBe(0);
     expect(after.quiz.answers).toEqual([]);
     expect(after.player.lives).toBe(before.player.lives - 1);
-    expect(after.player.position.roomId).toBe('room-binary-hall');
+    expect(after.player.position.roomId).toBe('room-relay-hall');
     expect(after.progress[0]?.completedTopics).toEqual(['data-types']);
   });
 });
@@ -270,18 +276,18 @@ describe('ENG-HINTRETRY-01: retry seam (combat.md §3, §5; hints.md §3, §4)',
     const { game, storage, bus } = retryFixture();
     const before = readSave(game, storage).dto.state;
     expect(game.getViewData().hints).toContainEqual({
-      hintId: 'hint-switchyard',
+      hintId: 'hint-tally-carries',
       level: 1,
-      text: authoredLevelOneHintText('hint-switchyard'),
+      text: authoredLevelOneHintText('hint-tally-carries'),
     });
     bus.batches.length = 0;
 
-    const batch = game.submit('ask foreman about switches');
+    const batch = game.submit('ask engineer about switch-to-bit');
 
     expect(batch).toContainEqual({
       type: 'quiz-started',
-      quizId: 'quiz-switchyard',
-      actorId: FOREMAN_ID,
+      quizId: 'quiz-relay-prologue',
+      actorId: ENGINEER_ID,
     });
     expect(game.getViewData().hints).toEqual([]);
     const after = readSave(game, storage).dto.state;
@@ -294,17 +300,17 @@ describe('ENG-HINTRETRY-01: retry seam (combat.md §3, §5; hints.md §3, §4)',
     // Only quiz 1's hint is visible immediately before the retry, so the
     // panel precondition is unambiguous.
     const { game, storage } = retryFixture({
-      'hint-switchyard': { levelsShown: [1], lastShownTurn: 1 },
+      'hint-bin-values': { levelsShown: [1], lastShownTurn: 1 },
     });
     const before = readSave(game, storage).dto.state;
     const panel = new HintPanel();
     panel.refresh(game.getViewData());
     expect(panel.element.hidden).toBe(false);
     expect(panel.element.textContent).toContain(
-      authoredLevelOneHintText('hint-switchyard'),
+      authoredLevelOneHintText('hint-bin-values'),
     );
 
-    game.submit('ask foreman about switches');
+    game.submit('ask engineer about switch-to-bit');
     panel.refresh(game.getViewData());
 
     expect(panel.element.hidden).toBe(true);
@@ -314,26 +320,29 @@ describe('ENG-HINTRETRY-01: retry seam (combat.md §3, §5; hints.md §3, §4)',
 
   it('E-HINTRETRY-02: a fresh hint in quiz 2 emits the normal events after the retry', () => {
     const state = authoredState({
-      roomId: 'room-switch-floor',
+      roomId: 'room-relay-hall',
       progress: [switchyardProgress()],
-      flags: { 'quiz-passed:quiz-switchyard': true, 'switches-set': true },
-      quizAttempts: { 'quiz-data-types': 1 },
-      hints: { 'hint-switchyard': { levelsShown: [1], lastShownTurn: 1 } },
-      counters: { 'turns-since:puzzle-sort-the-data-types': 3 },
+      flags: {
+        'quiz-passed:quiz-relay-prologue': true,
+        'master-set': true,
+      },
+      quizAttempts: { 'quiz-relay-types': 1 },
+      hints: { 'hint-tally-carries': { levelsShown: [1], lastShownTurn: 1 } },
+      counters: { 'turns-since:puzzle-bin-the-values': 3 },
       npcs: {
-        [FOREMAN_ID]: authoredNpc(FOREMAN_ID, {
-          stateId: 'talking',
-          activeNodeId: 'node-foreman-switch-lesson',
+        [WARDEN_ID]: authoredNpc(WARDEN_ID, {
+          stateId: 'actorstate-ready',
+          activeNodeId: 'node-warden-types',
         }),
       },
     });
-    const retryRaw = 'ask foreman about data types';
+    const retryRaw = 'ask warden about data types';
     const { game, storage } = authoredGame({
       state,
       overrides: {
         resolve: (raw) =>
           raw === retryRaw
-            ? { kind: 'ask', actorId: FOREMAN_ID, topic: 'data-types' }
+            ? { kind: 'ask', actorId: WARDEN_ID, topic: 'data-types' }
             : resolveGameCommand(raw, state, authoredBundle),
       },
     });
@@ -342,7 +351,7 @@ describe('ENG-HINTRETRY-01: retry seam (combat.md §3, §5; hints.md §3, §4)',
     expect(retry).toContainEqual(
       expect.objectContaining({
         type: 'quiz-started',
-        quizId: 'quiz-data-types',
+        quizId: 'quiz-relay-types',
       }),
     );
     expect(game.getViewData().hints).toEqual([]);
@@ -351,45 +360,45 @@ describe('ENG-HINTRETRY-01: retry seam (combat.md §3, §5; hints.md §3, §4)',
 
     expect(batch).toContainEqual({
       type: 'hint-shown',
-      hintId: 'hint-data-types',
+      hintId: 'hint-bin-values',
       level: 1,
-      text: authoredLevelOneHintText('hint-data-types'),
+      text: authoredLevelOneHintText('hint-bin-values'),
     });
     expect(batch).toContainEqual({
       type: 'hint-penalty-applied',
-      hintId: 'hint-data-types',
+      hintId: 'hint-bin-values',
       delta: 0,
     });
     expect(game.getViewData().hints).toContainEqual({
-      hintId: 'hint-data-types',
+      hintId: 'hint-bin-values',
       level: 1,
-      text: authoredLevelOneHintText('hint-data-types'),
+      text: authoredLevelOneHintText('hint-bin-values'),
     });
     const saved = readSave(game, storage).dto.state;
-    expect(saved.hints['hint-switchyard']).toEqual({
+    expect(saved.hints['hint-tally-carries']).toEqual({
       levelsShown: [1],
       lastShownTurn: 1,
     });
-    expect(saved.hints['hint-data-types']?.levelsShown).toEqual([1]);
+    expect(saved.hints['hint-bin-values']?.levelsShown).toEqual([1]);
   });
 
   it('S-HINTRETRY-01: the clear touches no persisted HintStateDto entry', () => {
     const { game, storage } = retryFixture();
     const before = readSave(game, storage).dto.state;
 
-    game.submit('ask foreman about switches');
+    game.submit('ask engineer about switch-to-bit');
 
     const after = readSave(game, storage).dto.state;
     expect(after.hints).toEqual(before.hints);
-    expect(after.hints['hint-data-types']).toEqual(
-      before.hints['hint-data-types'],
+    expect(after.hints['hint-bin-values']).toEqual(
+      before.hints['hint-bin-values'],
     );
     expect(hintCounters(after)).toEqual(hintCounters(before));
     expect(game.getViewData().hints).toEqual([]);
   });
 
   it('C-HINTRETRY-03: a blocked retry emits a message, starts nothing and leaves the hint view intact', () => {
-    const baseQuiz = authoredBundle.quizzes.getById('quiz-data-types');
+    const baseQuiz = authoredBundle.quizzes.getById('quiz-relay-types');
     if (baseQuiz === undefined) {
       throw new Error('The authored data-types quiz is missing.');
     }
@@ -400,17 +409,17 @@ describe('ENG-HINTRETRY-01: retry seam (combat.md §3, §5; hints.md §3, §4)',
     const { game, storage, bus } = authoredGame({
       bundle: limitedBundle,
       state: authoredState({
-        roomId: 'room-binary-hall',
+        roomId: 'room-relay-hall',
         progress: [switchyardProgress()],
-        quizAttempts: { 'quiz-data-types': 2 },
-        hints: { 'hint-data-types': { levelsShown: [1], lastShownTurn: 1 } },
+        quizAttempts: { 'quiz-relay-types': 2 },
+        hints: { 'hint-bin-values': { levelsShown: [1], lastShownTurn: 1 } },
       }),
       overrides: {
         dispatch: () => [
           {
             kind: 'start-quiz',
-            quizId: 'quiz-data-types',
-            actorId: FOREMAN_ID,
+            quizId: 'quiz-relay-types',
+            actorId: WARDEN_ID,
           },
         ],
       },

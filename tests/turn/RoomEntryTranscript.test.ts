@@ -29,16 +29,21 @@ function transcript(events: readonly GameEvent[]): string[] {
 }
 
 describe('authored room-entry transcript', () => {
-  it('ROOM-TEXT-04: east, in and out render catalogue titles, descriptions and exits rather than raw room IDs', () => {
+  it('ROOM-TEXT-04: east and west render catalogue titles, descriptions and exits rather than raw room IDs', () => {
+    // The hub's east socket opens on the Relay Dock once the ward mark is
+    // recorded. The retired entry interface has no accepted equivalent.
     const { game } = authoredGame({
-      state: authoredState({ roomId: 'room-arrival' }),
+      state: authoredState({
+        roomId: 'room-arrival',
+        flags: { 'tutorial-complete': true },
+      }),
     });
     const hubBatch = game.submit('east');
-    const interfaceBatch = game.submit('in');
-    const returnBatch = game.submit('out');
-    const lines = transcript([...hubBatch, ...interfaceBatch, ...returnBatch]);
+    const dockBatch = game.submit('east');
+    const returnBatch = game.submit('west');
+    const lines = transcript([...hubBatch, ...dockBatch, ...returnBatch]);
 
-    for (const roomId of ['room-network-hub', 'room-entry-interface']) {
+    for (const roomId of ['room-network-hub', 'room-relay-dock']) {
       const room = authoredBundle.rooms.getById(roomId);
       if (room === undefined) {
         throw new Error(
@@ -53,18 +58,22 @@ describe('authored room-entry transcript', () => {
       expect(lines).not.toContain(roomId);
     }
     const hallFixture = authoredGame({
-      state: authoredState({ roomId: 'room-switch-floor' }),
+      state: authoredState({
+        roomId: 'room-switch-gallery',
+        flags: { 'master-set': true },
+      }),
     });
     const hallLines = transcript(hallFixture.game.submit('up'));
-    for (const flag of [
-      'switches-set',
-      'hex-read',
-      'characters-matched',
-      'picture-built',
-      'sound-sampled',
-      'stacks-sorted',
+    for (const clue of [
+      'SET EVERY SWITCH, THEN TAKE THE UP STAIR',
+      'A route diagram painted on the floor shows five arches',
+      'the carries are counted',
+      'the marks are filed',
+      'the vault is signed off',
+      'The way down returns to the gallery',
+      'The paper tape says every arch is earned.',
     ]) {
-      expect(hallLines.join('\n')).toContain(flag);
+      expect(hallLines.join('\n')).toContain(clue);
     }
   });
 
@@ -110,39 +119,41 @@ describe('authored room-entry transcript', () => {
     bus.batches.length = 0;
 
     const hub = game.submit('east');
-    const interfaceRoom = game.submit('in');
-    const backToHub = game.submit('out');
+    const dockRoom = game.submit('east');
+    const backToHub = game.submit('west');
     expect(hub).toContainEqual({
       type: 'room-entered',
       room: summaryOf('room-network-hub'),
     });
-    expect(interfaceRoom).toContainEqual({
+    expect(dockRoom).toContainEqual({
       type: 'room-entered',
-      room: summaryOf('room-entry-interface'),
+      room: summaryOf('room-relay-dock'),
     });
     expect(backToHub).toContainEqual({
       type: 'room-entered',
       room: summaryOf('room-network-hub'),
     });
-    const hazardBatch = game.submit('east');
-    // The six gate flags are recorded in the Binary Hall's painted route
-    // diagram (walkthrough §3, lines 280–285), not in the Switch Floor entry
-    // text. Assert them against the catalogue description of that room.
-    const hall = authoredBundle.rooms.getById('room-binary-hall');
+    game.submit('east');
+    // The accepted overheat fires on entering the Switch Gallery without the
+    // cooling flag or the winding key, and returns the player to the hall.
+    const hazardBatch = game.submit('up');
+    // The five Relay Tower gates are described in the Relay Hall's painted
+    // route diagram, not in the Switch Gallery entry text. Assert every clue
+    // against the catalogue description of that room.
+    const hall = authoredBundle.rooms.getById('room-relay-hall');
     if (hall === undefined) {
-      throw new Error(
-        'The authored Binary Hall is missing from the catalogue.',
-      );
+      throw new Error('The authored Relay Hall is missing from the catalogue.');
     }
-    for (const flag of [
-      'switches-set',
-      'hex-read',
-      'characters-matched',
-      'picture-built',
-      'sound-sampled',
-      'stacks-sorted',
+    for (const clue of [
+      'SET EVERY SWITCH, THEN TAKE THE UP STAIR',
+      'A route diagram painted on the floor shows five arches',
+      'the carries are counted',
+      'the marks are filed',
+      'the vault is signed off',
+      'The way down returns to the gallery',
+      'The paper tape says every arch is earned.',
     ]) {
-      expect(hall.description).toContain(flag);
+      expect(hall.description).toContain(clue);
     }
     const enteredIndex = hazardBatch.findIndex(
       (event) => event.type === 'room-entered',
@@ -154,11 +165,11 @@ describe('authored room-entry transcript', () => {
     expect(hazardIndex).toBeGreaterThan(enteredIndex);
     expect(hazardBatch[enteredIndex]).toEqual({
       type: 'room-entered',
-      room: summaryOf('room-switch-floor'),
+      room: summaryOf('room-switch-gallery'),
     });
     const hazardLines = transcript(hazardBatch);
-    expect(hazardLines.indexOf('## The Switch Floor')).toBeLessThan(
-      hazardLines.findIndex((line) => line.startsWith('Heat haze curls')),
+    expect(hazardLines.indexOf('## The Switch Gallery')).toBeLessThan(
+      hazardLines.findIndex((line) => line.startsWith('Heat haze rolls')),
     );
     expect(bus.batches.at(-1)).toEqual(hazardBatch);
 
@@ -169,16 +180,14 @@ describe('authored room-entry transcript', () => {
         ...saved.dto.state,
         flags: {
           ...saved.dto.state.flags,
-          'switch-cooled': true,
-          'carry-cleared': true,
-          'stacks-sealed': true,
-          'tiles-verified': true,
-          'switches-set': true,
-          'hex-read': true,
-          'characters-matched': true,
-          'picture-built': true,
-          'sound-sampled': true,
-          'stacks-sorted': true,
+          'gallery-cooled': true,
+          'capacity-sealed': true,
+          'glyphs-verified': true,
+          'master-set': true,
+          'counting-done': true,
+          'marks-done': true,
+          'signals-done': true,
+          'archive-packed': true,
         },
       },
     };
@@ -188,7 +197,7 @@ describe('authored room-entry transcript', () => {
     const gatedExits = hall.exits.filter(
       (exit) => exit.preconditions.length > 0,
     );
-    expect(gatedExits).toHaveLength(6);
+    expect(gatedExits).toHaveLength(3);
     for (const exit of gatedExits) {
       const batch = game.submit(exit.direction);
       expect(batch).toContainEqual({

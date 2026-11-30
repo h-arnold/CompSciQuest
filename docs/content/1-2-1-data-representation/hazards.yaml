@@ -4,81 +4,190 @@ status: approved
 topicIds: [switch-to-bit, number-conversion, data-storage-units, character-representation, data-types]
 
 hazards:
-  - id: hazard-switch-overheat
-    trigger: { kind: on-room-enter, roomId: room-switch-floor }
-    when: { kind: not, of: { kind: flag-set, flag: switch-cooled } }
+  - id: hazard-relay-overheat
+    trigger: { kind: on-room-enter, roomId: room-switch-gallery }
+    when:
+      kind: all
+      of:
+        - { kind: not, of: { kind: flag-set, flag: gallery-cooled } }
+        - { kind: not, of: { kind: has-item, itemId: item-clock-key } }
     effects:
-      - { kind: message, text: "Heat haze rolls off the belt in waves. The clicks run together into one shrill whine. The switches are cooking. You are back in the hall, one life lighter." }
-      - { kind: change-lives, delta: -1, reason: "the switch belt overheated" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "returned to the level start after the switch belt overheated" }
+      - kind: message
+        text: >-
+          Heat haze rolls off the racks and the clicks merge into one long whirr.
+          A relay cover pops loose and drops at your feet. A practice key will not
+          cool a rack that runs hot. The winding
+          key on the dock bench is the one you need. Take it before you come up,
+          and use it on the operating lever to keep the racks cool for good. The
+          maintenance tape prints a short apology and winds on. You are back in
+          the relay hall, and the racks keep clicking as if nothing happened.
+      - { kind: change-lives, delta: -1, reason: "the gallery racks overheated on entry" }
+      - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after the gallery racks overheated" }
     once: true
     authoring:
       telegraph: >-
-        H1. The `room-switch-floor` description reads "Heat haze shimmers off a belt of tiny black switches. The clicks are getting faster." You read it on entry, before this hazard fires. Entry hazards fire after the room description.
+        H1. The byte identical line "Heat haze off the racks and faster clicks." is in
+        both the room-relay-dock and room-switch-gallery descriptions, so you read it
+        before you go up to the gallery and before this entry trigger can fire. It says
+        what is wrong, not what to do.
       counterplay: >-
-        Entry costs one life and returns you to `room-binary-hall`. The `once` flag limits this to one firing, so later entries are safe. USE the switch gauge on the belt (`item-switch-gauge` useNotes) sets `switch-cooled`, which disarms the hazard. Staying out of `room-switch-floor` also avoids it.
+        H1a. Use the clock key on the operating lever in the gallery to set
+        gallery-cooled, which disarms the hazard. The engineer teaches the rehearsal at
+        that lever. H1b. The once cap means a single careless entry costs one life and
+        later entries are safe. Staying out of the gallery avoids it entirely. No
+        puzzle flag or hint is written here. The dock tape warns of heat and the clock
+        key taken there keeps the racks from overheating on entry, while using it on the
+        lever is the lasting fix.
       pillar: >-
-        P-b, P-d. A switch is a physical machine part, delivered deadpan.
+        P-b, P-d. Machine faults lead because a relay tower runs hot and clicks.
+      notes: >-
+        Fairness. The clue sits in the dock before the gallery, so the warning is
+        readable with time to act. Recovery is the existing level start return with
+        puzzle phase intact, and there is no timer or random quiz loss.
 
-  - id: hazard-carry-overflow
-    trigger: { kind: on-room-enter, roomId: room-hex-deck }
-    when: { kind: not, of: { kind: flag-set, flag: carry-cleared } }
+  - id: hazard-carry-surge
+    trigger: { kind: on-room-enter, roomId: room-counting-deck }
+    when:
+      kind: all
+      of:
+        - { kind: not, of: { kind: flag-set, flag: counting-done } }
+        - { kind: not, of: { kind: has-item, itemId: item-carry-token } }
     effects:
-      - { kind: message, text: "Another spare 1 drips into the OVERFLOW tray. The sum runs off the end of the column. The clerk goes pale and whispers about columns of four. You are back in the hall, one life lighter." }
-      - { kind: change-lives, delta: -1, reason: "the carry overflowed into the OVERFLOW tray" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "returned to the level start after the carry overflowed" }
+      - kind: message
+        text: >-
+          A spare 1 drops from the lamp into the tray. Then another. The tally rod
+          grows a third column that nobody asked for. The surveyor stops mid sentence
+          and goes very still. You are back in the relay hall, and the lamp is still
+          dripping somewhere behind you.
+      - { kind: change-lives, delta: -1, reason: "the carry lamp dripped spare ones on the deck" }
+      - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after the carry surge" }
     once: true
     authoring:
       telegraph: >-
-        H1. The `room-hex-deck` description reads "A stuck carry lamp drips 1s into an OVERFLOW tray." The lamp also appears in the room's interesting note. You read it on entry, before this hazard fires.
+        H1. The byte identical line "A stuck lamp drips spare ones into a tray." is in
+        the room-counting-deck description, which you read on entry before this trigger
+        can fire. The tally rod line and the surveyor line also warn about the dripping
+        lamp. The clue says what is wrong, not what to do.
       counterplay: >-
-        Entry costs one life and returns you to `room-binary-hall`. The `once` flag limits this to one firing, so later entries are safe. USE the nibble card on the carry lamp (`item-hex-nibble-card` useNotes) sets `carry-cleared`, which disarms the hazard. Staying out of `room-hex-deck` also avoids it.
+        H1a. Use the carry token on the carry lamp to clear it and set counting-done,
+        which disarms the hazard. The surveyor beat points at the same action. H1b. The
+        once cap bounds the loss to one entry, so later visits are safe. No puzzle flag
+        or hint is written here. The hall tape warns of the dripping lamp and the carry
+        token taken there keeps the surge from firing, while clearing the lamp is the
+        lasting fix.
       pillar: >-
-        P-b, P-c. Arithmetic is a track with moving parts. Reading it opens the next layer.
+        P-b, P-c. Arithmetic is a physical track under the surveyor, and clearing the
+        carry opens the next storey.
+      notes: >-
+        Fairness. The warning is sensory and in the room you enter. Recovery is the
+        level start return with puzzle phase preserved, so no progress is lost and the
+        retry is cheap.
 
   - id: hazard-bit-rot
-    trigger: { kind: on-room-enter, roomId: room-storage-stacks }
-    when: { kind: not, of: { kind: flag-set, flag: stacks-sealed } }
+    trigger: { kind: on-room-enter, roomId: room-signal-vault }
+    when:
+      kind: all
+      of:
+        - { kind: not, of: { kind: flag-set, flag: capacity-sealed } }
+        - { kind: not, of: { kind: has-item, itemId: item-capacity-rule } }
     effects:
-      - { kind: message, text: "A label curls off the rung in your hand. It drifts down through the dry, dusty air. Somewhere in the stacks a crate forgets what it holds. The keeper drops the ledger and starts counting dust. You are back in the hall, one life lighter." }
-      - { kind: change-lives, delta: -1, reason: "bit rot flaked the storage stack labels" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "returned to the level start after bit rot on the stacks" }
+      - kind: message
+        text: >-
+          A label curls off a shelf rung and drifts through the dry air. A crate below
+          it forgets what it holds. Bit rot gets in where a label is missing. The
+          auditor checks a second label, finds it flaking too, and writes the number
+          down, satisfied. You are back in the relay hall, and the dry smell follows
+          you part of the way.
+      - { kind: change-lives, delta: -1, reason: "bit rot flaked the vault shelf labels" }
+      - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after bit rot in the vault" }
     once: true
     authoring:
       telegraph: >-
-        H1. The `room-storage-stacks` description reads "The labels flake at the corners, and the air is dry and dusty." The stack keeper also warns about rot in dialogue (topic file §4). You read the description on entry, before this hazard fires.
+        H1. The byte identical line "Flaking labels and a dry smell." is in the
+        room-signal-vault description, read on entry before this trigger can fire. The
+        auditor line about sealing shelves with the rule reinforces it. The clue says
+        what is wrong, not what to do.
       counterplay: >-
-        Entry costs one life and returns you to `room-binary-hall`. The `once` flag limits this to one firing, so later entries are safe. The stack keeper's NPC topic owns `stacks-sealed`, the editor assigned disarm flag from topic file §7. That flag disarms the hazard. Staying out of `room-storage-stacks` also avoids it.
+        H1a. Use the capacity rule on the capacity ladder to seal the shelves and set
+        capacity-sealed, which disarms the hazard. The auditor owns that action. H1b.
+        The once cap bounds the loss to one entry, so later visits are safe. No puzzle
+        flag or hint is written here. The hall notice warns of flaking labels and the
+        capacity rule taken from the mark racks keeps the rot from firing, while sealing
+        the ladder is the lasting fix.
+      reserved: >-
+        D2. This is the reserved Corruption threats palette ID from the bible section 8.
+        It is kept unchanged.
       pillar: >-
-        P-b, P-c. Capacity is a physical chain of shelves. Keeping it sealed opens the press.
+        P-b, P-c. Capacity is a physical chain of shelves, and sealing it lets the
+        vault sign off.
+      notes: >-
+        Fairness. The warning is in the room description before harm. Recovery is the
+        level start return with puzzle phase intact, and the cause is named without
+        blaming the AI.
 
-  - id: hazard-glyph-corruption
-    trigger: { kind: on-item-used, itemId: item-ascii-stamp }
-    when: { kind: not, of: { kind: flag-set, flag: tiles-verified } }
+  - id: hazard-glyph-flake
+    trigger: { kind: on-item-used, itemId: item-stamp-pad }
+    when: { kind: not, of: { kind: flag-set, flag: glyphs-verified } }
     effects:
-      - { kind: message, text: "Grey dust puffs from the stamp's grooves. The corner of a glyph crumbles under your hand. The typesetter lays a finger over the chipped tile. You are back in the hall, one life lighter." }
-      - { kind: change-lives, delta: -1, reason: "a glyph corrupted under the dusty stamp" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "returned to the level start after a glyph corrupted" }
+      - kind: message
+        text: >-
+          Grey dust puffs from the stamp pad. The corner of a glyph crumbles under your
+          hand. The registrar covers the tile with a palm and says nothing at all. You
+          are back in the relay hall, with the dust still on your fingers.
+      - { kind: change-lives, delta: -1, reason: "a glyph flaked under the unsealed mark tool" }
+      - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after a glyph flaked" }
+    once: true
     authoring:
       telegraph: >-
-        H1. The `room-character-tiles` description reads "One tile has lost the corner of its glyph. Grey dust coats the stamp." The `item-ascii-stamp` description adds "Grey dust sits in the grooves." You read both before you use the stamp.
+        H1. The byte identical line "A glyph corner missing and grey dust." is in the
+        glyph tile text and the room-mark-racks description, which you read before you
+        lift a tool. The registrar line says to verify a tile before lifting one. The
+        clue says what is wrong, not what to do.
       counterplay: >-
-        Using the stamp before verifying costs one life and returns you to `room-binary-hall`. EXAMINE the tiles in the character case first (`item-ascii-stamp` useNotes) to set `tiles-verified`. That flag disarms the hazard and bounds repeat damage, so no cooldown is needed. Leaving the stamp unused also avoids it.
+        H1a. Use the stamp pad on the glyph tile first to set glyphs-verified, which
+        disarms the hazard. The registrar verification owns the same flag. Leaving the
+        tool alone also avoids it. H1b. The once cap bounds a single careless use, so
+        later uses are safe. No puzzle flag or hint is written here.
+      assumption: >-
+        D2. The pinned brief names a mark tool without fixing its item ID. The stamp
+        pad is the ratified mark tool on the racks and the pinned producer of
+        glyphs-verified, so using it on the tile sets the flag in the interaction phase
+        and leaves this hazard disarmed. Any stamp pad use before verification fires it.
       pillar: >-
-        P-b, P-c. A character set is a physical case of marks. Matching them opens the gallery.
+        P-b, P-c. A character set is a physical case of marks, and verified tiles let
+        the frame work.
+      notes: >-
+        Fairness. The warning is on the tile and in the room before the action.
+        Recovery is the level start return with puzzle phase intact, and the joke is a
+        reversible dust puff.
 
   - id: hazard-detention-bell
     trigger: { kind: on-item-used, itemId: item-comic-sans-cartridge }
-    when: { kind: visited-room, roomId: room-binary-hall }
+    when: { kind: visited-room, roomId: room-relay-hall }
     effects:
-      - { kind: message, text: "The cartridge hums warm in your hand, almost smug. A detention bell clangs. The ledger logs a compliance infringement in your name. You are back in the hall, one life lighter." }
+      - kind: message
+        text: >-
+          The notice on the cartridge peels back and reads itself aloud. Unauthorised
+          font use is a breach. A detention bell rings from somewhere under the floor.
+          A paper tape prints your name in a typeface so round it can only be Comic
+          Sans, then retracts, embarrassed. You are back in the relay hall, and the
+          notice is still watching.
       - { kind: change-lives, delta: -1, reason: "unauthorised font use rang the detention bell" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "returned to the level start after the detention bell" }
+      - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after the detention bell" }
     once: true
     authoring:
       telegraph: >-
-        H1. The `room-binary-hall` description reads "A comic sans cartridge warms and hums. Its notice reads "Unauthorised font use is a compliance infringement"." The `item-comic-sans-cartridge` description repeats the warm hum and the notice. You read both before you use the cartridge.
+        H1. The byte identical line "A notice calls unauthorised font use a breach." is
+        in the room-relay-hall description and on the cartridge itself, so you read it
+        before you use the cartridge. It says what is wrong, not what to do.
       counterplay: >-
-        Using the cartridge costs one life and returns you to `room-binary-hall`. The cartridge is expendable and required by no puzzle (`item-comic-sans-cartridge` useNotes). Leaving it unused avoids the hazard entirely. The `once` flag bounds a single careless use.
+        H1a. The cartridge is expendable and required by no puzzle, so leaving it
+        unused avoids the hazard entirely. There is no disarm flag by design. H1b. The
+        once cap limits a careless use to one life, and no puzzle phase or hint is
+        touched.
       pillar: >-
-        P-a, P-d. The AI's compliance framing meets deadpan cartoon school absurdity.
+        P-a, P-d. The AI compliance framing meets deadpan cartoon school absurdity.
+      notes: >-
+        Fairness. The warning is on the object and in the room before any use. The
+        choice is not flagged, the consequence is an in world bell and a retracting
+        tape, and recovery is the level start return with progress intact.

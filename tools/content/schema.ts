@@ -28,8 +28,18 @@ const useTextShape = z.object({
   success: z.string(),
   blocked: z.string().optional(),
 });
+// The effect kind is deliberately left as a string. The shape keeps an
+// out-of-union kind verbatim so the authoring gate can name it in a finding.
+const targetedUseEffectShape = z.object({ kind: z.string() }).passthrough();
+const targetedUseShape = z.object({
+  targetId: z.string(),
+  roomId: z.string(),
+  requires: z.array(z.string()).optional(),
+  effects: z.array(targetedUseEffectShape),
+});
 const itemShape = entryShape.extend({
   useText: useTextShape.optional(),
+  targetedUses: z.array(targetedUseShape).optional(),
   // D3: only the literal `duck` marks an optional collectible; any other
   // value fails this shape (content-toolchain.md §2).
   collection: z.literal('duck').optional(),
@@ -115,6 +125,14 @@ const AUTHORING_KEYS: ReadonlySet<string> = new Set([
   'verbalTic',
   'voiceSamples',
   'worldIdNote',
+  'assumption',
+  'stalledStep',
+  'deliverer',
+  'fairness',
+  'counterProducers',
+  'room',
+  'quest',
+  'teachingIntent',
 ]);
 
 const COLLECTION_KEYS: readonly string[] = [

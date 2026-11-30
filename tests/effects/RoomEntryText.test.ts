@@ -69,28 +69,28 @@ describe('authored room-entry summaries', () => {
     expect(bus.batches).toEqual([movementBatch]);
   });
 
-  it('ROOM-TEXT-03: the authored gate description carries all six route clues and the navigation-only hub uses its own summary', () => {
-    const hall = authoredBundle.rooms.getById('room-binary-hall');
+  it('ROOM-TEXT-03: the authored gate description carries every Relay Tower route clue and the navigation-only hub uses its own summary', () => {
+    // The accepted Relay Hall is the hub of five arches. Each clue below is
+    // copied verbatim from room-relay-hall in the generated bundle, so the
+    // completeness assertion still checks every route, not a retired subset.
+    const hall = authoredBundle.rooms.getById('room-relay-hall');
     if (hall === undefined) {
-      throw new Error(
-        'The authored Binary Hall is missing from the catalogue.',
-      );
+      throw new Error('The authored Relay Hall is missing from the catalogue.');
     }
-    const description = hall.description.toLowerCase();
-    for (const [flag, clue] of [
-      ['switches-set', 'switches'],
-      ['hex-read', 'nibbles'],
-      ['characters-matched', 'tiles'],
-      ['picture-built', 'image'],
-      ['sound-sampled', 'sound'],
-      ['stacks-sorted', 'stacks'],
+    const description = hall.description;
+    for (const clue of [
+      'SET EVERY SWITCH, THEN TAKE THE UP STAIR',
+      'A route diagram painted on the floor shows five arches',
+      'the carries are counted',
+      'the marks are filed',
+      'the vault is signed off',
+      'The way down returns to the gallery',
+      'The paper tape says every arch is earned.',
     ]) {
-      expect(description, `the gate description must name ${flag}`).toContain(
-        flag,
-      );
-      expect(description, `the hub must repeat the ${clue} clue`).toContain(
-        clue,
-      );
+      expect(
+        description,
+        `the Relay Hall route diagram must carry: ${clue}`,
+      ).toContain(clue);
     }
 
     const { game } = authoredGame({

@@ -18,7 +18,6 @@ import {
   authoredGame,
   authoredNpc,
   authoredState,
-  FOREMAN_ID,
   gameplaySnapshot,
   messageTexts,
   readSave,
@@ -27,8 +26,9 @@ import {
 import { FakeRandom, type MemoryStorage } from '../fixtures/persistence';
 
 const START_SEED = 123_456_789;
-const DATA_TYPES_QUIZ = 'quiz-data-types';
-const SWITCHYARD_QUIZ = 'quiz-switchyard';
+const DATA_TYPES_QUIZ = 'quiz-relay-types';
+const SWITCHYARD_QUIZ = 'quiz-relay-prologue';
+const WARDEN_ID = 'npc-bin-warden';
 
 // Local test-only port for the amended Random contract (shared-rules.md §7):
 // the production port gains optional `seed`/`setSeed`, so this fake carries
@@ -80,7 +80,7 @@ function startEffect(quizId: string): Effect {
 
 function quizState(): ReturnType<typeof authoredState> {
   return authoredState({
-    roomId: 'room-binary-hall',
+    roomId: 'room-relay-hall',
     progress: [switchyardProgress()],
     quiz: activeQuiz(DATA_TYPES_QUIZ),
   });
@@ -137,7 +137,7 @@ describe('quiz revision contracts', () => {
     });
     const control = authoredGame({
       state: authoredState({
-        roomId: 'room-binary-hall',
+        roomId: 'room-relay-hall',
         rngSeed: startingSeed,
         progress: [switchyardProgress()],
       }),
@@ -145,7 +145,7 @@ describe('quiz revision contracts', () => {
       overrides: { dispatch },
     });
 
-    // One quiz start draws twice for its three-question shuffle.
+    // A quiz start draws for its authored question shuffle.
     expect(control.game.submit('look')).toContainEqual(
       expect.objectContaining({ type: 'quiz-started' }),
     );
@@ -188,7 +188,7 @@ describe('quiz revision contracts', () => {
     const dispatch = quizDispatch({ look: DATA_TYPES_QUIZ });
     const { game, storage } = authoredGame({
       state: authoredState({
-        roomId: 'room-binary-hall',
+        roomId: 'room-relay-hall',
         progress: [switchyardProgress()],
       }),
       overrides: { dispatch },
@@ -248,7 +248,7 @@ describe('quiz revision contracts', () => {
     // already true, and the retry re-sets it (shared-rules.md §5 still emits
     // flag-changed). That re-set is not a transition, so it scores nothing.
     const restored = authoredState({
-      flags: { 'quiz-passed:quiz-data-types': true },
+      flags: { 'quiz-passed:quiz-relay-types': true },
       progress: [switchyardProgress()],
     });
     const restoredTracker = createScoreTracker(restored, {
@@ -282,24 +282,24 @@ describe('quiz revision contracts', () => {
 
   it('E-QUIZ-02: a re-set flag still emits and is not a score transition', () => {
     const state = authoredState({
-      flags: { 'quiz-passed:quiz-data-types': true },
+      flags: { 'quiz-passed:quiz-relay-types': true },
       progress: [switchyardProgress()],
     });
     const applier = createEffectApplier(state, { random: new FakeRandom([0]) });
 
     const repeated = applier.apply({
       kind: 'set-flag',
-      flag: 'quiz-passed:quiz-data-types',
+      flag: 'quiz-passed:quiz-relay-types',
       value: true,
     });
     expect(repeated).toEqual([
       {
         type: 'flag-changed',
-        flag: 'quiz-passed:quiz-data-types',
+        flag: 'quiz-passed:quiz-relay-types',
         value: true,
       },
     ]);
-    expect(state.flags['quiz-passed:quiz-data-types']).toBe(true);
+    expect(state.flags['quiz-passed:quiz-relay-types']).toBe(true);
 
     const tracker = createScoreTracker(state, { bundle: authoredBundle });
     expect(
@@ -315,12 +315,12 @@ describe('quiz revision contracts', () => {
       expect.objectContaining({
         type: 'answer-evaluated',
         quizId: DATA_TYPES_QUIZ,
-        questionId: 'q-dr-04',
+        questionId: 'q-relay-typ-1',
         correct: true,
       }),
     );
     const exactQuiz = readSave(exact.game, exact.storage).dto.state.quiz;
-    expect(exactQuiz.answers).toEqual([0]);
+    expect(exactQuiz.answers).toEqual([3]);
     expect(exactQuiz.index).toBe(1);
 
     const mixed = authoredGame({ state: quizState() });
@@ -328,12 +328,12 @@ describe('quiz revision contracts', () => {
     expect(mixedBatch).toContainEqual(
       expect.objectContaining({
         type: 'answer-evaluated',
-        questionId: 'q-dr-04',
+        questionId: 'q-relay-typ-1',
         correct: true,
       }),
     );
     expect(readSave(mixed.game, mixed.storage).dto.state.quiz.answers).toEqual([
-      0,
+      3,
     ]);
 
     const unmatched = authoredGame({ state: quizState() });
@@ -355,24 +355,24 @@ describe('quiz revision contracts', () => {
     expect(unmatched.game.getViewData().turn).toBe(beforeState.turn + 1);
 
     const numeric = authoredGame({ state: quizState() });
-    const numericBatch = numeric.game.submit('answer 1');
+    const numericBatch = numeric.game.submit('answer 4');
     expect(numericBatch).toContainEqual(
       expect.objectContaining({
         type: 'answer-evaluated',
-        questionId: 'q-dr-04',
+        questionId: 'q-relay-typ-1',
         correct: true,
       }),
     );
     expect(
       readSave(numeric.game, numeric.storage).dto.state.quiz.answers,
-    ).toEqual([0]);
+    ).toEqual([3]);
   });
 
   it('P-QUIZ-07: answer outside a quiz gives the friendly message and changes no state', () => {
     for (const raw of ['answer', 'answer 1'] as const) {
       const { game, storage } = authoredGame({
         state: authoredState({
-          roomId: 'room-binary-hall',
+          roomId: 'room-relay-hall',
           progress: [switchyardProgress()],
         }),
       });
@@ -394,7 +394,7 @@ describe('quiz revision contracts', () => {
       state: quizState(),
     });
     const finalBatch = answerCorrectly(game, storage);
-    const readyState = authoredNpc(FOREMAN_ID).stateId;
+    const readyState = authoredNpc(WARDEN_ID).stateId;
 
     expect(finalBatch).toContainEqual(
       expect.objectContaining({
@@ -409,10 +409,10 @@ describe('quiz revision contracts', () => {
     });
     expect(finalBatch).toContainEqual({
       type: 'actor-state-changed',
-      actorId: FOREMAN_ID,
+      actorId: WARDEN_ID,
       stateId: readyState,
     });
-    expect(readSave(game, storage).dto.state.npcs[FOREMAN_ID]?.stateId).toBe(
+    expect(readSave(game, storage).dto.state.npcs[WARDEN_ID]?.stateId).toBe(
       readyState,
     );
   });
@@ -420,14 +420,19 @@ describe('quiz revision contracts', () => {
   it('S-QUIZ-01: a mid-quiz save round-trips every active-quiz field', () => {
     const midQuiz: GameStateDto['quiz'] = {
       activeQuizId: DATA_TYPES_QUIZ,
-      questionIds: ['q-dr-05', 'q-dr-04', 'q-dr-07', 'q-dr-06'],
+      questionIds: [
+        'q-relay-typ-2',
+        'q-relay-typ-1',
+        'q-relay-typ-4',
+        'q-relay-typ-3',
+      ],
       index: 2,
       correctCount: 1,
       answers: [0, 1],
     };
     const { game, storage } = authoredGame({
       state: authoredState({
-        roomId: 'room-binary-hall',
+        roomId: 'room-relay-hall',
         progress: [switchyardProgress()],
         quiz: midQuiz,
       }),
@@ -451,22 +456,22 @@ describe('quiz revision contracts', () => {
     const contentOrder =
       authoredBundle.quizzes.getById(SWITCHYARD_QUIZ)?.questionIds;
     if (contentOrder === undefined) {
-      throw new Error('The authored switchyard quiz is missing.');
+      throw new Error('The authored prologue quiz is missing.');
     }
     const first = authoredGame({
       state: authoredState({
-        roomId: 'room-switch-floor',
+        roomId: 'room-switch-gallery',
         progress: [switchyardProgress()],
       }),
-      random: new FakeRandom([1, 0]),
+      random: new FakeRandom([0, 0]),
       overrides: { dispatch: () => [startEffect(SWITCHYARD_QUIZ)] },
     });
     const second = authoredGame({
       state: authoredState({
-        roomId: 'room-switch-floor',
+        roomId: 'room-switch-gallery',
         progress: [switchyardProgress()],
       }),
-      random: new FakeRandom([1, 0]),
+      random: new FakeRandom([0, 0]),
       overrides: { dispatch: () => [startEffect(SWITCHYARD_QUIZ)] },
     });
 

@@ -82,8 +82,8 @@ function seededGame(): AuthoredFixture & {
 } {
   const fixture = authoredGame({
     state: authoredState({
-      roomId: 'room-binary-hall',
-      progress: [switchyardProgress()],
+      roomId: 'room-relay-hall',
+      progress: [switchyardProgress({ visitedRooms: ['room-relay-hall'] })],
       turn: 2,
     }),
   });
@@ -94,7 +94,7 @@ function seededGame(): AuthoredFixture & {
     player: {
       ...current.player,
       lives: 4,
-      position: { ...current.player.position, roomId: 'room-switch-floor' },
+      position: { ...current.player.position, roomId: 'room-switch-gallery' },
     },
   };
   fixture.storage.write(SAVE_KEY, JSON.stringify(makeEnvelope(savedState)));
@@ -181,8 +181,8 @@ describe('ENG-LOADCONFIRM-01: typed and sidebar load (application-and-ui.md §4,
   it('S-LOADCONFIRM-03: a failed load keeps the existing line only and leaves state unchanged', () => {
     const { game, storage } = authoredGame({
       state: authoredState({
-        roomId: 'room-binary-hall',
-        progress: [switchyardProgress()],
+        roomId: 'room-relay-hall',
+        progress: [switchyardProgress({ visitedRooms: ['room-relay-hall'] })],
         turn: 5,
       }),
     });
@@ -231,16 +231,16 @@ describe('ENG-LOADCONFIRM-01: typed and sidebar load (application-and-ui.md §4,
   it('S-LOADCONFIRM-06: a restored end state rebinds status without re-emitting an end event', () => {
     const base = authoredGame({
       state: authoredState({
-        roomId: 'room-binary-hall',
-        progress: [switchyardProgress()],
+        roomId: 'room-relay-hall',
+        progress: [switchyardProgress({ visitedRooms: ['room-relay-hall'] })],
       }),
     });
     const current = readSave(base.game, base.storage).dto.state;
     const wonDto = makeEnvelope({ ...current, status: 'won', turn: 9 });
     const fixture = authoredGame({
       state: authoredState({
-        roomId: 'room-binary-hall',
-        progress: [switchyardProgress()],
+        roomId: 'room-relay-hall',
+        progress: [switchyardProgress({ visitedRooms: ['room-relay-hall'] })],
       }),
       overrides: {
         saveManager: {
