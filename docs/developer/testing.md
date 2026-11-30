@@ -107,3 +107,18 @@ Pin each exact string once at its source of truth. Everywhere else, assert
 behaviour or a value derived from the bundle or a constant. The `##` versus
 `###` room-heading level is centralised in `src/core/RoomText.ts`
 (`ROOM_HEADING`), so a future change touches one constant.
+
+## Committed save fixtures
+
+`tests/fixtures/saves/` holds committed v1 save files
+([storage-schema.md](storage-schema.md)) that give a test or playtest a fixed
+starting state, such as `tutorial-complete.json`, which restores a run into the
+Network Hub with the tutorial already complete.
+
+A fixture there must be produced by the game's own persistence code and never
+shaped by hand. A standing Vitest test per fixture keeps the file aligned with
+that code: it derives the envelope again through `createInitial()`,
+`createFromDto()`, `ensureProgressRow()` and `SaveManager.buildDto()`, and puts
+the committed text through `SaveManager.validate` and `restore`. A content
+change that moves IDs or initial placement then turns the test red instead of
+silently breaking whatever consumed the fixture.

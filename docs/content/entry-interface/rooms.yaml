@@ -20,6 +20,7 @@ worlds:
       [
         area-entry-interface,
         area-network-hub,
+        area-1-2-concourse,
         area-assistance-ward,
         area-1-2-1-data-representation,
         area-1-4-concourse,

@@ -145,6 +145,17 @@ authored bundle — the stub fixture has been retired — so UI tests use the
 real IDs; do not invent them. Crafted valid saves remain appropriate for
 deterministic engine-level tests. `npm run test:e2e` must pass.
 
+The committed tutorial skip save at
+`tests/fixtures/saves/tutorial-complete.json` is the canonical crafted save for
+starting past the Assistance Ward: it carries only the `tutorial-complete`
+flag, positions the player in the Network Hub with lives 3 and an empty
+inventory, and passes the same `SaveManager.validate` gate the Import button
+runs. Use it in tests that must start after the tutorial.
+`tests/persistence/TutorialSkipFixture.test.ts` keeps it aligned with the
+generated bundle, so a red run there means the fixture needs rebuilding from
+the game's persistence code through the dispatching lead, never a hand edit or
+an expectation change.
+
 ## Graphify as the map
 
 1. Run `graphify reflect --if-stale` and read

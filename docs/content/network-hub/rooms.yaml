@@ -29,7 +29,7 @@ rooms:
       South opens into the Assistance Ward. The east and north teaching sockets
       are dark until the ward's calibration mark is on record, and carry traffic
       once it is. Their labels carry the same notice. A **port label** clings to
-      the east socket. *east* leads to the Relay Tower. A **patch-bay legend** is
+      the east socket. *east* leads to the Lexicon Dome, and on to the Relay Tower. A **patch-bay legend** is
       clipped to the frame above the sockets. A fresh paper label on the north
       socket reads THE RULE MACHINE. *north* leads to the rule quarters and the
       mill beyond them. *west* leads to arrival.
@@ -38,7 +38,7 @@ rooms:
       - direction: west
         to: room-arrival
       - direction: east
-        to: room-relay-dock
+        to: room-1-2-concourse
         conditions:
           - { kind: flag-set, flag: tutorial-complete }
         blockedText: >-

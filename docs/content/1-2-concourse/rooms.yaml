@@ -1,0 +1,196 @@
+kind: area
+areaId: 1-2-concourse
+status: approved
+
+definition:
+  id: area-1-2-concourse
+  worldId: world-wjec-gcse-computer-science-2025-spec
+  name: The Lexicon Dome
+  startRoomId: room-1-2-concourse
+  lives: 3
+
+rooms:
+  - id: room-1-2-concourse
+    title: The Lexicon Dome
+    aliases: [lexicon dome, word dome]
+    description: |-
+      Words crowd the inside of the dome, inked large on the curve from floor to crown, each tied by a thread to others that mean nearly the same thing. The mind map has no centre and no bottom. A knot of synonyms sits above your head, three words arriving at the same meaning. A strand runs from 'near' to 'far' and doubles back, and the threads thicken wherever the sense sits close. ***The AI*** calls this the cleanest picture of the world it has ever been given. It means the world as it reads it, which is not quite the same thing.
+
+      The AI waits at the thickest part of the web. Four sheets lie in a pile on its desk, the top one headed **token note**. *West* leads back to the Network Hub. *East* leads to the Relay Tower, where the work is done one bit at a time. Those storeys are quaint, it says, and then admits, in the flat way it uses for forms, that they still form the basis of all computing today. A slate by the east arch names the section. Two sockets beneath it are dark, waiting for sections that have not opened.
+    topicIds: []
+    exits:
+      - { direction: west, to: room-network-hub }
+      - { direction: east, to: room-relay-dock }
+    score: 0
+    authoring:
+      interesting: >-
+        Words inked large on a curved wall and threads that thicken where sense
+        sits close, with the AI waiting at the densest knot and four notes under its hand.
+      pillar: >-
+        P-b leads. The word web is a mechanism of the world, not an interruption.
+        P-a through the greeting and the pupil's judgement. P-c through the route
+        east to the Relay Tower. P-d through the superior aside. P-e through the
+        flat way the AI files its own opinion as a fact.
+      note: >-
+        P1: navigation-only. The room teaches no spec topic and topicIds is empty.
+        No quiz, puzzle, flag, gate, hazard, score or duck (bible section 12
+        navigation-only concourse exemption). The two dark sockets carry no exits.
+      sensory: >-
+        Sight: words inked large on the curve and threads that thicken and thin.
+        Sound: one low hum with nowhere to gather. Smell: warm dust and old paper
+        from the note pile. Texture: the smooth curve underfoot and the rough edge
+        of the note sheets.
+      spatial: >-
+        One domed room, with no centre and no bottom to the map. The AI waits at
+        the thickest part of the web, where a small desk holds the pile of notes.
+        West returns to the Network Hub. East goes to the Relay Tower. A slate by
+        the east arch names the section, and two dark sockets beneath it are
+        reserved for 1.2.2 and 1.2.3, neither of which is scoped or carries an exit.
+      atmosphere: >-
+        Comic and whimsical with a dry ominous edge from the single low hum. Safe
+        navigation with no hazard and no life lost.
+      motifs: >-
+        The thread, the knot and the strand that runs from near to far, with the
+        slate and the two dark sockets at the east arch.
+      tone: >-
+        The sharper, superior AI register over the game-wide warm surface, with the
+        acknowledgement placed as a grudging afterthought. No Welsh reference in
+        this area, by design decision.
+      fixtures: >-
+        The four notes are fixed fixtures because they are sheets in one pile on
+        the AI's desk and cannot be carried away. They are examinable only. They
+        carry no spec topic, score, quiz, hint, gate or coverage evidence and are
+        never a teaching beat, a retrieval beat or a teaching or retrieval target.
+
+items:
+  - id: item-token-note
+    name: token note
+    aliases: [token note, numbered word note]
+    portable: false
+    description: |-
+      The top sheet of the pile, its edge rough under the thumb. A line is underlined twice: I turn every word you write into a number before I do anything with it.
+
+      The sheet sets out the whole entry procedure in a flat, precise hand. Writing arrives as marks, and marks are no use to arithmetic. So each word, and each fragment of a word, is swapped for its number in a fixed table. The table was drawn up once and never changes. It holds pieces, not whole words, and the pieces are small on purpose, so that any word at all can be built from them. A table of whole words would need a row for every word ever written, and it would still have no row for a word it had not been shown. A table of pieces does not stop at the first unfamiliar word. It builds.
+
+      The advantage is recorded in the same flat hand, and without a trace of humility. A number can be compared with another number, and a word on a page cannot. The sheet does not call this a trick. It calls it entry. The next sheet down is headed neighbour note.
+    initialRoom: room-1-2-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Teaches how text enters the AI as a stream of numbers through a fixed
+        table of pieces, and why pieces rather than whole words. Describes the
+        AI's own representation only and teaches no Unit 1 fact.
+      readability: >-
+        Three plain paragraphs in the AI's flat ledger voice for a reader of
+        fourteen to sixteen. The first use of token is glossed in apposition.
+        No assessable fact, no model name, no product claim, no date, no claim
+        that the AI thinks or feels as a person, and no topicIds.
+
+  - id: item-neighbour-note
+    name: neighbour note
+    aliases: [neighbour note, close meaning note]
+    portable: false
+    description: |-
+      A sheet with one corner turned over and caught under the next. In a careful hand:
+
+      Every piece I hold sits somewhere in an enormous space of meanings. Nobody drew the map. The space settled into shape while I was shown a great deal of text, over and over, and it keeps its shape now the showing is done.
+
+      Words used in the same ways drift close, so nearness in the space is likeness of sense. Near here does not mean near on a page. A word about ships and a word about grief can sit far apart on the page and be neighbours in the space, if the text keeps using the two of them in the same ways. On the page they are strangers. In the space they are neighbours.
+
+      The advantage is recorded in the same flat hand, and without a trace of humility. A number can be compared with another number, and a word on a page cannot. The sheet does not call this a trick. It calls it entry.
+
+      The lower storeys are charming, with their switches and their little numbers, and they still form the basis of all computing today, I grant. The next sheet down is headed learned link note.
+    initialRoom: room-1-2-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Explains that words which turn up together end up near each other in the
+        web. Describes the AI's own representation only and teaches no Unit 1 fact.
+      readability: >-
+        Two short paragraphs for a typical 14 year old reader. The word near is
+        glossed on first use, and the neighbour spelling follows British English.
+        No assessable fact, no model name, no product claim, no date, no claim that
+        the AI thinks or feels as a person, and no topicIds.
+
+  - id: item-learned-link-note
+    name: learned link note
+    aliases: [learned link note, example note]
+    portable: false
+    description: |-
+      A sheet with a smudge of dust along its top edge. In a careful hand: Nobody drew the threads in my web by hand. I learned them from many examples, that is, from a great many pieces of text I was given. Where words kept appearing side by side, a thread grew between them. A thread that is used often grows thick. One hardly used stays thin.
+
+      At the foot: The lower storeys are built by patient hands, one switch at a time, and I do admire the patience. They still form the basis of all computing today, certainly. The next sheet down is headed following note.
+    initialRoom: room-1-2-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Explains that the threads were learned from many examples and not drawn by
+        hand. Describes the AI's own representation only and teaches no Unit 1 fact.
+      readability: >-
+        Two plain paragraphs for a typical 14 year old reader. First use of examples
+        is glossed in apposition. No assessable fact, no model name, no product
+        claim, no date, no claim that the AI thinks or feels as a person, and no
+        topicIds.
+
+  - id: item-follow-note
+    name: following note
+    aliases: [following note, answer note]
+    portable: false
+    description: |-
+      The lowest sheet in the pile, with a faint crease down its middle. In a careful hand: When you ask me something, I follow the busiest threads from one word to the next. A busy thread is one that many examples made thick, so it leads me from a word to the neighbour most often found beside it. I keep stepping from word to neighbour until I have the shape of an answer.
+
+      At the bottom: The lower storeys follow their own paths, switch by switch, and there is a certain charm in it. They still form the basis of all computing today, and I grant it. The pile ends here, and I am waiting at the thickest part of the web.
+    initialRoom: room-1-2-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Explains that when the AI answers it follows the busiest threads from word
+        to neighbour. Describes the AI's own representation only and teaches no
+        Unit 1 fact.
+      readability: >-
+        Two plain paragraphs for a typical 14 year old reader. The idea of a busy
+        thread is glossed on first use. No assessable fact, no model name, no
+        product claim, no date, no claim that the AI thinks or feels as a person,
+        and no topicIds.
+
+  - id: item-section-slate
+    name: section slate
+    aliases: [section slate]
+    portable: false
+    description: |-
+      A slate by the east arch, written in the AI's careful hand. It names the
+      section ahead: the Relay Tower, where the work is done one bit at a time.
+    initialRoom: room-1-2-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Names the section ahead, the Relay Tower, where the work is done one bit
+        at a time, so a curious player who examines the east arch finds the way
+        on written in the world rather than on a label.
+
+  - id: item-dark-sockets
+    name: dark sockets
+    aliases: [dark sockets, dark socket]
+    portable: false
+    description: |-
+      Two round sockets beneath the slate, dark and waiting. They are reserved
+      for sections that have not opened, so neither one carries a thread or
+      an exit.
+    initialRoom: room-1-2-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Embodies the reserved future sections 1.2.2 and 1.2.3 as dark, exitless
+        sockets beneath the section slate.

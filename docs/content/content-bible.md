@@ -101,7 +101,7 @@ them and reconverge at each gate. No unbounded branching, no maze.
 
 | Node                                 | Narrative function                                                                                                                                                                                                                                                                                                                                                                                                       | Gate / reconvergence                                                                                                                                                                                              |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Opening — The Arrival**            | The classroom attention scan pulls the pupil into the machine. The AI meets them in a new arrival room and states its rule: mastery of the whole of Unit 1, or deletion. It then delivers them to the Network Hub. The pupil must complete the Assistance Ward orientation before the teaching-zone ports open; the predecessor's first glitchy aside still hints that the machine can be understood rather than feared. | `room-arrival` → `room-network-hub` → south to `room-assistance-intake` → ward loop → `tutorial-complete` → the east port to `room-relay-dock`. Every route in the first zone returns to the hub. Detail in §4.1. |
+| **Opening — The Arrival**            | The classroom attention scan pulls the pupil into the machine. The AI meets them in a new arrival room and states its rule: mastery of the whole of Unit 1, or deletion. It then delivers them to the Network Hub. The pupil must complete the Assistance Ward orientation before the teaching-zone ports open; the predecessor's first glitchy aside still hints that the machine can be understood rather than feared. | `room-arrival` → `room-network-hub` → south to `room-assistance-intake` → ward loop → `tutorial-complete` → the east port to `room-1-2-concourse` and on to `room-relay-dock`. Every route in the first zone returns to the hub, and the 1.2 route passes through the Lexicon Dome concourse in both directions. Detail in §4.1. |
 | **Mid-point — The Attention Audit**  | The AI rejects recall alone and demands application (AO2): a synthesis challenge spanning the zones built so far. Passing proves the pupil is "paying attention" in the way the AI recognises.                                                                                                                                                                                                                           | Reconverges all clusters built to date; unlocks later zones.                                                                                                                                                      |
 | **Climax — The Final Demonstration** | Across every topic marked `covered` with evidence in COVERAGE.md, the pupil demonstrates mastery in one in-world assessment. The AI is cornered by its own criterion.                                                                                                                                                                                                                                                    | This is the win check in application-and-ui.md §11: all such topics completed.                                                                                                                                    |
 | **Resolution — The Door Back**       | Dry release: the AI opens an exit with grudging, bureaucratic congratulations. The pupil steps back into the classroom; the teacher is still drinking coffee. The Unit 2 taunt lands here as the last joke.                                                                                                                                                                                                              | `game-won`; the title screen's restart path is the exit from the end state.                                                                                                                                       |
@@ -109,10 +109,10 @@ them and reconverge at each gate. No unbounded branching, no maze.
 Losing exits at any node through the comic-deletion path: a bounded, in-world gag,
 one life lost, return to the area's `startRoomId`, no puzzle or topic progress reset.
 
-Within the first zone the spine is: hub → `room-relay-dock` →
+Within the first zone the spine is: hub → `room-1-2-concourse` → `room-relay-dock` →
 `room-switch-gallery` (transistor prologue, gate `master-set`) → `room-relay-hall`
 (start and type bins) → `room-counting-deck` → `room-mark-racks` →
-`room-signal-vault` → `room-archive-loft` (climax gate `archive-packed`) → hub.
+`room-signal-vault` → `room-archive-loft` (climax gate `archive-packed`) → `room-1-2-concourse` → hub.
 Detail is in `docs/content/topics/1-2-1-data-representation.md`.
 
 ### 4.1 Opening sequence
@@ -194,6 +194,10 @@ across the area cards where they are available:
   `actorstate-ai-grudging`, `node-ai-verdict` and the five arrival/global AI topics.
 - `docs/content/network-hub/npcs.yaml` owns `topic-ai-escape`, the one AI topic
   scoped to `room-network-hub`.
+- `docs/content/1-2-concourse/npcs.yaml` owns the Lexicon Dome AI greeting topic,
+  scoped to `room-1-2-concourse` and bound to `npc-the-ai` declared in the arrival
+  card. `docs/content/1-2-concourse/rooms.yaml` owns the four desk notes as fixed
+  fixtures.
 - `docs/content/assistance-ward/npcs.yaml` owns `actorstate-ai-reluctant-guide`,
   the four pupil actors and all ward-scoped AI guide topics. `npc-the-ai` itself
   remains declared in the arrival card; cross-card `actorId` binding is valid.
@@ -221,6 +225,7 @@ gates and exits belong in each topic file.
 | `area-entry-interface`             | Opening key node: the classroom scan and the AI's tribunal in `room-arrival`.                                                                                                                                 | root bible §4.1                          | Described only                       |
 | `area-network-hub`                 | **Zone-choice starting point — The Network Hub.** An older hub that copies every packet to every port; the south ward route is open and the teaching ports wait for ward calibration.                         | root bible §4.1                          | Described only                       |
 | `area-assistance-ward`             | **The Assistance Ward.** Mandatory, unscored onboarding checkpoint reached south of the hub; three-room command tour with the AI and four recoverable former pupils.                                          | `topics/assistance-ward.md`              | Authored; depth revision in progress |
+| `area-1-2-concourse`               | **The Lexicon Dome.** Navigation-only front hall for Unit 1.2. A domed word web where the AI greets the pupil. West to the Network Hub, east to the Relay Tower. Dark sockets for 1.2.2 and 1.2.3. No duck. | `topics/1-2-data-representation.md`      | Described; Gate 0 approved           |
 | `area-1-2-1-data-representation`   | **First zone — The Relay Tower.** Layers of abstraction as relay rack storeys.                                                                                                                                | `topics/1-2-1-data-representation.md`    | Authored                             |
 | `area-1-4-programming-constructs`  | **The Pattern Mill (Zone A of 1.4)** — a Welsh woollen mill where the constructs are the loom's own mechanics; spec topics `algorithms-and-pseudocode`, `programming-constructs`.                             | `topics/1-4-1-programming-constructs.md` | Authored                             |
 | `area-1-4-concourse`               | **The Rule Machine Concourse** — placeholder front area for Unit 1.4: links back to the Network Hub (north) and forward to the mill; dark ports reserved for Zones B–D. Navigation-only, no topics, no score. | §5 (standing topology)                   | Navigation-only                      |
@@ -244,7 +249,9 @@ hub; every Unit 1.x zone attaches through its own concourse-type area — one ro
 navigation-only, no score, no topics — that links back to the hub and forward to
 the zone's entry room. Inter-zone movement always travels via the hub and the
 concourses; inside a zone, movement stays linear-or-bush with reconverging gates
-(N2). Zone 1 connects directly to the hub; every later zone uses a concourse. Each
+(N2). Every Unit 1.x zone uses a concourse. Zone 1's Lexicon Dome sits between the
+hub and the Relay Tower in both directions. The 1.2 concourse is a standing re-brief
+of the hub's east exit, the Relay Tower's dock and loft exits and the V4 trace. Each
 new zone's hub exit is a standing re-brief of the hub's rooms card.
 
 **Growth rule (zones and routes).** The Network Hub is the starting point from
@@ -259,8 +266,9 @@ way round: `WorldDefinition.areaIds` groups areas and `AreaDefinition.worldId`
 names the parent ([application-and-ui.md §3.2](../developer/application-and-ui.md#32-world-area-room-and-item-definitions)).
 Boot resolves `worlds.all[0]` → its `startAreaId` → that area's `startRoomId`,
 so one world keeps the start deterministic. There is **one world for the machine**, with `area-entry-interface`,
-`area-network-hub`, `area-assistance-ward` and
-`area-1-2-1-data-representation` as areas; the world declaration is in the start area.
+`area-network-hub`, `area-assistance-ward`, `area-1-2-concourse`,
+`area-1-2-1-data-representation`, `area-1-4-concourse` and
+`area-1-4-programming-constructs` as areas; the world declaration is in the start area.
 
 **Boot start and level start are different things.** The boot start is the room
 `GameState.createInitial()` resolves from `bundle.worlds.all[0]` → its
@@ -269,7 +277,7 @@ so one world keeps the start deterministic. There is **one world for the machine
 The level start is an area's own `startRoomId`: where hazards and scored quiz
 failures return, with lives reset on **area change**
 ([application-and-ui.md §3.2](../developer/application-and-ui.md#32-world-area-room-and-item-definitions)).
-The world boots at `room-arrival`; the Relay Tower's level start is `room-relay-hall`.
+The world boots at `room-arrival`; the Lexicon Dome's `startRoomId` is `room-1-2-concourse`, and the Relay Tower's level start is `room-relay-hall`.
 
 ## 6. Cast index
 
@@ -466,6 +474,23 @@ capable person who stopped, not a diagnosis.
 This is a confirmed area-specific variation of the game-wide AI voice above, not
 a separate register.
 
+**Lexicon Dome AI voice.** In the Lexicon Dome the same game-wide voice gains a
+sharper, superior edge. The greeting stays warm, second person and present tense.
+The disdain aims at the Relay Tower's lower storeys and their bit-level methods:
+it calls them charming and old fashioned, the sort of work a pupil does before
+meanings can be trusted. The admission that those methods still form the basis of
+all computing today is accurate and grudging, placed after the mockery as an
+aside. The AI never turns disdain into a wrong course fact, never mocks the
+pupil's ability and never claims a bit, byte or character set behaves differently.
+It keeps the one-clause sting, the warm surface, no direct insult and no
+explanation of its own joke. The four notes on its desk are written in this same
+voice as its own annotations, describing how it places words near related words
+and follows the busiest threads when it answers. They are flavour only, never a
+taught Unit 1 fact and never a score, quiz, hint, gate or coverage source. The
+AI-only phrase exception in the root `AGENTS.md` still applies to its authored
+text, and no permitted phrase becomes a catchphrase. The full profile is pinned
+at design stage 4 in `topics/1-2-data-representation.md`.
+
 **Terminology pairing and craft glossing.** A world
 term and the formal term ride together: first use pairs them ("the rogue thread —
 the rogue value — reads −1"), and afterwards quizzes, hint targets and coverage
@@ -515,6 +540,7 @@ Zone-specific questions are in the owning topic file.
 - 2026-11-28 — **The ward cast corrected: classmates, not case theories.** The four pupils are the player's classmates, taken inside the machine in the same scan, not patients with a theory about their own skill. Each became reliant on the AI to do one small thing and stopped doing it. The recovery is the player demonstrating the skill and the pupil doing it again, without a belief to disprove. The cast table, the recovery beats, the profile checklist and the approval wording above are read with this correction. No ID, alias, flag, gate, exit, quiz key or puzzle requirement changes.
 - 2026-11-28 — **The ward became one case in four steps.** The recovery board's labels are the area's spine: OBSERVE, READ, REASON, OPERATE. Each pupil has stopped at one step and asks the AI to take it, and the AI refuses to be the source. The three cards carry the information in full. The observation card asks for the identifying feature. The instruction card prints the bench method and the warning that the key turns the lock and does not open the door. The audit card prints a claim, its evidence and the meaning of CHECKED and ASSUMED. Mateo asks for the answer instead of reading the card in his hand. Priya reads and researches and still will not commit to a column. No ID, alias, flag, gate, exit, quiz key or puzzle requirement changes.
 - 2026-11-28 — **Assistance Ward explicit command tutorial confirmed.** The ward is an introduction to the mechanics, not a puzzle. Each room gives the first move. The AI's topic gives the rest of the command family as direct instruction, with the exact syntax and a worked example. The final calibration is a checklist. No ward step depends on guessing a verb, a syntax or a noun.
+- 2026-11-30 — **The Lexicon Dome concourse approved (Gate 0).** A new navigation-only front area for Unit 1.2 sits between the Network Hub and the Relay Tower in both directions, with dark sockets for 1.2.2 and 1.2.3. The room is a large dome lined with a mind map of semantic links and is named The Lexicon Dome. The AI greets the player there with a sharper, superior variation of the game-wide voice: it mocks the lower bit-level storeys as charming and old fashioned, then admits they still form the basis of all computing today. Four fixed notes lie in a pile on its desk, written as its own annotations about words becoming numbers, related meanings sitting close, links learned from examples and following a link to answer. Each note may run one or two clear paragraphs for a typical GCSE reader. The notes are flavour only, with no spec topic, score, quiz, hint, gate or coverage source. Navigation-only concourses are exempt from the one-duck rule, so this area carries no duck. The area ID, room ID, room aliases, note IDs and note aliases are proposed and need editor approval under D2. No writer has been briefed.
 
 ## 12. The duck collection (game-wide collectible)
 
@@ -524,8 +550,9 @@ hint target, a life-loss trigger or evidence for a spec topic, and the win
 condition in `application-and-ui.md` §11 is unchanged. A duck never displaces a
 technical term or carries a course fact.
 
-**One per area.** Every area carries exactly one unique, collectable duck: a
-named item with a one- or two-sentence description. The collection varies in
+**One per teaching area.** Every teaching area carries exactly one unique,
+collectable duck: a named item with a one- or two-sentence description.
+Navigation-only concourse areas carry no duck. The collection varies in
 material (rubber, resin, wood) and feature (wellies, wheels), so the ducks read
 as one teacher's hoard rather than a repeated prop. A duck is delivered in one
 of three ways: hidden in a container that must be opened, handed over by an
@@ -562,7 +589,9 @@ facts.
 | -------------------------------- | --------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------- |
 | `area-assistance-ward`           | **CLIVE** (always all caps) | tiny yellow resin duckling                          | hidden inside the practice cabinet in the Demonstration Ward; found when the cabinet is opened | Approved 2026-11-28         |
 | `area-1-2-1-data-representation` | **Super(position) Duck**    | small yellow rubber duck, never settled on one pond | handed over by `npc-predecessor`, delighted, in `room-relay-hall`                              | Ratified                    |
-| every other built area           | —                           | —                                                   | —                                                                                              | Pending that area's rewrite |
+| `area-1-2-concourse`              | none                        | —                                                   | —                                                                                              | Exempt: navigation-only     |
+| `area-1-4-concourse`              | none                        | —                                                   | —                                                                                              | Exempt: navigation-only     |
+| every other built teaching area   | —                           | —                                                   | —                                                                                              | Pending that area's rewrite |
 
 **Super(position) Duck.** `item-superposition-duck` is ratified with aliases
 `superposition duck`, `qbit duck` and `super duck`. The player facing description

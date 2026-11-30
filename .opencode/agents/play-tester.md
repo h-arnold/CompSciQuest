@@ -160,6 +160,18 @@ let it expand the assigned test.
 5. Test Save, reload, Continue, Download and Import only when they fall inside
    the focus or the brief includes persistence or save/load behaviour.
 
+## Tutorial skip save
+
+`tests/fixtures/saves/tutorial-complete.json` is a committed save produced by
+the game's own persistence code. It starts the game past the Assistance Ward
+tutorial: the only flag set is `tutorial-complete`, the player stands in the
+Network Hub, lives are 3, score is 0 and the inventory is empty. Import it with
+the game's Import button; `browser_file_upload` takes the path directly, so you
+never need to open the file. Use it whenever a brief allows skipping the
+tutorial, and start a New Game instead when the brief tests the tutorial
+itself. One display difference from a freshly calibrated ward: with the ward's
+completed topics empty, the sidebar's ward-complete label does not render.
+
 ## Content playability and effectiveness review
 
 When the brief carries `Purpose: content playability and effectiveness review`,

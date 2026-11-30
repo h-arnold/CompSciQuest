@@ -41,10 +41,10 @@ rooms:
     description: |-
       A goods lift stands open in a bay of warm dust, and the brass rail into it is polished by years of hands. **Paper tape** threads the wall in a loose loop, its newest strip headed CROESO, a welcome printed for anyone who arrives. Heat haze off the racks and faster clicks. The clicks come from somewhere above, though the shaft is dark until the gallery is satisfied. A **winding key** lies on the bench, its teeth bright and its bow worn smooth. A steel **interface plaque** is bolted under the bay arch with four rusted bolts.
 
-      A notice beside the plaque carries a stamped line in a hand that has written it a thousand times. A taped tag on the key reads SET EVERY SWITCH, THEN TAKE THE UP STAIR. *West* returns to the Network Hub through a door that still smells of older cable. *Up* goes to the switch gallery, where the racks tick, but the lift will not move until a switch has been rehearsed. The paper tape says the tower is strict about proofs. It does not say what happens if you ignore it.
+      A notice beside the plaque carries a stamped line in a hand that has written it a thousand times. A taped tag on the key reads SET EVERY SWITCH, THEN TAKE THE UP STAIR. *West* returns to the Lexicon Dome through a door that still smells of older cable, and on to the Network Hub. *Up* goes to the switch gallery, where the racks tick, but the lift will not move until a switch has been rehearsed. The paper tape says the tower is strict about proofs. It does not say what happens if you ignore it.
     topicIds: []
     exits:
-      - { direction: west, to: room-network-hub }
+      - { direction: west, to: room-1-2-concourse }
       - { direction: up, to: room-switch-gallery }
     score: 0
     authoring:
@@ -258,13 +258,13 @@ rooms:
     description: |-
       The gloom of the archive loft is cut by a single lamp over a **bale press**. Paper tape hangs in festoons from the rafters, and every strip carries the same compliance stamp. A **bale cord** is coiled on the floor beside a **ratio measure** whose scale is marked in original size and compressed size. ***The packer*** is tying a bale with the gloom of someone who expects it to burst, and mutters, 'It will never fit.' They look up only when the cord is pulled tight. 'Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.' A plate on the press reads The press rejects loose files. Tie them first. The packer says only that a smaller file is no use if it cannot be opened again, and that the ratio comes from dividing the original size by the compressed size.
 
-      A shelf of rejected bales leans sideways under the lamp, each tagged with a ratio that did not satisfy the press. The packer taps the plate again. 'The press rejects loose files. Tie them first.' *West* to the Network Hub stays shut until the archive is packed and the ratio is stated. *Out* returns to the hall.
+      A shelf of rejected bales leans sideways under the lamp, each tagged with a ratio that did not satisfy the press. The packer taps the plate again. 'The press rejects loose files. Tie them first.' *West* to the Lexicon Dome stays shut until the archive is packed and the ratio is stated. *Out* returns to the hall.
     topicIds: [data-compression]
     exits:
       - { direction: out, to: room-relay-hall }
       - {
           direction: west,
-          to: room-network-hub,
+          to: room-1-2-concourse,
           conditions: [{ kind: flag-set, flag: archive-packed }],
           blockedText: The west port stays dark. The archive is not packed and the ratio is not stated.,
         }

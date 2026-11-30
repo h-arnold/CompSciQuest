@@ -1,8 +1,8 @@
 # Walkthrough trace — V4
 
 **Status:** accepted V4 trace. It covers `area-entry-interface`,
-`area-network-hub`, `area-assistance-ward`,
-`area-1-2-1-data-representation` (The Relay Tower) and
+`area-network-hub`, `area-1-2-concourse` (The Lexicon Dome, §4.1),
+`area-assistance-ward`, `area-1-2-1-data-representation` (The Relay Tower) and
 `area-1-4-programming-constructs` (The Pattern Mill, §8), all in the single world
 `world-wjec-gcse-computer-science-2025-spec`.
 
@@ -11,7 +11,8 @@ This trace is the editor's ordered, complete path from the world's start area an
 in-world, that every declared room, exit, item, NPC topic, quiz, puzzle, hazard trigger
 and hint target is reachable or triggerable, and that no dependency creates a
 soft-lock. It is built from the accepted cards only: the opening cards
-`entry-interface/rooms.yaml`, `network-hub/rooms.yaml` and the Relay Tower
+`entry-interface/rooms.yaml` and `network-hub/rooms.yaml`, the two Lexicon Dome
+cards `1-2-concourse/rooms.yaml` and `1-2-concourse/npcs.yaml`, the Relay Tower
 `rooms.yaml` and `npcs.yaml`, plus the six Relay Tower card kinds, the six
 Assistance Ward card kinds, and the approved bible and topic files.
 
@@ -78,8 +79,9 @@ counterplay are noted where they matter.
   `npc-knows ai-ethics-and-implications` and enters `node-ai-verdict`. The verdict
   is keyword-addressed, so it cannot swallow the two scoped questions below (T5);
   its prompt points to the catch-all, whose rotations restate the attention
-  premise and mastery demand, the route east to the Network Hub and south to the
-  Assistance Ward, and where mistakes go.
+  premise and mastery demand, getting back to the Network Hub and going south to
+  the Assistance Ward, and where mistakes go. No direction is named from the
+  Lexicon Dome, where east leads to the Relay Tower.
 - **B — Conversation with `npc-the-ai` in `room-arrival`.** `topic-ai-why-here`
   (keywords such as "why here", "attendance") says plainly that the pupil was
   pulled into the machine's world and stays until they have shown they understand
@@ -92,7 +94,8 @@ counterplay are noted where they matter.
   `isActive: { kind: in-room, roomId: room-arrival }`, so they are answerable only
   in the arrival room; the verdict is already on record, so neither is shadowed by
   it. `topic-ai-unit-two-taunt` stays global and keyword-addressed, and
-  `topic-ai-default` keeps the AI in voice in every room (T1).
+  `topic-ai-default` keeps the AI in voice outside the ward and the dome, which
+  carry their own scoped defaults (T1).
 - **B2 — The recycling-bin question and the fatal answer.**
   `topic-ai-recycling-bin` ("recycling bin", "recycling", "waste bin"), also scoped
   to `room-arrival`, explains that there is no bin because, in the AI's opinion,
@@ -222,9 +225,28 @@ CLIVE.` with `CLIVE` in bold as a handleable thing (N10); `take clive` moves
   attempt gives its authored in-world `blockedText` rather than a technical
   token, and the room prose stays true after the gates open.
 - **C2.12 — The hub's live exits.** After `tutorial-complete`, hub east opens to
-  `room-relay-dock` and hub north opens to the concourse. The hub has four live
-  exits, all to declared rooms. Take hub east to begin the Relay Tower at step 1
-  below.
+  `room-1-2-concourse` (The Lexicon Dome) and hub north opens to the Rule Machine
+  concourse. The hub has four live exits, all to declared rooms. Take hub east
+  into the Lexicon Dome, then its ungated east exit, to begin the Relay Tower at
+  step 1 below.
+- **C2.13 — The Lexicon Dome.** Entering `room-1-2-concourse` resets lives to 3
+  under the area change rule and no life is lost here. The room is the word web
+  the AI describes as its own way of placing meanings. `***The AI***` waits at the
+  densest point. `ask AI hello` or any of the ratified keywords fires
+  `topic-ai-lexicon-greeting`: it gives the approved superior line, concedes that
+  the lower storeys still form the basis of all computing today and points east.
+  It uses the `once` strategy, so later transits fall through to
+  `topic-ai-lexicon-default` in voice. The four fixed notes lie in one pile on
+  the desk and are examinable
+  only: `item-token-note`, `item-neighbour-note`, `item-learned-link-note` and
+  `item-follow-note`. They are the AI's annotations about its own representation,
+  carry no score, flag, quiz or coverage evidence and cannot be taken. Neither
+  dark socket carries an exit, so no unbuilt zone is reachable. There is no duck,
+  hazard or gate here. _West_ returns ungated to `room-network-hub` and _east_
+  leads ungated to `room-relay-dock` (N6 is not triggered because nothing is
+  gated). On the return from the Relay Tower the same two exits run in reverse:
+  the loft's gated west port lands in this dome, and its ungated west port then
+  returns to the hub.
 
 **Life budget (Relay Tower, steps 1–18):** beats A to C2 cost no life. Entering
 the area resets lives to 3. The dock warns of heat before the gallery and the
@@ -236,11 +258,12 @@ The misuse hazards are avoidable and the prologue failure is harmless.
 entering the concourse and then the mill resets lives to 3 and the dye pad's
 scripted loss remains the only Zone A loss (§8.2).
 
-1. **`room-relay-dock`.** Enter from the hub east port after `tutorial-complete`.
-   The tape carries the heat-haze telegraph `Heat haze off the racks and faster
-clicks.` Read it, then take `item-clock-key`. Its brass bow staying cool while
-   the racks breathe heat makes it the obvious thing to carry up. `west` returns
-   to the hub and `up` leads to the gallery.
+1. **`room-relay-dock`.** Enter from the Lexicon Dome's ungated east port. The
+   dome is reached from the hub east port after `tutorial-complete` (C2.12 and
+   C2.13). The tape carries the heat-haze telegraph `Heat haze off the racks and
+faster clicks.` Read it, then take `item-clock-key`. Its brass bow staying
+   cool while the racks breathe heat makes it the obvious thing to carry up.
+   `west` returns to the Lexicon Dome and `up` leads to the gallery.
 2. **Up → `room-switch-gallery` (first entry).** Carrying the clock key prevents
    `hazard-relay-overheat`, whose `when` requires both no `gallery-cooled` and no
    carried key. No life is lost. Talk to `npc-relay-engineer`:
@@ -330,8 +353,9 @@ lamp drips spare ones into a tray.` No life is lost. Talk to
     taught capacity chain. Return `north` to the hall and `in` to the loft.
 15. **Solve `puzzle-bale-the-archive`** (`archive-packed` plus
     `ratio-size-units`) with `complete-topic data-compression`.
-16. **West → `room-network-hub`** (gate `archive-packed`). Every Relay Tower
-    topic has a completion source and the zone can be left cleanly.
+16. **West → `room-1-2-concourse`** (gate `archive-packed`), then **west →
+    `room-network-hub`** (ungated dome exit). Every Relay Tower topic has a
+    completion source and the zone can be left cleanly.
 17. **All eight Relay Tower `covered` topics are complete.** The whole-game win
     is §8 step 30, once Zone A's two topics and six quizzes are also complete;
     continue at §8 step 19.
@@ -347,20 +371,25 @@ lamp drips spare ones into a tray.` No life is lost. Talk to
 `room-arrival` east → `room-network-hub`, hub south → `room-assistance-intake`
 and the hub's four other exits follow the opening and ward rules recorded in
 §2 and §8.3. The east teaching socket leads to the Relay Tower and the north Rule
-Machine socket requires `tutorial-complete` from the ward calibration. The hub has
+Machine socket requires `tutorial-complete` from the ward calibration. That gate
+key is the bare world flag `tutorial-complete`, stored unprefixed at state level
+as `"flags": { "tutorial-complete": true }`
+([storage-schema.md §3.3](../developer/storage-schema.md#33-invariants)). The hub has
 four live exits, all to declared rooms. None of the opening AI
 topics sets a gate flag.
 
 | Room exit / gate            | Condition           | Satisfied by               | Two discoverable clues (N6)                |
 | --------------------------- | ------------------- | -------------------------- | ------------------------------------------ |
 | Hub south → Intake          | none                | C2.1                       | Hub prose; `topic-ai-escape`               |
-| Hub east → Relay dock       | `tutorial-complete` | C2.10 puzzle solve         | Hub prose; `item-port-label`               |
+| Hub east → Lexicon Dome     | `tutorial-complete` | C2.10 puzzle solve         | Hub prose; `item-port-label`               |
 | Hub north → Concourse       | `tutorial-complete` | C2.10 puzzle solve         | Hub prose; THE RULE MACHINE label          |
+| Dome `west` → Hub           | none                | C2.13                      | Dome prose; _West_ way-through             |
+| Dome `east` → Relay dock    | none                | C2.13                      | Dome prose; slate by the east arch         |
 | Gallery `up` → Hall         | `master-set`        | step 3 clock key on lever  | Stamped housing line; engineer lever clue  |
 | Hall `east` → Mark racks    | `counting-done`     | step 6 carry token on lamp | Painted route diagram; surveyor lamp line  |
 | Hall `south` → Signal vault | `marks-done`        | step 9 sign off            | Painted route diagram; framer file clue    |
 | Hall `in` → Archive loft    | `signals-done`      | step 12 sign off           | Painted route diagram; auditor ledger clue |
-| Loft `west` → Hub           | `archive-packed`    | step 13 bale cord on press | Loft press notice; packer press clue       |
+| Loft `west` → Lexicon Dome  | `archive-packed`    | step 13 bale cord on press | Loft press notice; packer press clue       |
 
 The hall's `down` exit and each spoke's single return exit are ungated. The four
 Relay Tower gates form an acyclic chain with no cycle and no maze (topic file
@@ -372,18 +401,37 @@ pre-entry `has-item` arm as well as their lasting flag disarm (topic file §5).
 This table covers the two opening area cards, the Assistance Ward and the Relay
 Tower. Zone A's table is §8.4. Totals are for this slice, not the whole bundle.
 
-| Kind               | Declarations                                                                                                | Reached / triggered at                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rooms              | 12 in this slice: arrival, network hub, three ward rooms, and the seven Relay Tower rooms from dock to loft | `room-arrival` is the world boot start; hub via its east exit; ward rooms via C2.1 to C2.5; `room-relay-dock` via hub east after `tutorial-complete`; gallery via dock `up`; hall via gallery `up` after `master-set`; deck, racks, vault and loft via the four hall arches in §3; each spoke returns to the hall and the loft's gated west port returns to the hub                                                                         |
-| Exits              | all declared in the four in-scope area cards                                                                | opening and ward gates in §3; the hub's four live exits; dock `west` and `up`; gallery `down` and gated `up`; hall `down` plus four gated arches; each spoke's return; loft `out` and gated `west`                                                                                                                                                                                                                                          |
+| Kind               | Declarations                                                                                                | Reached / triggered at                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rooms              | 12 in this slice: arrival, network hub, three ward rooms, and the seven Relay Tower rooms from dock to loft | `room-arrival` is the world boot start; hub via its east exit; ward rooms via C2.1 to C2.5; `room-relay-dock` via hub east after `tutorial-complete`; gallery via dock `up`; hall via gallery `up` after `master-set`; deck, racks, vault and loft via the four hall arches in §3; each spoke returns to the hall and the loft's gated west port enters the Lexicon Dome (§4.1), whose ungated west port returns to the hub                                                                                                                                                                   |
+| Exits              | all declared in the four in-scope area cards                                                                | opening and ward gates in §3; the hub's four live exits; dock `west` and `up`; gallery `down` and gated `up`; hall `down` plus four gated arches; each spoke's return; loft `out` and gated `west`                                                                                                                                                                                                                                                                                                                                                                                            |
 | Items              | 17 portable and 14 fixed items in the Relay Tower card, plus the opening and ward props                     | each `initialRoom` is on the path. `item-clock-key` is in the dock, `item-carry-token` in the hall and `item-capacity-rule` in the mark racks so each is takeable before its hazard room. The quest tools start with their asking resident and are used in an ancestor room. `item-superposition-duck` starts in the hall and is granted by the predecessor on the duck topic, so the handover and the collection tally agree. `item-paper-tape` is a fixed fixture in the dock so the printed warning can be examined. Fixed fixtures have in-voice refusals and cannot be taken (P-TAKE-01) |
-| Collectables       | `item-duck-clive` in the ward and `item-superposition-duck` in the hall                                     | CLIVE is hidden until the practice cabinet opens and counts permanently. The Super(position) Duck is granted by the predecessor as a comedy beat, is collected with `collection: duck`, and carries no course fact, gate, score, quiz or hint target                                                                                                                                                                                          |
-| NPC topics         | nine Relay Tower actors with 36 conversation topics                                                         | every teaching resident owns one live quiz handoff and one quest invitation; clue topics reach the byte identical lines; the predecessor owns the duck handover and the comic sans beat; catch-alls carry their actor's room scope and the predecessor's is global (T2, T5)                                                                                                                                                                 |
-| Quizzes            | eight Relay Tower quizzes plus the ward orientation quiz                                                    | each has a live teaching owner on the path. The prologue is unscored and harmless; the other seven score 1 and return to the hall with progress intact                                                                                                                                                                                                                                                                                      |
-| Puzzles            | nine Relay Tower puzzles plus the ward root                                                                 | bin, tally, the verify and frame siblings, the file marks sign off, the sample and climb siblings, the sign signals sign off and the bale archive. Every requirement flag has a producing `targetedUses` row or a puzzle onSolve; the graph is acyclic and fully reachable                                                                                                                                                                  |
-| Hazard triggers    | five Relay Tower hazards, zero in the ward                                                                  | the three entry traps are prevented on the accepted path by carrying the clock key, carry token and capacity rule. Glyph flake is disarmed in the execute phase before it is evaluated and the cartridge is left unused. Each remains triggerable in an alternate careless state, with one life loss and a return to the hall                                                                                                               |
-| Hint targets       | nine Relay Tower ladders and three ward ladders                                                             | every hint target topic, quiz and puzzle exists on the path. Quest ladders open on `turns-since` or two failed quiz attempts; later rungs use `hints-shown:<sequenceId>` incrementing values; cooldown 2, no penalty                                                                                                                                                                                                                        |
-| Conversation nodes | the opening, ward and Zone A nodes                                                                          | the Relay Tower uses `actorstate-ready` with no conversation nodes, so no node gates a teaching beat                                                                                                                                                                                                                                                                                                                                        |
+| Collectables       | `item-duck-clive` in the ward and `item-superposition-duck` in the hall                                     | CLIVE is hidden until the practice cabinet opens and counts permanently. The Super(position) Duck is granted by the predecessor as a comedy beat, is collected with `collection: duck`, and carries no course fact, gate, score, quiz or hint target                                                                                                                                                                                                                                                                                                                                          |
+| NPC topics         | nine Relay Tower actors with 36 conversation topics                                                         | every teaching resident owns one live quiz handoff and one quest invitation; clue topics reach the byte identical lines; the predecessor owns the duck handover and the comic sans beat; catch-alls carry their actor's room scope and the predecessor's is global (T2, T5)                                                                                                                                                                                                                                                                                                                   |
+| Quizzes            | eight Relay Tower quizzes plus the ward orientation quiz                                                    | each has a live teaching owner on the path. The prologue is unscored and harmless; the other seven score 1 and return to the hall with progress intact                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Puzzles            | nine Relay Tower puzzles plus the ward root                                                                 | bin, tally, the verify and frame siblings, the file marks sign off, the sample and climb siblings, the sign signals sign off and the bale archive. Every requirement flag has a producing `targetedUses` row or a puzzle onSolve; the graph is acyclic and fully reachable                                                                                                                                                                                                                                                                                                                    |
+| Hazard triggers    | five Relay Tower hazards, zero in the ward                                                                  | the three entry traps are prevented on the accepted path by carrying the clock key, carry token and capacity rule. Glyph flake is disarmed in the execute phase before it is evaluated and the cartridge is left unused. Each remains triggerable in an alternate careless state, with one life loss and a return to the hall                                                                                                                                                                                                                                                                 |
+| Hint targets       | nine Relay Tower ladders and three ward ladders                                                             | every hint target topic, quiz and puzzle exists on the path. Quest ladders open on `turns-since` or two failed quiz attempts; later rungs use `hints-shown:<sequenceId>` incrementing values; cooldown 2, no penalty                                                                                                                                                                                                                                                                                                                                                                          |
+| Conversation nodes | the opening, ward and Zone A nodes                                                                          | the Relay Tower uses `actorstate-ready` with no conversation nodes, so no node gates a teaching beat                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+
+### 4.1 Reachability proof for the Lexicon Dome (`area-1-2-concourse`)
+
+| Kind            | Declarations                                                                                                | Reached / triggered at                                                                                                                                                                                                                                                                                                                                                      |
+| --------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rooms           | one, `room-1-2-concourse`, the starting room of its own area                                                | entered east from `room-network-hub` after `tutorial-complete`, east from it into `room-relay-dock`, and west from `room-archive-loft` after `archive-packed`                                                                                                                                                                                                               |
+| Exits           | `west → room-network-hub`, `east → room-relay-dock`, both ungated                                           | C2.13 on the outward path; step 16 on the return. Both are open on first entry and on every return, so neither direction can soft-lock. The two dark sockets declare no exit and reach no unbuilt zone                                                                                                                                                                      |
+| Items           | four fixed fixtures: `item-token-note`, `item-neighbour-note`, `item-learned-link-note`, `item-follow-note` | all four start in `room-1-2-concourse` on the desk in one pile and are examinable via their ratified aliases. The top sheet is named **token note** in the room prose, giving the player a discoverable noun, since `look` prints no item list. None is portable, none carries a flag, `useText`, `targetedUses`, score or collection, so none can be lost or block a route |
+| NPC topics      | one, `topic-ai-lexicon-greeting`, bound to `npc-the-ai`                                                     | fires on an `ask` or `tell` with a listed keyword in this room only; `once` prevents replay on later transits; unmatched input still reaches `topic-ai-lexicon-default`. It owns no quiz, puzzle, flag, gate or teaching beat                                                                                                                                               |
+| Quizzes         | none                                                                                                        | no question ID or assessment object exists here; the Relay Tower's eight quizzes are unchanged and their failures still return to `room-relay-hall`                                                                                                                                                                                                                         |
+| Puzzles         | none                                                                                                        | no PDG node or flag; the Relay Tower's nine puzzle goals and the ward's calibration puzzle keep their IDs, requirements and edges                                                                                                                                                                                                                                           |
+| Hazard triggers | none                                                                                                        | no life loss, no hazard and no duck; entering the area resets lives to 3                                                                                                                                                                                                                                                                                                    |
+| Hint targets    | none                                                                                                        | no ladder is needed because there is no puzzle or quiz here                                                                                                                                                                                                                                                                                                                 |
+
+The dome adds no completion source, score or `covered` topic. Its twelve IDs and
+aliases were ratified under D2. The path through it is neutral: inward is hub to
+dome to dock, outward is loft to dome to hub, and the two retained gates stay on
+the hub east and loft west exits. No dependency in the area creates a soft-lock or
+an unreachable option.
 
 ## 5. Per-topic evidence completion
 
@@ -433,16 +481,23 @@ These cross-artefact rules hold across the accepted cards and this trace.
    from the byte upward.
 7. Shift and underflow effects stay qualitative.
 8. The hub has four live exits, all to declared rooms.
+9. The Lexicon Dome is navigation only. It adds one room, two ungated exits and
+   four fixed note fixtures. No score, flag, gate, quiz, puzzle, hazard, duck or
+   `covered` topic is introduced, and the two dark sockets have no exits. The hub
+   east gate `tutorial-complete` and the loft west gate `archive-packed` stay on
+   their original exits and now open into the dome.
 
 ## 7. Verdict
 
 The accepted set is the six Relay Tower card kinds under
-`docs/content/1-2-1-data-representation/`, the network hub card and
-this trace. Every declared room, exit, item, NPC topic, quiz, puzzle, hazard
-trigger and hint target is reachable or triggerable. The ordered path runs from
-the world boot start to `game-won` with no soft-lock or unreachable option. All
-eight Relay Tower topics have teaching, retrieval and application evidence and
-their completion sources on the path. Zone A remains accepted under §8.
+`docs/content/1-2-1-data-representation/`, the network hub card, the two Lexicon
+Dome cards under `docs/content/1-2-concourse/`, the three cross-area retarget
+edits and this trace. Every declared room, exit, item, NPC topic, quiz, puzzle,
+hazard trigger and hint target is reachable or triggerable. The ordered path runs
+from the world boot start to `game-won` with no soft-lock or unreachable option,
+through the dome in both directions under §4.1. All eight Relay Tower topics have
+teaching, retrieval and application evidence and their completion sources on the
+path. Zone A remains accepted under §8.
 
 **Final whole-game verdict.** The ten `covered` topics have completion sources
 on the combined path from `room-arrival` through the ward, the Relay Tower and
@@ -490,8 +545,9 @@ the canonical route (the puzzle completes in the demonstration's own visit, so n
 re-entry happens armed), and the slop worksheet is never used. **End state: 2 of 3
 lives.**
 
-- **19 — Hub hand-off.** The Relay Tower was left at step 16 through the loft's
-  gated west port, so the player is already in `room-network-hub`. The hub's north
+- **19 — Hub hand-off.** The Relay Tower was left at step 16 through the loft's gated west
+  port and the dome's ungated west port, so the player is already in
+  `room-network-hub`. The hub's north
   port opens on `tutorial-complete`, set at C2.10. Take it at step 20.
 - **20 — North → `room-1-4-concourse`** (area change; lives reset to 3). The
   concourse reads: the Rule Machine's front hall, "Y Felin" woven on the wall — the

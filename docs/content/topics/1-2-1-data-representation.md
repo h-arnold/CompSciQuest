@@ -43,7 +43,8 @@ master switch tick is the tower's constant sound.
   conceptual tasks at the master switch. P-d through relay tower absurdities such
   as a lift that only goes up after a proof. P-e through the compliance paperwork
   the residents file and resent.
-- The entry room is `room-relay-dock`. The hub's east port targets it (bible §5).
+- The entry room is `room-relay-dock`. The hub's east port targets the Lexicon
+  Dome, whose ungated east exit leads into it (bible §5).
 
 **Scoring convention carried into the rebuild.** Every room declares `score: 0`,
 as setting and navigation. Every quiz and puzzle declares `score: 1`, awarded once
@@ -98,13 +99,13 @@ IDs and aliases are below. Cast and item IDs and aliases are in §4 and
 
 | Room ID               | Purpose                                                                    | Topic IDs                                             | Exits                                                                                                                                                                                                              |
 | --------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `room-relay-dock`     | Entry and hub link, navigation only                                        | navigation only                                       | `west → room-network-hub`; `up → room-switch-gallery`                                                                                                                                                              |
+| `room-relay-dock`     | Entry and hub link, navigation only                                        | navigation only                                       | `west → room-1-2-concourse`; `up → room-switch-gallery`                                                                                                                                                           |
 | `room-switch-gallery` | Prologue, transistor as a tiny switch to a bit                             | `switch-to-bit`                                       | `down → room-relay-dock`; `up → room-relay-hall` gated by `master-set`                                                                                                                                             |
 | `room-relay-hall`     | START, level start, type bins, master switch, route diagram, duck handover | `data-types`                                          | `down → room-switch-gallery`; `north → room-counting-deck`; `east → room-mark-racks` gated by `counting-done`; `south → room-signal-vault` gated by `marks-done`; `in → room-archive-loft` gated by `signals-done` |
 | `room-counting-deck`  | Conversion, binary addition, shifts, overflow                              | `number-conversion`                                   | `south → room-relay-hall`                                                                                                                                                                                          |
 | `room-mark-racks`     | Characters and images at a type rack and a mosaic frame                    | `character-representation`, `graphics-representation` | `west → room-relay-hall`                                                                                                                                                                                           |
 | `room-signal-vault`   | Sound sampling bench and capacity ladder on one storey                     | `sound-representation`, `data-storage-units`          | `north → room-relay-hall`                                                                                                                                                                                          |
-| `room-archive-loft`   | Compression climax gate                                                    | `data-compression`                                    | `out → room-relay-hall`; `west → room-network-hub` gated by `archive-packed`                                                                                                                                       |
+| `room-archive-loft`   | Compression climax gate                                                    | `data-compression`                                    | `out → room-relay-hall`; `west → room-1-2-concourse` gated by `archive-packed`                                                                                                                                     |
 
 The hall carries `data-types`, and sound and storage share `room-signal-vault`
 as one storey with two clearly separated teaching beats.
@@ -115,10 +116,11 @@ gallery. `room-relay-hall`: relay hall, hall. `room-counting-deck`: counting dec
 deck. `room-mark-racks`: mark racks, racks. `room-signal-vault`: signal vault,
 vault. `room-archive-loft`: archive loft, loft.
 
-Spine: hub → `room-relay-dock` → `room-switch-gallery` (prologue, first gate
-`master-set`) → `room-relay-hall` (start and type hall) → `room-counting-deck` →
-`room-mark-racks` → `room-signal-vault` → `room-archive-loft` (climax gate
-`archive-packed`) → hub.
+Spine: hub → `room-1-2-concourse` (Lexicon Dome, navigation only) →
+`room-relay-dock` → `room-switch-gallery` (prologue, first gate `master-set`) →
+`room-relay-hall` (start and type hall) → `room-counting-deck` → `room-mark-racks`
+→ `room-signal-vault` → `room-archive-loft` (climax gate `archive-packed`) →
+`room-1-2-concourse` → hub. No topic, flag or gate in this zone changes.
 
 **Gate clue expectation.** Each gate needs two discoverable clues, for example the
 clock key's stamped line plus the engineer's dialogue for the first gate, and the
@@ -693,7 +695,8 @@ in §7.
 
 1. Room, hazard, puzzle, quiz, question, cast, item, fixture, flag and duck IDs
    are those in §§3 to 8 and the accepted cards.
-2. The hub's east socket targets `room-relay-dock`. The hub has four live exits,
+2. The hub's east socket targets `room-1-2-concourse`, the Lexicon Dome. Its
+   ungated east exit targets `room-relay-dock`. The hub has four live exits,
    recorded in the network hub room card, the V4 trace and the coverage map.
 3. The mark racks carry a spare `ŵ` tile with no set name. No quiz question or
    hint fixes character set membership.

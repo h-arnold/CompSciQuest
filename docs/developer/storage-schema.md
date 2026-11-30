@@ -74,7 +74,7 @@ export interface GameStateDto {
   readonly hints: Readonly<Record<string, HintStateDto>>;
   readonly quiz: QuizStateDto;
   readonly quizAttempts: Readonly<Record<string, number>>; // lifetime retries per quiz
-  readonly flags: Readonly<Record<string, boolean>>; // world + action + item + collection flags
+  readonly flags: Readonly<Record<string, boolean>>; // authored world flags (bare) and prefixed state keys (§3.3)
   readonly progress: readonly AreaProgress[];
   readonly turn: number;
   readonly status: SessionStatus;
@@ -166,10 +166,16 @@ export interface AreaProgress {
    A save without the flag is valid under §8.1 and shows a zero tally. There is
    no separate item-state record. Each item's starting room or fixture owner is
    declared in content (§6).
-3. `progress` entries are unique by `(worldId, areaId)`.
-4. `status` is `'playing'` during normal play and is set by `Session` on
+3. Authored world flags are bare keys in the same `flags` record. The
+   `set-flag` effect writes the card's `flag` value verbatim and the
+   `flag-set` condition reads that exact key, so `tutorial-complete` is stored
+   as `"flags": { "tutorial-complete": true }` at state level, with no prefix.
+   The prefixed state keys of invariant 2 and `quiz-passed:<quizId>` share the
+   record, and an authored flag stays bare.
+4. `progress` entries are unique by `(worldId, areaId)`.
+5. `status` is `'playing'` during normal play and is set by `Session` on
    `game-over` (`'lost'`) or `game-won` (`'won'`).
-5. `rngSeed` is an unsigned 32-bit integer. The seeded PRNG advances on every
+6. `rngSeed` is an unsigned 32-bit integer. The seeded PRNG advances on every
    draw and the new seed is written to the save, so question order and varied
    replies reproduce exactly after a reload.
 
