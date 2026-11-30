@@ -97,49 +97,53 @@ function wrongAnswer(question: AuthoredQuestion): string {
   return String(((right + 1) % question.options.length) + 1);
 }
 
-async function enterSwitchFloorQuiz(page: Page): Promise<void> {
+async function enterBureauQuiz(page: Page): Promise<void> {
+  // Group 2: the prologue has no hint ladder, so the retry case uses the
+  // Loomwright's authored demonstration quiz in the Pattern Bureau.
   await startFromLiveSave(page, { 'tutorial-complete': true });
   await submit(page, 'east');
   await waitForLine(page, 'The Network Hub');
+  await submit(page, 'north');
+  await waitForLine(page, 'The Rule Machine Concourse');
   await submit(page, 'east');
-  // Wait for the overheat to finish moving the party before asking the
-  // foreman (ENG10 correction: room-entry effects must settle first).
-  await waitForLine(page, 'The Switch Floor');
-  await waitForLine(page, 'The Binary Hall');
-  await submit(page, 'ask foreman about switch-to-bit');
-  await waitForLine(page, '> ask foreman about switch-to-bit');
+  await waitForLine(page, 'The Pattern Bureau');
+  await submit(page, 'ask loomwright about pseudocode');
+  await waitForLine(page, '> ask loomwright about pseudocode');
+  await submit(page, 'ask loomwright about demonstration');
+  await waitForLine(page, '> ask loomwright about demonstration');
   await expect(quizPanel(page)).toBeVisible();
 }
 
-// A valid v1 state with a stale quiz-1 hint, quiz 1 passed and quiz 2
-// available. Only authored IDs and authored hint text are used.
+// A valid v1 state with a stale quiz-1 hint, that quiz passed and the next
+// authored quiz available. Only authored IDs and authored hint text are used.
+// Group 2 pairs the bureau demonstration with the Finished Rail audit.
 function staleHintSave(): string {
   const state = makeState();
-  const binaryArea = areas.find((entry) =>
-    entry.roomIds.includes('room-binary-hall'),
+  const railArea = areas.find((entry) =>
+    entry.roomIds.includes('room-finished-rail'),
   );
-  if (binaryArea === undefined) {
-    throw new Error('No authored area contains room-binary-hall');
+  if (railArea === undefined) {
+    throw new Error('No authored area contains room-finished-rail');
   }
   state['flags'] = {
-    'quiz-passed:quiz-switchyard': true,
-    'switches-set': true,
+    'quiz-passed:quiz-pattern-bureau': true,
+    'demo-on-record': true,
   };
-  state['counters'] = { 'turns-since:puzzle-sort-the-data-types': 3 };
-  state['quizAttempts'] = { 'quiz-data-types': 1 };
+  state['counters'] = { 'failed-attempts:quiz-finished-rail': 1 };
+  state['quizAttempts'] = { 'quiz-finished-rail': 1 };
   state['hints'] = {
-    'hint-switchyard': { levelsShown: [1], lastShownTurn: 1 },
+    'hint-pattern-bureau': { levelsShown: [1], lastShownTurn: 1 },
   };
   state['rooms'] = {
     ...(state['rooms'] as Record<string, unknown>),
-    'room-binary-hall': { inventory: [] },
+    'room-finished-rail': { inventory: [] },
   };
   state['player'] = {
     ...(state['player'] as Record<string, unknown>),
     position: {
-      worldId: binaryArea.worldId,
-      areaId: binaryArea.id,
-      roomId: 'room-binary-hall',
+      worldId: railArea.worldId,
+      areaId: railArea.id,
+      roomId: 'room-finished-rail',
     },
   };
   state['npcs'] = Object.fromEntries(
@@ -176,20 +180,20 @@ test.describe('ENG-HINTRETRY-01 — transient hint view clears on a quiz retry',
     expect(errors(), 'no console errors during the hint flow').toEqual([]);
   });
 
-  test('E2E-HINTRETRY-01 — a switchyard retry hides the quiz-1 hint and no stale hint remains', async ({
+  test('E2E-HINTRETRY-01 — a bureau retry hides the quiz-1 hint and no stale hint remains', async ({
     page,
   }) => {
-    const quiz = authoredQuiz('quiz-switchyard');
-    await enterSwitchFloorQuiz(page);
+    const quiz = authoredQuiz('quiz-pattern-bureau');
+    await enterBureauQuiz(page);
 
-    // The first wrong answer auto-offers authored level 1 of hint-switchyard.
+    // The first wrong answer auto-offers authored level 1 of hint-pattern-bureau.
     const first = await displayedQuestion(page, quiz);
     const firstRaw = wrongAnswer(first);
     await submit(page, firstRaw);
     await waitForLine(page, `> ${firstRaw}`);
     await expect(hintPanel(page)).toBeVisible();
     await expect(hintPanel(page)).toContainText(
-      `Hint 1: ${authoredLevelOneHint('hint-switchyard')}`,
+      `Hint 1: ${authoredLevelOneHint('hint-pattern-bureau')}`,
     );
 
     // Answer wrongly until the authored attempt ends; the hint stays visible.
@@ -205,8 +209,8 @@ test.describe('ENG-HINTRETRY-01 — transient hint view clears on a quiz retry',
 
     // Ordinary-command retry publishes quiz-started; the view-only clear
     // hides the stale hint without touching its persisted record.
-    await submit(page, 'ask foreman about switch-to-bit');
-    await waitForLine(page, '> ask foreman about switch-to-bit');
+    await submit(page, 'ask loomwright about demonstration');
+    await waitForLine(page, '> ask loomwright about demonstration');
     await expect(quizPanel(page)).toBeVisible();
     await expectHintHidden(page);
   });
@@ -214,23 +218,23 @@ test.describe('ENG-HINTRETRY-01 — transient hint view clears on a quiz retry',
   test('E2E-HINTRETRY-01 — a fresh quiz 2 hint appears after the stale quiz 1 hint was cleared', async ({
     page,
   }) => {
-    const staleText = authoredLevelOneHint('hint-switchyard');
+    const staleText = authoredLevelOneHint('hint-pattern-bureau');
     await continueFromSave(page, staleHintSave());
     await expect(hintPanel(page)).toBeVisible();
     await expect(hintPanel(page)).toContainText(`Hint 1: ${staleText}`);
 
     // Starting a different authored quiz clears the stale hint from the view.
-    await submit(page, 'ask foreman about data types');
-    await waitForLine(page, '> ask foreman about data types');
+    await submit(page, 'ask loomwright about audit');
+    await waitForLine(page, '> ask loomwright about audit');
     await expect(quizPanel(page)).toBeVisible();
     await expectHintHidden(page);
 
-    // A fresh hint from quiz 2's own authored sequence is now visible.
+    // A fresh hint from the rail's own authored sequence is now visible.
     await submit(page, 'hint');
     await waitForLine(page, '> hint');
     await expect(hintPanel(page)).toBeVisible();
     await expect(hintPanel(page)).toContainText(
-      `Hint 1: ${authoredLevelOneHint('hint-data-types')}`,
+      `Hint 1: ${authoredLevelOneHint('hint-finished-rail')}`,
     );
     expect(
       await hintPanel(page).textContent(),

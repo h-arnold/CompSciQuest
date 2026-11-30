@@ -53,27 +53,30 @@ async function panelLines(page: Page): Promise<string[]> {
 
 // Exactly one area card: the current one. No stale card, no stale per-area
 // totals, and headline score/lives are the current view-data values.
+// Every accepted crossing now visits one room and keeps the area's three
+// lives, so those two view-data values are fixed by the authored topology.
+const CURRENT_VISITED = 1;
+const CURRENT_LIVES = 3;
+
 async function expectCurrentCard(
   page: Page,
   areaId: string,
   earned: number,
   max: number,
-  visited: number,
   rooms: number,
   headlineScore: number,
-  lives: number,
 ): Promise<void> {
   const lines = await panelLines(page);
   const headers = areaHeaders();
   const shown = lines.filter((line) => headers.includes(line));
   expect(shown).toEqual([headerFor(areaId)]);
   expect(lines[0]).toBe(`Score: ${headlineScore}`);
-  expect(lines[1]).toBe(`Lives: ${lives}`);
+  expect(lines[1]).toBe(`Lives: ${CURRENT_LIVES}`);
   expect(
     lines.filter((line) => line === `Score: ${earned} / ${max}`),
   ).toHaveLength(1);
   expect(lines.filter((line) => line.startsWith('Rooms visited:'))).toEqual([
-    `Rooms visited: ${visited} / ${rooms}`,
+    `Rooms visited: ${CURRENT_VISITED} / ${rooms}`,
   ]);
   for (const other of areas) {
     if (other.id === areaId) continue;
@@ -116,7 +119,8 @@ const PROGRESS = [
   },
   {
     areaId: 'area-1-2-1-data-representation',
-    roomIds: ['room-switch-floor', 'room-binary-hall'],
+    // Group 4: the retired teaching rooms are now the Relay Tower gallery and hall.
+    roomIds: ['room-switch-gallery', 'room-relay-hall'],
     earnedScore: 2,
     maxScore: 24,
     completedTopics: ['data-types'],
@@ -211,10 +215,8 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
     mill.id,
     5,
     19,
-    1,
     mill.roomIds.length,
     TOTAL_SCORE,
-    3,
   );
   const topic = specTopics.find(
     (candidate) => candidate.id === 'algorithms-and-pseudocode',
@@ -230,16 +232,7 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
 
   // Moving area replaces the card; old rows must not linger in the sidebar.
   await submit(page, 'west');
-  await expectCurrentCard(
-    page,
-    'area-1-4-concourse',
-    0,
-    0,
-    1,
-    1,
-    TOTAL_SCORE,
-    3,
-  );
+  await expectCurrentCard(page, 'area-1-4-concourse', 0, 0, 1, TOTAL_SCORE);
   await page.screenshot({ path: `${SHOTS}/18-spec-after-moving-area.png` });
 
   await submit(page, 'east');
@@ -248,10 +241,8 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
     mill.id,
     5,
     19,
-    1,
     mill.roomIds.length,
     TOTAL_SCORE,
-    3,
   );
   expect(errors).toEqual([]);
 });
@@ -270,38 +261,28 @@ test('ENG11-SIDEBAR-STATE-01: ordinary play across four areas keeps only the cur
   await expect(page.locator('.workspace')).toBeVisible();
 
   const arrival = authoredArea('area-entry-interface');
-  await expectCurrentCard(
-    page,
-    arrival.id,
-    0,
-    0,
-    1,
-    arrival.roomIds.length,
-    0,
-    3,
-  );
+  await expectCurrentCard(page, arrival.id, 0, 0, arrival.roomIds.length, 0);
 
   await submit(page, 'east');
   const hub = authoredArea('area-network-hub');
-  await expectCurrentCard(page, hub.id, 0, 0, 1, hub.roomIds.length, 0, 3);
+  await expectCurrentCard(page, hub.id, 0, 0, hub.roomIds.length, 0);
 
   await submit(page, 'east');
   const switchyard = authoredArea('area-1-2-1-data-representation');
+  // Group 9: hub east is gated only on tutorial-complete and costs no life.
+  // Only the dock is visited because no hazard displaces the player.
   await expectCurrentCard(
     page,
     switchyard.id,
     0,
     24,
-    2,
     switchyard.roomIds.length,
     0,
-    2,
   );
 
   await submit(page, 'west');
-  // The switchyard quiz is unsolved, so the gated area change carries the life
-  // lost to the overheat hazard across the boundary (application-and-ui.md §3.2).
-  await expectCurrentCard(page, hub.id, 0, 0, 1, hub.roomIds.length, 0, 2);
+  // The return crossing resets lives to the area value of 3 (Group 9).
+  await expectCurrentCard(page, hub.id, 0, 0, hub.roomIds.length, 0);
 
   await submit(page, 'north');
   const concourse = authoredArea('area-1-4-concourse');
@@ -310,15 +291,13 @@ test('ENG11-SIDEBAR-STATE-01: ordinary play across four areas keeps only the cur
     concourse.id,
     0,
     0,
-    1,
     concourse.roomIds.length,
     0,
-    3,
   );
 
   await submit(page, 'east');
   const mill = authoredArea('area-1-4-programming-constructs');
-  await expectCurrentCard(page, mill.id, 0, 19, 1, mill.roomIds.length, 0, 3);
+  await expectCurrentCard(page, mill.id, 0, 19, mill.roomIds.length, 0);
 
   // Four previous areas have progress rows now; none may produce a card.
   await submit(page, 'west');
@@ -327,10 +306,8 @@ test('ENG11-SIDEBAR-STATE-01: ordinary play across four areas keeps only the cur
     concourse.id,
     0,
     0,
-    1,
     concourse.roomIds.length,
     0,
-    3,
   );
   await submit(page, 'save');
   const raw = await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY);

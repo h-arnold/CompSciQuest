@@ -18,16 +18,18 @@ import {
   watchConsole,
 } from './helpers';
 
-const QUIZ_ID = 'quiz-switchyard';
+// Group 1 of the content-facts decision: the retired switchyard rehearsal is
+// quiz-relay-prologue, started by the engineer in the Switch Gallery.
+const QUIZ_ID = 'quiz-relay-prologue';
 const HINT_PENALTY = /hint penalty/iu;
 
 type AuthoredQuestion = (typeof questions)[number];
 
-const switchyard = quizzes.find((quiz) => quiz.id === QUIZ_ID);
-if (switchyard === undefined) {
+const prologue = quizzes.find((quiz) => quiz.id === QUIZ_ID);
+if (prologue === undefined) {
   throw new Error(`Generated authored quiz '${QUIZ_ID}' is missing`);
 }
-const switchyardQuestions = switchyard.questionIds.map((id) => {
+const prologueQuestions = prologue.questionIds.map((id) => {
   const question = questions.find((entry) => entry.id === id);
   if (question === undefined) {
     throw new Error(`Generated authored question '${id}' is missing`);
@@ -60,7 +62,7 @@ async function displayedQuestion(page: Page): Promise<DisplayedQuestion> {
     .textContent();
   const first = promptLine ?? '';
   const prompt = first.replace(/^Question \d+ of \d+: /u, '');
-  const question = switchyardQuestions.find((entry) => entry.prompt === prompt);
+  const question = prologueQuestions.find((entry) => entry.prompt === prompt);
   if (question === undefined) {
     throw new Error(`No generated authored question for prompt: ${prompt}`);
   }
@@ -84,23 +86,26 @@ function optionNumber(
   return index + 1;
 }
 
-async function enterSwitchFloorQuiz(page: Page): Promise<void> {
+async function enterPrologueQuiz(page: Page): Promise<void> {
+  // Group 1 seam: dock, take the winding key so overheat cannot fire, then up
+  // to the gallery and ask the engineer. Waiting for each real room title
+  // proves the entry effects have finished before the quiz is requested.
   await startFromLiveSave(page, { 'tutorial-complete': true });
   await submit(page, 'east');
   await waitForLine(page, 'The Network Hub');
   await submit(page, 'east');
-  // The second east lands on The Switch Floor; its scheduled overheat then
-  // moves the party to The Binary Hall. Waiting for both real room titles
-  // proves the entry effects have finished before the foreman is asked.
-  await waitForLine(page, 'The Switch Floor');
-  await waitForLine(page, 'The Binary Hall');
-  await submit(page, 'ask foreman about switch-to-bit');
-  await waitForLine(page, '> ask foreman about switch-to-bit');
+  await waitForLine(page, 'The Relay Dock');
+  await submit(page, 'take winding key');
+  await waitForLine(page, '> take winding key');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Switch Gallery');
+  await submit(page, 'ask engineer about switch to bit');
+  await waitForLine(page, '> ask engineer about switch to bit');
   // `quiz-started` is a suppressed internal-ID event (application-and-ui.md
   // §6.1), so the panel and its first rendered question are the stable seam.
   await expect(page.locator('.quiz-panel')).toBeVisible();
   await expect(page.locator('.quiz-panel > p').first()).toContainText(
-    'Question 1 of 3:',
+    'Question 1 of 2:',
   );
 }
 
@@ -130,7 +135,7 @@ function expectSingleFeedbackLine(
 function expectNoLeaks(added: readonly string[], all: readonly string[]): void {
   const joined = added.join('\n');
   expect(joined).not.toContain(QUIZ_ID);
-  for (const question of switchyardQuestions) {
+  for (const question of prologueQuestions) {
     expect(joined).not.toContain(question.id);
   }
   expect(all).not.toContain('Hint penalty: 0.');
@@ -155,7 +160,7 @@ test.describe('engine issue 10 — answer feedback wording', () => {
   test('ENG10-FEEDBACK-01 — a correct answer prints one Correct. line with the verbatim explanation', async ({
     page,
   }) => {
-    await enterSwitchFloorQuiz(page);
+    await enterPrologueQuiz(page);
     const displayed = await displayedQuestion(page);
     const raw = String(optionNumber(displayed, true));
     const before = await transcript(page);
@@ -171,7 +176,7 @@ test.describe('engine issue 10 — answer feedback wording', () => {
   test('ENG10-FEEDBACK-01 — a wrong answer prints one Incorrect. line with the verbatim explanation', async ({
     page,
   }) => {
-    await enterSwitchFloorQuiz(page);
+    await enterPrologueQuiz(page);
     const displayed = await displayedQuestion(page);
     const raw = String(optionNumber(displayed, false));
     const before = await transcript(page);
@@ -187,7 +192,7 @@ test.describe('engine issue 10 — answer feedback wording', () => {
   test('ENG10-FEEDBACK-01 — correct then wrong answers each add exactly one line, with no hint penalty', async ({
     page,
   }) => {
-    await enterSwitchFloorQuiz(page);
+    await enterPrologueQuiz(page);
     const first = await displayedQuestion(page);
     const beforeFirst = await transcript(page);
     const correctRaw = String(optionNumber(first, true));

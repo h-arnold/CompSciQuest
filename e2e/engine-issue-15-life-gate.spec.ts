@@ -20,7 +20,8 @@ import {
 
 const WORLD = 'world-wjec-gcse-computer-science-2025-spec';
 const HUB_ROOM = 'room-network-hub';
-const SWITCHYARD_ROOM = 'room-binary-hall';
+// Group 4: the retired Binary Hall is the Relay Hall in the Relay Tower area.
+const SWITCHYARD_ROOM = 'room-relay-hall';
 
 function switchyardArea(): (typeof areas)[number] {
   const area = areas.find(
@@ -113,6 +114,24 @@ function saveAt(
   areaId: string,
   overrides: GateOverrides = {},
 ): string {
+  // Group 1: the Relay Hall reaches the hub via the gallery and dock. Carrying
+  // the dock's winding key prevents the gallery's entry hazard, so move the key
+  // out of the dock room rather than duplicating its ownership (the save
+  // validator rejects two owners for one item).
+  const rooms =
+    roomId === SWITCHYARD_ROOM
+      ? Object.fromEntries(
+          Object.entries(state.rooms).map(([id, room]) => [
+            id,
+            {
+              ...room,
+              inventory: room.inventory.filter(
+                (itemId) => itemId !== 'item-clock-key',
+              ),
+            },
+          ]),
+        )
+      : state.rooms;
   return JSON.stringify({
     version: 1,
     savedAt: '2026-11-24T12:06:00.000Z',
@@ -120,9 +139,14 @@ function saveAt(
       ...state,
       player: {
         ...state.player,
+        inventory:
+          roomId === SWITCHYARD_ROOM
+            ? [...new Set([...state.player.inventory, 'item-clock-key'])]
+            : state.player.inventory,
         position: { worldId: WORLD, areaId, roomId },
         lives: 2,
       },
+      rooms,
       flags: overrides.flags ?? {},
       puzzles: { ...state.puzzles, ...overrides.puzzles },
     },
@@ -200,6 +224,8 @@ test('ENG15-LIFEGATE-01 — an unsolved Switchyard quiz and puzzle carry lives a
   });
   await continueFrom(page, raw);
 
+  await command(page, 'down');
+  await command(page, 'down');
   const lines = await command(page, 'west');
   expect(lines).toContain('> west');
   expect(lines).toContain('The Network Hub');
@@ -234,6 +260,8 @@ test('ENG15-LIFEGATE-01 — all quizzes passed but one puzzle unsolved still car
     saveAt(template, SWITCHYARD_ROOM, switchyardArea().id, withUnsolvedPuzzle),
   );
 
+  await command(page, 'down');
+  await command(page, 'down');
   const lines = await command(page, 'west');
   expect(lines).toContain('The Network Hub');
   expect(lines.filter((line) => line.startsWith('Lives: '))).toEqual([]);
@@ -253,6 +281,8 @@ test('ENG15-LIFEGATE-01 — every Switchyard quiz and puzzle solved permits the 
     saveAt(template, SWITCHYARD_ROOM, switchyardArea().id, allSolved()),
   );
 
+  await command(page, 'down');
+  await command(page, 'down');
   const lines = await command(page, 'west');
   expect(lines).toContain('> west');
   expect(lines).toContain('The Network Hub');

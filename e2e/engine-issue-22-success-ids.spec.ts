@@ -10,17 +10,19 @@
 // `Correct.`/`Incorrect.` prefix (issue 10) are deliberately not asserted here.
 import { expect, test, type Page } from 'playwright/test';
 import {
+  passAuthoredQuiz,
+  reachRelayHall,
   seedStorage,
   startFromLiveSave,
-  startNewGame,
   submit,
   transcript,
   watchConsole,
 } from './helpers';
 
-// IDs are real values from src/content/authored/{puzzles,quizzes,spec-topics}.ts.
-const PUZZLE_ID = 'puzzle-sort-the-data-types';
-const QUIZ_ID = 'quiz-switchyard';
+// Groups 1 and 8 of the content-facts decision: the retired switchyard quiz
+// and bin-sort puzzle are the Relay Tower rehearsal and bin-the-values solve.
+const PUZZLE_ID = 'puzzle-bin-the-values';
+const QUIZ_ID = 'quiz-relay-prologue';
 const DATA_TYPES_TITLE = 'Data types';
 const SWITCH_TITLE = 'Switch to bit';
 
@@ -77,24 +79,27 @@ test('ENG22-SUCCESSIDS-01 — a passed quiz shows one friendly completion and no
   page,
 }) => {
   const errors = watchConsole(page);
-  await startNewGame(page);
+  await startFromLiveSave(page, { 'tutorial-complete': true });
 
   await command(page, 'east');
   await command(page, 'east');
-  await command(page, 'down');
-  const questions = await command(page, 'ask foreman about switch to bit');
+  await command(page, 'take winding key');
+  await command(page, 'up');
+  const questions = await command(page, 'ask engineer about switch to bit');
   expect(
     questions.some((line) => /^\d+\. /u.test(line)),
     'numbered question options still render as inherited',
   ).toBe(true);
 
-  const answers: string[] = [];
-  for (let index = 0; index < 3; index += 1) {
-    answers.push(...(await command(page, 'answer 1')));
-  }
+  const beforeAnswers = await transcript(page);
+  await passAuthoredQuiz(page, QUIZ_ID);
+  const afterAnswers = await transcript(page);
+  const answers = afterAnswers.slice(beforeAnswers.length);
 
   // Player-facing feedback and the friendly outcome survive the suppression.
-  expect(answers.join('\n')).toContain('The foreman flips the black switch');
+  expect(answers.join('\n')).toContain(
+    'The engineer throws the lever and the log ticks over once. Marvellous.',
+  );
   const completions = completionLines(answers);
   expect(completions, 'the completion outcome appears exactly once').toEqual([
     `Topic completed: ${SWITCH_TITLE}.`,
@@ -112,18 +117,24 @@ test('ENG22-SUCCESSIDS-01 — a solved puzzle drops the solved line and keeps th
   page,
 }) => {
   const errors = watchConsole(page);
-  // The accepted hub card gates east on the ward mark; seed it so the same
-  // puzzle assertion still runs in the Binary Hall.
+  // Group 8: the accepted route takes the winding key, rehearses with the
+  // engineer and uses it on the lever before reaching the Relay Hall.
   await startFromLiveSave(page, { 'tutorial-complete': true });
+  await reachRelayHall(page, true);
 
-  // Two east moves reach the Binary Hall deterministically: the first entry
-  // to the switch floor triggers the authored heat hazard and returns here.
-  await command(page, 'east');
-  await command(page, 'east');
-  expect(await command(page, 'take sample')).toContain('Taken.');
+  expect(await command(page, 'take type legend')).toContain('Taken.');
+  await command(page, 'use type legend on bin rack');
+  expect(await command(page, 'take boolean type tag')).toContain('Taken.');
+  await command(page, 'down');
 
-  const solved = await command(page, 'put sample in real bin');
-  expect(solved).toContain('You put it down.');
+  const solved = await command(
+    page,
+    'use boolean type tag on training bit switch',
+  );
+  // Group 8: the authored use text is one longer friendly line.
+  expect(solved).toContain(
+    'The tag fits the practice switch. A switch that is on or off belongs in the Boolean bin.',
+  );
   expect(
     solved.filter((line) => /solved/u.test(line)),
     'puzzle-solved emits no transcript line',

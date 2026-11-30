@@ -4,6 +4,8 @@
 import { expect, test } from 'playwright/test';
 import { rooms } from '../src/content/authored/rooms';
 import {
+  passAuthoredQuiz,
+  reachRelayHall,
   scorePanel,
   seedStorage,
   startFromLiveSave,
@@ -16,12 +18,15 @@ import {
 // Titles come from the generated authored room catalogue and are observed in
 // the rendered transcript. No fabricated content or internal room ID is used.
 const ROOM_TITLES = new Set(rooms.map((room) => room.title));
-const SWITCH_FLOOR_TITLE = 'The Switch Floor';
+// Group 1 row 19: the Relay Hall is where the bin warden's scored quiz runs.
+const RELAY_HALL_TITLE = 'The Relay Hall';
 
+// The score gain is announced by exactly one line from formatEvent:
+// `You earned <delta> points.` Match that whole line so ordinary prose about a
+// decimal point in a relay-room description or a quiz option is not mistaken
+// for a gain (Group 4 and Group 7 reauthor).
 function gainLines(lines: readonly string[]): readonly string[] {
-  return lines.filter((line) =>
-    /\b(?:earned|gained|awarded|points?)\b/i.test(line),
-  );
+  return lines.filter((line) => /^You earned \d+ points\.$/u.test(line));
 }
 
 function currentRoom(lines: readonly string[]): string | undefined {
@@ -86,25 +91,18 @@ test.describe('ENG5-SCOREGAIN-01 — score lines in the transcript', () => {
   test('a real gain adds exactly one friendly line with no internal ID', async ({
     page,
   }) => {
-    // The Switchyard route is gated by the ward mark in the accepted hub card.
+    // Group 1 row 19: the Relay Hall is reached with the dock's winding key,
+    // then the bin warden's authored quiz supplies the real score gain.
     await startFromLiveSave(page, { 'tutorial-complete': true });
-
-    // Ordinary commands reach the switch floor. The first entry may trigger
-    // the scripted heat hazard, which returns the player to the Binary Hall;
-    // in that case the safe re-entry is used. No state is seeded.
-    await submit(page, 'east');
-    await submit(page, 'east');
-    if (currentRoom(await transcript(page)) !== SWITCH_FLOOR_TITLE) {
-      await submit(page, 'down');
-    }
-    await submit(page, 'take switch gauge');
+    await reachRelayHall(page, true);
+    await submit(page, 'ask bin warden about data types');
+    await expect(page.locator('.quiz-panel')).toBeVisible();
 
     const beforeGain = await transcript(page);
-    expect(currentRoom(beforeGain)).toBe(SWITCH_FLOOR_TITLE);
-    expect(beforeGain).toContain('Taken.');
+    expect(currentRoom(beforeGain)).toBe(RELAY_HALL_TITLE);
     expect(gainLines(beforeGain)).toEqual([]);
 
-    await submit(page, 'use switch gauge on belt');
+    await passAuthoredQuiz(page, 'quiz-relay-types');
 
     const gains = gainLines(await transcript(page));
     expect(gains).toHaveLength(1);

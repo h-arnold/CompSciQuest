@@ -23,10 +23,12 @@ const MISSING_KEY =
   'You need the practice key in hand before it will turn in the practice cabinet.';
 const SCENERY =
   'The register lies open, a mark beside your name. The AI reads it in the flat voice of a machine that has read it a thousand times: attention not satisfied.';
+// Groups 7 and 6: verbatim rendered copy from the accepted dial card and the
+// Records Office saving topic.
 const DIAL_BLOCKED =
-  "The dial does not move. Lit sockets show records already entered; dark ones still need attention. OBSERVE needs Nia's observation card, READ needs Mateo's instruction card, REASON needs Priya's reason, OPERATE needs Kofi's practice cycle, and ORIENTATION PASS needs the practice quiz. Fill any remaining sockets, then try again.";
+  "The dial does not move. Lit sockets show records already entered, and dark ones still need attention. Each label names its source: OBSERVE comes from Nia's observation card, READ from Mateo's instruction card, REASON from Priya's reason, OPERATE from Kofi's practice cycle, and ORIENTATION PASS from the practice quiz. Fill any remaining sockets, then try again.";
 const SAVING_REPLY =
-  "'Save and load use the browser's own storage. Download creates a portable save file; import restores one. Restart replaces the current game,' the AI recites. 'No ward progress depends on using a destructive control or opening a file picker.'";
+  "'You would like your work kept, and it is,' the AI says, smoothing a crease in the form. 'save writes to the browser's own storage and load brings it back. download makes a portable file you can carry away, and import restores one later. restart begins again, which is no help to you here.' It touches the single line on the form. 'There is one save, written after every turn. There is no undo, and there is no second save to fall back on. Nothing in the ward depends on a destructive control or on opening a file picker, so the paperwork need never trouble you.'";
 const UNLOCK_FLAG = 'container-unlocked:item-assistance-practice-cabinet';
 
 const DEMONSTRATION_ROUTE: readonly (readonly [string, string])[] = [

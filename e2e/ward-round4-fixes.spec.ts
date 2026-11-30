@@ -204,7 +204,11 @@ test('WR4-B1 — look no longer claims the block sits on top of the cabinet', as
   ).toBeVisible();
   const lines = await transcript(page);
   const description = lines.at(-1) ?? '';
-  expect(description).toContain('a practice block is part of the bench set');
+  // Group 7: the accepted Demonstration Ward description places the block on
+  // the bench beside the bell, not as part of the bench set.
+  expect(description).toContain(
+    'A practice block lies on the bench beside a practice bell',
+  );
   expect(description.toLowerCase()).not.toContain('on top');
   expect(errors()).toEqual([]);
 });

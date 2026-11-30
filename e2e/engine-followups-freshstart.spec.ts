@@ -10,6 +10,7 @@ import { questions } from '../src/content/authored/questions';
 import { quizzes } from '../src/content/authored/quizzes';
 import {
   makeState,
+  reachRelayHall,
   readStorage,
   SAVE_KEY,
   scorePanel,
@@ -116,17 +117,14 @@ async function answerNumber(
   return String(index + 1);
 }
 
-async function enterSwitchFloorQuiz(page: Page): Promise<Quiz> {
-  const quiz = authoredQuiz('quiz-switchyard');
+async function enterRelayTypesQuiz(page: Page): Promise<Quiz> {
+  // Groups 1 and 16: the prologue has no spare wrong answer, so the live
+  // allowance case uses the bin warden's Relay Hall quiz (4 questions, 3 to
+  // pass). The winding key keeps the gallery entry hazard-free.
+  const quiz = authoredQuiz('quiz-relay-types');
   await startFromLiveSave(page, { 'tutorial-complete': true });
-  await submit(page, 'east');
-  await waitForLine(page, 'The Network Hub');
-  await submit(page, 'east');
-  // Waiting for both titles proves the scheduled overheat finished before the
-  // foreman is asked (ENG10 correction).
-  await waitForLine(page, 'The Switch Floor');
-  await waitForLine(page, 'The Binary Hall');
-  await submit(page, 'ask foreman about switch-to-bit');
+  await reachRelayHall(page, true);
+  await submit(page, 'ask bin warden about data types');
   await expect(quizPanel(page)).toBeVisible();
   return quiz;
 }
@@ -205,7 +203,7 @@ test.describe('engine follow-ups — fresh start and live allowance', () => {
   test('ENG30-REMAINING-02 — the live allowance drops on a wrong answer, holds on a correct answer and resets for the next quiz', async ({
     page,
   }) => {
-    const quiz = await enterSwitchFloorQuiz(page);
+    const quiz = await enterRelayTypesQuiz(page);
     const before = await transcript(page);
     await expect(requirementNode(page)).toHaveText(requirementLine(quiz));
     expect(quiz.questionIds.length - quiz.passMark).toBe(1);
@@ -236,26 +234,28 @@ test.describe('engine follow-ups — fresh start and live allowance', () => {
     await submit(page, right);
     await expect(requirementNode(page)).toHaveText(requirementLine(quiz, 1));
 
-    // Finish this quiz, then start a different authored quiz from the same
-    // NPC; the allowance must start from its own questionCount - passMark.
-    const last = await answerNumber(page, quiz, true);
-    await submit(page, last);
+    // Finish this quiz. One wrong answer has already spent the single spare,
+    // so every remaining question must be answered correctly; the panel stays
+    // open until the pass mark is reached (Group 1: 4 questions, 3 to pass).
+    for (
+      let answered = 2;
+      answered < quiz.questionIds.length && (await quizPanel(page).isVisible());
+      answered += 1
+    ) {
+      const correct = await answerNumber(page, quiz, true);
+      await submit(page, correct);
+    }
     await expect(quizPanel(page)).toBeHidden();
-    const nextQuiz = authoredQuiz('quiz-data-types');
-    // Accepted in-world route (walkthrough.md §2 steps 2–4): the foreman's
-    // data-types handoff needs switches-set. The overheat has already fired,
-    // so this re-entry is safe and no gameplay flag is seeded.
-    await submit(page, 'down');
-    await waitForLine(page, '> down');
-    await waitForLine(page, 'The Switch Floor');
-    await submit(page, 'take switch gauge');
+
+    // A different authored quiz starts with its own questionCount - passMark.
+    const nextQuiz = authoredQuiz('quiz-relay-conversion');
+    // W §2 step 6: take the hall's carry token before north, so the counting
+    // deck's carry-surge hazard cannot fire on entry.
+    await submit(page, 'take carry token');
     await waitForLine(page, 'Taken.');
-    await submit(page, 'use switch gauge on belt');
-    await waitForLine(page, 'Topic completed: Number conversion.');
-    await submit(page, 'up');
-    await waitForLine(page, '> up');
-    await waitForLine(page, 'The Binary Hall');
-    await submit(page, 'ask foreman about data-types');
+    await submit(page, 'north');
+    await waitForLine(page, 'The Counting Deck');
+    await submit(page, 'ask carry surveyor about number conversion');
     await expect(quizPanel(page)).toBeVisible();
     await expect(requirementNode(page)).toHaveText(requirementLine(nextQuiz));
     expect(nextQuiz.questionIds.length - nextQuiz.passMark).toBe(1);

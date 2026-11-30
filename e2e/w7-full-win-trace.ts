@@ -7,7 +7,6 @@ import { quizzes } from '../src/content/authored/quizzes';
 import { specTopics } from '../src/content/authored/spec-topics';
 import type { Position } from '../src/types/domain';
 import { expectWorkspace, selectGameTab, selectSavesTab } from './helpers';
-import { hazardAnnouncement } from './w7-hazard-assertions';
 import {
   playWardCheckpoint,
   runStep,
@@ -238,9 +237,9 @@ export async function playQuiz(
   );
   expect(feedback).toHaveLength(quiz.questionIds.length);
   expect(feedback.every((line) => line.startsWith('Correct.'))).toBe(true);
-  expect(lines).toContain(
-    `Topic completed: ${authoredTopicTitle(quiz.topicId)}.`,
-  );
+  // The topic-completed line is asserted by the spec's beat loop, which owns
+  // the first-completion rule: a topic completed by an earlier quiz does not
+  // announce again (Game.ts suppresses repeat topic-completed events).
   return {
     quizId,
     topicId: quiz.topicId,
@@ -257,67 +256,104 @@ const quiz = (quizId: string, raw: string): ScriptItem => [
 ];
 
 // The canonical command order from tests/turn/AuthoredWinPath.test.ts. Extra
-// entries are ordinary commands only: six closed-gate probes, the interface
-// detour, scoped AI follow-ups, the feasible hint ladder and end-state probes.
-// No state is injected at any point.
+// entries are ordinary commands only: the closed-gate probes, scoped AI
+// follow-ups, the feasible hint ladder and end-state probes. No state is
+// injected at any point. The ward checkpoint is earned in the hub before the
+// gated east, the retired interface detour is gone, and the clock key is
+// taken before the gallery so the entry heat never fires.
 // prettier-ignore
 const OPENING: readonly ScriptItem[] = [
   ['verdict','ask ai about verdict'], ['why','ask ai about why here'],
   ['failure','ask ai about failure'], ['hub','east',{position:['room-network-hub',3]}],
-  ['escape','ask ai about escape'], ['why-hub','ask ai about why here'],
-  ['failure-hub','ask ai about failure'], ['interface-in','in',{position:['room-entry-interface',3]}],
-  ['interface-out','out',{position:['room-network-hub',3]}],
-  ['overheat','east',{hazard:'hazard-switch-overheat',position:['room-binary-hall',2]}],
+  ['escape','ask ai about escape'],
+  ['dock','east',{position:['room-relay-dock',3]}],
+  ['take-clock-key','take clock key',{item:'item-clock-key'}],
+  ['gallery','up',{position:['room-switch-gallery',3],noHazard:'hazard-relay-overheat'}],
+  ['gate-master','up',{blocked:'The shaft stays dark.',position:['room-switch-gallery',3]}],
+  quiz('quiz-relay-prologue','ask engineer about switch-to-bit'),
+  ['lever-ask','ask engineer about lever'],
+  ['lever','use clock key on operating lever',{flags:['master-set','gallery-cooled']}],
+  ['hall','up',{position:['room-relay-hall',3]}],
 ];
 
 // prettier-ignore
 const MAIN: readonly ScriptItem[] = [
-  ['safe-switch-floor','down',{position:['room-switch-floor',2],noHazard:'hazard-switch-overheat'}],
-  ['take-gauge','take switch gauge',{item:'item-switch-gauge'}],
-  ['belt','use switch gauge on belt',{flags:['switch-cooled','switches-set'],puzzles:['puzzle-set-the-switches']}],
-  quiz('quiz-switchyard','ask foreman about switches'), quiz('quiz-data-types','ask foreman about lift'),
-  ['up-to-hall','up',{position:['room-binary-hall',2]}], ['take-sample','take decimal sample',{item:'item-decimal-sample'}],
-  ['sort-types','put decimal sample on real bin',{flags:['types-sorted'],puzzles:['puzzle-sort-the-data-types'],singleOwner:'item-decimal-sample'}],
-  ['overflow','north',{hazard:'hazard-carry-overflow',position:['room-binary-hall',1]}],
-  ['safe-hex-deck','north',{position:['room-hex-deck',1],noHazard:'hazard-carry-overflow'}],
-  ['take-card','take nibble card',{item:'item-hex-nibble-card'}],
-  ['lamp','use nibble card on carry lamp',{flags:['carry-cleared']}],
-  ['nibbles','use nibble card on nibble groups',{flags:['hex-read'],puzzles:['puzzle-read-nibbles']}],
-  ['clerk-bases','ask clerk about bases'], ['clerk-carries','ask clerk about carries',{flags:['clerk-carry-heard']}],
-  ['clerk-back','ask clerk about the back'],
-  ['carries','use carry token on rightmost column',{flags:['carries-added'],puzzles:['puzzle-add-with-carries']}],
-  ['shift','use shift lever on row',{flags:['row-shifted'],puzzles:['puzzle-shift-the-row']}],
-  ['show-gauge','show foreman switch gauge',{flags:['overflow-checked'],puzzles:['puzzle-check-the-overflow-register'],owner:['item-switch-gauge',['npc-the-foreman']]}],
-  quiz('quiz-number-systems','ask clerk about shifts'), ['to-tiles','south'],
-  ['tiles-room','east',{position:['room-character-tiles',1]}], ['take-stamp','take ascii stamp',{item:'item-ascii-stamp'}],
-  ['examine-tiles','examine tiles',{flags:['tiles-verified']}],
-  ['match-tiles','use ascii stamp on tiles',{flags:['characters-matched'],puzzles:['puzzle-match-characters'],noHazard:'hazard-glyph-corruption'}],
-  ['setter-ascii','ask typesetter about ascii'],
-  quiz('quiz-character-representation','ask typesetter about unicode'),
-  ['to-mosaic','west'], ['mosaic-room','south',{position:['room-picture-mosaic',1]}],
-  ['take-lens','take pixel lens',{item:'item-pixel-lens'}],
-  ['mosaic','use pixel lens on mosaic',{flags:['picture-built'],puzzles:['puzzle-build-mosaic']}],
-  ['pixels','use pixel lens on nibble card',{flags:['pixels-weighed'],puzzles:['puzzle-weigh-the-pixels']}],
-  ['show-lens','show foreman pixel lens',{flags:['badge-scaled'],puzzles:['puzzle-scale-the-badge'],owner:['item-pixel-lens',['npc-the-foreman']]}],
-  ['critic-vectors','ask critic about vectors'], ['critic-depth','ask critic about depth',{flags:['critic-depth-heard']}],
-  quiz('quiz-graphics-representation','ask critic about storage'),
-  ['to-choir','north'], ['choir-room','up',{position:['room-sound-choir',1]}],
-  ['take-fork','take sample fork',{item:'item-sample-fork'}],
-  ['bit-rate','use sample fork on bit-rate desk',{flags:['sound-sampled'],puzzles:['puzzle-tune-sampling']}],
-  ['samples','ask choirmaster about samples'], ['conductor-depth','ask choirmaster about depth',{flags:['conductor-depth-heard']}],
-  ['to-stacks','down'], ['stacks-room','in',{position:['room-storage-stacks',1],noHazard:'hazard-bit-rot'}],
-  ['stack-bytes','use sample fork on unit ladder',{flags:['stacks-sorted'],puzzles:['puzzle-stack-the-bytes']}],
-  ['show-fork','show foreman sample fork',{flags:['bit-rate-counted'],puzzles:['puzzle-count-the-bit-rate'],owner:['item-sample-fork',['npc-the-foreman']]}],
-  quiz('quiz-sound-representation','ask choirmaster about storage'),
-  ['show-nibble','show foreman nibble card',{flags:['capacity-labelled'],puzzles:['puzzle-label-the-capacity'],owner:['item-hex-nibble-card',['npc-the-foreman']]}],
-  ['keeper-units','ask keeper about units'], quiz('quiz-storage-units','ask keeper about capacity'),
-  ['out-press','out'], ['press-room','out',{position:['room-compression-press',1]}],
-  ['take-die','take compression die',{item:'item-compression-die'}], ['lossy','ask operator about lossy'],
-  ['archive','use compression die',{flags:['archive-packed'],puzzles:['puzzle-pack-the-archive']}],
-  ['compression','use compression die on ascii stamp',{flags:['compression-chosen'],puzzles:['puzzle-choose-the-compression']}],
-  quiz('quiz-data-compression','ask operator about ratio'),
+  // Steps 4–5: the hall's teaching, the types quiz and the C1 Boolean link
+  // back in the gallery. Every puzzle solve is silent in the transcript: the
+  // tower quizzes complete each topic first, so Game.ts suppresses the
+  // repeat topic-completed events the puzzles would otherwise carry.
+  ['take-type-legend','take type legend',{item:'item-type-legend'}],
+  ['take-carry-token','take carry token',{item:'item-carry-token'}],
+  ['take-boolean-tag','take boolean type tag',{item:'item-boolean-type-tag'}],
+  ['duck','ask predecessor about duck'],
+  quiz('quiz-relay-types','ask bin warden about data-types'),
+  ['sort-types','use type legend on type bins',{flags:['type-sorted']}],
+  ['to-gallery','down',{position:['room-switch-gallery',3]}],
+  ['bit-link','use boolean type tag on training bit switch',{flags:['boolean-bit-linked'],solvedPuzzles:['puzzle-bin-the-values']}],
+  ['hall-return-5','up',{position:['room-relay-hall',3]}],
+  // Step 6: the carry token prevents the deck surge; the integer tag and
+  // token uses clear the carries puzzle.
+  ['deck','north',{position:['room-counting-deck',3]}],
+  quiz('quiz-relay-conversion','ask surveyor about number-conversion'),
+  ['take-integer-tag','take integer type tag',{item:'item-integer-type-tag'}],
+  ['carry-lamp','use carry token on carry lamp',{flags:['counting-done']}],
+  // Step 7: the integer tag links to the hall's type bins, then the mark
+  // racks teach characters and graphics and the verified tile is framed.
+  ['hall-7','south',{position:['room-relay-hall',3]}],
+  ['integer-link','use integer type tag on type bins',{flags:['integer-binary-linked'],solvedPuzzles:['puzzle-tally-the-carries']}],
+  ['racks','east',{position:['room-mark-racks',3]}],
+  ['take-stamp-pad','take stamp pad',{item:'item-stamp-pad'}],
+  ['take-glyph-tile','take glyph tile',{item:'item-glyph-tile'}],
+  ['take-code-slip','take character code slip',{item:'item-character-code-slip'}],
+  ['take-colour-chip','take colour code chip',{item:'item-colour-code-chip'}],
+  ['take-capacity-rule','take capacity rule',{item:'item-capacity-rule'}],
+  quiz('quiz-relay-characters','ask character registrar about character-representation'),
+  quiz('quiz-relay-graphics','ask framer about graphics-representation'),
+  ['verify-glyphs','use stamp pad on glyph tile',{flags:['glyphs-verified']}],
+  ['frame-mosaic','use glyph tile on mosaic frame',{flags:['mosaic-framed','marks-done'],solvedPuzzles:['puzzle-file-the-marks']}],
+  // Step 8: the verified tile's links are made from the deck.
+  ['hall-8','west',{position:['room-relay-hall',3]}],
+  ['deck-8','north',{position:['room-counting-deck',3]}],
+  ['code-link','use character code slip on tally rod',{flags:['character-code-binary'],solvedPuzzles:['puzzle-verify-the-glyphs']}],
+  ['colour-link','use colour code chip on tally rod',{flags:['pixel-colour-binary'],solvedPuzzles:['puzzle-frame-the-mosaic']}],
+  // Step 9: filing both result sheets opens the hall's south arch.
+  ['hall-9','south',{position:['room-relay-hall',3]}],
+  // Steps 10–11: the vault teaches sound and capacity; the comparison card
+  // and slip start in the vault and target the racks, so their link uses are
+  // made on the return visit.
+  ['vault','south',{position:['room-signal-vault',3]}],
+  ['take-tone-wedge','take tone wedge',{item:'item-tone-wedge'}],
+  ['take-depth-card','take depth comparison card',{item:'item-depth-comparison-card'}],
+  ['take-comparison-slip','take capacity comparison slip',{item:'item-capacity-comparison-slip'}],
+  quiz('quiz-relay-sound','ask sampler about sound-representation'),
+  quiz('quiz-relay-capacity','ask auditor about data-storage-units'),
+  ['wave-sample','use tone wedge on sound bench',{flags:['wave-sampled']}],
+  ['sign-signals','use capacity rule on capacity ladder',{flags:['capacity-sealed','signals-done'],solvedPuzzles:['puzzle-sign-the-signals']}],
+  ['hall-11','north',{position:['room-relay-hall',3]}],
+  ['racks-11','east',{position:['room-mark-racks',3]}],
+  ['depth-link','use depth comparison card on glyph tile',{flags:['bit-depth-sound-image'],solvedPuzzles:['puzzle-sample-the-wave']}],
+  ['storage-link','use capacity comparison slip on mosaic frame',{flags:['storage-units-image'],solvedPuzzles:['puzzle-climb-the-ladder']}],
+  // Step 12: with the vault signed off, the hall's in arch opens.
+  ['hall-12','west',{position:['room-relay-hall',3]}],
+  ['vault-12','south',{position:['room-signal-vault',3]}],
+  // Steps 13–15: the loft teaches compression and the cord opens the west
+  // port; the ratio link is made back in the vault before the bale puzzle.
+  ['hall-13','north',{position:['room-relay-hall',3]}],
+  ['loft','in',{position:['room-archive-loft',3]}],
+  ['loft-gate','west',{blocked:'The west port stays dark.',position:['room-archive-loft',3]}],
+  ['take-bale-cord','take bale cord',{item:'item-bale-cord'}],
+  ['take-ratio-measure','take ratio measure',{item:'item-ratio-measure'}],
+  quiz('quiz-relay-compression','ask packer about data-compression'),
+  ['bale-press','use bale cord on bale press',{flags:['archive-packed']}],
+  ['hall-14','out',{position:['room-relay-hall',3]}],
+  ['vault-14','south',{position:['room-signal-vault',3]}],
+  ['ratio-link','use ratio measure on capacity ladder',{flags:['ratio-size-units'],solvedPuzzles:['puzzle-bale-the-archive']}],
+  ['hall-14-return','north',{position:['room-relay-hall',3]}],
+  ['loft-15','in',{position:['room-archive-loft',3]}],
+  // Step 16: the gated west port returns to the hub with every Relay Tower
+  // topic complete and no life spent.
+  ['hub-return','west',{position:['room-network-hub',3]}],
   ['milestone','save'],
-  ['hall-return','in',{position:['room-binary-hall',1]}], ['hub-return','west',{position:['room-network-hub',3]}],
   ['concourse','north',{position:['room-1-4-concourse',3]}], ['bureau','east',{position:['room-pattern-bureau',3]}],
   ['bureau-gate','east',{blocked:'That way is closed for now.',position:['room-pattern-bureau',3]}],
   ['welcome','ask loomwright about hello'], ['pseudocode','ask loomwright about pseudocode'],
@@ -372,16 +408,18 @@ async function runOpening(
 ): Promise<WardObservation> {
   let ward: WardObservation | undefined;
   for (const [label, raw, options] of OPENING) {
+    if (label.startsWith('quiz:')) {
+      quizzesPlayed.push(
+        await playQuiz(page, raw, label.slice('quiz:'.length)),
+      );
+      continue;
+    }
     const observation = await runStep(page, raw, options ?? {});
     steps[label] = observation;
-    if (label === 'interface-out')
+    // The hub's east socket is gated on tutorial-complete, so the ward
+    // checkpoint is earned here, in the hub, before the gated east.
+    if (label === 'escape')
       ward = await playWardCheckpoint(page, quizzesPlayed);
-    if (label !== 'overheat') continue;
-    const announcement = hazardAnnouncement('hazard-switch-overheat');
-    expect(observation.lines).toContain(announcement);
-    expect(observation.lines.indexOf(announcement)).toBeLessThan(
-      observation.lines.indexOf('The Binary Hall'),
-    );
   }
   if (ward === undefined)
     throw new Error('Ward checkpoint observation is missing');
@@ -412,14 +450,10 @@ export async function playFullWin(page: Page): Promise<FullWinRecord> {
   const boot = await savedGame(page);
 
   const ward = await runOpening(page, steps, quizzesPlayed);
-  for (const direction of [
-    'north',
-    'east',
-    'south',
-    'up',
-    'in',
-    'out',
-  ] as const) {
+  // The Relay Hall's three arches are each gated on a tower flag that is
+  // still unearned at this point (east on counting-done, south on marks-done,
+  // in on signals-done), so all three probes are closed and inert here.
+  for (const direction of ['east', 'south', 'in'] as const) {
     const before = await savedGame(page);
     const added = await command(page, direction);
     gates.push({ direction, before, after: await savedGame(page), added });

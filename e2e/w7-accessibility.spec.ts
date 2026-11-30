@@ -149,16 +149,23 @@ async function accessibilityCommand(page: Page, raw: string): Promise<void> {
   await page.getByRole('textbox', { name: 'Command' }).press('Enter');
 }
 
-async function enterSwitchyardQuiz(page: Page): Promise<void> {
+async function enterPrologueQuiz(page: Page): Promise<void> {
   await startFromLiveSave(page, { 'tutorial-complete': true });
   await expect(page.locator('.workspace')).toBeVisible();
+  // Group 1: dock, winding key, gallery, then the engineer's rehearsal.
   await accessibilityCommand(page, 'east');
   await accessibilityCommand(page, 'east');
-  // Room-entry effects must settle before the quiz trigger (ENG10 correction).
   await expect(
-    page.locator('.output-log > div', { hasText: 'The Binary Hall' }).first(),
+    page.locator('.output-log > div', { hasText: 'The Relay Dock' }).first(),
   ).toBeVisible();
-  await accessibilityCommand(page, 'ask foreman about switch-to-bit');
+  await accessibilityCommand(page, 'take winding key');
+  await accessibilityCommand(page, 'up');
+  await expect(
+    page
+      .locator('.output-log > div', { hasText: 'The Switch Gallery' })
+      .first(),
+  ).toBeVisible();
+  await accessibilityCommand(page, 'ask engineer about switch to bit');
   await expect(page.locator('.quiz-panel')).toBeVisible();
 }
 
@@ -174,11 +181,11 @@ test.describe('ENG30-PASSMARK-A11Y-01 — quiz requirement live region', () => {
       errors.push(String(error));
     });
 
-    const quiz = quizzes.find((entry) => entry.id === 'quiz-switchyard');
+    const quiz = quizzes.find((entry) => entry.id === 'quiz-relay-prologue');
     if (quiz === undefined) {
-      throw new Error("Authored quiz 'quiz-switchyard' is missing");
+      throw new Error("Authored quiz 'quiz-relay-prologue' is missing");
     }
-    await enterSwitchyardQuiz(page);
+    await enterPrologueQuiz(page);
 
     const count = quiz.questionIds.length;
     const node = requirementNode(page);
@@ -197,7 +204,7 @@ test.describe('ENG30-PASSMARK-A11Y-01 — quiz requirement live region', () => {
   test('E2E-PASSMARK-A11Y-02 — a fresh start leaves no requirement live region and keeps the transcript one', async ({
     page,
   }) => {
-    await enterSwitchyardQuiz(page);
+    await enterPrologueQuiz(page);
     await expect(requirementNode(page)).toHaveCount(1);
 
     await page.reload();

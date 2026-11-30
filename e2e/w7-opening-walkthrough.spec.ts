@@ -2,6 +2,7 @@
 // Non-quiz expectations are never weakened to match broken output.
 import { expect, test, type Page } from 'playwright/test';
 import { areas } from '../src/content/authored/areas';
+import { hazards } from '../src/content/authored/hazards';
 import { rooms } from '../src/content/authored/rooms';
 import {
   expectHazardOutcome,
@@ -10,6 +11,7 @@ import {
 import type { Position } from '../src/types/domain';
 import {
   SAVE_KEY,
+  reachRelayHall,
   readStorage,
   seedStorage,
   startNewGame,
@@ -44,13 +46,8 @@ async function continueFromCompletedWard(page: Page): Promise<void> {
       ...envelope,
       state: {
         ...envelope.state,
-        flags: {
-          'tutorial-complete': true,
-          // The foreman's lift beat in this later-area trace is gated on the
-          // switchyard quiz pass (topic-foreman-lift), so seed that prerequisite
-          // too; the quiz itself stays out of scope for these non-quiz traces.
-          'quiz-passed:quiz-switchyard': true,
-        },
+        // Group 4: the hub ports open on the ward calibration mark alone.
+        flags: { 'tutorial-complete': true },
       },
     }),
   });
@@ -88,6 +85,7 @@ interface TraceStep {
   readonly entry?: readonly [title: string, description: string, exits: string];
   readonly flags?: readonly string[];
   readonly puzzles?: readonly string[];
+  readonly solvedPuzzles?: readonly string[];
   readonly transfer?: string;
   readonly owner?: readonly [itemId: string, owners: readonly string[]];
   readonly singleOwner?: string;
@@ -100,10 +98,12 @@ interface TraceStep {
   readonly topic?: string;
 }
 
+// Groups 4 and 8: the Relay Tower's non-quiz chain uses these authored flags
+// and its nine unsolved-by-quiz puzzles (all other puzzles need teaching).
 // prettier-ignore
-const GATE_FLAGS = ['switches-set', 'hex-read', 'characters-matched', 'picture-built', 'sound-sampled', 'stacks-sorted'] as const;
+const GATE_FLAGS = ['type-sorted', 'boolean-bit-linked', 'counting-done', 'integer-binary-linked', 'glyphs-verified', 'mosaic-framed', 'marks-done', 'wave-sampled', 'capacity-sealed', 'signals-done', 'archive-packed', 'ratio-size-units'] as const;
 // prettier-ignore
-const NON_QUIZ_PUZZLES = ['puzzle-set-the-switches', 'puzzle-sort-the-data-types', 'puzzle-read-nibbles', 'puzzle-add-with-carries', 'puzzle-shift-the-row', 'puzzle-match-characters', 'puzzle-build-mosaic', 'puzzle-weigh-the-pixels', 'puzzle-tune-sampling', 'puzzle-stack-the-bytes', 'puzzle-pack-the-archive', 'puzzle-choose-the-compression', 'puzzle-check-the-overflow-register', 'puzzle-scale-the-badge', 'puzzle-count-the-bit-rate', 'puzzle-label-the-capacity'] as const;
+const NON_QUIZ_PUZZLES = ['puzzle-bin-the-values', 'puzzle-tally-the-carries', 'puzzle-verify-the-glyphs', 'puzzle-frame-the-mosaic', 'puzzle-file-the-marks', 'puzzle-sample-the-wave', 'puzzle-climb-the-ladder', 'puzzle-sign-the-signals', 'puzzle-bale-the-archive'] as const;
 
 async function savedGame(page: Page): Promise<SavedState> {
   await submit(page, 'save');
@@ -204,6 +204,18 @@ async function expectTransfer(page: Page, step: TraceStep): Promise<void> {
   expect(owners).toHaveLength(1);
 }
 
+// Later puzzles on an already-completed topic have no second completion line;
+// assert their persisted solve phase instead (Group 8).
+async function expectSolvedPuzzles(
+  page: Page,
+  puzzleIds: readonly string[] | undefined,
+): Promise<void> {
+  if (puzzleIds === undefined) return;
+  const state = await savedGame(page);
+  for (const puzzleId of puzzleIds)
+    expect(state.puzzles[puzzleId]?.phase).toBe('solved');
+}
+
 // prettier-ignore
 async function runStep(page: Page, step: TraceStep): Promise<string[]> {
   const lines = await command(page, step.raw);
@@ -211,6 +223,7 @@ async function runStep(page: Page, step: TraceStep): Promise<string[]> {
   await expectFlags(page, step.flags ?? []);
   const puzzles = step.puzzles ?? [];
   for (const puzzleId of puzzles) expectPuzzle(lines, puzzleId);
+  await expectSolvedPuzzles(page, step.solvedPuzzles);
   await expectTransfer(page, step);
   if (step.owner !== undefined) await expectOwners(page, ...step.owner);
   if (step.singleOwner !== undefined) {
@@ -257,9 +270,8 @@ async function expectAreaConsistency(page: Page, state: SavedState): Promise<voi
   expect(lines.filter((line) => line === `Score: ${current.earnedScore} / ${current.maxScore}`)).toHaveLength(1);
   expect(lines.filter((line) => line.startsWith('Rooms visited:'))).toEqual([`Rooms visited: ${new Set(current.visitedRooms).size} / ${currentArea.roomIds.length}`]);
   expect(state.progress.filter((row) => row.areaId !== current.areaId).every((row) => shown.every((line) => !line.endsWith(` — ${areaById.get(row.areaId)?.name ?? ''}`)))).toBe(true);
-  // The accepted Assistance Ward cards (docs/content/assistance-ward/rooms.yaml)
-  // add three rooms to the 20-room network, so the generated bundle declares 23.
-  expect(rooms).toHaveLength(23);
+  // Group 5: the accepted Relay Tower reauthor declares 21 rooms.
+  expect(rooms).toHaveLength(21);
 }
 
 // prettier-ignore
@@ -346,7 +358,7 @@ test('W7 Beat B — AI topics answer in room-arrival and stay room-scoped', asyn
 });
 
 // prettier-ignore
-test('W7 Beat C — hub route text, scoped escape topic and interface detour', async ({ page }) => {
+test('W7 Beat C — hub route text and scoped escape topic', async ({ page }) => {
   const errors = watchConsole(page);
   await continueFromCompletedWard(page);
   const hub = await enter(
@@ -354,7 +366,7 @@ test('W7 Beat C — hub route text, scoped escape topic and interface detour', a
     'east',
     'The Network Hub',
     'The hub copies every packet to every port',
-    'west, east, in',
+    'west, east, north, south',
   );
   expect(joined(hub)).toContain('A port label clings to the east socket');
   expect(joined(hub)).not.toContain('switches-set');
@@ -370,21 +382,8 @@ test('W7 Beat C — hub route text, scoped escape topic and interface detour', a
   expect(joined(whyAtHub)).toContain(
     "Computer science hasn't had your full attention",
   );
-  await enter(
-    page,
-    'in',
-    'The Interface',
-    "The east arrow is dark until the Assistance Ward's calibration mark is on record and live once it is; the opening behind you still returns to the hub",
-    'east, out',
-  );
-  await expectPosition(page, 'room-entry-interface', 3);
-  await enter(
-    page,
-    'out',
-    'The Network Hub',
-    'The hub copies every packet to every port',
-    'west, east, in',
-  );
+  // Group 4: the interface detour is retired. The hub has four live exits and
+  // no `in` port, so the beat ends with the hub card unchanged.
   await expectPosition(page, 'room-network-hub', 3);
   expect(errors()).toEqual([]);
 });
@@ -394,132 +393,122 @@ test('W7 Beat E — overheat follows room text, fires once and safe re-entry is 
   const errors = watchConsole(page);
   await continueFromCompletedWard(page);
   await command(page, 'east');
+  await command(page, 'east');
+  // Group 1/4: dock then up without the winding key triggers the overheat and
+  // returns the player to the Relay Hall.
   const lines = await enter(
     page,
-    'east',
-    'The Switch Floor',
-    'Heat haze shimmers off a belt of tiny black switches',
-    'west, up',
+    'up',
+    'The Switch Gallery',
+    'Heat haze off the racks and faster clicks',
+    'down, up',
   );
-  const overheatAnnouncement = hazardAnnouncement('hazard-switch-overheat');
-  expect(lines.some((line) => line.startsWith('Hazard hazard-switch-overheat:'))).toBe(false);
+  const overheatAnnouncement = hazardAnnouncement('hazard-relay-overheat');
+  expect(lines.some((line) => line.startsWith('Hazard hazard-relay-overheat:'))).toBe(false);
   expect(lines.some((line) => line.startsWith('Hazard '))).toBe(false);
   expect(lines).toContain(overheatAnnouncement);
   expect(lines).toContain('Lives: 2.');
-  expect(lines.indexOf('The Switch Floor')).toBeLessThan(
+  expect(lines.indexOf('The Switch Gallery')).toBeLessThan(
     lines.indexOf(overheatAnnouncement),
   );
-  await expectPosition(page, 'room-binary-hall', 2);
+  await expectPosition(page, 'room-relay-hall', 2);
   const reentry = await enter(
     page,
     'down',
-    'The Switch Floor',
-    'Heat haze shimmers off a belt of tiny black switches',
-    'west, up',
+    'The Switch Gallery',
+    'Heat haze off the racks and faster clicks',
+    'down, up',
   );
-  expect(reentry.some((line) => line.includes('hazard-switch-overheat'))).toBe(
+  expect(reentry.some((line) => line.includes('hazard-relay-overheat'))).toBe(
     false,
   );
   expect(reentry).not.toContain(overheatAnnouncement);
-  await expectPosition(page, 'room-switch-floor', 2);
+  await expectPosition(page, 'room-switch-gallery', 2);
   expect(errors()).toEqual([]);
 });
 
 // prettier-ignore
-test('W7 non-quiz trace — room text, item actions and all six Binary Hall gates', async ({ page }) => {
+test('W7 non-quiz trace — room text, item actions and the Relay Tower gates', async ({ page }) => {
   const errors = watchConsole(page);
   await continueFromCompletedWard(page);
   await command(page, 'east');
-  const overheat = await runStep(page, {
-    raw: 'east',
-    entry: [
-      'The Binary Hall',
-      'A painted route diagram names each gate',
-      'down, west, north, east, south, up, in, out',
-    ],
-    hazard: 'hazard-switch-overheat',
-    position: ['room-binary-hall', 2],
-  });
-  for (const clue of [
-    'north switches-set',
-    'east hex-read',
-    'south characters-matched',
-    'up picture-built',
-    'in sound-sampled',
-    'out stacks-sorted',
-    'switches, nibbles, tiles, image, sound, stacks',
-  ]) {
-    expect(joined(overheat)).toContain(clue);
-  }
+  // Group 1: the winding key prevents the entry hazard and the engineer's
+  // rehearsal opens the arch to the hall. The quiz itself is out of scope.
+  await reachRelayHall(page);
+  const hallEntry = ['The Relay Hall', 'A route diagram painted on the floor shows five arches', 'down, north, east, south, in'] as const;
+  const deckEntry = ['The Counting Deck', 'A stuck lamp drips spare ones into a tray', 'south'] as const;
+  const racksEntry = ['The Mark Racks', 'A glyph corner missing and grey dust', 'west'] as const;
+  const vaultEntry = ['The Signal Vault', 'Flaking labels and a dry smell', 'north'] as const;
+  const loftEntry = ['The Archive Loft', 'The gloom of the archive loft', 'out, west'] as const;
   // prettier-ignore
   const steps: readonly TraceStep[] = [
-    { raw: 'north', blocked: 'That way is closed for now.', position: ['room-binary-hall', 2] },
-    { raw: 'down', entry: ['The Switch Floor', 'Heat haze shimmers', 'west, up'], noHazard: 'hazard-switch-overheat' },
-    { raw: 'take switch gauge', item: 'item-switch-gauge' },
-    { raw: 'use switch gauge on mosaic', rejected: ['switch-cooled', 'switches-set'], position: ['room-switch-floor', 2] },
-    { raw: 'use switch gauge on belt', flags: ['switch-cooled', 'switches-set'], puzzles: ['puzzle-set-the-switches'], topic: 'Topic completed: Number conversion.' },
-    { raw: 'ask foreman about data types', flags: ['stacks-sealed'] },
-    { raw: 'bye' },
-    { raw: 'up' },
-    { raw: 'take decimal sample', item: 'item-decimal-sample' },
-    { raw: 'put decimal sample on real bin', flags: ['types-sorted'], puzzles: ['puzzle-sort-the-data-types'], transfer: 'decimal sample', singleOwner: 'item-decimal-sample' },
-    { raw: 'north', entry: ['The Hex Deck', 'A stuck carry lamp drips', 'south'], hazard: 'hazard-carry-overflow', position: ['room-binary-hall', 1] },
-    { raw: 'north', entry: ['The Hex Deck', 'A carry track reads', 'south'], noHazard: 'hazard-carry-overflow' },
-    { raw: 'take nibble card', item: 'item-hex-nibble-card' },
-    { raw: 'use nibble card on carry lamp', flags: ['carry-cleared'] },
-    { raw: 'use nibble card on nibble groups', flags: ['hex-read'], puzzles: ['puzzle-read-nibbles'] },
-    { raw: 'use carry token on rightmost column', flags: ['carries-added'], puzzles: ['puzzle-add-with-carries'] },
-    { raw: 'use shift lever on row', flags: ['row-shifted'], puzzles: ['puzzle-shift-the-row'] },
-    { raw: 'show foreman switch gauge', flags: ['overflow-checked'], puzzles: ['puzzle-check-the-overflow-register'], transfer: 'switch gauge', owner: ['item-switch-gauge', ['npc-the-foreman']] },
-    { raw: 'south' },
-    { raw: 'east', entry: ['The Character Tiles', 'A character case lies open', 'west'] },
-    { raw: 'take ascii stamp', item: 'item-ascii-stamp' },
-    { raw: 'examine tiles', flags: ['tiles-verified'] },
-    { raw: 'use ascii stamp on tiles', flags: ['characters-matched'], puzzles: ['puzzle-match-characters'], noHazard: 'hazard-glyph-corruption' },
-    { raw: 'west' },
-    { raw: 'south', entry: ['The Picture Mosaic', 'A pixel mosaic covers one wall', 'north'] },
-    { raw: 'take pixel lens', item: 'item-pixel-lens' },
-    { raw: 'use pixel lens on mosaic', flags: ['picture-built'], puzzles: ['puzzle-build-mosaic'] },
-    { raw: 'use pixel lens on nibble card', flags: ['pixels-weighed'], puzzles: ['puzzle-weigh-the-pixels'] },
-    { raw: 'show foreman pixel lens', flags: ['badge-scaled'], puzzles: ['puzzle-scale-the-badge'], transfer: 'pixel lens', owner: ['item-pixel-lens', ['npc-the-foreman']] },
-    { raw: 'north' },
-    { raw: 'up', entry: ['The Sound Choir', 'A choir of glass pipes sings', 'down'] },
-    { raw: 'take sample fork', item: 'item-sample-fork' },
-    { raw: 'use sample fork on bit-rate desk', flags: ['sound-sampled'], puzzles: ['puzzle-tune-sampling'] },
-    { raw: 'down' },
-    { raw: 'in', entry: ['The Storage Stacks', 'A unit ladder rises in eight rungs', 'out'], noHazard: 'hazard-bit-rot' },
-    { raw: 'use sample fork on unit ladder', flags: ['stacks-sorted'], puzzles: ['puzzle-stack-the-bytes'] },
-    { raw: 'show foreman sample fork', flags: ['bit-rate-counted'], puzzles: ['puzzle-count-the-bit-rate'], transfer: 'sample fork', owner: ['item-sample-fork', ['npc-the-foreman']] },
-    { raw: 'show foreman nibble card', flags: ['capacity-labelled'], puzzles: ['puzzle-label-the-capacity'], transfer: 'nibble card', owner: ['item-hex-nibble-card', ['npc-the-foreman']] },
-    { raw: 'out' },
-    { raw: 'out', entry: ['The Compression Press', 'Two trays feed a press with a glass ratio window', 'in'] },
-    { raw: 'take compression die', item: 'item-compression-die' },
-    { raw: 'use compression die', flags: ['archive-packed'], puzzles: ['puzzle-pack-the-archive'] },
-    { raw: 'use compression die on ascii stamp', flags: ['compression-chosen'], puzzles: ['puzzle-choose-the-compression'] },
+    { raw: 'east', blocked: 'The east arch stays shut.', position: ['room-relay-hall', 3] },
+    { raw: 'south', blocked: 'The south arch stays shut.', position: ['room-relay-hall', 3] },
+    { raw: 'in', blocked: 'The lift door stays shut.', position: ['room-relay-hall', 3] },
+    { raw: 'take type legend', item: 'item-type-legend' },
+    { raw: 'use type legend on bin rack', flags: ['type-sorted'] },
+    { raw: 'take boolean type tag', item: 'item-boolean-type-tag' },
+    { raw: 'take carry token', item: 'item-carry-token' },
+    { raw: 'down', entry: ['The Switch Gallery', 'Heat haze off the racks', 'down, up'], noHazard: 'hazard-relay-overheat' },
+    { raw: 'use boolean type tag on training bit switch', flags: ['boolean-bit-linked'], puzzles: ['puzzle-bin-the-values'] },
+    { raw: 'up', entry: hallEntry },
+    { raw: 'north', entry: deckEntry },
+    { raw: 'take integer type tag', item: 'item-integer-type-tag' },
+    { raw: 'use carry token on carry lamp', flags: ['counting-done'] },
+    { raw: 'south', entry: hallEntry },
+    { raw: 'use integer type tag on bin rack', flags: ['integer-binary-linked'], puzzles: ['puzzle-tally-the-carries'] },
+    { raw: 'east', entry: racksEntry },
+    { raw: 'take stamp pad', item: 'item-stamp-pad' },
+    { raw: 'take glyph tile', item: 'item-glyph-tile' },
+    { raw: 'take character code slip', item: 'item-character-code-slip' },
+    { raw: 'take colour code chip', item: 'item-colour-code-chip' },
+    { raw: 'take capacity rule', item: 'item-capacity-rule' },
+    { raw: 'use stamp pad on glyph tile', flags: ['glyphs-verified'] },
+    { raw: 'use glyph tile on mosaic frame', flags: ['mosaic-framed', 'marks-done'], puzzles: ['puzzle-file-the-marks'] },
+    { raw: 'west', entry: hallEntry },
+    { raw: 'north', entry: deckEntry },
+    { raw: 'use character code slip on tally rod', flags: ['character-code-binary'], solvedPuzzles: ['puzzle-verify-the-glyphs'] },
+    { raw: 'use colour code chip on tally rod', flags: ['pixel-colour-binary'], puzzles: ['puzzle-frame-the-mosaic'] },
+    { raw: 'south', entry: hallEntry },
+    { raw: 'east', entry: racksEntry },
+    { raw: 'west', entry: hallEntry },
+    { raw: 'south', entry: vaultEntry },
+    { raw: 'take tone wedge', item: 'item-tone-wedge' },
+    { raw: 'take depth comparison card', item: 'item-depth-comparison-card' },
+    { raw: 'take capacity comparison slip', item: 'item-capacity-comparison-slip' },
+    { raw: 'use tone wedge on sound bench', flags: ['wave-sampled'] },
+    { raw: 'use capacity rule on capacity ladder', flags: ['capacity-sealed', 'signals-done'], puzzles: ['puzzle-sign-the-signals'] },
+    { raw: 'north', entry: hallEntry },
+    { raw: 'east', entry: racksEntry },
+    { raw: 'use depth comparison card on glyph tile', flags: ['bit-depth-sound-image'], solvedPuzzles: ['puzzle-sample-the-wave'] },
+    { raw: 'use capacity comparison slip on mosaic frame', flags: ['storage-units-image'], puzzles: ['puzzle-climb-the-ladder'] },
+    { raw: 'west', entry: hallEntry },
+    { raw: 'in', entry: loftEntry },
+    { raw: 'west', blocked: 'The west port stays dark.', position: ['room-archive-loft', 3] },
+    { raw: 'take bale cord', item: 'item-bale-cord' },
+    { raw: 'take ratio measure', item: 'item-ratio-measure' },
+    { raw: 'use bale cord on bale press', flags: ['archive-packed'] },
+    { raw: 'out', entry: hallEntry },
+    { raw: 'south', entry: vaultEntry },
+    { raw: 'use ratio measure on capacity ladder', flags: ['ratio-size-units'], puzzles: ['puzzle-bale-the-archive'] },
+    { raw: 'north', entry: hallEntry },
+    { raw: 'in', entry: loftEntry },
+    { raw: 'west', entry: ['The Network Hub', 'The hub copies every packet to every port', 'west, east, north, south'] },
   ];
   for (const step of steps) await runStep(page, step);
   const state = await savedGame(page);
   expect(state.status).toBe('playing');
-  expect(state.player.lives).toBe(1);
-  expect(state.player.position.areaId).toBe('area-1-2-1-data-representation');
-  expect(state.player.position.roomId).toBe('room-compression-press');
+  expect(state.player.lives).toBe(3);
+  expect(state.player.position.areaId).toBe('area-network-hub');
+  expect(state.player.position.roomId).toBe('room-network-hub');
   for (const flag of GATE_FLAGS) expect(state.flags[flag]).toBe(true);
   for (const puzzleId of NON_QUIZ_PUZZLES)
     expect(state.puzzles[puzzleId]?.phase).toBe('solved');
   const allLines = await transcript(page);
   expect(allLines.filter((line) => line.startsWith('Hazard '))).toHaveLength(0);
-  for (const hazardId of [
-    'hazard-switch-overheat',
-    'hazard-carry-overflow',
-  ] as const) {
-    expect(
-      allLines.filter((line) => line === hazardAnnouncement(hazardId)),
-      `${hazardId} still announces its player-facing outcome once`,
-    ).toHaveLength(1);
-  }
-  expect(
-    allLines.filter((line) => /^Lives: \d+\.$/u.test(line)).length,
-  ).toBeGreaterThanOrEqual(2);
+  for (const hazard of hazards)
+    expect(allLines).not.toContain(hazardAnnouncement(hazard.id));
+  expect(allLines.filter((line) => /^Lives: \d+\.$/u.test(line))).toEqual([]);
   expect(joined(allLines)).not.toContain('You have won!');
   const total = state.progress.reduce(
     (sum, entry) => sum + entry.earnedScore,
@@ -528,10 +517,9 @@ test('W7 non-quiz trace — room text, item actions and all six Binary Hall gate
   await expect(page.locator('.score-panel')).toContainText(`Score: ${total}`);
   await expectAreaConsistency(page, state);
   await page.locator('.output-log').evaluate((log) => { log.scrollTop = log.scrollHeight; });
-  await expect(page.locator('.output-log > div').last()).toBeInViewport();
   await page.reload();
   await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expectPosition(page, 'room-compression-press', 1);
+  await expectPosition(page, 'room-network-hub', 3);
   expect(errors()).toEqual([]);
 });

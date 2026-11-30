@@ -21,7 +21,9 @@ import {
 } from './helpers';
 
 const ABSENCE = 'You cannot see that here.';
-const UNKNOWN = "I don't understand that.";
+// Group 6: the canonical unknown line replaced the old unseen-actor fallback.
+const UNKNOWN =
+  'Nothing here answers to that. Have a look around, or type help for the controls.';
 const NOT_CARRIED = 'You do not have that.';
 const HANDOVER = 'You hand the practice key to Mateo.';
 const KEY = 'item-assistance-practice-key';
@@ -257,8 +259,10 @@ async function answerAttempt(page: Page, mode: 'fail' | 'pass'): Promise<void> {
     // (and every answer of a passing attempt) are correct. §6.1 prefixes the
     // verbatim explanation with the canonical verdict.
     const verdict = mode === 'fail' && step < 2 ? 'Incorrect. ' : 'Correct. ';
+    // Group 7: backticks are authored inline code and are stripped by the
+    // renderer, so the transcript contains the command text without them.
     expect(await transcript(page)).toContain(
-      `${verdict}${question.explanation}`,
+      `${verdict}${question.explanation.replaceAll('`', '')}`,
     );
   }
 }
@@ -476,8 +480,9 @@ test('WR4-C1-FIX-05 — quiz fail, retry, dial and calibration stay at score 0',
   await answerAttempt(page, 'fail');
   await expect(page.locator('.quiz-panel')).toBeHidden();
   const failed = await persisted(page);
-  expect(await transcript(page)).toContain(
-    authoredMessage(authoredQuiz().onFail),
+  const afterFail = await transcript(page);
+  expect(afterFail.join('\n')).toContain(
+    authoredMessage(authoredQuiz().onFail).replaceAll('`', ''),
   );
   expect(failed.state.flags[`quiz-passed:${QUIZ_ID}`]).toBeUndefined();
   expect(failed.state.player.lives).toBe(3);
@@ -500,11 +505,18 @@ test('WR4-C1-FIX-05 — quiz fail, retry, dial and calibration stay at score 0',
   expect(passed.state.player.lives).toBe(3);
   expectZeroScores(passed);
 
+  // The quiz pass above carries complete-topic tutorial-mechanics, so the
+  // completion line lands in the quiz-pass turn (its onPass effects), not in
+  // the later dial turn: Game.ts suppresses repeat topic-completed events.
+  expect(await transcript(page)).toContain(
+    'Topic completed: Game orientation.',
+  );
+
   const raw = 'use assistance dial';
   await submit(page, raw);
   const dialLines = await newTurnLines(page, raw);
   expect(dialLines).toContain(DIAL_TEXT.success);
-  expect(dialLines).toContain('Topic completed: Game orientation.');
+  expect(dialLines).not.toContain('Topic completed: Game orientation.');
   expect(dialLines).not.toContain(UNKNOWN);
 
   const calibrated = await persisted(page);
