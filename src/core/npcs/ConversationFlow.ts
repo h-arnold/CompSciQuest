@@ -15,6 +15,7 @@ import type { TurnContext } from '../TurnContext';
 import type { ConversationNode } from './ConversationNode';
 import type { ConversationTopic } from './ConversationTopic';
 import type { NpcDependencies } from './NpcDependencies';
+import { activeNode } from './ActiveNode';
 import {
   findDefaultTopic,
   isActorOutOfRoom,
@@ -159,8 +160,17 @@ function applyTopicEffects(
     if (effect.kind === 'exit-node') isExited = true;
     if (effect.kind !== 'enter-node') continue;
     const node = bundle.nodes.getById(effect.nodeId);
+    const nestedStart = events.length;
     applyAll(node?.onEnterEffects ?? [], applier, events);
-    npc.activeNodeId = effect.nodeId;
+    // A nested transition inside onEnterEffects is a real transition (user
+    // ruling, DM-NEST-1): the applier is the sole writer of activeNodeId, so
+    // no re-write follows here, and a nested exit counts as an exit for the
+    // turn so the special exit path cannot fire a second node-exited.
+    if (
+      events.slice(nestedStart).some((event) => event.type === 'node-exited')
+    ) {
+      isExited = true;
+    }
   }
   return { exited: isExited };
 }
@@ -255,16 +265,6 @@ export function endConversation(
   );
 }
 
-export function activeNode(
-  context: TurnContext,
-  actorId: string,
-): ConversationNode | undefined {
-  const nodeId = mutableNpc(context.state, actorId)?.activeNodeId;
-  return nodeId === undefined
-    ? undefined
-    : context.bundle.nodes.getById(nodeId);
-}
-
 function fallBackAfterOnce(
   context: TurnContext,
   dependencies: NpcDependencies,
@@ -301,7 +301,7 @@ export function handleConversationTopic(
   if (phrase === undefined) return;
   const npc = mutableNpc(context.state, actorId);
   if (npc === undefined) return;
-  const node = activeNode(context, actorId);
+  const node = activeNode(context.bundle, context.state, actorId);
   const resolved = resolver.resolve(phrase, context.state, node, actorId);
   const selected = fallBackAfterOnce(
     context,
@@ -427,7 +427,7 @@ export function handleIdleTopic(
   dependencies: NpcDependencies,
   events: GameEvent[],
 ): void {
-  const node = activeNode(context, actorId);
+  const node = activeNode(context.bundle, context.state, actorId);
   if (node !== undefined && !node.isSticky) {
     expireNode(context, actorId, dependencies, events);
     return;

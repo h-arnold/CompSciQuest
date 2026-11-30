@@ -157,7 +157,9 @@ function hasResolvedMatch(
   );
 }
 
-function isActive(
+// Exported for TopicMenu: every menu candidate passes through this same
+// shared gate (npcs.md §4 step 2).
+export function isActive(
   topic: ConversationTopic,
   context: TurnContext,
   evaluator: ConditionEvaluator,
@@ -192,7 +194,9 @@ function usesOf(
   return context.state.npcs[actorId]?.topicUses[topicId] ?? 0;
 }
 
-function isExhaustedOnce(
+// Exported for TopicMenu: a spent once topic is omitted from the menu in
+// either layer (npcs.md §4 step 2).
+export function isExhaustedOnce(
   topic: ConversationTopic,
   context: TurnContext,
   actorId: string,
