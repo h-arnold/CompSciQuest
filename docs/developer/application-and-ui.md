@@ -777,43 +777,78 @@ consumers and metadata (§7.2).
 
 ### 7.1 DOM layout
 
-The app uses plain DOM and one stylesheet (`src/ui/style.css`); no UI framework.
+The app uses plain DOM and one stylesheet (`src/ui/style.css`). No UI framework.
 "Browser window" is visual chrome, not a nested browsing context.
 
 ```
 #app
-└─ .window                         (title bar + window chrome)
-   ├─ .titlebar                    (title, save status)
-   ├─ .workspace                   (hidden until a session starts)
-   │  ├─ main
-   │  │  ├─ OutputLog              (transcript, scrollable)
-   │  │  ├─ ConversationPanel      (inline, visible when a conversation is active)
-   │  │  ├─ QuizPanel              (inline, visible during a quiz)
-   │  │  ├─ HintPanel              (inline, visible when a hint was shown)
-   │  │  └─ Terminal               (prompt + input + history)
+└─ .window
+   ├─ .titlebar                  title, save status, theme toggle
+   ├─ .tab-bar                   role="tablist": Game, Help, Saves
+   ├─ #help-panel                role="tabpanel", hidden by default
+   ├─ .workspace                 hidden until the first published batch
+   │  ├─ #game-panel             role="tabpanel", owns the ARIA panel wiring
+   │  │  └─ main                 transcript, panels and terminal, retains the main landmark
    │  └─ aside
-   │     ├─ ScorePanel             (worlds/areas, score, spec area)
-   │     ├─ SaveControls           (Save, Load, Download, Import, Restart)
-   │     └─ SlotsPanel             (manual rows Save and Load, auto rows Load only)
-   └─ .title-overlay               (TitleScreen: Continue / New Game)
+   │     ├─ .score-panel
+   │     └─ #saves-panel         role="tabpanel", hidden by default
+   │        ├─ .save-controls    five buttons
+   │        └─ .slots-panel
+   └─ .title-overlay             TitleScreen, covers the window until the first published batch
 ```
 
-Panels are mounted once at bootstrap and toggled from the view model or event
-stream; they are never destroyed and recreated mid-turn. `index.html` keeps
-only `#app`; all markup is created by `GameWindow` and its children.
+`.workspace` is revealed after the first published batch. `#game-panel` holds
+`OutputLog`, `ConversationPanel`, `QuizPanel`, `HintPanel` and `Terminal`. The
+`aside` holds `ScorePanel` and `#saves-panel`. `.title-overlay` offers Continue
+and New Game.
+
+The tab bar is present from boot under the title overlay. Game is the default
+tab. Each tab carries `aria-controls` for its panel and each panel carries
+`aria-labelledby` for its tab. The selected tab carries `aria-selected="true"`
+and `tabIndex=0`, and the other two carry `aria-selected="false"` and
+`tabIndex=-1`. Arrow keys, Home and End move focus between tabs in DOM order.
+Switching a tab toggles `hidden` on the three ARIA panels and updates
+`aria-selected` and `tabIndex`. The overlay stays above the tabs until the
+first batch has been published, then dismisses.
+
+The Game tab keeps the score visible. The Help tab hides the `aside`. The Saves
+tab hides `ScorePanel` while revealing the save controls and slot list.
+`ScorePanel` remains in the game view and does not move into the Saves tab.
+
+The Help tab is read only. It renders the output of `helpText()`, the same
+string the `help` command emits, through the allowlisted Markdown boundary
+described below. `#saves-panel` owns the five save controls, Save, Load,
+Download, Import and Restart, and the slot list. Those buttons produce the same
+meta actions as the typed aliases (§4.1).
+
+The titlebar theme toggle switches between a light and a dark palette. Both
+palettes are CSS custom properties on a `data-theme` attribute on the document
+element. Light mode uses a blue accent and dark mode a cyan accent on a dark
+blue background. The accent colours the active tab, inline code, headings,
+links, focus rings and selected text. Text, borders and focus rings stay
+readable in both palettes. The choice is written to browser storage under its
+own key and stays out of game saves and the JSON export. With no stored choice
+the app opens in light mode, and the toggle tolerates storage that is absent or
+failing. All text surfaces use a fixed width font stack defined in the
+stylesheet.
+
+Panels are mounted once at bootstrap and toggled from the view model, the event
+stream or tab selection. They are never destroyed and recreated during a turn.
+`GameWindow` keeps one `SlotsPanel` instance, so `refreshPanels()` updates it
+while the Saves tab is hidden. `index.html` keeps only `#app`. All markup is
+created by `GameWindow` and its children.
 
 `SlotsPanel` renders both banks from `GameViewData.slots`, one row per slot,
 showing status, `savedAt`, position and turn. Manual rows offer Save and Load.
 Auto rows offer Load only because area arrivals write that bank. The buttons
 produce the same `save-slot` and `load-slot` meta actions as the typed aliases
-(§4.1). The panel is mounted with the other aside panels and reads no storage
-itself.
+(§4.1). The panel reads no storage itself.
 
 `SlotsPanel` uses the global accessibility rules. Tab order follows DOM order
-after the existing `SaveControls` buttons. The aside reflow uses the current
-narrow viewport rule, buttons take the same focus treatment as other buttons,
-and status text meets the same contrast rule as the rest of the panel. CSS owns
-layout, focus and contrast. The panel adds no styling of its own.
+after the save controls within the Saves panel. The panel reflow uses the
+current narrow viewport rule, buttons take the same focus treatment as other
+buttons, and status text meets the same contrast rule as the rest of the panel.
+CSS owns layout, focus and contrast. The panel adds no styling of its own.
 
 `QuizPanel`'s pass requirement `<p>` is a polite live region
 (`aria-live="polite"`), so assistive technology announces it when a quiz

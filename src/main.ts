@@ -1,5 +1,5 @@
 // Boot sequence from application-and-ui.md §2 / architecture.md §6.1. Every
-// collaborator is injected; the module itself performs no work at import time.
+// collaborator is injected. The module performs no work at import time.
 import './ui/style.css';
 import type { Clock } from './application/Clock';
 import { createGame } from './application/Game';
@@ -15,6 +15,7 @@ import type { Random } from './core/Random';
 import { BrowserStorage } from './storage/BrowserStorage';
 import type { StorageAdapter } from './storage/StorageAdapter';
 import { GameWindow } from './ui/GameWindow';
+import { ThemeToggle } from './ui/ThemeToggle';
 
 interface BootstrapDependencies {
   readonly clock: Clock;
@@ -26,6 +27,7 @@ interface BootstrapDependencies {
   readonly game: Game;
   readonly downloadFile: (filename: string, text: string) => void;
   readonly openSaveFile: () => Promise<string>;
+  readonly themeToggle?: HTMLElement;
   readonly validate?: (bundle: ContentBundle) => readonly string[];
 }
 
@@ -53,6 +55,7 @@ export function bootstrap(dependencies: BootstrapDependencies): BootResult {
   }
 
   const loadResult = dependencies.saveManager.load();
+  const themeToggle = dependencies.themeToggle;
   const windowElement = new GameWindow({
     game: dependencies.game,
     bundle: dependencies.bundle,
@@ -62,6 +65,7 @@ export function bootstrap(dependencies: BootstrapDependencies): BootResult {
     loadResult,
     downloadFile: dependencies.downloadFile,
     openSaveFile: dependencies.openSaveFile,
+    ...(themeToggle && { themeToggle }),
   });
   root.append(windowElement.element);
 
@@ -77,7 +81,7 @@ export function bootstrap(dependencies: BootstrapDependencies): BootResult {
 }
 
 // Concrete ports for the shipped static site. All browser APIs are reached
-// through these seams; no top-level work happens until the guard below runs.
+// through these seams. No top level work happens until the guard below runs.
 function systemClock(): Clock {
   return {
     now(): string {
@@ -145,6 +149,7 @@ function startBrowserApp(): void {
   const saveManager = createSaveManager({ storage, clock, bundle });
   const bus = createEventBus();
   const random = seededRandom();
+  const themeToggle = new ThemeToggle(storage, document.documentElement);
   const game = createGame({
     saveManager,
     storage,
@@ -164,6 +169,7 @@ function startBrowserApp(): void {
     game,
     downloadFile: browserDownload,
     openSaveFile: browserOpenSaveFile,
+    themeToggle: themeToggle.element,
   });
 }
 

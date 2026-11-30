@@ -1,13 +1,55 @@
-/* Single stylesheet for the windowed UI shell (application-and-ui.md §7.1). */
+/* Single stylesheet for the windowed UI shell (application-and-ui.md §7.1).
+   Theme values are custom properties so one attribute swaps both palettes. */
 :root {
-  font-family: Georgia, 'Times New Roman', serif;
-  color: #1d2430;
-  background: #0f1620;
+  --bg: #ffffff;
+  --fg: #000000;
+  --accent: #1a4f8a;
+  --border: #7d8a9b;
+  --panel-bg: #f2f5f9;
+  --code-bg: #e8eef6;
+  --selection-bg: #cfe0f5;
+  --font-mono:
+    ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+
+  font-family: var(--font-mono);
+  color: var(--fg);
+  background: var(--bg);
+}
+
+:root[data-theme='dark'] {
+  --bg: #00004d;
+  --fg: #ffffff;
+  --accent: #4ff0ff;
+  --border: #5b76c9;
+  --panel-bg: #0d1480;
+  --code-bg: #0f1894;
+  --selection-bg: #2358cf;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  color: var(--fg);
+  background: var(--selection-bg);
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 #app {
@@ -22,23 +64,66 @@ body {
   /* The title overlay is absolutely positioned and the workspace is hidden at
      boot, so reserve enough height for the overlay to sit inside the chrome. */
   min-height: 24rem;
-  border: 1px solid #4b5a70;
+  border: 1px solid var(--border);
   border-radius: 0.5rem;
-  background: #f4f1e8;
+  background: var(--bg);
   box-shadow: 0 1rem 3rem rgb(0 0 0 / 40%);
 }
 
 .titlebar {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid #4b5a70;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-bg);
   font-weight: bold;
 }
 
 .save-status {
   font-weight: normal;
+}
+
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.5rem 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-bar button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  color: var(--fg);
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.tab-bar button[aria-selected='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--panel-bg);
+  font-weight: bold;
+}
+
+#help-panel,
+#saves-panel {
+  min-height: 20rem;
+  padding: 1rem;
+}
+
+#help-panel {
+  max-height: 32rem;
+  overflow-y: auto;
+}
+
+#saves-panel {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
 }
 
 .workspace {
@@ -48,28 +133,57 @@ body {
   padding: 1rem;
 }
 
-.workspace[hidden] {
+/* Panel visibility driven by attributes survives every theme and layout rule. */
+.workspace[hidden],
+#game-panel[hidden],
+#help-panel[hidden],
+#saves-panel[hidden],
+aside[hidden],
+.score-panel[hidden] {
   display: none;
 }
 
-/* Prevent a grid item's min-content width from pushing the panels past the
+/* Prevent a grid item's minimum content width from pushing the panels past the
    viewport (application-and-ui.md §7.1). */
-.workspace > main,
+#game-panel,
+#game-panel > main,
 .workspace > aside {
   min-width: 0;
 }
 
-/* Narrow viewports cannot sustain the desktop 3fr/1fr split: reflow the panels
-   into one column so the score and every save control stay visible. */
+/* Narrow viewports reflow the workspace and keep every tab and save control
+   operable without horizontal scrolling (application-and-ui.md §7.1). */
 @media (max-width: 48rem) {
+  #app {
+    padding: 1rem 0.5rem;
+  }
+
   .workspace {
     grid-template-columns: 1fr;
+  }
+
+  .tab-bar {
+    padding: 0.5rem;
+  }
+
+  .tab-bar button {
+    flex: 1 1 6rem;
+  }
+
+  .save-controls {
+    flex-flow: row wrap;
+  }
+
+  .slots-panel .slots-row {
+    flex-flow: row wrap;
+    align-items: center;
   }
 
   /* Rich content scrolls inside its own wrapper, never inside the page. */
   .output-log,
   .table-scroll,
-  .output-log pre {
+  .output-log pre,
+  .help-panel pre {
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
@@ -89,8 +203,8 @@ body {
   max-height: 32rem;
   overflow-y: auto;
   padding: 0.75rem;
-  border: 1px solid #b9b2a1;
-  background: #fffdf7;
+  border: 1px solid var(--border);
+  background: var(--bg);
   line-height: 1.5;
   max-width: 100%;
   box-sizing: border-box;
@@ -110,55 +224,68 @@ body {
   margin-top: 0.25rem;
 }
 
-.output-log p {
+.output-log p,
+.help-panel p {
   margin: 0 0 0.5rem;
 }
 
-.output-log p + p {
+.output-log p + p,
+.help-panel p + p {
   margin-top: 0.5rem;
 }
 
-.output-log p:last-child {
+.output-log p:last-child,
+.help-panel p:last-child {
   margin-bottom: 0;
 }
 
-/* A restrained heading scale uses weight and a rule, not colour, to signal
-   structure without overpowering the log. */
-.output-log :is(h1, h2, h3, h4, h5, h6) {
+/* Headings use the accent rather than colourless chrome, in both themes. */
+.output-log :is(h1, h2, h3, h4, h5, h6),
+.help-panel :is(h1, h2, h3, h4, h5, h6) {
   margin: 0.5rem 0 0.25rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
   font-weight: bold;
-  border-bottom: 1px solid #d3cdbc;
 }
 
-.output-log h1 {
+.output-log h1,
+.help-panel h1 {
   font-size: 1.25em;
 }
 
-.output-log h2 {
+.output-log h2,
+.help-panel h2 {
   font-size: 1.15em;
 }
 
-.output-log h3 {
+.output-log h3,
+.help-panel h3 {
   font-size: 1.1em;
 }
 
-.output-log h4 {
+.output-log h4,
+.help-panel h4 {
   font-size: 1.05em;
 }
 
 .output-log h5,
-.output-log h6 {
+.output-log h6,
+.help-panel h5,
+.help-panel h6 {
   font-size: 1em;
 }
 
 .output-log ol,
-.output-log ul {
+.output-log ul,
+.help-panel ol,
+.help-panel ul {
   margin: 0.25rem 0;
   padding-left: 1.75rem;
   list-style-position: outside;
 }
 
-.output-log li + li {
+.output-log li + li,
+.help-panel li + li {
   margin-top: 0.125rem;
 }
 
@@ -168,106 +295,114 @@ body {
   margin: 0.5rem 0;
 }
 
-.output-log table {
+.output-log table,
+.help-panel table {
   border-collapse: collapse;
   min-width: 100%;
   font-size: 0.95em;
 }
 
 .output-log th,
-.output-log td {
-  border: 1px solid #b9b2a1;
+.output-log td,
+.help-panel th,
+.help-panel td {
+  border: 1px solid var(--border);
   padding: 0.3rem 0.45rem;
   text-align: left;
   white-space: nowrap;
 }
 
-.output-log thead th {
+.output-log thead th,
+.help-panel thead th {
+  background: var(--panel-bg);
   font-weight: bold;
-  background: #f0ede3;
 }
 
-.output-log .align-center {
+.output-log .align-center,
+.help-panel .align-center {
   text-align: center;
 }
 
-.output-log .align-right {
+.output-log .align-right,
+.help-panel .align-right {
   text-align: right;
 }
 
-.output-log code {
+.output-log code,
+.help-panel code {
   padding: 0.05em 0.25em;
-  border: 1px solid #d3cdbc;
+  border: 1px solid var(--border);
   border-radius: 0.2rem;
-  color: #1d2430;
-  background: #e9e5d8;
-  font-family:
-    ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  color: var(--accent);
+  background: var(--code-bg);
   font-size: 0.9em;
 }
 
-.output-log pre {
+.output-log pre,
+.help-panel pre {
   max-width: 100%;
   margin: 0.5rem 0;
   padding: 0.6rem 0.75rem;
   overflow-x: auto;
   white-space: pre;
   box-sizing: border-box;
-  color: #1d2430;
-  background: #f0ede3;
-  border: 1px solid #b9b2a1;
-  border-left: 3px solid #6b7f96;
-  font-family:
-    ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  color: var(--accent);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
   font-size: 0.9em;
   line-height: 1.4;
 }
 
-.output-log pre code {
+.output-log pre code,
+.help-panel pre code {
   padding: 0;
   border: 0;
   background: transparent;
   font-size: inherit;
 }
 
-.output-log blockquote {
+.output-log blockquote,
+.help-panel blockquote {
   margin: 0.5rem 0;
   padding: 0.25rem 0.75rem;
-  border-left: 3px solid #6b7f96;
-  background: #f6f3ea;
+  border-left: 3px solid var(--accent);
+  background: var(--panel-bg);
 }
 
-.output-log blockquote p:last-child {
+.output-log blockquote p:last-child,
+.help-panel blockquote p:last-child {
   margin-bottom: 0;
 }
 
-.output-log a {
-  color: #1a4f8a;
+.output-log a,
+.help-panel a {
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
 .output-log a:hover,
-.output-log a:focus-visible {
+.output-log a:focus-visible,
+.help-panel a:hover,
+.help-panel a:focus-visible {
   text-decoration-thickness: 2px;
-}
-
-.output-log a:focus-visible {
-  outline: 2px solid #1a4f8a;
-  outline-offset: 2px;
 }
 
 .conversation-panel,
 .quiz-panel,
 .hint-panel {
   padding: 0.5rem 0.75rem;
-  border-left: 3px solid #6b7f96;
+  border-left: 3px solid var(--accent);
+  background: var(--panel-bg);
 }
 
 .terminal input {
   width: 100%;
   padding: 0.5rem;
   box-sizing: border-box;
+  border: 1px solid var(--border);
+  background: var(--bg);
 }
 
 .score-panel,
@@ -278,9 +413,13 @@ body {
   gap: 0.4rem;
 }
 
+.titlebar button,
 .save-controls button,
-.slots-panel button {
+.slots-panel button,
+.title-overlay button {
   padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--panel-bg);
   cursor: pointer;
 }
 
@@ -289,7 +428,8 @@ body {
   flex-direction: column;
   gap: 0.2rem;
   padding: 0.4rem 0.6rem;
-  border: 1px solid #d3cdbc;
+  border: 1px solid var(--border);
+  background: var(--panel-bg);
 }
 
 .slots-panel .slots-row button {
@@ -304,5 +444,11 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  background: #f4f1e8;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: var(--bg);
+}
+
+.title-overlay h1 {
+  color: var(--accent);
 }
