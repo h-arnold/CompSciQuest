@@ -238,6 +238,7 @@ Screenshot: `playtest-ward-r7-08.png`.
 ## 3. Findings
 
 ### 1. Printed AI prompt uses a form the parser refuses
+
 - Scope: in focus
 - Severity: medium
 - Command or click: `ask the AI about look`, following the printed prompt "(You could ask the AI about look, examine, take or inventory.)"
@@ -246,6 +247,7 @@ Screenshot: `playtest-ward-r7-08.png`.
 - Evidence: C2.1 and C2.3 transcripts. `playtest-ward-r7-02.png` shows the Intake state.
 
 ### 2. Intake level 1 hint points at completed actions
+
 - Scope: in focus
 - Severity: medium
 - Command or click: `hint` in Intake after Nia's record was written and after `drop tally token`
@@ -254,6 +256,7 @@ Screenshot: `playtest-ward-r7-08.png`.
 - Evidence: C2.1 transcript. `playtest-ward-r7-02.png`.
 
 ### 3. Asking about the key and block by their printed nouns gives generic replies
+
 - Scope: in focus
 - Severity: medium
 - Command or click: `ask AI about practice key` and `ask AI about practice block` in the Demonstration Ward. Also `ask AI about the key` following the printed prompt "(You could ask the AI about the key or the block.)"
@@ -262,6 +265,7 @@ Screenshot: `playtest-ward-r7-08.png`.
 - Evidence: C2.3 transcript. `playtest-ward-r7-03.png`.
 
 ### 4. Printed take instruction is rejected
+
 - Scope: in focus
 - Severity: low
 - Command or click: `take practice key from its thread`, following the AI's printed "take practice key from its thread"
@@ -270,6 +274,7 @@ Screenshot: `playtest-ward-r7-08.png`.
 - Evidence: C2.3 transcript.
 
 ### 5. The interface east exit gives no post completion confirmation without crossing
+
 - Scope: in focus
 - Severity: low
 - Command or click: `in`, `examine interface plaque`, `examine arrow`, `out` after completion
@@ -278,6 +283,7 @@ Screenshot: `playtest-ward-r7-08.png`.
 - Evidence: C2.0 and C2.12 transcripts. `playtest-ward-r7-08.png`.
 
 ### 6. Recovery board claims four names inked before any recovery
+
 - Scope: in focus
 - Severity: low
 - Command or click: `examine recovery board` in a fresh game with no recoveries
@@ -345,6 +351,7 @@ The challenge is appropriate for the intended GCSE audience. It teaches one mech
 ## 7. Incidental findings, out of scope
 
 ### I1. Switch Floor hazard fired on first entry
+
 - Scope: incidental, out of scope
 - Command or click: `east` from the Network Hub after completion, to confirm the gate opens
 - Observed: "Heat haze curls off the belt and the clicks run together into one shrill whine. The foreman claps a hand over his ears and mutters about paperwork as the switches cook; you are back in the hall, one life lighter. Lives: 2. The Binary Hall" with "Exits: down, west, north, east, south, up, in, out"
@@ -352,6 +359,7 @@ The challenge is appropriate for the intended GCSE audience. It teaches one mech
 - Evidence: C2.11 transcript, `playtest-ward-r7-07.png`.
 
 ### I2. Lives showed 3 after entering the Concourse
+
 - Scope: incidental, out of scope
 - Command or click: `north` from the Network Hub after the life loss above
 - Observed: the Concourse entry ended with "Lives: 3."

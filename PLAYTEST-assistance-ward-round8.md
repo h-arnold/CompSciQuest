@@ -3,7 +3,7 @@
 Date: 28 November 2026
 Purpose: content playability and effectiveness review
 Focus: the Assistance Ward round 7 closure revision
-Build: http://localhost:5224/CompSciQuest/
+Build: <http://localhost:5224/CompSciQuest/>
 Report path: `PLAYTEST-assistance-ward-round8.md`
 Screenshots: `playtest-ward-r8-01.png` to `playtest-ward-r8-10.png` at the repo root
 
@@ -232,6 +232,7 @@ The hub port label reads `LIVE is stamped across it in block capitals ... TEACHI
 Severity is from the player point of view.
 
 ### 1. Orientation prompt alternatives do not reach their named topics
+
 - Scope: in focus
 - Severity: medium
 - Command or click: `(You could ask AI for the orientation, the audit or a practice test.)` followed literally with `ask AI about the audit`, `ask AI about a practice test`, then the bare forms `ask AI about audit` and `ask AI about practice test`
@@ -241,6 +242,7 @@ Severity is from the player point of view.
 - Routing: content editor, with code lead if the fix needs new topic aliases.
 
 ### 2. The orientation hint promises a calibration command that falls back
+
 - Scope: in focus
 - Severity: medium
 - Command or click: `hint` level 3 during the orientation quiz, then `ask AI about calibration` and `ask AI about the calibration`
@@ -250,6 +252,7 @@ Severity is from the player point of view.
 - Routing: content editor, with code lead if a topic alias is needed.
 
 ### 3. The dial early use reply does not reflect entered records
+
 - Scope: in focus
 - Severity: low
 - Command or click: `use calibration dial` after all four classmate recoveries but before the quiz pass, compared with the same command in the zero recovery tab
@@ -259,6 +262,7 @@ Severity is from the player point of view.
 - Routing: content editor.
 
 ### 4. Quiz pass wording claims all tasks are done before calibration
+
 - Scope: in focus
 - Severity: low
 - Command or click: final `answer 2` of the passing quiz attempt
@@ -355,6 +359,7 @@ Can I explain success and failure. Yes. Each answer explanation named the rule I
 ## Incidental findings, out of scope
 
 ### I1. Switch Floor hazard on the gate crossing
+
 - Scope: incidental, out of scope
 - Command or click: hub `east` after completion, then once back `down` and `west` to leave
 - Observed: entry gave `The Switch Floor` followed immediately by `Heat haze curls off the belt and the clicks run together into one shrill whine. The foreman claps a hand over his ears and mutters about paperwork as the switches cook; you are back in the hall, one life lighter. Lives: 2. The Binary Hall`. After leaving first rooms, a later room entry ended with `Lives: 3` and the sidebar showed `Lives: 3`.

@@ -33,6 +33,7 @@
 ## 2. Functional defects
 
 ### 1. Internal flag token shown at the teaching-port gates
+
 - Command or click: `east` (and `north`) in the Network Hub before the ward puzzle; also hall exits later.
 - Observed: `> east` / “That way is blocked: flag-set.”
 - Why it is a problem: the player sees a developer flag name instead of a reason. A GCSE pupil cannot tell what is missing from the game world, which turns a fair gate into a parser-looking error.
@@ -40,6 +41,7 @@
 - Route: `code-lead` (player-visible gate feedback).
 
 ### 2. `talk to <npc>` rejected although the command list advertises `talk-to`
+
 - Command or click: `talk to nia`, `talk to ai`.
 - Observed: both returned “I don't understand that.” `talk-to ai` worked but gave the generic “Noted. The entry stands...” reply.
 - Why it is a problem: the natural spacing of the advertised command fails; a first-time pupil is likely to type exactly this.
@@ -47,6 +49,7 @@
 - Route: `code-lead` (parser/alias form).
 
 ### 3. `unlock` only works in one undocumented word order, with a misleading error for the other
+
 - Command or click: with the practice key carried, `unlock practice cabinet with practice key`; then `unlock practice key with practice cabinet`; then `unlock practice key practice cabinet`.
 - Observed: “You are not carrying that.” for the first, “You unlock it.” for the second, “I don't understand that.” for the third. Inventory at the time: “You are carrying tally token, practice key.”
 - Why it is a problem: `help` documents `unlock <item> <target>`, which is the form that fails, and the failure message claims the key is missing when it is in the pocket. The successful “with” form appears nowhere in the command list or room text.
@@ -54,6 +57,7 @@
 - Route: `code-lead` (parser form and error text).
 
 ### 4. The instruction card teaches `PLACE`, which the parser rejects
+
 - Command or click: `place practice block in practice cabinet`, after `open practice cabinet`.
 - Observed: `> place practice block in practice cabinet` / “I don't understand that.” `put practice block in practice cabinet` then returned “You put it down.”
 - Why it is a problem: the underlined word on the card and Mateo's dialogue both say PLACE; the required word PUT is only chalked by the AI. Following the written instruction fails.
@@ -61,6 +65,7 @@
 - Route: `code-lead` (alias), with a content note for `content-editor` (card wording).
 
 ### 5. Priya's reason step needs one particular phrasing without saying which
+
 - Command or click: after `ask priya checked`, `tell priya about checked`, `tell priya checked`, `tell priya about the clue`.
 - Observed: first two replay the instructions (“Ask me about the audit card to enter or resume...”), the third returned “Priya listens, then writes your reason beside her choice.” `tell priya about the audit card` afterwards returned “Priya keeps one finger beside her chosen word.”
 - Why it is a problem: the live prompt says “tell me what I checked and what it showed”, so a pupil naturally supplies the checked word or the card, both of which are refused. Only “about the clue” works.
@@ -68,6 +73,7 @@
 - Route: `content-editor` (topic wording / follow-up prompt) and `code-lead` if aliases are to be widened.
 
 ### 6. Asking the AI about quiz answers starts the quiz without warning and can reset it
+
 - Command or click: in Records after four recoveries, `ask ai about quiz answers`, then later `ask ai about orientation audit`; also `ask ai about hints` and `ask ai about records` while a quiz was displayed.
 - Observed: `ask ai about quiz answers` appended “Which set contains all three accepted ways to answer a quiz question?” with four options; a later `ask ai about orientation audit` started a fresh “Question 1 of 4”. The room log shows both question blocks, and only the later one remained active.
 - Why it is a problem: a pupil asking for help about answer formats is dropped into an assessed quiz; asking another question mid-quiz silently discards the current attempt. Nothing says a quiz has begun or been replaced.
@@ -75,6 +81,7 @@
 - Route: `code-lead` (quiz start/restart contract).
 
 ### 7. AI topic words do not match their answers
+
 - Command or click: `ask ai about tell`, `ask ai about bye`, `ask ai about lives`, `ask ai about save`, `ask ai about hints`, `ask ai about records`.
 - Observed: `tell`, `bye`, `lives` and `save` all returned the same save/load text (“Save and load use the browser's own storage...”). `hints` returned the ward tour line, `records` returned the carried-item note; the actual hint and failure teaching arrived under `ask ai about ask`.
 - Why it is a problem: the brief asks the AI to teach hints, failure/lives and save controls. The content exists, but a pupil asking with the obvious keyword gets an unrelated answer and may conclude the information is absent.
@@ -82,6 +89,7 @@
 - Route: `content-editor` (topic keywords), with `code-lead` if topic matching needs a fix.
 
 ### 8. Outdated room prose after the gates open
+
 - Command or click: `look` in the Network Hub after `use assistance dial` and after the gates had opened; `look` in The Interface after its east exit had opened.
 - Observed: hub still says “The east and north teaching sockets stay dark until the ward's calibration mark is entered.” Interface still says “The east arrow is dark until the Assistance Ward's calibration mark is entered”; the same snapshot lists `Exits: east, out` and `east` succeeds.
 - Why it is a problem: the text contradicts the live exits at the moment of success, so the player cannot trust the room description as a guide to the new route.
@@ -89,6 +97,7 @@
 - Route: `content-editor` (state-aware room prose).
 
 ### 9. `use practice bell` is location-bound although the brief places it in Records
+
 - Command or click: `use practice bell` in Records after calibration; then `south` to Demonstration and `use practice bell`.
 - Observed: Records: “I don't understand that.” Demonstration: “You find the practice bell screwed to the bench, with a dark felt striker beside it. Its label reads HARMLESS PRACTICE.” — the approved description, with no score or flag change.
 - Why it is a problem: the brief's step 9 puts the bell check in Records; a player following it sees a parser failure. The promised harmless, flag-free action is present but only where the bell physically sits.
@@ -100,6 +109,7 @@
 ## 3. Content-quality findings
 
 ### 10. Placeholder objective and controls copy is shown to the player
+
 - Command or click: New Game, then `look`.
 - Observed: the log opens with “Objective copy to follow.” and “Controls copy to follow.”; the title screen also shows “Objective copy to follow.” / “Controls copy to follow.” / “Type help to see available commands.”
 - Player's goal and information: learn what the game wants. The two placeholder lines look like unfinished copy and carry no objective.
@@ -110,6 +120,7 @@
 - Route: `content-editor`.
 
 ### 11. SHOW silently hands over a carried item
+
 - Command or click: `show mateo tally token` while carrying the tally token; `inventory` immediately afterwards.
 - Observed: “Mateo reads the card at his own pace. 'UNLOCK. OPEN. PLACE. CLOSE. I kept my place that time.'” followed by “You are carrying practice key.” The later `give kofi tally token` then failed with “I don't understand that.”
 - Player's goal and information: show a prop to a pupil; the AI's later records line warns that “any carried item, including the tally token, is handed over if you show or give it”, but nothing says so at the moment of the action.
@@ -120,6 +131,7 @@
 - Route: `content-editor` (teaching beat) and `code-lead` if the transfer message is missing.
 
 ### 12. Hints are graded correctly but too generic to resolve the stalled step
+
 - Command or click: bare `hint` in Records, Intake and Demonstration, with `look` between attempts.
 - Observed level 1: “Use this ladder for whichever orientation task is in front of the pupil: a practice action, an audit question or the final calibration. Begin by naming the action, evidence or adjustment that needs attention.” Level 2: “The present matter should be settled from what is visible...” Level 3: “Now set that visible evidence beside the earlier command demonstration...” Cooldown: “Think about it for a moment.”
 - Player's goal and information: stuck on the exact unlock wording, Priya's reason and the gate condition. The ladder is available without score penalty and never gives the answer, which is fair.
@@ -130,6 +142,7 @@
 - Route: `content-editor`.
 
 ### 13. Quiz teaches a command form the game rejects
+
 - Command or click: orientation quiz question “A practice cabinet is locked. You want to unlock it without opening it yet. Which command fits?”, option 3 `unlock <item> <target>`.
 - Observed: option 3 was marked correct — “The third option is correct. unlock <item> <target> uses a key-like item and changes the cabinet's unlocked state without opening it.” In the room, `unlock practice key practice cabinet` had returned “I don't understand that.” and only `unlock practice key with practice cabinet` worked.
 - Player's goal and information: answer the quiz from the command list and the practice just performed.

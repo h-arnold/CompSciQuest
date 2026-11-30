@@ -67,6 +67,7 @@ Each is marked confirmed-closed or still open against this round's play.
 ### Functional defects (route to `code-lead`)
 
 #### B (minor). Wrong-order unlock invites carrying a bolted-down fixture
+
 - Command or click: `unlock practice cabinet with practice key`, then `take practice cabinet`, in the Demonstration Ward.
 - Observed: “You need the practice cabinet in hand before it will turn in the practice key.” / “You can open the practice cabinet's door, but its bench bolts hold the cabinet itself in place.”
 - Why it is a problem: a pupil trying the natural “verb object with tool” order is told to do something the room has already refused. It does not falsely claim the key is missing, and the documented and item-first forms both work, so the ward can still be finished; the feedback simply offers an impossible next step.
@@ -75,6 +76,7 @@ Each is marked confirmed-closed or still open against this round's play.
 ### Content-quality findings (route to `content-editor`)
 
 #### A. Room and item prose does not follow the completed state
+
 - Command or click: `look` in the Network Hub, `look` in The Interface, `examine recovery board` and `examine calibration dial` in Records after `use assistance dial` succeeded.
 - Observed: hub — “The east and north teaching sockets are keyed to the ward's calibration mark; their labels carry the same notice.” with `Exits: west, east, in, north, south`; interface — “The east arrow is keyed to the Assistance Ward's calibration mark; the opening behind you still returns to the hub.” with `Exits: east, out`; Records — “five record slots waiting above the desk” and “Empty sockets keep the teaching ports dark.”
 - Player's goal and information available: decide which routes and records are now live. The exit list and the port brightening message say they are live; the prose says the opposite.
@@ -84,6 +86,7 @@ Each is marked confirmed-closed or still open against this round's play.
 - Evidence: steps 13–16, screenshots 12 and 14.
 
 #### C. The approved dial block text describes five empty sockets after four are filled
+
 - Command or click: `use assistance dial` in Records after Nia, Mateo, Priya and Kofi had all recovered their records but before the quiz pass; `examine recovery board` after all four.
 - Observed: “The dial does not move. Look at the five empty sockets: OBSERVE needs Nia's observation card, READ needs Mateo's instruction card, REASON needs Priya's reason, OPERATE needs Kofi's practice cycle, and ORIENTATION PASS needs the practice quiz. Fill all five, then try again.” The board still read “five record slots ... All five records are required.” with no filled state.
 - Player's goal and information available: work out which of the five prerequisites is still missing. The blocked message lists all five as empty and the board does not mark progress.
@@ -93,6 +96,7 @@ Each is marked confirmed-closed or still open against this round's play.
 - Evidence: steps 9 and 13, screenshot 16 (same text in a fresh game).
 
 #### D (minor). `ask ai about saving` returns the ward tour
+
 - Command or click: `ask ai about saving` in Records.
 - Observed: “The AI checks its clipboard, then lets its pointer sink. 'The pupil has reached the Assistance Ward. The ward will now demonstrate the controls, because apparently the route signage was insufficient.'”
 - Player's goal and information available: find out how to save. `ask ai about save` did give the right answer, and `help` lists the controls.
@@ -102,6 +106,7 @@ Each is marked confirmed-closed or still open against this round's play.
 - Evidence: step 10.
 
 #### E (minor). Prominent arrival nouns are not examinable
+
 - Command or click: in The Arrival Bay, `examine register`, `examine attendance record`, `look at the record`, `examine the mark`.
 - Observed: each returned “I don't understand that.”
 - Player's goal and information available: inspect the register and the mark that the room text and the AI both foreground.

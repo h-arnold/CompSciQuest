@@ -1,3 +1,5 @@
+# Playtest: arrival hall (W7 content review)
+
 Purpose: content playability and effectiveness review
 Focus: entry-interface arrival hall
 
