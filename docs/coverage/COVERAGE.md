@@ -37,156 +37,134 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
 - Spec reference: 1.1.1 Components, "learners should be aware of" — historical
   development from early transistors to modern microprocessors
   (`wjec-unit1.md` L318–325, "Early Transistors" / "Integrated Circuits").
-- Game content / room ID: `room-switch-floor`, `item-switch-gauge`,
-  `quiz-switchyard`, `topic-foreman-switches`.
-- Code location: `src/content/authored/rooms.ts` (`room-switch-floor`);
-  `src/content/authored/quizzes.ts` (`quiz-switchyard`).
+- Game content / room ID: `room-switch-gallery`, `quiz-relay-prologue`,
+  `topic-engineer-switch-lesson`.
+- Code location: `src/content/authored/rooms.ts` (`room-switch-gallery`);
+  `src/content/authored/quizzes.ts` (`quiz-relay-prologue`).
 - Status: covered
-- Evidence / notes: Awareness depth only — a transistor is a tiny switch, early
-  transistors replaced vacuum tubes, and transistors are packed onto chips
-  (teaching in the accepted `rooms.md` room description and `topic-foreman-switches`;
-  retrieval in `quiz-switchyard`, `q-dr-01`–`q-dr-03`). No transistor physics,
-  thresholds or truth tables. `maxScore 0` so it is not double-scored against the
-  parked `hardware-ethics-and-history` topic. Prologue quiz scores 0 with no life
-  loss (user-approved).
+- Evidence / notes: Teaching at awareness depth in the gallery and on the hall
+  housing. Retrieval in `quiz-relay-prologue` (`q-relay-pro-1` and
+  `q-relay-pro-2`), unscored with no life loss. No transistor physics, thresholds
+  or truth tables. `maxScore 0` so it is not double scored against the parked
+  `hardware-ethics-and-history` topic.
 
 ## Topic: data-types
 
 - Spec reference: 1.2.1 — appropriate use and characteristics of Boolean,
   character, integer, real and string (`wjec-unit1.md` L525–532; table L584–590).
-- Game content / room ID: `room-binary-hall` type bins,
-  `puzzle-sort-the-data-types`, `quiz-data-types`, `hint-data-types`.
-- Code location: `src/content/authored/rooms.ts` (`room-binary-hall`);
-  `src/content/authored/puzzles.ts` (`puzzle-sort-the-data-types`);
-  `src/content/authored/quizzes.ts` (`quiz-data-types`).
+- Game content / room ID: `room-relay-hall` type bins, `quiz-relay-types`,
+  `puzzle-bin-the-values`, `hint-bin-values`.
+- Code location: `src/content/authored/rooms.ts` (`room-relay-hall`);
+  `src/content/authored/quizzes.ts` (`quiz-relay-types`);
+  `src/content/authored/puzzles.ts` (`puzzle-bin-the-values`).
 - Status: covered
-- Evidence / notes: Teaching — five labelled bins using the spec's own examples plus
-  one unlabelled decimal sample matched to `real` (`rooms.md` fixtureNotes);
-  foreman's five-type beat with formal terms and glosses (`npcs.md`
-  `topic-foreman-lift`). Retrieval — `quiz-data-types` (`q-dr-04`–`q-dr-07`).
-  Application — `puzzle-sort-the-data-types` (PUT the decimal sample on the `real`
-  bin sets `types-sorted`). The sixth item is a sample bearing a decimal value,
-  never a sixth type or bin.
+- Evidence / notes: Teaching in the five bins with `item-type-legend` and the
+  bin warden's lesson. Retrieval in `quiz-relay-types` (`q-relay-typ-1` to
+  `q-relay-typ-4`). Application in `puzzle-bin-the-values` after the legend sort
+  sets `type-sorted` and the Boolean quest link sets `boolean-bit-linked`.
 
 ## Topic: number-conversion
 
 - Spec reference: 1.2.1 — convert between denary, binary and hexadecimal; binary
   addition; arithmetic shifts and their effect; overflow and underflow
   (`wjec-unit1.md` L534–539; worked examples L592–615; glossary shift/overflow).
-- Game content / room ID: `room-hex-deck`, `room-switch-floor`,
-  `item-switch-gauge`, `item-hex-nibble-card`, five puzzles, `quiz-number-systems`,
-  `quiz-switchyard`, `hint-number-systems`.
-- Code location: `src/content/authored/rooms.ts` (`room-hex-deck`);
-  `src/content/authored/puzzles.ts` (`puzzle-set-the-switches`, `puzzle-add-with-carries`,
-  `puzzle-shift-the-row`, `puzzle-read-nibbles`,
-  `puzzle-check-the-overflow-register`); `src/content/authored/quizzes.ts`
-  (`quiz-number-systems`).
+- Game content / room ID: `room-counting-deck`, `quiz-relay-conversion`,
+  `puzzle-tally-the-carries`, `hint-tally-carries`.
+- Code location: `src/content/authored/rooms.ts` (`room-counting-deck`);
+  `src/content/authored/quizzes.ts` (`quiz-relay-conversion`);
+  `src/content/authored/puzzles.ts` (`puzzle-tally-the-carries`).
 - Status: covered
-- Evidence / notes: Teaching — carry rule "1 + 1 = 0, carry 1", shift gutter
-  (qualitative effect only), gauge tab "denary 37 — what binary pattern?"
-  (`rooms.md`); clerk topics (`npcs.md`). Retrieval — `quiz-number-systems`
-  (`q-dr-08`–`q-dr-11`), including 37 → `100101` and `10100101` → `A5`.
-  Application — `puzzle-set-the-switches` (convert 37 to `100101`),
-  `puzzle-add-with-carries`, `puzzle-shift-the-row`, `puzzle-read-nibbles`,
-  `puzzle-check-the-overflow-register`. No worked shift or overflow number is
-  asserted anywhere (spec-check flag). Base 2 used in the prose chain only.
+- Evidence / notes: Teaching at the carry lamp and tally rod with the surveyor's
+  conversion lesson. Retrieval in `quiz-relay-conversion` (`q-relay-con-1` to
+  `q-relay-con-4`). Application in `puzzle-tally-the-carries` after
+  `counting-done` and `integer-binary-linked`. Shift, overflow and underflow
+  stay qualitative, with underflow glossed from the glossary and no invented
+  numeric result.
 
 ## Topic: character-representation
 
 - Spec reference: 1.2.1 — digital storage of characters; standardised character
   sets including Unicode and ASCII (`wjec-unit1.md` L541–546).
-- Game content / room ID: `room-character-tiles`, `item-ascii-stamp`,
-  `puzzle-match-characters`, `puzzle-make-room-for-the-welsh-letter`,
-  `quiz-character-representation`, `hint-representation`.
-- Code location: `src/content/authored/rooms.ts` (`room-character-tiles`);
-  `src/content/authored/puzzles.ts` (`puzzle-match-characters`,
-  `puzzle-make-room-for-the-welsh-letter`); `src/content/authored/quizzes.ts`
-  (`quiz-character-representation`).
+- Game content / room ID: `room-mark-racks`, `quiz-relay-characters`,
+  `puzzle-verify-the-glyphs`, `puzzle-file-the-marks`.
+- Code location: `src/content/authored/rooms.ts` (`room-mark-racks`);
+  `src/content/authored/quizzes.ts` (`quiz-relay-characters`);
+  `src/content/authored/puzzles.ts` (`puzzle-verify-the-glyphs`,
+  `puzzle-file-the-marks`).
 - Status: covered
-- Evidence / notes: Teaching — character case with single-mark tiles, ASCII stamp
-  case lid, spare `ŵ` tile labelled only "a different character" (`rooms.md`);
-  typesetter topics (`npcs.md`). Retrieval — `quiz-character-representation`
-  (`q-dr-12`–`q-dr-15`), character-vs-string and standardised-set items.
-  Application — `puzzle-match-characters` (sets `characters-matched`) and
-  `puzzle-make-room-for-the-welsh-letter` (sets `unicode-tile-cut`). No claim about
-  which characters ASCII or Unicode covers is asserted; `ŵ` is a subtle Welsh
-  reference, never a lesson or punchline (spec-check flag).
+- Evidence / notes: Teaching at the glyph tile with the registrar.
+  Retrieval in `quiz-relay-characters` (`q-relay-cha-1` to `q-relay-cha-4`),
+  including the character data type question backed by L587. Application in
+  `puzzle-verify-the-glyphs` and the `puzzle-file-the-marks` sign off writing
+  `marks-done`. No set membership and no `ŵ` key is fixed.
 
 ## Topic: graphics-representation
 
 - Spec reference: 1.2.1 — digital storage of graphics; effect of resolution, bit
   depth and colour depth on quality; storage calculations (`wjec-unit1.md`
   L548–552; worked image example L637–657; bits per channel L640–643).
-- Game content / room ID: `room-picture-mosaic`, `item-pixel-lens`,
-  `puzzle-build-mosaic`, `puzzle-weigh-the-pixels`, `puzzle-scale-the-badge`,
-  `quiz-graphics-representation`, `hint-representation`.
-- Code location: `src/content/authored/rooms.ts` (`room-picture-mosaic`);
-  `src/content/authored/puzzles.ts` (`puzzle-build-mosaic`, `puzzle-weigh-the-pixels`,
-  `puzzle-scale-the-badge`); `src/content/authored/quizzes.ts` (`quiz-graphics-representation`).
+- Game content / room ID: `room-mark-racks`, `quiz-relay-graphics`,
+  `puzzle-frame-the-mosaic`.
+- Code location: `src/content/authored/rooms.ts` (`room-mark-racks`);
+  `src/content/authored/quizzes.ts` (`quiz-relay-graphics`);
+  `src/content/authored/puzzles.ts` (`puzzle-frame-the-mosaic`).
 - Status: covered
-- Evidence / notes: Teaching — pixel mosaic, vector-versus-raster drafting corner,
-  ruler and bit-depth/colour-depth label in bits per channel (`rooms.md`); critic
-  topics (`npcs.md`). Retrieval — `quiz-graphics-representation`
-  (`q-dr-16`–`q-dr-19`). Application — `puzzle-build-mosaic`,
-  `puzzle-weigh-the-pixels`, `puzzle-scale-the-badge`. Bits-per-channel convention
-  stated explicitly; no older bits-per-pixel material (spec-check flag).
+- Evidence / notes: Teaching at the mosaic frame with the framer, including a
+  plain gloss of red, green and blue channels and colour depth in bits per
+  channel. Retrieval in `quiz-relay-graphics` (`q-relay-gra-1` to
+  `q-relay-gra-4`). Application in `puzzle-frame-the-mosaic` after
+  `mosaic-framed` and `pixel-colour-binary`. No bits per pixel figure appears.
 
 ## Topic: sound-representation
 
 - Spec reference: 1.2.1 — digital storage of sound; sampling-rate effect on
   quality; storage calculations (`wjec-unit1.md` L554–558; sample definition and
   bit-rate rule L657–670; worked stereo example L670–672).
-- Game content / room ID: `room-sound-choir`, `item-sample-fork`,
-  `puzzle-tune-sampling`, `puzzle-count-the-bit-rate`,
-  `quiz-sound-representation`, `hint-representation`.
-- Code location: `src/content/authored/rooms.ts` (`room-sound-choir`);
-  `src/content/authored/puzzles.ts` (`puzzle-tune-sampling`, `puzzle-count-the-bit-rate`);
-  `src/content/authored/quizzes.ts` (`quiz-sound-representation`).
+- Game content / room ID: `room-signal-vault`, `quiz-relay-sound`,
+  `puzzle-sample-the-wave`, `puzzle-sign-the-signals`.
+- Code location: `src/content/authored/rooms.ts` (`room-signal-vault`);
+  `src/content/authored/quizzes.ts` (`quiz-relay-sound`);
+  `src/content/authored/puzzles.ts` (`puzzle-sample-the-wave`,
+  `puzzle-sign-the-signals`).
 - Status: covered
-- Evidence / notes: Teaching — bit-rate desk with samples-per-second and
-  bits-per-sample dials plus a blank dial, and the sample definition card
-  (`rooms.md`); choirmaster topics (`npcs.md`). Retrieval —
-  `quiz-sound-representation` (`q-dr-20`–`q-dr-23`). Application —
-  `puzzle-tune-sampling` and `puzzle-count-the-bit-rate` (bit rate = sample rate ×
-  bit depth). Spec sound terms only; no Nyquist, aliasing or codec internals.
+- Evidence / notes: Teaching at the sound bench with the sampler, covering the
+  sample definition, sample rate and bit depth. Retrieval in `quiz-relay-sound`
+  (`q-relay-sou-1` to `q-relay-sou-4`). Application in
+  `puzzle-sample-the-wave` and the `puzzle-sign-the-signals` sign off writing
+  `signals-done`. No Nyquist, aliasing or codec internals appear.
 
 ## Topic: data-storage-units
 
 - Spec reference: 1.2.1 — relationship between base-2 prefixes bit, nibble, byte,
   KB, MB, GB, TB, PB; data capacity calculations (`wjec-unit1.md` L560–571;
   1 KB = 1,024 bytes at L566).
-- Game content / room ID: `room-storage-stacks`, `item-hex-nibble-card`,
-  `puzzle-stack-the-bytes`, `puzzle-label-the-capacity`, `quiz-storage-units`,
-  `hint-storage-capacity`.
-- Code location: `src/content/authored/rooms.ts` (`room-storage-stacks`);
-  `src/content/authored/puzzles.ts` (`puzzle-stack-the-bytes`, `puzzle-label-the-capacity`);
-  `src/content/authored/quizzes.ts` (`quiz-storage-units`).
+- Game content / room ID: `room-signal-vault`, `quiz-relay-capacity`,
+  `puzzle-climb-the-ladder`.
+- Code location: `src/content/authored/rooms.ts` (`room-signal-vault`);
+  `src/content/authored/quizzes.ts` (`quiz-relay-capacity`);
+  `src/content/authored/puzzles.ts` (`puzzle-climb-the-ladder`).
 - Status: covered
-- Evidence / notes: Teaching — eight-rung unit ladder marked ×1024 from byte
-  upward and a brass plate stating 1 KB = 1,024 bytes (`rooms.md`); keeper topics
-  (`npcs.md`). Retrieval — `quiz-storage-units` (`q-dr-24`–`q-dr-27`).
-  Application — `puzzle-stack-the-bytes` and `puzzle-label-the-capacity`. Base-2
-  prose chain only; the inconsistent "Equivalent" column is not used (spec-check
-  flag).
+- Evidence / notes: Teaching at the capacity ladder with the auditor, using the
+  base 2 prose chain with 1 KB as 1,024 bytes. Retrieval in
+  `quiz-relay-capacity` (`q-relay-cap-1` to `q-relay-cap-4`). Application in
+  `puzzle-climb-the-ladder`. The 1024 multiplier is stated from the byte upward
+  only, with no 1000 based figure.
 
 ## Topic: data-compression
 
 - Spec reference: 1.2.1 — principles of data compression, lossy and lossless;
   compression ratios and file-size reduction (`wjec-unit1.md` L573–578; worked
   ratios L696–700; lossless definition L694).
-- Game content / room ID: `room-compression-press`, `item-compression-die`,
-  `puzzle-pack-the-archive`, `puzzle-choose-the-compression`,
-  `quiz-data-compression`, `hint-compression-ratio`.
-- Code location: `src/content/authored/rooms.ts` (`room-compression-press`);
-  `src/content/authored/puzzles.ts` (`puzzle-pack-the-archive`,
-  `puzzle-choose-the-compression`); `src/content/authored/quizzes.ts`
-  (`quiz-data-compression`).
+- Game content / room ID: `room-archive-loft`, `quiz-relay-compression`,
+  `puzzle-bale-the-archive`.
+- Code location: `src/content/authored/rooms.ts` (`room-archive-loft`);
+  `src/content/authored/quizzes.ts` (`quiz-relay-compression`);
+  `src/content/authored/puzzles.ts` (`puzzle-bale-the-archive`).
 - Status: covered
-- Evidence / notes: Teaching — two sample trays, lossless/lossy lever and glass
-  ratio window (`rooms.md`); press operator topics (`npcs.md`). Retrieval —
-  `quiz-data-compression` (`q-dr-28`–`q-dr-32`), ratio 10:2 and 2,000 KB → 400 KB.
-  Application — `puzzle-pack-the-archive` and `puzzle-choose-the-compression`.
-  Spec compression examples only; no codec internals.
+- Evidence / notes: Teaching at the bale press with the packer, separating
+  lossless from lossy and stating the ratio as original size divided by
+  compressed size. Retrieval in `quiz-relay-compression` (`q-relay-com-1` to
+  `q-relay-com-5`). Application in `puzzle-bale-the-archive`. No codec internals.
 
 ## Topic: tutorial-mechanics
 
@@ -220,8 +198,8 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
 
 - Spec reference: game-wide framing for the AI's "mastery of the whole of Unit 1"
   criterion; no direct 1.2.1 assessment in this zone.
-- Game content / room ID: `room-entry-interface`, `npc-the-ai`, `topic-ai-verdict`.
-- Code location: `src/content/authored/rooms.ts` (`room-entry-interface`);
+- Game content / room ID: `room-arrival`, `npc-the-ai`, `topic-ai-verdict`.
+- Code location: `src/content/authored/rooms.ts` (`room-arrival`);
   `src/content/authored/actors.ts` (`npc-the-ai`).
 - Status: in progress
 - Evidence / notes: Framing topic only in this zone — the AI's verdict and the Unit 2
@@ -304,19 +282,17 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
 | Room ID                         | Purpose                                                                                                                         | Exits                                                                                                                                                                                                                                                                                                                    | Spec topics                                                           |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
 | `room-arrival`                  | World boot start: classroom scan, AI meeting and three in-character AI topics                                                   | east: `room-network-hub`                                                                                                                                                                                                                                                                                                 | ai-ethics-and-implications (framing)                                  |
-| `room-network-hub`              | Zone-choice hub; south ward route open, east/north teaching ports dark until calibration                                        | west: `room-arrival`, east: `room-switch-floor` (`tutorial-complete`), in: `room-entry-interface`, north: `room-1-4-concourse` (`tutorial-complete`), south: `room-assistance-intake`                                                                                                                                    | none (navigation-only)                                                |
-| `room-assistance-intake`        | Ward command tour: looking, examining, carrying and Nia's observation recovery                                                  | north: `room-network-hub`, east: `room-assistance-demonstration`                                                                                                                                                                                                                                                         | tutorial-mechanics (non-assessed practice)                            |
-| `room-assistance-demonstration` | Ward object/door practice and Mateo/Kofi recoveries                                                                             | west: `room-assistance-intake`, north: `room-assistance-records`                                                                                                                                                                                                                                                         | tutorial-mechanics (non-assessed practice)                            |
-| `room-assistance-records`       | Ward conversation, quiz, hint, records and final calibration practice                                                           | south: `room-assistance-demonstration`, west: `room-network-hub`                                                                                                                                                                                                                                                         | tutorial-mechanics (non-assessed practice)                            |
-| `room-entry-interface`          | Older interface; AI's verdict strip and ward-calibration plaque                                                                 | east: `room-switch-floor` (`tutorial-complete`), out: `room-network-hub`                                                                                                                                                                                                                                                 | ai-ethics-and-implications (framing)                                  |
-| `room-switch-floor`             | Prologue: transistor as a tiny switch                                                                                           | west: `room-network-hub`, up: `room-binary-hall`                                                                                                                                                                                                                                                                         | switch-to-bit                                                         |
-| `room-binary-hall`              | Switchyard hub and `startRoomId` of `area-1-2-1-data-representation`; type bins and route diagram                               | down: `room-switch-floor`, west: `room-network-hub`, north: `room-hex-deck` (switches-set), east: `room-character-tiles` (hex-read), south: `room-picture-mosaic` (characters-matched), up: `room-sound-choir` (picture-built), in: `room-storage-stacks` (sound-sampled), out: `room-compression-press` (stacks-sorted) | data-types, number-conversion                                         |
-| `room-hex-deck`                 | Hexadecimal nibbles; denary ↔ binary ↔ hex                                                                                      | south: `room-binary-hall`                                                                                                                                                                                                                                                                                                | number-conversion                                                     |
-| `room-character-tiles`          | ASCII, Unicode, characters and strings                                                                                          | west: `room-binary-hall`                                                                                                                                                                                                                                                                                                 | character-representation                                              |
-| `room-picture-mosaic`           | Vector/raster, resolution, bit and colour depth                                                                                 | north: `room-binary-hall`                                                                                                                                                                                                                                                                                                | graphics-representation                                               |
-| `room-sound-choir`              | Sampling rate, bit depth, channels                                                                                              | down: `room-binary-hall`                                                                                                                                                                                                                                                                                                 | sound-representation                                                  |
-| `room-storage-stacks`           | Base-2 units and capacity                                                                                                       | out: `room-binary-hall`                                                                                                                                                                                                                                                                                                  | data-storage-units                                                    |
-| `room-compression-press`        | Lossy, lossless, compression ratios                                                                                             | in: `room-binary-hall`                                                                                                                                                                                                                                                                                                   | data-compression                                                      |
+| `room-network-hub`              | Zone-choice hub; south ward route open, east Relay Tower and north teaching ports dark until calibration | west: `room-arrival`, east: `room-relay-dock` (`tutorial-complete`), north: `room-1-4-concourse` (`tutorial-complete`), south: `room-assistance-intake` | none (navigation-only) |
+| `room-assistance-intake`        | Ward command tour: looking, examining, carrying and Nia's observation recovery                                                  | north: `room-network-hub`, east: `room-assistance-demonstration`                                                                                                                                                                                                                                                         | tutorial-mechanics (non-assessed practice) |
+| `room-assistance-demonstration` | Ward object/door practice and Mateo/Kofi recoveries                                                                             | west: `room-assistance-intake`, north: `room-assistance-records`                                                                                                                                                                                                                                                         | tutorial-mechanics (non-assessed practice) |
+| `room-assistance-records`       | Ward conversation, quiz, hint, records and final calibration practice                                                           | south: `room-assistance-demonstration`, west: `room-network-hub`                                                                                                                                                                                                                                                         | tutorial-mechanics (non-assessed practice) |
+| `room-relay-dock`               | Relay Tower entry; heat warning and clock key before the gallery                                                               | west: `room-network-hub`, up: `room-switch-gallery`                                                                                                                                                                                                                                                                     | none (navigation-only) |
+| `room-switch-gallery`           | Prologue prologue rack; transistor as a tiny switch, master switch rehearsal                                                   | down: `room-relay-dock`, up: `room-relay-hall` (`master-set`)                                                                                                                                                                                                                                                             | switch-to-bit |
+| `room-relay-hall`               | Relay Tower `startRoomId`; five type bins, housing, route diagram, duck handover and four arches                               | down: `room-switch-gallery`, north: `room-counting-deck`, east: `room-mark-racks` (`counting-done`), south: `room-signal-vault` (`marks-done`), in: `room-archive-loft` (`signals-done`)                                                                                                                              | data-types |
+| `room-counting-deck`            | Conversion, binary addition, shifts, overflow and underflow                                                                    | south: `room-relay-hall`                                                                                                                                                                                                                                                                                                  | number-conversion |
+| `room-mark-racks`               | Characters and images at a type rack and mosaic frame, with the vault's capacity rule                                          | west: `room-relay-hall`                                                                                                                                                                                                                                                                                                   | character-representation, graphics-representation |
+| `room-signal-vault`             | Sound bench and capacity ladder on one storey with two separated beats                                                         | north: `room-relay-hall`                                                                                                                                                                                                                                                                                                  | sound-representation, data-storage-units |
+| `room-archive-loft`             | Compression climax and gated return to the hub                                                                                 | out: `room-relay-hall`, west: `room-network-hub` (`archive-packed`)                                                                                                                                                                                                                                                       | data-compression |
 | `room-1-4-concourse`            | Zone A threshold: cold concourse under THE PATTERN MILL sign (Y Felin painted beneath)                                          | south: `room-network-hub`, east: `room-pattern-bureau`                                                                                                                                                                                                                                                                   | none (navigation-only)                                                |
 | `room-pattern-bureau`           | The Pattern Mill's start: the Loomwright, five flowchart symbols stencilled in the wood, the Demonstration Book                 | west: `room-1-4-concourse`, east: `room-warp-walk`                                                                                                                                                                                                                                                                       | algorithms-and-pseudocode, programming-constructs (input/output beat) |
 | `room-warp-walk`                | Junction corridor: the Mill Board (global-variable beat), all mill doors visible, the rail door under four glass section lights | west: `room-pattern-bureau`, north: `room-threading-order`, south: `room-weft-counter`, in: `room-colour-court`, out: `room-bobbin-window`, down: `room-endless-selvedge`, east: `room-finished-rail` (gated — the five flags)                                                                                           | programming-constructs (Mill Board, L1304–1306)                       |
@@ -331,7 +307,7 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
 
 - **First zone PASS (2026-11-24).** The V4 whole-set `content-critic` pass over all
   six cards and `docs/content/walkthrough.md` (V4, N2, N6, N7, D3) returned no
-  blocker or major after four passes. The ordered path from `room-binary-hall` to
+  blocker or major after four passes. The ordered path from `room-relay-hall` to
   `game-won` is complete, every gate is satisfiable, all eight `covered` topics have
   teaching, retrieval and application sources, and no soft-lock remains. Entry-hazard
   counterplay is reachable (`once: true` on the three room-entry hazards). A
@@ -381,7 +357,7 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
   it contributes nothing to this zone's win set. `network-hardware` (1.3.1) is a
   separate, unscoped zone. As new topics are created in this map, new zones and the
   routes between them must be created in the bible, their topic files, cards and the
-  V4 walkthrough; The Switchyard and the opening areas are authored, and The
+  V4 walkthrough; The Relay Tower and the opening areas are authored, and The
   Pattern Mill's accepted cards are generated. See
   `docs/content/content-bible.md` §4.1 and §5.
 - Code locations under `src/content/authored/` are generated from the accepted

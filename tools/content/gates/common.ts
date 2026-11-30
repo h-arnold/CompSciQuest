@@ -259,3 +259,43 @@ export function allEffects(
   for (const card of cards.cards) walk(card.data);
   return found;
 }
+
+// Authoring meaning checks for the generic `targetedUses` field. The schema
+// keeps each effect kind verbatim, so an out-of-union kind can be named here.
+// A row's target is a reference to an item declared in the same card set.
+export function targetedUseFindings(cards: ParsedCardSet): readonly Finding[] {
+  const items = collection(cards, 'items');
+  const itemIds = idsOf(items);
+  const found: Finding[] = [];
+  for (const item of items) {
+    const rows = asObjectArray(item.data['targetedUses']);
+    for (const row of rows) {
+      const targetId = asText(row['targetId']);
+      if (targetId.length > 0 && !itemIds.has(targetId)) {
+        found.push(
+          finding(
+            item.path,
+            item.entry,
+            `targetedUses target '${targetId}' names no item in the card set`,
+            'content-ids',
+          ),
+        );
+      }
+      const effects = asObjectArray(row['effects']);
+      for (const effect of effects) {
+        const kind = asText(effect['kind']);
+        if (!EFFECT_KINDS.has(kind)) {
+          found.push(
+            finding(
+              item.path,
+              item.entry,
+              `unknown effect kind '${kind}' in targetedUses`,
+              'content-ids',
+            ),
+          );
+        }
+      }
+    }
+  }
+  return found;
+}

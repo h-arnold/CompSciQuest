@@ -6,198 +6,185 @@ topicIds: [switch-to-bit, data-types, number-conversion, character-representatio
 authoring:
   conventions:
     - >-
-      Every ID and alias below comes from the brief and the approved cards (D2); no ID or
-      alias is invented. Spec topic IDs in the frontmatter match the
-      accepted rooms card.
+      Every actor ID, quiz ID, item ID, fixture ID and spec topic ID comes from the approved topic file sections 2, 4, 6 and 7 (D2). No retired Switchyard actor, alias, state or conversation topic ID is reused. Conversation topic IDs are authored here and listed as proposed for editor approval in the return.
     - >-
-      Editor adjudication (T2): `npc-knows.topicId` and `learn-topic.topicId` use approved
-      **spec** topic IDs, as the bible §7 index and the `content-ids` gate require. Where
-      several beats share one spec topic, only the first gates on `npc-knows`; later beats
-      gate on a relevant puzzle flag (the AltTopic pattern), and flavour topics with no
-      spec topic in this area are always active with no `learn-topic`. No beat disappears
-      after the first.
+      The short alias warden is already owned by an actor in docs/content/1-4-programming-constructs/npcs.yaml and stays unavailable here. The alias registrar was also owned there, but the editor has now approved registrar for npc-character-registrar under D2, and a parallel brief renames the Loomwright's conflicting alias to bureau registrar, so there is no collision. To keep the globally unique alias rule (D2, content-ids), the ratified forms of npc-character-registrar are character registrar and registrar, while the warden resident here uses its longer pinned alias only. Restoring the warden short form needs editor arbitration and is flagged in the return.
     - >-
-      A `*-default` topic is the actor's free-text fallback. It has `objectIds: []` so it
-      matches no object directly; `TopicResolver` selects it for unmatched input
-      (npcs.md §3). `isActive: { kind: all, of: [] }` means always active. **Flagged
-      assumption:** the registry defines no `topic-foreman-default`; the foreman's
-      always-active `topic-foreman-predecessor` serves as his catch-all rather than
-      inventing an ID.
+      T5 proof: each teaching resident owns exactly one live non default askTell target, the teaching topic with the spec topic as its object ID. Quest invitations, clue topics, the duck handover and the cartridge beat are special keyword topics outside the free text class. The catch alls are askTell topics with empty object IDs and are skipped by the overlap proof. Topics group by actor in the gate, so the two residents sharing a room never compete (npcs.md 10.1).
     - >-
-      Nodes are entered by an `enter-node` effect on a topic (a member of the shared
-      `Effect` union, npcs.md §5) and list already-registered `askTell` topics at node
-      priority. There is no turn timeout: conversation ends on `bye`, on leaving the room
-      or on starting a quiz (T3, npcs.md §4).
+      T2 scope: every resident topic carries in-room for that resident's room, and each resident catch all carries the same scope. The predecessor is the only game wide actor. Its catch all is global and advertises only globally reachable vocabulary, never the hall scoped duck topic and never a room scoped quiz.
     - >-
-      A `start-quiz` topic hands off to a quiz registered in the bible. The foreman hands
-      off both of his quizzes: `topic-foreman-switches` → `quiz-switchyard` and
-      `topic-foreman-lift` → `quiz-data-types`. **Flagged assumption:** `quiz-ended`
-      returns each actor to its declared `initialStateId` as npcs.md §6 requires; no quiz
-      in this card sets another state. If the quiz card sets one in `onPass`/`onFail`, that
-      state wins.
+      No conversation topic sets a flag. Puzzle and quest flags are written only by the item targetedUses producers in the rooms card. This card authors no set-flag, no learn-topic ladder and no npc-knows AltTopic, because each resident owns one teaching beat whose quiz stays retryable until it passes (P5).
     - >-
-      Teaching lines give method or structure only, never a worked answer or a quiz key
-      (N3, P2). No score is authored here, no HTML is used, and all prose is British
-      English in the single deadpan register.
+      Each start-quiz topic records its expected post-quiz state in authoring.note. The prologue is unscored, costs no life and returns to room-switch-gallery. Every other quiz scores 1 and returns to room-relay-hall with progress intact. The quizzes card must be rewritten to declare the eight ratified quiz IDs before generation.
     - >-
-      T2 lesson ladders use two kinds of evidence. The first beat gates on
-      `not npc-knows`; a middle beat sets the `*-heard` flag it records, and the next
-      beat requires it: `topic-clerk-carries` and `topic-clerk-shifts-known` set
-      `clerk-carry-heard`, `topic-critic-depth` sets `critic-depth-heard`,
-      `topic-conductor-depth` sets `conductor-depth-heard`, and
-      `topic-predecessor-comic-sans` sets `predecessor-cartridge-heard`. A quiz
-      handoff gates on `not quiz-passed <its quiz>`, so it stays askable, and
-      re-issues the quiz, until that test is passed (P5), and retires on the pass;
-      the foreman's second beat requires `quiz-passed quiz-switchyard` and
-      `topic-setter-string` requires `quiz-passed quiz-character-representation`. No
-      ID, alias or declaration-order tie-break is used.
+      T6 prompts advertise ordinary player wording that reaches an active topic in the same room, not an internal ID. Every non default topic has a prompt. The byte identical strings from topic file section 6 appear verbatim in the clue responses, in authoring.clues and in the relevant dialoguePlan intents.
+    - >-
+      Fairness checks: each gate has two discoverable surfaces, the fixture text owned by the rooms card and the byte identical NPC line here. Clue topics point at surfaces without quoting a quiz answer. Teaching gives method and terms with glosses, never worked results, so quiz combat stays readable and failure informs the next attempt. All teaching is in second person present tense in the single deadpan register, with one sensory or character beat before the payload. No barbs land on the reader or on Welsh language and culture.
 
 actors:
+  - id: npc-relay-engineer
+    aliases: [engineer, relay engineer, switch engineer]
+    initialStateId: actorstate-ready
+    authoring:
+      role: >-
+        The gallery mechanic who runs the rehearsal and the tick. Without them master-set never lands and the tower cannot advance. They answer to no one and say so.
+      motivation: >-
+        They want the lever thrown so the log closes, and would trade a rare compliment for one clean tick. They believe a switch you will not touch is a switch you do not understand.
+      relationship: >-
+        With npc-predecessor, whose duck hiding annoys them. The predecessor wants a hiding place behind the lever, the engineer wants it clear.
+      voice: >-
+        Brash, rude and wittily sarcastic, delivered straight, with a short barbed setup before a plain technical sentence. Contractions are common. Truths they never say: the tick is an audit, the rehearsal is scored, or a transistor has moving parts at switch scale.
+      voiceSamples:
+        toneMode: comic and whimsical, brash sarcastic
+        addressForm: second person present, the pupil as a fellow mechanic
+        sampleLine: 'Marvellous. Another one who thinks a switch is just a switch. Throw the lever once to rehearse. The tick counts even when nothing is scored.'
+        recurringPhrase: 'Marvellous.'
+
+  - id: npc-bin-warden
+    aliases: [bin warden, type warden]
+    initialStateId: actorstate-ready
+    authoring:
+      role: >-
+        The warm keeper of the five bins in the hall, who fusses over every sample. Without them the first gate has no standard. They answer to the pupils rather than the tape.
+      motivation: >-
+        They want every sample safe in the right box and would trade a biscuit for a correct answer. They believe a value needs a type the way a child needs a coat.
+      relationship: >-
+        With npc-carry-surveyor, whose ladder they mistrust. The warden wants typed samples, the surveyor wants integer confirmation, and they care while saying the opposite.
+      voice: >-
+        Warm, compassionate and firm, with small accurate Welsh endearments that are never a joke target. Sentences are short and motherly before the plain term. Truths they never say: an integer and a real are the same, a string is one letter, or the AI designed the bins.
+      voiceSamples:
+        toneMode: comic and whimsical, warm motherly
+        addressForm: second person present, the pupil as a child in need of a coat
+        sampleLine: 'Let us pop it in the right box. A switch is a Boolean, love. Right bin, right sample.'
+        recurringPhrase: 'Right bin, right sample.'
+
+  - id: npc-carry-surveyor
+    aliases: [surveyor, carry surveyor]
+    initialStateId: actorstate-ready
+    authoring:
+      role: >-
+        The overconfident surveyor at the carry lamp on the deck. Without them the counting gate stalls. They answer to the tally rod.
+      motivation: >-
+        They want to be proved right about the carry and would trade their swagger for a lamp that stops dripping. They believe a carry is obvious until it is not, and that muddling through is nearly understanding.
+      relationship: >-
+        With npc-bin-warden, who waits for a tidy result. The surveyor wants the integer crate confirmed, the warden wants the finished sum.
+      voice: >-
+        Breezy and over certain, occasionally caught out, with one confident sentence then the correction. Contractions are frequent. Truths they never say: a shift or overflow number, that guessing is a method, or that the lamp is an AI device.
+      voiceSamples:
+        toneMode: comic and whimsical, overconfident
+        addressForm: second person present, the pupil as a witness to an easy sum
+        sampleLine: 'Easy. It is just a carry. Clear the lamp first. It keeps dripping spare ones until you do.'
+        recurringPhrase: 'It is just a carry.'
+
+  - id: npc-character-registrar
+    aliases: [character registrar, registrar]
+    initialStateId: actorstate-ready
+    authoring:
+      role: >-
+        The registrar at the type rack side of the mark storey, who files every character tile. Without them no mark is coded and the storey cannot be signed.
+      motivation: >-
+        They want every mark numbered and every form neat, and would trade a faint compliment for a tile that passes. They believe order is kindness and untidiness is a flaw in the record.
+      relationship: >-
+        With npc-mosaic-framer, whom they charm and needle in one breath. The registrar wants verified tiles, the framer wants a frame that stops rejecting glyphs.
+      voice: >-
+        A sweet surface with one plain barbed clause underneath, never a qualification built in two parts, and at most one faint or backhanded compliment per response. Truths they never say: which characters each standard set covers, a fixed key for any Welsh character, or that the AI's form is authoritative.
+      voiceSamples:
+        toneMode: comic and whimsical, barbed under a sweet surface
+        addressForm: second person present, the pupil as a tidy or untidy record
+        sampleLine: 'Lovely. Another mark to file. Every mark gets a number.'
+        recurringPhrase: 'Lovely.'
+
+  - id: npc-mosaic-framer
+    aliases: [framer, mosaic framer]
+    initialStateId: actorstate-ready
+    authoring:
+      role: >-
+        The precious perfectionist at the frame side of the mark storey, who apologises to the frame and sets verified tiles. Without them the mark storey has no image result and marks-done cannot be filed.
+      motivation: >-
+        They want a flawless setting and both results filed, and would trade a plain note about vectors for a tile that does not chip. They believe an image deserves care in how it is stored.
+      relationship: >-
+        With npc-character-registrar, whose tiles they both need and criticise. The framer wants clean tiles, the registrar wants the frame to behave.
+      voice: >-
+        Fussy and apologetic to objects, precise about pixels and channels, always respectful to the pupil, with a plain gloss before the term. Truths they never say: colour depth means bits per pixel under this specification, raster scales without loss, or that an AI quality score is real.
+      voiceSamples:
+        toneMode: comic and whimsical, precious and exact
+        addressForm: second person present, the pupil as a careful guest
+        sampleLine: 'Forgive the frame. A vector outline scales. A raster grid holds its pixels.'
+        recurringPhrase: 'Forgive the frame.'
+
+  - id: npc-wave-sampler
+    aliases: [sampler, wave sampler]
+    initialStateId: actorstate-ready
+    authoring:
+      role: >-
+        The flat, unflappable sampler at the bench side of the signal vault, who takes a precise sample. Without them the sound result is missing and the vault cannot be signed. They answer to the bench.
+      motivation: >-
+        They want a clean sample and the rate named correctly, and would trade a rare full sentence for a wedge that stays seated. They believe a measurement is either right or it is noise.
+      relationship: >-
+        With npc-capacity-auditor. The sampler wants sealed shelves, the auditor wants a signed sample entry, and they communicate in clipped notes.
+      voice: >-
+        Deadpan, minimal and monotone, one short clause where others make a speech, with each spec term named once and glossed. Truths they never say: bit rate equals bit depth, a higher rate is free, or the wedge can be skipped.
+      voiceSamples:
+        toneMode: comic and whimsical, deadpan minimal
+        addressForm: second person present, the pupil as someone taking a reading
+        sampleLine: 'Noted. Seat the wedge before you take a sample. The rate is the point.'
+        recurringPhrase: 'Noted.'
+
+  - id: npc-capacity-auditor
+    aliases: [auditor, capacity auditor]
+    initialStateId: actorstate-ready
+    authoring:
+      role: >-
+        The smug, self satisfied auditor at the ladder side of the signal vault, who has checked every label and seals the shelves. Without them capacity is unsigned and the vault gate stays shut. They answer to the ladder.
+      motivation: >-
+        They want two signed columns and no missing labels, and would trade a rare admission of error for a sealed shelf. They believe being right is a form of diligence and diligence a form of loyalty.
+      relationship: >-
+        With npc-wave-sampler, whose entry they want to sign while the sampler wants the shelves sealed.
+      voice: >-
+        Confident, clipped and faintly gloating over a correct total, self assured rather than anxious. Truths they never say: a gigabyte is 1000 megabytes, the broken equivalent column is right, or bit rot comes from the AI.
+      voiceSamples:
+        toneMode: comic and whimsical, smug and clipped
+        addressForm: second person present, the pupil as a row awaiting a tick
+        sampleLine: 'I already checked. Seal the shelves with the rule. Bit rot only gets in where a label is missing.'
+        recurringPhrase: 'I already checked.'
+
+  - id: npc-archive-packer
+    aliases: [packer, bale packer]
+    initialStateId: actorstate-ready
+    authoring:
+      role: >-
+        The gloomy packer at the press in the loft, who expects every bale to fail and still ties it correctly. Without them the final gate to the hub stays shut. They answer to the press.
+      motivation: >-
+        They want a file that survives unpacking and would trade a rare hope for an accurate ratio. They believe smaller is only good if the thing is still usable.
+      relationship: >-
+        With npc-capacity-auditor below, whose units they need while the auditor expects them to round.
+      voice: >-
+        Gloomy and dry, with comic pessimism aimed at the situation and objects, never at the pupil's ability, and one accurate Welsh turn of phrase in passing. Truths they never say: lossy keeps everything, the ratio is compressed size over original size, or the press will choose a method.
+      voiceSamples:
+        toneMode: comic and whimsical, gloomy and dry
+        addressForm: second person present, the pupil as a fellow sufferer of the bale
+        sampleLine: 'It will never fit. Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.'
+        recurringPhrase: 'It will never fit.'
+
   - id: npc-predecessor
     aliases: [predecessor, former pupil, glitch]
     displayName: the predecessor
-    initialStateId: actorstate-predecessor-glitch
-    authoring:
-      role: >-
-        Ally and glitchy guide; a former pupil left half-written in the record. P-a, P-d.
-      voice: >-
-        Faltering, cheeky, duck-obsessed; short broken sentences with the odd word out of order.
-      motivation: >-
-        Get someone out so the machine's record finally reads "correct".
-      relationship: >-
-        Taught by the same teacher; resents the AI but understands it; warms to anyone who appreciates ducks.
-      verbalTic: >-
-        "Ducks, obviously."
-      topics: >-
-        topic-predecessor-comic-sans, topic-predecessor-geese, topic-predecessor-duck-as-bit, topic-predecessor-default.
-
-  - id: npc-the-foreman
-    aliases: [foreman, gaffer]
-    displayName: the foreman
-    initialStateId: actorstate-foreman-busy
-    authoring:
-      role: >-
-        In-world tutor on the Switchyard floor. P-b, P-c, P-d.
-      voice: >-
-        Brisk, practical, fond of machinery; opens with "Bore da" and gets straight to the job.
-      motivation: >-
-        Keep the floor running and have the pupil learn the switches before the paperwork is signed.
-      relationship: >-
-        Knows the predecessor: exasperated but protective; calls the AI's audits "paperwork". Opposes the AI's metric with working knowledge.
-      verbalTic: >-
-        "Bore da"
-      topics: >-
-        topic-foreman-switches, topic-foreman-lift, topic-foreman-predecessor, topic-foreman-show-gauge, topic-foreman-show-lens, topic-foreman-show-fork, topic-foreman-show-nibble.
-      note: >-
-        May appear in spoke rooms in `actorstate-foreman-helpful`; `topic-foreman-lift` sets that state once `quiz-switchyard` has passed and `switches-set` is set, and a retried lift beat re-enters it until `quiz-data-types` passes. The initial state stays `actorstate-foreman-busy`.
-
-  - id: npc-nibble-clerk
-    aliases: [nibble clerk, clerk, abacus]
-    displayName: the nibble clerk
     initialStateId: actorstate-ready
     authoring:
       role: >-
-        Ledger clerk of `room-hex-deck`; tutor for number representation. P-b, P-c.
-      voice: >-
-        Clipped, briskly superior, scandalised by untidy notation; asks for order rather than explaining at length.
+        The friendly trapped pupil and keeper of the teacher's ducks, rewritten here under bible section 4.2. In this area they hand over the Super(position) Duck in the hall and own the comic sans beat. Without them there is no ally and no witness to the hoard.
       motivation: >-
-        Express every value in the fewest accurate symbols and keep the ledger clean.
+        They want someone out and an ear for ducks, and would trade a hint for attention. They believe the AI can be understood and that duck collectors notice what machines miss.
       relationship: >-
-        Envies the foreman's tidy switches; calls the AI's verdict "a confident sum in the wrong base"; looks down on the player's scruffy notation, never at the player.
-      verbalTic: >-
-        "Columns of four, please."
-      topics: >-
-        topic-clerk-bases, topic-clerk-carries, topic-clerk-shifts, topic-clerk-bases-known, topic-clerk-shifts-known, topic-clerk-default.
-
-  - id: npc-typesetter
-    aliases: [typesetter, setter, compositor]
-    displayName: the typesetter
-    initialStateId: actorstate-ready
-    authoring:
-      role: >-
-        Keeper of the character case in `room-character-tiles`. P-b, P-c, P-e.
+        With the AI, which made and discarded them. The AI calls them a failed data point. The predecessor resents and understands it in equal measure, and the engineer remains an old ally.
       voice: >-
-        Precise, gently theatrical, courtly; treats marks as valued objects.
-      motivation: >-
-        No character is refused a tile; keep every mark in its place.
-      relationship: >-
-        Keeps the predecessor's spare `ŵ` tile; symbols-versus-quantities rival of the clerk, whose numbers-only ledger he finds impoverished.
-      verbalTic: >-
-        "Every mark has its place."
-      topics: >-
-        topic-setter-ascii, topic-setter-unicode, topic-setter-string, topic-setter-default.
-
-  - id: npc-mosaic-critic
-    aliases: [mosaic critic, critic, curator]
-    displayName: the critic
-    initialStateId: actorstate-ready
-    authoring:
-      role: >-
-        Gallery critic of `room-picture-mosaic`; tutor for graphics representation. P-b, P-c.
-      voice: >-
-        Lofty and clipped, snobbish about blur but never about the pupil; judges by evidence.
-      motivation: >-
-        Accurate storage counts; a picture should be priced by how it was stored.
-      relationship: >-
-        Bitter rival of the press operator; secretly admires vector scaling; distrusts the AI's unstated "quality score".
-      verbalTic: >-
-        "Show me the pixels."
-      topics: >-
-        topic-critic-vectors, topic-critic-depth, topic-critic-storage, topic-critic-default.
-
-  - id: npc-choirmaster
-    aliases: [choirmaster, conductor, maestro]
-    displayName: the choirmaster
-    initialStateId: actorstate-ready
-    authoring:
-      role: >-
-        Conductor of `room-sound-choir`; tutor for sound representation. P-b, P-c.
-      voice: >-
-        Brash, theatrical; inverted persona — rude surface, endlessly patient underneath. The bark never lands on the learner.
-      motivation: >-
-        Make the machine hear the recording as it was; a dropped sample is a betrayal.
-      relationship: >-
-        Antagonist of the press operator; respects the foreman's practicality; ignores the AI's notes.
-      verbalTic: >-
-        "Again, from the top."
-      topics: >-
-        topic-conductor-samples, topic-conductor-depth, topic-conductor-storage, topic-conductor-default.
-
-  - id: npc-stack-keeper
-    aliases: [stack keeper, stacker, custodian]
-    displayName: the stack keeper
-    initialStateId: actorstate-ready
-    authoring:
-      role: >-
-        Inventory keeper of `room-storage-stacks`; tutor for base-2 units. P-b, P-c.
-      voice: >-
-        Anxious, meticulous, faintly dusty; mutters while counting and apologises to the shelves.
-      motivation: >-
-        Keep every shelf sealed against bit rot and calculate every capacity exactly.
-      relationship: >-
-        Telegraphs `hazard-bit-rot` in dialogue; reports to the AI with a tedious accuracy it mistakes for compliance.
-      verbalTic: >-
-        "Count twice, stack once."
-      topics: >-
-        topic-keeper-units, topic-keeper-capacity, topic-keeper-default.
-
-  - id: npc-press-operator
-    aliases: [press operator, operator, compactor]
-    displayName: the press operator
-    initialStateId: actorstate-ready
-    authoring:
-      role: >-
-        Operator of `room-compression-press`; tutor for compression and the zone's climax. P-b, P-c, P-d.
-      voice: >-
-        Breezy, salesy, euphemistic; "streamlining" is never called deletion.
-      motivation: >-
-        Make every file smaller by a sound method; regards lossy compression as a kindness.
-      relationship: >-
-        Opposes the critic and the choirmaster; finds the AI's praise embarrassing; the foreman calls its reports "paperwork with a compressor".
-      verbalTic: >-
-        "Nobody will miss it."
-      topics: >-
-        topic-operator-lossy, topic-operator-ratio, topic-operator-default.
+        Faltering, cheeky and duck obsessed, with a few corrupted phrases, warm to duck people. Contractions are common and sentences break off. Truths they never say: qubit or superposition is assessable content, the duck carries a course fact, or the AI knows about the hoard.
+      voiceSamples:
+        toneMode: comic and whimsical, faltering duck obsession
+        addressForm: second person present, the pupil as a newly arrived duck person
+        sampleLine: 'Ah, there you are. I saved this one. It has never settled on a single pond. Duck, definitely duck.'
+        recurringPhrase: 'Duck, definitely duck.'
 
 actorStates:
   - id: actorstate-ready
@@ -207,74 +194,901 @@ actorStates:
       Here and available to talk, with nowhere else to be.
     authoring:
       note: >-
-        Root-registry generic default: the initial state for actors that declare it; `quiz-ended` returns each actor to its own declared `initialStateId`, not to this state. No `onEnter` effects.
-
-  - id: actorstate-predecessor-glitch
-    stateDesc: >-
-      Flickers as you watch. A word or two arrives out of order, like a page turned too fast.
-    specialDesc: >-
-      A torn outline of a pupil, half a step out of register, its edges shivering.
-
-  - id: actorstate-foreman-busy
-    stateDesc: >-
-      Oil on his cuffs, the gauge in his hand, the belt clicking under his eye.
-    specialDesc: >-
-      At the switches, checking the belt as if it might misbehave on purpose.
-
-  - id: actorstate-foreman-helpful
-    stateDesc: >-
-      Strolling a spoke floor with a wrench, happy to explain whatever the floor has thrown up.
-    specialDesc: >-
-      On a round of the upper floors. Calls out before you get a word out.
-    authoring:
-      note: >-
-        Approved "foreman's round" from the topic file §3.1. This state is entered when `topic-foreman-lift` fires; since that topic now gates on `not quiz-passed quiz-data-types`, a retried lift beat re-enters the state until the type test passes. `quiz-ended` then returns the actor to its declared `initialStateId`, `actorstate-foreman-busy` (npcs.md §6), because the state is presentational and no quiz effect restores it. It is a presentational state only: it changes this state's `stateDesc`/`specialDesc` and lets the foreman's teaching topics work unchanged, but it gates no flag, quiz, puzzle, topic or exit, so no V4 walkthrough requirement depends on it.
+        Root registry generic default, declared here for the whole card set. It authors no onEnter effects and no greeting. Every quiz returns its actor to its declared initial state on quiz-ended, and this card sets no different post-quiz state.
 
 conversationTopics:
-  - id: topic-predecessor-comic-sans
-    actorId: npc-predecessor
-    match: { kind: askTell, objectIds: [item-comic-sans-cartridge] }
-    isActive: { kind: not, of: { kind: flag-set, flag: predecessor-cartridge-heard } }
+  - id: topic-engineer-switch-lesson
+    actorId: npc-relay-engineer
+    match: { kind: askTell, objectIds: [switch-to-bit] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-switch-gallery }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-prologue } }
     responses:
       - >-
-        That cartridge. Warm still. I used it on everything. Every label, every poster. The AI called it a compliance infringement. I called it a Tuesday.
-    strategy: { kind: once }
+        The brass cap of the lever is warm under your palm. 'Marvellous. Another one who thinks a switch is just a switch. A transistor is a tiny switch. The early ones replaced vacuum tubes and today they arrive packed onto chips. That is as far as you need to go with it. Ask me for the free check when you are ready.'
+      - >-
+        The clockwork tick advances one step and stops. 'Marvellous. Still here, then. The check costs you nothing and it does not touch your score. Take it, or ask me about the lever and I shall say it again.'
+    strategy: { kind: sequence }
     effects:
-      - { kind: set-flag, flag: predecessor-cartridge-heard, value: true }
-    prompt: >-
-      (You could ask about the cartridge.)
+      - { kind: start-quiz, quizId: quiz-relay-prologue, actorId: npc-relay-engineer }
+    prompt: (You could ask the engineer how a switch becomes a bit.)
     authoring:
       note: >-
-        First beat on the cartridge, and the first free-text beat the predecessor offers; it records `predecessor-cartridge-heard` so the T2 ladder does not rest on declaration order or ID wording. `topic-predecessor-duck-as-bit` requires that flag, and `topic-predecessor-geese` is a `special` keyword topic outside the ask/tell class.
+        Teaching beat at awareness depth only under 1.1.1, with no transistor physics and no moving parts at switch scale. It hands off to quiz-relay-prologue, which is unscored, costs no life and returns the player to room-switch-gallery. Expected post-quiz state is actorstate-ready on quiz-ended. This card sets no different state. The not quiz-passed term keeps the handoff askable after a retry (P5).
+      dialoguePlan:
+        playerQuestion: How does a switch become a bit, and can I check it for free?
+        intent: >-
+          Teaching switch-to-bit gets the awareness idea across, and the quiz handoff offers the free unscored check and returns to room-switch-gallery.
+        takeaway: >-
+          A transistor works as a tiny switch between a one and a zero, and the rehearsal is a free check with no score at stake.
+        scopeCheck: >-
+          Active only in room-switch-gallery and only before quiz-relay-prologue is passed. Inactive in every other room and for the global predecessor.
+        promptPromise: (You could ask the engineer how a switch becomes a bit.)
+        repeatBehaviour: >-
+          Sequence. A repeat gives the second reply and then holds, and the free check can be taken again.
 
-  - id: topic-predecessor-geese
+  - id: topic-engineer-lever-clue
+    actorId: npc-relay-engineer
+    match:
+      kind: special
+      keywords: [lever, rehearse, rehearsal, tick]
+    isActive: { kind: in-room, roomId: room-switch-gallery }
+    responses:
+      - >-
+        He taps the brass cap with a fingernail. 'Throw the lever once to rehearse. The tick counts even when nothing is scored.' He nods at the stair. 'The housing downstairs says SET EVERY SWITCH, THEN TAKE THE UP STAIR.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the engineer about the lever.)
+    authoring:
+      clues:
+        - 'Throw the lever once to rehearse. The tick counts even when nothing is scored.'
+        - 'SET EVERY SWITCH, THEN TAKE THE UP STAIR.'
+      note: >-
+        The engineer's byte identical clue line for master-set, paired with the housing inscription owned by the rooms card. No flag is set here. The rehearsal flag comes from the fixture producer.
+      dialoguePlan:
+        playerQuestion: What does the lever want me to do?
+        intent: >-
+          The lever clue topic points at the rehearsal with the byte identical string Throw the lever once to rehearse. The tick counts even when nothing is scored.
+        takeaway: >-
+          Throw the lever once to rehearse, and the tick counts even though the rehearsal scores nothing.
+        scopeCheck: Active only in room-switch-gallery. Inactive in every other room.
+        promptPromise: (You could ask the engineer about the lever.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-engineer-default
+    actorId: npc-relay-engineer
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-switch-gallery }
+    responses:
+      - >-
+        He wipes a speck from the lever housing. 'Marvellous. The belt ticks whether you understand it or not. Ask me how a switch becomes a bit, or about the lever.'
+      - >-
+        He glances towards the stair. 'The predecessor hid something behind this lever and thinks I have not noticed. Ask me about the rehearsal and I shall be civil about it.'
+      - >-
+        He checks the log and closes it. 'One clean tick and the log closes. That is the whole job. Ask me about the switch.'
+    strategy: { kind: rotating }
+    effects: []
+    authoring:
+      note: >-
+        In-character free text catch all for the engineer, scoped to room-switch-gallery. Each reply offers a clue, a reaction or a next question (A6), and none lists lives, resets or progress costs.
+
+  - id: topic-warden-types-lesson
+    actorId: npc-bin-warden
+    match: { kind: askTell, objectIds: [data-types] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-relay-hall }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-types } }
+    responses:
+      - >-
+        She settles a sample against the first bin and pats the lid. 'Croeso, cariad. Let us pop it in the right box. A Boolean holds a switch state, a character holds one letter, an integer holds a whole number, a real holds a decimal, and a string holds a run of characters. Right bin, right sample.'
+      - >-
+        She checks the five lids in turn. 'A value needs a type the way a child needs a coat. Five kinds, five boxes. Tell me which box a sample belongs in and I shall agree, or ask me about the legend.'
+    strategy: { kind: sequence }
+    effects:
+      - { kind: start-quiz, quizId: quiz-relay-types, actorId: npc-bin-warden }
+    prompt: (You could ask the bin warden about data types.)
+    authoring:
+      note: >-
+        Formal spec terms with plain glosses under 1.2.1. It hands off to quiz-relay-types, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended. The not quiz-passed term keeps retries available (P5).
+      dialoguePlan:
+        playerQuestion: What are the five types and which one does a sample need?
+        intent: >-
+          Teaching data-types covers the five types and their use, and the quiz handoff returns to room-relay-hall with progress intact.
+        takeaway: >-
+          Boolean, character, integer, real and string each suit a different kind of value, and the hall quiz checks whether you can tell them apart.
+        scopeCheck: >-
+          Active only in room-relay-hall and only before quiz-relay-types is passed. Inactive in every other room.
+        promptPromise: (You could ask the bin warden about data types.)
+        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
+
+  - id: topic-warden-legend-clue
+    actorId: npc-bin-warden
+    match:
+      kind: special
+      keywords: [legend, bins, samples, sort]
+    isActive: { kind: in-room, roomId: room-relay-hall }
+    responses:
+      - >-
+        She smooths the legend flat on the bench. 'The legend names five kinds. Match each sample to its kind.' She taps the first two bins. 'A switch is a Boolean, a whole number is an integer. Right bin, right sample.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the bin warden about the legend.)
+    authoring:
+      clues:
+        - 'The legend names five kinds. Match each sample to its kind.'
+        - 'A switch is a Boolean, a whole number is an integer. Right bin, right sample.'
+      note: >-
+        The warden's byte identical clue line for type-sorted, paired with the type legend text owned by the rooms card. No flag is set here.
+      dialoguePlan:
+        playerQuestion: What does the legend say about sorting the samples?
+        intent: >-
+          The legend clue topic points at the byte identical string The legend names five kinds. Match each sample to its kind.
+        takeaway: >-
+          Match every sample to its named kind, with a switch as a Boolean and a whole number as an integer.
+        scopeCheck: Active only in room-relay-hall. Inactive in every other room.
+        promptPromise: (You could ask the bin warden about the legend.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-warden-quest-c1
+    actorId: npc-bin-warden
+    match:
+      kind: special
+      keywords: [boolean, tag, gallery]
+    isActive: { kind: in-room, roomId: room-relay-hall }
+    responses:
+      - >-
+        She takes a small tag from her apron. 'Before you sort here, take the boolean type tag down to the training bit switch in the gallery. A transistor switch becomes the Boolean bin once you have linked them. It is a short hop and it gives the bins a proper standard.'
+    strategy: { kind: once }
+    effects:
+      - { kind: grant-item, itemId: item-boolean-type-tag }
+    prompt: (You could ask the bin warden about tag.)
+    authoring:
+      note: >-
+        Quest C1. Destination room-switch-gallery is an ancestor of the hall. Concept link from topic file section 6: transistor switch to Boolean bin. No flag is written by this conversation. The handover now grants the tag to the player so the prose matches the inventory. The receiving puzzle's flag comes from the item targetedUses producer.
+      dialoguePlan:
+        playerQuestion: Why are you sending me back to the gallery with a tag?
+        intent: >-
+          Quest C1 sends the player to the gallery to link the switch to the Boolean bin.
+        takeaway: >-
+          The transistor switch seen in the gallery is the same idea as the Boolean bin in the hall, and the tag links them.
+        scopeCheck: Active only in room-relay-hall. Inactive in every other room.
+        promptPromise: (You could ask the bin warden about tag.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-warden-default
+    actorId: npc-bin-warden
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-relay-hall }
+    responses:
+      - >-
+        She folds a biscuit wrapper into a neat square. 'There are five bins and I keep them all. Ask me about the types, or about the legend.'
+      - >-
+        She glances towards the counting deck. 'He means well with his carries. I want my samples typed first. Ask me what goes in each bin.'
+      - >-
+        She gives the lids one last pat. 'The bins were made for samples, not by anyone upstairs. Ask me about the legend.'
+    strategy: { kind: rotating }
+    effects: []
+    authoring:
+      note: >-
+        In-character free text catch all, scoped to room-relay-hall. Every reply gives a reaction, a clue or a next question (A6) and none lists lives, resets or progress costs.
+
+  - id: topic-surveyor-conversion-lesson
+    actorId: npc-carry-surveyor
+    match: { kind: askTell, objectIds: [number-conversion] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-conversion } }
+    responses:
+      - >-
+        The carry lamp drips a spare one into the tray with a soft plink. 'Easy. Denary is the counting you know, binary writes it in ones and zeros, and hexadecimal groups those ones and zeros in fours. Addition carries a one into the next column. An arithmetic shift moves the whole pattern along. Overflow pushes a bit past the end. Underflow is when a number gets too small to show accurately. No figures from me, thank you.'
+      - >-
+        He rights the lamp with one hand. 'It is just a carry. Muddling through is nearly understanding, as I always say. Take the check and prove me right. If it stings, ask again.'
+    strategy: { kind: sequence }
+    effects:
+      - { kind: start-quiz, quizId: quiz-relay-conversion, actorId: npc-carry-surveyor }
+    prompt: (You could ask the surveyor about conversion and carries.)
+    authoring:
+      note: >-
+        Conversion, addition and the ideas of arithmetic shift, overflow and underflow with no invented result and no shift or overflow number. It hands off to quiz-relay-conversion, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
+      dialoguePlan:
+        playerQuestion: How do denary, binary and hex line up, and what does a carry do?
+        intent: >-
+          Teaching number-conversion covers conversion, addition, shift and overflow with no invented result, explains underflow as when a number gets too small to show accurately, and the quiz handoff returns to the level start.
+        takeaway: >-
+          The three counting systems describe the same values, and a carry, a shift and an overflow change where the bits end up. Underflow is when a number gets too small to show accurately.
+        scopeCheck: >-
+          Active only in room-counting-deck and only before quiz-relay-conversion is passed. Inactive in every other room.
+        promptPromise: (You could ask the surveyor about conversion and carries.)
+        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
+
+  - id: topic-surveyor-lamp-clue
+    actorId: npc-carry-surveyor
+    match:
+      kind: special
+      keywords: [lamp, carry, tally, drips]
+    isActive: { kind: in-room, roomId: room-counting-deck }
+    responses:
+      - >-
+        He lifts the tally rod and shows you three marks. 'Marks run in threes. A carried one joins the next column.' A spare one plinks into the tray. 'Clear the lamp first. It keeps dripping spare ones until you do.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the surveyor about the lamp.)
+    authoring:
+      clues:
+        - 'Marks run in threes. A carried one joins the next column.'
+        - 'Clear the lamp first. It keeps dripping spare ones until you do.'
+      note: >-
+        The surveyor's byte identical clue line for counting-done, paired with the tally rod text owned by the rooms card. No flag is set here. The lamp flag comes from the fixture producer.
+      dialoguePlan:
+        playerQuestion: What is wrong with the lamp and what do the marks say?
+        intent: >-
+          The lamp clue topic points at the byte identical string Clear the lamp first. It keeps dripping spare ones until you do.
+        takeaway: >-
+          Clear the lamp before you finish the sum, and read the marks in threes with the carry joining the next column.
+        scopeCheck: Active only in room-counting-deck. Inactive in every other room.
+        promptPromise: (You could ask the surveyor about the lamp.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-surveyor-quest-c2
+    actorId: npc-carry-surveyor
+    match:
+      kind: special
+      keywords: [integer, tag, hall]
+    isActive: { kind: in-room, roomId: room-counting-deck }
+    responses:
+      - >-
+        He tosses you a small tag. 'Take the integer type tag down to the type bins in the hall. Whole numbers become binary addition once you have linked them. I want the integer crate confirmed before I call this sum finished.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the surveyor about the integer tag.)
+    authoring:
+      note: >-
+        Quest C2. Destination room-relay-hall is an ancestor of the deck. Concept link from topic file section 6: integer types to binary addition. No flag is written by this conversation.
+      dialoguePlan:
+        playerQuestion: Why do you want me back at the bins with an integer tag?
+        intent: >-
+          Quest C2 sends the player to the hall to link integer types to binary addition.
+        takeaway: >-
+          The whole numbers sorted in the hall are the same values you add in binary on the deck.
+        scopeCheck: Active only in room-counting-deck. Inactive in every other room.
+        promptPromise: (You could ask the surveyor about the integer tag.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-surveyor-default
+    actorId: npc-carry-surveyor
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-counting-deck }
+    responses:
+      - >-
+        He checks the lamp again and nods as if it agreed. 'It is just a carry. Ask me about the lamp, or about the numbering.'
+      - >-
+        He taps the tally rod. 'The deck and I understand each other. The warden wants everything in boxes. Ask me about conversions.'
+      - >-
+        He straightens his collar. 'I have never been wrong in this room. Ask me about the count and I shall show you why.'
+    strategy: { kind: rotating }
+    effects: []
+    authoring:
+      note: >-
+        In-character free text catch all, scoped to room-counting-deck. Each reply changes stance or offers a next question (A6) with no mechanic list.
+
+  - id: topic-registrar-characters-lesson
+    actorId: npc-character-registrar
+    match: { kind: askTell, objectIds: [character-representation] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-characters } }
+    responses:
+      - >-
+        She files a tile into its slot with a neat click. 'Lovely. Another mark to file. Characters are stored as numbers, and a standardised character set is the agreement about which number stands for which mark. ASCII and Unicode are two such sets. One tile holds one character, and a run of tiles makes a string.'
+      - >-
+        She straightens the already straight row. 'Every mark gets a number. I do not care which set you choose, so long as you write it down. Take the check when you are ready.'
+    strategy: { kind: sequence }
+    effects:
+      - { kind: start-quiz, quizId: quiz-relay-characters, actorId: npc-character-registrar }
+    prompt: (You could ask the character registrar about character sets.)
+    authoring:
+      note: >-
+        Explains digital character storage and standardised sets without fixing which characters either set covers and without fixing any Welsh character's key. It hands off to quiz-relay-characters, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
+      dialoguePlan:
+        playerQuestion: How is one character stored, and what are ASCII and Unicode?
+        intent: >-
+          Teaching character-representation explains storage of characters and standardised sets without fixing membership, and the quiz handoff avoids the dropped key and returns to the level start.
+        takeaway: >-
+          A character is kept as a number under an agreed set, with ASCII and Unicode as two named sets, and a run of characters is a string.
+        scopeCheck: >-
+          Active only in room-mark-racks for the registrar and only before quiz-relay-characters is passed. Inactive elsewhere and for the framer.
+        promptPromise: (You could ask the character registrar about character sets.)
+        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
+
+  - id: topic-registrar-glyph-clue
+    actorId: npc-character-registrar
+    match:
+      kind: special
+      keywords: [tile, glyph, dust, verify]
+    isActive: { kind: in-room, roomId: room-mark-racks }
+    responses:
+      - >-
+        She holds a tile at the light. 'A glyph corner missing and grey dust.' She sets it down untouched. 'Verify a tile before you lift a tool. The dust gets into everything.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the character registrar about the glyph tile.)
+    authoring:
+      clues:
+        - 'A glyph corner missing and grey dust.'
+        - 'Verify a tile before you lift a tool. The dust gets into everything.'
+      note: >-
+        The registrar's byte identical clue line for glyphs-verified, paired with the tile text owned by the rooms card. No flag is set here.
+      dialoguePlan:
+        playerQuestion: What is wrong with the tile, and what should I do first?
+        intent: >-
+          The glyph tile clue topic points at the byte identical string Verify a tile before you lift a tool. The dust gets into everything.
+        takeaway: >-
+          Check the tile before using a tool, because a missing corner and grey dust mean the glyph is not sound.
+        scopeCheck: Active only in room-mark-racks for the registrar. Inactive elsewhere and for the framer.
+        promptPromise: (You could ask the character registrar about the glyph tile.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-registrar-quest-c3
+    actorId: npc-character-registrar
+    match:
+      kind: special
+      keywords: [slip, deck, codes]
+    isActive: { kind: in-room, roomId: room-mark-racks }
+    responses:
+      - >-
+        She slides a character code slip across the desk. 'Take this to the tally rod on the deck. Binary values become character codes when you link them there. I shall accept the tile once the numbers agree. Lovely.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the character registrar about the code slip.)
+    authoring:
+      note: >-
+        Quest C3. Destination room-counting-deck is an ancestor of the racks. Concept link from topic file section 6: binary values to character codes. No flag is written by this conversation.
+      dialoguePlan:
+        playerQuestion: Why is there a code slip for the deck on your desk?
+        intent: >-
+          Quest C3 sends the player to the deck to link binary values to character codes.
+        takeaway: >-
+          The binary patterns from the deck are the numbers that stand for stored characters on the racks.
+        scopeCheck: Active only in room-mark-racks for the registrar. Inactive elsewhere and for the framer.
+        promptPromise: (You could ask the character registrar about the code slip.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-registrar-default
+    actorId: npc-character-registrar
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-mark-racks }
+    responses:
+      - >-
+        She smooths a form that was already smooth. 'Lovely. Ask about the tiles or the sets. I keep the record tidy.'
+      - >-
+        She glances at the framer. 'He apologises to the frame. I file the marks. Between us the storey signs itself.'
+      - >-
+        She taps the form. 'An untidy entry is a flaw in the record. Ask me about a character and I shall number it.'
+    strategy: { kind: rotating }
+    effects: []
+    authoring:
+      note: >-
+        In-character free text catch all for the registrar, scoped to room-mark-racks. The sweet surface and the plain barb both stay in voice (A6).
+
+  - id: topic-framer-graphics-lesson
+    actorId: npc-mosaic-framer
+    match: { kind: askTell, objectIds: [graphics-representation] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-graphics } }
+    responses:
+      - >-
+        He breathes on the frame and polishes it with his sleeve. 'Forgive the frame. A vector outline scales. A raster grid holds its pixels. Resolution is the number of pixels across and down. Bit depth is the bits used for each pixel, and colour depth here is measured in bits per channel. The channels are red, green and blue. Their bits combine into the bits per pixel that the storage calculation uses. Multiply the pixels by the bits per pixel and divide by eight for bytes, then by 1024 for kilobytes.'
+      - >-
+        He lifts a chipped tile away from the frame. 'For a clean result the tile must be whole. Ask me about the frame when you are ready for the check.'
+    strategy: { kind: sequence }
+    effects:
+      - { kind: start-quiz, quizId: quiz-relay-graphics, actorId: npc-mosaic-framer }
+    prompt: (You could ask the framer about vector and raster images.)
+    authoring:
+      note: >-
+        Covers vector and raster, resolution, bit depth, colour depth in bits per channel and the storage calculation. No bits per pixel figure is given for colour depth and no raster scaling claim is made. It hands off to quiz-relay-graphics, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
+      dialoguePlan:
+        playerQuestion: How are vector and raster images stored and priced?
+        intent: >-
+          Teaching graphics-representation covers vector and raster, resolution, bit depth, colour depth in bits per channel and the storage calculation, and the quiz handoff returns to the level start.
+        takeaway: >-
+          Vectors scale as outlines while rasters hold pixels. Red, green and blue are the channels, their bits combine into the bits per pixel, and the storage cost follows the pixel count and that total.
+        scopeCheck: >-
+          Active only in room-mark-racks for the framer and only before quiz-relay-graphics is passed. Inactive elsewhere and for the registrar.
+        promptPromise: (You could ask the framer about vector and raster images.)
+        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
+
+  - id: topic-framer-frame-clue
+    actorId: npc-mosaic-framer
+    match:
+      kind: special
+      keywords: [frame, mosaic, slots]
+    isActive: { kind: in-room, roomId: room-mark-racks }
+    responses:
+      - >-
+        He opens the frame's catch. 'The frame has two empty slots and refuses a chipped glyph.' He straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the framer about the frame.)
+    authoring:
+      clues:
+        - 'The frame has two empty slots and refuses a chipped glyph.'
+        - 'A vector outline scales. A raster grid holds its pixels.'
+      note: >-
+        The framer's byte identical clue line for mosaic-framed, paired with the frame text owned by the rooms card. No flag is set here.
+      dialoguePlan:
+        playerQuestion: Why is the frame refusing the glyph?
+        intent: >-
+          The frame clue topic points at the byte identical string A vector outline scales. A raster grid holds its pixels.
+        takeaway: >-
+          The frame takes whole glyphs in its two slots, and the two image models behave differently when scaled.
+        scopeCheck: Active only in room-mark-racks for the framer. Inactive elsewhere and for the registrar.
+        promptPromise: (You could ask the framer about the frame.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-framer-file-clue
+    actorId: npc-mosaic-framer
+    match:
+      kind: special
+      keywords: [file, filed, storey]
+    isActive: { kind: in-room, roomId: room-mark-racks }
+    responses:
+      - >-
+        He points to the two empty slots on the form. 'Two empty slots wait for two results.' He sets the form beside the frame. 'Put both results in the two slots. The south arch opens on its own. There is no signing to do.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the framer about the mark file.)
+    authoring:
+      clues:
+        - 'Two empty slots wait for two results.'
+        - 'Put both results in the two slots. The south arch opens on its own. There is no signing to do.'
+      note: >-
+        The framer's byte identical clue line for marks-done, paired with the mark file text owned by the rooms card. No flag is set here.
+      dialoguePlan:
+        playerQuestion: What does the mark file need before the storey is signed?
+        intent: >-
+          The mark file clue topic points at the byte identical string Put both results in the two slots. The south arch opens on its own. There is no signing to do.
+        takeaway: >-
+          Put both results in the two slots. The south arch opens on its own. There is no signing to do.
+        scopeCheck: Active only in room-mark-racks for the framer. Inactive elsewhere and for the registrar.
+        promptPromise: (You could ask the framer about the mark file.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-framer-quest-c4
+    actorId: npc-mosaic-framer
+    match:
+      kind: special
+      keywords: [chip, colour, deck]
+    isActive: { kind: in-room, roomId: room-mark-racks }
+    responses:
+      - >-
+        He offers a colour code chip with two fingers. 'Take this to the tally rod on the deck. Binary values become pixel colour when you link them there. I want a frame that stops rejecting my glyphs.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the framer about the colour chip.)
+    authoring:
+      note: >-
+        Quest C4. Destination room-counting-deck is an ancestor of the racks. Concept link from topic file section 6: binary values to pixel colour. No flag is written by this conversation.
+      dialoguePlan:
+        playerQuestion: What is this colour chip for on the deck?
+        intent: >-
+          Quest C4 sends the player to the deck to link binary values to pixel colour.
+        takeaway: >-
+          The binary patterns from the deck decide a pixel's colour in the frame.
+        scopeCheck: Active only in room-mark-racks for the framer. Inactive elsewhere and for the registrar.
+        promptPromise: (You could ask the framer about the colour chip.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-framer-default
+    actorId: npc-mosaic-framer
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-mark-racks }
+    responses:
+      - >-
+        He dusts the frame's lower rail. 'Forgive the frame. Ask about the frame, the slots or the sets.'
+      - >-
+        He regards the registrar's row with respect and worry. 'Her tiles are neat. My frame is particular. Ask me about pixels.'
+      - >-
+        He checks the corners again. 'I would not trust a quality score nobody defines. Give me a grid I can count.'
+    strategy: { kind: rotating }
+    effects: []
+    authoring:
+      note: >-
+        In-character free text catch all for the framer, scoped to room-mark-racks. It stays respectful to the pupil and fussy about objects (A6).
+
+  - id: topic-sampler-sound-lesson
+    actorId: npc-wave-sampler
+    match: { kind: askTell, objectIds: [sound-representation] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-sound } }
+    responses:
+      - >-
+        She sets one wedge on the bench. 'Noted. A sample is one measurement at a point in time. Channels are the separate lines, mono one and stereo two. Sample rate is the samples carried each second. Bit depth is the bits recorded for each sample. Bit rate is the sample rate multiplied by the bit depth. Sample quality follows the rate. Storage is rate times depth times channels times seconds.'
+      - >-
+        She writes a single figure and underlines it once. 'A higher rate is not free. Take the check.'
+    strategy: { kind: sequence }
+    effects:
+      - { kind: start-quiz, quizId: quiz-relay-sound, actorId: npc-wave-sampler }
+    prompt: (You could ask the sampler about samples and rate.)
+    authoring:
+      note: >-
+        Keeps the spec terms sample, channels, sample rate, bit depth, bit rate and sample quality, with one gloss each and no worked figure. It hands off to quiz-relay-sound, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
+      dialoguePlan:
+        playerQuestion: What is a sample and how does the rate affect the sound?
+        intent: >-
+          Teaching sound-representation covers sampling, channels, sample rate, bit depth, bit rate, sample quality and the storage calculation, and the quiz handoff returns to the level start.
+        takeaway: >-
+          A sample is one measurement, the rate is the samples per second, and rate, depth, channels and seconds set the storage cost.
+        scopeCheck: >-
+          Active only in room-signal-vault for the sampler and only before quiz-relay-sound is passed. Inactive elsewhere and for the auditor.
+        promptPromise: (You could ask the sampler about samples and rate.)
+        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
+
+  - id: topic-sampler-bench-clue
+    actorId: npc-wave-sampler
+    match:
+      kind: special
+      keywords: [bench, wedge, sampling]
+    isActive: { kind: in-room, roomId: room-signal-vault }
+    responses:
+      - >-
+        She nudges a loose wedge. 'The wedges are loose. A sample taken without one drifts.' She seats it square. 'Seat the wedge before you take a sample. The rate is the point.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the sampler about the bench.)
+    authoring:
+      clues:
+        - 'The wedges are loose. A sample taken without one drifts.'
+        - 'Seat the wedge before you take a sample. The rate is the point.'
+      note: >-
+        The sampler's byte identical clue line for wave-sampled, paired with the bench text owned by the rooms card. No flag is set here.
+      dialoguePlan:
+        playerQuestion: What does the wedge do before I take a sample?
+        intent: >-
+          The bench clue topic points at the byte identical string Seat the wedge before you take a sample. The rate is the point.
+        takeaway: >-
+          Seat the wedge first, because a sample taken without it drifts and the rate is what matters.
+        scopeCheck: Active only in room-signal-vault for the sampler. Inactive elsewhere and for the auditor.
+        promptPromise: (You could ask the sampler about the bench.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-sampler-quest-c5
+    actorId: npc-wave-sampler
+    match:
+      kind: special
+      keywords: [depth, racks, comparison]
+    isActive: { kind: in-room, roomId: room-signal-vault }
+    responses:
+      - >-
+        She passes a depth comparison card across the bench. 'Take this to the glyph tile on the racks. Pixel bit depth becomes sound bit depth when you link them. The shelves will not seal until that is said.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the sampler about the depth comparison card.)
+    authoring:
+      note: >-
+        Quest C5. Destination room-mark-racks is an ancestor of the vault. Concept link from topic file section 6: pixel bit depth to sound bit depth. No flag is written by this conversation.
+      dialoguePlan:
+        playerQuestion: Why compare the glyph tile with a sound depth?
+        intent: >-
+          Quest C5 sends the player to the racks to link pixel bit depth to sound bit depth.
+        takeaway: >-
+          The bits used for one pixel and the bits used for one sound sample are the same kind of choice.
+        scopeCheck: Active only in room-signal-vault for the sampler. Inactive elsewhere and for the auditor.
+        promptPromise: (You could ask the sampler about the depth comparison card.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-sampler-default
+    actorId: npc-wave-sampler
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-signal-vault }
+    responses:
+      - >-
+        She writes one word and stops. 'Noted. Ask me about the bench or the rate.'
+      - >-
+        She glances at the auditor's ladder. 'He wants a signature. I want a clean sample. Ask about the wedge.'
+      - >-
+        She taps the bench once. 'Noise is noise. A measurement is right or it is not. Ask about the sample.'
+    strategy: { kind: rotating }
+    effects: []
+    authoring:
+      note: >-
+        In-character free text catch all for the sampler, scoped to room-signal-vault. Each reply is short and offers a next question (A6).
+
+  - id: topic-auditor-capacity-lesson
+    actorId: npc-capacity-auditor
+    match: { kind: askTell, objectIds: [data-storage-units] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-capacity } }
+    responses:
+      - >-
+        He checks a label that is already correct. 'I already checked. A bit is one, a nibble is four bits and a byte is eight. From byte upward every step is 1024. One KB is 1024 bytes, then MB, GB, TB and PB, each 1024 of the one before. Capacity is worked out along that chain.'
+      - >-
+        He ticks a box on his clipboard. 'Being right is a form of diligence. Take the check and I shall sign what passes.'
+    strategy: { kind: sequence }
+    effects:
+      - { kind: start-quiz, quizId: quiz-relay-capacity, actorId: npc-capacity-auditor }
+    prompt: (You could ask the auditor about the storage chain.)
+    authoring:
+      note: >-
+        Teaches the base two chain and capacity calculation from the prose chain only, with 1 KB as 1024 bytes and no 1000 based step or broken equivalent column. It hands off to quiz-relay-capacity, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
+      dialoguePlan:
+        playerQuestion: How do bits, bytes and the larger units climb?
+        intent: >-
+          Teaching data-storage-units covers the base two chain and capacity calculation from the prose chain only, and the quiz handoff returns to the level start.
+        takeaway: >-
+          A byte is eight bits and every unit above it is 1024 of the one before, so capacity is counted along that chain.
+        scopeCheck: >-
+          Active only in room-signal-vault for the auditor and only before quiz-relay-capacity is passed. Inactive elsewhere and for the sampler.
+        promptPromise: (You could ask the auditor about the storage chain.)
+        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
+
+  - id: topic-auditor-ladder-clue
+    actorId: npc-capacity-auditor
+    match:
+      kind: special
+      keywords: [ladder, shelves, rule]
+    isActive: { kind: in-room, roomId: room-signal-vault }
+    responses:
+      - >-
+        He runs a finger along a flaking label. 'Labels flake on the upper shelves. Bits and bytes climb in steps of 1024.' He sets the rule against the ladder. 'Seal the shelves with the rule. Bit rot only gets in where a label is missing.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the auditor about the ladder.)
+    authoring:
+      clues:
+        - 'Labels flake on the upper shelves. Bits and bytes climb in steps of 1024.'
+        - 'Seal the shelves with the rule. Bit rot only gets in where a label is missing.'
+      note: >-
+        The auditor's byte identical clue line for capacity-sealed, paired with the ladder text owned by the rooms card. No flag is set here.
+      dialoguePlan:
+        playerQuestion: Why do the shelves need sealing and what do the labels say?
+        intent: >-
+          The ladder clue topic points at the byte identical string Seal the shelves with the rule. Bit rot only gets in where a label is missing.
+        takeaway: >-
+          Seal the shelves with the rule, because a missing label lets bit rot in and the rungs climb in steps of 1024.
+        scopeCheck: Active only in room-signal-vault for the auditor. Inactive elsewhere and for the sampler.
+        promptPromise: (You could ask the auditor about the ladder.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-auditor-ledger-clue
+    actorId: npc-capacity-auditor
+    match:
+      kind: special
+      keywords: [ledger, columns, signatures]
+    isActive: { kind: in-room, roomId: room-signal-vault }
+    responses:
+      - >-
+        He opens the ledger at two blank columns. 'Two empty columns wait for two signatures.' He closes it with a satisfied click. 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the auditor about the ledger.)
+    authoring:
+      clues:
+        - 'Two empty columns wait for two signatures.'
+        - 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.'
+      note: >-
+        The auditor's byte identical clue line for signals-done, paired with the ledger text owned by the rooms card. No flag is set here.
+      dialoguePlan:
+        playerQuestion: What does the ledger need before the vault is signed off?
+        intent: >-
+          The ledger clue topic points at the byte identical string Write both results in the two columns. The lift door opens on its own. There is no signing to do.
+        takeaway: >-
+          Write both results in the two columns. The lift door opens on its own. There is no signing to do.
+        scopeCheck: Active only in room-signal-vault for the auditor. Inactive elsewhere and for the sampler.
+        promptPromise: (You could ask the auditor about the ledger.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-auditor-quest-c6
+    actorId: npc-capacity-auditor
+    match:
+      kind: special
+      keywords: [comparison, racks, frame]
+    isActive: { kind: in-room, roomId: room-signal-vault }
+    responses:
+      - >-
+        He hands over a capacity comparison slip. 'Take this to the mosaic frame on the racks. An image storage calculation becomes the capacity chain when you link them. I want both columns signed before I call it diligent.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the auditor about the capacity comparison slip.)
+    authoring:
+      note: >-
+        Quest C6. Destination room-mark-racks is an ancestor of the vault. Concept link from topic file section 6: image storage calculation to capacity chain. No flag is written by this conversation.
+      dialoguePlan:
+        playerQuestion: What do I do with this comparison slip on the racks?
+        intent: >-
+          Quest C6 sends the player to the racks to link image storage calculation to the capacity chain.
+        takeaway: >-
+          The cost of storing an image leads straight into the chain of capacity units.
+        scopeCheck: Active only in room-signal-vault for the auditor. Inactive elsewhere and for the sampler.
+        promptPromise: (You could ask the auditor about the capacity comparison slip.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-auditor-default
+    actorId: npc-capacity-auditor
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-signal-vault }
+    responses:
+      - >-
+        He checks the same total again. 'I already checked. Ask me about the ladder or the ledger.'
+      - >-
+        He glances at the sampler's bench. 'Her entry wants a signature. My shelves want a seal. Both are on the ladder.'
+      - >-
+        He taps a flaking label. 'Bit rot gets in where a label is missing. That is all it needs.'
+    strategy: { kind: rotating }
+    effects: []
+    authoring:
+      note: >-
+        In-character free text catch all for the auditor, scoped to room-signal-vault. The self assurance stays in voice and no mechanic list appears (A6).
+
+  - id: topic-packer-compression-lesson
+    actorId: npc-archive-packer
+    match: { kind: askTell, objectIds: [data-compression] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-archive-loft }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-compression } }
+    responses:
+      - >-
+        He pulls a bale cord tight and it holds. 'It will never fit. Compression makes a file smaller while keeping it usable. Lossless gives the file back exactly. Lossy keeps less and looks a little softer. The ratio is the original size divided by the compressed size, and the saved space is the reduction.'
+      - >-
+        He tests the knot again. 'Smaller is only good if the thing survives. Take the check. I expect the worst.'
+    strategy: { kind: sequence }
+    effects:
+      - { kind: start-quiz, quizId: quiz-relay-compression, actorId: npc-archive-packer }
+    prompt: (You could ask the packer about lossy, lossless and ratio.)
+    authoring:
+      note: >-
+        Covers lossy, lossless, the ratio definition and file size reduction with no worked figure and no inverted ratio. It hands off to quiz-relay-compression, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
+      dialoguePlan:
+        playerQuestion: What is the difference between lossy and lossless, and what is the ratio?
+        intent: >-
+          Teaching data-compression covers lossy, lossless, ratio and file size reduction, and the quiz handoff returns to the level start.
+        takeaway: >-
+          Lossless restores the file exactly, lossy keeps less, and the ratio is original size divided by compressed size.
+        scopeCheck: >-
+          Active only in room-archive-loft and only before quiz-relay-compression is passed. Inactive in every other room.
+        promptPromise: (You could ask the packer about lossy, lossless and ratio.)
+        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
+
+  - id: topic-packer-press-clue
+    actorId: npc-archive-packer
+    match:
+      kind: special
+      keywords: [press, bale, cord]
+    isActive: { kind: in-room, roomId: room-archive-loft }
+    responses:
+      - >-
+        He jams a loose file into the press and it stops. 'The press rejects loose files. Tie them first.' He ties the cord. 'Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the packer about the press.)
+    authoring:
+      clues:
+        - 'The press rejects loose files. Tie them first.'
+        - 'Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.'
+      note: >-
+        The packer's byte identical clue line for archive-packed, paired with the press text owned by the rooms card. No flag is set here.
+      dialoguePlan:
+        playerQuestion: Why will the press not take the file?
+        intent: >-
+          The press clue topic points at the byte identical string Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.
+        takeaway: >-
+          Tie the files first, choose a method that leaves the file usable and state the ratio yourself.
+        scopeCheck: Active only in room-archive-loft. Inactive in every other room.
+        promptPromise: (You could ask the packer about the press.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-packer-quest-c7
+    actorId: npc-archive-packer
+    match:
+      kind: special
+      keywords: [measure, vault, units]
+    isActive: { kind: in-room, roomId: room-archive-loft }
+    responses:
+      - >-
+        He offers a ratio measure with a sigh. 'Take this to the capacity ladder in the vault. Storage units become a compression ratio when you link them. Without it this bale is only a bundle.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (You could ask the packer about the ratio measure.)
+    authoring:
+      note: >-
+        Quest C7. Destination room-signal-vault is an ancestor of the loft. Concept link from topic file section 6: storage units to compression ratio. No flag is written by this conversation.
+      dialoguePlan:
+        playerQuestion: Why do I need a ratio measure down in the vault?
+        intent: >-
+          Quest C7 sends the player to the vault to link storage units to compression ratio.
+        takeaway: >-
+          The sizes counted in the vault are the numbers you divide to state a compression ratio here.
+        scopeCheck: Active only in room-archive-loft. Inactive in every other room.
+        promptPromise: (You could ask the packer about the ratio measure.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
+
+  - id: topic-packer-default
+    actorId: npc-archive-packer
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-archive-loft }
+    responses:
+      - >-
+        He tests a knot that will not hold and ties it again. 'It will never fit. Ask me about the press or the ratio.'
+      - >-
+        He looks up towards the vault. 'There is a little of the valleys in this loft, all damp slate and rain. The auditor's units are sound. My bales are not.'
+      - >-
+        He pats a finished bale. 'Lossy keeps less. I never said it kept everything. Ask about the method.'
+    strategy: { kind: rotating }
+    effects: []
+    authoring:
+      note: >-
+        In-character free text catch all, scoped to room-archive-loft. The valleys line is one unobtrusive place flavoured aside and is never a joke target (Welsh references rule). Pessimism targets objects and the situation, never the pupil.
+
+  - id: topic-predecessor-duck-handover
     actorId: npc-predecessor
-    match: { kind: special, keywords: [geese, goose] }
+    match:
+      kind: special
+      keywords: [duck, ducks, superposition, qbit, super]
+    isActive: { kind: in-room, roomId: room-relay-hall }
+    responses:
+      - >-
+        He pulls a small yellow duck from behind the lever and holds it out. 'Ah, there you are. I saved this one. It has never settled on a single pond. Duck, definitely duck.' He presses it into your hand. 'It sits here and with you at the same time. The tag says QBIT and it has 0 and 1 on one line. Do not ask me what it means. Nobody who made me collected ducks.'
+    strategy: { kind: once }
+    effects:
+      - { kind: grant-item, itemId: item-superposition-duck }
+    prompt: (You could ask about the duck.)
+    authoring:
+      note: >-
+        Comedy beat only, scoped to room-relay-hall. No lesson, no score, no gate, no quiz, no hint and no coverage evidence. Qubit and superposition are outside assessable Unit 1 content and the duck carries no course fact. A grant is used here instead because the duck starts in room-relay-hall and NPC inventories start empty, so a transfer moved nothing and the collection tally stayed at zero.
+      dialoguePlan:
+        playerQuestion: What is that duck you have been hiding behind the lever?
+        intent: >-
+          The duck handover delivers item-superposition-duck as a delighted comedy beat scoped to room-relay-hall, with no lesson, score, gate or coverage claim.
+        takeaway: >-
+          The predecessor gives you a duck that never settled on a single pond, and it is a joke rather than a fact to learn.
+        scopeCheck: >-
+          Active only in room-relay-hall. Inactive in every other room, and never promised by the global catch all.
+        promptPromise: (You could ask about the duck.)
+        repeatBehaviour: Once only. The duck is granted on the first ask and a repeat falls to the catch all.
+
+  - id: topic-predecessor-comic-sans
+    actorId: npc-predecessor
+    match:
+      kind: special
+      keywords: [cartridge, comic, sans, font]
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        I told my teacher geese were the superior form of wildfowl. Big claim. I have had a great deal of time to reconsider it in here, and the answer is ducks.
+        He slides a warm cartridge across the bench. 'That one. I used it on every label and every poster. The AI called it a compliance infringement. It still opens files when nobody is looking.' He covers it with his hand. 'Keep it away from the forms.'
     strategy: { kind: once }
     effects: []
-    prompt: >-
-      (You could ask about geese.)
-
-  - id: topic-predecessor-duck-as-bit
-    actorId: npc-predecessor
-    match: { kind: askTell, objectIds: [data-types] }
-    isActive: { kind: all, of: [{ kind: flag-set, flag: predecessor-cartridge-heard }, { kind: not, of: { kind: npc-knows, actorId: npc-predecessor, topicId: data-types } }] }
-    responses:
-      - >-
-        A switch is on or off. I drew a duck for on, an empty pond for off. That is a Boolean, a value with just two states. Duck or no duck. Don't tell the clerk I drew the pond.
-    strategy: { kind: once }
-    effects:
-      - { kind: learn-topic, actorId: npc-predecessor, topicId: data-types }
-      - { kind: enter-node, actorId: npc-predecessor, nodeId: node-predecessor-advice }
-    prompt: >-
-      (You could ask how a duck becomes a bit.)
+    prompt: (You could ask about the cartridge.)
     authoring:
       note: >-
-        Second free-text beat: it requires `predecessor-cartridge-heard`, recorded by `topic-predecessor-comic-sans`, so the pair is complementary on the flag and needs no declaration order (T5); the `npc-knows` negation is the AltTopic complement that retires it after the lesson. `topic-predecessor-geese` is a `special` keyword topic, so it matches on its own words and never competes with this class.
+        The comic sans beat treats item-comic-sans-cartridge as an in fiction cursed prop in prose only. No flag, no lesson and no course fact, and the recurring phrase is not used here.
+      dialoguePlan:
+        playerQuestion: What is that warm cartridge?
+        intent: >-
+          The comic sans beat treats the cartridge as an in fiction cursed prop in prose only.
+        takeaway: >-
+          The cartridge is a cursed old habit of the predecessor's and it is best kept away from the forms.
+        scopeCheck: Global, matching the predecessor. It is the safe vocabulary that the global catch all may advertise.
+        promptPromise: (You could ask about the cartridge.)
+        repeatBehaviour: Once only. A repeat falls to the catch all.
 
   - id: topic-predecessor-default
     actorId: npc-predecessor
@@ -282,566 +1096,15 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        You're the new pupil. Good. The record was going stale. I left it half done. Please don't tell the AI I said that.
+        He glitches half a step out of register. 'You are the new pupil. Good. The record was going stale and I left it half done. Please do not tell the AI I said that.'
       - >-
-        Ask me about the cartridge, or the geese. Those are the parts I got right. The rest got away from me.
+        He counts something on his fingers and loses count. 'Ask me about the cartridge. Those are the parts I got right. The rest got away from me.'
       - >-
-        The AI reads everything twice, slowly. I only ever read it once. Ducks, obviously.
+        He tilts his head. 'The AI reads everything twice, slowly. I read it once. Duck, definitely duck.'
     strategy: { kind: rotating }
     effects: []
-    prompt: >-
-      (You could ask what I left behind.)
     authoring:
       note: >-
-        Free-text DefaultAskTellTopic (A6).
+        Global free text catch all for the predecessor. It advertises only the globally reachable cartridge topic and never the hall scoped duck topic or any room scoped quiz (T6). Every reply gives a reaction or a useful next question (A6).
 
-  - id: topic-foreman-switches
-    actorId: npc-the-foreman
-    match: { kind: askTell, objectIds: [switch-to-bit] }
-    isActive: { kind: not, of: { kind: quiz-passed, quizId: quiz-switchyard } }
-    responses:
-      - >-
-        Bore da. Each switch on that belt is a transistor, a tiny switch. It decides whether a line carries a one or a zero. Listen to the clicks. That is the belt counting. The tubes on the wall came first. Today's switches arrive packed onto chips. Your gauge says set every switch, then take the north stair. The painted diagram agrees. Write me the switch figure and I'll sign the paperwork.
-    strategy: { kind: sequence }
-    effects:
-      - { kind: learn-topic, actorId: npc-the-foreman, topicId: switch-to-bit }
-      - { kind: start-quiz, quizId: quiz-switchyard, actorId: npc-the-foreman }
-    prompt: >-
-      (You could ask what a switch decides, or give the foreman the switch figure.)
-    authoring:
-      note: >-
-        Awareness depth only, 1.1.1 "be aware of" (topic file §2); no transistor physics. Two discoverable clues for `switches-set`: the gauge stamp and the hall's painted route diagram (N6). This topic now issues `quiz-switchyard` in-world: the foreman wants the switch in writing before he signs the AI's paperwork (topic file §6). On `quiz-ended` he returns to his declared `initialStateId`, `actorstate-foreman-busy`. It stays askable, and re-issues `quiz-switchyard`, until that quiz passes (P5); the pass is what opens the lift beat.
-
-  - id: topic-foreman-lift
-    actorId: npc-the-foreman
-    match: { kind: askTell, objectIds: [data-types] }
-    isActive: { kind: all, of: [{ kind: quiz-passed, quizId: quiz-switchyard }, { kind: flag-set, flag: switches-set }, { kind: not, of: { kind: quiz-passed, quizId: quiz-data-types } }] }
-    responses:
-      - >-
-        Bore da. Five bins wait upstairs with their lids propped. Boolean means a switch state. Character means one letter. Integer means a whole number. Real means a decimal. String means a run of characters. The stack keeper says the labels are flaking. Seal the shelves first. I need the types in writing before I sign the paperwork.
-    strategy: { kind: sequence }
-    effects:
-      - { kind: learn-topic, actorId: npc-the-foreman, topicId: data-types }
-      - { kind: set-flag, flag: stacks-sealed, value: true }
-      - { kind: set-actor-state, actorId: npc-the-foreman, stateId: actorstate-foreman-helpful }
-      - { kind: start-quiz, quizId: quiz-data-types, actorId: npc-the-foreman }
-    prompt: >-
-      (You could ask what waits upstairs, or take the type test.)
-    authoring:
-      note: >-
-        Formal spec terms paired with plain glosses (PCK-TERM). This topic is the hub-side owner of `stacks-sealed` for `hazard-bit-rot`: it is available once `switches-set` opens the hall route and before you go in, so the disarm is reachable (H1). "the labels are flaking" is the keeper's telegraph relayed in the foreman's voice, with no hint to the player and no course fact in that clause. `set-actor-state` is confirmed in shared-rules.md §5; the quiz returns the actor to its declared `initialStateId`, `actorstate-foreman-busy`, on `quiz-ended` (npcs.md §6), though the flag persists. It stays askable, and re-issues `quiz-data-types`, until that quiz passes (P5); `quiz-switchyard`'s pass is what opens this beat.
-
-  - id: topic-foreman-predecessor
-    actorId: npc-the-foreman
-    match: { kind: askTell, objectIds: [] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        Aye, I knew the predecessor. Good with switches, hopeless with fonts. Could short out a whole floor and still be smiling. Ask me about them or the lift. Leave the paperwork to me.
-      - >-
-        That's not on the rota, and the rota does not bend. Switches, then the stair, then whatever the AI wants signed. Ask about the switches.
-      - >-
-        Don't worry about the last pupil. Worry about the gauge in your hand. It tells the truth before anyone does.
-    strategy: { kind: rotating }
-    effects: []
-    prompt: >-
-      (You could ask about the predecessor, or the switches.)
-    authoring:
-      note: >-
-        Free-text fallback for the foreman (A6). The registry has no `topic-foreman-default`, so this always-active topic covers unmatched input rather than inventing an ID.
-
-  - id: topic-foreman-show-gauge
-    actorId: npc-the-foreman
-    match: { kind: show, itemIds: [item-switch-gauge] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        Bore da. Let me have the gauge a moment. I'll log it against the register, needle and all. Then I'll get back to the belt.
-    strategy: { kind: once }
-    effects:
-      - { kind: set-flag, flag: overflow-checked, value: true }
-    prompt: >-
-      (You could ask the foreman to check the gauge.)
-    authoring:
-      note: >-
-        Owns `overflow-checked` for `puzzle-check-the-overflow-register` (topic file §5). Always active: `show` addresses the foreman by his global alias from any room, with no gate on `actorstate-foreman-helpful`, which is a one-off presentational state; `quiz-ended` returns him to `actorstate-foreman-busy`. No course fact is asserted here.
-
-  - id: topic-foreman-show-lens
-    actorId: npc-the-foreman
-    match: { kind: show, itemIds: [item-pixel-lens] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        Aye, the glass grid. It catches the light in squares. Leave it with me. I'll file it with the badge measurements. You can carry on.
-    strategy: { kind: once }
-    effects:
-      - { kind: set-flag, flag: badge-scaled, value: true }
-    prompt: >-
-      (You could ask the foreman to look at the lens.)
-    authoring:
-      note: >-
-        Owns `badge-scaled` for `puzzle-scale-the-badge` (topic file §5). Always active via the foreman's global alias, with no gate on `actorstate-foreman-helpful`. No course fact or answer is given.
-
-  - id: topic-foreman-show-fork
-    actorId: npc-the-foreman
-    match: { kind: show, itemIds: [item-sample-fork] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        The fork's in tune. I can hear it humming. I'll take the reading off your hands. Then I'll write it in the ledger.
-    strategy: { kind: once }
-    effects:
-      - { kind: set-flag, flag: bit-rate-counted, value: true }
-    prompt: >-
-      (You could ask the foreman to take the fork's reading.)
-    authoring:
-      note: >-
-        Owns `bit-rate-counted` for `puzzle-count-the-bit-rate` (topic file §5). Always active via the foreman's global alias, with no gate on `actorstate-foreman-helpful`. No figure or answer is supplied.
-
-  - id: topic-foreman-show-nibble
-    actorId: npc-the-foreman
-    match: { kind: show, itemIds: [item-hex-nibble-card] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        That card again, corners worn from handling. I'll mark the shelf capacity while you get on with the stacking.
-    strategy: { kind: once }
-    effects:
-      - { kind: set-flag, flag: capacity-labelled, value: true }
-    prompt: >-
-      (You could ask the foreman to note the nibble card.)
-    authoring:
-      note: >-
-        Owns `capacity-labelled` for `puzzle-label-the-capacity` (topic file §5). Always active via the foreman's global alias, with no gate on `actorstate-foreman-helpful`. No capacity figure is supplied.
-
-  - id: topic-clerk-bases
-    actorId: npc-nibble-clerk
-    match: { kind: askTell, objectIds: [number-conversion] }
-    isActive: { kind: not, of: { kind: npc-knows, actorId: npc-nibble-clerk, topicId: number-conversion } }
-    responses:
-      - >-
-        Columns of four, please. Denary is the counting you know. Binary writes the same value in ones and zeros. Hexadecimal groups those ones and zeros in fours. Your card has groups of four bits, called nibbles. Its back says read the nibbles before the east door opens. Read them.
-    strategy: { kind: once }
-    effects:
-      - { kind: learn-topic, actorId: npc-nibble-clerk, topicId: number-conversion }
-    prompt: >-
-      (You could ask how the three bases line up.)
-    authoring:
-      note: >-
-        Method only: no worked 37/D5/A5 equivalents. Two clues for `hex-read`: the card's four-square groups and its stamped back (N6).
-
-  - id: topic-clerk-carries
-    actorId: npc-nibble-clerk
-    match: { kind: askTell, objectIds: [number-conversion] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-nibble-clerk, topicId: number-conversion }, { kind: flag-set, flag: switches-set }, { kind: not, of: { kind: flag-set, flag: carries-added } }, { kind: not, of: { kind: flag-set, flag: clerk-carry-heard } }] }
-    responses:
-      - >-
-        Columns of four, please. The rule card reads '1 + 1 = 0, carry 1'. The ink is still sharp. Put the token in the rightmost column. Whatever is left moves to the next column along. Tidy.
-    strategy: { kind: once }
-    effects:
-      - { kind: set-flag, flag: clerk-carry-heard, value: true }
-    prompt: >-
-      (You could ask what the carry token does.)
-    authoring:
-      note: >-
-        The rule wording is the spec's own; no worked addition beyond it. Second beat on `number-conversion`, so it gates on the puzzle flag `switches-set` that opens the deck rather than on `npc-knows` (T2); no `learn-topic` here, so the carry beat adds no knowledge; the first beat's gate is unchanged. T2 ladder: records `clerk-carry-heard`, so `topic-clerk-shifts` can require it.
-
-  - id: topic-clerk-shifts
-    actorId: npc-nibble-clerk
-    match: { kind: askTell, objectIds: [number-conversion] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-nibble-clerk, topicId: number-conversion }, { kind: flag-set, flag: carries-added }, { kind: flag-set, flag: clerk-carry-heard }, { kind: not, of: { kind: quiz-passed, quizId: quiz-number-systems } }] }
-    responses:
-      - >-
-        Columns of four, please. The gutter has arrow notches and a question card. The answers are yours to supply. An arithmetic shift moves the row the way the notch points. Overflow is a bit pushed past the end. Underflow is one dropped off the other end. Decide what happens in each case. Then the audit.
-    strategy: { kind: sequence }
-    effects:
-      - { kind: start-quiz, quizId: quiz-number-systems, actorId: npc-nibble-clerk }
-    prompt: >-
-      (You could ask which way the arithmetic shift goes, or take the number audit.)
-    authoring:
-      note: >-
-        "arithmetic shift", "overflow" and "underflow" sit beside the plain glosses (PCK-TERM); no worked number exists in the guidance (topic file §6). Third beat on `number-conversion`, gated on the puzzle flag `carries-added` rather than `npc-knows` so it stays reachable (T2). Post-quiz state: `actorstate-ready` on `quiz-ended`; this card sets no different state in the quiz. T2 ladder: requires `clerk-carry-heard`, so it never competes with the carry beat or the shift-introduction beat. The `not quiz-passed quiz-number-systems` term keeps the handoff askable after a failed attempt and retires it on the pass (P5).
-
-  - id: topic-clerk-bases-known
-    actorId: npc-nibble-clerk
-    match: { kind: askTell, objectIds: [number-conversion] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-nibble-clerk, topicId: number-conversion }, { kind: any, of: [{ kind: has-item, itemId: item-hex-nibble-card }, { kind: flag-set, flag: hex-read }] }, { kind: not, of: { kind: flag-set, flag: carries-added } }, { kind: flag-set, flag: clerk-carry-heard }] }
-    responses:
-      - >-
-        Columns of four, please. You have the card already, ink and all. Read the back yourself. It says read the nibbles before the east door opens. I shan't write it out twice.
-    strategy: { kind: once }
-    effects: []
-    prompt: >-
-      (You could ask about bases now you have read the card.)
-    authoring:
-      note: >-
-        AltTopic (T2): complement of the primary gate, plus independent discovery through the card or the `hex-read` flag. T2 ladder: reachable after the carry beat and before `carries-added`, with `clerk-carry-heard` as the complement against `topic-clerk-carries`; the `carries-added` negation separates it from both shift beats.
-
-  - id: topic-clerk-shifts-known
-    actorId: npc-nibble-clerk
-    match: { kind: askTell, objectIds: [number-conversion] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-nibble-clerk, topicId: number-conversion }, { kind: flag-set, flag: carries-added }, { kind: not, of: { kind: flag-set, flag: clerk-carry-heard } }] }
-    responses:
-      - >-
-        Columns of four, please. You have added the carries already. The columns look almost respectable. The notch gives the direction. The tray under the lamp catches what runs past. Take that to the audit.
-    strategy: { kind: once }
-    effects:
-      - { kind: set-flag, flag: clerk-carry-heard, value: true }
-    prompt: >-
-      (You could ask about the shift now the carries are in.)
-    authoring:
-      note: >-
-        AltTopic (T2): complement of the primary gate, plus the independently discovered `carries-added` flag. T2 ladder: records `clerk-carry-heard` in the post-carry, pre-shift state (the branch where the player adds the carries before the clerk's carry beat), so `topic-clerk-shifts` can require it; the `carries-added` complement keeps the carry beat out.
-
-  - id: topic-clerk-default
-    actorId: npc-nibble-clerk
-    match: { kind: askTell, objectIds: [] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        Columns of four, please. Ask about bases, carries or shifts. I keep the ledger tidy. The ink stays dry.
-      - >-
-        A confident sum in the wrong base is still wrong. The AI should learn to check its columns. Ask me about the deck.
-      - >-
-        The foreman's switches are neat, all in a row. Mine are exact. Ask about the card in your hand.
-    strategy: { kind: rotating }
-    effects: []
-    prompt: >-
-      (You could ask about bases, carries or shifts.)
-    authoring:
-      note: >-
-        Free-text DefaultAskTellTopic (A6).
-
-  - id: topic-setter-ascii
-    actorId: npc-typesetter
-    match: { kind: askTell, objectIds: [character-representation] }
-    isActive: { kind: not, of: { kind: npc-knows, actorId: npc-typesetter, topicId: character-representation } }
-    responses:
-      - >-
-        Every mark has its place. ASCII is a standardised character set. The stamp lists its characters in a neat row, each cut with care. One tile holds one character. A word needs a run of tiles. Match the tiles before you use the stamp.
-    strategy: { kind: once }
-    effects:
-      - { kind: learn-topic, actorId: npc-typesetter, topicId: character-representation }
-    prompt: >-
-      (You could ask what the stamp lists.)
-    authoring:
-      note: >-
-        No claim about which characters either set covers (spec-check flag, topic file §6). Two clues: the stamp's character row and the case lid.
-
-  - id: topic-setter-unicode
-    actorId: npc-typesetter
-    match: { kind: askTell, objectIds: [character-representation] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-typesetter, topicId: character-representation }, { kind: flag-set, flag: characters-matched }, { kind: not, of: { kind: quiz-passed, quizId: quiz-character-representation } }] }
-    responses:
-      - >-
-        Every mark has its place. Unicode is another standardised character set. In the spare drawer, behind the velvet, I keep a tile bearing ŵ. Its label reads 'a different character'. No character is refused a tile here. Ask me. I shall cut it for you.
-    strategy: { kind: sequence }
-    effects:
-      - { kind: set-flag, flag: unicode-tile-cut, value: true }
-      - { kind: start-quiz, quizId: quiz-character-representation, actorId: npc-typesetter }
-    prompt: >-
-      (You could ask about the tile in the spare drawer.)
-    authoring:
-      note: >-
-        The `ŵ` is "a different character" only; no coverage claim (spec-check flag). Second beat on `character-representation`, gated on `characters-matched` rather than `npc-knows` (T2). The `unicode-tile-cut` flag is the producer named for `puzzle-make-room-for-the-welsh-letter` in topic file §5. Post-quiz state: `actorstate-ready` on `quiz-ended`; this card sets no different state in the quiz. T2 ladder: the negated `quiz-passed quiz-character-representation` complement keeps it exclusive against `topic-setter-string`, and unlike the former `unicode-tile-cut` complement it keeps the handoff selectable after a failed attempt (P5).
-
-  - id: topic-setter-string
-    actorId: npc-typesetter
-    match: { kind: askTell, objectIds: [character-representation] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-typesetter, topicId: character-representation }, { kind: flag-set, flag: unicode-tile-cut }, { kind: quiz-passed, quizId: quiz-character-representation }] }
-    responses:
-      - >-
-        Every mark has its place. A character is one tile. A string is several tiles set in order, reading left to right. The case lid says match the tiles, then go south.
-    strategy: { kind: once }
-    effects: []
-    prompt: >-
-      (You could ask how a string differs from a character.)
-    authoring:
-      note: >-
-        Two clues for `characters-matched`: the ordered tiles and the case lid inscription (N6). Third beat on `character-representation`, gated on the puzzle flag `unicode-tile-cut` rather than `npc-knows` (T2). T2 ladder: requires the `quiz-character-representation` pass (and the cut tile), so the two never compete, and the pass is the only thing that retires the handoff beat.
-
-  - id: topic-setter-default
-    actorId: npc-typesetter
-    match: { kind: askTell, objectIds: [] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        Every mark has its place. The case, the stamp, the spare drawer are all in good order. Ask about any of them.
-      - >-
-        The clerk counts quantities. I keep marks, each with its own edge and ink. Ask about a character or a string.
-      - >-
-        The spare drawer has not changed. ŵ is still there, exactly as I left it.
-    strategy: { kind: rotating }
-    effects: []
-    prompt: >-
-      (You could ask about the tiles, the stamp or the drawer.)
-    authoring:
-      note: >-
-        Free-text DefaultAskTellTopic (A6).
-
-  - id: topic-critic-vectors
-    actorId: npc-mosaic-critic
-    match: { kind: askTell, objectIds: [graphics-representation] }
-    isActive: { kind: not, of: { kind: npc-knows, actorId: npc-mosaic-critic, topicId: graphics-representation } }
-    responses:
-      - >-
-        Show me the pixels. A vector image comes from maths. It scales cleanly. A raster image is a grid of stored pixels. It squares off when stretched. In the drafting corner the two hang side by side. One curve is smooth. One is cornered. Judge them yourself.
-    strategy: { kind: once }
-    effects:
-      - { kind: learn-topic, actorId: npc-mosaic-critic, topicId: graphics-representation }
-    prompt: >-
-      (You could ask why one curve stays smooth.)
-    authoring:
-      note: >-
-        Two clues for `picture-built`: the smooth curves and the squaring grid in the drafting corner (N6).
-
-  - id: topic-critic-depth
-    actorId: npc-mosaic-critic
-    match: { kind: askTell, objectIds: [graphics-representation] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-mosaic-critic, topicId: graphics-representation }, { kind: flag-set, flag: picture-built }, { kind: not, of: { kind: flag-set, flag: critic-depth-heard } }] }
-    responses:
-      - >-
-        Show me the pixels. Bit depth is the number of bits used for each pixel's colour. Colour depth is measured in bits per channel, bpc. The label says so plainly. I deal in what is written down.
-    strategy: { kind: once }
-    effects:
-      - { kind: set-flag, flag: critic-depth-heard, value: true }
-    prompt: >-
-      (You could ask what bit depth and colour depth mean.)
-    authoring:
-      note: >-
-        Modern bits-per-channel convention as required by topic file §2; no older bits-per-pixel material. Second beat on `graphics-representation`, gated on the puzzle flag `picture-built` rather than `npc-knows` (T2). T2 ladder: records `critic-depth-heard`, so `topic-critic-storage` can require it.
-
-  - id: topic-critic-storage
-    actorId: npc-mosaic-critic
-    match: { kind: askTell, objectIds: [graphics-representation] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-mosaic-critic, topicId: graphics-representation }, { kind: flag-set, flag: pixels-weighed }, { kind: flag-set, flag: critic-depth-heard }, { kind: not, of: { kind: quiz-passed, quizId: quiz-graphics-representation } }] }
-    responses:
-      - >-
-        Show me the pixels. Resolution is how many pixels the grid holds. Every stored colour costs bits. Price the grid by its depth. Then account for the missing squares. The ruler gives width and height. The figure is yours to work out.
-    strategy: { kind: sequence }
-    effects:
-      - { kind: start-quiz, quizId: quiz-graphics-representation, actorId: npc-mosaic-critic }
-    prompt: >-
-      (You could ask what an image costs to store, or ask for the audit.)
-    authoring:
-      note: >-
-        Method only: no worked storage total. Third beat on `graphics-representation`, gated on the puzzle flag `pixels-weighed` rather than `npc-knows` (T2). Post-quiz state: `actorstate-ready` on `quiz-ended`; this card sets no different state in the quiz. T2 ladder: requires `critic-depth-heard`, so it never competes with the bit-depth beat. The `not quiz-passed quiz-graphics-representation` term keeps the handoff askable after a failed attempt and retires it on the pass (P5).
-
-  - id: topic-critic-default
-    actorId: npc-mosaic-critic
-    match: { kind: askTell, objectIds: [] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        Show me the pixels. Ask about vectors, depth or storage. Reckon the counts squarely. The grid will tell on you.
-      - >-
-        The press operator calls blur kindness. I call it storage. There is a price for every square. Ask me what an image costs.
-      - >-
-        I distrust a quality score nobody defines. Give me a grid I can count.
-    strategy: { kind: rotating }
-    effects: []
-    prompt: >-
-      (You could ask about vectors, depth or storage.)
-    authoring:
-      note: >-
-        Free-text DefaultAskTellTopic (A6).
-
-  - id: topic-conductor-samples
-    actorId: npc-choirmaster
-    match: { kind: askTell, objectIds: [sound-representation] }
-    isActive: { kind: not, of: { kind: npc-knows, actorId: npc-choirmaster, topicId: sound-representation } }
-    responses:
-      - >-
-        Again, from the top. A sample is one measurement at a point in time. Channels are the separate lines being measured. Drop one pipe and the whole bar lies. The choir goes flat. Read the card on the desk. Check the fork's tag before you touch it.
-    strategy: { kind: once }
-    effects:
-      - { kind: learn-topic, actorId: npc-choirmaster, topicId: sound-representation }
-    prompt: >-
-      (You could ask what one sample is.)
-    authoring:
-      note: >-
-        Two clues for `sound-sampled`: the desk card and the fork's tag (N6). The roughness is directed at the machine, never the pupil.
-
-  - id: topic-conductor-depth
-    actorId: npc-choirmaster
-    match: { kind: askTell, objectIds: [sound-representation] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-choirmaster, topicId: sound-representation }, { kind: flag-set, flag: sound-sampled }, { kind: not, of: { kind: flag-set, flag: conductor-depth-heard } }] }
-    responses:
-      - >-
-        Again, from the top. Bit depth is the bits per sample. Sample rate is the number of samples each second. Both dials sit on the desk. The pipes do the shouting for me.
-    strategy: { kind: once }
-    effects:
-      - { kind: set-flag, flag: conductor-depth-heard, value: true }
-    prompt: >-
-      (You could ask what the two desk dials mean.)
-    authoring:
-      note: >-
-        Spec terms only; no Nyquist or codec material (topic file §6). Second beat on `sound-representation`, gated on the puzzle flag `sound-sampled` rather than `npc-knows` (T2). T2 ladder: records `conductor-depth-heard`, so `topic-conductor-storage` can require it.
-
-  - id: topic-conductor-storage
-    actorId: npc-choirmaster
-    match: { kind: askTell, objectIds: [sound-representation] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-choirmaster, topicId: sound-representation }, { kind: flag-set, flag: bit-rate-counted }, { kind: flag-set, flag: conductor-depth-heard }, { kind: not, of: { kind: quiz-passed, quizId: quiz-sound-representation } }] }
-    responses:
-      - >-
-        Again, from the top. Bit rate is the bits used each second. The blank dial wants that figure. The other dials give samples per second and bits per sample. The card lists the channels. Quality follows from those choices. Work it at the desk. I leave the singing to the pipes. I will take the audio test when you are ready.
-    strategy: { kind: sequence }
-    effects:
-      - { kind: start-quiz, quizId: quiz-sound-representation, actorId: npc-choirmaster }
-    prompt: >-
-      (You could ask what fills the blank dial, or ask for the audio test.)
-    authoring:
-      note: >-
-        Structure only, with no worked bit-rate number. Third beat on `sound-representation`, gated on the puzzle flag `bit-rate-counted` rather than `npc-knows` (T2). Post-quiz state: `actorstate-ready` on `quiz-ended`; this card sets no different state in the quiz. T2 ladder: requires `conductor-depth-heard`, so it never competes with the bit-depth beat. The `not quiz-passed quiz-sound-representation` term keeps the handoff askable after a failed attempt and retires it on the pass (P5).
-
-  - id: topic-conductor-default
-    actorId: npc-choirmaster
-    match: { kind: askTell, objectIds: [] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        Again, from the top. Ask about samples, depth or storage. Keep time. The baton is waiting.
-      - >-
-        The press operator would drop half the choir and call it smaller. I remain patient, beat by beat. Ask about the pipes.
-      - >-
-        The AI sends notes by the dozen. I let them gather dust. Ask about the desk.
-    strategy: { kind: rotating }
-    effects: []
-    prompt: >-
-      (You could ask about samples, depth or storage.)
-    authoring:
-      note: >-
-        Free-text DefaultAskTellTopic (A6); the rude surface and the patience both stay in voice.
-
-  - id: topic-keeper-units
-    actorId: npc-stack-keeper
-    match: { kind: askTell, objectIds: [data-storage-units] }
-    isActive: { kind: not, of: { kind: npc-knows, actorId: npc-stack-keeper, topicId: data-storage-units } }
-    responses:
-      - >-
-        Count twice, stack once. Bit, nibble, byte, KB, MB, GB, TB, PB. Each rung is a little dustier than the last. From byte upward every joint is ×1024. The brass plate says one kilobyte holds 1,024 bytes. I seal the shelves because the labels are flaking.
-    strategy: { kind: once }
-    effects:
-      - { kind: learn-topic, actorId: npc-stack-keeper, topicId: data-storage-units }
-      - { kind: set-flag, flag: stacks-sealed, value: true }
-    prompt: >-
-      (You could ask how the shelves are counted.)
-    authoring:
-      note: >-
-        Second in-world route to the editor-assigned `stacks-sealed` disarm flag for `hazard-bit-rot` (accepted `hazards.md` line 41; topic file §7); the hub-side route is `topic-foreman-lift`, which remains usable before room entry. The response says the keeper seals the shelves because "the labels are flaking" — the H1 telegraph in the keeper's voice, with no hint and no course fact in the telegraph clause. Two further clues for capacity work: the brass plate and the rung markings (N6). No new flag or alias is introduced here.
-
-  - id: topic-keeper-capacity
-    actorId: npc-stack-keeper
-    match: { kind: askTell, objectIds: [data-storage-units] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-stack-keeper, topicId: data-storage-units }, { kind: flag-set, flag: stacks-sealed }, { kind: not, of: { kind: quiz-passed, quizId: quiz-storage-units } }] }
-    responses:
-      - >-
-        Count twice, stack once. Read the rung you are on. Climb one joint at a time. Do not skip a rung. The shelves notice. I send the AI the figure exactly as I find it. Flaking labels and all.
-    strategy: { kind: sequence }
-    effects:
-      - { kind: start-quiz, quizId: quiz-storage-units, actorId: npc-stack-keeper }
-    prompt: >-
-      (You could ask how to move between rungs, or ask for the tally.)
-    authoring:
-      note: >-
-        Method only; no worked capacity. Prose chain only, not the inconsistent equivalence column (topic file §6). Second beat on `data-storage-units`, gated on the puzzle flag `stacks-sealed` rather than `npc-knows` (T2). Post-quiz state: `actorstate-ready` on `quiz-ended`; this card sets no different state in the quiz. T2 ladder: the `npc-knows` complement against `topic-keeper-units` keeps the two mutually exclusive. The `not quiz-passed quiz-storage-units` term keeps the handoff askable after a failed attempt and retires it on the pass (P5).
-
-  - id: topic-keeper-default
-    actorId: npc-stack-keeper
-    match: { kind: askTell, objectIds: [] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        Count twice, stack once. Ask about the rungs or the capacity. I keep both in order, dust and all.
-      - >-
-        The labels are flaking. I have not sealed the top shelf yet. It gives a little sigh when the air moves. Please don't climb it unannounced.
-      - >-
-        I send the AI a tally every turn, neat as I can make it. It has never once replied thank you.
-    strategy: { kind: rotating }
-    effects: []
-    prompt: >-
-      (You could ask about the rungs or the capacity.)
-    authoring:
-      note: >-
-        Free-text DefaultAskTellTopic (A6); the flaking labels are the hazard telegraph (H1).
-
-  - id: topic-operator-lossy
-    actorId: npc-press-operator
-    match: { kind: askTell, objectIds: [data-compression] }
-    isActive: { kind: not, of: { kind: npc-knows, actorId: npc-press-operator, topicId: data-compression } }
-    responses:
-      - >-
-        Nobody will miss it. Lossless gives the file back exactly. Lossy keeps less and looks a little softer, like a photograph left in the sun. Both ends of the lever are labelled, plain as day. Two sample trays sit in the ratio window. Choose before you commit a file. The critic and the choirmaster will argue whichever you pick.
-    strategy: { kind: once }
-    effects:
-      - { kind: learn-topic, actorId: npc-press-operator, topicId: data-compression }
-      - { kind: enter-node, actorId: npc-press-operator, nodeId: node-operator-choose }
-    prompt: >-
-      (You could ask what the two ends of the lever do.)
-    authoring:
-      note: >-
-        Two clues for the climax choice: the lever labels and the two sample trays in the ratio window (N6). Its `learn-topic` is what `topic-operator-ratio` requires, so lossy is answered before the ratio.
-
-  - id: topic-operator-ratio
-    actorId: npc-press-operator
-    match: { kind: askTell, objectIds: [data-compression] }
-    isActive: { kind: all, of: [{ kind: npc-knows, actorId: npc-press-operator, topicId: data-compression }, { kind: flag-set, flag: archive-packed }, { kind: not, of: { kind: quiz-passed, quizId: quiz-data-compression } }] }
-    responses:
-      - >-
-        Nobody will miss it. Through the glass window you get an original column and a compressed column. The ratio is the original divided by the compressed. The window shows the columns only. Fill it in yourself. Then take the compliance figure to the audit.
-    strategy: { kind: sequence }
-    effects:
-      - { kind: start-quiz, quizId: quiz-data-compression, actorId: npc-press-operator }
-    prompt: >-
-      (You could ask how the ratio is worked out, or ask for the audit.)
-    authoring:
-      note: >-
-        Ratio definition as given in the brief; no worked numbers. Second beat on `data-compression`, gated on the puzzle flag `archive-packed` rather than `npc-knows` (T2). Post-quiz state: `actorstate-ready` on `quiz-ended`; this card sets no different state in the quiz. The `not quiz-passed quiz-data-compression` term keeps the handoff askable after a failed attempt and retires it on the pass (P5).
-
-  - id: topic-operator-default
-    actorId: npc-press-operator
-    match: { kind: askTell, objectIds: [] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        Nobody will miss it. Ask about lossy, lossless or the ratio window. The press is running sweet today.
-      - >-
-        The critic wants every pixel. The choirmaster wants every sample. I want the smaller tray. Who can blame me?
-      - >-
-        The AI praised my last report. Embarrassing, really. Ask about the press instead.
-    strategy: { kind: rotating }
-    effects: []
-    prompt: >-
-      (You could ask about lossy, lossless or the ratio.)
-    authoring:
-      note: >-
-        Free-text DefaultAskTellTopic (A6).
-
-conversationNodes:
-  - id: node-predecessor-advice
-    actorId: npc-predecessor
-    isSticky: false
-    topicIds: [topic-predecessor-comic-sans, topic-predecessor-geese, topic-predecessor-duck-as-bit]
-    defaultTopicId: topic-predecessor-default
-    authoring:
-      note: >-
-        Deliberate teaching beat on the Boolean duck, entered from `topic-predecessor-duck-as-bit` after the cartridge beat has been heard. Inside the node the live content is the geese keyword topic and the default; the comic-sans and duck beats are listed so the node carries the actor's full teaching set, but both are retired by the time it opens. Expires after one turn; no timeout.
-
-  - id: node-foreman-switch-lesson
-    actorId: npc-the-foreman
-    isSticky: false
-    topicIds: [topic-foreman-switches, topic-foreman-lift]
-    defaultTopicId: topic-foreman-predecessor
-    authoring:
-      reserved: true
-      note: >-
-        Reserved and deliberately unentered in this card. It was to be entered from `topic-foreman-switches`, but that topic also starts `quiz-switchyard`, and `start-quiz` exits any active node before the quiz, so no conversational turn could happen inside the node. The foreman's teaching now lands in the ordinary topic responses (`topic-foreman-switches` and `topic-foreman-lift`). The artifact stays defined with a valid `defaultTopicId` and no turn timeout (T3); no new topic ID is allocated.
-
-  - id: node-operator-choose
-    actorId: npc-press-operator
-    isSticky: true
-    topicIds: [topic-operator-lossy, topic-operator-ratio]
-    defaultTopicId: topic-operator-default
-    authoring:
-      stickyReason: >-
-        The climax puzzle needs the player to tell lossy from lossless before committing a file; comparing the two trays and the ratio window takes several turns, so the node must stay open across them (T3). It still ends on `bye`, on leaving the room or on `start-quiz`; there is no turn timeout.
+conversationNodes: []

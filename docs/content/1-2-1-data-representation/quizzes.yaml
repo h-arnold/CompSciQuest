@@ -1,638 +1,1235 @@
+# quizzes card for the Relay Tower, area-1-2-1-data-representation.
+# Course facts cite docs/exam-specs/wjec-unit1.md §1.2.1, plus §1.1.1 for the
+# awareness prologue. Rules: P3, P4, P5, N3, N4, N5, N10, D1 to D4, V1 to V3.
 kind: quiz
 areaId: 1-2-1-data-representation
 status: approved
 topicIds: [switch-to-bit, data-types, number-conversion, character-representation, graphics-representation, sound-representation, data-storage-units, data-compression]
 
 quizzes:
-  - id: quiz-switchyard
-    actorId: npc-the-foreman
+  - id: quiz-relay-prologue
+    actorId: npc-relay-engineer
     topicId: switch-to-bit
     score: 0
-    questionIds: [q-dr-01, q-dr-02, q-dr-03]
+    questionIds: [q-relay-pro-1, q-relay-pro-2]
     passMark: 2
     onPass:
-      - { kind: complete-topic, topicId: switch-to-bit }
-      - { kind: set-flag, flag: quiz-passed:quiz-switchyard, value: true }
-      - { kind: message, text: "The foreman checks your switch and signs the maintenance sheet. He caps the pen. The belt keeps clicking. 'Paperwork's done. Stair's open.' The way up to the Binary Hall waits as always." }
+      - kind: complete-topic
+        topicId: switch-to-bit
+      - kind: set-flag
+        flag: quiz-passed:quiz-relay-prologue
+        value: true
+      - kind: message
+        text: >-
+          The engineer throws the lever and the log ticks over once. Marvellous.
+          The rehearsal is entered in the book, the housing reads SET, and the up
+          stair is yours. Go up when you are ready.
     onFail:
-      - { kind: change-lives, delta: 0, reason: "the foreman charges nothing for a rehearsal on the switch floor" }
-      - { kind: move-player, roomId: room-switch-floor, reason: "the gauge and the rehearsal switches are back on the switch floor" }
-      - { kind: message, text: "The foreman writes the slip on scrap paper and pockets it. 'Again, when you're ready.' The belt keeps its patient click. The needles rest where the rehearsal left them." }
-    hintSequenceId: hint-switchyard
+      - kind: change-lives
+        delta: 0
+        reason: >-
+          The rehearsal is free and no life is spent on it.
+      - kind: move-player
+        roomId: room-switch-gallery
+        reason: >-
+          The rehearsal lever and the old rack are in the switch gallery.
+      - kind: message
+        text: >-
+          The engineer writes the missed step on a scrap of tape and pins it
+          beside the lever. Marvellous. The log stays open, nothing is charged,
+          and the rehearsal switch waits where you left it. Throw the lever and
+          try again.
     authoring:
+      teachingIntent: >-
+        Awareness depth only, from §1.1.1 under "learners should be aware of".
+        The transistor is a tiny switch, early transistors replaced vacuum tubes,
+        and transistors are packed onto chips. No physics, thresholds or truth
+        tables are taught, and the quiz scores nothing.
+      dialoguePlan:
+        resident: >-
+          npc-relay-engineer, the brash sarcastic mechanic who runs the rehearsal
+          and the tick. Without them master-set never lands and the tower cannot
+          advance. They answer to no one and say so.
+        voice: >-
+          Brash, rude and wittily sarcastic, delivered straight, with a short
+          barbed setup before a plain technical sentence. Recurring phrase
+          "Marvellous." used at most once per response. They never say the tick
+          is an audit, that the rehearsal is scored, or that a transistor has
+          moving parts at switch scale.
+        handoff: >-
+          Offers the free unscored check at the gallery rack and returns to
+          room-switch-gallery, because the hall is gated by master-set.
       framing: >-
-        N3 — the foreman needs the switch described in writing before he will sign the AI's "paperwork"; a challenge on his own floor, never a stop-and-answer. Awareness depth only (§1.1.1), score 0 and no life loss (topic file §6). Delta 0 and the switch-floor return are the approved prologue exception to the normal level-start fail path (difficulty-and-fairness.md); flagged for the editor against the generic "declared level start" wording.
+        N3 and P5. A rehearsal inside the tower on the engineer's own rack, never a
+        stop and answer. The zero life change satisfies the quiz-content gate
+        while keeping the prologue harmless, as in the retired and ward cards.
 
-  - id: quiz-data-types
-    actorId: npc-the-foreman
+  - id: quiz-relay-types
+    actorId: npc-bin-warden
     topicId: data-types
     score: 1
-    questionIds: [q-dr-04, q-dr-05, q-dr-06, q-dr-07]
+    questionIds: [q-relay-typ-1, q-relay-typ-2, q-relay-typ-3, q-relay-typ-4]
     passMark: 3
     onPass:
-      - { kind: complete-topic, topicId: data-types }
-      - { kind: set-flag, flag: quiz-passed:quiz-data-types, value: true }
-      - { kind: message, text: "The foreman squares the board with a satisfied stroke. 'That's the lot sorted.' The route diagram stays on the wall. One corner lifts in the draught. You can read it again any time." }
+      - kind: complete-topic
+        topicId: data-types
+      - kind: set-flag
+        flag: quiz-passed:quiz-relay-types
+        value: true
+      - kind: message
+        text: >-
+          The bin warden checks each sample and pats the right bin. Bore da.
+          Right bin, right sample. The legend stays on the bench, so you can read
+          it again whenever you like.
     onFail:
-      - { kind: change-lives, delta: -1, reason: "a sample went into the wrong bin" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "the type bins and the route diagram are back in the Binary Hall" }
-      - { kind: message, text: "The foreman writes the bin number on his cuff. He glances at the board and points back to the hall. 'Samples are patient. Go and be too.' The bins keep their places. Bring the sample when ready." }
-    hintSequenceId: hint-data-types
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          A sample went into the wrong bin at the type rack.
+      - kind: move-player
+        roomId: room-relay-hall
+        reason: >-
+          The type bins and the legend are in the relay hall.
+      - kind: message
+        text: >-
+          The bin warden folds the wrong sample back into its envelope and sets
+          it on the bench. Right bin, right sample. Nothing in the hall has
+          moved, and the legend is still there to read. Try the bins again when
+          you are ready.
     authoring:
+      teachingIntent: >-
+        Formal terms with plain glosses from §1.2.1 L525 to L532 and the table
+        at L584 to L590. Boolean, character, integer, real and string, each
+        with its appropriate use. Five type bins carry the teaching beat.
+      dialoguePlan:
+        resident: >-
+          npc-bin-warden, the warm motherly keeper of the five bins who fusses
+          over every sample. They answer to the pupils rather than the tape and
+          would trade a biscuit for a correct answer.
+        voice: >-
+          Warm, compassionate and firm, with small accurate Welsh endearments
+          that are never a joke target. Recurring phrase "Right bin, right
+          sample." They never say an integer and a real are the same, that a
+          string is one letter, or that the AI designed the bins.
+        handoff: >-
+          Returns to room-relay-hall with topic and puzzle progress intact.
+          One accurate greeting, Bore da, appears once in this card.
       framing: >-
-        N3 — the foreman runs the type bins at the hall and needs each sample filed before he signs off the floor; the challenge belongs to his workspace.
+        N3 and N4. The challenge belongs to the warden's type bin workspace and
+        uses only the guidance's own sample values.
 
-  - id: quiz-number-systems
-    actorId: npc-nibble-clerk
+  - id: quiz-relay-conversion
+    actorId: npc-carry-surveyor
     topicId: number-conversion
     score: 1
-    questionIds: [q-dr-08, q-dr-09, q-dr-10, q-dr-11]
+    questionIds: [q-relay-con-1, q-relay-con-2, q-relay-con-3, q-relay-con-4]
     passMark: 3
     onPass:
-      - { kind: complete-topic, topicId: number-conversion }
-      - { kind: set-flag, flag: quiz-passed:quiz-number-systems, value: true }
-      - { kind: message, text: "The clerk checks the four bead columns and draws a neat line beneath them. He straightens the line by a hair. 'Columns of four, please.' The carry track light goes out. The tray beneath gives one last click." }
+      - kind: complete-topic
+        topicId: number-conversion
+      - kind: set-flag
+        flag: quiz-passed:quiz-relay-conversion
+        value: true
+      - kind: message
+        text: >-
+          The surveyor checks the carry lamp and stops it dripping. Easy. It is
+          just a carry. The tally rod keeps its marks and the deck stays as you
+          found it.
     onFail:
-      - { kind: change-lives, delta: -1, reason: "the audit found an unexplained bit" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "the counters and the carry track are reached through the Binary Hall" }
-      - { kind: message, text: "The clerk circles the stray bit and sets the card down. He files it away like a complaint. 'The counters are still on the deck.' The carry track keeps its click. The tray waits for the missing bit." }
-    hintSequenceId: hint-number-systems
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          An unexplained bit turned up on the counting deck.
+      - kind: move-player
+        roomId: room-relay-hall
+        reason: >-
+          The counting deck is reached through the relay hall.
+      - kind: message
+        text: >-
+          The surveyor circles the stray bit on the card and files the card
+          away. Easy, they say, though the lamp is still dripping. The tally rod
+          keeps its marks. Clear the lamp and work the sum again.
     authoring:
+      teachingIntent: >-
+        Conversion, binary addition, arithmetic shifts and overflow and
+        underflow from §1.2.1 L534 to L539. Only the guidance's verified worked
+        examples appear. No worked shift or overflow number is asserted, because
+        the guidance gives none.
+      dialoguePlan:
+        resident: >-
+          npc-carry-surveyor, the overconfident surveyor who declares every
+          carry easy while the lamp leaks spare ones. They answer to the tally
+          rod and want to be proved right.
+        voice: >-
+          Breezy, over certain and occasionally caught out, with one confident
+          sentence then the correction. Recurring phrase "It is just a carry."
+          They never give a shift or overflow number, never call guessing a
+          method, and never call the lamp an AI device.
+        handoff: >-
+          Returns to room-relay-hall with topic and puzzle progress intact.
       framing: >-
-        N3 — the clerk audits the bead columns on the hex deck and will not sign off a ragged row; all four items use the guidance's own worked values or its stated rules. No worked shift or overflow numbers are asserted (spec-check flag in topic file §6).
+        N3 and PCK-DEPTH. Values come from the worked examples in the teacher
+        guidance. The shift and overflow item tests the concept with no number.
 
-  - id: quiz-character-representation
-    actorId: npc-typesetter
+  - id: quiz-relay-characters
+    actorId: npc-character-registrar
     topicId: character-representation
     score: 1
-    questionIds: [q-dr-12, q-dr-13, q-dr-14, q-dr-15]
+    questionIds: [q-relay-cha-1, q-relay-cha-2, q-relay-cha-3, q-relay-cha-4]
     passMark: 3
     onPass:
-      - { kind: complete-topic, topicId: character-representation }
-      - { kind: set-flag, flag: quiz-passed:quiz-character-representation, value: true }
-      - { kind: message, text: "The typesetter slides your tile into the case. The lid clicks shut. 'Every mark has its place.' The spare drawer stays open a finger's width. It seems to hold one more secret." }
+      - kind: complete-topic
+        topicId: character-representation
+      - kind: set-flag
+        flag: quiz-passed:quiz-relay-characters
+        value: true
+      - kind: message
+        text: >-
+          The registrar stamps the last tile and straightens the stack. Lovely.
+          Every mark has its number, and the case lid stays open for another
+          look.
     onFail:
-      - { kind: change-lives, delta: -1, reason: "a tile went back into the wrong slot" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "the character case is reached through the Binary Hall" }
-      - { kind: message, text: "The typesetter returns the tiles to their slots, one by one. He has done it all before. 'The case is unchanged.' The spare drawer stays where it was. The case waits for you." }
-    hintSequenceId: hint-representation
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          A tile went back into the wrong slot at the type rack.
+      - kind: move-player
+        roomId: room-relay-hall
+        reason: >-
+          The mark racks are reached through the relay hall.
+      - kind: message
+        text: >-
+          The registrar returns each tile to its slot, one by one. Lovely. The
+          case is exactly as you left it, and the lid names the two sets if you
+          want to check.
     authoring:
+      teachingIntent: >-
+        Digital storage of characters and standardised character sets from
+        §1.2.1 L541 to L546. Unicode and American Standard Code for Information
+        Interchange are named. The specification does not say which characters
+        each set covers, so no membership is fixed anywhere in this quiz.
+      dialoguePlan:
+        resident: >-
+          npc-character-registrar, who presents warmth but is barbed underneath,
+          filing every character tile. They want every mark numbered and every
+          form neat.
+        voice: >-
+          A sweet surface with one plain barbed clause underneath, never a
+          qualification built in two parts, and at most one faint compliment per
+          response. Recurring phrase "Lovely." They never say which characters
+          each standard set covers, never fix the dropped Welsh character key,
+          and never call
+          the AI's form authoritative.
+        handoff: >-
+          Returns to room-relay-hall with topic and puzzle progress intact. The
+          dropped Welsh character membership key is absent from every item.
       framing: >-
-        N3 — the typesetter sets the challenge over the tile case and wants no mark refused a slot. No question fixes which character set covers ŵ; that key is blocked by the spec-check flag in topic file §6 and the fully spec-backed character/string alternative is used instead.
+        N3 and PCK-ACC. The case and the lid carry the beat. No question asserts
+        a fact about character set coverage that the specification omits.
 
-  - id: quiz-graphics-representation
-    actorId: npc-mosaic-critic
+  - id: quiz-relay-graphics
+    actorId: npc-mosaic-framer
     topicId: graphics-representation
     score: 1
-    questionIds: [q-dr-16, q-dr-17, q-dr-18, q-dr-19]
+    questionIds: [q-relay-gra-1, q-relay-gra-2, q-relay-gra-3, q-relay-gra-4]
     passMark: 3
     onPass:
-      - { kind: complete-topic, topicId: graphics-representation }
-      - { kind: set-flag, flag: quiz-passed:quiz-graphics-representation, value: true }
-      - { kind: message, text: "The critic measures the mosaic twice. He frowns at the second measurement, then nods. 'Show me the pixels.' The curves held. The pixel grid stays squared off beside them, sulking." }
+      - kind: complete-topic
+        topicId: graphics-representation
+      - kind: set-flag
+        flag: quiz-passed:quiz-relay-graphics
+        value: true
+      - kind: message
+        text: >-
+          The framer wipes the glass and apologises to the frame. Forgive the
+          frame. The curve held its shape, the pixels kept their places, and the
+          mosaic stays on the bench.
     onFail:
-      - { kind: change-lives, delta: -1, reason: "image storage counted on the wrong materials" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "the picture mosaic is reached through the Binary Hall" }
-      - { kind: message, text: "The critic turns the ruler over. He eyes it as if it has disappointed him. He sets it down again. 'The mosaic is where you left it.' The drafting corner stays lit. The grid squares sit where you left them." }
-    hintSequenceId: hint-representation
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          The image storage was counted on the wrong materials.
+      - kind: move-player
+        roomId: room-relay-hall
+        reason: >-
+          The mosaic frame is reached through the relay hall.
+      - kind: message
+        text: >-
+          The framer sets the ruler down carefully and apologises to the glass.
+          Forgive the frame. The mosaic is where you left it, and the frame still
+          refuses a chipped glyph.
     authoring:
+      teachingIntent: >-
+        Vector and raster, resolution, bit depth, colour depth and the storage
+        calculation from §1.2.1 L615 to L655. Colour depth is stated as bits per
+        channel, never as the historical bits per pixel convention.
+      dialoguePlan:
+        resident: >-
+          npc-mosaic-framer, the precious perfectionist who apologises to the
+          frame and sets verified tiles. They want a flawless setting and both
+          results filed.
+        voice: >-
+          Fussy and apologetic to objects, precise about pixels and channels,
+          always respectful to the pupil, with a plain gloss before the term.
+          Recurring phrase "Forgive the frame." They never say colour depth means
+          bits per pixel under this specification, never say raster scales
+          without loss, and never treat an AI quality score as real.
+        handoff: >-
+          Returns to room-relay-hall with topic and puzzle progress intact.
       framing: >-
-        N3 — the critic sets the challenge at the mosaic with the pixel lens, judging which material holds the better image. Colour depth is stated in bits per channel throughout; no older bits-per-pixel convention is used as a key (spec-check flag).
+        N3 and PCK-TERM. The worked image calculation is the guidance's own
+        1920 by 1080 example. No older bits per pixel key is used.
 
-  - id: quiz-sound-representation
-    actorId: npc-choirmaster
+  - id: quiz-relay-sound
+    actorId: npc-wave-sampler
     topicId: sound-representation
     score: 1
-    questionIds: [q-dr-20, q-dr-21, q-dr-22, q-dr-23]
+    questionIds: [q-relay-sou-1, q-relay-sou-2, q-relay-sou-3, q-relay-sou-4]
     passMark: 3
     onPass:
-      - { kind: complete-topic, topicId: sound-representation }
-      - { kind: set-flag, flag: quiz-passed:quiz-sound-representation, value: true }
-      - { kind: message, text: "The choirmaster listens to the patched recording. He lowers the baton a fraction. 'Again, from the top. That will do.' The blank dial has its lead. The forks on the rack hum along." }
+      - kind: complete-topic
+        topicId: sound-representation
+      - kind: set-flag
+        flag: quiz-passed:quiz-relay-sound
+        value: true
+      - kind: message
+        text: >-
+          The sampler seats the wedge and writes one line in the log. Noted. The
+          sample is clean, the bench is unchanged, and the ledger stays open.
     onFail:
-      - { kind: change-lives, delta: -1, reason: "a sample went unattended" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "the sound choir is reached through the Binary Hall" }
-      - { kind: message, text: "The choirmaster sets the forks back on the rack, one at a time. He taps the rack until it sits straight. 'The recording is unchanged.' The blank dial waits. The patch lead lies beside it, loose." }
-    hintSequenceId: hint-representation
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          A sample was taken without the wedge seated.
+      - kind: move-player
+        roomId: room-relay-hall
+        reason: >-
+          The sound bench is reached through the relay hall.
+      - kind: message
+        text: >-
+          The sampler caps the pen and says nothing more. Noted. The bench is as
+          you left it. Seat the wedge before you take the sample.
     authoring:
+      teachingIntent: >-
+        Digital storage of sound from §1.2.1 L657 to L672. Sample, channels,
+        sample rate, bit depth, bit rate and sample quality are each named once
+        and glossed. The storage formula and its worked stereo example are the
+        only figures used.
+      dialoguePlan:
+        resident: >-
+          npc-wave-sampler, the flat unflappable sampler who says almost nothing
+          and takes a precise sample. They answer to the bench and want the rate
+          named correctly.
+        voice: >-
+          Deadpan, minimal and monotone, one short clause where others make a
+          speech, with each spec term named once and glossed. Recurring phrase
+          "Noted." They never say bit rate equals bit depth, never say a higher
+          rate is free, and never say the wedge can be skipped.
+        handoff: >-
+          Returns to room-relay-hall with topic and puzzle progress intact.
       framing: >-
-        N3 — the choirmaster challenges you at the sample forks and treats a dropped sample as a betrayal; the challenge uses only the spec's terms and worked figures, with no Nyquist, aliasing or codec detail.
+        N3 and PCK-LOAD. No Nyquist, aliasing or codec detail appears. The quiz
+        stays inside the named terms and the guidance's worked example.
 
-  - id: quiz-storage-units
-    actorId: npc-stack-keeper
+  - id: quiz-relay-capacity
+    actorId: npc-capacity-auditor
     topicId: data-storage-units
     score: 1
-    questionIds: [q-dr-24, q-dr-25, q-dr-26, q-dr-27]
+    questionIds: [q-relay-cap-1, q-relay-cap-2, q-relay-cap-3, q-relay-cap-4]
     passMark: 3
     onPass:
-      - { kind: complete-topic, topicId: data-storage-units }
-      - { kind: set-flag, flag: quiz-passed:quiz-storage-units, value: true }
-      - { kind: message, text: "The stack keeper ticks the ladder rung by rung. He seals the ledger with a relieved sigh. 'Count twice, stack once.' The plate still reads one kilobyte to 1,024 bytes." }
+      - kind: complete-topic
+        topicId: data-storage-units
+      - kind: set-flag
+        flag: quiz-passed:quiz-relay-capacity
+        value: true
+      - kind: message
+        text: >-
+          The auditor runs a finger up the ladder and ticks the ledger. I
+          already checked. The shelves are sealed and the brass plate still
+          reads one kilobyte to 1,024 bytes.
     onFail:
-      - { kind: change-lives, delta: -1, reason: "a shelf was counted in the wrong base" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "the storage stacks are reached through the Binary Hall" }
-      - { kind: message, text: "The stack keeper dusts the brass plate. He mutters about decimal and turns back to the shelves. 'The ladder hasn't moved. Count them again.' The crates sit by the open arch, stacked square." }
-    hintSequenceId: hint-storage-capacity
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          A shelf was counted in the wrong base.
+      - kind: move-player
+        roomId: room-relay-hall
+        reason: >-
+          The capacity ladder is reached through the relay hall.
+      - kind: message
+        text: >-
+          The auditor dusts the brass plate and mutters about decimal. I already
+          checked. The ladder has not moved, and the plate is there when you
+          want it again.
     authoring:
+      teachingIntent: >-
+        Base two storage units and capacity calculation from §1.2.1 L562 to L571.
+        The prose chain bit, nibble, byte, kilobyte, megabyte, gigabyte, terabyte
+        and petabyte is the authority. One kilobyte is 1,024 bytes throughout.
+      dialoguePlan:
+        resident: >-
+          npc-capacity-auditor, the smug self satisfied auditor who has checked
+          every label and seals the shelves. They answer to the ladder.
+        voice: >-
+          Confident, clipped and faintly gloating over a correct total, distinct
+          from the retired stack keeper by self assurance. Recurring phrase "I
+          already checked." They never say a gigabyte is 1000 megabytes, never
+          treat the broken equivalent column as right, and never say bit rot
+          comes from the AI.
+        handoff: >-
+          Returns to room-relay-hall with topic and puzzle progress intact.
       framing: >-
-        N3 — the stack keeper checks the ladder with you, the ledger having "gone decimal again"; every item uses the base-2 prose chain only. The L683–685 equivalences are a spec-check flag and are never used as a key (topic file §6).
+        N3 and PCK-ACC. Only the prose chain is used. The conflicting equivalent
+        column at L683 to L685 is never treated as a key.
 
-  - id: quiz-data-compression
-    actorId: npc-press-operator
+  - id: quiz-relay-compression
+    actorId: npc-archive-packer
     topicId: data-compression
     score: 1
-    questionIds: [q-dr-28, q-dr-29, q-dr-30, q-dr-31, q-dr-32]
+    questionIds: [q-relay-com-1, q-relay-com-2, q-relay-com-3, q-relay-com-4, q-relay-com-5]
     passMark: 4
     onPass:
-      - { kind: complete-topic, topicId: data-compression }
-      - { kind: set-flag, flag: quiz-passed:quiz-data-compression, value: true }
-      - { kind: message, text: "The press operator reads the ratio window aloud. He shrugs as if he could sell any figure. He stamps the archive 'streamlined'. The AI's compliance note prints, then stops. The predecessor's luggage comes out the other side, slightly flatter." }
+      - kind: complete-topic
+        topicId: data-compression
+      - kind: set-flag
+        flag: quiz-passed:quiz-relay-compression
+        value: true
+      - kind: message
+        text: >-
+          The packer ties the cord and the press accepts the bale. It will never
+          fit. It fits. Somewhere past the loft a lift bell rings, as patient as
+          a chapel bell in Llanberis. The ratio window holds its two columns if
+          you want to check the figure.
     onFail:
-      - { kind: change-lives, delta: -1, reason: "the compliance figure did not balance" }
-      - { kind: move-player, roomId: room-binary-hall, reason: "the compression press is reached through the Binary Hall" }
-      - { kind: message, text: "The press operator lowers the lever. He pats the file back onto the tray. 'Nobody will miss it.' The ratio window keeps its two columns. The arch in waits where it was. The lever stays warm under your hand." }
-    hintSequenceId: hint-compression-ratio
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          The compliance figure at the press did not balance.
+      - kind: move-player
+        roomId: room-relay-hall
+        reason: >-
+          The archive loft is reached through the relay hall.
+      - kind: message
+        text: >-
+          The packer pats the loose file back onto the tray. It will never fit.
+          The press rejects loose files, so tie the bale first and state the
+          ratio. The cord is by the press.
     authoring:
+      teachingIntent: >-
+        Principles of compression, lossy and lossless, compression ratios and
+        file size reduction from §1.2.1 L687 to L700. The ratio is original size
+        divided by compressed size, and only the guidance's worked figures are
+        used.
+      dialoguePlan:
+        resident: >-
+          npc-archive-packer, the gloomy packer who expects every bale to fail
+          and still ties it correctly. They answer to the press and want a file
+          that survives unpacking.
+        voice: >-
+          Gloomy and dry, with comic pessimism aimed at the situation and
+          objects, never at the pupil's ability. Recurring phrase "It will never
+          fit." They never say lossy keeps everything, never say the ratio is
+          compressed size over original size, and never say the press will
+          choose a method. One unobtrusive place aside names Llanberis.
+        handoff: >-
+          Returns to room-relay-hall with topic and puzzle progress intact.
       framing: >-
-        N3 — the press operator demands the final figure at the press and calls compression "streamlining"; the zone climax gate. All format lists and worked figures come from the guidance's own examples only.
+        N3 and PCK-ACC. Format lists and worked figures all come from the
+        guidance's own examples, with the ratio kept in the stated direction.
 
 questions:
-  - id: q-dr-01
+  - id: q-relay-pro-1
     prompt: >-
-      The foreman taps an old rack labelled 'before'. What did the tiny switches replace?
-    options: ["vacuum tubes", "integrated circuits", "microprocessors", "multi-core CPUs"]
-    correctOptionIds: [0]
-    explanation: >-
-      The foreman thumps the old rack. Tiny switches replaced vacuum tubes. Computers became smaller, faster and more reliable. Integrated circuits, microprocessors and multi-core CPUs came later. None came before the switches.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: easy
-      misconception: >-
-        Ordering slip — learners place integrated circuits, microprocessors or multi-core CPUs before the transistor because all four appear together in the historical list.
-      spec: >-
-        §1.1.1 L320 ("Early Transistors: Replaced vacuum tubes…"), under "learners should be aware of" historical development at L141–149 and L148.
-
-  - id: q-dr-02
-    prompt: >-
-      The foreman folds his arms by the old rack. Which statement about the switches is true?
-    options: ["They replaced vacuum tubes, making computers smaller, faster and more reliable.", "They replaced integrated circuits, making computers smaller, faster and more reliable.", "They appeared after microprocessors, making computers smaller, faster and more reliable.", "They replaced vacuum tubes, making computers larger, slower and less reliable."]
-    correctOptionIds: [0]
-    explanation: >-
-      The foreman reads the old rack aloud. Early switches replaced vacuum tubes. They made computers smaller, faster and more reliable. The sign adds that modern switches come packed onto chips. Microprocessors and multi-core CPUs are later still. The last answer keeps the component and reverses every effect.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: medium
-      misconception: >-
-        Two slips: swapping early and later components in the historical sequence, and reversing the stated effects (smaller/faster/reliable) while keeping the sentence shape.
-      spec: >-
-        §1.1.1 L320–323 ("Early Transistors", "Integrated Circuits", "Microprocessors", "Modern Multi-core CPUs"); awareness depth at L141–149.
-
-  - id: q-dr-03
-    prompt: >-
-      The foreman clicks one black switch twice. That switch decides whether a line carries one or zero. Which machine part is it?
-    options: ["a transistor used as a switch, choosing one or zero", "a vacuum tube used as a switch, choosing one or zero", "an integrated circuit used as a switch, choosing one or zero", "a byte used as a switch, choosing one or zero"]
-    correctOptionIds: [0]
-    explanation: >-
-      The foreman flips the switch again. A transistor acts as a tiny switch, which is why this floor uses switches. The old rack of vacuum tubes came before them. The sign describes many transistors packed onto a chip. A byte holds eight bits and is not a component.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Component confusion — choosing the earlier vacuum tube, the later integrated circuit or the data-storage unit byte instead of the single transistor. The tiny-switch framing is the approved awareness-depth gloss in the topic file §2, not a claim about transistor physics.
-      spec: >-
-        §1.1.1 L148 and L320–321 (historical development; early transistors; integrated circuits), framed as the tiny-switch teaching note in approved topic file §2; byte = 8 bits at §1.2.1 L680.
-
-  - id: q-dr-04
-    prompt: >-
-      The foreman nudges the hall's 'age 15' bin with his boot. It holds a whole number. Which data type fits it?
-    options: ["integer", "real", "character", "Boolean"]
-    correctOptionIds: [0]
-    explanation: >-
-      The foreman tips the bin towards you. The 'age 15' sample is an integer. That is a whole number, positive or negative. A real has a decimal point. A character is one number, letter or symbol. A Boolean is a logical comparison.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: easy
-      misconception: >-
-        Treating a whole number as a real because all numbers are "numeric", or confusing the value 15 with the single character '1' or '5'.
-      spec: >-
-        §1.2.1 L527–532 (characteristics) and L584–590 (table: Integer, "age = 15").
-
-  - id: q-dr-05
-    prompt: >-
-      The foreman points to the bin labelled 'if Valid = True'. Which data type fits it?
-    options: ["Boolean", "integer", "string", "real"]
-    correctOptionIds: [0]
-    explanation: >-
-      The foreman lifts the paper flap. The 'if Valid = True' bin holds a Boolean. A Boolean is used for logical comparisons and conditions. Integers, strings and reals hold values instead.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: easy
-      misconception: >-
-        Reading "Valid" as text and choosing string, or reading "True" as a number and choosing integer or real.
-      spec: >-
-        §1.2.1 L525–532 (appropriate use, logical comparisons) and L584–590 (table: Boolean example).
-
-  - id: q-dr-06
-    prompt: >-
-      The hall's sixth bin has no label yet. The foreman hands you a tile marked 'A'. Which bin and data type fit?
-    options: ["the character bin: 'A' is a single letter", "the string bin: 'A' is a sequence of characters", "the integer bin: 'A' is a whole number", "the Boolean bin: 'A' is a condition"]
-    correctOptionIds: [0]
-    explanation: >-
-      The foreman slides the 'A' tile across the bench. A character is a single number, letter or symbol. The 'A' bin is exactly that. A string is a sequence of characters, like the email label. One letter is not a whole number or a True/False condition.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Filing one letter under string because letters "make up text", despite the guidance separating a single character from a sequence of characters.
-      spec: >-
-        §1.2.1 L587 (Character: "Single number, letter or symbol", example letter = 'A') and L590 (String example).
-
-  - id: q-dr-07
-    prompt: >-
-      The foreman sweeps a hand along the hall's board of samples. Which one is a real rather than an integer?
-    options: ["temperature = 36.4", "age = 15", "letter = 'A'", "if Valid = True"]
-    correctOptionIds: [0]
-    explanation: >-
-      The foreman rests a finger on the 'temperature 36.4' bin. A real is a number with a decimal point. That is the one. 'age 15' is the integer. 'A' is the character. 'if Valid = True' is the Boolean.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Classifying by topic rather than by characteristic — treating temperature as an integer because it is a measurement, or treating 36.4 as two integers because it contains digits.
-      spec: >-
-        §1.2.1 L584–590 (table: Real, "Numbers with decimal points", example temperature = 36.4).
-
-  - id: q-dr-08
-    prompt: >-
-      The clerk sets a fresh card on the desk. 'Convert denary 37 to binary.' Which bit pattern results?
-    options: ["101001", "100110", "100100", "100101"]
-    correctOptionIds: [3]
-    explanation: >-
-      The clerk sets the card square. Denary is everyday base ten. Divide by 2 and record each remainder. Then reverse the order. The remainders 1, 0, 1, 0, 0, 1 reversed give 100101. 101001 leaves those remainders unreversed. 100110 and 100100 slip by one at the final remainder.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Forgetting to reverse the remainders (101001), or misreading the last division's remainder so the pattern is one out (100110, 100100).
-      spec: >-
-        §1.2.1 L596–598 (Denary to Binary; worked 37 → 100101 example), with the method at L534–536.
-
-  - id: q-dr-09
-    prompt: >-
-      The clerk writes 10100101 on the card. Convert it to hexadecimal, base sixteen, by grouping into fours from the right. Which value results?
-    options: ["5A", "AA", "55", "A5"]
-    correctOptionIds: [3]
-    explanation: >-
-      The clerk draws a line between the two groups. Group the bits from the right. The group 1010 is ten, written A. The group 0101 is five. So the value is A5. 5A swaps the two groups. AA reads both as 1010. 55 reads both as 0101.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Reversing the nibble order, or assuming both nibbles are the same and copying one conversion across the whole byte.
-      spec: >-
-        §1.2.1 L608 (Binary to Hexadecimal; worked 10100101 → A5 example), with the digit-to-value table at L596.
-
-  - id: q-dr-10
-    prompt: >-
-      The clerk points to the carry track. Its rightmost column holds 1 and 1. What does the painted rule put there?
-    options: ["1 in the column, carry 1 to the next", "10 in the column, carry 0 to the next", "0 in the column, carry 0 to the next", "0 in the column, carry 1 to the next"]
-    correctOptionIds: [3]
-    explanation: >-
-      The clerk points to the painted rule. It says 1 + 1 = 10. That means 0 in the column and a carry of 1 into the next one. Writing 10 inside one column misses the carry. Putting 1 there borrows the rule for 1 + 1 + 1. Carrying 0 drops the carry.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: easy
-      misconception: >-
-        Treating "10" as a single column entry instead of 0 plus a carry; confusing 1 + 1 with 1 + 1 + 1 = 11; or forgetting the carry.
-      spec: >-
-        §1.2.1 L610–615 (binary addition rules, especially L613 "1 + 1 = 10 (which is 0 with a carry of 1)").
-
-  - id: q-dr-11
-    prompt: >-
-      The clerk slides the switches along the gutter. The last bit drops into the tin tray. Which pair of ideas fits them?
-    options: ["binary addition, then underflow", "an arithmetic shift, then underflow", "binary addition, then overflow", "an arithmetic shift, then overflow"]
-    correctOptionIds: [3]
-    explanation: >-
-      The clerk watches the bit land in the tray. The gutter is where you use an arithmetic shift. Its effect is what you must explain. A bit running past the last switch is overflow. Underflow is the other idea, but it does not match a falling bit. Binary addition belongs to the carry track, not the gutter.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: hard
-      misconception: >-
-        Confusing a shift with binary addition, or picking underflow because it sits next to overflow in the list without matching the tray's behaviour. The in-world gutter and tray are the accepted fixtures in rooms.md §3.1; the guidance names both concepts at L538–539 but gives no worked numbers.
-      spec: >-
-        §1.2.1 L538 "use arithmetic shift functions and explain their effect" and L539 "use the concept of overflow and underflow"; binary addition rules at L610–614.
-
-  - id: q-dr-12
-    prompt: >-
-      The typesetter tilts the stamp's case lid towards you. A definition is written inside. Which two character sets does it name as standardised?
-    options: ["binary and denary", "ASCII and Unicode", "JPEG and PNG", "WAV and FLAC"]
-    correctOptionIds: [1]
-    explanation: >-
-      The typesetter tilts the lid. It names Unicode and American Standard Code for Information Interchange (ASCII). These are standardised character sets for storing characters. Binary and denary are counting systems. JPEG, PNG, WAV and FLAC belong to compression, not the tile case.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: easy
-      misconception: >-
-        Confusing standardised character sets with number systems or with the file formats given as compression examples in the same section.
-      spec: >-
-        §1.2.1 L541–546 ("digital storage of characters"; "standardised character sets, including: Unicode; ASCII"); format examples at L692 and L696.
-
-  - id: q-dr-13
-    prompt: >-
-      The typesetter sets a tile and a label before you. The tile bears 'A'. The label reads 'Wales'. Which data types fit, in that order?
-    options: ["string, then character", "integer, then real", "character, then string", "Boolean, then string"]
+      The engineer taps an old rack behind the rehearsal lever. What did the
+      tiny switches replace?
+    options:
+      - integrated circuits
+      - microprocessors
+      - vacuum tubes
+      - multi core CPUs
     correctOptionIds: [2]
     explanation: >-
-      The typesetter sets them side by side. A character is a single number, letter or symbol. That makes 'A' a character. A string is a sequence of characters. That makes 'Wales' a string. Swapping them mixes up one mark with a run of marks. Integers, reals and Booleans do not store letters or words.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Filing any text under string regardless of length, so one symbol becomes a string; or treating letters as numeric types.
-      spec: >-
-        §1.2.1 L587 and L590 (Character: single number, letter or symbol; String: a sequence of characters), applied as the spec-check fallback in topic file §6.
-
-  - id: q-dr-14
-    prompt: >-
-      The typesetter holds up one tile from the case. It holds a single number, letter or symbol. Which data type is that?
-    options: ["Boolean: logical comparisons or conditions", "character: a single number, letter or symbol", "string: a sequence of characters", "integer: whole numbers, positive and negative"]
-    correctOptionIds: [1]
-    explanation: >-
-      The typesetter turns the tile over. A character is a single number, letter or symbol. The case's 'A' tile is its own example. A string holds several characters. An integer is a whole number. A Boolean is a True/False condition.
+      The engineer thumps the old rack. Early transistors replaced vacuum
+      tubes, and computers became smaller, faster and more reliable. Integrated
+      circuits, microprocessors and multi core CPUs all came later. The rule to
+      keep here is the order: the tiny switches came after the tubes.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
       misconception: >-
-        Choosing string because a digit or letter can form text, or choosing integer when the single item happens to be a number.
+        Ordering slip. Learners place integrated circuits, microprocessors or
+        multi core CPUs before the transistor because all four sit together in
+        the historical list.
       spec: >-
-        §1.2.1 L584–590 (data types table, Character row).
+        §1.1.1, guidance "Early Transistors:" at L320, under "learners should be
+        aware of" historical development. Awareness depth only per topic file §2.
 
-  - id: q-dr-15
+  - id: q-relay-pro-2
     prompt: >-
-      Each mark in the case has its own tile. A spare sits in a drawer. The typesetter closes the lid. What is stored digitally here?
-    options: ["graphics, stored as pixels", "sound, stored as samples", "characters, using standardised character sets", "a compression ratio, original over compressed"]
+      The engineer throws the lever once. One tiny switch on the rack holds a
+      zero or a one. Which part is doing that job?
+    options:
+      - a vacuum tube acting as a switch, holding zero or one
+      - a transistor acting as a switch, holding zero or one
+      - a chip acting as a switch, holding zero or one
+      - a byte acting as a switch, holding zero or one
+    correctOptionIds: [1]
+    explanation: >-
+      The engineer flips the switch again. A transistor acts as a tiny switch,
+      which is why this floor is built from switches. The vacuum tube came
+      before it. A chip holds many transistors packed together, so it is not the
+      single switch. A byte holds eight bits and is a unit of data, not a part.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Component confusion. Learners pick the earlier vacuum tube, the later
+        integrated circuit, or the data unit byte instead of the one transistor.
+        The tiny switch is the approved awareness gloss, not a claim about
+        transistor physics.
+      spec: >-
+        §1.1.1 L320 to L321 (early transistors and integrated circuits) framed
+        by the tiny switch teaching note in the approved topic file §2. Byte is
+        eight bits at §1.2.1 L680.
+
+  - id: q-relay-typ-1
+    prompt: >-
+      The bin warden lifts a sample card marked age equals 15. Which data type
+      fits a whole number like that?
+    options:
+      - real
+      - character
+      - Boolean
+      - integer
+    correctOptionIds: [3]
+    explanation: >-
+      The warden tips the card towards you. Age 15 is an integer, a whole
+      number that may be positive or negative. A real has a decimal point. A
+      character is one number, letter or symbol. A Boolean is a logical
+      comparison that is true or false.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Treating a whole number as a real because both are numeric, or confusing
+        the value 15 with a single character such as the digit 1.
+      spec: >-
+        §1.2.1 L527 to L532 (characteristics and appropriate use) and the data
+        type table at L584 to L590, Integer row with example age = 15.
+
+  - id: q-relay-typ-2
+    prompt: >-
+      The warden points to a card reading if Valid equals True. Which data type
+      fits that logical condition?
+    options:
+      - integer
+      - string
+      - Boolean
+      - real
     correctOptionIds: [2]
     explanation: >-
-      The typesetter closes the lid over the spare drawer. This is the digital storage of characters. Standardised character sets make it work. The case lid names ASCII and Unicode. Pixels belong to the mosaic. Samples belong to the choir. A ratio belongs to the press. The lid says nothing about which set holds any mark. The spare tile is just a different character.
+      The warden lifts the paper flap. If Valid equals True is a Boolean, used
+      for logical comparisons and conditions. An integer holds a whole number.
+      A string holds a sequence of characters. A real holds a number with a
+      decimal point. None of those is a condition.
     authoring:
-      assessmentObjective: AO2
-      difficulty: medium
+      assessmentObjective: AO1
+      difficulty: easy
       misconception: >-
-        Mixing the representation topics — identifying stored marks with pixels, audio samples or a compression ratio. The ŵ tile stays as in-world flavour only, per the spec-check flag.
+        Reading Valid as text and choosing string, or reading True as a number
+        and choosing integer or real.
       spec: >-
-        §1.2.1 L541–546 (digital storage of characters; standardised character sets), with the flag recorded in topic file §6 noting L541–546 names the sets but not their coverage.
+        §1.2.1 L525 to L532 (appropriate use and function of data types) and
+        L586 (Boolean row, example if Valid = True).
 
-  - id: q-dr-16
+  - id: q-relay-typ-3
     prompt: >-
-      The critic traces a smooth curve in the air. How are such curves stored?
-    options: ["as a grid of pixels with colour values", "using mathematics, such as lines and curves", "as measurements taken at time intervals", "as an index file of redundancies"]
+      The warden sets a tile marked letter equals A beside a slip marked email.
+      Which pair of types fits those two samples, in that order?
+    options:
+      - string, then character
+      - character, then string
+      - integer, then real
+      - Boolean, then string
     correctOptionIds: [1]
     explanation: >-
-      The critic traces the curve again. A vector uses mathematics to represent lines and curves. That is why these curves stay smooth. A pixel grid with colour values describes the mosaic. Measurements at time intervals belong to the choir. An index file is part of lossless compression.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: easy
-      misconception: >-
-        Calling every image a pixel grid, or borrowing the sound and compression ideas from neighbouring parts of the same section.
-      spec: >-
-        §1.2.1 L615–620 (Vector graphics stored using mathematics; Raster graphics stored in pixels), with L695 (index file) and L657–658 (sampling).
-
-  - id: q-dr-17
-    prompt: >-
-      The smooth curves grow larger. The pixel grid beside them squares off. The critic raises an eyebrow. Which statement explains this?
-    options: ["vector, because maths can scale without apparent quality loss", "raster, because each pixel keeps its colour value", "raster, because higher resolution means higher quality", "neither, because scaling always changes quality"]
-    correctOptionIds: [0]
-    explanation: >-
-      The critic watches the curve hold as it grows. A vector can scale up without losing apparent quality. That is why the curves stay smooth. A raster stores a colour value in each pixel. Higher resolution does raise quality and file size. Neither helps a pixel grid scale cleanly. The last answer denies the vector property outright.
+      The warden slides both samples across the bench. A single letter such as
+      A is a character. An email is a sequence of characters, so it is a string.
+      Swapping the two mixes one mark with a run of marks. Integers, reals and
+      Booleans do not store letters or words.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
       misconception: >-
-        Assuming the pixel-based image must scale better because each pixel keeps its value or because its resolution is higher, and missing the vector scaling property.
+        Filing any text under string regardless of length, so one symbol becomes
+        a string, or treating letters as numeric types.
       spec: >-
-        §1.2.1 L616 (vector scales without loss of apparent quality), L620 (raster pixels carry colour values), L627–629 (resolution and quality/file size).
+        §1.2.1 L587 (Character: single number, letter or symbol, example
+        letter = 'A') and L590 (String: a sequence of characters, email example).
 
-  - id: q-dr-18
+  - id: q-relay-typ-4
     prompt: >-
-      The critic points to a mosaic label. It reads '8-bit colour depth' on an RGB image. What does that mean here?
-    options: ["8 bits for the whole pixel, as in older bpp systems", "8 bits for each of red, green and blue", "8 bits for the red channel only", "24 bits for each of red, green and blue"]
-    correctOptionIds: [1]
-    explanation: >-
-      The critic taps the label twice. Colour depth uses bits per channel, written bpc. So 8-bit RGB gives 8 bits to red, 8 to green and 8 to blue. Older systems used bits per pixel, or bpp. That is where the whole-pixel reading comes from. The 24 bits is the total across three channels, not each one.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: medium
-      misconception: >-
-        Applying the historical bits-per-pixel convention to a specification that uses bits per channel, or confusing the per-channel value (8) with the combined bits per pixel (24).
-      spec: >-
-        §1.2.1 L637–642 (Colour Depth, "bits per channel" (bpc), 8-bit RGB example and the note on historical bpp); calculation at L647–648.
-
-  - id: q-dr-19
-    prompt: >-
-      One mosaic image measures 1920 × 1080 with 8-bit RGB, at 24 bits per pixel. The critic rests the ruler on the frame. How many bits are stored in the whole image?
-    options: ["49,766,400", "16,588,800", "6,220,800", "2,073,600"]
-    correctOptionIds: [0]
-    explanation: >-
-      The critic sets the ruler along the frame. Resolution gives 2,073,600 pixels. At 24 bits per pixel, the total is 2,073,600 × 24 = 49,766,400 bits. 16,588,800 uses only the 8-bit depth. 6,220,800 is the byte total after dividing by 8. 2,073,600 is the pixel count alone.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: hard
-      misconception: >-
-        Using bit depth instead of bits per pixel, stopping at the pixel count, or confusing the bit total with the later byte total in the guidance's worked chain.
-      spec: >-
-        §1.2.1 L643–653 (storage calculation; worked 1920 × 1080, 8-bit RGB, 24 bpp, 2,073,600 pixels, 49,766,400 bits, 6,220,800 bytes).
-
-  - id: q-dr-20
-    prompt: >-
-      The choirmaster taps a card by the bit rate desk. What is a sample, as that card has it?
-    options: ["a single measurement of sound at a point in time", "the number of audio channels in the recording", "the number of bits used to record each sample", "the data processed per second of sound"]
-    correctOptionIds: [0]
-    explanation: >-
-      The choirmaster turns the card face up. A sample is one measurement of sound at a point in time. Channels, bit depth and bit rate are the settings on that card. None of them is the sample itself.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: easy
-      misconception: >-
-        Confusing a single measurement with the settings around it — channel count, bit depth or bit rate.
-      spec: >-
-        §1.2.1 L657–664 (definitions of sample, channels, sample rate, bit depth, bit rate and sample quality).
-
-  - id: q-dr-21
-    prompt: >-
-      The choirmaster sets two recordings side by side. One uses a single audio channel. The other uses two. Which counts match them?
-    options: ["mono = 2, stereo = 1", "mono = 1, stereo = 4", "mono = 0, stereo = 2", "mono = 1, stereo = 2"]
-    correctOptionIds: [3]
-    explanation: >-
-      The choirmaster points from one recording to the other. Mono is 1 channel. Stereo is 2. Swapping them, inventing a fourth channel or giving mono none all break that.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: easy
-      misconception: >-
-        Swapping mono and stereo, or treating "single channel" as zero because no second channel is present.
-      spec: >-
-        §1.2.1 L659 ("Channels: The number of audio channels, mono being 1 channel and stereo being 2 channels").
-
-  - id: q-dr-22
-    prompt: >-
-      The bit rate desk has two dials. One counts samples per second. The other counts bits per sample. How do you find the bit rate?
-    options: ["divide the sample rate by the bit depth", "multiply the bit depth by the channel count", "multiply the sample rate by the bit depth", "multiply the sample rate by the duration"]
+      The warden tips another card into your hand. It reads temperature equals
+      36.4. Which type fits it while age equals 15 uses a different one?
+    options:
+      - integer, because it is a measurement
+      - character, because it is written with digits
+      - real, because it has a decimal point
+      - Boolean, because it can be true or false
     correctOptionIds: [2]
     explanation: >-
-      The choirmaster lets go of the dials. Bit rate is data processed per second of sound. You find it by multiplying sample rate by bit depth. Multiplying by duration belongs to total storage. Dividing turns the rule upside down. Channel count is not sample rate, so that product is wrong.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: medium
-      misconception: >-
-        Confusing bit rate with total storage (which includes channels and duration), or substituting channels for the sample rate in the product.
-      spec: >-
-        §1.2.1 L663 (Bit Rate = sample rate × bit depth), contrasted with L666 (total storage formula).
-
-  - id: q-dr-23
-    prompt: >-
-      The choirmaster reads the choir's figures. Stereo, 44.1 kHz, 16-bit depth, three minutes. Which expression gives the total bits stored?
-    options: ["44,100 × 16 × 180", "44.1 × 16 × 2 × 180", "44,100 × 2 × 180", "44,100 × 16 × 2 × 180"]
-    correctOptionIds: [3]
-    explanation: >-
-      The choirmaster lowers his hand. Storage size is sample rate × bit depth × channels × duration. That means 44,100 samples per second. It means 16 bits per sample, 2 channels and 180 seconds. The first answer omits channels. The third omits bit depth. The second uses 44.1, the kHz label, instead of 44,100.
+      The warden rests a finger on the decimal point. Temperature 36.4 is a
+      real, a number with a decimal point. Age 15 is the integer, because it is
+      a whole number. A character is one symbol. A Boolean is a true or false
+      condition. Being a measurement does not make 36.4 an integer.
     authoring:
       assessmentObjective: AO2
-      difficulty: hard
+      difficulty: medium
       misconception: >-
-        Dropping the channel factor for stereo, dropping bit depth, or multiplying by the kHz figure (44.1) without converting to samples per second.
+        Classifying by topic rather than by characteristic, so temperature is
+        called an integer because it is measured, or 36.4 is read as two
+        integers because it contains digits.
       spec: >-
-        §1.2.1 L666–670 (storage formula and worked stereo 44.1 kHz, 16-bit, 180-second example).
+        §1.2.1 L589 (Real: numbers with decimal points, example temperature =
+        36.4), contrasted with L588 (Integer).
 
-  - id: q-dr-24
+  - id: q-relay-con-1
     prompt: >-
-      The stack keeper wipes the brass plate on the stacks and clears his throat. It gives one plain figure. How many bytes are in one kilobyte?
-    options: ["1,024", "1,000", "512", "8"]
-    correctOptionIds: [0]
+      The surveyor writes denary 37 on the tally rod. Which bit pattern comes
+      from dividing by two and reversing the remainders?
+    options:
+      - 101001
+      - 100110
+      - 100101
+      - 100100
+    correctOptionIds: [2]
     explanation: >-
-      The stack keeper polishes the brass plate. It states that one kilobyte holds 1,024 bytes. 1,000 is the decimal reading the ladder excludes. 8 is the bits in a byte. 512 is half a kilobyte.
+      The surveyor sets the card square. Denary is everyday base ten. Divide by
+      two and record each remainder, then reverse the order. The remainders
+      give 100101. The pattern 101001 leaves them unreversed. The patterns
+      100110 and 100100 slip by one at the last remainder.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Forgetting to reverse the remainders, or misreading the final division
+        so the pattern is one out. All four options are plausible binary slips.
+      spec: >-
+        §1.2.1 L596 to L598, Denary to Binary, with the guidance's worked
+        example 37 to 100101.
+
+  - id: q-relay-con-2
+    prompt: >-
+      The surveyor groups 10100101 into fours from the right. Which hexadecimal
+      value results?
+    options:
+      - 5A
+      - A5
+      - AA
+      - 55
+    correctOptionIds: [1]
+    explanation: >-
+      The surveyor draws a line between the two groups. Reading from the right,
+      1010 is ten, written A, and 0101 is five. Together they give A5. The value
+      5A swaps the two groups. AA reads both as 1010. 55 reads both as 0101.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Reversing the nibble order, or assuming both nibbles are the same and
+        copying one conversion across the whole byte.
+      spec: >-
+        §1.2.1 L608, Binary to Hexadecimal, with the guidance's worked example
+        10100101 to A5 and the digit values at L596.
+
+  - id: q-relay-con-3
+    prompt: >-
+      The surveyor points at the painted rule beside the carry lamp. What does
+      1 plus 1 give in binary addition?
+    options:
+      - 10 in the column, carry 0 to the next
+      - 1 in the column, carry 0 to the next
+      - 1 in the column, carry 1 to the next
+      - 0 in the column, carry 1 to the next
+    correctOptionIds: [3]
+    explanation: >-
+      The surveyor points to the painted rule. It says 1 plus 1 is 10. That
+      means 0 in the column and a carry of 1 into the next one. Writing 10
+      inside one column misses the carry. Putting 1 there with no carry drops
+      it. Putting 1 there with a carry uses the rule for three ones instead.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
       misconception: >-
-        Applying the decimal prefix meaning to a base-2 unit, or confusing bytes with bits.
+        Treating 10 as a single column entry instead of 0 plus a carry,
+        confusing 1 plus 1 with 1 plus 1 plus 1, or forgetting the carry.
       spec: >-
-        §1.2.1 L562–566 ("kilobyte (i.e. 1,024 bytes)"); brass plate in accepted rooms.md §3.
+        §1.2.1 L610 to L615, binary addition rules, especially L613: 1 + 1 = 10,
+        which is 0 with a carry of 1.
 
-  - id: q-dr-25
+  - id: q-relay-con-4
     prompt: >-
-      The stack keeper sets a foot on the ladder's bottom rung. Which sequence matches its rungs?
-    options: ["bit → byte → nibble → KB → MB → GB → TB → PB", "bit → nibble → byte → KB → MB → GB → TB → PB", "bit → nibble → byte → KB → MB → GB → PB → TB", "byte → nibble → bit → KB → MB → GB → TB → PB"]
-    correctOptionIds: [1]
-    explanation: >-
-      The stack keeper rests a foot on the bottom rung. The ladder runs bit, nibble, byte. Then come kilobyte, megabyte, gigabyte, terabyte and petabyte. From byte upward, each rung holds 1,024 of the one below. The other options swap nibble and byte. They also swap the last two rungs or reverse the first three.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: medium
-      misconception: >-
-        Putting byte before nibble because it is the better-known unit, or placing petabyte before terabyte.
-      spec: >-
-        §1.2.1 L562–570 (base-2 prefixes in order, with 1,024 relationships), using the prose chain only, not the flagged equivalences at L683–685.
-
-  - id: q-dr-26
-    prompt: >-
-      The stack keeper nods at a shelf. It holds 3 KB. 'How many bytes?' he asks, already reaching for the ledger.
-    options: ["3,072", "3,000", "24", "1,024"]
-    correctOptionIds: [0]
-    explanation: >-
-      The stack keeper opens the ledger at a fresh page. Each KB holds 1,024 bytes. So 3 KB holds 3 × 1,024 = 3,072 bytes. 3,000 uses a decimal thousand. 24 mistakes the count for bits, using 3 × 8. 1,024 is a single KB, not three.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Multiplying by 1,000 instead of 1,024, multiplying by bits per byte instead of bytes per KB, or forgetting to scale beyond one unit.
-      spec: >-
-        §1.2.1 L566 (1 KB = 1,024 bytes), with 1 byte = 8 bits at L680.
-
-  - id: q-dr-27
-    prompt: >-
-      A crate sits by the stack keeper's open arch. It holds 2 GB. How many MB is that?
-    options: ["2,000", "1,024", "16,384", "2,048"]
+      The surveyor slides the switches along the gutter and one bit drops past
+      the last switch. Which pair of ideas fits that gutter and that dropped
+      bit?
+    options:
+      - binary addition, then underflow
+      - binary addition, then overflow
+      - an arithmetic shift, then underflow
+      - an arithmetic shift, then overflow
     correctOptionIds: [3]
     explanation: >-
-      The stack keeper checks the crate's stamped label. One gigabyte holds 1,024 megabytes. So 2 GB holds 2 × 1,024 = 2,048 MB. 2,000 uses decimal prefixes. 1,024 is only one GB. 16,384 wrongly brings bits per byte into a byte conversion.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Using decimal multipliers for base-2 prefixes, stopping at one unit, or mixing bit and byte conversions.
-      spec: >-
-        §1.2.1 L568 ("gigabyte (i.e. 1,024 megabytes)"), with the prose chain at L562–570.
-
-  - id: q-dr-28
-    prompt: >-
-      The press operator sweeps a hand over the tray of format labels. Which list gives the lossy compression formats?
-    options: ["MP3, JPEG, MPEG", "WAV, PNG, FLAC", "JPEG, PNG, BMP", "ASCII, Unicode, RGB"]
-    correctOptionIds: [0]
-    explanation: >-
-      The press operator fans the labels out on the tray. MP3, JPEG and MPEG are the lossy formats. WAV, PNG, BMP and FLAC are the lossless ones. The third list mixes the two groups. ASCII and Unicode belong to the tile case. RGB belongs to the colour model.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: medium
-      misconception: >-
-        Reversing the two format lists, half-recalling a mixed list, or treating character-set and colour-model names as file formats.
-      spec: >-
-        §1.2.1 L692 (lossy examples MP3, JPEG, MPEG) and L696 (lossless examples WAV, PNG, BMP, FLAC); RGB at L641–642.
-
-  - id: q-dr-29
-    prompt: >-
-      The press operator holds a file in each hand. What does lossless compression offer that lossy does not?
-    options: ["It reduces the file more than lossy compression does.", "It can be uncompressed back to its original form.", "It removes detail the user is unlikely to notice.", "It lowers the quality so the file shrinks further."]
-    correctOptionIds: [1]
-    explanation: >-
-      The press operator weighs one file in each hand. Lossless keeps the quality. It lets you uncompress the file back to its original form. Lossy cannot do that. Lossy usually shrinks the file more. It removes data judged less important, and quality suffers.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Swapping the defining properties of the two types — believing lossless gives the bigger saving, or that removing unnoticed detail and lowering quality belong to lossless.
-      spec: >-
-        §1.2.1 L689–696 (lossy reduces quality and removes less-important data; lossless maintains quality and restores the original form).
-
-  - id: q-dr-30
-    prompt: >-
-      The press operator points at the ratio window. It has an original column and a compressed one. How is the compression ratio worked out?
-    options: ["original size ÷ compressed size", "compressed size ÷ original size", "original size − compressed size", "original size × compressed size"]
-    correctOptionIds: [0]
-    explanation: >-
-      The press operator jabs a finger at the ratio window. Compression ratio equals original data size divided by compressed data size. Reversing the division, subtracting or multiplying all change the value and the meaning.
-    authoring:
-      assessmentObjective: AO1
-      difficulty: easy
-      misconception: >-
-        Putting the compressed size on top, or treating a ratio as a difference or product of the two sizes.
-      spec: >-
-        §1.2.1 L696 (compression ratio = original data size / compressed data size).
-
-  - id: q-dr-31
-    prompt: >-
-      The sample tray shows an original size of 1000. The compressed size is 200. Which expression gives the compression ratio?
-    options: ["200 ÷ 1000, written 2:10", "1000 − 200, written 800:1", "1000 × 200, written 200,000:1", "1000 ÷ 200, written 10:2"]
-    correctOptionIds: [3]
-    explanation: >-
-      The press operator reads the two figures off the tray. The ratio is original divided by compressed. That is 1000 ÷ 200, shown as 10:2. Reversing the division, subtracting or multiplying ignore that definition.
-    authoring:
-      assessmentObjective: AO2
-      difficulty: medium
-      misconception: >-
-        Dividing compressed by original, or using a difference or product in place of the stated ratio.
-      spec: >-
-        §1.2.1 L696–697 (worked example 1000 and 200 → 1000/200, written 10:2).
-
-  - id: q-dr-32
-    prompt: >-
-      The press operator feeds a 2000 KB file in at a 10:2 ratio. He steps back from the lever. What is the compressed file size?
-    options: ["10,000 KB", "200 KB", "1,000 KB", "400 KB"]
-    correctOptionIds: [3]
-    explanation: >-
-      The press operator takes his hand off the lever. Compressed size equals original size divided by the ratio. So 2000 ÷ (10 ÷ 2) = 400 KB. 10,000 KB applies the original size formula backwards. 200 KB divides by 10 alone. 1,000 KB just halves the original.
+      The surveyor watches the bit land in the tray. The gutter is where the
+      surveyor uses an arithmetic shift. A bit running past the last switch is
+      overflow. Underflow is the other idea the surveyor names. Binary addition
+      belongs to the carry lamp, not the gutter.
     authoring:
       assessmentObjective: AO2
       difficulty: hard
       misconception: >-
-        Confusing the compressed-size formula with the original-size formula, using only the first figure of a 10:2 ratio, or guessing a half rather than evaluating the ratio.
+        Confusing a shift with binary addition, or choosing underflow because
+        it sits beside overflow in the list without matching the tray.
       spec: >-
-        §1.2.1 L697–698 (compressed file size = original / ratio; worked 2000 KB at 10:2 → 400 KB), contrasted with L698–700 (original size formula).
+        §1.2.1 L538 (use arithmetic shift functions and explain their effect)
+        and L539 (overflow and underflow). The guidance gives no worked shift or
+        overflow number, so none is asserted.
+
+  - id: q-relay-cha-1
+    prompt: >-
+      The registrar tilts the case lid towards you. Which two standardised
+      character sets does it name?
+    options:
+      - binary and denary
+      - JPEG and PNG
+      - ASCII and Unicode
+      - WAV and FLAC
+    correctOptionIds: [2]
+    explanation: >-
+      The registrar tilts the lid further. It names Unicode and American
+      Standard Code for Information Interchange, known as ASCII. These are
+      standardised character sets for storing characters. Binary and denary are
+      counting systems. JPEG, PNG, WAV and FLAC are file formats used in
+      compression examples.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Confusing standardised character sets with number systems or with the
+        file formats given as compression examples in the same section.
+      spec: >-
+        §1.2.1 L541 to L546, digital storage of characters and standardised
+        character sets including Unicode and ASCII. Coverage is not stated, so
+        no membership is fixed.
+
+  - id: q-relay-cha-2
+    prompt: >-
+      The registrar spells out the first set on the lid. What does the name ASCII
+      stand for?
+    options:
+      - American Standard Code for Information Exchange
+      - American Standard Code for Information Retrieval
+      - American Standard Code for Information Storage
+      - American Standard Code for Information Interchange
+    correctOptionIds: [3]
+    explanation: >-
+      The registrar reads the lid aloud. ASCII stands for American Standard
+      Code for Information Interchange. The other three change the last word to
+      something the lid does not say. The name matters. The lid does not
+      say which characters the set covers.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Half recalling the expanded name and substituting a near word, or
+        assuming the name also tells you which characters are included.
+      spec: >-
+        §1.2.1 L546, "American Standard Code for Information Interchange
+        (ASCII)", listed under standardised character sets.
+
+  - id: q-relay-cha-3
+    prompt: >-
+      The registrar slides one tile across the desk and says the mark must read
+      the same on every machine. What does the case rely on?
+    options:
+      - a higher sample rate used to store sound
+      - a lossless method used to compress files
+      - a standardised character set used to store characters
+      - a deeper colour depth used to store images
+    correctOptionIds: [2]
+    explanation: >-
+      The registrar closes the lid over the tile. Characters are stored using
+      standardised character sets, which is what the case is built around. A
+      sample rate belongs to sound. A lossless method belongs to compression.
+      Colour depth belongs to images. The lid names two sets and says nothing
+      about which marks each one holds.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Mixing the representation topics by borrowing a sound, compression or
+        image idea for a character question, or assuming the set named settles a
+        membership the specification leaves open.
+      spec: >-
+        §1.2.1 L541 to L546, digital storage of characters and standardised
+        character sets, contrasted with L550 to L558 (graphics), L554 to L558
+        (sound) and L687 to L696 (compression).
+
+  - id: q-relay-cha-4
+    prompt: >-
+      The registrar holds up one tile from the case. Which data type holds a
+      single number, letter or symbol?
+    options:
+      - Boolean: logical comparisons or conditions
+      - character: a single number, letter or symbol
+      - string: a sequence of characters
+      - integer: whole numbers, positive and negative
+    correctOptionIds: [1]
+    explanation: >-
+      The registrar turns the tile over. A character holds a single number,
+      letter or symbol, and the case's A tile is the example marked on the
+      case. A string holds a sequence of characters. An integer is a whole
+      number. A
+      Boolean is a true or false condition.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Choosing string because a digit or letter can form text, or choosing
+        integer when the single item happens to be a number.
+      spec: >-
+        §1.2.1 L587, Character row: single number, letter or symbol, example
+        letter = 'A'. This is the ratified q-relay-cha-4. The proposed Welsh
+        character membership key was dropped.
+
+  - id: q-relay-gra-1
+    prompt: >-
+      The framer traces a smooth curve on the glass. How is that curve stored?
+    options:
+      - as a grid of pixels with colour values
+      - as samples taken at time intervals
+      - using mathematics, such as lines and curves
+      - as an index of redundancies in the data
+    correctOptionIds: [2]
+    explanation: >-
+      The framer traces the curve again. A vector uses mathematics to represent
+      lines and curves, which is why the curve stays smooth. A pixel grid with
+      colour values is the raster mosaic. Measurements at time intervals belong
+      to sound. An index of redundancies is part of lossless compression.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Calling every image a pixel grid, or borrowing the sound and compression
+        ideas from neighbouring parts of the same section.
+      spec: >-
+        §1.2.1 L615 to L620 (vector stored using mathematics, raster stored in
+        pixels), with L657 to L658 (sampling) and L695 (index file).
+
+  - id: q-relay-gra-2
+    prompt: >-
+      The framer taps a label reading 8 bit colour depth on an RGB image. What
+      does that mean on the framer's label?
+    options:
+      - eight bits for the whole pixel
+      - eight bits for the red channel only
+      - 24 bits for each channel
+      - eight bits for each of red, green and blue
+    correctOptionIds: [3]
+    explanation: >-
+      The framer taps the label twice. The label says bits per channel.
+      So 8 bit RGB gives eight bits to red, eight to green and eight to blue.
+      Older systems used bits per pixel, which is where the whole pixel reading
+      comes from. The 24 bits is the total across the three channels, not the
+      amount for each one.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: medium
+      misconception: >-
+        Applying the historical bits per pixel convention to a specification
+        that uses bits per channel, or confusing the per channel value with the
+        combined bits per pixel.
+      spec: >-
+        §1.2.1 L637 to L642, Colour Depth, bits per channel with the 8 bit RGB
+        example and the note on historical bits per pixel. Calculation at L647
+        to L648.
+
+  - id: q-relay-gra-3
+    prompt: >-
+      The framer enlarges the curve while the pixel grid beside it grows blocky.
+      Which statement explains the difference?
+    options:
+      - the raster scales without apparent quality loss
+      - the vector scales without apparent quality loss
+      - the pixel grid holds no colour values
+      - the vector stores one colour per pixel
+    correctOptionIds: [1]
+    explanation: >-
+      The framer watches the curve hold as it grows. A vector can be scaled up
+      without loss of apparent quality. A raster stores a colour value in each
+      pixel, so its grid shows as it grows. Higher resolution raises quality and
+      file size, but it does not make a pixel grid scale cleanly. A vector does
+      not store one colour per pixel.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Assuming the pixel based image must scale better because each pixel
+        keeps its value, or missing the vector scaling property altogether.
+      spec: >-
+        §1.2.1 L616 (vector scales without loss of apparent quality), L620
+        (raster pixels carry colour values) and L627 to L629 (resolution,
+        quality and file size).
+
+  - id: q-relay-gra-4
+    prompt: >-
+      The framer measures an image of 1920 by 1080 pixels with an RGB depth of
+      eight bits per channel, at 24 bits per pixel. How many bits does the whole
+      image store?
+    options:
+      - 16,588,800
+      - 6,220,800
+      - 49,766,400
+      - 2,073,600
+    correctOptionIds: [2]
+    explanation: >-
+      The framer sets the ruler along the frame. Resolution gives 2,073,600
+      pixels. At 24 bits per pixel, the total is 49,766,400 bits. The figure
+      16,588,800 uses only the eight bit channel depth. The figure 6,220,800 is
+      the byte total after dividing by eight. The figure 2,073,600 is the pixel
+      count on its own.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: hard
+      misconception: >-
+        Using bit depth instead of bits per pixel, stopping at the pixel count,
+        or confusing the bit total with the later byte total in the worked
+        chain.
+      spec: >-
+        §1.2.1 L643 to L653, storage calculation with the guidance's worked
+        1920 by 1080, 8 bit RGB example: 2,073,600 pixels, 49,766,400 bits,
+        6,220,800 bytes.
+
+  - id: q-relay-sou-1
+    prompt: >-
+      The sampler sets a card by the bench. What is a sample, as that card has
+      it?
+    options:
+      - the number of audio channels in the recording
+      - the bits used to record each measurement
+      - the data processed per second of sound
+      - one measurement of sound taken at a point in time
+    correctOptionIds: [3]
+    explanation: >-
+      The sampler turns the card face up. A sample is a single measurement of
+      sound taken at a specific point in time. Channels, bit depth and bit rate
+      are the settings around it. None of them is the sample itself.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Confusing a single measurement with the settings around it, namely
+        channel count, bit depth or bit rate.
+      spec: >-
+        §1.2.1 L657 to L664, definitions of sample, channels, sample rate, bit
+        depth, bit rate and sample quality.
+
+  - id: q-relay-sou-2
+    prompt: >-
+      The sampler turns two dials, one counting samples per second and one
+      counting bits per sample. How is the bit rate found?
+    options:
+      - sample rate divided by bit depth
+      - bit depth multiplied by channel count
+      - sample rate multiplied by bit depth
+      - sample rate multiplied by duration
+    correctOptionIds: [2]
+    explanation: >-
+      The sampler lets go of the dials. Bit rate is the amount of data processed
+      per second of sound, found by multiplying sample rate by bit depth.
+      Dividing turns the rule upside down. Channel count and duration belong to
+      the total storage calculation, not to the bit rate.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: medium
+      misconception: >-
+        Confusing bit rate with total storage, which also includes channels and
+        duration, or substituting channels for the sample rate in the product.
+      spec: >-
+        §1.2.1 L663 (bit rate is sample rate multiplied by bit depth),
+        contrasted with L666 (total storage formula).
+
+  - id: q-relay-sou-3
+    prompt: >-
+      The sampler sets two recordings side by side, one with a single channel
+      and one with two. Which counts match them?
+    options:
+      - mono = 2, stereo = 1
+      - mono = 0, stereo = 2
+      - mono = 1, stereo = 4
+      - mono = 1, stereo = 2
+    correctOptionIds: [3]
+    explanation: >-
+      The sampler points from one recording to the other. Mono is 1 channel and
+      stereo is 2. Swapping them, inventing a fourth channel, or giving mono no
+      channel at all break that rule.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: easy
+      misconception: >-
+        Swapping mono and stereo, or treating a single channel as zero because no
+        second channel is present.
+      spec: >-
+        §1.2.1 L659, Channels: mono being 1 channel and stereo being 2 channels.
+
+  - id: q-relay-sou-4
+    prompt: >-
+      The sampler reads the bench figures. Stereo, 44.1 kHz, 16 bit depth, three
+      minutes. Which expression gives the total bits stored?
+    options:
+      - 44.1 × 16 × 2 × 180
+      - 44,100 × 16 × 2 × 180
+      - 44,100 × 16 × 180
+      - 44,100 × 2 × 180
+    correctOptionIds: [1]
+    explanation: >-
+      The sampler lowers one hand. Storage size is sample rate multiplied by
+      bit depth, by channels, by duration in seconds. That gives 44,100 samples
+      per second, 16 bits per sample, 2 channels and 180 seconds. The expression
+      using 44.1 keeps the kHz label instead of converting it. The other two
+      omit channels or bit depth.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: hard
+      misconception: >-
+        Dropping the channel factor for stereo, dropping bit depth, or
+        multiplying by the kHz figure 44.1 without converting to samples per
+        second.
+      spec: >-
+        §1.2.1 L666 to L670, storage formula and the guidance's worked stereo
+        44.1 kHz, 16 bit, 180 second example.
+
+  - id: q-relay-cap-1
+    prompt: >-
+      The auditor wipes the brass plate on the ladder. How many bytes are in one
+      kilobyte?
+    options:
+      - 1,000
+      - 512
+      - 1,024
+      - 8
+    correctOptionIds: [2]
+    explanation: >-
+      The auditor polishes the brass plate. One kilobyte holds 1,024 bytes. The
+      figure 1,000 is the decimal reading the ladder excludes. The figure 8 is
+      the number of bits in a byte. The figure 512 is half a kilobyte.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Applying the decimal prefix meaning to a base two unit, or confusing
+        bytes with bits.
+      spec: >-
+        §1.2.1 L566, kilobyte is 1,024 bytes, within the base two chain at L562
+        to L570.
+
+  - id: q-relay-cap-2
+    prompt: >-
+      The auditor sets a foot on the bottom rung. Which sequence matches the
+      capacity ladder from smallest to largest?
+    options:
+      - bit, nibble, byte, KB, MB, GB, TB, PB
+      - bit, byte, nibble, KB, MB, GB, TB, PB
+      - bit, nibble, byte, KB, MB, GB, PB, TB
+      - byte, nibble, bit, KB, MB, GB, TB, PB
+    correctOptionIds: [0]
+    explanation: >-
+      The auditor rests a foot on the bottom rung. The ladder runs bit, nibble,
+      byte, then kilobyte, megabyte, gigabyte, terabyte and petabyte. From byte
+      upward, each rung holds 1,024 of the one below. The other orders swap
+      nibble and byte, swap the last two rungs, or reverse the first three.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: medium
+      misconception: >-
+        Putting byte before nibble because it is the better known unit, or
+        placing petabyte before terabyte.
+      spec: >-
+        §1.2.1 L562 to L570, base two prefixes in order with the 1,024
+        relationships. The prose chain is used. The conflicting equivalent
+        column at L683 to L685 is not.
+
+  - id: q-relay-cap-3
+    prompt: >-
+      The auditor nods at a shelf holding 3 KB. How many bytes is that?
+    options:
+      - 3,000
+      - 24
+      - 1,024
+      - 3,072
+    correctOptionIds: [3]
+    explanation: >-
+      The auditor opens the ledger at a fresh page. Each KB holds 1,024 bytes,
+      so 3 KB holds 3 times 1,024, which is 3,072 bytes. The figure 3,000 uses a
+      decimal thousand. The figure 24 mistakes the count for bits, using three
+      times eight. The figure 1,024 is a single KB, not three.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Multiplying by 1,000 instead of 1,024, multiplying by bits per byte
+        instead of bytes per KB, or forgetting to scale beyond one unit.
+      spec: >-
+        §1.2.1 L566 (1 KB = 1,024 bytes), with one byte as eight bits at L680.
+
+  - id: q-relay-cap-4
+    prompt: >-
+      A crate sits by the auditor's ladder. It holds 2 GB. How many MB is that?
+    options:
+      - 2,000
+      - 2,048
+      - 1,024
+      - 16,384
+    correctOptionIds: [1]
+    explanation: >-
+      The auditor checks the stamped label. One gigabyte holds 1,024 megabytes,
+      so 2 GB holds 2 times 1,024, which is 2,048 MB. The figure 2,000 uses
+      decimal prefixes. The figure 1,024 is only one GB. The figure 16,384
+      wrongly brings bits per byte into a byte conversion.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Using decimal multipliers for base two prefixes, stopping at one unit,
+        or mixing bit and byte conversions.
+      spec: >-
+        §1.2.1 L568, gigabyte is 1,024 megabytes, with the prose chain at L562
+        to L570.
+
+  - id: q-relay-com-1
+    prompt: >-
+      The packer fans the format labels across the press tray. Which list gives
+      the lossy formats?
+    options:
+      - WAV, PNG, FLAC
+      - WAV, JPEG, FLAC
+      - ASCII, Unicode, RGB
+      - MP3, JPEG, MPEG
+    correctOptionIds: [3]
+    explanation: >-
+      The packer spreads the labels out. MP3, JPEG and MPEG are the lossy
+      formats. WAV, PNG and FLAC are lossless formats. The mixed list takes one
+      from each group. ASCII and Unicode are character sets, and RGB is a colour
+      model, not a file format.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: medium
+      misconception: >-
+        Reversing the two format lists, half recalling a mixed list, or treating
+        character set and colour model names as file formats.
+      spec: >-
+        §1.2.1 L692 (lossy examples MP3, JPEG, MPEG) and L696 (lossless
+        examples WAV, PNG, BMP, FLAC). RGB is at L641 to L642.
+
+  - id: q-relay-com-2
+    prompt: >-
+      The packer holds one file in each hand. What does lossless compression
+      offer that lossy compression does not?
+    options:
+      - it always shrinks the file further
+      - it removes detail the user is unlikely to notice
+      - it can be uncompressed back to its original form
+      - it lowers quality to save more space
+    correctOptionIds: [2]
+    explanation: >-
+      The packer weighs one file in each hand. Lossless keeps the quality and
+      lets you uncompress the file back to its original form. Lossy cannot do
+      that. Lossy usually shrinks the file more, removes data judged less
+      important, and lowers quality.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Swapping the defining properties of the two types, so lossless is
+        credited with the bigger saving or with removing unnoticed detail.
+      spec: >-
+        §1.2.1 L689 to L696, lossy reduces quality and removes less important
+        data while lossless maintains quality and restores the original form.
+
+  - id: q-relay-com-3
+    prompt: >-
+      The packer points at the ratio window with its two columns. How is the
+      compression ratio worked out?
+    options:
+      - compressed size divided by original size
+      - original size divided by compressed size
+      - original size minus compressed size
+      - original size times compressed size
+    correctOptionIds: [1]
+    explanation: >-
+      The packer jabs a finger at the ratio window. Compression ratio is the
+      original data size divided by the compressed data size. Putting the
+      compressed size on top reverses it. Subtracting gives a difference, and
+      multiplying gives a product. Neither is a ratio.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Putting the compressed size on top, or treating a ratio as a difference
+        or a product of the two sizes.
+      spec: >-
+        §1.2.1 L696, compression ratio equals original data size divided by
+        compressed data size.
+
+  - id: q-relay-com-4
+    prompt: >-
+      The sample tray shows an original size of 1000 and a compressed size of
+      200. Which expression gives the compression ratio?
+    options:
+      - 1000 ÷ 200, written 10:2
+      - 200 ÷ 1000, written 2:10
+      - 1000 − 200, written 800:1
+      - 1000 × 200, written 200,000:1
+    correctOptionIds: [0]
+    explanation: >-
+      The packer reads both figures off the tray. The ratio is original divided
+      by compressed, so 1000 ÷ 200 gives 10:2. Dividing the other way gives
+      2:10. Subtracting gives 800 as a difference. Multiplying gives 200,000 as
+      a product. Only the first follows the stated definition.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Dividing compressed by original, or using a difference or a product in
+        place of the stated ratio.
+      spec: >-
+        §1.2.1 L696 to L697, worked example with original 1000 and compressed
+        200 giving 1000/200, written 10:2.
+
+  - id: q-relay-com-5
+    prompt: >-
+      The packer feeds a 2000 KB file in at a ratio of 10:2 and steps back from
+      the lever. What is the compressed file size?
+    options:
+      - 10,000 KB
+      - 1,000 KB
+      - 400 KB
+      - 200 KB
+    correctOptionIds: [2]
+    explanation: >-
+      The packer takes his hand off the lever. Compressed size is original size
+      divided by the ratio. The ratio 10:2 is the same as 5. So 2000 divided by
+      5 gives 400 KB. The figure
+      10,000 applies the original size formula backwards. The figure 1,000 just
+      halves the original. The figure 200 divides by 10 alone and ignores the
+      2 in the ratio.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: hard
+      misconception: >-
+        Confusing the compressed size formula with the original size formula,
+        using only the first figure of a 10:2 ratio, or guessing a half instead
+        of evaluating the ratio.
+      spec: >-
+        §1.2.1 L697 to L698, compressed file size equals original divided by
+        ratio, with the worked 2000 KB at 10:2 giving 400 KB.

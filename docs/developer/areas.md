@@ -203,6 +203,27 @@ items:
       useNotes: Which action sets which flag.
 ```
 
+An item may also carry an optional `targetedUses` array for a targeted
+`use <item> on <target>` that applies authored effects. The item card author supplies
+the entries and their prose. Each entry has a `targetId` naming an item ID and
+a `roomId`, may list `requires` flag names and supplies an `effects` array drawn
+from the pinned `Effect` union
+([shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier)). The field shape
+is fixed by the schema ([content-toolchain.md §2](content-toolchain.md#2-authoring-format))
+and the runtime behaviour is owned by
+[application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs).
+The identifiers in the example are placeholders. Authored cards use their own
+IDs from the brief.
+
+```yaml
+targetedUses:
+  - targetId: <target-item-id>
+    roomId: <room-id>
+    requires: [<flag-name>]
+    effects:
+      - { kind: set-flag, flag: <flag-name>, value: true }
+```
+
 ## 8. Reviewer and playtest checks
 
 `content-critic` applies the table above, checks that every gate has two clues

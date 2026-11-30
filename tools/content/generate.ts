@@ -124,7 +124,6 @@ const COLLECTION_KEYS: readonly string[] = [
   'actorStates',
   'conversationTopics',
   'quizzes',
-  'questions',
   'puzzles',
   'hazards',
   'hintSequences',
@@ -205,6 +204,7 @@ export function generateContent(
     ['areas', canonical.areas.all],
     ['rooms', canonical.rooms.all],
     ['items', canonical.items.all],
+    ['questions', canonical.questions.all],
   ] as const;
   for (const [name, entries] of canonicalKinds) {
     for (const entry of entries) {

@@ -1,17 +1,19 @@
 // Turn accounting and browser-facing authored producer acceptance for ITEM-USE-11
 // and E2E-3. Every collaborator is injected; no browser or real storage is used.
+// The accepted Relay Tower set has nine puzzles; the retired SHOW beats are
+// represented by accepted give handoffs from the Zone A cards.
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import {
-  authoredBundle,
   authoredGame,
   changedFlags,
-  FOREMAN_ID,
   gameplaySnapshot,
   producerState,
   readSave,
 } from '../fixtures/authored';
 import { makePutFixture } from '../fixtures/parser';
+
+const WARP_DRESSER_ID = 'npc-the-warp-dresser';
 
 interface ProducerAcceptanceCase {
   readonly raw: string;
@@ -19,166 +21,105 @@ interface ProducerAcceptanceCase {
   readonly heldItems: readonly string[];
   readonly flag: string;
   readonly puzzleId?: string;
+  readonly extraFlags?: Readonly<Record<string, boolean>>;
 }
 
 const EXPECTED_FLAGS: readonly string[] = [
-  'switch-cooled',
-  'switches-set',
-  'types-sorted',
-  'carry-cleared',
-  'hex-read',
-  'carries-added',
-  'row-shifted',
-  'characters-matched',
-  'picture-built',
-  'sound-sampled',
-  'stacks-sorted',
+  'type-sorted',
+  'counting-done',
+  'glyphs-verified',
+  'mosaic-framed',
+  'wave-sampled',
+  'capacity-sealed',
   'archive-packed',
-  'overflow-checked',
-  'pixels-weighed',
-  'badge-scaled',
-  'bit-rate-counted',
-  'capacity-labelled',
-  'compression-chosen',
+  'card-sequence-given',
+  'marks-done',
+  'signals-done',
 ];
 
 const PRODUCER_CASES: readonly ProducerAcceptanceCase[] = [
   {
-    raw: 'use switch gauge on belt',
-    roomId: 'room-switch-floor',
-    heldItems: ['item-switch-gauge'],
-    flag: 'switch-cooled',
+    raw: 'use type legend on bin rack',
+    roomId: 'room-relay-hall',
+    heldItems: ['item-type-legend'],
+    flag: 'type-sorted',
+    puzzleId: 'puzzle-bin-the-values',
+    extraFlags: { 'boolean-bit-linked': true },
   },
   {
-    raw: 'use switch gauge on belt',
-    roomId: 'room-switch-floor',
-    heldItems: ['item-switch-gauge'],
-    flag: 'switches-set',
-    puzzleId: 'puzzle-set-the-switches',
+    raw: 'use carry token on carry lamp',
+    roomId: 'room-counting-deck',
+    heldItems: ['item-carry-token'],
+    flag: 'counting-done',
+    puzzleId: 'puzzle-tally-the-carries',
+    extraFlags: { 'integer-binary-linked': true },
   },
   {
-    raw: 'use nibble card on carry lamp',
-    roomId: 'room-hex-deck',
-    heldItems: ['item-hex-nibble-card'],
-    flag: 'carry-cleared',
+    raw: 'use stamp pad on glyph tile',
+    roomId: 'room-mark-racks',
+    heldItems: ['item-stamp-pad', 'item-glyph-tile'],
+    flag: 'glyphs-verified',
+    puzzleId: 'puzzle-verify-the-glyphs',
+    extraFlags: { 'character-code-binary': true },
   },
   {
-    raw: 'use nibble card on nibble groups',
-    roomId: 'room-hex-deck',
-    heldItems: ['item-hex-nibble-card'],
-    flag: 'hex-read',
-    puzzleId: 'puzzle-read-nibbles',
+    raw: 'use glyph tile on mosaic frame',
+    roomId: 'room-mark-racks',
+    heldItems: ['item-glyph-tile'],
+    flag: 'mosaic-framed',
+    puzzleId: 'puzzle-frame-the-mosaic',
+    extraFlags: { 'pixel-colour-binary': true },
   },
   {
-    raw: 'use carry token on rightmost column',
-    roomId: 'room-hex-deck',
-    heldItems: [],
-    flag: 'carries-added',
-    puzzleId: 'puzzle-add-with-carries',
+    raw: 'use stamp pad on glyph tile',
+    roomId: 'room-mark-racks',
+    heldItems: ['item-stamp-pad', 'item-glyph-tile'],
+    flag: 'glyphs-verified',
+    puzzleId: 'puzzle-file-the-marks',
   },
   {
-    raw: 'use shift lever on row',
-    roomId: 'room-hex-deck',
-    heldItems: [],
-    flag: 'row-shifted',
-    puzzleId: 'puzzle-shift-the-row',
+    raw: 'use tone wedge on sound bench',
+    roomId: 'room-signal-vault',
+    heldItems: ['item-tone-wedge'],
+    flag: 'wave-sampled',
+    puzzleId: 'puzzle-sample-the-wave',
+    extraFlags: { 'bit-depth-sound-image': true },
   },
   {
-    raw: 'use ascii stamp on tiles',
-    roomId: 'room-character-tiles',
-    heldItems: ['item-ascii-stamp'],
-    flag: 'characters-matched',
-    puzzleId: 'puzzle-match-characters',
+    raw: 'use capacity rule on capacity ladder',
+    roomId: 'room-signal-vault',
+    heldItems: ['item-capacity-rule'],
+    flag: 'capacity-sealed',
+    puzzleId: 'puzzle-climb-the-ladder',
+    extraFlags: { 'storage-units-image': true },
   },
   {
-    raw: 'use pixel lens on mosaic',
-    roomId: 'room-picture-mosaic',
-    heldItems: ['item-pixel-lens'],
-    flag: 'picture-built',
-    puzzleId: 'puzzle-build-mosaic',
+    raw: 'use tone wedge on sound bench',
+    roomId: 'room-signal-vault',
+    heldItems: ['item-tone-wedge'],
+    flag: 'wave-sampled',
+    puzzleId: 'puzzle-sign-the-signals',
   },
   {
-    raw: 'use pixel lens on nibble card',
-    roomId: 'room-picture-mosaic',
-    heldItems: ['item-pixel-lens', 'item-hex-nibble-card'],
-    flag: 'pixels-weighed',
-    puzzleId: 'puzzle-weigh-the-pixels',
-  },
-  {
-    raw: 'use sample fork on bit-rate desk',
-    roomId: 'room-sound-choir',
-    heldItems: ['item-sample-fork'],
-    flag: 'sound-sampled',
-    puzzleId: 'puzzle-tune-sampling',
-  },
-  {
-    raw: 'use sample fork on unit ladder',
-    roomId: 'room-storage-stacks',
-    heldItems: ['item-sample-fork'],
-    flag: 'stacks-sorted',
-    puzzleId: 'puzzle-stack-the-bytes',
-  },
-  {
-    raw: 'use compression die',
-    roomId: 'room-compression-press',
-    heldItems: ['item-compression-die'],
+    raw: 'use bale cord on bale press',
+    roomId: 'room-archive-loft',
+    heldItems: ['item-bale-cord'],
     flag: 'archive-packed',
-    puzzleId: 'puzzle-pack-the-archive',
-  },
-  {
-    raw: 'use compression die on ascii stamp',
-    roomId: 'room-compression-press',
-    heldItems: ['item-compression-die', 'item-ascii-stamp'],
-    flag: 'compression-chosen',
-    puzzleId: 'puzzle-choose-the-compression',
-  },
-  {
-    raw: 'show foreman switch gauge',
-    roomId: 'room-binary-hall',
-    heldItems: ['item-switch-gauge'],
-    flag: 'overflow-checked',
-    puzzleId: 'puzzle-check-the-overflow-register',
-  },
-  {
-    raw: 'show foreman pixel lens',
-    roomId: 'room-binary-hall',
-    heldItems: ['item-pixel-lens'],
-    flag: 'badge-scaled',
-    puzzleId: 'puzzle-scale-the-badge',
-  },
-  {
-    raw: 'show foreman sample fork',
-    roomId: 'room-binary-hall',
-    heldItems: ['item-sample-fork'],
-    flag: 'bit-rate-counted',
-    puzzleId: 'puzzle-count-the-bit-rate',
-  },
-  {
-    raw: 'show foreman nibble card',
-    roomId: 'room-binary-hall',
-    heldItems: ['item-hex-nibble-card'],
-    flag: 'capacity-labelled',
-    puzzleId: 'puzzle-label-the-capacity',
+    puzzleId: 'puzzle-bale-the-archive',
+    extraFlags: { 'ratio-size-units': true },
   },
 ];
 
 const EXPECTED_PUZZLES: readonly string[] = [
-  'puzzle-set-the-switches',
-  'puzzle-sort-the-data-types',
-  'puzzle-read-nibbles',
-  'puzzle-add-with-carries',
-  'puzzle-shift-the-row',
-  'puzzle-match-characters',
-  'puzzle-build-mosaic',
-  'puzzle-weigh-the-pixels',
-  'puzzle-tune-sampling',
-  'puzzle-stack-the-bytes',
-  'puzzle-pack-the-archive',
-  'puzzle-choose-the-compression',
-  'puzzle-check-the-overflow-register',
-  'puzzle-scale-the-badge',
-  'puzzle-count-the-bit-rate',
-  'puzzle-label-the-capacity',
+  'puzzle-bin-the-values',
+  'puzzle-tally-the-carries',
+  'puzzle-verify-the-glyphs',
+  'puzzle-frame-the-mosaic',
+  'puzzle-file-the-marks',
+  'puzzle-sample-the-wave',
+  'puzzle-climb-the-ladder',
+  'puzzle-sign-the-signals',
+  'puzzle-bale-the-archive',
 ];
 
 function hasStateChange(batch: readonly GameEvent[]): boolean {
@@ -189,6 +130,7 @@ function observeProducer(testCase: ProducerAcceptanceCase) {
   const fixture = authoredGame({
     state: producerState(testCase.roomId, testCase.heldItems, {
       ...(testCase.puzzleId && { targetPuzzleId: testCase.puzzleId }),
+      ...(testCase.extraFlags && { extraFlags: testCase.extraFlags }),
     }),
   });
   const batch = fixture.game.submit(testCase.raw);
@@ -196,40 +138,33 @@ function observeProducer(testCase: ProducerAcceptanceCase) {
   if (!changedFlags(batch).includes(testCase.flag)) {
     failures.push(`${testCase.raw} did not set ${testCase.flag}`);
   }
-  if (testCase.raw.startsWith('show ')) {
-    const moves = batch.filter((event) => event.type === 'item-moved');
-    if (moves.length !== 1 || moves[0]?.toOwnerId !== FOREMAN_ID) {
-      failures.push(
-        `${testCase.raw} did not transfer the item once to the foreman`,
-      );
-    }
-  }
   return { batch, failures };
 }
 
-function observePut() {
-  const sample = authoredBundle.items.all.find((item) =>
-    item.name.toLowerCase().includes('decimal sample'),
-  );
-  if (sample === undefined) {
-    return {
-      batch: [] as readonly GameEvent[],
-      failures: ['the authored decimal sample is missing'],
-    };
-  }
+function observeGive() {
   const fixture = authoredGame({
-    state: producerState('room-binary-hall', [sample.id], {
-      targetPuzzleId: 'puzzle-sort-the-data-types',
-    }),
+    state: producerState(
+      'room-threading-order',
+      ['item-pattern-card-sequence'],
+      {
+        targetPuzzleId: 'puzzle-dress-the-warp',
+      },
+    ),
   });
-  const batch = fixture.game.submit('put decimal sample on real bin');
+  const batch = fixture.game.submit('give warp dresser sequence card');
   const failures: string[] = [];
-  if (!changedFlags(batch).includes('types-sorted')) {
-    failures.push('PUT did not set types-sorted');
+  if (!changedFlags(batch).includes('card-sequence-given')) {
+    failures.push('give did not set card-sequence-given');
   }
   const moves = batch.filter((event) => event.type === 'item-moved');
-  if (moves.length !== 1 || moves[0]?.fromOwnerId !== 'player') {
-    failures.push('PUT did not transfer the decimal sample exactly once');
+  if (
+    moves.length !== 1 ||
+    moves[0]?.fromOwnerId !== 'player' ||
+    moves[0]?.toOwnerId !== WARP_DRESSER_ID
+  ) {
+    failures.push(
+      'give did not transfer the sequence card once to the dresser',
+    );
   }
   return { batch, failures };
 }
@@ -241,17 +176,15 @@ function solvedPuzzles(batch: readonly GameEvent[]): string[] {
 }
 
 describe('authored item-command turns', () => {
-  it('ITEM-USE-11: USE, PUT and SHOW advance exactly one turn and blocked attempts emit friendly text with gameplay state unchanged', () => {
+  it('ITEM-USE-11: USE, PUT and GIVE advance exactly one turn and blocked attempts emit friendly text with gameplay state unchanged', () => {
     const validUse = authoredGame({
-      state: producerState('room-switch-floor', ['item-switch-gauge'], {
-        targetPuzzleId: 'puzzle-set-the-switches',
-      }),
+      state: producerState('room-switch-gallery', ['item-clock-key']),
     });
     const useBefore = readSave(validUse.game, validUse.storage).dto.state;
     validUse.bus.batches.length = 0;
-    const useBatch = validUse.game.submit('use switch gauge on belt');
+    const useBatch = validUse.game.submit('use clock key on operating lever');
     expect(validUse.game.getViewData().turn).toBe(useBefore.turn + 1);
-    expect(changedFlags(useBatch)).toContain('switches-set');
+    expect(changedFlags(useBatch)).toContain('master-set');
     expect(validUse.bus.batches).toEqual([useBatch]);
 
     const putData = makePutFixture();
@@ -268,32 +201,34 @@ describe('authored item-command turns', () => {
     ).toHaveLength(1);
     expect(validPut.bus.batches).toEqual([putBatch]);
 
-    const validShow = authoredGame({
-      state: producerState('room-binary-hall', ['item-switch-gauge'], {
-        targetPuzzleId: 'puzzle-check-the-overflow-register',
-      }),
+    const validGive = authoredGame({
+      state: producerState('room-threading-order', [
+        'item-pattern-card-sequence',
+      ]),
     });
-    const showBefore = readSave(validShow.game, validShow.storage).dto.state;
-    validShow.bus.batches.length = 0;
-    const showBatch = validShow.game.submit('show foreman switch gauge');
-    expect(validShow.game.getViewData().turn).toBe(showBefore.turn + 1);
-    expect(showBatch).toContainEqual({
+    const giveBefore = readSave(validGive.game, validGive.storage).dto.state;
+    validGive.bus.batches.length = 0;
+    const giveBatch = validGive.game.submit('give warp dresser sequence card');
+    expect(validGive.game.getViewData().turn).toBe(giveBefore.turn + 1);
+    expect(giveBatch).toContainEqual({
       type: 'item-moved',
-      itemId: 'item-switch-gauge',
+      itemId: 'item-pattern-card-sequence',
       fromOwnerId: 'player',
-      toOwnerId: FOREMAN_ID,
+      toOwnerId: WARP_DRESSER_ID,
     });
-    expect(validShow.bus.batches).toEqual([showBatch]);
+    expect(validGive.bus.batches).toEqual([giveBatch]);
 
     for (const testCase of [
       {
         raw: 'use moonstone on belt',
-        state: producerState('room-switch-floor', ['item-switch-gauge']),
+        state: producerState('room-switch-gallery', ['item-clock-key']),
         forbiddenMessage: "I don't understand that.",
       },
       {
-        raw: 'use oil can on belt',
-        state: producerState('room-switch-floor', ['item-oil-can']),
+        raw: 'use comic sans cartridge on operating lever',
+        state: producerState('room-switch-gallery', [
+          'item-comic-sans-cartridge',
+        ]),
       },
     ]) {
       const fixture = authoredGame({ state: testCase.state });
@@ -323,15 +258,15 @@ describe('authored item-command turns', () => {
 });
 
 describe('authored producer acceptance', () => {
-  it('E2E-3: the trace-pinned USE, PUT and SHOW commands set all eighteen flags and emit matching puzzle completions', () => {
+  it('E2E-3: the accepted USE and handoff commands set all producer flags and emit all nine Relay Tower puzzle completions', () => {
     const observations = PRODUCER_CASES.map((testCase) =>
       observeProducer(testCase),
     );
-    const put = observePut();
-    const batches = [...observations.map((entry) => entry.batch), put.batch];
+    const give = observeGive();
+    const batches = [...observations.map((entry) => entry.batch), give.batch];
     const failures = [
       ...observations.flatMap((entry) => entry.failures),
-      ...put.failures,
+      ...give.failures,
     ];
     expect(failures).toEqual([]);
     expect(new Set(batches.flatMap((batch) => changedFlags(batch)))).toEqual(

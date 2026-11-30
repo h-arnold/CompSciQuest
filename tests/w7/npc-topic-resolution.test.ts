@@ -14,7 +14,6 @@ import {
   authoredGame,
   authoredNpc,
   authoredState,
-  FOREMAN_ID,
   readSave,
 } from '../fixtures/authored';
 import {
@@ -32,7 +31,12 @@ import {
 } from '../fixtures/npcs';
 
 const AI_ID = 'npc-the-ai';
-const KEEPER_ID = 'npc-stack-keeper';
+// Relay Tower handoff actors. The retired Switchyard foreman and stack keeper
+// were replaced by the bin warden and the capacity auditor; the accepted NPC
+// cards give each actor a teaching beat, a clue, a quest and a catch all, so
+// the retired `stacks-sealed` flag and actor-state effects no longer exist.
+const WARDEN_ID = 'npc-bin-warden';
+const AUDITOR_ID = 'npc-capacity-auditor';
 
 function concreteSnapshot(state: GameState, actorId = AI_ID): string {
   return JSON.stringify({
@@ -147,15 +151,19 @@ describe('W7R-NPC-01 integrated resolution regressions', () => {
     expect(JSON.stringify(state)).toBe(before);
   });
 
-  it('W7R-NPC-01: units resolves to its declared keeper object ID without mutation', () => {
-    const storageState = authoredState({ roomId: 'room-storage-stacks' });
+  // Re-shaped after the Relay Tower regeneration: the retired keeper was the
+  // only actor that declared `data-storage-units`; the accepted declaration is
+  // the capacity auditor's lesson in `room-signal-vault`. The phrase, the
+  // expected object ID and the no-mutation contract are unchanged.
+  it('W7R-NPC-01: units resolves to its declared auditor object ID without mutation', () => {
+    const storageState = authoredState({ roomId: 'room-signal-vault' });
     const before = JSON.stringify(storageState);
 
     const resolved = resolverFor(authoredBundle, storageState).resolve(
       'units',
       storageState,
       undefined,
-      KEEPER_ID,
+      AUDITOR_ID,
     );
 
     expect(resolved).toEqual({
@@ -282,66 +290,69 @@ describe('W7R-NPC-01 authored ask/tell resolution', () => {
     expect(state.npcs[AI_ID]?.activeNodeId).toBe('node-ai-verdict');
   });
 
-  it('W7R-NPC-01: ask foreman about data types selects the lift topic and saves stacks-sealed', () => {
-    const lift =
-      authoredBundle.conversationTopics.getById('topic-foreman-lift');
-    expect(lift).toBeDefined();
-    const state = authoredState({
-      roomId: 'room-binary-hall',
-      flags: {
-        'quiz-passed:quiz-switchyard': true,
-        'switches-set': true,
-      },
-    });
+  // Re-shaped after the Relay Tower regeneration. `topic-foreman-lift` and its
+  // `stacks-sealed`, learn-topic and actor-state effects were retired with the
+  // foreman. Data types now belongs to `topic-warden-types-lesson` on
+  // `npc-bin-warden`, whose authored effect is the `quiz-relay-types` handoff.
+  // The contract kept is the same: one authored topic is selected, its single
+  // concrete effect fires once, and the resulting state is persisted.
+  it('W7R-NPC-01: ask bin warden about data types selects the types lesson, starts its quiz once and saves the attempt', () => {
+    const lesson = authoredBundle.conversationTopics.getById(
+      'topic-warden-types-lesson',
+    );
+    expect(lesson).toBeDefined();
+    const state = authoredState({ roomId: 'room-relay-hall' });
     const { game, storage } = authoredGame({ state });
 
-    const events = game.submit('ask foreman about data types');
+    const events = game.submit('ask bin warden about data types');
 
-    expect(spokenTexts(events)).toEqual([lift?.responses[0]]);
-    expect(state.flags['stacks-sealed']).toBe(true);
-    expect(state.npcs[FOREMAN_ID]?.knownTopics).toContain('data-types');
-    expect(state.npcs[FOREMAN_ID]?.stateId).toBe('actorstate-foreman-helpful');
-    expect(
-      events.filter(
-        (event) =>
-          event.type === 'flag-changed' && event.flag === 'stacks-sealed',
-      ),
-    ).toHaveLength(1);
-    expect(
-      events.filter(
-        (event) =>
-          event.type === 'knowledge-gained' &&
-          event.actorId === FOREMAN_ID &&
-          event.topicId === 'data-types',
-      ),
-    ).toHaveLength(1);
+    expect(spokenTexts(events)).toEqual([lesson?.responses[0]]);
+    expect(events.filter((event) => event.type === 'quiz-started')).toEqual([
+      {
+        type: 'quiz-started',
+        quizId: 'quiz-relay-types',
+        actorId: WARDEN_ID,
+      },
+    ]);
+    expect(state.quiz.activeQuizId).toBe('quiz-relay-types');
+    expect(state.npcs[WARDEN_ID]?.topicUses[lesson?.id ?? '']).toBe(1);
+    expect(state.flags['stacks-sealed']).toBeUndefined();
 
     const { dto } = readSave(game, storage);
-    expect(dto.state.flags['stacks-sealed']).toBe(true);
-    expect(dto.state.npcs[FOREMAN_ID]?.knownTopics).toContain('data-types');
-    expect(dto.state.npcs[FOREMAN_ID]?.stateId).toBe(
-      'actorstate-foreman-helpful',
-    );
+    expect(dto.state.quiz.activeQuizId).toBe('quiz-relay-types');
+    expect(dto.state.npcs[WARDEN_ID]?.topicUses[lesson?.id ?? '']).toBe(1);
+    expect(dto.state.flags['stacks-sealed']).toBeUndefined();
   });
 
-  it('W7R-NPC-01: ask keeper about units selects the authored units topic and seals the stacks', () => {
-    const units =
-      authoredBundle.conversationTopics.getById('topic-keeper-units');
-    expect(units).toBeDefined();
-    const state = authoredState({ roomId: 'room-storage-stacks' });
-    const { game } = authoredGame({ state });
+  // Re-shaped after the Relay Tower regeneration. `topic-keeper-units` and its
+  // `stacks-sealed` flag were retired with the keeper. The accepted declaration
+  // is `topic-auditor-capacity-lesson` on `npc-capacity-auditor`, whose authored
+  // effect is the `quiz-relay-capacity` handoff. The selected-topic, single
+  // concrete effect and no-retired-flag contracts are kept.
+  it('W7R-NPC-01: ask auditor about units selects the capacity lesson, starts its quiz once and saves the attempt', () => {
+    const lesson = authoredBundle.conversationTopics.getById(
+      'topic-auditor-capacity-lesson',
+    );
+    expect(lesson).toBeDefined();
+    const state = authoredState({ roomId: 'room-signal-vault' });
+    const { game, storage } = authoredGame({ state });
 
-    const events = game.submit('ask keeper about units');
+    const events = game.submit('ask auditor about units');
 
-    expect(spokenTexts(events)).toEqual([units?.responses[0]]);
-    expect(state.flags['stacks-sealed']).toBe(true);
-    expect(state.npcs[KEEPER_ID]?.knownTopics).toContain('data-storage-units');
-    expect(
-      events.filter(
-        (event) =>
-          event.type === 'flag-changed' && event.flag === 'stacks-sealed',
-      ),
-    ).toHaveLength(1);
+    expect(spokenTexts(events)).toEqual([lesson?.responses[0]]);
+    expect(events.filter((event) => event.type === 'quiz-started')).toEqual([
+      {
+        type: 'quiz-started',
+        quizId: 'quiz-relay-capacity',
+        actorId: AUDITOR_ID,
+      },
+    ]);
+    expect(state.quiz.activeQuizId).toBe('quiz-relay-capacity');
+    expect(state.flags['stacks-sealed']).toBeUndefined();
+
+    const { dto } = readSave(game, storage);
+    expect(dto.state.quiz.activeQuizId).toBe('quiz-relay-capacity');
+    expect(dto.state.flags['stacks-sealed']).toBeUndefined();
   });
 });
 

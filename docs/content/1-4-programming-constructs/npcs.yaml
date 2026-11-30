@@ -57,7 +57,7 @@ authoring:
 
 actors:
   - id: npc-the-loomwright
-    aliases: [loomwright, registrar]
+    aliases: [loomwright, bureau registrar]
     displayName: the Loomwright
     initialStateId: actorstate-loomwright-witnessing
     authoring:

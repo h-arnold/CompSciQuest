@@ -12,11 +12,11 @@ import {
 } from '../fixtures/authored';
 import { catalogueOf } from '../fixtures/persistence';
 
-const BINARY_HALL = 'room-binary-hall';
-const SWITCH_FLOOR = 'room-switch-floor';
+const RELAY_HALL = 'room-relay-hall';
+const SWITCH_GALLERY = 'room-switch-gallery';
 const ARRIVAL = 'room-arrival';
 const NETWORK_HUB = 'room-network-hub';
-const BINARY_HALL_SCORE = 5;
+const RELAY_HALL_SCORE = 5;
 
 function areaFor(bundle: ContentBundle, roomId: string): AreaDefinition {
   const area = bundle.areas.all.find((entry) => entry.roomIds.includes(roomId));
@@ -43,12 +43,12 @@ function progressRow(
   };
 }
 
-function scoredBinaryHallBundle(): ContentBundle {
+function scoredRelayHallBundle(): ContentBundle {
   return {
     ...authoredBundle,
     rooms: catalogueOf(
       authoredBundle.rooms.all.map((room) =>
-        room.id === BINARY_HALL ? { ...room, score: BINARY_HALL_SCORE } : room,
+        room.id === RELAY_HALL ? { ...room, score: RELAY_HALL_SCORE } : room,
       ),
     ),
   };
@@ -60,12 +60,12 @@ function ejectionFixture(): {
   readonly game: ReturnType<typeof authoredGame>['game'];
   readonly storage: ReturnType<typeof authoredGame>['storage'];
 } {
-  const bundle = scoredBinaryHallBundle();
-  const switchyard = progressRow(bundle, SWITCH_FLOOR, 2, [SWITCH_FLOOR]);
+  const bundle = scoredRelayHallBundle();
+  const switchyard = progressRow(bundle, SWITCH_GALLERY, 2, [SWITCH_GALLERY]);
   const arrival = progressRow(bundle, ARRIVAL, 3, [ARRIVAL]);
   const hub = progressRow(bundle, NETWORK_HUB, 7, [NETWORK_HUB]);
   const state = authoredState({
-    roomId: SWITCH_FLOOR,
+    roomId: SWITCH_GALLERY,
     progress: [switchyard, arrival, hub],
   });
   const fixture = authoredGame({
@@ -75,7 +75,7 @@ function ejectionFixture(): {
       dispatch: (): readonly Effect[] => [
         {
           kind: 'move-player',
-          roomId: BINARY_HALL,
+          roomId: RELAY_HALL,
           reason: 'enter the scored hall',
         },
         {
@@ -91,12 +91,12 @@ function ejectionFixture(): {
 }
 
 describe('W7R-AREA-01 entered-room score ownership', () => {
-  it('W7R-AREA-01: a buffered Binary Hall visit credits its resolved area before ejection', () => {
+  it('W7R-AREA-01: a buffered Relay Hall visit credits its resolved area before ejection', () => {
     const { bundle, state, game, storage } = ejectionFixture();
 
     const batch = game.submit('look');
     const { dto } = readSave(game, storage);
-    const switchyardArea = areaFor(bundle, BINARY_HALL);
+    const switchyardArea = areaFor(bundle, RELAY_HALL);
     const savedSwitchyard = dto.state.progress.find(
       (entry) =>
         entry.worldId === switchyardArea.worldId &&
@@ -118,10 +118,10 @@ describe('W7R-AREA-01 entered-room score ownership', () => {
       batch
         .filter((event) => event.type === 'room-entered')
         .map((event) => event.room.id),
-    ).toEqual([BINARY_HALL, ARRIVAL]);
+    ).toEqual([RELAY_HALL, ARRIVAL]);
     expect(savedSwitchyard).toMatchObject({
       earnedScore: 7,
-      visitedRooms: [SWITCH_FLOOR, BINARY_HALL],
+      visitedRooms: [SWITCH_GALLERY, RELAY_HALL],
     });
     expect(state.player.position).toEqual({
       worldId: arrivalArea.worldId,
@@ -135,9 +135,9 @@ describe('W7R-AREA-01 entered-room score ownership', () => {
     expect(batch.filter((event) => event.type === 'score-changed')).toEqual([
       {
         type: 'score-changed',
-        delta: BINARY_HALL_SCORE,
+        delta: RELAY_HALL_SCORE,
         total: 17,
-        reason: `room:${BINARY_HALL}`,
+        reason: `room:${RELAY_HALL}`,
       },
     ]);
   });
@@ -157,16 +157,16 @@ describe('W7R-AREA-01 entered-room score ownership', () => {
 
     const pairs = secondSaved.map((entry) => [entry.worldId, entry.areaId]);
     expect(new Set(pairs).size).toBe(pairs.length);
-    const binaryHallArea = areaFor(bundle, BINARY_HALL);
+    const relayHallArea = areaFor(bundle, RELAY_HALL);
     expect(
       secondSaved.find(
         (entry) =>
-          entry.worldId === binaryHallArea.worldId &&
-          entry.areaId === binaryHallArea.id,
+          entry.worldId === relayHallArea.worldId &&
+          entry.areaId === relayHallArea.id,
       ),
     ).toMatchObject({
       earnedScore: 7,
-      visitedRooms: [SWITCH_FLOOR, BINARY_HALL],
+      visitedRooms: [SWITCH_GALLERY, RELAY_HALL],
     });
   });
 });

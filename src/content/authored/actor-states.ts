@@ -2,10 +2,7 @@
 import type { ActorState } from '../../core/npcs/ActorState';
 
 export const actorStates: readonly ActorState[] = [
-  {"id":"actorstate-ready","stateDesc":"At ease, hands idle, turning towards you; ready to speak.","specialDesc":"Here and available to talk, with nowhere else to be."},
-  {"id":"actorstate-predecessor-glitch","stateDesc":"Flickers mid-sentence; a word or two arrives out of order, like a page turned too fast.","specialDesc":"A torn outline of a pupil, half a step out of register, its edges shivering."},
-  {"id":"actorstate-foreman-busy","stateDesc":"Oil on his cuffs, the gauge in his hand, the belt clicking under his eye.","specialDesc":"At the switches, checking the belt as if it might misbehave on purpose."},
-  {"id":"actorstate-foreman-helpful","stateDesc":"Strolling a spoke floor with a wrench, happy to explain whatever the floor has thrown up.","specialDesc":"On a round of the upper floors; calls out before you get a word out."},
+  {"id":"actorstate-ready","stateDesc":"Hands idle, turning towards you. Ready to speak.","specialDesc":"Here and available to talk, with nowhere else to be."},
   {"id":"actorstate-loomwright-witnessing","stateDesc":"Standing behind the counter with the Demonstration Book squared to the edge of the desk; the blotting paper is squared with it.","specialDesc":"The Loomwright watches you the way a blotter watches ink."},
   {"id":"actorstate-loomwright-complete","stateDesc":"The Demonstration Book reads complete to date, the stamps in one neat line, earliest first.","specialDesc":"The Loomwright's counter is tidy beyond argument. So is his expression."},
   {"id":"actorstate-warp-dresser-flustered","stateDesc":"Hands hovering over a dressing the pattern does not agree with; the apology is already rehearsed.","specialDesc":"The Warp Dresser re-reads the step hangers, doubts them, and apologises."},

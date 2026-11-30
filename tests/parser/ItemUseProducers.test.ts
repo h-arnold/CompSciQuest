@@ -1,6 +1,8 @@
 // USE/PUT/SHOW producer contracts from walkthrough.md §2/§3/§4,
 // application-and-ui.md §5/§9 and shared-rules.md §5. Handlers and systems are
 // observed through effects and events; no producer representation is prescribed.
+// The accepted Relay Tower cards own the targeted uses and the accepted Zone A
+// cards own the handoff producers that replaced the retired SHOW beats.
 import { describe, expect, it } from 'vitest';
 import type { Command } from '../../src/core/commands/Command';
 import { getCommandHandler } from '../../src/core/commands/verbs/index';
@@ -12,7 +14,6 @@ import {
   authoredGame,
   changedFlags,
   eventTypes,
-  FOREMAN_ID,
   gameplaySnapshot,
   producerState,
   readSave,
@@ -23,6 +24,12 @@ import {
   makePutFixture,
   makeTurnContext,
 } from '../fixtures/parser';
+
+const ENGINEER_ID = 'npc-relay-engineer';
+const WARP_DRESSER_ID = 'npc-the-warp-dresser';
+const SHED_OPENER_ID = 'npc-the-shed-opener';
+const WEFT_TALLY_ID = 'npc-the-weft-tally';
+const SELVEDGE_WARDEN_ID = 'npc-the-selvedge-warden';
 
 interface ProducerCase {
   readonly raw: string;
@@ -86,15 +93,12 @@ describe('authored item-use command resolution', () => {
       commands.push(command);
       return getCommandHandler(command)?.(command, context) ?? [];
     };
-    const useState = producerState('room-picture-mosaic', [
-      'item-pixel-lens',
-      'item-hex-nibble-card',
-    ]);
+    const useState = producerState('room-switch-gallery', ['item-clock-key']);
     const useFixture = authoredGame({
       state: useState,
       overrides: { dispatch },
     });
-    useFixture.game.submit('use pixel lens on nibble card');
+    useFixture.game.submit('use clock key on operating lever');
 
     const putFixtureData = makePutFixture();
     const putFixture = authoredGame({
@@ -104,21 +108,21 @@ describe('authored item-use command resolution', () => {
     });
     putFixture.game.submit('put brass key in chest');
 
-    const showState = producerState('room-switch-floor', ['item-switch-gauge']);
+    const showState = producerState('room-switch-gallery', ['item-clock-key']);
     const showFixture = authoredGame({
       state: showState,
       overrides: { dispatch },
     });
-    showFixture.game.submit('show foreman switch gauge');
+    showFixture.game.submit('show engineer winding key');
 
     expect(commands).toEqual([
       {
         kind: 'use',
-        itemId: 'item-pixel-lens',
-        targetId: 'item-hex-nibble-card',
+        itemId: 'item-clock-key',
+        targetId: 'item-master-switch-lever',
       },
       { kind: 'put', itemId: KEY_A, targetId: CHEST_ID },
-      { kind: 'show', actorId: FOREMAN_ID, itemId: 'item-switch-gauge' },
+      { kind: 'show', actorId: ENGINEER_ID, itemId: 'item-clock-key' },
     ]);
 
     const handler = getCommandHandler(commands[0]!);
@@ -133,8 +137,8 @@ describe('authored item-use command resolution', () => {
       expect(gameplaySnapshot(useState.toDto())).toBe(before);
     }
 
-    const unknownState = producerState('room-switch-floor', [
-      'item-switch-gauge',
+    const unknownState = producerState('room-switch-gallery', [
+      'item-clock-key',
     ]);
     const unknownFixture = authoredGame({ state: unknownState });
     const before = readSave(unknownFixture.game, unknownFixture.storage).dto
@@ -154,55 +158,64 @@ describe('authored item-use command resolution', () => {
 });
 
 describe('authored USE producers', () => {
-  it('ITEM-USE-02: the switch gauge sets both switch flags, solves the switch puzzle and completes number conversion', () => {
+  it('ITEM-USE-02: the clock key sets both gallery flags and the accepted conversion puzzle completes number conversion', () => {
     const { batch } = submitCase({
-      raw: 'use switch gauge on belt',
-      roomId: 'room-switch-floor',
-      heldItems: ['item-switch-gauge'],
-      flag: 'switches-set',
-      puzzleId: 'puzzle-set-the-switches',
-      topicId: 'number-conversion',
+      raw: 'use clock key on operating lever',
+      roomId: 'room-switch-gallery',
+      heldItems: ['item-clock-key'],
+      flag: 'master-set',
     });
-    expect(changedFlags(batch)).toEqual(['switch-cooled', 'switches-set']);
+    expect(changedFlags(batch)).toEqual(['master-set', 'gallery-cooled']);
+    expectProducer(batch, 'master-set');
+
+    const conversion = submitCase({
+      raw: 'use carry token on carry lamp',
+      roomId: 'room-counting-deck',
+      heldItems: ['item-carry-token'],
+      flag: 'counting-done',
+      puzzleId: 'puzzle-tally-the-carries',
+      topicId: 'number-conversion',
+      extraFlags: { 'integer-binary-linked': true },
+    });
     expectProducer(
-      batch,
-      'switches-set',
-      'puzzle-set-the-switches',
+      conversion.batch,
+      'counting-done',
+      'puzzle-tally-the-carries',
       'number-conversion',
     );
   });
 
-  it('ITEM-USE-03: the four hex-deck uses set their trace-pinned action flags without handler state writes', () => {
+  it('ITEM-USE-03: the four switch gallery, hall and deck uses set their flags without handler state writes', () => {
     const cases: readonly ProducerCase[] = [
       {
-        raw: 'use nibble card on carry lamp',
-        roomId: 'room-hex-deck',
-        heldItems: ['item-hex-nibble-card'],
-        flag: 'carry-cleared',
+        raw: 'use boolean type tag on training bit switch',
+        roomId: 'room-switch-gallery',
+        heldItems: ['item-boolean-type-tag'],
+        flag: 'boolean-bit-linked',
       },
       {
-        raw: 'use nibble card on nibble groups',
-        roomId: 'room-hex-deck',
-        heldItems: ['item-hex-nibble-card'],
-        flag: 'hex-read',
-        puzzleId: 'puzzle-read-nibbles',
-        topicId: 'number-conversion',
+        raw: 'use type legend on bin rack',
+        roomId: 'room-relay-hall',
+        heldItems: ['item-type-legend'],
+        flag: 'type-sorted',
+        puzzleId: 'puzzle-bin-the-values',
+        topicId: 'data-types',
+        extraFlags: { 'boolean-bit-linked': true },
       },
       {
-        raw: 'use carry token on rightmost column',
-        roomId: 'room-hex-deck',
-        heldItems: [],
-        flag: 'carries-added',
-        puzzleId: 'puzzle-add-with-carries',
+        raw: 'use integer type tag on bin rack',
+        roomId: 'room-relay-hall',
+        heldItems: ['item-integer-type-tag'],
+        flag: 'integer-binary-linked',
+        puzzleId: 'puzzle-tally-the-carries',
         topicId: 'number-conversion',
+        extraFlags: { 'counting-done': true },
       },
       {
-        raw: 'use shift lever on row',
-        roomId: 'room-hex-deck',
-        heldItems: [],
-        flag: 'row-shifted',
-        puzzleId: 'puzzle-shift-the-row',
-        topicId: 'number-conversion',
+        raw: 'use carry token on carry lamp',
+        roomId: 'room-counting-deck',
+        heldItems: ['item-carry-token'],
+        flag: 'counting-done',
       },
     ];
     for (const testCase of cases) {
@@ -211,14 +224,15 @@ describe('authored USE producers', () => {
     }
   });
 
-  it('ITEM-USE-04: the ASCII stamp sets characters-matched before the matching puzzle is solved', () => {
+  it('ITEM-USE-04: the stamp pad sets glyphs-verified before the verification puzzle is solved', () => {
     const { batch } = submitCase({
-      raw: 'use ascii stamp on tiles',
-      roomId: 'room-character-tiles',
-      heldItems: ['item-ascii-stamp'],
-      flag: 'characters-matched',
-      puzzleId: 'puzzle-match-characters',
+      raw: 'use stamp pad on glyph tile',
+      roomId: 'room-mark-racks',
+      heldItems: ['item-stamp-pad', 'item-glyph-tile'],
+      flag: 'glyphs-verified',
+      puzzleId: 'puzzle-verify-the-glyphs',
       topicId: 'character-representation',
+      extraFlags: { 'character-code-binary': true },
     });
     const types = eventTypes(batch);
     expect(types).toContain('flag-changed');
@@ -226,107 +240,120 @@ describe('authored USE producers', () => {
     expect(types.indexOf('flag-changed')).toBeLessThan(
       types.indexOf('puzzle-solved'),
     );
-    expectProducer(batch, 'characters-matched', 'puzzle-match-characters');
+    expectProducer(batch, 'glyphs-verified', 'puzzle-verify-the-glyphs');
   });
 
-  it('ITEM-USE-05: the pixel lens sets picture-built and pixels-weighed by action rather than possession', () => {
+  it('ITEM-USE-05: the glyph tile and colour chip set their mosaic flags by action rather than possession', () => {
     for (const testCase of [
       {
-        raw: 'use pixel lens on mosaic',
-        flag: 'picture-built',
-        puzzleId: 'puzzle-build-mosaic',
+        raw: 'use glyph tile on mosaic frame',
+        roomId: 'room-mark-racks',
+        heldItems: ['item-glyph-tile'],
+        flag: 'mosaic-framed',
+        extraFlags: { 'pixel-colour-binary': true },
       },
       {
-        raw: 'use pixel lens on nibble card',
-        flag: 'pixels-weighed',
-        puzzleId: 'puzzle-weigh-the-pixels',
+        raw: 'use colour code chip on tally rod',
+        roomId: 'room-counting-deck',
+        heldItems: ['item-colour-code-chip'],
+        flag: 'pixel-colour-binary',
+        extraFlags: { 'mosaic-framed': true },
       },
     ] as const) {
       const { batch, game } = submitCase({
         raw: testCase.raw,
-        roomId: 'room-picture-mosaic',
-        heldItems: ['item-pixel-lens', 'item-hex-nibble-card'],
+        roomId: testCase.roomId,
+        heldItems: testCase.heldItems,
         flag: testCase.flag,
-        puzzleId: testCase.puzzleId,
+        puzzleId: 'puzzle-frame-the-mosaic',
         topicId: 'graphics-representation',
+        extraFlags: testCase.extraFlags,
       });
       expectProducer(
         batch,
         testCase.flag,
-        testCase.puzzleId,
+        'puzzle-frame-the-mosaic',
         'graphics-representation',
       );
       expect(game.getViewData().turn).toBe(1);
     }
 
     const possessionOnly = producerState(
-      'room-picture-mosaic',
-      ['item-pixel-lens'],
-      { targetPuzzleId: 'puzzle-build-mosaic' },
+      'room-mark-racks',
+      ['item-glyph-tile'],
+      { targetPuzzleId: 'puzzle-frame-the-mosaic' },
     );
     const { game } = authoredGame({ state: possessionOnly });
     expect(game.submit('look')).not.toContainEqual({
       type: 'puzzle-solved',
-      puzzleId: 'puzzle-build-mosaic',
+      puzzleId: 'puzzle-frame-the-mosaic',
     });
   });
 
-  it('ITEM-USE-06: the sample fork sets sound-sampled and stacks-sorted for their chain puzzles', () => {
+  it('ITEM-USE-06: the tone wedge and capacity rule set their flags for their chain puzzles', () => {
     for (const testCase of [
       {
-        raw: 'use sample fork on bit-rate desk',
-        roomId: 'room-sound-choir',
-        flag: 'sound-sampled',
-        puzzleId: 'puzzle-tune-sampling',
+        raw: 'use tone wedge on sound bench',
+        heldItems: ['item-tone-wedge'],
+        flag: 'wave-sampled',
+        puzzleId: 'puzzle-sample-the-wave',
+        extraFlags: { 'bit-depth-sound-image': true },
       },
       {
-        raw: 'use sample fork on unit ladder',
-        roomId: 'room-storage-stacks',
-        flag: 'stacks-sorted',
-        puzzleId: 'puzzle-stack-the-bytes',
+        raw: 'use capacity rule on capacity ladder',
+        heldItems: ['item-capacity-rule'],
+        flag: 'capacity-sealed',
+        puzzleId: 'puzzle-climb-the-ladder',
+        extraFlags: { 'storage-units-image': true },
       },
     ] as const) {
       const { batch } = submitCase({
         raw: testCase.raw,
-        roomId: testCase.roomId,
-        heldItems: ['item-sample-fork'],
+        roomId: 'room-signal-vault',
+        heldItems: testCase.heldItems,
         flag: testCase.flag,
         puzzleId: testCase.puzzleId,
+        extraFlags: testCase.extraFlags,
       });
       expectProducer(batch, testCase.flag, testCase.puzzleId);
       expect(batch).not.toContainEqual({
         type: 'flag-changed',
-        flag: 'bit-rate-counted',
+        flag: 'sound-sampled',
         value: true,
       });
     }
   });
 
-  it('ITEM-USE-07: the compression die works without a target and on the ASCII stamp', () => {
+  it('ITEM-USE-07: the bale cord and ratio measure set both compression flags for the shared bale puzzle', () => {
     for (const testCase of [
       {
-        raw: 'use compression die',
+        raw: 'use bale cord on bale press',
+        roomId: 'room-archive-loft',
+        heldItems: ['item-bale-cord'],
         flag: 'archive-packed',
-        puzzleId: 'puzzle-pack-the-archive',
+        extraFlags: { 'ratio-size-units': true },
       },
       {
-        raw: 'use compression die on ascii stamp',
-        flag: 'compression-chosen',
-        puzzleId: 'puzzle-choose-the-compression',
+        raw: 'use ratio measure on capacity ladder',
+        roomId: 'room-signal-vault',
+        heldItems: ['item-ratio-measure'],
+        flag: 'ratio-size-units',
+        extraFlags: { 'archive-packed': true },
       },
     ] as const) {
       const { batch } = submitCase({
         raw: testCase.raw,
-        roomId: 'room-compression-press',
-        heldItems: ['item-compression-die', 'item-ascii-stamp'],
+        roomId: testCase.roomId,
+        heldItems: testCase.heldItems,
         flag: testCase.flag,
-        puzzleId: testCase.puzzleId,
+        puzzleId: 'puzzle-bale-the-archive',
         topicId: 'data-compression',
+        extraFlags: testCase.extraFlags,
       });
       expectProducer(
         batch,
         testCase.flag,
-        testCase.puzzleId,
+        'puzzle-bale-the-archive',
         'data-compression',
       );
     }
@@ -334,81 +361,109 @@ describe('authored USE producers', () => {
 });
 
 describe('authored PUT and SHOW producers', () => {
-  it('ITEM-USE-08: PUT moves the decimal sample once to the real bin and sets types-sorted', () => {
-    const sample = authoredBundle.items.all.find((item) =>
-      item.name.toLowerCase().includes('decimal sample'),
+  it('ITEM-USE-08: the type legend sets type-sorted and the accepted give handoff moves its card once', () => {
+    const legend = authoredBundle.items.all.find((item) =>
+      item.name.toLowerCase().includes('type legend'),
     );
-    if (sample === undefined) {
+    if (legend === undefined) {
       throw new Error(
-        'The authored decimal sample from walkthrough.md §2 step 5 is missing.',
+        'The authored type legend from walkthrough.md §2 step 5 is missing.',
       );
     }
     const { batch, game, state } = submitCase({
-      raw: 'put decimal sample on real bin',
-      roomId: 'room-binary-hall',
-      heldItems: [sample.id],
-      flag: 'types-sorted',
-      puzzleId: 'puzzle-sort-the-data-types',
+      raw: 'use type legend on bin rack',
+      roomId: 'room-relay-hall',
+      heldItems: [legend.id],
+      flag: 'type-sorted',
+      puzzleId: 'puzzle-bin-the-values',
       topicId: 'data-types',
+      extraFlags: { 'boolean-bit-linked': true },
+    });
+    expectProducer(batch, 'type-sorted', 'puzzle-bin-the-values', 'data-types');
+    expect(itemOwners(state, legend.id)).toEqual(['player']);
+    expect(game.getViewData().turn).toBe(1);
+
+    const handoff = submitCase({
+      raw: 'give warp dresser sequence card',
+      roomId: 'room-threading-order',
+      heldItems: ['item-pattern-card-sequence'],
+      flag: 'card-sequence-given',
+      puzzleId: 'puzzle-dress-the-warp',
+      extraFlags: { 'dressing-re-ordered': true },
     });
     expectProducer(
-      batch,
-      'types-sorted',
-      'puzzle-sort-the-data-types',
-      'data-types',
+      handoff.batch,
+      'card-sequence-given',
+      'puzzle-dress-the-warp',
     );
-    const moves = batch.filter((event) => event.type === 'item-moved');
-    expect(moves).toHaveLength(1);
-    expect(moves[0]).toMatchObject({
-      itemId: sample.id,
-      fromOwnerId: 'player',
-    });
-    if (moves[0]?.type === 'item-moved') {
-      expect(moves[0].toOwnerId).not.toBe('player');
-      expect(itemOwners(state, sample.id)).toEqual([moves[0].toOwnerId]);
-    }
-    expect(game.getViewData().turn).toBe(1);
+    const moves = handoff.batch.filter((event) => event.type === 'item-moved');
+    expect(moves).toEqual([
+      {
+        type: 'item-moved',
+        itemId: 'item-pattern-card-sequence',
+        fromOwnerId: 'player',
+        toOwnerId: WARP_DRESSER_ID,
+      },
+    ]);
+    expect(itemOwners(handoff.state, 'item-pattern-card-sequence')).toEqual([
+      WARP_DRESSER_ID,
+    ]);
   });
 
-  it('ITEM-USE-09: each foreman SHOW sets its leaf flag and transfers the shown item exactly once', () => {
+  it('ITEM-USE-09: each accepted give handoff sets its leaf flag and transfers the card exactly once', () => {
     const cases: readonly {
-      readonly itemId: string;
+      readonly actorId: string;
       readonly raw: string;
+      readonly roomId: string;
+      readonly itemId: string;
       readonly flag: string;
       readonly puzzleId: string;
+      readonly extraFlags: Readonly<Record<string, boolean>>;
     }[] = [
       {
-        itemId: 'item-switch-gauge',
-        raw: 'show foreman switch gauge',
-        flag: 'overflow-checked',
-        puzzleId: 'puzzle-check-the-overflow-register',
+        actorId: SHED_OPENER_ID,
+        raw: 'give shed opener selection card',
+        roomId: 'room-colour-court',
+        itemId: 'item-pattern-card-selection',
+        flag: 'card-selection-given',
+        puzzleId: 'puzzle-lift-the-shed',
+        extraFlags: {
+          'shed-plate-returned': true,
+          'else-plate-restored': true,
+          'tray-routed-by-condition': true,
+        },
       },
       {
-        itemId: 'item-pixel-lens',
-        raw: 'show foreman pixel lens',
-        flag: 'badge-scaled',
-        puzzleId: 'puzzle-scale-the-badge',
+        actorId: WEFT_TALLY_ID,
+        raw: 'give weft tally count card',
+        roomId: 'room-weft-counter',
+        itemId: 'item-pattern-card-count-iteration',
+        flag: 'card-count-given',
+        puzzleId: 'puzzle-seat-the-ratchet',
+        extraFlags: {
+          'slip-tooth-pried': true,
+          'counting-ratchet-reseated': true,
+          'pass-count-predicted': true,
+        },
       },
       {
-        itemId: 'item-sample-fork',
-        raw: 'show foreman sample fork',
-        flag: 'bit-rate-counted',
-        puzzleId: 'puzzle-count-the-bit-rate',
-      },
-      {
-        itemId: 'item-hex-nibble-card',
-        raw: 'show foreman nibble card',
-        flag: 'capacity-labelled',
-        puzzleId: 'puzzle-label-the-capacity',
+        actorId: SELVEDGE_WARDEN_ID,
+        raw: 'give selvedge warden condition card',
+        roomId: 'room-endless-selvedge',
+        itemId: 'item-pattern-card-condition-iteration',
+        flag: 'card-condition-given',
+        puzzleId: 'puzzle-file-the-rogue-thread',
+        extraFlags: { 'rogue-thread-in-drawer': true },
       },
     ];
     for (const testCase of cases) {
       const { batch, state } = submitCase({
         raw: testCase.raw,
-        roomId: 'room-binary-hall',
+        roomId: testCase.roomId,
         heldItems: [testCase.itemId],
         flag: testCase.flag,
         puzzleId: testCase.puzzleId,
+        extraFlags: testCase.extraFlags,
       });
       expectProducer(batch, testCase.flag, testCase.puzzleId);
       const moves = batch.filter((event) => event.type === 'item-moved');
@@ -417,10 +472,10 @@ describe('authored PUT and SHOW producers', () => {
           type: 'item-moved',
           itemId: testCase.itemId,
           fromOwnerId: 'player',
-          toOwnerId: FOREMAN_ID,
+          toOwnerId: testCase.actorId,
         },
       ]);
-      expect(itemOwners(state, testCase.itemId)).toEqual([FOREMAN_ID]);
+      expect(itemOwners(state, testCase.itemId)).toEqual([testCase.actorId]);
     }
   });
 });

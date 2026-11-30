@@ -27,6 +27,26 @@ function strings(value: unknown): readonly string[] {
     : [];
 }
 
+// One authored quiz option may arrive as a string, a numeric or boolean scalar,
+// or a single-entry YAML map. Render each as one string so the canonical
+// QuizQuestion.options stays string-only, in declaration order and with no
+// authored option dropped (combat.md §2, content-toolchain.md §5).
+export function optionTextOf(value: unknown): string {
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' || typeof value === 'boolean') {
+    return String(value);
+  }
+  if (Array.isArray(value)) {
+    return value.map((item: unknown) => optionTextOf(item)).join(', ');
+  }
+  const record = asRecord(value);
+  return record === undefined
+    ? ''
+    : Object.entries(record)
+        .map(([key, entry]) => `${key}: ${optionTextOf(entry)}`)
+        .join(', ');
+}
+
 function numbers(value: unknown): readonly number[] {
   return Array.isArray(value)
     ? value.filter((item): item is number => typeof item === 'number')
@@ -176,6 +196,11 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
             refusalText: item['refusalText'],
           }),
           ...(useText && { useText }),
+          // Copy the authored rows verbatim; omit the field when the card has
+          // none so no value is invented under exactOptionalPropertyTypes.
+          ...(Array.isArray(item['targetedUses']) && {
+            targetedUses: item['targetedUses'],
+          }),
           // The top-level marker is copied to the canonical item; a key under
           // authoring: never reaches this field (content-toolchain.md §5).
           ...(item['collection'] === 'duck' && { collection: 'duck' as const }),
@@ -212,7 +237,9 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
       of('questions').map((question) => ({
         id: text(question['id']),
         prompt: text(question['prompt']),
-        options: strings(question['options']),
+        options: Array.isArray(question['options'])
+          ? question['options'].map((option: unknown) => optionTextOf(option))
+          : [],
         correctOptionIds: numbers(question['correctOptionIds']),
         explanation: text(question['explanation']),
       })) as unknown as ContentBundle['questions']['all'],

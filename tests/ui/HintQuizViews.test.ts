@@ -50,9 +50,9 @@ describe('quiz and hint view data (application-and-ui.md §7.2)', () => {
   it('UI-HINT-01: view data carries delivered hints and the active quiz, then drops the quiz', () => {
     const { game } = authoredGame({
       state: authoredState({
-        roomId: 'room-binary-hall',
-        counters: { 'turns-since:puzzle-sort-the-data-types': 3 },
-        quiz: activeQuiz('quiz-data-types'),
+        roomId: 'room-relay-hall',
+        counters: { 'turns-since:puzzle-bin-the-values': 3 },
+        quiz: activeQuiz('quiz-relay-types'),
         progress: [switchyardProgress()],
       }),
     });
@@ -60,27 +60,27 @@ describe('quiz and hint view data (application-and-ui.md §7.2)', () => {
     expect(game.submit('hint')).toContainEqual(
       expect.objectContaining({
         type: 'hint-shown',
-        hintId: 'hint-data-types',
+        hintId: 'hint-bin-values',
         level: 1,
       }),
     );
-    const question = authoredBundle.questions.getById('q-dr-04');
+    const question = authoredBundle.questions.getById('q-relay-typ-1');
     if (question === undefined) {
-      throw new Error('The authored q-dr-04 question is missing.');
+      throw new Error('The authored q-relay-typ-1 question is missing.');
     }
     const view = game.getViewData();
     expect(view.hints).toContainEqual({
-      hintId: 'hint-data-types',
+      hintId: 'hint-bin-values',
       level: 1,
-      text: authoredHintText('hint-data-types', 1),
+      text: authoredHintText('hint-bin-values', 1),
     });
     expect(view.activeQuiz).toEqual({
-      quizId: 'quiz-data-types',
+      quizId: 'quiz-relay-types',
       prompt: question.prompt,
       options: question.options,
       questionNumber: 1,
       questionCount: 4,
-      // quiz-data-types is authored with passMark 3 across four questions.
+      // quiz-relay-types is authored with passMark 3 across four questions.
       passMark: 3,
       remainingWrong: 1,
     });

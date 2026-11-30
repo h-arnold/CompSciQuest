@@ -148,6 +148,12 @@ export interface ItemDefinition {
     readonly success: string;
     readonly blocked?: string;
   }; // authored prose for a conditional `use` producer; omit when absent (§5.2)
+  readonly targetedUses?: readonly {
+    readonly targetId: string;
+    readonly roomId: string;
+    readonly requires?: readonly string[];
+    readonly effects: readonly Effect[];
+  }[]; // optional targeted `use <item> on <target>` rows; omit when absent (§5.2, areas.md §7)
   readonly description: string;
   readonly initialRoom: string; // a declared room or non-portable item fixture
   readonly collection?: 'duck'; // a collectible duck; omit otherwise
@@ -417,6 +423,18 @@ own preconditions; `RuleEngine` gates `go` through declared exit preconditions
 unchanged. `use <item> on <target>` remains supported as a general interaction,
 including puzzle solutions.
 
+A targeted `use <item> on <target>` may also be authored on the item card through
+`targetedUses` ([areas.md §7](areas.md#7-card-format)). The USE handler checks
+these authored rows before the fixed interaction tables. A row applies only when
+the player's room equals its `roomId`, the used item is the card carrying the
+field and the command target equals its `targetId`.
+
+With every flag in `requires` true, the handler returns the row's `effects` and
+the existing `EffectApplier` writer applies them. A `set-flag` effect writes an
+arbitrary flag name. A matching row with an unmet prerequisite contributes no
+effects. A wrong target contributes no authored effects. Every effect comes from
+the pinned `Effect` union ([shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier)).
+
 An item whose declared `initialRoom` names a non-portable fixture stays hidden
 from name resolution and `take` until `container-open:<fixtureId>` is true;
 opening the fixture emits one engine-generated line naming its contents, with
@@ -519,6 +537,15 @@ set, the producer emits one `message` from `useText.success` and one
 or flag and emits one `message` with its authored `description`. A producer
 without `useText` replies with its `description`; a blocked producer without
 `blocked` prose emits nothing.
+
+The targeted `use <item> on <target>` seam is authored on the item card rather
+than in an engine table. The item card author supplies the `targetedUses` entries
+and all prose shown to the player, and the schema fixes their explicit shape
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)). Generation
+copies the field into `ItemDefinition` verbatim and invents no values
+([content-toolchain.md §5](content-toolchain.md#5-generation)). The USE handler
+consumes the field (§5.1). The seam is generic: each card chooses its own flag
+name, target item and room, so the engine hard codes none of them.
 
 ### 5.3 Display names in generated lines
 

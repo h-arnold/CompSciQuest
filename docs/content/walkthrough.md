@@ -1,12 +1,8 @@
 # Walkthrough trace — V4
 
-**Status:** W4/V4 reviewed — Assistance Ward extension PASS WITH MINORS
-(2026-11-27), then the Assistance Ward depth revision PASS WITH MINORS
-(2026-11-28) with every in-scope minor closed. The W7 round 6b findings were
-closed and the focused round 10 re-test passed with no in-focus finding, so the
-area is verified against the accepted path. Areas:
-`area-entry-interface`, `area-network-hub`, `area-assistance-ward`,
-`area-1-2-1-data-representation` (The Switchyard) and
+**Status:** accepted V4 trace. It covers `area-entry-interface`,
+`area-network-hub`, `area-assistance-ward`,
+`area-1-2-1-data-representation` (The Relay Tower) and
 `area-1-4-programming-constructs` (The Pattern Mill, §8), all in the single world
 `world-wjec-gcse-computer-science-2025-spec`.
 
@@ -15,11 +11,9 @@ This trace is the editor's ordered, complete path from the world's start area an
 in-world, that every declared room, exit, item, NPC topic, quiz, puzzle, hazard trigger
 and hint target is reachable or triggerable, and that no dependency creates a
 soft-lock. It is built from the accepted cards only: the opening cards
-`entry-interface/rooms.yaml`, `network-hub/rooms.yaml` and the revised Switchyard
-`rooms.yaml` and `npcs.yaml`, plus the six approved Switchyard card kinds, the six
-Assistance Ward card kinds and five owning-card amendments, and the approved
-bible and topic files. `content-critic` verifies it read-only on the final pass
-(`content-critic.md` check 7, `content-editor.md` Gate 2).
+`entry-interface/rooms.yaml`, `network-hub/rooms.yaml` and the Relay Tower
+`rooms.yaml` and `npcs.yaml`, plus the six Relay Tower card kinds, the six
+Assistance Ward card kinds, and the approved bible and topic files.
 
 **Boot chain.** The single world declares `startAreaId: area-entry-interface`; that
 area declares `startRoomId: room-arrival`. `GameState.createInitial()` resolves
@@ -27,51 +21,51 @@ area declares `startRoomId: room-arrival`. `GameState.createInitial()` resolves
 (`application-and-ui.md` §3.2, `src/core/GameState.ts` L104–115). Lives start at 3
 and reset on area change (application-and-ui.md §3.2).
 
-> **Format migration.** Those six cards were migrated verbatim to the
-> corresponding `.yaml` files under `docs/content/1-2-1-data-representation/`, and
-> the Markdown originals were retired. The `.md` names above and
-> elsewhere in this trace are historical provenance; they resolve to the YAML
-> cards. Migration changed format only, so this trace remains the V4 oracle;
-> later amendments are made to the YAML cards.
+> **Reauthor note.** The area was rebuilt from scratch as The Relay Tower on
+> 2026-11-30 under the W1 to W7 workflow. All retired Switchyard room, item,
+> actor, quiz, puzzle, hazard and hint IDs were replaced. The accepted YAML cards
+> under `docs/content/1-2-1-data-representation/` are the only authority for this
+> zone; historical Markdown names elsewhere are provenance only.
 
 ## 1. Win set and completion sources
 
-Per application-and-ui.md §11, `game-won` fires when every mapped spec topic with `covered`
-status and evidence is completed. This zone contributes the eight topics below; each
-has at least one `complete-topic` source on the path in §2 (puzzle `onSolve` or quiz
-`onPass`). `switch-to-bit` is `maxScore 0` but still needs its completion source.
+Per application-and-ui.md §11, `game-won` fires when every mapped spec topic with
+`covered` status and evidence is completed. This zone contributes the eight
+topics below. Each has a `complete-topic` source on the path in §2, from a quiz
+`onPass` or a puzzle `onSolve`. The prologue `switch-to-bit` has `maxScore 0` but
+still needs its completion source.
 
-| Spec topic ID                            | Completion source(s) on the path                                                                                                                   |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `switch-to-bit`                          | `quiz-switchyard` onPass → `complete-topic switch-to-bit` (step 3)                                                                                 |
-| `data-types`                             | `quiz-data-types` onPass and `puzzle-sort-the-data-types` onSolve (steps 3, 5)                                                                     |
-| `number-conversion`                      | `quiz-number-systems` onPass plus five puzzles (steps 3, 7)                                                                                        |
-| `character-representation`               | `quiz-character-representation` onPass, `puzzle-match-characters`, `puzzle-make-room-for-the-welsh-letter` (step 9)                                |
-| `graphics-representation`                | `quiz-graphics-representation` onPass, `puzzle-build-mosaic`, `puzzle-weigh-the-pixels`, `puzzle-scale-the-badge` (step 11)                        |
-| `sound-representation`                   | `quiz-sound-representation` onPass (step 15, gated on `bit-rate-counted`), `puzzle-tune-sampling` (step 13), `puzzle-count-the-bit-rate` (step 15) |
-| `data-storage-units`                     | `quiz-storage-units` onPass, `puzzle-stack-the-bytes`, `puzzle-label-the-capacity` (step 15)                                                       |
-| `data-compression`                       | `quiz-data-compression` onPass, `puzzle-pack-the-archive`, `puzzle-choose-the-compression` (step 17)                                               |
-| `algorithms-and-pseudocode` (Zone A, W5) | `quiz-pattern-bureau` onPass and `quiz-finished-rail` onPass (§8 steps 21, 30)                                                                     |
-| `programming-constructs` (Zone A, W5)    | the four construct quizzes' onPass and all six puzzles' onSolve (§8 steps 23–28)                                                                   |
+| Spec topic ID                            | Completion source(s) on the path                                                                                   |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `switch-to-bit`                          | `quiz-relay-prologue` onPass after the engineer lesson (step 2), unscored and harmless                             |
+| `data-types`                             | `quiz-relay-types` onPass and `puzzle-bin-the-values` onSolve (steps 4 and 5)                                      |
+| `number-conversion`                      | `quiz-relay-conversion` onPass and `puzzle-tally-the-carries` onSolve (steps 6 and 7)                              |
+| `character-representation`               | `quiz-relay-characters` onPass, `puzzle-verify-the-glyphs` and the `puzzle-file-the-marks` sign off (steps 7 to 9) |
+| `graphics-representation`                | `quiz-relay-graphics` onPass and `puzzle-frame-the-mosaic` onSolve (steps 7 and 8)                                 |
+| `sound-representation`                   | `quiz-relay-sound` onPass, `puzzle-sample-the-wave` and the `puzzle-sign-the-signals` sign off (steps 10 to 12)    |
+| `data-storage-units`                     | `quiz-relay-capacity` onPass and `puzzle-climb-the-ladder` onSolve (steps 10 and 11)                               |
+| `data-compression`                       | `quiz-relay-compression` onPass and `puzzle-bale-the-archive` onSolve (steps 13 to 15)                             |
+| `algorithms-and-pseudocode` (Zone A, W5) | `quiz-pattern-bureau` onPass and `quiz-finished-rail` onPass (§8 steps 21, 30)                                     |
+| `programming-constructs` (Zone A, W5)    | the four construct quizzes' onPass and all six puzzles' onSolve (§8 steps 23–28)                                   |
 
-With the Zone A rows the authored win set is **ten `covered` topics**; the end state
-itself moves to §8 step 30 (the rail quiz's pass), because `areQuizzesPassed`
-(`Session.ts`) also requires every quiz with questions to have been passed — Zone A's
-six quizzes join that set. Zone-1's step 18 was the end state when only the
-Switchyard's topics were `covered`; the annotation there records the move.
-
-`tutorial-mechanics` is non-assessed onboarding, not a win-set topic. It remains
-`in progress` with `maxScore 0`, outside the ten-topic win set, and supplies no
-WJEC evidence. Its quiz and puzzle are mandatory practice before the teaching
-ports open, but they do not change the score or the §8 step 30 end state.
+With the Zone A rows the authored win set is **ten `covered` topics**. The end
+state is §8 step 30, because `areQuizzesPassed` also requires every quiz with
+questions to have been passed and Zone A's six quizzes join that set. Step 17
+below is the Relay Tower milestone. `tutorial-mechanics` is non-assessed
+onboarding, remains `in progress` with `maxScore 0`, and supplies no WJEC
+evidence. The duck is a collectable comedy beat only and is not a completion
+source.
 
 ## 2. Ordered path from the world start to `game-won`
 
 World boot start is `room-arrival`, resolved through `area-entry-interface`'s
-`startRoomId`; the Switchyard area's own `startRoomId` remains `room-binary-hall` for
-hazard and quiz-failure returns. Starting lives are 3. Within the Switchyard, rooms
-are entered from the Binary Hall unless stated; every spoke exits back to the Binary
-Hall (N2). Hazards are noted where they can fire.
+`startRoomId`. The Relay Tower's own `startRoomId` is `room-relay-hall`, used by
+hazard and scored quiz-failure returns. Entering the area resets lives to 3. The
+area is a hub and spoke: dock up to gallery, gallery up to hall, and five arches
+from the hall, each spoke returning to the hall (N2). All three entry hazards are
+warned before the threshold and can be prevented by carrying a countermeasure
+takeable in advance, so the accepted path loses no life. Hazards and their
+counterplay are noted where they matter.
 
 **Opening beats and mandatory ward checkpoint:**
 
@@ -118,7 +112,7 @@ Hall (N2). Hazards are noted where they can fire.
   `bye` or leaving the room ends it (T3). This beat is in-fiction and adds no
   teaching evidence.
 - **C — East → `room-network-hub`.** The hub shows every route at once. South
-  opens into the Assistance Ward; the east Switchyard socket and north Rule
+  opens into the Assistance Ward; the east Relay Tower socket and north Rule
   Machine socket stay dark until the ward's calibration mark is entered. Ask
   `npc-the-ai` about "escape", "route" or "door": `topic-ai-escape` is scoped to
   this room and directs the player south. The hub itself is navigation-only and
@@ -160,7 +154,7 @@ practice cabinet`, then `open practice cabinet`, produces the engine reveal
 CLIVE.` with `CLIVE` in bold as a handleable thing (N10); `take clive` moves
   the duck into the inventory and records
   `collected:item-duck-clive` on first acquisition. The side panel reads
-  `Ducks collected: 1 / 1`. Dropping, giving or putting the duck away never
+  `Ducks collected: 1 / 2`. Dropping, giving or putting the duck away never
   lowers the tally, and the game survives save and load with it intact; a
   deliberate Restart begins a new game with a fresh tally by contract; autosave
   uses the live save after each turn, so a command after Save replaces it
@@ -227,434 +221,234 @@ CLIVE.` with `CLIVE` in bold as a handleable thing (N10); `take clive` moves
   satisfy their `tutorial-complete` preconditions. Before that, each blocked
   attempt gives its authored in-world `blockedText` rather than a technical
   token, and the room prose stays true after the gates open.
-- **C2.12 — Optional `in` → `room-entry-interface`.** Its `out` exit remains
-  ungated; its east exit now also requires `tutorial-complete` and carries the
-  same in-world blocked feedback. Its prose stays true once the arrow is live.
-  Return `out` to the hub, then take east to `room-switch-floor` at beat E.
+- **C2.12 — The hub's live exits.** After `tutorial-complete`, hub east opens to
+  `room-relay-dock` and hub north opens to the concourse. The hub has four live
+  exits, all to declared rooms. Take hub east to begin the Relay Tower at step 1
+  below.
 
-- **E — East → `room-switch-floor` (first entry).** The heat-haze telegraph is read,
-  then `hazard-switch-overheat` fires on entry (`switch-cooled` is unset, `once: true`),
-  costing one life and ejecting you to `room-binary-hall`. The verified Switchyard
-  path resumes from that room.
+**Life budget (Relay Tower, steps 1–18):** beats A to C2 cost no life. Entering
+the area resets lives to 3. The dock warns of heat before the gallery and the
+clock key is waiting there; the hall warns of the dripping lamp and the flaking
+labels, with the carry token in the hall and the capacity rule on the mark
+racks. A player who takes those countermeasures loses no life in this zone.
+The misuse hazards are avoidable and the prologue failure is harmless.
+**Whole-game end state:** §8 step 30, with the same live budget as before, since
+entering the concourse and then the mill resets lives to 3 and the dye pad's
+scripted loss remains the only Zone A loss (§8.2).
 
-**Life budget (Switchyard, steps E–18):** the only unavoidable losses in this zone
-are the two first-entry hazard firings (step E and step 6), leaving one life at
-step 18. Beats A–C2 cost no life; step E costs the first of the two. `bit-rot` is
-disarmed before the Storage Stacks are entered (`stacks-sealed`, step 3);
-`glyph-corruption` is disarmed in the room (`tiles-verified`, step 9) before the
-stamp is used; the cartridge is left unused; and all eight quizzes are passed.
-**Whole-game end state:** §8 step 30, 2 of 3 lives — entering the concourse and then
-the mill resets lives to 3, and the dye pad's scripted loss is the only Zone A loss
-(§8.2).
-
-1. **`room-binary-hall` (returned here by the step E ejection).** Read the five type
-   bins, the sixth unlabelled decimal sample and the painted route diagram (all
-   gates and their two clues). `item-comic-sans-cartridge` is present but
-   expendable; leave it unused.
-2. **Down → `room-switch-floor` (safe re-entry).** The heat-haze telegraph is still
-   in the room text, but the hazard has fired once and cannot fire again. Take
-   `item-switch-gauge`.
-3. **USE the switch gauge on the belt.** Sets `switch-cooled` and `switches-set`
-   together (item useNotes). This solves `puzzle-set-the-switches` →
-   `complete-topic number-conversion` and opens the north arch. Talk to the foreman:
-   `topic-foreman-switches` → `quiz-switchyard` (onPass → `complete-topic
-switch-to-bit`; score 0, no life loss). That beat stays askable until the test
-   passes, so a failed attempt is retried on the spot. **Pass `quiz-switchyard`**,
-   which opens `topic-foreman-lift`; it sets `stacks-sealed` and → `quiz-data-types`
-   (onPass → `complete-topic data-types`).
-4. **Up → `room-binary-hall`.**
-5. **PUT the unlabelled decimal sample on the `real` bin.** Sets `types-sorted`,
-   solving `puzzle-sort-the-data-types` → `complete-topic data-types`.
-6. **North → `room-hex-deck`** (gate `switches-set`, first visit). The room text gives
-   the dripping-lamp telegraph; `hazard-carry-overflow` then fires on entry (it has
-   `once: true`, `carry-cleared` unset), costing one life and ejecting you to `room-binary-hall`.
-   **North again** on the safe re-entry and take `item-hex-nibble-card`.
-7. **USE the nibble card on the carry lamp** → `carry-cleared` (disarms the hazard);
-   **USE the nibble card on the nibble groups** → `hex-read`, solving
-   `puzzle-read-nibbles` (opens the east arch). Talk to the clerk while you hold the
-   card: `topic-clerk-bases` (the three bases), then `topic-clerk-carries` (the carry
-   rule, before the token), then `topic-clerk-bases-known` (the card's back).
-   **USE the carry token on the rightmost column** → `carries-added`
-   (`puzzle-add-with-carries`). **USE the shift lever on the row** → `row-shifted`
-   (`puzzle-shift-the-row`). In the same hex-deck leg, **SHOW the switch gauge to the
-   foreman** → `overflow-checked` (`puzzle-check-the-overflow-register`, via
-   `topic-foreman-show-gauge`), then talk to the clerk again: `topic-clerk-shifts` →
-   `quiz-number-systems` → `complete-topic number-conversion`. The shift beat stays
-   askable until that audit passes; a failed attempt lands you in the Binary Hall, so
-   walk north again (`switches-set` still holds) and re-ask.
-8. **South → the Binary Hall. East → `room-character-tiles`** (gate `hex-read`). Take
-   `item-ascii-stamp`.
-9. **EXAMINE the tiles in the character case** → `tiles-verified` (disarms
-   `hazard-glyph-corruption`). **USE the ASCII stamp on the tiles in the character
-   case** → `characters-matched`, solving `puzzle-match-characters` (opens the south
-   arch). Talk to the typesetter: `topic-setter-ascii` (character versus string),
-   then ask about the spare tile with `topic-setter-unicode` → `unicode-tile-cut`
-   (`puzzle-make-room-for-the-welsh-letter`) and `quiz-character-representation` →
-   `complete-topic character-representation`. The unicode beat stays askable until
-   the test is passed, so a failed attempt can re-open it; `topic-setter-string`
-   opens once the pass is recorded.
-10. **West → the Binary Hall. South → `room-picture-mosaic`** (gate `characters-matched`). Take
-    `item-pixel-lens`.
-11. **USE the pixel lens on the mosaic** → `picture-built`, solving
-    `puzzle-build-mosaic` (opens the up arch). **USE the pixel lens on the nibble
-    card** → `pixels-weighed` (`puzzle-weigh-the-pixels`). **SHOW the pixel lens to
-    the foreman** → `badge-scaled` (`puzzle-scale-the-badge`). Talk to the critic:
-    `topic-critic-vectors` (vector versus raster), `topic-critic-depth` (bit depth
-    and colour depth), then `topic-critic-storage` → `quiz-graphics-representation`
-    → `complete-topic graphics-representation`; that beat stays askable until the
-    test passes.
-12. **North → the Binary Hall. Up → `room-sound-choir`** (gate `picture-built`). Take
-    `item-sample-fork`.
-13. **USE the sample fork on the bit-rate desk** → `sound-sampled`, solving
-    `puzzle-tune-sampling` (opens the in arch). Ask the choirmaster
-    `topic-conductor-samples` (samples and channels) and `topic-conductor-depth`
-    (bit depth and sample rate) now; the quiz topic (`topic-conductor-storage`)
-    gates on `bit-rate-counted`, so the audio test is taken in step 15, after the
-    fork is shown. The fork is shown to the foreman in step 15, after its last USE,
-    so a `show`-transferred fork cannot strand the ladder task.
-14. **Down → the Binary Hall. In → `room-storage-stacks`** (gate `sound-sampled`).
-    `hazard-bit-rot` is disarmed by `stacks-sealed` set at step 3; the keeper's
-    `topic-keeper-units` is the alternative route. Read the flaking-label telegraph.
-15. **USE the sample fork on the unit ladder** → `stacks-sorted`, solving
-    `puzzle-stack-the-bytes` (opens the out arch). **SHOW the fork to the foreman**
-    → `bit-rate-counted` (`puzzle-count-the-bit-rate`); now
-    `topic-conductor-storage` is active, so talk to the choirmaster →
-    `quiz-sound-representation` → `complete-topic sound-representation`; the beat
-    stays askable until that test passes. Then **SHOW
-    the nibble card to the foreman** → `capacity-labelled` (`puzzle-label-the-capacity`).
-    Both SHOWs come after the items' last USE; the choirmaster is globally
-    addressable. Finally, talk to the stack keeper: `topic-keeper-units` (the unit
-    ladder and the 1,024 rule), then `topic-keeper-capacity` → `quiz-storage-units`
-    → `complete-topic data-storage-units`; that beat stays askable until the test
-    passes.
-16. **Out → the Binary Hall. Out → `room-compression-press`** (gate `stacks-sorted`). Take
-    `item-compression-die`.
-17. Talk to the press operator first: `topic-operator-lossy` (lossless versus lossy,
-    and the choice the lever offers); that beat is what `topic-operator-ratio`
-    requires. **USE the compression die** → `archive-packed`, solving
-    `puzzle-pack-the-archive`. **USE the compression die on the ASCII stamp** →
-    `compression-chosen` (`puzzle-choose-the-compression`). Then
-    `topic-operator-ratio` → `quiz-data-compression` → `complete-topic
-data-compression`; the ratio beat stays askable until that test passes.
-18. **All eight Switchyard `covered` topics are complete** — the zone-1 milestone.
-    The whole-game win is §8 step 30, once Zone A's two topics and six quizzes are
-    also complete; continue at step 19. No zone-1 gate remains.
-    _(End-state annotation, 2026-11-25: once Zone A's two topics flip `covered`
-    at W5 (§8), the win set is ten topics and the end state moves to §8 step 30 —
-    the rail quiz's pass — because `areQuizzesPassed` then also requires Zone A's
-    six quizzes. Zone-1's steps 1–18 remain exactly as verified.)_
+1. **`room-relay-dock`.** Enter from the hub east port after `tutorial-complete`.
+   The tape carries the heat-haze telegraph `Heat haze off the racks and faster
+clicks.` Read it, then take `item-clock-key`. Its brass bow staying cool while
+   the racks breathe heat makes it the obvious thing to carry up. `west` returns
+   to the hub and `up` leads to the gallery.
+2. **Up → `room-switch-gallery` (first entry).** Carrying the clock key prevents
+   `hazard-relay-overheat`, whose `when` requires both no `gallery-cooled` and no
+   carried key. No life is lost. Talk to `npc-relay-engineer`:
+   `topic-engineer-switch-lesson` starts `quiz-relay-prologue`, which passes 2 of
+   2, scores 0, costs no life and returns here, with `complete-topic
+switch-to-bit`. `topic-engineer-lever-clue` carries the stamped line. The
+   training switch is a fixed fixture, not a gate.
+3. **USE the clock key on the operating lever here.** The matched `targetedUses`
+   row writes `master-set` and `gallery-cooled` in one unscored rehearsal with an
+   in-world message. This opens the gallery's `up` arch to the hall.
+4. **Up → `room-relay-hall`** (gate `master-set`). Read the painted route diagram
+   and five arches. Take `item-type-legend`, `item-carry-token` and
+   `item-boolean-type-tag`. Ask `npc-predecessor` for
+   `topic-predecessor-duck-handover`, transferring `item-superposition-duck` as a
+   delighted comic beat with no lesson, score or gate. Talk to
+   `npc-bin-warden`: `topic-warden-types-lesson` starts `quiz-relay-types` with
+   `complete-topic data-types`; `topic-warden-legend-clue` and
+   `topic-warden-quest-c1` explain the Boolean link. USE `item-type-legend` on
+   `item-bin-rack` → `type-sorted`.
+5. **Down → gallery. USE `item-boolean-type-tag` on `item-training-bit-switch`**
+   → `boolean-bit-linked`, the C1 quest action in the ancestor room. Solve
+   `puzzle-bin-the-values`, which requires both `type-sorted` and
+   `boolean-bit-linked`, with `complete-topic data-types`. Return `up` to the
+   hall.
+6. **North → `room-counting-deck`** (ungated). Carrying the carry token taken in
+   the hall prevents `hazard-carry-surge`, whose hall tape telegraph is `A stuck
+lamp drips spare ones into a tray.` No life is lost. Talk to
+   `npc-carry-surveyor`: `topic-surveyor-conversion-lesson` starts
+   `quiz-relay-conversion` with `complete-topic number-conversion`;
+   `topic-surveyor-lamp-clue` and `topic-surveyor-quest-c2` explain the integer
+   link. Take `item-integer-type-tag`. USE `item-carry-token` on
+   `item-carry-lamp` → `counting-done`. The surveyor's C2 quest sends the tag
+   back to the hall bins, so the tally sum waits for that link on the way out.
+7. **South → hall. East → `room-mark-racks`** (gate `counting-done`). First USE
+   `item-integer-type-tag` on `item-bin-rack` in the hall →
+   `integer-binary-linked`, which completes `puzzle-tally-the-carries` with
+   `complete-topic number-conversion`. Then go east. Take `item-stamp-pad`,
+   `item-glyph-tile`, `item-character-code-slip`, `item-colour-code-chip` and the
+   capacity rule, which is taken here specifically as the pre-entry
+   countermeasure for the vault. Talk to `npc-character-registrar` and
+   `npc-mosaic-framer`: their teaching topics start `quiz-relay-characters` and
+   `quiz-relay-graphics`, and their clue and quest topics carry the pinned lines.
+   USE `item-stamp-pad` on `item-glyph-tile` → `glyphs-verified`; the flag is
+   written in the execute phase before the glyph-flake hazard is evaluated, so
+   that hazard does not fire. USE `item-glyph-tile` on `item-mosaic-frame` →
+   `mosaic-framed`.
+8. **West → hall. North → deck.** USE `item-character-code-slip` on
+   `item-tally-rod` → C3's `character-code-binary`, and `item-colour-code-chip`
+   on `item-tally-rod` → C4's `pixel-colour-binary`, both in the ancestor deck.
+   Solve `puzzle-verify-the-glyphs` (`glyphs-verified` plus
+   `character-code-binary`) with `complete-topic character-representation`, then
+   `puzzle-frame-the-mosaic` (`mosaic-framed` plus `pixel-colour-binary`) with
+   `complete-topic graphics-representation`.
+9. **South → hall. East → racks.** Solve `puzzle-file-the-marks`, which requires
+   both `glyphs-verified` and `mosaic-framed`, writing `marks-done`. This opens
+   the hall's south arch.
+10. **South → `room-signal-vault`** (gate `marks-done`). Carrying the capacity
+    rule prevents `hazard-bit-rot`, whose hall notice telegraph is `Flaking
+ labels and a dry smell.` No life is lost. Take `item-tone-wedge`,
+    `item-depth-comparison-card` and `item-capacity-comparison-slip`. Talk to
+    `npc-wave-sampler` and `npc-capacity-auditor`: their teaching topics start
+    `quiz-relay-sound` and `quiz-relay-capacity`, and their clue topics send the
+    two comparison tools back to the ancestor racks. USE `item-tone-wedge` on
+    `item-sound-bench` → `wave-sampled`. USE `item-capacity-rule` on
+    `item-capacity-ladder` → `capacity-sealed`, the lasting disarm for later
+    vault visits.
+11. **North → hall. East → racks.** USE `item-depth-comparison-card` on
+    `item-glyph-tile` → C5's `bit-depth-sound-image`, and
+    `item-capacity-comparison-slip` on `item-mosaic-frame` → C6's
+    `storage-units-image`, both in the ancestor racks. With those links set,
+    `puzzle-sample-the-wave` (`wave-sampled` plus `bit-depth-sound-image`)
+    completes with `complete-topic sound-representation`, and
+    `puzzle-climb-the-ladder` (`capacity-sealed` plus `storage-units-image`)
+    completes with `complete-topic data-storage-units`. The byte-upward
+    multiplier is taught before either is attempted. Return west to the hall.
+12. **`puzzle-sign-the-signals`** (`wave-sampled` plus `capacity-sealed`) writes
+    `signals-done`. The sign off fires when both base results are on record, and
+    a player who stalls is missing one of them. This opens the hall's `in` arch.
+13. **In → `room-archive-loft`** (gate `signals-done`). Take `item-bale-cord` and
+    `item-ratio-measure`. Talk to `npc-archive-packer`:
+    `topic-packer-compression-lesson` starts `quiz-relay-compression` with
+    `complete-topic data-compression`, and `topic-packer-press-clue` carries the
+    pinned line. USE `item-bale-cord` on `item-bale-press` → `archive-packed`,
+    which opens the loft's west port.
+14. **Out → hall. South → vault.** USE `item-ratio-measure` on
+    `item-capacity-ladder` → C7's `ratio-size-units`, the ratio link to the
+    taught capacity chain. Return `north` to the hall and `in` to the loft.
+15. **Solve `puzzle-bale-the-archive`** (`archive-packed` plus
+    `ratio-size-units`) with `complete-topic data-compression`.
+16. **West → `room-network-hub`** (gate `archive-packed`). Every Relay Tower
+    topic has a completion source and the zone can be left cleanly.
+17. **All eight Relay Tower `covered` topics are complete.** The whole-game win
+    is §8 step 30, once Zone A's two topics and six quizzes are also complete;
+    continue at §8 step 19.
+18. **Life budget.** A player who reads the three pre-entry telegraphs and takes
+    the named countermeasures loses zero lives here. `hazard-glyph-flake` and
+    `hazard-detention-bell` are fully avoidable misuse traps. A scored quiz
+    failure costs one life and returns to `room-relay-hall` with every topic and
+    puzzle flag intact, so it is retryable on the spot. The prologue failure is
+    harmless.
 
 ## 3. Gate conditions and their in-world satisfaction
 
-`room-arrival` east → `room-network-hub` is ungated. Hub south →
-`room-assistance-intake` is also ungated and starts the mandatory ward loop.
-Hub east → `room-switch-floor`, hub north → `room-1-4-concourse` and the older
-interface's east → `room-switch-floor` all require `tutorial-complete`; the
-hub `in` → `room-entry-interface`, interface `out` → hub and Switch Floor west →
-hub remain ungated. The four arrival-scoped opening AI topics and the hub escape
-topic set no flag and gate no exit. The global `topic-ai-default` excludes the ward, where
-`topic-ai-ward-default` provides the complementary catch-all. None of this
-changes the ten-topic win set or the score budget.
+`room-arrival` east → `room-network-hub`, hub south → `room-assistance-intake`
+and the hub's four other exits follow the opening and ward rules recorded in
+§2 and §8.3. The east teaching socket leads to the Relay Tower and the north Rule
+Machine socket requires `tutorial-complete` from the ward calibration. The hub has
+four live exits, all to declared rooms. None of the opening AI
+topics sets a gate flag.
 
-| Room exit / gate                           | Condition                                | Satisfied by       | Two discoverable clues (N6)                                  |
-| ------------------------------------------ | ---------------------------------------- | ------------------ | ------------------------------------------------------------ |
-| Hub south → Intake                         | none                                     | C2.1               | Hub room prose; `topic-ai-escape`                            |
-| Hub east → Switch Floor                    | `tutorial-complete`                      | C2.10 puzzle solve | Hub room prose; `item-port-label`                            |
-| Hub north → Concourse                      | `tutorial-complete`                      | C2.10 puzzle solve | Hub room prose; THE RULE MACHINE label                       |
-| Older-interface east → Switch Floor        | `tutorial-complete`                      | C2.10 puzzle solve | Interface room prose; `item-assistance-interface-plaque`     |
-| Orientation quiz start                     | four recovery flags                      | C2.2, C2.4, C2.6   | Recovery board; AI quiz topic                                |
-| Dial success                               | four recoveries + quiz pass              | C2.2–C2.8          | Recovery board; dial labels; early-use blocker               |
-| Final ward puzzle                          | all six flags including dial calibration | C2.9               | Recovery board; dial labels                                  |
-| Binary Hall north → `room-hex-deck`        | `switches-set`                           | step 3 gauge-use   | painted route diagram; north arch "switches"                 |
-| Binary Hall east → `room-character-tiles`  | `hex-read`                               | step 7 nibble-use  | painted route diagram; east arch "nibbles"                   |
-| Binary Hall south → `room-picture-mosaic`  | `characters-matched`                     | step 9 stamp-use   | painted route diagram; south arch "tiles"                    |
-| Binary Hall up → `room-sound-choir`        | `picture-built`                          | step 11 lens-use   | painted route diagram; up arch "image"                       |
-| Binary Hall in → `room-storage-stacks`     | `sound-sampled`                          | step 13 fork-use   | painted route diagram; in arch "sound"                       |
-| Binary Hall out → `room-compression-press` | `stacks-sorted`                          | step 15 ladder-use | painted route diagram; out arch "stacks"                     |
+| Room exit / gate            | Condition           | Satisfied by               | Two discoverable clues (N6)                |
+| --------------------------- | ------------------- | -------------------------- | ------------------------------------------ |
+| Hub south → Intake          | none                | C2.1                       | Hub prose; `topic-ai-escape`               |
+| Hub east → Relay dock       | `tutorial-complete` | C2.10 puzzle solve         | Hub prose; `item-port-label`               |
+| Hub north → Concourse       | `tutorial-complete` | C2.10 puzzle solve         | Hub prose; THE RULE MACHINE label          |
+| Gallery `up` → Hall         | `master-set`        | step 3 clock key on lever  | Stamped housing line; engineer lever clue  |
+| Hall `east` → Mark racks    | `counting-done`     | step 6 carry token on lamp | Painted route diagram; surveyor lamp line  |
+| Hall `south` → Signal vault | `marks-done`        | step 9 sign off            | Painted route diagram; framer file clue    |
+| Hall `in` → Archive loft    | `signals-done`      | step 12 sign off           | Painted route diagram; auditor ledger clue |
+| Loft `west` → Hub           | `archive-packed`    | step 13 bale cord on press | Loft press notice; packer press clue       |
 
-The Binary Hall's `down` and `west` exits are ungated; the six gated exits form the PDG chain
-with no cycle (topic file §5).
+The hall's `down` exit and each spoke's single return exit are ungated. The four
+Relay Tower gates form an acyclic chain with no cycle and no maze (topic file
+§3). The three entry hazards are warned before the threshold and have a
+pre-entry `has-item` arm as well as their lasting flag disarm (topic file §5).
 
-## 4. Reachability table (opening areas, Assistance Ward and Switchyard)
+## 4. Reachability table (opening areas, Assistance Ward and Relay Tower)
 
-This table covers the two opening area cards, the Assistance Ward and the
-Switchyard; Zone A's table is §8.4. Totals below are for this slice, not the whole
-bundle.
+This table covers the two opening area cards, the Assistance Ward and the Relay
+Tower. Zone A's table is §8.4. Totals are for this slice, not the whole bundle.
 
-| Kind               | Declarations                                                                                                                                                                                                                                                                                                                                       | Reached / triggered at                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rooms              | 14 in this slice (arrival, network hub, three ward rooms, entry interface, switch floor, binary hall, hex deck, character tiles, picture mosaic, sound choir, storage stacks, compression press)                                                                                                                                                   | `room-arrival` is the world boot start; `room-network-hub` via its east exit; all three ward rooms via C2.1–C2.5; `room-entry-interface` via hub `in`; `room-switch-floor` via hub east after C2.10; `room-binary-hall` via switch floor `up`; all other Switchyard rooms via the six gated exits in §3; every spoke exits back to the Binary Hall, whose `west` exit returns to the hub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Exits              | all declared in the four in-scope area cards (`entry-interface`, `network-hub`, `assistance-ward`, `1-2-1-data-representation`)                                                                                                                                                                                                                    | opening exits and ward gates in §3; the ward's six exits (four intra-ward, two to the hub) plus the hub south entrance; each Switchyard spoke has its single return exit (N2)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Items              | 33 in this slice: 8 gameplay (switch gauge, nibble card, ASCII stamp, pixel lens, sample fork, compression die, comic sans cartridge, decimal sample) and 12 examinable-only props (before label, oil can, rule card, overflow tray, spare drawer, mosaic ruler, vector sheet, patch lead, brass plate, sample tray, port label, patch-bay legend) | every `initialRoom` is a room on the path: `room-binary-hall` (step 1), `room-switch-floor` (beats E/2), `room-hex-deck` (6), `room-character-tiles` (8), `room-picture-mosaic` (10), `room-sound-choir` (12), `room-storage-stacks` (14), `room-compression-press` (16) and `room-network-hub` (beat C, which also reaches the pilot's patch-bay legend). The eight gameplay items are portable; step 5 puts the decimal sample on the real bin, and each SHOW follows the item's last USE. Of the props, five are portable by plausibility (oil can, rule card, mosaic ruler, vector sheet, patch lead) and seven are fixed scenery (before label, overflow tray, spare drawer, brass plate, sample tray, port label, patch-bay legend). The props carry no flag, gate or completion source. `P-TAKE-01` is landed: `takeHandler()` refuses `portable: false` items and uses the item's `refusalText` or the approved in-voice fallback, so W7 can assert that fixed props stay put. Ward additions: 12 items in `assistance-ward/rooms.yaml` plus the fixed `item-assistance-interface-plaque` in the Switchyard card. The extra item is `item-duck-clive`, whose declared `initialRoom` is the practice-cabinet fixture: it is hidden until the cabinet opens, revealed by the engine line, and carried on first `take`. Ward fixtures are fixed; tally token, key, block and CLIVE are optional portable props, and no essential item can be lost through the taught sequence.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Collectibles       | 1 in this slice (`item-duck-clive`)                                                                                                                                                                                                                                                                                                                | declared inside `item-assistance-practice-cabinet` at C2.3a; the cabinet's examine text carries a name-free yellow-resin cue at the hinge; hidden until `container-open:item-assistance-practice-cabinet`, announced by the open line with `CLIVE` in bold, taken into the inventory and counted permanently. `Ducks collected: 1 / 1` is a plain-text panel line with no game effect.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| NPC topics         | 72 in this slice: 45 opening/Switchyard (AI 10, predecessor 4, foreman 7, clerk 6, typesetter 4, critic 4, choirmaster 4, keeper 3, operator 3) plus 27 ward                                                                                                                                                                                       | `topic-ai-verdict`, `topic-ai-why-here`, `topic-ai-failure` and `topic-ai-recycling-bin` are reachable in `room-arrival` (steps A, B and B2) and `topic-ai-escape` in `room-network-hub` (step C) via their `special` keywords and matching `in-room` scopes; `topic-ai-verdict` enters `node-ai-verdict` when learned at A; the in-node `topic-ai-respectable-yes`/`topic-ai-respectable-no` and their catch-all reach the `ask ai yes`/`ask ai no` beat at B2, with `no` as a terminal `change-lives: -3`; actors stay globally addressable and the AI catch-all stays global (T2); primary topics gate on `not npc-knows`; each middle beat records a `*-heard` flag (`clerk-carry-heard`, `critic-depth-heard`, `conductor-depth-heard`) that the next beat requires, and the predecessor's cartridge beat records `predecessor-cartridge-heard` for the duck-as-bit beat (`topic-predecessor-geese` is a keyword topic); every quiz handoff gates on `not quiz-passed <its quiz>` and stays askable, re-issuing the test, until that pass (P5), which makes steps 3, 7, 9, 11, 15 and 17 retryable; `topic-foreman-lift` requires `quiz-passed quiz-switchyard`, `topic-setter-string` requires `quiz-passed quiz-character-representation`, and `topic-operator-ratio` requires the lossy beat plus `archive-packed`; `topic-clerk-shifts-known` is reachable on the add-carries-first branch and `topic-clerk-bases-known` between the carry beat and the token; four foreman `show` topics are always active. Ward additions: 27 topics and `node-priya-choice` at C2.2–C2.10. The AI's thirteen ward topics are `topic-ai-ward-default`, `topic-ai-ward-intake`, `topic-ai-ward-demonstration`, `topic-ai-ward-records`, `topic-ai-ward-conversation`, `topic-ai-ward-answers`, `topic-ai-ward-hints`, `topic-ai-ward-failure`, `topic-ai-ward-save`, `topic-ai-ward-quiz-gate`, `topic-ai-ward-quiz`, `topic-ai-ward-calibration` and `topic-ai-ward-complete`. The six non-default pupil topics are `topic-nia-observation`, `topic-mateo-instruction`, `topic-priya-choice-start`, `topic-priya-choice-made`, `topic-priya-choice-reason` and `topic-kofi-practice-cycle`, each supported by that pupil's room default and recovered default. The arrival default excludes the ward and the ward default is complementary. Each pupil recovery has one local producer; inactive exact topics cannot fire remotely, out-of-room pupil input returns the canonical absence response, and Priya uses a non-producing node default plus an explicit post-choice `tell` producer. |
-| Quizzes            | 9 (`quiz-switchyard` … `quiz-data-compression`)                                                                                                                                                                                                                                                                                                    | each has a `start-quiz` owner topic on the path (§1). Ward addition: `quiz-assistance-orientation` starts at C2.8 after four recoveries, passes 3 of 4, costs no life, does not move the pupil and permits unlimited retries.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Puzzles            | 18 (10 chain + 7 leaves, plus the ward root)                                                                                                                                                                                                                                                                                                       | roots at steps 3 and 5; every `dependsOn` ancestor precedes its node; leaves at steps 7, 9, 11, 15, 17 (two at 11: weigh pixels, scale badge; two at 15: bit rate, capacity). Ward addition: `puzzle-calibrate-assistance` is a root with no `dependsOn` and one composite `all` requirement; C2.9 supplies the deferred dial flag contract and C2.10 solves it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Hazard triggers    | 5                                                                                                                                                                                                                                                                                                                                                  | overheat at step E (first entry) and carry-overflow at step 6 (first entry) fire; detention-bell is optional on cartridge use at step 1 (`once: true`). bit-rot is disarmed at step 3 (`stacks-sealed`) before the Stacks are entered, and glyph-corruption is disarmed at step 9 (`tiles-verified`) in the room before the stamp is used; both remain triggerable in an alternate pre-disarm state. Ward addition: zero hazards, zero life loss and zero forced movement; lives remain 3 through C2.12.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Hint targets       | 6 Switchyard ladders (`hint-switchyard` … `hint-compression-ratio`); 9 in this slice with the ward's three                                                                                                                                                                                                                                         | every target topic/quiz/puzzle ID exists on the path; unlock counters use the approved keys only. Ward addition: three explicit-only ladders — `hint-assistance-intake` targets `room-assistance-intake` and `tutorial-mechanics`, `hint-assistance-demonstration` targets `room-assistance-demonstration` and `tutorial-mechanics`, and `hint-assistance-orientation` targets `room-assistance-records`, the quiz, the puzzle and `tutorial-mechanics`. Each has three levels, `cooldownTurns: 2`, no score penalty and no automatic offer; level state is per sequence, so each room starts at level 1.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Conversation nodes | 6 nodes in this slice: `node-ai-verdict`, `node-ai-respectable`, `node-predecessor-advice`, `node-operator-choose`, `node-priya-choice` (ward) and the reserved `node-foreman-switch-lesson`                                                                                                                                                       | `node-ai-verdict` fires at A as a one-turn key-node beat with the global catch-all as its default; `node-ai-respectable` is entered at B2, sticky with a non-producing default, no timeout and no `onEnterEffects`, closed by the yes reply or the terminal no reply, and safe on `bye`/leave; the ward node is entered at C2.6, sticky with a non-producing default, no timeout and no `onEnterEffects`; choice sets only `priya-choice-taken`; a natural post-choice `tell` sets the recovery, applies the recovered state and exits; `bye`/leave/resume are safe; `node-predecessor-advice` opens from `topic-predecessor-duck-as-bit` once `predecessor-cartridge-heard` is set (the cartridge beat recorded in the NPC topics row above) and expires after one turn; `node-operator-choose` opens from `topic-operator-lossy` at step 17, is sticky across the lossy/lossless comparison and ends on `bye`, leaving the room or `start-quiz`; `node-foreman-switch-lesson` is reserved and deliberately never entered, so it gates nothing and supplies no clue                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Flags              | four ward recoveries, `priya-choice-taken`, quiz pass, dial calibration, `tutorial-complete` and `collected:item-duck-clive`                                                                                                                                                                                                                       | each has its approved single producer on C2.2–C2.10; `priya-choice-taken` also gates choice-start activity/resume; the collection flag is first written on real inventory entry at C2.3a and stays set through drops, gifts and transfers                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Kind               | Declarations                                                                                                | Reached / triggered at                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rooms              | 12 in this slice: arrival, network hub, three ward rooms, and the seven Relay Tower rooms from dock to loft | `room-arrival` is the world boot start; hub via its east exit; ward rooms via C2.1 to C2.5; `room-relay-dock` via hub east after `tutorial-complete`; gallery via dock `up`; hall via gallery `up` after `master-set`; deck, racks, vault and loft via the four hall arches in §3; each spoke returns to the hall and the loft's gated west port returns to the hub                                                                         |
+| Exits              | all declared in the four in-scope area cards                                                                | opening and ward gates in §3; the hub's four live exits; dock `west` and `up`; gallery `down` and gated `up`; hall `down` plus four gated arches; each spoke's return; loft `out` and gated `west`                                                                                                                                                                                                                                          |
+| Items              | 17 portable and 14 fixed items in the Relay Tower card, plus the opening and ward props                     | each `initialRoom` is on the path. `item-clock-key` is in the dock, `item-carry-token` in the hall and `item-capacity-rule` in the mark racks so each is takeable before its hazard room. The quest tools start with their asking resident and are used in an ancestor room. `item-superposition-duck` starts in the hall and is granted by the predecessor on the duck topic, so the handover and the collection tally agree. `item-paper-tape` is a fixed fixture in the dock so the printed warning can be examined. Fixed fixtures have in-voice refusals and cannot be taken (P-TAKE-01) |
+| Collectables       | `item-duck-clive` in the ward and `item-superposition-duck` in the hall                                     | CLIVE is hidden until the practice cabinet opens and counts permanently. The Super(position) Duck is granted by the predecessor as a comedy beat, is collected with `collection: duck`, and carries no course fact, gate, score, quiz or hint target                                                                                                                                                                                          |
+| NPC topics         | nine Relay Tower actors with 36 conversation topics                                                         | every teaching resident owns one live quiz handoff and one quest invitation; clue topics reach the byte identical lines; the predecessor owns the duck handover and the comic sans beat; catch-alls carry their actor's room scope and the predecessor's is global (T2, T5)                                                                                                                                                                 |
+| Quizzes            | eight Relay Tower quizzes plus the ward orientation quiz                                                    | each has a live teaching owner on the path. The prologue is unscored and harmless; the other seven score 1 and return to the hall with progress intact                                                                                                                                                                                                                                                                                      |
+| Puzzles            | nine Relay Tower puzzles plus the ward root                                                                 | bin, tally, the verify and frame siblings, the file marks sign off, the sample and climb siblings, the sign signals sign off and the bale archive. Every requirement flag has a producing `targetedUses` row or a puzzle onSolve; the graph is acyclic and fully reachable                                                                                                                                                                  |
+| Hazard triggers    | five Relay Tower hazards, zero in the ward                                                                  | the three entry traps are prevented on the accepted path by carrying the clock key, carry token and capacity rule. Glyph flake is disarmed in the execute phase before it is evaluated and the cartridge is left unused. Each remains triggerable in an alternate careless state, with one life loss and a return to the hall                                                                                                               |
+| Hint targets       | nine Relay Tower ladders and three ward ladders                                                             | every hint target topic, quiz and puzzle exists on the path. Quest ladders open on `turns-since` or two failed quiz attempts; later rungs use `hints-shown:<sequenceId>` incrementing values; cooldown 2, no penalty                                                                                                                                                                                                                        |
+| Conversation nodes | the opening, ward and Zone A nodes                                                                          | the Relay Tower uses `actorstate-ready` with no conversation nodes, so no node gates a teaching beat                                                                                                                                                                                                                                                                                                                                        |
 
 ## 5. Per-topic evidence completion
 
-The opening areas add no teaching, retrieval or application evidence:
-`room-arrival` is the verdict beat, the opening AI topics are flavour only and the
-Network Hub is navigation-only with `topicIds: []`. The Assistance Ward supplies
-real command, quiz, puzzle and hint practice only for `tutorial-mechanics`; that
-topic is non-assessed, `in progress`, `maxScore 0`, outside the win set and not
-evidence for `ai-ethics-and-implications` or any WJEC topic. The eight zone-1
-`covered` topics below are unchanged; Zone A's two topics and their evidence are
-§8.1.
+The opening areas add no teaching evidence: `room-arrival` is the verdict beat,
+the opening AI topics are flavour only and the hub is navigation-only with
+`topicIds: []`. The Ward supplies real practice only for `tutorial-mechanics`,
+which is non-assessed and outside the win set. Zone A's two topics are §8.1.
+Each Relay Tower `covered` topic below has a teaching beat, a retrieval beat and
+an application beat, except the awareness prologue.
 
-Each `covered` topic has a teaching beat (room fixture or NPC), a retrieval beat
-(quiz question) and an application beat (puzzle), except `switch-to-bit` which is
-"should be aware of" (teaching + retrieval only):
+- `switch-to-bit` — teaching: the engineer's gallery rack and switch lesson;
+  retrieval: `quiz-relay-prologue`. Awareness depth only, no scored puzzle.
+- `data-types` — teaching: the five bins and bin warden; retrieval:
+  `quiz-relay-types`; application: `puzzle-bin-the-values`.
+- `number-conversion` — teaching: the carry lamp, tally rod and surveyor;
+  retrieval: `quiz-relay-conversion`; application: `puzzle-tally-the-carries`.
+- `character-representation` — teaching: the glyph tile and registrar;
+  retrieval: `quiz-relay-characters`; application: `puzzle-verify-the-glyphs`
+  and the `puzzle-file-the-marks` sign off.
+- `graphics-representation` — teaching: the mosaic frame and framer;
+  retrieval: `quiz-relay-graphics`; application: `puzzle-frame-the-mosaic`.
+- `sound-representation` — teaching: the sound bench and sampler; retrieval:
+  `quiz-relay-sound`; application: `puzzle-sample-the-wave` and the
+  `puzzle-sign-the-signals` sign off.
+- `data-storage-units` — teaching: the capacity ladder and auditor; retrieval:
+  `quiz-relay-capacity`; application: `puzzle-climb-the-ladder`.
+- `data-compression` — teaching: the bale press and packer; retrieval:
+  `quiz-relay-compression`; application: `puzzle-bale-the-archive`.
 
-- `switch-to-bit` — teaching: switch floor description and `topic-foreman-switches`;
-  retrieval: `quiz-switchyard`. No scored puzzle by design.
-- `data-types` — teaching: five-bin fixture and foreman's five-type beat; retrieval:
-  `quiz-data-types`; application: `puzzle-sort-the-data-types`.
-- `number-conversion` — teaching: carry track, shift gutter, nibble card, clerk
-  topics; retrieval: `quiz-number-systems`; application: five puzzles.
-- `character-representation` — teaching: character case and typesetter topics;
-  retrieval: `quiz-character-representation`; application: two puzzles.
-- `graphics-representation` — teaching: mosaic labels and critic topics; retrieval:
-  `quiz-graphics-representation`; application: three puzzles.
-- `sound-representation` — teaching: bit-rate desk and choirmaster topics;
-  retrieval: `quiz-sound-representation`; application: two puzzles.
-- `data-storage-units` — teaching: unit ladder and keeper topics; retrieval:
-  `quiz-storage-units`; application: two puzzles.
-- `data-compression` — teaching: ratio window and operator topics; retrieval:
-  `quiz-data-compression`; application: two puzzles.
+## 6. Trace invariants
 
-## 6. V4 verification points and their resolutions
+These cross-artefact rules hold across the accepted cards and this trace.
 
-These were the reachability risks the whole-set `content-critic` passes were asked to
-adjudicate. The first pass (FAIL) confirmed the first, third and fourth as blockers or
-majors; the editor routed fixes to the owning writers, recorded below. Three further
-passes closed successive findings, and the fourth returned PASS on 2026-11-24. The
-opening amendment and the Zone A fold each added their own pass on 2026-11-25; the
-verdicts are recorded in §7.
-
-1. **Entry-hazard counterplay reachability — RESOLVED.** `hazard-switch-overheat`
-   (step E) and `hazard-carry-overflow` (step 6) are `on-room-enter` ejectors whose
-   disarms are in-room item uses; they had no `once`/cooldown, so the player never
-   owned a turn inside the room and the game was unwinnable. The hazard writer added
-   `once: true` to both (and to `hazard-bit-rot`): the first entry is a telegraphed
-   one-life penalty that ejects to the level start (`room-binary-hall`), and a later
-   entry is safe, so the counterplay item action can set `switch-cooled`/`switches-set`
-   and `carry-cleared`/`hex-read`. The trace places the overheat firing at step E and
-   the overflow firing at step 6; steps 2 and 6 continue with the safe re-entry where
-   the counterplay item is taken.
-2. **`bit-rot` disarm lifetime — RESOLVED.** `stacks-sealed` is set by
-   `topic-foreman-lift` (askable wherever the foreman is, including the Binary Hall;
-   open once `quiz-switchyard` has passed, and until `quiz-data-types` passes, so the
-   disarm is obtainable before step 14). `hazard-bit-rot` now also has
-   `once: true`, so even without that disarm the in-room keeper route is reachable
-   on a later entry.
-3. **Foreman "SHOW" flag producers — RESOLVED.** The four leaf flags had no runtime
-   producer because the foreman had no `show`-matched topics and his helpful state is
-   one-off. The NPC writer added four `show`-matched topics (`topic-foreman-show-gauge`,
-   `-show-lens`, `-show-fork`, `-show-nibble`) with the matching `itemIds`, each
-   `set-flag` for `overflow-checked`, `badge-scaled`, `bit-rate-counted` and
-   `capacity-labelled`, gated always-on rather than on the helpful state. Actors are
-   globally addressable by alias in this engine (`NpcStateDto` has no room field), so
-   the SHOW works in any room. The trace now places the SHOW actions in their legs:
-   gauge in step 7, lens in step 11, fork and nibble card in step 15.
-4. **AI / predecessor placement — confirmed.** Game-wide actors appear in the
-   arrival, hub and switch areas; topics are flavour or the duck-as-bit teaching
-   beat and gate no flag, quiz, puzzle or exit. Five AI topics carry `in-room`
-   locality (four in arrival, escape in the hub). The AI catch-all stays global
-   outside the ward; inside the ward the global default is inactive and
-   `topic-ai-ward-default` provides the complementary reply (T1, T2).
-5. **SHOW item transfer — RESOLVED.** The second pass noted that `show` uses
-   `transfer-item` (npcs.md §4/§9), so showing an item could move it into the actor's
-   inventory and strand a later USE. Every SHOW in the trace now follows that item's
-   last USE: gauge USE step 3 → SHOW step 7; lens USEs step 11 → SHOW step 11; fork
-   USE step 15 → SHOW step 15; nibble card USEs step 7/11 → SHOW step 15. This holds
-   whether `show` is display-only or transfers ownership.
-
-6. **Ward hint context — RESOLVED.** Each ward room has its own ladder targeted
-   directly at its room ID, so bare `hint` resolves in Intake, Demonstration and
-   Records, and the quiz keeps `hint-assistance-orientation`. All ladders are
-   explicit-only, start at level 1 in their own room and are non-revealing.
-7. **Exact-topic locality — RESOLVED.** Active exact-object pupil topics work in
-   their home rooms. Inactive exact matches cannot apply remote effects or use
-   accounting; out-of-room pupil input returns `You cannot see that here.` through
-   the canonical message path. Node-default priority, first-active catalogue
-   defaults, global AI selection and exhausted-once behaviour remain intact.
-8. **Priya choose-then-reason — RESOLVED.** `topic-priya-default` is the
-   non-producing node default before and after the choice. `ask` selects CHECKED
-   or ASSUMED; a natural post-choice `tell` reaches the explicit empty-object
-   `tell` producer, sets only the recovery effects and exits. `talk-to` and retired
-   `ask` choices grant no recovery. The selector now treats only empty-object
-   `askTell` topics as defaults, so the reason producer is reachable.
-9. **Fixed-fixture evidence — RESOLVED.** Nia independently identifies the
-   observation card's chipped corner; the tally token alone retains three
-   scratches and the peeled-label shadow. Mateo and Kofi use their fixed fixtures.
-10. **Safe object teaching — RESOLVED.** Concrete unlock examples take the key
-    first and are item-first. SHOW and GIVE are optional and transfer any carried
-    item for good, so the block is the handover prop and the key must be kept
-    until the cabinet is unlocked. No required dependency relies on a hand-over.
-11. **Quiz failure and retry — RESOLVED.** The 3-of-4 quiz costs zero lives, does
-    not move the pupil, preserves the current room and permits unlimited retries.
-    Hints nudge without revealing an answer.
-12. **Mandatory gate and use seam — RESOLVED.** Hub south is open; hub east/north
-    and older-interface east require `tutorial-complete`. The approved conditional
-    dial `use` producer and verbatim bell-description reuse landed in W6; the dial
-    sets `assistance-dial-calibrated` only after the five recorded prerequisites and
-    uses the card's `useText` strings. The ward W7 playtest is unblocked.
-
-The first-pass majors about trace ordering (hex-deck actions after the move to the
-character-tiles), quiz ownership (`topic-setter-unicode`, not `-ascii`), and the
-"six puzzles" miscount have all been corrected in §1, §2, §3, §4 and §5. The second
-pass also corrected the stale leaf-step list in §4.
-
-**Code follow-up (not a content finding).** The former ID-word preference
-`TopicSelection.isIdMatchingPhrase` has been removed and keyword priority for
-`special`/`command` topics has landed. Every actor's ask/tell pair is exclusive on
-`isActive` after the 2026-11-25 repairs; the AI verdict and three Pattern Mill
-demonstrations are keyword-addressed. The ward extension additionally closes
-exact-topic locality and empty-object `tell` selection with independent code PASS.
-The remaining W7 prerequisites are regeneration of the authored bundle and the
-outstanding runtime fixes; no walkthrough step may depend
-on an ID word.
+1. Every requirement flag has a producing card. The sign offs are produced by
+   their puzzles and the fixture flags by `targetedUses` rows.
+2. Each entry hazard carries both a `flag-set` disarm and a `has-item` arm. Its
+   telegraph sits before the threshold and its countermeasure starts on the near
+   side. The accepted path loses no life.
+3. Quest ladders open on an `any` of `turns-since` and two failed quiz attempts.
+   Later rungs use `hints-shown` sequence counters that increment by one.
+4. Sign off ladders target the same topic IDs as their puzzles and open on
+   `turns-since` only.
+5. IDs and aliases are globally unique. The short form `warden` is not used in
+   this area. The bare form `registrar` belongs to `npc-character-registrar`
+   here, while the Loomwright uses `bureau registrar`.
+6. The capacity mnemonic is a pinned string. The 1024 multiplier is taught only
+   from the byte upward.
+7. Shift and underflow effects stay qualitative.
+8. The hub has four live exits, all to declared rooms.
 
 ## 7. Verdict
 
-**PASS WITH MINORS (2026-11-25, final whole-game `content-critic` pass — V4, N2, N6,
-N7, D3 — over the two opening area cards, the Switchyard's six cards, Zone A's six
-cards, the two amendment rooms cards and this trace).** No blocker and no major
-remains.
+The accepted set is the six Relay Tower card kinds under
+`docs/content/1-2-1-data-representation/`, the network hub card and
+this trace. Every declared room, exit, item, NPC topic, quiz, puzzle, hazard
+trigger and hint target is reachable or triggerable. The ordered path runs from
+the world boot start to `game-won` with no soft-lock or unreachable option. All
+eight Relay Tower topics have teaching, retrieval and application evidence and
+their completion sources on the path. Zone A remains accepted under §8.
 
-**Assistance Ward extension verdict:** **PASS WITH MINORS (2026-11-27, final
-whole-set `content-critic` V4/N2/N6/N7/D3 pass over the six ward cards, five
-owning-card amendments, `spec-topics.yaml` and this trace).** No blocker or major
-remains.
-
-**CLIVE collectible verdict:** **PASS WITH MINORS (2026-11-28, final whole-set
-`content-critic` V4/N2/N6/N7/D3 pass over every authored card, `spec-topics.yaml`
-and this trace).** No blocker or major remains. The single minor — the stale
-32-item slice total in §4's Items row — was closed editor-side the same day; the
-row now reads 33. The card also returned `content-critic` PASS and `pck-reviewer`
-PASS with no findings at Gate 2. AW-V4-01 was the deferred dial producer at V4 and is closed in W6; AW-V4-02/03/04 are
-closed editor-side in this trace; AW-V4-05 is closed in code by
-`ward-keyword-activity` and AW-CC04-CR-04 is closed in content. Focused closure
-returned content-critic PASS WITH MINORS (no blocker or major) and PCK PASS with no
-findings; the accepted AW-V4-01 dial-producer deferral was subsequently closed in W6.
-
-**Assistance Ward depth-revision verdict:** **PASS WITH MINORS (2026-11-28, final
-whole-set `content-critic` V4/N2/N6/N7/D3 pass over every authored card,
-`spec-topics.yaml` and this trace, then a focused minor-closure confirmation).**
-No blocker or major remains, every in-scope minor is closed, and the PCK reviewer
-returned PASS on the accuracy confirmation. The scoped controls tutorial
-exception is recorded in `docs/developer/npcs.md` and
-`docs/content/narrative-principles.md` §9, with the ward scope pinned in
-`docs/content/topics/assistance-ward.md` §6.2 and §9.1. The calibration numbered
-list was confirmed as a renderer list and needs no hard breaks. The two Network
-Hub findings from the whole-set pass (the patch-bay legend state and
-`topic-ai-escape` third person) are outside this ward-only revision and remain
-recorded for a later hub pass.
-
-**W7 round 6b closure revision, 2026-11-28.** The focused playtest in
-`PLAYTEST-assistance-ward-round6b.md` confirmed the regenerated build and then
-raised twenty in-focus findings. The user approved the closure decisions recorded
-in `docs/content/topics/assistance-ward.md`. Five cards were revised and the whole
-set revalidated with zero findings. The subject reviewer returned PASS after its
-two minors closed. The prose reviewer returned PASS WITH MINORS after both majors
-closed; its one residual count slip is corrected in §4. The V4 trace now records
-the gated orientation exchange at C2.8, thirteen AI ward topics and one
-completion notice. The area stays unverified until W6 regeneration and a focused
-W7 re-test pass with no open content finding.
-
-**W7 round 7 closure revision, 2026-11-28.** The focused re-test in
-`PLAYTEST-assistance-ward-round7.md` passed the build identity check and the full
-ward path, confirmed the completion notice appears once, and raised six in-focus
-findings. The user approved all three closure choices. Four ward cards were
-revised: the twelve AI prompts and two hint literals now use the parser-accepted
-`ask AI ...` form, the Intake hint ladder is state aware, the Demonstration room
-prints the short `take practice key` and points to `key` and `block` in-world,
-the board describes printed labels, and the audit retry instruction uses the
-accepted address form. The interface arrow finding was deferred by user decision
-because it belongs to the data-representation area. Whole-set validation is clean.
-The subject reviewer returned PASS with no finding. The prose reviewer returned
-PASS WITH MINORS; both residual minors are closed and its confirmation returned
-PASS. The trace now aligns its board and instruction wording with the cards. The
-area stays unverified until W6 regeneration and a second focused W7 re-test pass
-with no open content finding.
-
-**W7 round 8 closure revision, 2026-11-29.** The focused re-test in
-`PLAYTEST-assistance-ward-round8.md` again passed build identity, the full path,
-the completion notice count and the round 7 repairs, then raised four in-focus
-findings. The user approved the closures. The orientation prompt is narrowed to
-the one advertised `ask AI about the orientation` form in both gated states, the
-level 3 orientation hint names the Records Office and the window before the dial
-is turned, the dial's early use reply is a source map rather than a stale list of
-outstanding work, and the quiz pass praise stays as the bible's approved voice
-model. Whole-set validation is clean. Both reviewers passed; the prose reviewer's
-one residual C2.8 wording ambiguity is corrected above. The area stays unverified
-until W6 regeneration and a third focused W7 re-test pass with no open content
-finding.
-
-**W7 round 9 closure revision, 2026-11-29.** The focused re-test in
-`PLAYTEST-assistance-ward-round9.md` confirmed every round 8 repair and raised two
-hint-ladder findings. Levels 1 and 2 of the orientation ladder now split on
-whether the audit has been passed, so the first hint at the final step points to
-calibration instead of back to finished work. The calibration topic's two replies
-are reordered so the first ask gives `use calibration dial`, which is what level 3
-promises. Whole-set validation is clean. Both reviewers passed; the prose
-reviewer's one pinned-order residue in §4.2 is corrected. At this round the area
-remained unverified pending a fourth focused W7 re-test, which passed with no
-in-focus finding in round 10 as recorded below.
-
-**W7 round 10 closure revision, 2026-11-29.** The focused re-test in
-`PLAYTEST-assistance-ward-round10.md` passed the build identity check, the full
-ward path and both round 9 repairs, then returned Pass with no in-focus finding.
-The state-aware orientation hints point to calibration after the quiz pass while
-the not-passed branch still guides the player to Priya and the audit. The first
-`ask AI about the calibration` gives `use calibration dial` in one ask. The
-completion notice appeared once, the sidebar showed the ward completion label at
-score 0 / 0, and the teaching-zone gates opened after calibration. No ward card,
-code or coverage change arose from this re-test. The interface arrow wording
-stays deferred to the data-representation area, and the Switch Floor entry hazard
-and area-change lives reset stay outside this ward review.
-
-The pass follows four earlier acceptances: the zone-1 fourth pass (PASS,
-2026-11-24), the opening extension (PASS WITH MINORS, 2026-11-25), the Switchyard NPC
-C7/P5 repair (content-critic PASS WITH MINORS round 2; pck-reviewer PASS WITH MINORS
-round 3, 2026-11-25) and Zone A's §8 acceptance (PASS WITH MINORS, 2026-11-25, §8.7).
-Its own first run returned FAIL with three majors — the AI verdict shadowing its
-scoped topics, the two-port hub contradiction and the life-budget contradiction — and
-a second run returned FAIL on one major — the three Pattern Mill demonstrations
-selected only by the ID-word preference. All four were repaired: the verdict and the
-three middle beats are keyword-addressed, the hub and escape line show two live ports,
-the life budget is one life at step 18 and 2 of 3 at §8 step 30, and the trace's
-counts and exit wording match the declarations. The four minors left by the passing
-run (the shadowed-flavour-special record, the ratified-ID notes, the §8.4 exit/item
-coverage wording and the spent-verdict default lines) were closed the same day.
-
-At that 2026-11-25 verdict, the ordered path from `room-arrival` to `game-won` at
-§8 step 30 was complete; all ten `covered` topics had a `complete-topic` source;
-40 exits, 51 items, 97 NPC topics, 14 quizzes, 23 puzzles, 8 hazards and 13 hint
-ladders were reachable; the score budget was 43 (24 + 19); and no soft-lock
-remained. Two pre-existing `quizzes.yaml` PCK minors (q-dr-28's untaught format
-lists and q-dr-02's effects clause) are accepted for a future quiz round and are
-not blockers.
-
-With the Assistance Ward inserted and the 2026-11-27 W7 fix round landed, the
-current authored totals are **47 exits, 65 items, 128 NPC topics, 15 quizzes,
-24 puzzles, 8 hazards and 16 hint ladders**, with one collectible duck. The five
-extra ward topics are the keyword-addressed Records lessons; the two extra
-ladders are the room-scoped Intake and Demonstration ladders. The ten-topic win
-set, score budget 43 and §8 step 30 end state are unchanged.
-
-**Code prerequisites before W7.** The ID-word preference is removed and keyword
-priority has landed. AW-V4-01, the deferred conditional dial producer, closed in
-W6: `code-lead` regenerated the authored bundle with `useText` verbatim and the
-ward W7 playtest was unblocked. The focused V4 minor closure is complete. The
-2026-11-27 W7 fix round added parser aliases, authored exit feedback, quiz-start
-idempotence and transfer messages; the final V4 trace pass above reflects that
-round.
+**Final whole-game verdict.** The ten `covered` topics have completion sources
+on the combined path from `room-arrival` through the ward, the Relay Tower and
+Zone A to the rail quiz pass at §8 step 30. No covered topic lacks evidence or a
+reachable completion, and the win set can be completed without losing a life on
+the accepted Relay Tower path.
 
 ## 8. Zone A — The Pattern Mill (1.4.1 programming constructs): the trace extension
 
@@ -696,9 +490,9 @@ the canonical route (the puzzle completes in the demonstration's own visit, so n
 re-entry happens armed), and the slop worksheet is never used. **End state: 2 of 3
 lives.**
 
-- **19 — Return to the Network Hub.** `in` from the Compression Press to the Binary
-  Hall, then `west` to the hub (the press's return exit is `in`; the hall's west exit
-  is ungated).
+- **19 — Hub hand-off.** The Relay Tower was left at step 16 through the loft's
+  gated west port, so the player is already in `room-network-hub`. The hub's north
+  port opens on `tutorial-complete`, set at C2.10. Take it at step 20.
 - **20 — North → `room-1-4-concourse`** (area change; lives reset to 3). The
   concourse reads: the Rule Machine's front hall, "Y Felin" woven on the wall — the
   mill's good morning. Two exits: south back to the hub, east to the mill.
@@ -837,7 +631,7 @@ shown.
 | `room-colour-court` (+ pick trolley, quality book)                                                                                                                                                                                           | step 27                                                                                                                                                                                                                                                                                                                                                                              |
 | `room-endless-selvedge` (+ condition plate, rogue thread, whist cards, weft kettle, counterfoil drawer, signing board, dye vat)                                                                                                              | step 28                                                                                                                                                                                                                                                                                                                                                                              |
 | `room-finished-rail` (+ rota board)                                                                                                                                                                                                          | steps 29–30                                                                                                                                                                                                                                                                                                                                                                          |
-| All 47 exits in the bundle (30 opening/ward/Switchyard exits are covered in §4 and steps 1–18; Zone A's 15 mill exits and the concourse's 2 at steps 19–29; both concourse/hub pairs cross-file, per §8.3)                                   | steps 19–29 (Zone A)                                                                                                                                                                                                                                                                                                                                                                 |
+| All 42 exits in the bundle (opening, ward and Relay Tower exits are covered in §4 and steps 1–18; Zone A's 15 mill exits and the concourse's 2 at steps 19–29; both concourse/hub pairs cross-file, per §8.3)                                | steps 19–29 (Zone A)                                                                                                                                                                                                                                                                                                                                                                 |
 | `npc-the-loomwright` (7 topics: welcome, pseudocode, shapes, demonstration→`quiz-pattern-bureau`, cousin, audit→`quiz-finished-rail`, default)                                                                                               | steps 21, 29–30 (audit at the rail)                                                                                                                                                                                                                                                                                                                                                  |
 | `npc-the-warp-dresser` (7 topics: order, order-known, demonstration→`quiz-threading-order`, mended, give→`item-pattern-card-sequence`, stray, default)                                                                                       | step 23                                                                                                                                                                                                                                                                                                                                                                              |
 | `npc-the-shed-opener` (8 topics: selection, selection-known, demonstration→`quiz-colour-court`, mended, urgent, give→`item-pattern-card-selection`, stray, default)                                                                          | step 27                                                                                                                                                                                                                                                                                                                                                                              |
