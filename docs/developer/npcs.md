@@ -562,7 +562,9 @@ edit a card or invent course facts.
 authoring comprehension test: a 14–16 learner can restate what an NPC told them,
 why it helps and what to do next. Internal mechanics, parser vocabulary and
 authoring constraints are not course knowledge; register and comic timing stay
-with `content-critic`.
+with `content-critic`. Teaching depth against the topic's **Teacher guidance**
+and the correction of garbled guidance are checked under `PCK-TEACH`
+([Teachable interactions](../content/narrative-principles.md#teachable-interactions)).
 
 **V4 — walkthrough audit for NPC beats.** Name the natural player wording for
 each key beat and check the recorded takeaway against the response, not only the

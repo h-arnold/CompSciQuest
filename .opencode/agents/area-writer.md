@@ -35,7 +35,11 @@ Then read these documents: the MUST/SHOULD/MUST NOT label legend in
 `docs/developer/content-toolchain.md` §2 (`#review-labels`), the W1–W7 workflow
 in `content-editor.md` Gates 0–3, `docs/content/content-bible.md` §9 (tone guide),
 `docs/content/narrative-principles.md` in full
-and `docs/content/difficulty-and-fairness.md`. Read the
+and `docs/content/difficulty-and-fairness.md`. When an item's text teaches a
+topic point, read that point's **Teacher guidance** section in
+`docs/exam-specs/wjec-unit1.md` and teach to at least that depth
+([Teachable interactions](../../docs/content/narrative-principles.md#teachable-interactions)).
+Read the
 brief as well. The rules named in your contract doc live in their owning
 documents (bible, narrative principles, toolchain, application-and-ui, editor
 and play-tester). In a card brief the output path is given in the brief and always ends in `rooms.yaml`; write only that file. Use a literal `|` block for room descriptions
@@ -83,6 +87,10 @@ Follow
    strings byte-identical when re-briefing.
 4. **Test failure.** Every wrong-target `use` and refused `TAKE` must answer in
    world with new information (N5); set `portable` from real-world plausibility.
+5. **Teach from the guidance.** When an item's text teaches a topic point,
+   draft the explanation from that topic's Teacher guidance, correct garbled
+   guidance coherently, record the correction in the item's `authoring:`
+   evidence note, then work the voice in around it.
 
 ## Pass 2 — implement the scene
 

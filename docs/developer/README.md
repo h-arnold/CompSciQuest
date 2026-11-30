@@ -51,6 +51,8 @@ contract docs and the toolchain.
   [Difficulty and fairness](../content/difficulty-and-fairness.md) owns
   cross-content guidance on puzzle fairness, clue access, hints, combat
   readability, failure and playtest difficulty.
+  [narrative-principles.md](../content/narrative-principles.md) owns
+  readability, voice, the harm floor and the teachable-interaction doctrine.
 - `docs/coverage/COVERAGE.md` — the spec → topic → room → code mapping;
   split-governed (see
   [documentation-style-guide.md](documentation-style-guide.md#coveragemd-is-split-governed)).

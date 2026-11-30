@@ -34,7 +34,11 @@ workflow and a short operational checklist and never replaces the document.
 Then read these documents: the MUST/SHOULD/MUST NOT label legend in
 `docs/developer/content-toolchain.md` §2 (`#review-labels`), the W1–W7 workflow
 in `content-editor.md` Gates 0–3, `docs/content/content-bible.md` and
-`docs/content/narrative-principles.md` in full. Read the brief as well. The rules named
+`docs/content/narrative-principles.md` in full. For every teachable topic in the
+brief, read its **Teacher guidance** section in `docs/exam-specs/wjec-unit1.md`
+directly and teach to at least that depth
+([Teachable interactions](../../docs/content/narrative-principles.md#teachable-interactions)).
+Read the brief as well. The rules named
 in your contract doc live in their owning documents (bible, narrative
 principles, toolchain, application-and-ui, editor and play-tester). In a card brief the output
 path is given in the brief and always ends in `npcs.yaml`; write only that file.
@@ -77,6 +81,11 @@ and its examples.
    from `npcs.md` to every reply. Bold italic marks a person the player can
    address; quoted speech takes no style; inline code inside speech is allowed
    only when an NPC dictates code or a value ([N10](../../docs/content/narrative-principles.md#markdown-affordance-formatting-n10)).
+   For a teachable topic, draft the explanation from the topic's Teacher
+   guidance first, correct garbled guidance coherently and record the
+   correction in the topic's `authoring:` evidence note, then work the voice in
+   around it. Use a list, table or ASCII diagram where it explains better than
+   prose.
 4. **Test** each reply against A1/A5 and each plan against A2. Revise until the
    takeaway survives without the plan.
 5. **Write the fallback** against A6, then move to pass 2.

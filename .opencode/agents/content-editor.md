@@ -166,7 +166,7 @@ is for.
 
 ### Briefing writers for engaging, faithful content
 
-Every Gate 1 brief must carry, alongside the mechanical contract above, a **creative dossier**: the pinned design for its stage, quoted from the owning topic file, together with the bible tone guide, the `narrative-principles.md` patterns in scope and the relevant spec section. Writers must not invent voice, atmosphere or premise from scratch or rely on conversation history.
+Every Gate 1 brief must carry, alongside the mechanical contract above, a **creative dossier**: the pinned design for its stage, quoted from the owning topic file, together with the bible tone guide, the `narrative-principles.md` patterns in scope and the relevant spec section. Writers must not invent voice, atmosphere or premise from scratch or rely on conversation history. A brief whose scope includes teachable interactions names the relevant **Teacher guidance** sections of `docs/exam-specs/wjec-unit1.md`, requires teaching to at least their depth, and requires any correction of garbled guidance to be recorded in the card's `authoring:` evidence note ([Teachable interactions](../../docs/content/narrative-principles.md#teachable-interactions)). Reviewers enforce this under `PCK-TEACH`.
 
 Depth is a floor, not a suggestion: the bible's [premise depth](docs/content/content-bible.md#5-area-index) rule and [npcs.md §Profile depth](docs/developer/npcs.md#profile-depth) define it. The floor is checked twice — when the design options come back, and when the brief is assembled. A brief below that floor is not ready for dispatch, however complete its mechanical contract is.
 
