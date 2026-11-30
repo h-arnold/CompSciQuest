@@ -117,8 +117,11 @@ describe('authored win transition', () => {
     run.expectRoom('the east route', 'room-network-hub');
     run.submit('ask ai about escape');
 
-    // Step 1: the hub's east teaching port opens into the relay dock. The
-    // winding key is the pre-entry countermeasure for the gallery heat.
+    // Step 1: the hub's east teaching port opens into the Lexicon Dome, then
+    // its ungated east exit begins the relay dock (walkthrough §2 C2.12-13
+    // step 1). The winding key is the pre-entry countermeasure for the heat.
+    run.submit('east');
+    run.expectRoom('step 1', 'room-1-2-concourse');
     run.submit('east');
     run.expectRoom('step 1', 'room-relay-dock');
     run.step('take clock key');
@@ -269,8 +272,11 @@ describe('authored win transition', () => {
     run.expectRoom('step 15 loft', 'room-archive-loft');
     run.expectFlag('archive-packed', 'step 15');
 
-    // Step 16: the gated west port returns to the hub with every Relay Tower
-    // topic complete and no life spent.
+    // Step 16: the gated west port opens into the Lexicon Dome with every Relay
+    // Tower topic complete and no life spent, then the dome's ungated west
+    // returns to the hub (walkthrough §2 step 16).
+    run.submit('west');
+    run.expectRoom('step 16', 'room-1-2-concourse');
     run.submit('west');
     run.expectRoom('step 16', 'room-network-hub');
 

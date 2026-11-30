@@ -116,6 +116,8 @@ export function zone1CardSet(): CardSet {
     `${AREA_ID}/puzzles.yaml`,
     `${AREA_ID}/quizzes.yaml`,
     `${AREA_ID}/rooms.yaml`,
+    '1-2-concourse/npcs.yaml',
+    '1-2-concourse/rooms.yaml',
     '1-4-concourse/rooms.yaml',
     '1-4-programming-constructs/hazards.yaml',
     '1-4-programming-constructs/hints.yaml',

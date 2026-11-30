@@ -11,7 +11,7 @@ import { AREA_ID } from '../fixtures/contentToolchain';
 import { zone1CardSet } from '../fixtures/zone1';
 
 describe('accepted content handoff (HANDOFF §3, §7)', () => {
-  it('W6H-CARDS-01: the handoff declares all twenty-four accepted card files', () => {
+  it('W6H-CARDS-01: the handoff declares all twenty-six accepted card files', () => {
     expect(zone1CardSet().files.map((file) => file.path)).toEqual([
       `${AREA_ID}/hazards.yaml`,
       `${AREA_ID}/hints.yaml`,
@@ -19,6 +19,8 @@ describe('accepted content handoff (HANDOFF §3, §7)', () => {
       `${AREA_ID}/puzzles.yaml`,
       `${AREA_ID}/quizzes.yaml`,
       `${AREA_ID}/rooms.yaml`,
+      '1-2-concourse/npcs.yaml',
+      '1-2-concourse/rooms.yaml',
       '1-4-concourse/rooms.yaml',
       '1-4-programming-constructs/hazards.yaml',
       '1-4-programming-constructs/hints.yaml',

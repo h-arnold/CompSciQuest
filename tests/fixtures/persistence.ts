@@ -7,7 +7,11 @@ import type { SaveDto } from '../../src/application/SaveDto';
 import type { SaveManager } from '../../src/application/SaveManager';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { Catalogue } from '../../src/content/Catalogue';
-import type { GameState, GameStateDto } from '../../src/core/GameState';
+import type {
+  GameState,
+  GameStateDto,
+  RuntimeGameState,
+} from '../../src/core/GameState';
 import type { Effect } from '../../src/core/effects/Effect';
 import type { EventBus } from '../../src/core/events/EventBus';
 import type { GameEvent } from '../../src/core/events/GameEvent';
@@ -351,9 +355,7 @@ export interface EffectApplierDependencies {
   readonly random: Random;
 }
 
-export interface RuntimeGameState extends GameState {
-  toDto(): GameStateDto;
-}
+export type { RuntimeGameState } from '../../src/core/GameState';
 
 export interface EffectApplierLike {
   apply(effect: Effect): readonly GameEvent[];

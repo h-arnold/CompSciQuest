@@ -133,6 +133,14 @@ const AUTHORING_KEYS: ReadonlySet<string> = new Set([
   'room',
   'quest',
   'teachingIntent',
+  'sensory',
+  'spatial',
+  'atmosphere',
+  'motifs',
+  'tone',
+  'fixtures',
+  'noteIntent',
+  'readability',
 ]);
 
 const COLLECTION_KEYS: readonly string[] = [

@@ -30,8 +30,9 @@ function transcript(events: readonly GameEvent[]): string[] {
 
 describe('authored room-entry transcript', () => {
   it('ROOM-TEXT-04: east and west render catalogue titles, descriptions and exits rather than raw room IDs', () => {
-    // The hub's east socket opens on the Relay Dock once the ward mark is
-    // recorded. The retired entry interface has no accepted equivalent.
+    // The hub's east socket opens on the Lexicon Dome once the ward mark is
+    // recorded; the dome's ungated east exit reaches the Relay Dock. The
+    // retired entry interface has no accepted equivalent.
     const { game } = authoredGame({
       state: authoredState({
         roomId: 'room-arrival',
@@ -39,11 +40,25 @@ describe('authored room-entry transcript', () => {
       }),
     });
     const hubBatch = game.submit('east');
+    // The hub's east socket opens into the Lexicon Dome; the dome's ungated
+    // east exit then reaches the Relay Dock (walkthrough §2 C2.12-13, §4.1).
+    const domeBatch = game.submit('east');
     const dockBatch = game.submit('east');
+    const domeReturnBatch = game.submit('west');
     const returnBatch = game.submit('west');
-    const lines = transcript([...hubBatch, ...dockBatch, ...returnBatch]);
+    const lines = transcript([
+      ...hubBatch,
+      ...domeBatch,
+      ...dockBatch,
+      ...domeReturnBatch,
+      ...returnBatch,
+    ]);
 
-    for (const roomId of ['room-network-hub', 'room-relay-dock']) {
+    for (const roomId of [
+      'room-network-hub',
+      'room-1-2-concourse',
+      'room-relay-dock',
+    ]) {
       const room = authoredBundle.rooms.getById(roomId);
       if (room === undefined) {
         throw new Error(
@@ -119,7 +134,13 @@ describe('authored room-entry transcript', () => {
     bus.batches.length = 0;
 
     const hub = game.submit('east');
+    // The hub's east socket opens into the Lexicon Dome (walkthrough §2 C2.12);
+    // the dome's ungated east exit then reaches the Relay Dock (§4.1).
+    game.submit('east');
     const dockRoom = game.submit('east');
+    // The dock's west returns to the dome, and the dome's ungated west returns
+    // to the hub.
+    game.submit('west');
     const backToHub = game.submit('west');
     expect(hub).toContainEqual({
       type: 'room-entered',
@@ -133,6 +154,9 @@ describe('authored room-entry transcript', () => {
       type: 'room-entered',
       room: summaryOf('room-network-hub'),
     });
+    // Reach the Relay Dock first (through the dome), then take `up`; the dome
+    // has no `up`.
+    game.submit('east');
     game.submit('east');
     // The accepted overheat fires on entering the Switch Gallery without the
     // cooling flag or the winding key, and returns the player to the hall.

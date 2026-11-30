@@ -119,7 +119,7 @@ const TARGET_OF: Readonly<Record<string, string>> = {
 
 // The canonical-mapped kinds (worlds, areas, rooms, items) come from bundleOf;
 // these collections are copied from YAML after authoring blocks are stripped.
-const COLLECTION_KEYS: readonly string[] = [
+const EMITTED_EXTRA_COLLECTION_KEYS: readonly string[] = [
   'actors',
   'actorStates',
   'conversationTopics',
@@ -164,7 +164,7 @@ function collectCard(
   topics: ReadonlyMap<string, Data>,
 ): void {
   const one = { cards: [card] };
-  for (const key of COLLECTION_KEYS) {
+  for (const key of EMITTED_EXTRA_COLLECTION_KEYS) {
     const target = TARGET_OF[key] ?? key;
     for (const item of collection(one, key)) {
       push(outputs, target, cleanEntry(item.data));

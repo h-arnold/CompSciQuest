@@ -6,6 +6,15 @@
 // numbered options decide which number is typed, so a shuffled question order
 // cannot make this test invent a course fact. Quiz panel and pass-mark display
 // belong to other issues and are deliberately not asserted here.
+//
+// Anchor (round 2): the retired switchyard rehearsal (quiz-relay-prologue) is
+// gone from the generated catalogue, so the anchor is now the ward's
+// orientation audit, quiz-assistance-orientation. The route walks the
+// hazard-free ward corridor south from the hub with the committed
+// tutorial-complete skip save: south to the Intake Bay, the three classmate
+// records, then the Records Office, where asking the AI about the orientation
+// starts the audit. The route was walked in the browser before this spec was
+// committed; no Relay Tower room (dock, gallery, vault) is entered.
 import { expect, test, type Page } from 'playwright/test';
 import { questions } from '../src/content/authored/questions';
 import { quizzes } from '../src/content/authored/quizzes';
@@ -18,18 +27,16 @@ import {
   watchConsole,
 } from './helpers';
 
-// Group 1 of the content-facts decision: the retired switchyard rehearsal is
-// quiz-relay-prologue, started by the engineer in the Switch Gallery.
-const QUIZ_ID = 'quiz-relay-prologue';
+const QUIZ_ID = 'quiz-assistance-orientation';
 const HINT_PENALTY = /hint penalty/iu;
 
 type AuthoredQuestion = (typeof questions)[number];
 
-const prologue = quizzes.find((quiz) => quiz.id === QUIZ_ID);
-if (prologue === undefined) {
+const orientationQuiz = quizzes.find((quiz) => quiz.id === QUIZ_ID);
+if (orientationQuiz === undefined) {
   throw new Error(`Generated authored quiz '${QUIZ_ID}' is missing`);
 }
-const prologueQuestions = prologue.questionIds.map((id) => {
+const orientationQuestions = orientationQuiz.questionIds.map((id) => {
   const question = questions.find((entry) => entry.id === id);
   if (question === undefined) {
     throw new Error(`Generated authored question '${id}' is missing`);
@@ -62,7 +69,9 @@ async function displayedQuestion(page: Page): Promise<DisplayedQuestion> {
     .textContent();
   const first = promptLine ?? '';
   const prompt = first.replace(/^Question \d+ of \d+: /u, '');
-  const question = prologueQuestions.find((entry) => entry.prompt === prompt);
+  const question = orientationQuestions.find(
+    (entry) => entry.prompt === prompt,
+  );
   if (question === undefined) {
     throw new Error(`No generated authored question for prompt: ${prompt}`);
   }
@@ -86,26 +95,33 @@ function optionNumber(
   return index + 1;
 }
 
-async function enterPrologueQuiz(page: Page): Promise<void> {
-  // Group 1 seam: dock, take the winding key so overheat cannot fire, then up
-  // to the gallery and ask the engineer. Waiting for each real room title
-  // proves the entry effects have finished before the quiz is requested.
+// Hazard-free ward route, confirmed in the browser on 2026-11-30: continue
+// from the tutorial-complete skip save, walk south, sign the three classmate
+// records, then ask the AI in the Records Office. The audit panel becomes
+// visible once the reason has been told, so the helper waits for it.
+async function enterOrientationQuiz(page: Page): Promise<void> {
   await startFromLiveSave(page, { 'tutorial-complete': true });
+  await submit(page, 'south');
+  await waitForLine(page, 'Intake Bay');
+  await submit(page, 'ask Nia about the observation card');
   await submit(page, 'east');
-  await waitForLine(page, 'The Network Hub');
-  await submit(page, 'east');
-  await waitForLine(page, 'The Relay Dock');
-  await submit(page, 'take winding key');
-  await waitForLine(page, '> take winding key');
-  await submit(page, 'up');
-  await waitForLine(page, 'The Switch Gallery');
-  await submit(page, 'ask engineer about switch to bit');
-  await waitForLine(page, '> ask engineer about switch to bit');
+  await waitForLine(page, 'Demonstration Ward');
+  await submit(page, 'ask Mateo about the instruction card');
+  await submit(page, 'ask Kofi about the practice crank');
+  await submit(page, 'north');
+  await waitForLine(page, 'Records Office');
+  await submit(page, 'ask Priya about the audit card');
+  await submit(page, 'checked');
+  await submit(
+    page,
+    'the tally token showed three scratches across its face and a pale rectangle where the label peeled away',
+  );
+  await submit(page, 'ask AI about the orientation');
   // `quiz-started` is a suppressed internal-ID event (application-and-ui.md
   // §6.1), so the panel and its first rendered question are the stable seam.
   await expect(page.locator('.quiz-panel')).toBeVisible();
   await expect(page.locator('.quiz-panel > p').first()).toContainText(
-    'Question 1 of 2:',
+    'Question 1 of 4:',
   );
 }
 
@@ -135,7 +151,7 @@ function expectSingleFeedbackLine(
 function expectNoLeaks(added: readonly string[], all: readonly string[]): void {
   const joined = added.join('\n');
   expect(joined).not.toContain(QUIZ_ID);
-  for (const question of prologueQuestions) {
+  for (const question of orientationQuestions) {
     expect(joined).not.toContain(question.id);
   }
   expect(all).not.toContain('Hint penalty: 0.');
@@ -160,7 +176,7 @@ test.describe('engine issue 10 — answer feedback wording', () => {
   test('ENG10-FEEDBACK-01 — a correct answer prints one Correct. line with the verbatim explanation', async ({
     page,
   }) => {
-    await enterPrologueQuiz(page);
+    await enterOrientationQuiz(page);
     const displayed = await displayedQuestion(page);
     const raw = String(optionNumber(displayed, true));
     const before = await transcript(page);
@@ -176,7 +192,7 @@ test.describe('engine issue 10 — answer feedback wording', () => {
   test('ENG10-FEEDBACK-01 — a wrong answer prints one Incorrect. line with the verbatim explanation', async ({
     page,
   }) => {
-    await enterPrologueQuiz(page);
+    await enterOrientationQuiz(page);
     const displayed = await displayedQuestion(page);
     const raw = String(optionNumber(displayed, false));
     const before = await transcript(page);
@@ -192,7 +208,7 @@ test.describe('engine issue 10 — answer feedback wording', () => {
   test('ENG10-FEEDBACK-01 — correct then wrong answers each add exactly one line, with no hint penalty', async ({
     page,
   }) => {
-    await enterPrologueQuiz(page);
+    await enterOrientationQuiz(page);
     const first = await displayedQuestion(page);
     const beforeFirst = await transcript(page);
     const correctRaw = String(optionNumber(first, true));

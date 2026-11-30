@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "savedAt": "2026-11-24T12:06:00.000Z",
+  "state": {
+    "player": {
+      "position": {
+        "worldId": "world-wjec-gcse-computer-science-2025-spec",
+        "areaId": "area-network-hub",
+        "roomId": "room-network-hub"
+      },
+      "inventory": [],
+      "lives": 3
+    },
+    "rooms": {
+      "room-relay-dock": {
+        "inventory": [
+          "item-assistance-interface-plaque",
+          "item-paper-tape",
+          "item-clock-key"
+        ]
+      },
+      "room-switch-gallery": {
+        "inventory": ["item-master-switch-lever", "item-training-bit-switch"]
+      },
+      "room-relay-hall": {
+        "inventory": [
+          "item-comic-sans-cartridge",
+          "item-boolean-type-tag",
+          "item-switch-housing",
+          "item-bin-rack",
+          "item-type-legend",
+          "item-carry-token",
+          "item-superposition-duck"
+        ]
+      },
+      "room-counting-deck": {
+        "inventory": [
+          "item-integer-type-tag",
+          "item-carry-lamp",
+          "item-tally-rod"
+        ]
+      },
+      "room-mark-racks": {
+        "inventory": [
+          "item-character-code-slip",
+          "item-colour-code-chip",
+          "item-glyph-tile",
+          "item-stamp-pad",
+          "item-mosaic-frame",
+          "item-mark-file",
+          "item-capacity-rule"
+        ]
+      },
+      "room-signal-vault": {
+        "inventory": [
+          "item-capacity-comparison-slip",
+          "item-depth-comparison-card",
+          "item-tone-wedge",
+          "item-sound-bench",
+          "item-capacity-ladder",
+          "item-signal-ledger"
+        ]
+      },
+      "room-archive-loft": {
+        "inventory": ["item-ratio-measure", "item-bale-cord", "item-bale-press"]
+      },
+      "room-1-2-concourse": {
+        "inventory": [
+          "item-token-note",
+          "item-neighbour-note",
+          "item-learned-link-note",
+          "item-follow-note",
+          "item-section-slate",
+          "item-dark-sockets"
+        ]
+      },
+      "room-1-4-concourse": {
+        "inventory": []
+      },
+      "room-pattern-bureau": {
+        "inventory": [
+          "item-pattern-card-sequence",
+          "item-pattern-card-selection",
+          "item-pattern-card-count-iteration",
+          "item-pattern-card-condition-iteration",
+          "item-carthen",
+          "item-paned-mug",
+          "item-pattern-leaflet",
+          "item-demonstration-book"
+        ]
+      },
+      "room-warp-walk": {
+        "inventory": [
+          "item-mill-clock",
+          "item-woven-door-label",
+          "item-mill-board"
+        ]
+      },
+      "room-threading-order": {
+        "inventory": ["item-else-plate", "item-slop-worksheet"]
+      },
+      "room-colour-court": {
+        "inventory": ["item-pick-trolley", "item-quality-book"]
+      },
+      "room-weft-counter": {
+        "inventory": [
+          "item-counting-ratchet",
+          "item-slip-tooth",
+          "item-bell-wire",
+          "item-dye-pad",
+          "item-mill-duck"
+        ]
+      },
+      "room-endless-selvedge": {
+        "inventory": [
+          "item-condition-plate",
+          "item-rogue-thread",
+          "item-whist-cards",
+          "item-weft-kettle",
+          "item-counterfoil-drawer",
+          "item-signing-board",
+          "item-dye-vat"
+        ]
+      },
+      "room-bobbin-window": {
+        "inventory": [
+          "item-shed-plate",
+          "item-postmark-album",
+          "item-postmark-pad",
+          "item-addressing-plate"
+        ]
+      },
+      "room-finished-rail": {
+        "inventory": ["item-rota-board"]
+      },
+      "room-assistance-intake": {
+        "inventory": [
+          "item-assistance-tally-token",
+          "item-assistance-observation-card"
+        ]
+      },
+      "room-assistance-demonstration": {
+        "inventory": [
+          "item-assistance-instruction-card",
+          "item-assistance-practice-key",
+          "item-assistance-practice-cabinet",
+          "item-assistance-practice-block",
+          "item-assistance-practice-bell",
+          "item-assistance-practice-crank"
+        ]
+      },
+      "room-assistance-records": {
+        "inventory": [
+          "item-assistance-audit-card",
+          "item-assistance-recovery-board",
+          "item-assistance-calibration-dial"
+        ]
+      },
+      "room-arrival": {
+        "inventory": []
+      },
+      "room-network-hub": {
+        "inventory": ["item-port-label", "item-patch-bay-legend"]
+      },
+      "item-assistance-practice-cabinet": {
+        "inventory": ["item-duck-clive"]
+      }
+    },
+    "npcs": {
+      "npc-relay-engineer": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-bin-warden": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-carry-surveyor": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-character-registrar": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-mosaic-framer": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-wave-sampler": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-capacity-auditor": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-archive-packer": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-predecessor": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-the-loomwright": {
+        "stateId": "actorstate-loomwright-witnessing",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-the-warp-dresser": {
+        "stateId": "actorstate-warp-dresser-flustered",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-the-shed-opener": {
+        "stateId": "actorstate-shed-opener-dithering",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-the-weft-tally": {
+        "stateId": "actorstate-weft-tally-counting",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-the-selvedge-warden": {
+        "stateId": "actorstate-selvedge-warden-looping",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-the-bobbin-lad": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-the-slop-cousin": {
+        "stateId": "actorstate-slop-cousin-beaming",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-nia": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-mateo": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-priya": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-kofi": {
+        "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-the-ai": {
+        "stateId": "actorstate-ai-cold",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      }
+    },
+    "hazards": {},
+    "puzzles": {},
+    "hints": {},
+    "quiz": {
+      "questionIds": [],
+      "index": 0,
+      "correctCount": 0,
+      "answers": []
+    },
+    "quizAttempts": {},
+    "flags": {
+      "tutorial-complete": true
+    },
+    "progress": [
+      {
+        "worldId": "world-wjec-gcse-computer-science-2025-spec",
+        "areaId": "area-entry-interface",
+        "visitedRooms": ["room-arrival"],
+        "completedTopics": [],
+        "earnedScore": 0,
+        "maxScore": 0
+      },
+      {
+        "worldId": "world-wjec-gcse-computer-science-2025-spec",
+        "areaId": "area-network-hub",
+        "visitedRooms": ["room-network-hub"],
+        "completedTopics": [],
+        "earnedScore": 0,
+        "maxScore": 0
+      }
+    ],
+    "turn": 0,
+    "status": "playing",
+    "schedule": [],
+    "rngSeed": 0,
+    "counters": {}
+  }
+}
