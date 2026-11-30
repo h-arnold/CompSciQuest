@@ -160,8 +160,8 @@ it from the V4 trace in `docs/content/walkthrough.md`.
   verdict, and never change a test or expectation to make it pass.
 - Verify green yourself with `npm test`, `npm run typecheck`, `npm run lint` and
   `npx prettier --check` on the files the slice changed. The test-writer is not
-  re-dispatched after implementation and cannot edit `src`, so it does not own
-  this check.
+  re-dispatched for green verification after implementation and cannot edit
+  `src`, so it does not own this check.
 - For W7, a V5 finding about cards, IDs, flags or prose goes to `content-editor`
   for the owning writer or the bible; a code finding goes back to the owning
   code slice. Never rewrite a card to make a playtest expectation pass.

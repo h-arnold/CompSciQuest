@@ -79,6 +79,13 @@ edit `src/**` or design docs.
   area's behaviour being confirmed by playtest with its findings resolved. A
   known-bug fix with a clear reproduction is the exception: write the regression
   test first. `docs/developer/testing.md` §Sequencing owns the full rule.
+- Besides those two passes, a review finding may dispatch you to delete an
+  `e2e/**` spec named as vacuous, even in a file you are not otherwise touching
+  and even when it is pre-existing: the brief that names the file makes it in
+  scope, and the brief's definition of done governs that dispatch. When the
+  named spec is a known-bug regression test, replace it with a test that
+  reproduces the bug so the guard survives, and tell `code-lead` when the
+  deleted spec was evidence for a `COVERED` matrix row.
 - Use `npm run dev` for MCP exploration; `npm run build` and `npm run preview`
   are available when a production build needs checking. `playwright.config.ts`
   owns test-time startup through its `webServer`, so do not start a second

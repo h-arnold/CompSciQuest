@@ -67,8 +67,10 @@ write a Vitest test only to mark a matrix row covered.
 
 ## Test-first rules
 
-These rules apply to deterministic-core rows only. The evidence rule and
-test-value filter are owned by `docs/developer/testing.md`.
+These rules apply to deterministic-core rows only, except the two deletion
+rules below, which apply to any test in `tests/**` that a brief or a review
+finding names. The evidence rule and test-value filter are owned by
+`docs/developer/testing.md`.
 
 - In test files you are already touching, delete tests that fail the test-value
   filter (`docs/developer/testing.md`) before adding new ones — fake-DOM shape
@@ -76,6 +78,11 @@ test-value filter are owned by `docs/developer/testing.md`.
   only to fill a matrix row. Do not widen scope or delete known-bug regression
   tests. If a deleted test is evidence for a `COVERED` row, tell `code-lead` in
   your final message for reconciliation; never leave it silently `COVERED`.
+- Delete a test when a review finding names it as vacuous, even in a file you
+  are not otherwise touching and even when it is pre-existing: the brief that
+  names the file makes it in scope. When the named test is a known-bug
+  regression test, replace it with a test that reproduces the bug so the guard
+  survives.
 - Name the test after its matrix ID, for example
   `it('S-07: newer save version is rejected', ...)`.
 - Before an implementation lands, run `npm test` and confirm each new test
@@ -124,7 +131,8 @@ test-value filter are owned by `docs/developer/testing.md`.
 - Files you touched have zero lint errors or warnings.
 - Tests are deterministic, use only injected fakes, and assert contracts.
 - Green verification after implementation is owned by `code-lead` in Gate 3,
-  not by you; you are not re-dispatched once `src/**` has changed.
+  not by you; you are not re-dispatched for green verification once `src/**`
+  has changed.
 
 ## Constraints and escalation
 
