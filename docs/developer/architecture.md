@@ -154,6 +154,9 @@ owns the façade contract.
    `GameViewData`, using `SpecTopicCatalogue` for labels; it never computes
    scores.
 
+The `EffectApplier` owns effect application and is the sole writer of the state
+its effects govern, node membership (`activeNodeId`) included.
+
 Scoring rules are owned by [application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)
 and the persisted shape by [storage-schema.md §3](storage-schema.md#3-persisted-shape-canonical).
 Puzzles and quizzes complete topics through the same `topic-completed` event.

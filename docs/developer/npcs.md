@@ -21,6 +21,7 @@ takeaway, fallback and comprehension. Only then choose the match kinds, gates,
 nodes and effects that deliver it. Rule map:
 [write the dialogue first](#write-the-dialogue-first),
 [technical rules](#technical-conversation-rules-t),
+[mechanism choice](#choosing-the-mechanism),
 [card format](#8-npc-card-format),
 [review and playtest](#9-reviewer-and-playtest-checks),
 [gates](#10-structural-validation-gates) and
@@ -206,10 +207,53 @@ does not receive the intended line.
 | --- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | T1  | Input resolution           | Every conversational input resolves to a topic or an in-character default ([§3](#3-commands-and-topic-resolution)); prompts surface reachable vocabulary. Parser-error wording is an A5 failure.                                                                                                                                                                                                                                                                                                                                     | `content-critic`, runtime topic selection                  | A5, A6                                                                                 |
 | T2  | Knowledge gating and scope | Gate knowledge with `isActive` and `npc-knows`; add a negated second topic when the fact can be found independently ([§4](#4-conversation-flow)). For a lesson ladder, gate the later topic on the earlier beat's evidence and add that evidence as a negated condition on the earlier topic; do not rely on declaration order. Author locality with `in-room`/`in-area`; an unscoped topic is global, and a room-bound actor's catch-all carries the same scope.                                                                    | `content-critic` for scope; `npc-content` for card shape   | A2, D6                                                                                 |
-| T3  | Node flow                  | Use a `ConvNode` only for a deliberate teaching beat. Default nodes expire after one turn; `isSticky: true` needs an explicit reason. Conversation ends on `bye`, leaving the room or starting a quiz; there is no turn timeout.                                                                                                                                                                                                                                                                                                     | `content-critic`, `npc-content`                            | A4                                                                                     |
+| T3  | Node flow                  | Use a `ConvNode` only for a deliberate teaching beat. A node whose `isSticky` is false closes on the first answer that is not its default, or on an idle turn ([§5](#5-conversation-nodes)). `isSticky: true` needs an explicit reason. Conversation ends on `bye`, leaving the room or starting a quiz. There is no turn timeout.                                                                                                                                                                                                   | `content-critic`, `npc-content`                            | A4                                                                                     |
 | T4  | Bindings and data shape    | Use the shared `Effect` union and IDs and aliases from the brief and approved cards; never duplicate their vocabulary. Bind every authored topic and node with `actorId`; a global topic is valid only when the brief explicitly asks for one, and the runtime admits an unbound topic as globally reachable. Give every actor an in-character free-text catch-all, keep the ready state silent, mark an unproduced node reserved with a reason, and use only schema-admitted variants. Authoring metadata stays under `authoring:`. | `npc-content`, `content-critic` (D6 placement)             | [shared-rules.md §9](shared-rules.md#9-content-registration), [§8](#8-npc-card-format) |
 | T5  | One live free-text target  | Leave at most one non-default `ask`/`tell`/`askTell` topic selectable for any input. Free text reaches the first active topic in declaration order; order and IDs are not specificity rules. Make overlaps mutually exclusive with complementary `isActive` conditions; `ask` and `tell` are one class ([§3](#3-commands-and-topic-resolution)).                                                                                                                                                                                     | `npc-content`, [§10.1](#101-free-text-topic-overlap-proof) | [§3](#3-commands-and-topic-resolution)                                                 |
 | T6  | Prompt truthfulness        | Each non-default topic with a D6 `takeaway` carries a `prompt`. A `prompt` advertises only player vocabulary that reaches an active topic in the same state, node and location. It never names an internal ID or promises a room-scoped topic from a global catch-all; a global catch-all prompt is safe wherever the actor can be addressed.                                                                                                                                                                                        | `content-critic`, V4 trace                                 | A2, D6                                                                                 |
+
+### Choosing the mechanism
+
+All authored topics share one pool, so the first decision for a beat is how the
+player reaches it, not which fields carry it. Take the first row that fits the
+exchange and implement it with the fields the T rows and [§8](#8-npc-card-format)
+define.
+
+| The beat should do this                                            | Mechanism                                                                                                               | Owning rules                                                    |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Let the player raise a subject whenever the actor can be addressed | A standing topic on the actor, scoped with `in-room` or `in-area` in `isActive`                                         | T2, T4                                                          |
+| Keep a subject unaskable until the actor mentions it               | `learn-topic` on the mentioning reply and `npc-knows` on the topic, with a negated twin for independent discovery       | [§4 step 5](#4-conversation-flow), T2                           |
+| Change the reply once a fact is known or done                      | A twin topic on the same input whose `isActive` is the complement, provably exclusive under T5                          | T2, T5, [§10.1](#101-free-text-topic-overlap-proof)             |
+| Record that a beat is finished                                     | Nothing by default, because a `once` topic retires itself. Evidence only when something else must key on the beat       | [§4 step 2](#4-conversation-flow), A6                           |
+| Push a question the player must answer before the talk moves on    | A node entered from the producing topic, `defaultTopicId` repeating the prompt, a `special` topic taking the answer     | T3, [§5](#5-conversation-nodes)                                 |
+| Give the beat several of its own answers before it closes          | The same node with `isSticky: true` and the reason in `authoring.note`                                                  | T3                                                              |
+| Confine a topic to the node it serves                              | `in-node` in the topic's `isActive`, because node membership is priority, not exclusivity ([§5](#5-conversation-nodes)) | T2, [§10.1](#101-free-text-topic-overlap-proof)                 |
+| Change how the actor presents from then on                         | A further actor state reached with `set-actor-state`, which changes `stateDesc` and `specialDesc`                       | [§2](#2-model), [§7](#7-state-events-and-ui)                    |
+| Hand an object over, or hand the player to a quiz                  | A `give`/`show` topic with `transfer-item`, or a `start-quiz` topic that records the state the quiz leaves the actor in | [§4 step 6](#4-conversation-flow), [§6](#6-link-to-quiz-combat) |
+| Make every repeat carry something new                              | The strategy that satisfies A6: `once` ends the topic, `sequence` advances, `rotating` cycles                           | A6, D6 `repeatBehaviour`                                        |
+| Answer a question the actor has no topic for                       | The free-text catch-all, an `askTell` topic with empty `objectIds`, which every actor must carry                        | T4, A6, [§8](#8-npc-card-format)                                |
+
+A gate reads the evidence an earlier beat records. By default a finished beat
+records nothing: author the topic `once` and `topicUses` retires it, so a
+repeated question falls to the catch-all without an explicit marker
+([§4 step 2](#4-conversation-flow)). Add explicit evidence only when something
+else must key on the beat, and choose the kind by what factually happened:
+
+| The beat factually did this                                             | Evidence                                                 |
+| ----------------------------------------------------------------------- | -------------------------------------------------------- |
+| The player told the actor something, or the actor learned vocabulary    | `npc-knows`, written by the `learn-topic` effect         |
+| The actor's disposition or stage changed                                | An actor state, written by the `set-actor-state` effect  |
+| The beat gates systems outside conversation, such as puzzles or hazards | A flag, written by the `set-flag` effect                 |
+| The beat is a topic other topics sequence on                            | `topic-complete`, written by the `complete-topic` effect |
+
+All four kinds persist in saves and all four require an authored effect, so
+none is cheaper than another. The choice is semantic
+([storage-schema.md §3.2](storage-schema.md#32-entity-and-system-state)). A
+flag is the only arbitrary boolean record, which is why it carries the gates
+that systems outside conversation read. Revisiting finished prose is
+acceptable by design: `sequence` and `rotating` topics never retire, so a
+spent beat can be heard again. The hazard is an effect firing twice, which the
+`once` strategy and the negated gates of T2 already guard.
 
 ## 1. Scope
 
@@ -273,7 +317,7 @@ only the player's current `Position`
 // src/core/npcs/ConversationNode.ts
 export interface ConversationNode {
   readonly id: string;
-  readonly isSticky: boolean; // false = expires after one turn
+  readonly isSticky: boolean; // false = closes on the first non-default answer (§5)
   readonly topics: readonly ConversationTopic[];
   readonly defaultTopicId: string; // catches unmatched input, keeps node open
   readonly onEnterEffects?: readonly Effect[];
@@ -375,12 +419,13 @@ loaded. This keeps `NameResolver` unambiguous without a disambiguation prompt.
    ([application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures)).
    `topic-suggested` events carry prompt strings so the UI can show "(You could
    ask why.)". Inactive and unselected topics do not respond, apply effects or
-   increment use counts.
+   increment use counts. Nested transitions inside `onEnterEffects` follow the
+   same sequence ([§5](#5-conversation-nodes)).
 
    When no topic or default can answer, absence requires unmet mandatory
    positive `in-room` evidence on an actor-bound topic and no matching mandatory
    positive room evidence on any actor-bound topic. `any` alternatives,
-   negations and node-only conditions provide no evidence. The flow returns
+   negations, `in-area` conditions and node-only conditions provide no evidence. The flow returns
    `You cannot see that here.` through the canonical `message` effect path.
    `DialogueSystem` may already have applied the actor state's `onEnter` effects
    and set the actor to `talking` during conversation start (step 1); the absence
@@ -413,12 +458,34 @@ loaded. This keeps `NameResolver` unambiguous without a disambiguation prompt.
 A ConvNode forces a question, which is how the game makes a student engage with
 a concept.
 
-- A node has a `defaultTopicId` that keeps the player in the node until a
-  `special` topic matches.
-- Default nodes last one turn; set `isSticky: true` for a multi-turn exchange.
-- `enter-node` starts a node; `exit-node` or leaving the conversation ends it.
+**One pool, two routes.** Authored topics stay in the actor's standing pool. A
+node card lists `topicIds` from that pool and the generator embeds copies under
+the node, so every node topic is also a standing topic with the same id. While
+the node is open its topics resolve before the actor's; outside it the same ids
+are ordinary standing topics under their own `isActive`. Node membership is
+priority, never exclusivity: gate a topic with `in-node` in its `isActive` when
+it must answer only inside its node. `topicUses` is recorded per topic id, so
+the two copies share one use count and one strategy state.
+
+A node opens through an `enter-node` effect and closes through `exit-node`,
+leaving the conversation or expiry. Its `defaultTopicId` keeps the node open:
+input the node's own topics cannot answer goes to the default and the node
+stays open. When `isSticky` is false, any other answer consumes the node, from
+the node's topics or the standing pool alike. A `special` answer that comes
+from the node's own topics exits the node and the conversation continues. Any
+other answer, or an idle `talk-to`, ends the node and the conversation. Set
+`isSticky: true` when the beat needs several of its own answers before it
+closes, and record the reason in `authoring.note` (T3).
+
+**Nested transitions.** A node's `onEnterEffects` join the same sequential
+application as the topic effects that opened the node, with last write
+winning. A nested `enter-node` redirects the conversation to the nested node,
+and a nested `exit-node` closes the node and counts as the turn's exit, so the
+special-exit path cannot add a second `node-exited`. The `EffectApplier` is
+the sole writer of `activeNodeId`: the flow layer never re-writes it.
+
 - A node's special topics match on keywords from `ParsedCommand` tokens, not on
-  resolved object IDs — this is why `TopicResolver` exists.
+  resolved object IDs. This is why `TopicResolver` exists.
 - Non-default topics with a D6 `takeaway` carry a `prompt`, surfaced through
   `topic-suggested` (T6).
 
@@ -533,7 +600,7 @@ conversationNodes:
 | Silent greeting     | `actorstate-ready` declares no `onEnter` effects; greetings live in topic responses. The schema admits `onEnter` on other states, but `npc-content` rejects a ready-state greeting.                                                                                                                                                                                                     |
 | Reserved nodes      | A node with no `enter-node` producer carries `authoring.reserved: true` and a reason in `authoring.note` or `authoring.reason`. Every `defaultTopicId` belongs to the same actor; a catch-all is an `askTell` topic with empty `objectIds`, whatever its ID. A `defaultTopicId` naming any other shape is ignored at runtime.                                                           |
 | Admitted variants   | Use any schema-admitted `TopicMatch`, `Condition`, `Effect` or `ResponseStrategy` kind, including `sequence`; an unused variant is not a finding.                                                                                                                                                                                                                                       |
-| Generated node data | Authors write `topicIds`; the generator resolves them into runtime `ConversationNode.topics` in declared order.                                                                                                                                                                                                                                                                         |
+| Generated node data | Authors write `topicIds`; the generator resolves them into runtime `ConversationNode.topics` in declared order. Each node topic stays a standing topic on its actor with the same id, so node membership gives resolution priority, not exclusivity ([§5](#5-conversation-nodes)).                                                                                                      |
 
 ## 9. Reviewer and playtest checks
 
