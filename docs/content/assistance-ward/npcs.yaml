@@ -242,8 +242,8 @@ actorStates:
       The AI's indicator light burns a tired amber while its pointer rests on a
       ward clipboard.
     specialDesc: >-
-      The AI waits beside the directory with the air of a clerk supervising an
-      unavoidable inspection.
+      The AI stands with its pointer flat on the clipboard and turns one page of
+      the ward record while you wait.
     authoring:
       note: >-
         Weary administrative presence, not a threat. Every ward AI topic reapplies

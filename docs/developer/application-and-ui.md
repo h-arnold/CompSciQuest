@@ -44,8 +44,8 @@ Boot sequence (`src/main.ts`):
    as a buffered `GameEvent[]` batch, which the views render. The title overlay
    is removed only after that first batch has been published, so the player
    never sees an empty terminal.
-8. Restart from a won/lost state follows the same path as New Game, using the
-   `restart` meta action (§4.1).
+8. Restart from a won/lost state uses the `restart` meta action (§4.1), which
+   replaces the session like New Game and clears the `output-log` transcript.
 
 A corrupt or quarantined save disables Continue; the player starts fresh. The
 quarantined text stays in storage for manual inspection by a developer;
@@ -281,10 +281,14 @@ slot text and publishes its confirmation, but writes no storage key, so the live
 save keeps its previous contents.
 
 `newGame`, `continueGame` and `restart` replace the current `GameState`, clear
-the views' transient state and emit the initial room batch. `newGame` and
-`restart` also write the freshly created state through the same seam, so
-Continue after a reload starts the new game. A reloaded end state does not
-re-emit `game-won` or `game-over` ([storage-schema.md §7](storage-schema.md#7-restore-time-derivation)).
+the views' transient state and emit the initial room batch. `restart` also
+clears the transcript before that batch is emitted, so only the initial room
+batch remains and the earlier `game-over` or `game-won` message is gone.
+`newGame` and `continueGame` leave the boot objective and controls at the
+top of the transcript and append the initial or restored batch beneath them.
+`newGame` and `restart` also write the freshly created state through the same
+seam, so Continue after a reload starts the new game. A reloaded end state does
+not re-emit `game-won` or `game-over` ([storage-schema.md §7](storage-schema.md#7-restore-time-derivation)).
 
 While `status !== 'playing'`, `submit` accepts only `look`, `examine`,
 `inventory`, `score` and `help` from the core commands; every other core command
@@ -315,8 +319,9 @@ export type MetaAction =
 
 `Game` owns interception so the behaviour is identical whether the action came
 from a button or the terminal. Meta actions never enter the core `Command`
-union and never advance `turn`. Typed `restart` starts a new game and writes
-that fresh state through the `saveGame()` → `SaveManager.save()` seam (§4).
+union and never advance `turn`. Typed `restart` starts a new game, clears the
+transcript and writes that fresh state through the `saveGame()` →
+`SaveManager.save()` seam (§4).
 `download`, `load`, `load-slot` and `import` do not autosave, and `save-slot`
 writes only its slot key. `openSaveFile` is injected from `src/main.ts` and
 `GameWindow` owns the download and import controls; import from a button
@@ -754,20 +759,20 @@ height. `look` produces the same four-part shape through one shared helper in
 core, so the two paths cannot drift. Authored content headings start at `###`,
 because `##` belongs to the location.
 
-| Event(s)                                                                                                                                 | Transcript                                                                                                                               | Panel update                 |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| `message`, `npc-spoke`, `topic-suggested`, `hint-shown`                                                                                  | Markdown block, text as given                                                                                                            | —                            |
-| `answer-evaluated`                                                                                                                       | one Markdown block line: `Correct.` or `Incorrect.` followed by a space and the event's `explanation` unchanged                          | —                            |
-| `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits: north, west` — four entries, with the blank line occupying height                         | ScorePanel via view data     |
-| `question-asked`                                                                                                                         | prompt as Markdown block, then numbered options as Markdown inline                                                                       | QuizPanel                    |
-| `score-changed`                                                                                                                          | no line without a real gain; on a real gain, the score gain line below, with no internal `reason` string and no room ID                  | ScorePanel via view data     |
-| `topic-completed`                                                                                                                        | topic line below, with the title derived from `topicId` via the bundle                                                                   | ScorePanel via view data     |
-| `lives-changed`                                                                                                                          | lives line below                                                                                                                         | ScorePanel (lives)           |
-| `hazard-triggered`, `conversation-started`, `conversation-ended`, `quiz-started`, `quiz-ended`, `hint-penalty-applied`                   | suppressed — no transcript line, no internal ID or debug string                                                                          | —                            |
-| `puzzle-activated`                                                                                                                       | suppressed — no transcript line, no internal puzzle ID or repeated activation notice                                                     | ScorePanel via view data     |
-| `puzzle-solved`                                                                                                                          | suppressed — no transcript line, no internal ID or implementation string; the single `topic-completed` line shows the completion outcome | ScorePanel via view data     |
-| `game-over`, `game-won`                                                                                                                  | final message with score                                                                                                                 | TitleScreen offer to restart |
-| bookkeeping events (`flag-changed`, `item-moved`, `actor-state-changed`, `knowledge-gained`, `node-entered`, `node-exited`, `scheduled`) | suppressed — no transcript line                                                                                                          | —                            |
+| Event(s)                                                                                                                                 | Transcript                                                                                                                               | Panel update                |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `message`, `npc-spoke`, `topic-suggested`, `hint-shown`                                                                                  | Markdown block, text as given                                                                                                            | —                           |
+| `answer-evaluated`                                                                                                                       | one Markdown block line: `Correct.` or `Incorrect.` followed by a space and the event's `explanation` unchanged                          | —                           |
+| `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits: north, west` — four entries, with the blank line occupying height                         | ScorePanel via view data    |
+| `question-asked`                                                                                                                         | prompt as Markdown block, then numbered options as Markdown inline                                                                       | QuizPanel                   |
+| `score-changed`                                                                                                                          | no line without a real gain; on a real gain, the score gain line below, with no internal `reason` string and no room ID                  | ScorePanel via view data    |
+| `topic-completed`                                                                                                                        | topic line below, with the title derived from `topicId` via the bundle                                                                   | ScorePanel via view data    |
+| `lives-changed`                                                                                                                          | lives line below                                                                                                                         | ScorePanel (lives)          |
+| `hazard-triggered`, `conversation-started`, `conversation-ended`, `quiz-started`, `quiz-ended`, `hint-penalty-applied`                   | suppressed — no transcript line, no internal ID or debug string                                                                          | —                           |
+| `puzzle-activated`                                                                                                                       | suppressed — no transcript line, no internal puzzle ID or repeated activation notice                                                     | ScorePanel via view data    |
+| `puzzle-solved`                                                                                                                          | suppressed — no transcript line, no internal ID or implementation string; the single `topic-completed` line shows the completion outcome | ScorePanel via view data    |
+| `game-over`, `game-won`                                                                                                                  | final message with score                                                                                                                 | SaveControls Restart button |
+| bookkeeping events (`flag-changed`, `item-moved`, `actor-state-changed`, `knowledge-gained`, `node-entered`, `node-exited`, `scheduled`) | suppressed — no transcript line                                                                                                          | —                           |
 
 The generated value lines are fixed:
 
@@ -790,7 +795,10 @@ event trace: internal-state events are omitted, and panels carry current state
 through `GameViewData` (§7.2) rather than replaying the batch. The effect →
 event mapping in §9 still holds for the event pipeline; suppression happens
 only at render time. Submitted commands **are** echoed to the transcript as
-`> <raw input>` before their resulting batch is rendered.
+`> <raw input>` before their resulting batch is rendered. A typed `restart` is
+intercepted as a meta action before core dispatch (§4.1) and its echo is cleared
+with the transcript, so the fresh game starts at the initial room batch. Every
+other command keeps the echo rule.
 
 The suggested prompt has one on-screen owner: the canonical `topic-suggested`
 line in the `.output-log` transcript, rendered as a Markdown block above.
@@ -994,8 +1002,8 @@ and the next `hint-shown` restores it. The suppression is view-only: persisted
 hint records, penalties and cooldown counters are unchanged
 ([hints.md §3](hints.md#3-commands-and-delivery),
 [combat.md §3](combat.md#3-flow)). State replacement through `newGame`,
-`continueGame`, `restart`, `load` or an import clears it with the other
-transient view state.
+`continueGame`, `restart`, `load` or an import clears this hint view with the
+other transient view state. Only `restart` also clears the transcript (§4).
 
 `Terminal` owns a bounded in-memory command history with no persistence and no
 duplicate suppression, navigated with the up/down arrows. It calls

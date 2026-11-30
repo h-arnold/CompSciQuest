@@ -20,7 +20,7 @@ const ARRIVAL_ROOM_ID = 'room-arrival';
 // Verbatim from the accepted docs/content/entry-interface/rooms.yaml
 // `room-arrival` description; the code-owned scenery entry must reuse it.
 const ARRIVAL_SCENERY_TEXT =
-  'The register lies open, a mark beside your name. The AI reads it in the flat voice of a machine that has read it a thousand times: attention not satisfied.';
+  'The register lies open, a mark beside your name. The AI reads the mark aloud in a flat voice. The verdict is attention not satisfied.';
 
 const UNKNOWN_TEXT = "I don't understand that.";
 

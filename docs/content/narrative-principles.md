@@ -348,10 +348,9 @@ worth promoting.
   gives the reader a reason to stay; the term still carries the marks and the gloss
   still carries the meaning (§2). It also stops the "not X, but Y" frame becoming
   the world's default rhythm.
-- Example: "An east route glows. It has the air of a clerk who has stamped the
-  form." This is the shape for `room-arrival`.
+- Example: "One paper finger taps the mark beside your name. An east route glows." This is the shape for `room-arrival`.
 - Non-example: "It offers an east route, not a door." / "The machine offers routes
-  through the work, not around it." — the contrast does all the work and the scene
+  through the work, not around it." The contrast does all the work and the scene
   stays flat.
 - Use in: all room, NPC and quiz-message prose.
 
