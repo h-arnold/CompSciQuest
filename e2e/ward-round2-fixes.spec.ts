@@ -22,7 +22,7 @@ const REFUSAL =
 const MISSING_KEY =
   'You need the practice key in hand before it will turn in the practice cabinet.';
 const SCENERY =
-  'The register lies open, a mark beside your name. The AI reads it in the flat voice of a machine that has read it a thousand times: attention not satisfied.';
+  'The register lies open, a mark beside your name. The AI reads the mark aloud in a flat voice. The verdict is attention not satisfied.';
 // Groups 7 and 6: verbatim rendered copy from the accepted dial card and the
 // Records Office saving topic.
 const DIAL_BLOCKED =

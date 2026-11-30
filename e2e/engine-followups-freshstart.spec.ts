@@ -183,9 +183,12 @@ test.describe('engine follow-ups — fresh start and live allowance', () => {
     expect(progressed.state.turn).toBeGreaterThan(0);
 
     await submit(page, 'restart');
+    // §4 clears the transcript on restart, so the typed echo is gone with the
+    // previous session and only the fresh initial room batch remains.
     await expect(
       page.locator('.output-log > div', { hasText: '> restart' }),
-    ).toHaveCount(1);
+    ).toHaveCount(0);
+    await expect(page.locator('.output-log')).toContainText(START_ROOM_TITLE);
     const fresh = await savedGame(page);
     expect(fresh.savedAt).not.toBe(progressed.savedAt);
     expect(fresh.state.turn).toBe(0);

@@ -48,7 +48,7 @@ const SCENERY: readonly SceneryDefinition[] = [
       'the mark',
     ],
     description:
-      'The register lies open, a mark beside your name. The AI reads it in the flat voice of a machine that has read it a thousand times: attention not satisfied.',
+      'The register lies open, a mark beside your name. The AI reads the mark aloud in a flat voice. The verdict is attention not satisfied.',
   },
   {
     id: 'scenery-belt',

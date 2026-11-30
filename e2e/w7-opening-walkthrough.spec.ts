@@ -331,7 +331,7 @@ test('W7 Beat B — AI topics answer in room-arrival and stay room-scoped', asyn
   );
   const failure = await command(page, 'ask ai about fail');
   expect(joined(failure)).toContain('Programmers use it to silence a command');
-  expect(joined(failure)).toContain("I'd rather you didn't end up there");
+  expect(joined(failure)).toContain("I'd be sorry to see you there");
   const verdict = await command(page, 'ask ai about verdict');
   expect(joined(verdict)).toContain(
     "I can see you haven't been paying attention in computer science",
@@ -350,7 +350,7 @@ test('W7 Beat B — AI topics answer in room-arrival and stay room-scoped', asyn
     'Programmers use it to silence a command',
   );
   expect(joined(failureAtHub)).toContain(
-    'Take the east route to the Network Hub',
+    'The east route leads to the Network Hub',
   );
   const globalTopic = await command(page, 'ask ai about unit two');
   expect(joined(globalTopic)).toContain('A fresh sheet lists what comes next');

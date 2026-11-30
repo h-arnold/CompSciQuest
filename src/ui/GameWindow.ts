@@ -194,6 +194,10 @@ export class GameWindow {
         }
       },
       restart: () => {
+        // application-and-ui.md §4, §6.1: restart alone clears the transcript,
+        // so the synchronous initial batch renders into an empty log and the
+        // typed echo, end message and old commands are gone.
+        this.outputLog.clear();
         this.game.restart();
       },
     };

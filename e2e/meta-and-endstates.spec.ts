@@ -204,14 +204,14 @@ test.describe('meta actions and end states', () => {
       expect(afterLookLines.length).toBeGreaterThan(beforeLook);
       expect(await countLines(page, GATED)).toBe(1);
 
-      // Restart follows the same path as New Game. §4 clears transient view
-      // state but does not pin transcript retention, so assert that no NEW
-      // gated line appears after restart rather than requiring a wipe.
+      // Restart follows the same path as New Game. §4 pins the restart wipe, so
+      // the fresh batch must hold no gated line and no new one may appear.
       await selectSavesTab(page);
       await page.getByRole('button', { name: 'Restart', exact: true }).click();
       await expect(scorePanel(page)).toContainText('Score: 0');
       expect(await countLines(page, 'Exits:')).toBeGreaterThan(0);
       const gatedBeforeMove = await countLines(page, GATED);
+      expect(gatedBeforeMove).toBe(0);
       await submit(page, 'north');
       expect(await countLines(page, GATED)).toBe(gatedBeforeMove);
       expect(await statusText(page)).not.toContain(GATED);
