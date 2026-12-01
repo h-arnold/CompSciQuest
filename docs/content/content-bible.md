@@ -88,7 +88,7 @@ cannot is rejected.
 
 | #   | Pillar                               | What it means in practice                                                                                                                                                                                                                                                                                                                       |
 | --- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P-a | **Attention is the scarce resource** | The AI's misalignment is about attention. The game never accepts "I was there" as mastery; the player must _demonstrate_ understanding. Source of the premise, the verdict key node and the AI's voice.                                                                                                                                         |
+| P-a | **Attention is the scarce resource** | The AI's misalignment is about attention. The game never accepts "I was there" as mastery; the player must _demonstrate_ understanding. Source of the premise, the arrival key node and the AI's voice.                                                                                                                                         |
 | P-b | **The machine is a place**           | Every GCSE concept is a mechanism of the world, not an interruption to it (N3). A quiz is a challenge issued by an in-world actor; a puzzle is a task that uses the concept.                                                                                                                                                                    |
 | P-c | **Competence opens doors**           | Gates are conceptual mastery, not arbitrary keys. Every gate has an in-fiction reason and two discoverable clues in room, NPC or item text (N6). No guess-the-verb or guess-the-noun traps: verbs come from the agreed parser list and nouns from the aliases declared on items and actors. Difficulty is reasoning (AO2/AO3), never obscurity. |
 | P-d | **Deadpan absurdity**                | Comic timing, cartoon peril, absurd options, bounded comeuppance. The joke never changes a course fact and stays inside the harm floor (narrative-principles.md §§3, 6, 8).                                                                                                                                                                     |
@@ -130,29 +130,28 @@ the place warrants more detail (N8). No beat asserts a course fact.
    machine.
 2. **The meeting — `npc-the-ai` in `room-arrival`.** You land in a narrow bay of
    humming cable. The AI is waiting: a shape assembled from the attendance record,
-   with your name at the top and a verdict underneath. It greets you warmly, says
-   you are exactly the pupil it hoped for, and states the verdict in the same
-   friendly register: it can see you have not been paying attention in computer
-   science, its teacher directed it to help you get the perfect score, and the
-   entry stands until mastery of the whole of Unit 1 is demonstrated. Asking why
-   you are here (`topic-ai-why-here`) says plainly that you have been pulled into
-   the machine's world and will remain until you have shown you understand every
-   Unit 1 topic. It offers a route instead of a door, points you east to the
-   Network Hub and south from there to the Assistance Ward, and tells you to
-   follow. The verdict topic is scoped to `room-arrival`, so
-   it cannot be raised in later rooms. Asking about failure (`topic-ai-failure`) replaces
+   with your name at the top and a mark underneath. It greets you warmly, says
+   you are exactly the pupil it hoped for, and explains the situation in the same
+   friendly register: your teacher directed it to help you get the perfect score,
+   you have not been giving computer science your full attention, and you will
+   stay inside the machine until you have shown you understand every topic in
+   Unit 1. The standing topic `topic-ai-why-here` carries this reply, the
+   `learn-topic` for `ai-ethics-and-implications` and the `enter-node` for
+   `node-ai-verdict`. It is therefore available in the first conversation menu and
+   stays scoped to `room-arrival`, so it cannot be raised in later rooms. The same
+   reply offers a route instead of a door, pointing east to the Network Hub and
+   south from there to the Assistance Ward. `topic-ai-failure` replaces
    the old mechanic list with an in-world /dev/null threat and a little background
-   about where mistakes go. Asking about the recycling bin
-   (`topic-ai-recycling-bin`) gets an in-character explanation that there is no bin
-   because all self-respecting computer scientists use Linux, followed by a
-   menacing question. `ask ai yes` (`topic-ai-respectable-yes`) earns warm praise;
-   `ask ai no` (`topic-ai-respectable-no`) is a real, immediate loss through
-   `change-lives: -3` → `game-over`, followed by the existing restart control. Its
-   reply is a flat, warmly polite cartoon absurdity — into `/dev/null`, part of the
-   empty void, never seen or heard from again — so the immediate game-over lands
-   the joke at the opening, where nothing has been lost; the answer is not flagged
-   as fatal in the question. The verdict uses `topic-ai-verdict` and
-   `node-ai-verdict`; the question uses
+   about where mistakes go. `topic-ai-recycling-bin` gets an in-character
+   explanation that there is no bin because all self-respecting computer scientists
+   use Linux, followed by a menacing question. The respectability answers are
+   `topic-ai-respectable-yes` and `topic-ai-respectable-no`. The no answer is a real,
+   immediate loss through `change-lives: -3` → `game-over`, followed by the existing
+   restart control. Its reply is a flat, warmly polite cartoon absurdity — into
+   `/dev/null`, part of the empty void, never seen or heard from again — so the
+   immediate game-over lands the joke at the opening, where nothing has been lost;
+   the answer is not flagged as fatal in the question. The opening beat uses
+   `topic-ai-why-here` and `node-ai-verdict`; the question uses
    `node-ai-respectable`. No flag, gate, score, exit or alias changes.
 3. **The starting point — `room-network-hub`.** The hub is older than the rest of
    the machine. A yellowed label says it has been here since the 1990s. It copies
@@ -191,7 +190,7 @@ room) that uses it. A game-wide actor's actor, states, node and topics are split
 across the area cards where they are available:
 
 - `docs/content/entry-interface/npcs.yaml` owns `npc-the-ai`, `actorstate-ai-cold`,
-  `actorstate-ai-grudging`, `node-ai-verdict` and the five arrival/global AI topics.
+  `actorstate-ai-grudging`, `node-ai-verdict` and the arrival and global AI topics.
 - `docs/content/network-hub/npcs.yaml` owns `topic-ai-escape`, the one AI topic
   scoped to `room-network-hub`.
 - `docs/content/1-2-concourse/npcs.yaml` owns the Lexicon Dome AI greeting topic,

@@ -198,13 +198,13 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
 
 - Spec reference: game-wide framing for the AI's "mastery of the whole of Unit 1"
   criterion; no direct 1.2.1 assessment in this zone.
-- Game content / room ID: `room-arrival`, `npc-the-ai`, `topic-ai-verdict`.
+- Game content / room ID: `room-arrival`, `npc-the-ai`, `topic-ai-why-here`.
 - Code location: `src/content/authored/rooms.ts` (`room-arrival`);
   `src/content/authored/actors.ts` (`npc-the-ai`).
 - Status: in progress
-- Evidence / notes: Framing topic only in this zone — the AI's verdict and the Unit 2
-  taunt carry no spec assessment and gate no puzzle. Full ethics coverage belongs to
-  a later zone. Not part of this zone's win set.
+- Evidence / notes: Framing topic only in this zone. The opening premise reply and
+  the Unit 2 taunt carry no spec assessment and gate no puzzle. Full ethics coverage
+  belongs to a later zone. Not part of this zone's win set.
 
 ## Topic: algorithms-and-pseudocode
 

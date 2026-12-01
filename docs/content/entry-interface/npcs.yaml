@@ -31,8 +31,8 @@ actors:
           What a pleasure to meet you. I do hope you're a respectable computer
           scientist. I should hate for this to end in `/dev/null`.
       topics: >-
-        topic-ai-verdict, topic-ai-unit-two-taunt, topic-ai-why-here,
-        topic-ai-failure, topic-ai-recycling-bin, topic-ai-respectable-yes,
+        topic-ai-unit-two-taunt, topic-ai-why-here, topic-ai-failure,
+        topic-ai-recycling-bin, topic-ai-respectable-yes,
         topic-ai-respectable-no, topic-ai-respectable-default, topic-ai-default.
       profile:
         identity: >-
@@ -73,17 +73,12 @@ actors:
           never covers authoring metadata, other NPCs, room prose, quizzes, hints
           or documentation, and no permitted phrase may become a catchphrase.
         beats:
-          verdict: >-
-            Give the AI's own observation that the pupil has not been paying
-            attention in computer science, add that their teacher directed it to
-            help them get the perfect score, and state that mastery of the whole
-            of Unit 1 is the route out.
           whyHere: >-
-            Say plainly that the pupil has been pulled into the machine's world
-            and stays until they have shown they understand every topic in Unit
-            1. Give the attention premise and teacher direction from a new angle,
-            nudge them to ask about failure, then give the east route to the
-            Network Hub and south to the Assistance Ward.
+            Greet the pupil warmly as exactly the pupil you hoped for. Give the
+            attention premise and the teacher's direction to help them get the
+            perfect score, state that they stay inside the machine until they
+            have shown they understand every topic in Unit 1, then give the east
+            route to the Network Hub and south from there to the Assistance Ward.
           failure: >-
             Explain where mistakes go in short, accurate, matter of fact words.
           recyclingBin: >-
@@ -124,11 +119,12 @@ actorStates:
       see you. You're owed a proper welcome, and it means to give you one.
     specialDesc: >-
       A shape assembled from the attendance record waits among the cables. It
-      looks pleased, with your name at the top and a verdict underneath.
+      looks pleased, with your name at the top and a mark underneath.
     authoring:
       note: >-
-        The AI's default register for verdicts and greetings. It declares no
-        `onEnter` effects. The silent ready state isn't used by this actor.
+        The AI's default register for greetings and the opening explanation. It
+        declares no `onEnter` effects. The silent ready state isn't used by this
+        actor.
 
   - id: actorstate-ai-grudging
     stateDesc: >-
@@ -143,74 +139,6 @@ actorStates:
         `onEnter` effects are declared.
 
 conversationTopics:
-  - id: topic-ai-verdict
-    actorId: npc-the-ai
-    match: { kind: special, keywords: [verdict, mastery] }
-    isActive:
-      kind: all
-      of:
-        - { kind: in-room, roomId: room-arrival }
-        - {
-            kind: not,
-            of:
-              {
-                kind: npc-knows,
-                actorId: npc-the-ai,
-                topicId: ai-ethics-and-implications,
-              },
-          }
-    responses:
-      - |
-        What a pleasure to meet you. You're exactly the pupil I hoped for. I
-        can see you haven't been paying attention in computer science, and your
-        teacher asked me to help you get the perfect score. Demonstrate mastery
-        of the whole of Unit 1 and you can go.
-
-        ```
-        ATTENDANCE: NOT SATISFIED
-        MASTERY: 0 / UNIT 1
-        ENTRY: STANDS
-        ```
-    strategy: { kind: once }
-    effects:
-      - {
-          kind: learn-topic,
-          actorId: npc-the-ai,
-          topicId: ai-ethics-and-implications,
-        }
-      - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-verdict }
-    prompt: >-
-      (What's the verdict?)
-    authoring:
-      note: >-
-        The verdict is addressed by a `special` keyword, so it can't shadow the
-        other topics or the default (T5). The node trigger and all effects are
-        unchanged. It's scoped to `room-arrival` alongside the condition that
-        the topic isn't known, so it can't be raised later. Its prompt is the
-        pupil's own question, naming the verdict keyword that reaches this
-        topic. Mastery of Unit 1 is the premise's verdict, not a taught course
-        fact.
-      dialoguePlan:
-        playerQuestion: What's the verdict, and why does it apply to me?
-        intent: >-
-          Give the AI's own observation that the pupil has not been paying
-          attention, add their teacher's direction to help, and say what
-          demonstration gets them out.
-        takeaway: >-
-          The AI greets the pupil warmly as exactly the pupil it hoped for. It
-          observes that they haven't been paying attention in computer science,
-          and their teacher directed it to help them get the perfect score.
-          Demonstrating mastery of the whole of Unit 1 is the route out.
-        scopeCheck: >-
-          Active only in `room-arrival` and until the verdict is learned. Not
-          reachable later or elsewhere. No flag, gate, quiz or taught course
-          fact.
-        promptPromise: >-
-          the pupil asks what the verdict is, naming the verdict keyword that
-          reaches this topic
-        repeatBehaviour: >-
-          Once. A repeat falls through to the catch all in voice.
-
   - id: topic-ai-unit-two-taunt
     actorId: npc-the-ai
     match: { kind: special, keywords: [unit two, programming] }
@@ -252,40 +180,47 @@ conversationTopics:
       }
     isActive: { kind: in-room, roomId: room-arrival }
     responses:
-      - >-
-        You've been pulled into the machine's world, and you stay until you've
-        shown me you understand every topic in Unit 1. I noticed you haven't
-        been paying attention in computer science, and your teacher wants
-        full marks for you, so here I am. Ask me about failure if you'd like
-        to delve into that. Follow the east route to the Network Hub, then go
-        south to the Assistance Ward. I'll be there to help, of course.
+      - |
+        What a pleasure to meet you. You are exactly the pupil I hoped for. Your teacher asked me to help you get the perfect score, which is why I am here. You have not been giving computer science your full attention, and you will stay inside the machine until you have shown me you understand every topic in Unit 1. Take the east route to the Network Hub, then go south to the Assistance Ward.
     strategy: { kind: once }
-    effects: []
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-the-ai,
+          topicId: ai-ethics-and-implications,
+        }
+      - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-verdict }
     prompt: >-
       (Why am I here?)
     authoring:
       note: >-
-        Scoped to `room-arrival` by an `in-room` condition (npcs.md T2). Arrival
-        flavour only: no flag, gate, quiz or course fact. Mastery of Unit 1 is
-        the premise's verdict, not content to be taught.
+        Scoped to `room-arrival` by an `in-room` condition (npcs.md T2). The
+        standing opening reply now carries the `learn-topic` for
+        `ai-ethics-and-implications` and the `enter-node` for `node-ai-verdict`
+        moved here from the deleted beat. Arrival flavour only: no flag, gate,
+        score or exit changes. Mastery of Unit 1 is premise, not a taught course
+        fact.
       dialoguePlan:
         playerQuestion: Why am I here?
         intent: >-
-          Give the premise from a new angle and say what to do next.
+          Give the warm greeting and the premise from a new angle, say what to do
+          next, and carry the `learn-topic` for `ai-ethics-and-implications` and
+          the `enter-node` for `node-ai-verdict` moved here from the deleted beat.
         takeaway: >-
-          The pupil's been pulled into the machine's world and stays until
-          they've shown they understand every topic in Unit 1. The AI observes
-          that the pupil hasn't been paying attention in computer science, and
-          their teacher wants full marks for them, so it's there to help. It
-          nudges them to ask about failure and gives the east route to the
-          Network Hub,
-          then south to the Assistance Ward.
+          The AI greets the pupil warmly as exactly the pupil it hoped for. The
+          pupil's teacher asked it to help them get the perfect score, which is
+          why it is here. The pupil has not been giving computer science their
+          full attention and stays inside the machine until they have shown they
+          understand every topic in Unit 1. The east route leads to the Network
+          Hub, and south from there is the Assistance Ward.
         scopeCheck: >-
           Only in `room-arrival`. Not available in the hub or the ward. No room
           prose, quiz or spec fact depends on it.
         promptPromise: >-
           the pupil asks why they are here, naming the why am i here keyword
-          that reaches this topic
+          that reaches this topic, whose reply now carries the greeting, the
+          attention premise, the mastery demand, the route and the moved
+          teaching and node effects
         repeatBehaviour: >-
           Once. Later asks fall through to the catch all.
 
@@ -521,13 +456,12 @@ conversationNodes:
   - id: node-ai-verdict
     actorId: npc-the-ai
     isSticky: false
-    topicIds: [topic-ai-verdict, topic-ai-unit-two-taunt]
+    topicIds: [topic-ai-unit-two-taunt]
     defaultTopicId: topic-ai-default
     authoring:
       note: >-
-        A single turn key node beat: the verdict and the flavour taunt land, then
-        the actor's catch all keeps any further input in voice. No turn timeout
-        (T3).
+        A single turn taunt beat: the Unit 2 flavour line lands, then the actor's
+        catch all keeps any further input in voice. No turn timeout (T3).
 
   - id: node-ai-respectable
     actorId: npc-the-ai

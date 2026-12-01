@@ -80,8 +80,8 @@ For an unexpected question, the same engineer stays in voice:
 
 > **Pupil:** asks about the weather.
 >
-> **Engineer:** "Dry enough in here. Ask me about the program, or have a look at
-> the board yourself."
+> **Engineer:** "Dry enough in here. Have a look at the board yourself if you
+> want to see what this thing's actually doing."
 
 Avoid parser-error phrasing ("Error: input not recognised. I don't understand
 that"), interchangeable replies from two voices ("An algorithm is a sequence of
@@ -211,6 +211,19 @@ does not receive the intended line.
 | T4  | Bindings and data shape    | Use the shared `Effect` union and IDs and aliases from the brief and approved cards; never duplicate their vocabulary. Bind every authored topic and node with `actorId`; a global topic is valid only when the brief explicitly asks for one, and the runtime admits an unbound topic as globally reachable. Give every actor an in-character free-text catch-all, keep the ready state silent, mark an unproduced node reserved with a reason, and use only schema-admitted variants. Authoring metadata stays under `authoring:`. | `npc-content`, `content-critic` (D6 placement)             | [shared-rules.md §9](shared-rules.md#9-content-registration), [§8](#8-npc-card-format) |
 | T5  | One live free-text target  | Leave at most one non-default `ask`/`tell`/`askTell` topic selectable for any input. Free text reaches the first active topic in declaration order; order and IDs are not specificity rules. Make overlaps mutually exclusive with complementary `isActive` conditions; `ask` and `tell` are one class ([§3](#3-commands-and-topic-resolution)).                                                                                                                                                                                     | `npc-content`, [§10.1](#101-free-text-topic-overlap-proof) | [§3](#3-commands-and-topic-resolution)                                                 |
 | T6  | Prompt truthfulness        | Every authored topic carries a non blank `prompt`, a short pupil voice line inside parentheses that serves as both the numbered menu label and the transcript suggestion. It advertises only player vocabulary that reaches an active topic in the same state, node and location: a declared keyword for a `special` topic, a declared object alias for an object addressed `askTell` topic, or any pupil wording for a catch all. It never names an internal ID and never promises a room scoped topic from a global catch all. A global catch all prompt is safe wherever the actor can be addressed. Active prompts on one actor stay distinct, because the engine does not disambiguate two labels that match. | `npc-content`, `content-critic`, V4 trace                  | A2, D6                                                                                 |
+
+**Deprecated "ask me about X" nudges.** A conversation line of the form "ask me
+about X" is deprecated. The numbered menu already enumerates the available
+topics ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)), so an
+actor must not instruct the player to ask about a subject. This governs replies
+and fallbacks (A2, A6) and leaves the authored `prompt` that supplies the menu
+label unchanged (T6). When a card containing such a line is touched for any
+reason, delete the deprecated wording in that same change rather than carrying
+it forward or rewording it. New content must never introduce an "ask me about X"
+line. This does not remove genuine command teaching topics whose purpose is to
+explain a command used outside conversation, such as the Assistance Ward topics
+for the hint command or quiz answering
+([narrative-principles.md §7](../content/narrative-principles.md#7-npcs-and-voice)).
 
 ### Choosing the mechanism
 
@@ -416,6 +429,11 @@ loaded. This keeps `NameResolver` unambiguous without a disambiguation prompt.
 1. `talk-to <actor>` **or any conversational verb** (`ask`, `give`, `show`)
    starts a conversation implicitly: emit `conversation-started`, apply the
    actor's current state's `onEnter` effects and switch the actor to `talking`.
+   When such a verb addresses an actor while another actor is still talking,
+   end the previous conversation first with the same node-exit order as step 4.
+   The addressed actor then owns the only `talking` state, as
+   [application-and-ui.md §7.2](application-and-ui.md#72-view-data) defines one
+   `ConversationView` whose actor and options come from the active speaker.
 2. In **phase 4 (React)**, `DialogueSystem` finds the best matching topic among
    node topics, then actor topics (bound to this actor or global), then defaults.
    `isActive` gates topics on world state, including `in-room`/`in-area` checks

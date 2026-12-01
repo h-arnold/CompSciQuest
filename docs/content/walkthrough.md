@@ -71,30 +71,31 @@ counterplay are noted where they matter.
 **Opening beats and mandatory ward checkpoint:**
 
 - **A — `room-arrival`.** The classroom mark is read, the room folds into switches
-  and you land in the cable bay. The AI is present and states the verdict. **Ask it
-  about the verdict** (`topic-ai-verdict`; words such as "verdict" or "mastery"): it
-  gives its own observation that you have not been paying attention in computer
-  science, says your teacher asked it to help you get the perfect score, states
-  that mastery of the whole of Unit 1 is the route out, sets
-  `npc-knows ai-ethics-and-implications` and enters `node-ai-verdict`. The verdict
-  is keyword-addressed, so it cannot swallow the two scoped questions below (T5).
-  Its menu label is the pupil's own question, "What's the verdict?", which names
-  the verdict keyword that reaches this topic. The catch-all rotations restate
-  the attention premise and mastery demand, getting back to the Network Hub and
-  going south to the Assistance Ward, and where mistakes go. No direction is
-  named from the Lexicon Dome, where east leads to the Relay Tower.
-- **B — Conversation with `npc-the-ai` in `room-arrival`.** `topic-ai-why-here`
-  (keywords such as "why here", "attendance") says plainly that the pupil was
-  pulled into the machine's world and stays until they have shown they understand
-  every Unit 1 topic, restates the attention premise and the teacher's direction,
-  and sends the player east to the Network Hub, then south to the Assistance
-  Ward. `topic-ai-failure` ("fail", "failure", "dev null") now gives the in-world
-  threat and a short account: `/dev/null` is a special file which discards writes,
-  returns nothing on reads and silences unwanted output; the AI would rather you
-  did not end up there. It states no mechanic list. Both carry
+  and you land in the cable bay. The AI is present and greets you warmly. The
+  standing topic `topic-ai-why-here` appears in the first conversation menu as
+  "Why am I here?" and carries the opening reply: it says your teacher directed it
+  to help you get the perfect score, notes that you have not been giving computer
+  science your full attention, and says you stay inside the machine until you have
+  shown you understand every Unit 1 topic. It sets
+  `npc-knows ai-ethics-and-implications` and enters `node-ai-verdict`, so the
+  programming taunt follows in the same beat. The topic is keyword addressed and
+  scoped to `room-arrival`, so it cannot swallow the other scoped questions (T5).
+  Its menu label is the pupil's own question and names the vocabulary that reaches
+  this topic. The catch-all rotations restate the attention premise and the Unit 1
+  demand, getting back to the Network Hub and going south to the Assistance Ward,
+  and where mistakes go. No direction is named from the Lexicon Dome, where east
+  leads to the Relay Tower.
+- **B — Conversation with `npc-the-ai` in `room-arrival`.** The merged
+  `topic-ai-why-here` reply also points the player east to the Network Hub, then
+  south to the Assistance Ward. It no longer tells the player to ask about failure,
+  because the menu already offers "What happens if I fail?". `topic-ai-failure`
+  ("fail", "failure", "dev null") gives the in-world threat and a short account:
+  `/dev/null` is a special file which discards writes, returns nothing on reads and
+  silences unwanted output; the AI would rather you did not end up there. It states
+  no mechanic list. Both carry
   `isActive: { kind: in-room, roomId: room-arrival }`, so they are answerable only
-  in the arrival room; the verdict is already on record, so neither is shadowed by
-  it. `topic-ai-unit-two-taunt` stays global and keyword-addressed, and
+  in the arrival room; the opening topic is already on record, so neither is
+  shadowed by it. `topic-ai-unit-two-taunt` stays global and keyword-addressed, and
   `topic-ai-default` keeps the AI in voice outside the ward and the dome, which
   carry their own scoped defaults (T1).
 - **B2 — The recycling-bin question and the fatal answer.**
@@ -441,7 +442,7 @@ an unreachable option.
 
 ## 5. Per-topic evidence completion
 
-The opening areas add no teaching evidence: `room-arrival` is the verdict beat,
+The opening areas add no teaching evidence: `room-arrival` is the opening premise beat,
 the opening AI topics are flavour only and the hub is navigation-only with
 `topicIds: []`. The Ward supplies real practice only for `tutorial-mechanics`,
 which is non-assessed and outside the win set. Zone A's two topics are §8.1.
