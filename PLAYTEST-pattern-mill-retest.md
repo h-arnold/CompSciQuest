@@ -75,6 +75,7 @@ Commands a player actually typed are listed with the observable output where it 
 ## Findings
 
 ### 1. The ratchet hint ladder is not served while the bell puzzle is still active
+
 - Scope: in focus
 - Command or click: `hint` in the Weft Counter while `puzzle-seat-the-ratchet` was active and `turns-since:puzzle-seat-the-ratchet` stood at 24
 - Observed: "The window's trade runs both ways, bobbins in and cloth out, and just now neither way says the right thing. What comes in should be announced by the intake bell, and the bell has hung silent since the cousin wrote his note about focus. What goes out should be addressed by the despatch plate, and its addresses have stopped reading as places. Stand at each end of the window. Ask what each instrument is for and what it would take to do its work again." `hint ratchet` gave "No hints available here." `hint puzzle-seat-the-ratchet` and `hint count` gave the second and third Bobbin Window hints. The save held only `hint-bobbin-window` with `levelsShown` of 1, 2 and 3. After `use bell wire on intake bell` solved the bell puzzle, a plain `hint` in the same room returned the Weft Tally ladder and escalated through the three correct levels.
@@ -82,6 +83,7 @@ Commands a player actually typed are listed with the observable output where it 
 - Evidence: steps 24 to 30, screenshots `04-ratchet-hint-l2.png` and `05-ratchet-hint-l3-correct-mechanic.png`. Route to code-lead for ladder selection and to content-editor for hint placement.
 
 ### 2. Warp Walk room description still says the lights are dark after every repair
+
 - Scope: in focus
 - Command or click: `look` in the Warp Walk after all six fix flags were true, immediately after `examine section lights`
 - Observed: "Woven tags name the lights ORDER, COLOURS, COUNTS and END. The last light carries a second wick, lit only when both of that room's actions are done. All four are dark." The examine response in the same state was "ORDER burns steady, COLOURS burns steady, COUNTS burns steady, END burns with both wicks, the first wick and the second wick."
@@ -89,6 +91,7 @@ Commands a player actually typed are listed with the observable output where it 
 - Evidence: step 41, screenshot `09-section-lights-live-state.png`. Route to content-editor and code-lead.
 
 ### 3. One natural else plate phrasing is still refused
+
 - Scope: in focus
 - Command or click: `put else plate in plain rectangular slot`, then `put else plate in rectangular slot`
 - Observed: "Nothing here answers to that. Have a look around, or type help for the controls." In contrast `put shed plate in diamond slot` returned "The shed plate seats into the diamond slot it was cut for." and `put else plate in frame` returned "The else plate finds its plain rectangular slot beside the diamond."
@@ -98,6 +101,7 @@ Commands a player actually typed are listed with the observable output where it 
 ## Incidental findings, out of scope
 
 ### I1. Auto slots held saves from earlier sessions
+
 - Scope: incidental, out of scope. Save and load were not part of this retest.
 - Command or click: opened the Saves tab after the New Game overlay.
 - Observed: five auto slots were valid, positioned at `room-pattern-bureau` and `room-1-4-concourse` with timestamps from the same morning.

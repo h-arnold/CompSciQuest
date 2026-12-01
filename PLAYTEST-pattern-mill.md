@@ -60,9 +60,9 @@ These are the commands a player actually typed, with the observable output. Outp
 
 Second diagnostic pass:
 
-42. Reimported the tutorial complete save. In the Threading Order, `use workbook` returned "That does not fit the mechanism here." and then the slop worksheet hazard fired. Verbatim: "The PATTERN WORKBOOK (mandatory! fun!) opens to a page of empty blanks and a nib already wet with red ink... It writes enthusiasm, bucketfuls. It writes answers, unnecessary. It writes marks, none to speak of... You are back at the Bureau, one life lighter." Screenshot `09-workbook-hazard.png`.
-43. After the sequence quiz and card filing, `hint` was refused with "There is nothing more to suggest just now" until several ordinary commands had passed. The first useful hint was observation about the pattern paper numbers. The second asked for two more turns. This confirms observation before procedure in this ladder.
-44. In the Colour Court the quiz questions appeared in a different order on a fresh attempt. Reusing the earlier answer sequence failed. Each wrong answer produced an explanation, one life was lost and the player returned to the Bureau. Retaking the quiz by reading each question passed. Re entering the court after that quiz, before the shed puzzle, fired the pick avalanche. Verbatim: "The pick-pile leans, holds its own opinion for one long moment, and comes over all at once: a slow, papery slide of picks that buries the work table and most of the Shed Opener's stool... Every pick in the heap says urgent. Not one of them says routine... You are back at the Bureau, one life lighter." Then "Lives: 0." and "Game over — lives exhausted. Final score: 6." Screenshot `10-pick-avalanche-game-over.png`.
+1. Reimported the tutorial complete save. In the Threading Order, `use workbook` returned "That does not fit the mechanism here." and then the slop worksheet hazard fired. Verbatim: "The PATTERN WORKBOOK (mandatory! fun!) opens to a page of empty blanks and a nib already wet with red ink... It writes enthusiasm, bucketfuls. It writes answers, unnecessary. It writes marks, none to speak of... You are back at the Bureau, one life lighter." Screenshot `09-workbook-hazard.png`.
+2. After the sequence quiz and card filing, `hint` was refused with "There is nothing more to suggest just now" until several ordinary commands had passed. The first useful hint was observation about the pattern paper numbers. The second asked for two more turns. This confirms observation before procedure in this ladder.
+3. In the Colour Court the quiz questions appeared in a different order on a fresh attempt. Reusing the earlier answer sequence failed. Each wrong answer produced an explanation, one life was lost and the player returned to the Bureau. Retaking the quiz by reading each question passed. Re entering the court after that quiz, before the shed puzzle, fired the pick avalanche. Verbatim: "The pick-pile leans, holds its own opinion for one long moment, and comes over all at once: a slow, papery slide of picks that buries the work table and most of the Shed Opener's stool... Every pick in the heap says urgent. Not one of them says routine... You are back at the Bureau, one life lighter." Then "Lives: 0." and "Game over — lives exhausted. Final score: 6." Screenshot `10-pick-avalanche-game-over.png`.
 
 ## Expected claims checked
 
@@ -83,6 +83,7 @@ Second diagnostic pass:
 ## Findings
 
 ### 1. Ratchet advice leads to a dead action sequence
+
 - Scope: in focus
 - Command or click: `take slip tooth`, then `use ratchet`, later `use counting ratchet`
 - Observed: "The ratchet seats true: one tooth, one pass." No points, no flag change, and the rail door stayed shut. The save showed `puzzle-seat-the-ratchet` phase `active` and no `weft-counted`. The successful action was `use slip tooth on ratchet`, which produced "The loom runs and the ratchet takes one tooth for every pass, no tooth for anything else."
@@ -90,6 +91,7 @@ Second diagnostic pass:
 - Evidence: steps 24 and 36, screenshot `04-ratchet-reseated.png` and `06-dierdre-reward.png`. Route to code-lead for the puzzle handler and to content-editor for the clue wording.
 
 ### 2. No game won transition after the final audit
+
 - Scope: in focus
 - Command or click: `ask loomwright about audit`, then answers 3, 1, 2, 2
 - Observed: "The Loomwright reads your final demonstration against the plate PREDICT. THEN WEAVE. And it holds. The master cloth is posted on the Finished Rail for the whole mill to see." followed by "You earned 3 points." The save showed status `playing`, `master-demonstrated` true, score 19 of 19, rooms 8 of 8, lives 2, and no `game-won` string. Follow up commands produced no win.
@@ -97,6 +99,7 @@ Second diagnostic pass:
 - Evidence: steps 40 and 41, screenshot `07-rail-audit-no-win.png`. Route to code-lead.
 
 ### 3. Plate seating phrase is not discoverable from the room or hints
+
 - Scope: in focus
 - Command or click: `put shed plate in diamond slot`, `use shed plate on plate frame`, `put shed plate on plate frame`, `put plates in frame`, `use shed plate on pick trolley`
 - Observed: "Nothing here answers to that." or "You put it down." The solution was `put diamond plate in frame`, using an alias that appears only in the Bobbin Window description as "a diamond plate waits to be found".
@@ -104,6 +107,7 @@ Second diagnostic pass:
 - Evidence: steps 29 and earlier first attempt, screenshot `02-threading-puzzle-solved.png` for the comparable shade card phrase. Route to content-editor and code-lead.
 
 ### 4. Show and give silently consume essential puzzle items
+
 - Scope: in focus
 - Command or click: `show opener shed plate`, then `give opener else plate`
 - Observed: "You hand the shed plate to the Shed Opener." and "You hand the else plate to the Shed Opener." The inventory went from "else plate, shed plate, slip tooth, bell wire" to "bell wire" and no command in the room returned either plate. The plate frame still read empty and the shed puzzle remained unsolved.
@@ -111,6 +115,7 @@ Second diagnostic pass:
 - Evidence: steps 28, screenshot `02-threading-puzzle-solved.png` for the later successful run. Route to code-lead.
 
 ### 5. Section lights never change state on screen
+
 - Scope: in focus
 - Command or click: `look` at the Warp Walk after all six repairs and the rail door opening
 - Observed: "Woven tags name the lights ORDER, COLOURS, COUNTS and END. The last light carries a second wick, lit only when both of that room's actions are done. All four are dark."
@@ -118,6 +123,7 @@ Second diagnostic pass:
 - Evidence: steps 9, 30 and 41, screenshot `08-lights-still-dark.png`. Route to content-editor and code-lead.
 
 ### 6. Weft Counter hint ladder gives no usable hint when stuck
+
 - Scope: in focus
 - Command or click: `hint`, `hint puzzle-seat-the-ratchet` while the ratchet puzzle was active after many turns
 - Observed: "There is nothing more to suggest just now." and "No hints available here." The save showed `hints` empty. In the Threading Order a comparable `hint` gave "Read the numbers on the paper before you move a shade card."
@@ -125,6 +131,7 @@ Second diagnostic pass:
 - Evidence: steps 16 and 36, screenshot `04-ratchet-reseated.png`. Route to code-lead and content-editor.
 
 ### 7. Quiz feedback shows specification line references
+
 - Scope: in focus
 - Command or click: correct answers in the Threading Order, Weft Tally, Colour Court, Selvedge and Finished Rail quizzes
 - Observed: explanations end with strings such as "(L1253)", "(L1217)", "(L1292-1293)", "(L1287 and L1289)" and "(L1257-1261)".
@@ -132,6 +139,7 @@ Second diagnostic pass:
 - Evidence: steps 12, 23, 27, 32 and 40. Route to content-editor.
 
 ### 8. Command order for give is easy to miss
+
 - Scope: in focus
 - Command or click: `give sequence card to dresser`, then `give sequence card`
 - Observed: both returned "Nothing here answers to that." Help listed `give <npc> <item>`. The room offered "(You could give the Warp Dresser her pattern card.)" after the inventory was opened, and `give dresser sequence card` then worked.
@@ -139,6 +147,7 @@ Second diagnostic pass:
 - Evidence: step 13. Low priority. Route to code-lead.
 
 ### 9. Grammar in point awards
+
 - Scope: in focus
 - Command or click: solving the Threading Order, shed and selvedge puzzles
 - Observed: "You earned 1 points." on several occasions.
@@ -148,6 +157,7 @@ Second diagnostic pass:
 ## Incidental findings, out of scope
 
 ### I1. Auto slots hold only area arrivals
+
 - Scope: incidental, out of scope. Save and load were not part of the focus.
 - Command or click: opened the Saves panel while stuck inside the Colour Court.
 - Observed: only two auto slots were valid, one at `room-1-4-concourse` and one at `room-pattern-bureau`, with manual slots empty.

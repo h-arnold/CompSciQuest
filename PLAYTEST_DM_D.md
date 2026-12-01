@@ -3,7 +3,7 @@
 - Purpose: functional verification only
 - Focus: the numbered conversation menu, bare number topic selection, out of range refusal, and free text working alongside the menu
 - Branch: dialogue-menu at commit 2397405
-- Server: http://localhost:5173/CompSciQuest/
+- Server: <http://localhost:5173/CompSciQuest/>
 - Date: 1 December 2026
 - Browser: Playwright MCP only, through the Code Mode tools `browser_navigate`, `browser_snapshot`, `browser_type`, `browser_click`, `browser_evaluate` and `browser_take_screenshot`
 
@@ -121,6 +121,7 @@ This is a different response from the menu entry response, so the free text comm
 ## Verification results
 
 ### 1. No menu with no active conversation
+
 - Scope: in focus
 - Command or click: New Game, then `east`, then `south`, then `ask Nia about the observation card`
 - Observed: no Conversation region and no numbered list on screen
@@ -129,6 +130,7 @@ This is a different response from the menu entry response, so the free text comm
 - Verdict: passed
 
 ### 2. Opening a conversation shows the header and numbered menu
+
 - Scope: in focus
 - Command or click: `talk Nia`
 - Observed: `Talking with Nia.` followed by `1. You could ask Nia what she noticed.`
@@ -137,6 +139,7 @@ This is a different response from the menu entry response, so the free text comm
 - Verdict: passed
 
 ### 3. Bare number selects a topic
+
 - Scope: in focus
 - Command or click: `1`
 - Observed: `Nia points to the card's chipped corner without waiting to be told. 'That edge is chipped. I saw it myself.'` followed by `(You could ask Nia what she noticed.)`. The menu stayed open and showed the same sole entry.
@@ -145,6 +148,7 @@ This is a different response from the menu entry response, so the free text comm
 - Verdict: passed for topic selection, menu content change not demonstrated in this state
 
 ### 4. Number outside the valid range is refused
+
 - Scope: in focus
 - Command or click: `2`
 - Observed: `Choose a number from 1 to 1.` No topic response was spoken. The conversation region stayed open with the same numbered entry.
@@ -153,6 +157,7 @@ This is a different response from the menu entry response, so the free text comm
 - Verdict: passed. The wording `from 1 to 1` reads awkwardly when the menu has one entry, but it does name the valid range.
 
 ### 5. Free text works alongside the menu
+
 - Scope: in focus
 - Command or click: `ask Nia about the tally token`
 - Observed: `'I do not need the AI to name the detail first. I can look, then say what I noticed.'` followed by `(You could ask Nia what she noticed.)`. The numbered menu stayed on screen.
@@ -167,6 +172,7 @@ No functional defect was found inside the focus.
 These were observed while trying to find a state with more than one menu entry. They were not investigated further.
 
 ### I1. Tutorial attempt is closed
+
 - Scope: incidental, out of scope
 - Command or click: `answer chip`
 - Observed: `That attempt is closed. Ask the AI about the orientation to begin again.`
@@ -174,6 +180,7 @@ These were observed while trying to find a state with more than one menu entry. 
 - Evidence: step 6 follow up command
 
 ### I2. Two spellings of the AI as a conversation target
+
 - Scope: incidental, out of scope
 - Command or click: `talk the AI`, then `talk AI`, then `ask the AI about the orientation`
 - Observed: `Nothing here answers to that. Have a look around, or type help for the controls.` for the first and third commands. `talk AI` produced `The AI's pointer sinks onto the clipboard. 'There you are. I had hoped you would find us, and you have, which is rather more than the chairs managed.' When you show or give a carried item to someone here, it leaves your hand for good, even if the answer is a general one. A short line tells you the moment it goes.` The conversation region still read `Talking with Nia.` with Nia's entry after that response.
