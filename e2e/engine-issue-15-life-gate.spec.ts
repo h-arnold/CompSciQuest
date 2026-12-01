@@ -20,6 +20,9 @@ import {
 
 const WORLD = 'world-wjec-gcse-computer-science-2025-spec';
 const HUB_ROOM = 'room-network-hub';
+// The Relay Dock's west exit now reaches the Lexicon Dome before the hub.
+const DOME_ROOM = 'room-1-2-concourse';
+const DOME_AREA = 'area-1-2-concourse';
 // Group 4: the retired Binary Hall is the Relay Hall in the Relay Tower area.
 const SWITCHYARD_ROOM = 'room-relay-hall';
 
@@ -114,7 +117,7 @@ function saveAt(
   areaId: string,
   overrides: GateOverrides = {},
 ): string {
-  // Group 1: the Relay Hall reaches the hub via the gallery and dock. Carrying
+  // Group 1: the Relay Hall reaches the hub via the gallery, dock and dome. Carrying
   // the dock's winding key prevents the gallery's entry hazard, so move the key
   // out of the dock room rather than duplicating its ownership (the save
   // validator rejects two owners for one item).
@@ -211,7 +214,7 @@ test.beforeEach(async ({ page }) => {
   await seedStorage(page);
 });
 
-test('ENG15-LIFEGATE-01 — an unsolved Switchyard quiz and puzzle carry lives across west into the hub', async ({
+test('ENG15-LIFEGATE-01 — an unsolved Relay Tower quiz and puzzle carry lives across west into the Lexicon Dome', async ({
   page,
 }) => {
   const errors = watchConsole(page);
@@ -228,7 +231,7 @@ test('ENG15-LIFEGATE-01 — an unsolved Switchyard quiz and puzzle carry lives a
   await command(page, 'down');
   const lines = await command(page, 'west');
   expect(lines).toContain('> west');
-  expect(lines).toContain('The Network Hub');
+  expect(lines).toContain('The Lexicon Dome');
   expect(lines.filter((line) => line.startsWith('Lives: '))).toEqual([]);
   await expect(page.locator('.score-panel')).toContainText('Lives: 2');
 
@@ -236,13 +239,13 @@ test('ENG15-LIFEGATE-01 — an unsolved Switchyard quiz and puzzle carry lives a
   expect(state.player.lives).toBe(2);
   expect(state.player.position).toEqual({
     worldId: WORLD,
-    areaId: 'area-network-hub',
-    roomId: HUB_ROOM,
+    areaId: DOME_AREA,
+    roomId: DOME_ROOM,
   });
   expect(errors()).toEqual([]);
 });
 
-test('ENG15-LIFEGATE-01 — all quizzes passed but one puzzle unsolved still carries lives across', async ({
+test('ENG15-LIFEGATE-01 — all quizzes passed but one puzzle unsolved still carries lives into the dome', async ({
   page,
 }) => {
   const errors = watchConsole(page);
@@ -263,15 +266,16 @@ test('ENG15-LIFEGATE-01 — all quizzes passed but one puzzle unsolved still car
   await command(page, 'down');
   await command(page, 'down');
   const lines = await command(page, 'west');
-  expect(lines).toContain('The Network Hub');
+  expect(lines).toContain('The Lexicon Dome');
   expect(lines.filter((line) => line.startsWith('Lives: '))).toEqual([]);
   await expect(page.locator('.score-panel')).toContainText('Lives: 2');
   const partialState = await savedState(page);
   expect(partialState.player.lives).toBe(2);
+  expect(partialState.player.position.roomId).toBe(DOME_ROOM);
   expect(errors()).toEqual([]);
 });
 
-test('ENG15-LIFEGATE-01 — every Switchyard quiz and puzzle solved permits the life reset to 3', async ({
+test('ENG15-LIFEGATE-01 — every Relay Tower quiz and puzzle solved permits the life reset to 3', async ({
   page,
 }) => {
   const errors = watchConsole(page);
@@ -285,13 +289,25 @@ test('ENG15-LIFEGATE-01 — every Switchyard quiz and puzzle solved permits the 
   await command(page, 'down');
   const lines = await command(page, 'west');
   expect(lines).toContain('> west');
-  expect(lines).toContain('The Network Hub');
+  expect(lines).toContain('The Lexicon Dome');
   expect(lines).toContain('Lives: 3.');
   await expect(page.locator('.score-panel')).toContainText('Lives: 3');
 
   const state = await savedState(page);
   expect(state.player.lives).toBe(3);
-  expect(state.player.position.roomId).toBe(HUB_ROOM);
+  expect(state.player.position).toEqual({
+    worldId: WORLD,
+    areaId: DOME_AREA,
+    roomId: DOME_ROOM,
+  });
+
+  // The dome owns no quizzes or puzzles, so its own gate is satisfied and the
+  // onward crossing keeps the restored life count into the hub.
+  const onward = await command(page, 'west');
+  expect(onward).toContain('The Network Hub');
+  const onwardState = await savedState(page);
+  expect(onwardState.player.lives).toBe(3);
+  expect(onwardState.player.position.roomId).toBe(HUB_ROOM);
   expect(errors()).toEqual([]);
 });
 

@@ -126,10 +126,13 @@ async function displayedAuthoredQuestion(
 }
 
 async function enterPrologueQuiz(page: Page): Promise<void> {
-  // Group 1 seam: the dock's winding key prevents the gallery hazard.
+  // Group 1 seam: the dock's winding key prevents the gallery hazard. The
+  // canonical route passes the Lexicon Dome between the hub and the dock.
   await startFromLiveSave(page, { 'tutorial-complete': true });
   await submit(page, 'east');
   await waitForLine(page, '> east');
+  await submit(page, 'east');
+  await waitForLine(page, 'The Lexicon Dome');
   await submit(page, 'east');
   await waitForLine(page, 'The Relay Dock');
   await submit(page, 'take winding key');

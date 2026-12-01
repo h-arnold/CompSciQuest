@@ -152,8 +152,13 @@ async function accessibilityCommand(page: Page, raw: string): Promise<void> {
 async function enterPrologueQuiz(page: Page): Promise<void> {
   await startFromLiveSave(page, { 'tutorial-complete': true });
   await expect(page.locator('.workspace')).toBeVisible();
-  // Group 1: dock, winding key, gallery, then the engineer's rehearsal.
+  // Group 1: hub, dome, dock, winding key, gallery, then the engineer's
+  // rehearsal. The Lexicon Dome sits between the hub and the Relay Dock.
   await accessibilityCommand(page, 'east');
+  await accessibilityCommand(page, 'east');
+  await expect(
+    page.locator('.output-log > div', { hasText: 'The Lexicon Dome' }).first(),
+  ).toBeVisible();
   await accessibilityCommand(page, 'east');
   await expect(
     page.locator('.output-log > div', { hasText: 'The Relay Dock' }).first(),

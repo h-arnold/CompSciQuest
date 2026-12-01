@@ -228,6 +228,8 @@ test('ENG28-ACTIVATION-01 — no activation notice while a quiz is in progress',
   await command(page, 'ask ai about why here');
   await command(page, 'east');
   await command(page, 'east');
+  // The hub's east socket opens into the Lexicon Dome, then the Relay Dock.
+  await command(page, 'east');
   await command(page, 'take winding key');
   await command(page, 'up');
   const quizStart = await command(page, 'ask engineer about switch to bit');

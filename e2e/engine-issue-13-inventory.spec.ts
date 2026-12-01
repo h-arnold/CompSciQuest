@@ -4,12 +4,13 @@
 // seam is injected.
 import { expect, test, type Page } from 'playwright/test';
 import {
-  reachRelayHall,
+  passAuthoredQuiz,
   seedStorage,
   startFromLiveSave,
   startNewGame,
   submit,
   transcript,
+  waitForLine,
   watchConsole,
 } from './helpers';
 
@@ -28,6 +29,30 @@ const DEBUG_FRAGMENTS = [
 test.beforeEach(async ({ page }) => {
   await seedStorage(page);
 });
+
+// Canonical route observed in the running app: the live save starts in the
+// Arrival Bay, the first east reaches the Network Hub, the second the Lexicon
+// Dome and the third the Relay Dock. Taking the winding key and rehearsing with
+// the engineer opens the Relay Hall stair.
+async function reachRelayHallFromArrival(page: Page): Promise<void> {
+  await submit(page, 'east');
+  await waitForLine(page, 'The Network Hub');
+  await submit(page, 'east');
+  await waitForLine(page, 'The Lexicon Dome');
+  await submit(page, 'east');
+  await waitForLine(page, 'The Relay Dock');
+  await submit(page, 'take winding key');
+  await waitForLine(page, '> take winding key');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Switch Gallery');
+  await submit(page, 'ask engineer about switch to bit');
+  await waitForLine(page, '> ask engineer about switch to bit');
+  await expect(page.locator('.quiz-panel')).toBeVisible();
+  await passAuthoredQuiz(page, 'quiz-relay-prologue');
+  await submit(page, 'use winding key on operating lever');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Relay Hall');
+}
 
 function noDebugFragments(lines: readonly string[]): void {
   for (const pattern of DEBUG_FRAGMENTS) {
@@ -76,10 +101,9 @@ test('ENG13-INVENTORY-01 — the carried cartridge is named, never shown as an I
   page,
 }) => {
   const errors = watchConsole(page);
-  // The hub's east teaching socket requires the ward calibration mark
-  // (network-hub/rooms.yaml), so the route precondition is seeded explicitly.
+  // The hub's east socket requires the ward calibration mark, so the route
+  // precondition is seeded in the live save before the inventory check.
   await startFromLiveSave(page, { 'tutorial-complete': true });
-
   expect(await command(page, 'inventory')).toContain(
     'You are carrying nothing.',
   );
@@ -87,7 +111,7 @@ test('ENG13-INVENTORY-01 — the carried cartridge is named, never shown as an I
   // Groups 1 and 4 seam: the winding key prevents the gallery hazard, the
   // engineer's rehearsal opens the up arch, and the cartridge starts in the
   // Relay Hall.
-  await reachRelayHall(page, true);
+  await reachRelayHallFromArrival(page);
 
   const pickup = await command(page, 'take cartridge');
   expect(pickup).toContain('Taken.');

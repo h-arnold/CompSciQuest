@@ -9,12 +9,13 @@
 //
 // Anchor (round 2): the retired switchyard rehearsal (quiz-relay-prologue) is
 // gone from the generated catalogue, so the anchor is now the ward's
-// orientation audit, quiz-assistance-orientation. The route walks the
-// hazard-free ward corridor south from the hub with the committed
-// tutorial-complete skip save: south to the Intake Bay, the three classmate
-// records, then the Records Office, where asking the AI about the orientation
-// starts the audit. The route was walked in the browser before this spec was
-// committed; no Relay Tower room (dock, gallery, vault) is entered.
+// orientation audit, quiz-assistance-orientation. The route starts at the
+// Arrival Bay, crosses the Network Hub, then walks the hazard-free ward
+// corridor to the Records Office. The four accepted recovery records are
+// seeded on the live save as deterministic preconditions; the quiz wording is
+// the claim under test here, not the classmate recovery conversations. The
+// route was walked in the browser before this spec was updated; no Relay Tower
+// room is entered.
 import { expect, test, type Page } from 'playwright/test';
 import { questions } from '../src/content/authored/questions';
 import { quizzes } from '../src/content/authored/quizzes';
@@ -95,27 +96,38 @@ function optionNumber(
   return index + 1;
 }
 
-// Hazard-free ward route, confirmed in the browser on 2026-11-30: continue
-// from the tutorial-complete skip save, walk south, sign the three classmate
-// records, then ask the AI in the Records Office. The audit panel becomes
-// visible once the reason has been told, so the helper waits for it.
+// The transcript renderer strips the authored inline-code markers, so the
+// player-facing explanation is compared with the rendered form of the verbatim
+// authored text. No wording is invented or relaxed.
+function renderedExplanation(question: AuthoredQuestion): string {
+  return question.explanation.replaceAll('`', '');
+}
+
+// Hazard-free ward route, confirmed in the running app on 2026-12-01. The live
+// New Game save starts in the Arrival Bay, so the route first crosses east into
+// the Network Hub before turning south. The four accepted recovery flags are
+// the same preconditions used by the ward round three browser specs.
+const RECOVERY_FLAGS = {
+  'tutorial-complete': true,
+  'nia-observation-recovered': true,
+  'mateo-reading-recovered': true,
+  'priya-reasoning-recovered': true,
+  'kofi-operation-recovered': true,
+} as const;
+
+const WARD_ROUTE = [
+  ['east', 'The Network Hub'],
+  ['south', 'Intake Bay'],
+  ['east', 'Demonstration Ward'],
+  ['north', 'Records Office'],
+] as const;
+
 async function enterOrientationQuiz(page: Page): Promise<void> {
-  await startFromLiveSave(page, { 'tutorial-complete': true });
-  await submit(page, 'south');
-  await waitForLine(page, 'Intake Bay');
-  await submit(page, 'ask Nia about the observation card');
-  await submit(page, 'east');
-  await waitForLine(page, 'Demonstration Ward');
-  await submit(page, 'ask Mateo about the instruction card');
-  await submit(page, 'ask Kofi about the practice crank');
-  await submit(page, 'north');
-  await waitForLine(page, 'Records Office');
-  await submit(page, 'ask Priya about the audit card');
-  await submit(page, 'checked');
-  await submit(
-    page,
-    'the tally token showed three scratches across its face and a pale rectangle where the label peeled away',
-  );
+  await startFromLiveSave(page, RECOVERY_FLAGS);
+  for (const [command, title] of WARD_ROUTE) {
+    await submit(page, command);
+    await waitForLine(page, title);
+  }
   await submit(page, 'ask AI about the orientation');
   // `quiz-started` is a suppressed internal-ID event (application-and-ui.md
   // §6.1), so the panel and its first rendered question are the stable seam.
@@ -184,7 +196,7 @@ test.describe('engine issue 10 — answer feedback wording', () => {
     const added = await answerAndRead(page, raw, before);
     expectSingleFeedbackLine(
       added,
-      `Correct. ${displayed.question.explanation}`,
+      `Correct. ${renderedExplanation(displayed.question)}`,
     );
     expectNoLeaks(added, await transcript(page));
   });
@@ -200,7 +212,7 @@ test.describe('engine issue 10 — answer feedback wording', () => {
     const added = await answerAndRead(page, raw, before);
     expectSingleFeedbackLine(
       added,
-      `Incorrect. ${displayed.question.explanation}`,
+      `Incorrect. ${renderedExplanation(displayed.question)}`,
     );
     expectNoLeaks(added, await transcript(page));
   });
@@ -215,7 +227,7 @@ test.describe('engine issue 10 — answer feedback wording', () => {
     const firstAdded = await answerAndRead(page, correctRaw, beforeFirst);
     expectSingleFeedbackLine(
       firstAdded,
-      `Correct. ${first.question.explanation}`,
+      `Correct. ${renderedExplanation(first.question)}`,
     );
 
     const second = await displayedQuestion(page);
@@ -224,7 +236,7 @@ test.describe('engine issue 10 — answer feedback wording', () => {
     const secondAdded = await answerAndRead(page, wrongRaw, beforeSecond);
     expectSingleFeedbackLine(
       secondAdded,
-      `Incorrect. ${second.question.explanation}`,
+      `Incorrect. ${renderedExplanation(second.question)}`,
     );
 
     const all = await transcript(page);
