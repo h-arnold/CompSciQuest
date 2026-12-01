@@ -197,13 +197,15 @@ test('ENG28-ACTIVATION-01 — the activated puzzle still solves with its friendl
 
   const solved = await command(page, 'put condition plate in exit frame');
   expect(solved).toContain('> put condition plate in exit frame');
-  expect(solved).toContain('You put it down.');
+  // The generic "You put it down." pin is dropped. Authored InteractionRules
+  // now supplies the friendly PUT outcome, so that verb handler string no
+  // longer appears. The authored completion lines below carry this claim.
   expect(solved).toContain('Topic completed: Programming constructs.');
   expect(solved.join('\n')).toContain(
     'The until plate goes up on the exit gate',
   );
   expect(
-    solved.filter((line) => /earned \d+ points\./iu.test(line)),
+    solved.filter((line) => /^You earned \d+ points?\.$/iu.test(line)),
   ).toHaveLength(1);
   expectNoActivation(solved);
 

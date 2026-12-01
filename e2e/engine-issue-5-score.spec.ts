@@ -22,11 +22,12 @@ const ROOM_TITLES = new Set(rooms.map((room) => room.title));
 const RELAY_HALL_TITLE = 'The Relay Hall';
 
 // The score gain is announced by exactly one line from formatEvent:
-// `You earned <delta> points.` Match that whole line so ordinary prose about a
-// decimal point in a relay-room description or a quiz option is not mistaken
-// for a gain (Group 4 and Group 7 reauthor).
+// `You earned <delta> point.` at a delta of 1 and `... points.` above it
+// (application-and-ui.md section 6.1). Match that whole line so ordinary prose
+// about a decimal point in a relay-room description or a quiz option is not
+// mistaken for a gain (Group 4 and Group 7 reauthor).
 function gainLines(lines: readonly string[]): readonly string[] {
-  return lines.filter((line) => /^You earned \d+ points\.$/u.test(line));
+  return lines.filter((line) => /^You earned \d+ points?\.$/u.test(line));
 }
 
 function currentRoom(lines: readonly string[]): string | undefined {

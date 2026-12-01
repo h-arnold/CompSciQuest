@@ -171,9 +171,10 @@ test('ENG22-SUCCESSIDS-01 — a solved puzzle drops the solved line and keeps th
     expect(line).toContain(DATA_TYPES_TITLE);
     expect(line).not.toContain('data-types');
   }
-  // A real gain still prints once; suppression is render-time only.
+  // A real gain still prints once; suppression is render-time only. A single
+  // point reads in the singular (application-and-ui.md section 6.1).
   expect(
-    solved.filter((line) => /earned \d+ points\./u.test(line)),
+    solved.filter((line) => /^You earned \d+ points?\.$/u.test(line)),
   ).toHaveLength(1);
   await expect(page.locator('.score-panel')).toContainText('Score: 1');
 
