@@ -502,7 +502,8 @@ free text, including node exit and the handling of a default topic
 
 An out of range or inactive index produces an engine generated refusal
 message rather than a parser error: `Choose a number from 1 to <n>.`, where
-`<n>` is the count of available topics.
+`<n>` is the count of available topics. With no active topics the reply is
+`There are no topics to choose from.` instead.
 
 ```ts
 // src/core/commands/CommandHandler.ts
