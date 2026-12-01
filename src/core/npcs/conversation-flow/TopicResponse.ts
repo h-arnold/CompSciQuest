@@ -32,6 +32,7 @@ import {
   applyAll,
   mutableNpc,
   type MutableNpcState,
+  TALKING_STATE,
 } from './ConversationState';
 
 function phraseOf(command: Command): string | undefined {
@@ -106,6 +107,30 @@ function responseFor(
   return responses[index] ?? first;
 }
 
+// Authored states describe presentation. The talking role belongs to the
+// conversation, so an authored state change cannot silently end it. An explicit
+// conversation end for this actor always wins (npcs.md §4, application-and-ui
+// §7.2).
+function restoreTalkingRole(
+  npc: MutableNpcState,
+  actorId: string,
+  dependencies: NpcDependencies,
+  events: GameEvent[],
+  wasTalking: boolean,
+): void {
+  if (!wasTalking || npc.stateId === TALKING_STATE) return;
+  const isEnded = events.some(
+    (event) =>
+      event.type === 'conversation-ended' && event.actorId === actorId,
+  );
+  if (isEnded) return;
+  applyAll(
+    [{ kind: 'set-actor-state', actorId, stateId: TALKING_STATE }],
+    dependencies.applier,
+    events,
+  );
+}
+
 function applyTopicEffects(
   topic: ConversationTopic,
   npc: MutableNpcState,
@@ -115,6 +140,7 @@ function applyTopicEffects(
   state: GameState,
 ): { readonly exited: boolean } {
   const { applier, bundle } = dependencies;
+  const wasTalking = npc.stateId === TALKING_STATE;
   let isExited = false;
   for (const effect of topic.effects) {
     // A repeated lesson must not claim new knowledge twice; the effect is
@@ -162,6 +188,7 @@ function applyTopicEffects(
       isExited = true;
     }
   }
+  restoreTalkingRole(npc, actorId, dependencies, events, wasTalking);
   return { exited: isExited };
 }
 

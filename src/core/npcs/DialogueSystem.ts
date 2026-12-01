@@ -48,6 +48,27 @@ function hasItem(context: TurnContext, itemId: string): boolean {
   return context.state.player.inventory.includes(itemId);
 }
 
+// The addressed actor owns the single ConversationView, so any other speaker
+// exits before the new conversation starts (npcs.md §4 step 1).
+function endOtherConversations(
+  context: TurnContext,
+  actorId: string,
+  dependencies: NpcDependencies,
+  events: GameEvent[],
+): void {
+  for (const speakingId of speakingActorIds(context.state)) {
+    if (speakingId !== actorId) {
+      endConversation(
+        context,
+        speakingId,
+        'another actor was addressed',
+        dependencies,
+        events,
+      );
+    }
+  }
+}
+
 function farewell(
   context: TurnContext,
   dependencies: NpcDependencies,
@@ -103,6 +124,7 @@ export function createDialogueSystem(
       }
       const npc = context.state.npcs[actorId];
       if (npc === undefined) return events;
+      endOtherConversations(context, actorId, dependencies, events);
       if (npc.stateId !== TALKING_STATE) {
         startConversation(context, actorId, dependencies, events);
       }
