@@ -9,6 +9,8 @@ export class ConversationPanel {
   constructor() {
     this.element = document.createElement('div');
     this.element.className = 'conversation-panel';
+    this.element.setAttribute('role', 'region');
+    this.element.setAttribute('aria-label', 'Conversation');
     this.element.hidden = true;
   }
 
@@ -25,5 +27,16 @@ export class ConversationPanel {
       this.element,
       `Talking with ${conversation.actorName}.`,
     );
+    if (conversation.options.length === 0) {
+      return;
+    }
+    const list = document.createElement('ol');
+    list.className = 'conversation-options';
+    for (const option of conversation.options) {
+      const item = document.createElement('li');
+      item.append(document.createTextNode(option.label));
+      list.append(item);
+    }
+    this.element.append(list);
   }
 }

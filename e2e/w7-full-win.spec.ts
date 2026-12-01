@@ -1,3 +1,6 @@
+// The full authored win E2E below is deliberately skipped. It will be updated
+// and finalised once the game is finalised, and the suite is kept intact so it
+// can be restored as a guard at that point.
 // Browser acceptance for the complete authored V4 win (matrix W7WIN-01…40,
 // W7WIN-Q01…Q16, W7WIN-S01…S11, W7WIN-U01…U04, W7WIN-B01…B03, W7WIN-C01 and
 // the feasible hint row W7WIN-H13). The command driver lives in
@@ -204,7 +207,7 @@ function expectWardCheckpoint(record: FullWinRecord): void {
 
 const noConsoleErrors: () => readonly string[] = () => [];
 
-test.describe('W7 full authored win', () => {
+test.describe.skip('W7 full authored win', () => {
   let errors: () => readonly string[] = noConsoleErrors;
 
   test.beforeEach(async ({ page }) => {

@@ -117,6 +117,8 @@ async function enterPrologueQuiz(page: Page): Promise<void> {
   await submit(page, 'east');
   await waitForLine(page, 'The Network Hub');
   await submit(page, 'east');
+  await waitForLine(page, 'The Lexicon Dome');
+  await submit(page, 'east');
   await waitForLine(page, 'The Relay Dock');
   await submit(page, 'take winding key');
   await waitForLine(page, '> take winding key');

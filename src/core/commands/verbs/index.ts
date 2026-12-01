@@ -18,6 +18,10 @@ import {
   putInteraction,
   useInteraction,
 } from '../InteractionRules';
+import {
+  isItemRequiredByUnsolvedPuzzle,
+  PROTECTED_ITEM_REFUSAL,
+} from '../PuzzleItemProtection';
 
 function message(text: string): Effect {
   return { kind: 'message', text };
@@ -256,13 +260,20 @@ function putHandler(command: Command, context: TurnContext): readonly Effect[] {
   ) {
     return [message('You cannot see that here.')];
   }
+  // puzzles.md §2: an item still required by an unsolved puzzle cannot be
+  // dropped through an unmatched put. The matched interaction is the intended
+  // way to use it, so it keeps its authored reply instead of the generic line.
+  const putEffects = putInteraction(command, context);
+  const hasMatch = putEffects.length > 0;
+  if (!hasMatch && isItemRequiredByUnsolvedPuzzle(context, command.itemId)) {
+    return [message(PROTECTED_ITEM_REFUSAL)];
+  }
   // storage-schema.md §3.3: transfer-item owner keys are 'player', actor IDs
   // or room IDs. Scenery and authored item fixtures are interaction targets,
   // not room catalogue entries, so a put onto either belongs to the room it
   // stands in. A plain item target (for example a container) keeps its ID.
-  const putFlags = putInteraction(command, context);
   const toOwnerId =
-    isSceneryVisible(context, command.targetId) || putFlags.length > 0
+    hasMatch || isSceneryVisible(context, command.targetId)
       ? context.state.player.position.roomId
       : command.targetId;
   const containerName = visibleContainerName(context, command.targetId);
@@ -274,8 +285,8 @@ function putHandler(command: Command, context: TurnContext): readonly Effect[] {
       fromOwnerId,
       toOwnerId,
     },
-    ...putFlags,
-    message(putResultText(itemName, containerName)),
+    ...putEffects,
+    ...(hasMatch ? [] : [message(putResultText(itemName, containerName))]),
   ];
 }
 
@@ -470,6 +481,9 @@ const HANDLERS: { readonly [K in Command['kind']]: CommandHandler } = {
   show: npcHandler,
   'unseen-actor': unseenActorHandler,
   bye: npcHandler,
+  // A panel index choice is delivered by the DialogueSystem turn, like the
+  // other NPC commands. This precondition handler adds nothing.
+  'select-topic': npcHandler,
   // Quiz answers and hint requests are delivered by their domain systems
   // (`QuizSystem.handle` in phase 3 and `HintSystem.react` in phase 4).
   answer: () => [],

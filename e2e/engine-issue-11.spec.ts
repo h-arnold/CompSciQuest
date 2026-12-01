@@ -247,7 +247,7 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
   expect(errors).toEqual([]);
 });
 
-test('ENG11-SIDEBAR-STATE-01: ordinary play across four areas keeps only the current card', async ({
+test('ENG11-SIDEBAR-STATE-01: ordinary play across five areas keeps only the current card', async ({
   page,
 }) => {
   const errors = consoleErrors(page);
@@ -268,6 +268,11 @@ test('ENG11-SIDEBAR-STATE-01: ordinary play across four areas keeps only the cur
   await expectCurrentCard(page, hub.id, 0, 0, hub.roomIds.length, 0);
 
   await submit(page, 'east');
+  const dome = authoredArea('area-1-2-concourse');
+  // The hub's east socket opens into the Lexicon Dome, which is its own area.
+  await expectCurrentCard(page, dome.id, 0, 0, dome.roomIds.length, 0);
+
+  await submit(page, 'east');
   const switchyard = authoredArea('area-1-2-1-data-representation');
   // Group 9: hub east is gated only on tutorial-complete and costs no life.
   // Only the dock is visited because no hazard displaces the player.
@@ -280,6 +285,8 @@ test('ENG11-SIDEBAR-STATE-01: ordinary play across four areas keeps only the cur
     0,
   );
 
+  await submit(page, 'west');
+  await expectCurrentCard(page, dome.id, 0, 0, dome.roomIds.length, 0);
   await submit(page, 'west');
   // The return crossing resets lives to the area value of 3 (Group 9).
   await expectCurrentCard(page, hub.id, 0, 0, hub.roomIds.length, 0);
@@ -299,7 +306,7 @@ test('ENG11-SIDEBAR-STATE-01: ordinary play across four areas keeps only the cur
   const mill = authoredArea('area-1-4-programming-constructs');
   await expectCurrentCard(page, mill.id, 0, 19, mill.roomIds.length, 0);
 
-  // Four previous areas have progress rows now; none may produce a card.
+  // Five previous areas have progress rows now; none may produce a card.
   await submit(page, 'west');
   await expectCurrentCard(
     page,

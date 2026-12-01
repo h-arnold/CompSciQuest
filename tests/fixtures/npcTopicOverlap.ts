@@ -86,6 +86,7 @@ export function topic(overrides: Data = {}): Data {
     responses: ['A reply.'],
     strategy: { kind: 'once' },
     effects: [],
+    prompt: '(You could ask about data types.)',
     ...overrides,
   };
 }
@@ -132,10 +133,6 @@ export function showTopic(
 
 export function specialTopic(id: string, keywords: readonly string[]): Data {
   return topic({ id, match: { kind: 'special', keywords } });
-}
-
-export function commandTopic(id: string, keywords: readonly string[]): Data {
-  return topic({ id, match: { kind: 'command', keywords } });
 }
 
 export function node(overrides: Data = {}): Data {

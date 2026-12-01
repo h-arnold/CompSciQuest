@@ -22,12 +22,7 @@ import {
   tellTopic,
   topic,
   validateOverlap,
-  type Data,
 } from '../fixtures/npcTopicOverlap';
-
-function command(id: string, keywords: readonly string[]): Data {
-  return { id, match: { kind: 'command', keywords } };
-}
 
 export async function gNpc01(): Promise<void> {
   const first = {
@@ -95,76 +90,25 @@ export async function gNpc04(): Promise<void> {
 }
 
 export async function gNpc05(): Promise<void> {
-  expect(
-    await pairFindings(
-      {
-        id: 'topic-kw-equal-a',
-        match: { kind: 'command', keywords: ['types'] },
-      },
-      {
-        id: 'topic-kw-equal-b',
-        match: { kind: 'command', keywords: ['types'] },
-      },
-    ),
-  ).toHaveLength(1);
-  expect(
-    await pairFindings(
-      {
-        id: 'topic-kw-phrase',
-        match: { kind: 'command', keywords: ['data types'] },
-      },
-      {
-        id: 'topic-kw-word',
-        match: { kind: 'command', keywords: ['types'] },
-      },
-    ),
-  ).toHaveLength(1);
-  expect(
-    await pairFindings(
-      {
-        id: 'topic-kw-case',
-        match: { kind: 'command', keywords: [' Types '] },
-      },
-      {
-        id: 'topic-kw-lower',
-        match: { kind: 'command', keywords: ['types'] },
-      },
-    ),
-  ).toHaveLength(1);
-  expect(
-    await pairMessages(
-      {
-        id: 'topic-kw-disjoint-a',
-        match: { kind: 'command', keywords: ['types'] },
-      },
-      {
-        id: 'topic-kw-disjoint-b',
-        match: { kind: 'command', keywords: ['shifts'] },
-      },
-    ),
-  ).toEqual([]);
-  expect(
-    await pairMessages(
-      { id: 'topic-kw-empty', match: { kind: 'command', keywords: [] } },
-      {
-        id: 'topic-kw-other',
-        match: { kind: 'command', keywords: ['types'] },
-      },
-    ),
-  ).toEqual([]);
-  expect(
-    await pairMessages(
-      {
-        id: 'topic-kw-with-special',
-        match: { kind: 'command', keywords: ['types'] },
-      },
-      specialTopic('topic-special-command', ['types']),
-    ),
-  ).toEqual([]);
+  // The removed `command` keyword kind was the only keyword shape C7 treated
+  // as free text. A `special` keyword topic is a keyword target, not a
+  // free-text candidate, so it stays outside the C7 comparison entirely.
   expect(
     await pairMessages(
       specialTopic('topic-special-a', ['why']),
       specialTopic('topic-special-b', ['why']),
+    ),
+  ).toEqual([]);
+  expect(
+    await pairMessages(
+      specialTopic('topic-special-ask', ['types']),
+      askTellTopic('topic-asktell-types', ['data-types']),
+    ),
+  ).toEqual([]);
+  expect(
+    await pairMessages(
+      specialTopic('topic-special-give', ['types']),
+      giveTopic('topic-give-item', ['item-cache']),
     ),
   ).toEqual([]);
 }
@@ -173,19 +117,15 @@ export async function gNpc19(): Promise<void> {
   const giveCoincident = giveTopic('topic-give-coincident', ['data-types']);
   const showCoincident = showTopic('topic-show-coincident', ['data-types']);
   const askCoincident = askTopic('topic-ask-coincident', ['data-types']);
-  const commandCoincident = {
-    id: 'topic-command-coincident',
-    match: { kind: 'command', keywords: ['types'] },
-  };
+  const keywordCoincident = specialTopic('topic-keyword-coincident', ['types']);
   expect(await pairMessages(giveCoincident, askCoincident)).toEqual([]);
   expect(await pairMessages(showCoincident, askCoincident)).toEqual([]);
-  expect(await pairMessages(giveCoincident, commandCoincident)).toEqual([]);
-  expect(await pairFindings(commandCoincident, askCoincident)).toHaveLength(1);
+  // A `special` keyword topic is out of scope for both give/show and ask/tell:
+  // C7 compares only give/show pairs and ask/tell free-text pairs.
+  expect(await pairMessages(giveCoincident, keywordCoincident)).toEqual([]);
+  expect(await pairMessages(keywordCoincident, askCoincident)).toEqual([]);
   expect(
-    await pairMessages(
-      { id: 'topic-command-empty', match: { kind: 'command', keywords: [] } },
-      askCoincident,
-    ),
+    await pairMessages(specialTopic('topic-keyword-empty', []), askCoincident),
   ).toEqual([]);
 }
 
@@ -220,45 +160,6 @@ export async function gNpc20(): Promise<void> {
     await pairFindings({ id: 'topic-node-alpha' }, { id: 'topic-node-beta' }, [
       nodeAlpha,
     ]),
-  ).toHaveLength(1);
-}
-
-export async function gNpc21(): Promise<void> {
-  expect(
-    await pairFindings(
-      command('topic-equal-a', ['types']),
-      command('topic-equal-b', ['types']),
-    ),
-  ).toHaveLength(1);
-  expect(
-    await pairFindings(
-      command('topic-phrase-a', ['data types']),
-      command('topic-word-a', ['types']),
-    ),
-  ).toHaveLength(1);
-  expect(
-    await pairFindings(
-      command('topic-word-b', ['types']),
-      command('topic-phrase-b', ['data types']),
-    ),
-  ).toHaveLength(1);
-  expect(
-    await pairMessages(
-      command('topic-unrelated-a', ['types']),
-      command('topic-unrelated-b', ['shifts']),
-    ),
-  ).toEqual([]);
-  expect(
-    await pairMessages(
-      command('topic-empty-a', []),
-      command('topic-empty-b', ['types']),
-    ),
-  ).toEqual([]);
-  expect(
-    await pairFindings(
-      command('topic-trimmed', [' Data Types ']),
-      command('topic-lowered', ['types']),
-    ),
   ).toHaveLength(1);
 }
 

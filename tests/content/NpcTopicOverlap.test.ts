@@ -9,7 +9,6 @@ import {
   gNpc05,
   gNpc19,
   gNpc20,
-  gNpc21,
   gNpc22,
 } from './npcTopicOverlapPairCases';
 import {
@@ -40,7 +39,7 @@ describe('C7 npc topic-overlap gate', () => {
   it('G-NPC-04: give/show pairs need the same verb and intersecting itemIds', async () => {
     expect(await gNpc04()).toBe(EMPTY);
   });
-  it('G-NPC-05: command keyword topics overlap; special topics stay outside C7', async () => {
+  it('G-NPC-05: special keyword topics stay outside the C7 free-text and give/show comparison', async () => {
     expect(await gNpc05()).toBe(EMPTY);
   });
   it('G-NPC-06: a literal and its not complement are exclusive', async () => {
@@ -82,14 +81,11 @@ describe('C7 npc topic-overlap gate', () => {
   it('G-NPC-18: the message names no tie-break and runtime order is declaration order', async () => {
     expect(await gNpc18()).toBe(EMPTY);
   });
-  it('G-NPC-19: give/show is not compared with free-text-class topics', async () => {
+  it('G-NPC-19: give/show is not compared with free-text or special keyword topics', async () => {
     expect(await gNpc19()).toBe(EMPTY);
   });
   it('G-NPC-20: one node list exempts a pair; two lists and actor topics do not', async () => {
     expect(await gNpc20()).toBe(EMPTY);
-  });
-  it('G-NPC-21: keyword overlap mirrors hasKeyword equality and phrase words', async () => {
-    expect(await gNpc21()).toBe(EMPTY);
   });
   it('G-NPC-22: the C7 check is opt-in for validateCards and on for the tools', async () => {
     expect(await gNpc22()).toBe(EMPTY);

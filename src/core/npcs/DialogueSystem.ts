@@ -34,6 +34,10 @@ function actorIdOf(context: TurnContext): string | undefined {
     case 'show': {
       return command.actorId;
     }
+    case 'select-topic': {
+      // A panel choice names the speaker by position, not by actor id.
+      return speakingActorIds(context.state)[0];
+    }
     default: {
       return undefined;
     }

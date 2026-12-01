@@ -266,7 +266,11 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
   mill's shared figure; DIV/MOD — the bailing beat L1292–1293). The mill's
   own mechanics carry the abstractions: the shed is a selection of threads;
   the Finished Rail's Duty Rota is the spec's 6×5 2D array (L1308).
-  Retrieval — the four construct quizzes (4 questions, score 2 each = 8).
+  Retrieval — the four construct quizzes (`quiz-threading-order` 4 questions
+  at pass mark 3, `quiz-colour-court` 6 at 5, `quiz-weft-tally` 8 at 6,
+  `quiz-selvedge` 6 at 4; score 2 each = 8). The enlarged pools carry two
+  variants each of the boundary, inclusive `for`, `DIV`/`MOD` and rogue-value
+  misconceptions, and the scaled pass marks require both AO classes.
   Application — six puzzles mending the cousin's slop (score 1 each = 6):
   the warp dress, the intake bell, the counting ratchet, the shed plate and
   else branch, the condition plate, the rogue thread. `maxScore` 14 =

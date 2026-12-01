@@ -1,17 +1,17 @@
 // Browser contract for ENG5-SCOREGAIN-01 (issue #5): the transcript shows a
 // score line only on a real gain. Assertions are shape-based: the settled
 // authority fixes no literal friendly wording (GAP-ENG5-01).
-import { expect, test } from 'playwright/test';
+import { expect, test, type Page } from 'playwright/test';
 import { rooms } from '../src/content/authored/rooms';
 import {
   passAuthoredQuiz,
-  reachRelayHall,
   scorePanel,
   seedStorage,
   startFromLiveSave,
   startNewGame,
   submit,
   transcript,
+  waitForLine,
   watchConsole,
 } from './helpers';
 
@@ -22,11 +22,12 @@ const ROOM_TITLES = new Set(rooms.map((room) => room.title));
 const RELAY_HALL_TITLE = 'The Relay Hall';
 
 // The score gain is announced by exactly one line from formatEvent:
-// `You earned <delta> points.` Match that whole line so ordinary prose about a
-// decimal point in a relay-room description or a quiz option is not mistaken
-// for a gain (Group 4 and Group 7 reauthor).
+// `You earned <delta> point.` at a delta of 1 and `... points.` above it
+// (application-and-ui.md section 6.1). Match that whole line so ordinary prose
+// about a decimal point in a relay-room description or a quiz option is not
+// mistaken for a gain (Group 4 and Group 7 reauthor).
 function gainLines(lines: readonly string[]): readonly string[] {
-  return lines.filter((line) => /^You earned \d+ points\.$/u.test(line));
+  return lines.filter((line) => /^You earned \d+ points?\.$/u.test(line));
 }
 
 function currentRoom(lines: readonly string[]): string | undefined {
@@ -35,6 +36,30 @@ function currentRoom(lines: readonly string[]): string | undefined {
     if (line !== undefined && ROOM_TITLES.has(line)) return line;
   }
   return undefined;
+}
+
+// Canonical route observed in the running app: the hub's east socket reaches
+// the Lexicon Dome, then the Relay Dock. The key and the engineer's rehearsal
+// open the stair into the Relay Hall where the scored quiz runs.
+async function reachRelayHallFromLiveSave(page: Page): Promise<void> {
+  await startFromLiveSave(page, { 'tutorial-complete': true });
+  await submit(page, 'east');
+  await waitForLine(page, 'The Network Hub');
+  await submit(page, 'east');
+  await waitForLine(page, 'The Lexicon Dome');
+  await submit(page, 'east');
+  await waitForLine(page, 'The Relay Dock');
+  await submit(page, 'take winding key');
+  await waitForLine(page, '> take winding key');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Switch Gallery');
+  await submit(page, 'ask engineer about switch to bit');
+  await waitForLine(page, '> ask engineer about switch to bit');
+  await expect(page.locator('.quiz-panel')).toBeVisible();
+  await passAuthoredQuiz(page, 'quiz-relay-prologue');
+  await submit(page, 'use winding key on operating lever');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Relay Hall');
 }
 
 const noConsoleErrors: () => readonly string[] = () => [];
@@ -93,8 +118,7 @@ test.describe('ENG5-SCOREGAIN-01 — score lines in the transcript', () => {
   }) => {
     // Group 1 row 19: the Relay Hall is reached with the dock's winding key,
     // then the bin warden's authored quiz supplies the real score gain.
-    await startFromLiveSave(page, { 'tutorial-complete': true });
-    await reachRelayHall(page, true);
+    await reachRelayHallFromLiveSave(page);
     await submit(page, 'ask bin warden about data types');
     await expect(page.locator('.quiz-panel')).toBeVisible();
 

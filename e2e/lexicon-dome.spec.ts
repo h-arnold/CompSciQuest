@@ -17,6 +17,7 @@ import {
   readStorage,
   scorePanel,
   seedStorage,
+  selectSavesTab,
   startNewGame,
   statusText,
   submit,
@@ -82,6 +83,9 @@ async function command(page: Page, raw: string): Promise<string[]> {
 // Imports a save through the real SaveControls filechooser (the Import
 // button), so the fixture is proven through the UI path rather than a seed.
 async function importText(page: Page, text: string): Promise<void> {
+  // The terminal theme keeps the SaveControls buttons in the Saves tab panel,
+  // so the Import button is only actionable once that tab is selected.
+  await selectSavesTab(page);
   const chooser = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: 'Import' }).click();
   const fileChooser = await chooser;
@@ -254,8 +258,11 @@ test.describe('Lexicon Dome — W7-confirmed dome behaviours', () => {
     await submit(page, 'east');
     for (const sheetId of NOTE_IDS)
       await command(page, `examine ${itemById(sheetId).name}`);
-    expect(await scorePanel(page)).toContainText('Score: 0');
-    expect(await scorePanel(page)).toContainText('Lives: 3');
+    // Read the panel once so a render between two locator waits cannot split
+    // the two halves of the same silence assertion.
+    const panel = (await scorePanel(page).textContent()) ?? '';
+    expect(panel).toContain('Score: 0');
+    expect(panel).toContain('Lives: 3');
   });
 
   test('outcome 7 — dome west returns to the Network Hub with its full description', async ({

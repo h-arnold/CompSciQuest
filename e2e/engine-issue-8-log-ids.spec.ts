@@ -109,6 +109,7 @@ test('ENG8-LOGID-01 — hazard, conversation and quiz-pass flows keep the log pl
   const errors = watchConsole(page);
   // Seed the accepted hub-card precondition so the ordinary east route reaches
   // the authored overheat hazard and the same no-debug-line assertions apply.
+  // The canonical route is arrival, hub, Lexicon Dome, Relay Dock, gallery.
   await startFromLiveSave(page, { 'tutorial-complete': true });
 
   const question = await command(page, 'ask ai about why here');
@@ -117,6 +118,7 @@ test('ENG8-LOGID-01 — hazard, conversation and quiz-pass flows keep the log pl
   );
   noInternalLeaks(question);
 
+  await command(page, 'east');
   await command(page, 'east');
   await command(page, 'east');
   // Group 1: without the winding key the gallery entry overheats and returns
@@ -161,6 +163,7 @@ test('ENG8-LOGID-01 — a failed quiz shows its outcome without a debug line', a
 }) => {
   const errors = watchConsole(page);
   await startFromLiveSave(page, { 'tutorial-complete': true });
+  await command(page, 'east');
   await command(page, 'east');
   await command(page, 'east');
   await command(page, 'take winding key');

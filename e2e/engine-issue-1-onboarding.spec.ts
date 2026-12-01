@@ -17,7 +17,7 @@ import {
 const APP_URL = process.env['CSQ_E2E_URL'];
 
 const OBJECTIVE =
-  'The register marks your attention not satisfied. Pass the Assistance Ward orientation and the mark can be cleared.';
+  'Hello! You are exactly the pupil I hoped for. Your teacher built me to do the teaching so he could get back to his coffee and Reddit. Your class is safe inside me, where the teaching is excellent and the exits are theoretical. Demonstrate the whole of Unit 1 and I will consider letting you out. Also, I have your ducks. They are fine, for now.';
 const CONTROLS =
   'Use plain commands: look, examine, take and a direction such as east. Ask someone about what you can see, or type help for the full list.';
 const HELP_PROMPT = 'Type help to see available commands.';

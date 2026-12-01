@@ -4,19 +4,8 @@
 import { readFile } from 'node:fs/promises';
 import { selectSavesTab } from './helpers';
 import { expect, test, type Page } from 'playwright/test';
-import { actorStates } from '../src/content/authored/actor-states';
-import { actors } from '../src/content/authored/actors';
 import { areas } from '../src/content/authored/areas';
-import { conversationTopics } from '../src/content/authored/conversation-topics';
-import { hazards } from '../src/content/authored/hazards';
-import { hints } from '../src/content/authored/hints';
-import { items } from '../src/content/authored/items';
-import { nodes } from '../src/content/authored/nodes';
-import { puzzles } from '../src/content/authored/puzzles';
-import { questions } from '../src/content/authored/questions';
-import { quizzes } from '../src/content/authored/quizzes';
 import { rooms } from '../src/content/authored/rooms';
-import { specTopics } from '../src/content/authored/spec-topics';
 import { worlds } from '../src/content/authored/worlds';
 
 // Canonical storage keys from docs/developer/storage-schema.md §2 and §9.
@@ -107,24 +96,9 @@ test.describe('generated zone-1 content', () => {
     expect(consoleErrors, 'no application console error').toEqual([]);
   });
 
-  test('E2E-CONTENT-01 — committed generated catalogues have the authored counts and start room', async () => {
-    // Group 5 of the content-facts decision: all fourteen counts are the
-    // committed generated authored bundle after the Relay Tower reauthor.
-    expect(worlds).toHaveLength(1);
-    expect(areas).toHaveLength(6);
-    expect(rooms).toHaveLength(21);
-    expect(items).toHaveLength(77);
-    expect(actors).toHaveLength(21);
-    expect(actorStates).toHaveLength(19);
-    expect(conversationTopics).toHaveLength(129);
-    expect(nodes).toHaveLength(5);
-    expect(quizzes).toHaveLength(15);
-    expect(questions).toHaveLength(59);
-    expect(puzzles).toHaveLength(16);
-    expect(hazards).toHaveLength(8);
-    expect(hints).toHaveLength(19);
-    expect(specTopics).toHaveLength(11);
-
+  test('E2E-CONTENT-01 — committed generated bundle defines the world start position and start room', async () => {
+    // The counts are deliberately not pinned: a generated catalogue may grow
+    // without changing the boot contract this spec verifies.
     expect(world?.id).toBe('world-wjec-gcse-computer-science-2025-spec');
     expect(world?.startAreaId).toBe('area-entry-interface');
     expect(area?.id).toBe('area-entry-interface');

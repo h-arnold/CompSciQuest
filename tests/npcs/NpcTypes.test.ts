@@ -75,10 +75,9 @@ describe('NPC model placeholders — SCAFFOLDING', () => {
       { kind: 'askTell', objectIds: ['ring'] },
       { kind: 'give', itemIds: ['lamp'] },
       { kind: 'show', itemIds: ['lamp'] },
-      { kind: 'command', keywords: ['why'] },
       { kind: 'special', keywords: ['why'] },
     ];
-    expect(matches).toHaveLength(7);
+    expect(matches).toHaveLength(6);
     expectTypeOf<TopicMatch>().toEqualTypeOf<
       | {
           readonly kind: 'ask' | 'tell' | 'askTell';
@@ -86,7 +85,7 @@ describe('NPC model placeholders — SCAFFOLDING', () => {
         }
       | { readonly kind: 'give' | 'show'; readonly itemIds: readonly string[] }
       | {
-          readonly kind: 'command' | 'special';
+          readonly kind: 'special';
           readonly keywords: readonly string[];
         }
     >();

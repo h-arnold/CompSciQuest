@@ -72,6 +72,12 @@ in the dependency graph, but a puzzle may be activated before it is solved).
 `PuzzlePhase` and `PuzzleStateDto` are defined canonically in
 [storage-schema.md §3.2](storage-schema.md#32-entity-and-system-state).
 
+An item still required by an unsolved puzzle is protected from verbs that would
+move it. `put`, `give` and `show` refuse in world and leave state unchanged, so
+the actor and the item stay where they were. This holds for every requirement of
+a puzzle that is not yet solved
+([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
+
 ## 3. Completion detection
 
 `PuzzleSystem` runs in phase 4 of the

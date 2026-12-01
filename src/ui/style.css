@@ -196,6 +196,19 @@ aside[hidden],
   .output-log > div {
     max-width: 100%;
   }
+
+  .conversation-panel {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .conversation-options,
+  .conversation-options li {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
 }
 
 .output-log {
@@ -395,6 +408,18 @@ aside[hidden],
   padding: 0.5rem 0.75rem;
   border-left: 3px solid var(--accent);
   background: var(--panel-bg);
+}
+
+.conversation-options {
+  margin: 0.5rem 0 0;
+  padding-left: 1.75rem;
+  list-style-position: outside;
+}
+
+.conversation-options li {
+  margin-top: 0.125rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .terminal input {

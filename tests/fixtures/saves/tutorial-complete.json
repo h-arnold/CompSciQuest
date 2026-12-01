@@ -104,22 +104,22 @@
       },
       "room-weft-counter": {
         "inventory": [
-          "item-counting-ratchet",
-          "item-slip-tooth",
           "item-bell-wire",
-          "item-dye-pad",
-          "item-mill-duck"
+          "item-slip-tooth",
+          "item-dierdre",
+          "item-counting-ratchet",
+          "item-dye-pad"
         ]
       },
       "room-endless-selvedge": {
         "inventory": [
           "item-condition-plate",
           "item-rogue-thread",
-          "item-whist-cards",
-          "item-weft-kettle",
           "item-counterfoil-drawer",
           "item-signing-board",
-          "item-dye-vat"
+          "item-dye-vat",
+          "item-whist-cards",
+          "item-weft-kettle"
         ]
       },
       "room-bobbin-window": {

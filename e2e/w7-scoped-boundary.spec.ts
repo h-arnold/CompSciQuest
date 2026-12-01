@@ -146,7 +146,9 @@ test('W7 scoped — Bureau beats render and the east door stays bolted before th
   await continueFrom(page, atBureau);
 
   const welcome = await command(page, 'ask loomwright about hello');
-  expect(welcome.join('\n')).toContain('Bore da — the morning word');
+  expect(welcome.join('\n')).toContain(
+    'Bore da, the morning word, said here to the mill before the paperwork.',
+  );
   const pseudocode = await command(
     page,
     'ask loomwright about algorithms and pseudocode',

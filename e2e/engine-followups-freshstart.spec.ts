@@ -10,7 +10,7 @@ import { questions } from '../src/content/authored/questions';
 import { quizzes } from '../src/content/authored/quizzes';
 import {
   makeState,
-  reachRelayHall,
+  passAuthoredQuiz,
   readStorage,
   SAVE_KEY,
   scorePanel,
@@ -117,13 +117,37 @@ async function answerNumber(
   return String(index + 1);
 }
 
+// Canonical route observed in the running app: the Network Hub's east socket
+// opens into the Lexicon Dome, and a second east reaches the Relay Dock. The
+// dock's winding key keeps the gallery entry hazard-free, and the engineer's
+// rehearsal opens the stair into the Relay Hall.
+async function reachRelayHallFromLiveSave(page: Page): Promise<void> {
+  await startFromLiveSave(page, { 'tutorial-complete': true });
+  await submit(page, 'east');
+  await waitForLine(page, 'The Network Hub');
+  await submit(page, 'east');
+  await waitForLine(page, 'The Lexicon Dome');
+  await submit(page, 'east');
+  await waitForLine(page, 'The Relay Dock');
+  await submit(page, 'take winding key');
+  await waitForLine(page, '> take winding key');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Switch Gallery');
+  await submit(page, 'ask engineer about switch to bit');
+  await waitForLine(page, '> ask engineer about switch to bit');
+  await expect(quizPanel(page)).toBeVisible();
+  await passAuthoredQuiz(page, 'quiz-relay-prologue');
+  await submit(page, 'use winding key on operating lever');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Relay Hall');
+}
+
 async function enterRelayTypesQuiz(page: Page): Promise<Quiz> {
   // Groups 1 and 16: the prologue has no spare wrong answer, so the live
   // allowance case uses the bin warden's Relay Hall quiz (4 questions, 3 to
   // pass). The winding key keeps the gallery entry hazard-free.
   const quiz = authoredQuiz('quiz-relay-types');
-  await startFromLiveSave(page, { 'tutorial-complete': true });
-  await reachRelayHall(page, true);
+  await reachRelayHallFromLiveSave(page);
   await submit(page, 'ask bin warden about data types');
   await expect(quizPanel(page)).toBeVisible();
   return quiz;

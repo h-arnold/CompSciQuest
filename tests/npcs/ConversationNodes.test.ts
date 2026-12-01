@@ -41,6 +41,21 @@ function spoken(events: readonly GameEvent[]): string[] {
   );
 }
 
+// The nested target node for the DM-NEST-1 transition tests.
+const NESTED_NODE_ID = 'node-nested';
+
+function talkingState() {
+  return npcState({
+    npcs: { [ACTOR_ID]: npcDto({ stateId: TALKING }) },
+  });
+}
+
+function exitsFor(events: readonly GameEvent[]): GameEvent[] {
+  return events.filter(
+    (event) => event.type === 'node-exited' && event.actorId === ACTOR_ID,
+  );
+}
+
 describe('conversation nodes (npcs.md §5)', () => {
   it('NPC-NODE-01: enter-node sets the active node, emits node-entered and applies onEnterEffects in order', async () => {
     const enterTopic = topic({
@@ -123,7 +138,7 @@ describe('conversation nodes (npcs.md §5)', () => {
   it('NPC-NODE-04: a non-sticky node is no longer active after one turn', async () => {
     const next = topic({
       id: 'topic-again',
-      match: { kind: 'command', keywords: ['again'] },
+      match: { kind: 'askTell', objectIds: ['again'] },
       responses: ['Again.'],
     });
     const bundle = npcBundle({
@@ -228,7 +243,7 @@ describe('conversation nodes (npcs.md §5)', () => {
   it('NPC-GAP-05: one-turn node expiry emits node-exited and restores the ready state', async () => {
     const next = topic({
       id: 'topic-next',
-      match: { kind: 'command', keywords: ['next'] },
+      match: { kind: 'askTell', objectIds: ['next'] },
       responses: ['Next.'],
     });
     const bundle = npcBundle({
@@ -246,6 +261,131 @@ describe('conversation nodes (npcs.md §5)', () => {
       actorId: ACTOR_ID,
     });
     expect(state.npcs[ACTOR_ID]?.stateId).toBe('ready');
+    expect(state.npcs[ACTOR_ID]).not.toHaveProperty('activeNodeId');
+  });
+
+  it('DM-NEST-1: a nested enter-node redirect is kept', async () => {
+    const entering = topic({
+      id: 'topic-enter-outer',
+      responses: ['Follow me.'],
+      effects: [{ kind: 'enter-node', actorId: ACTOR_ID, nodeId: NODE_ID }],
+    });
+    const bundle = npcBundle({
+      topics: [entering, defaultTopic()],
+      nodes: [
+        node({
+          id: NODE_ID,
+          onEnterEffects: [
+            { kind: 'enter-node', actorId: ACTOR_ID, nodeId: NESTED_NODE_ID },
+          ],
+        }),
+        node({ id: NESTED_NODE_ID }),
+      ],
+    });
+
+    const { events, state } = await submitNpc(asks('lamp'), {
+      bundle,
+      state: talkingState(),
+    });
+
+    expect(events).toContainEqual({
+      type: 'node-entered',
+      actorId: ACTOR_ID,
+      nodeId: NESTED_NODE_ID,
+    });
+    expect(state.npcs[ACTOR_ID]?.activeNodeId).toBe(NESTED_NODE_ID);
+  });
+
+  it('DM-NEST-1: a nested exit-node closes the node', async () => {
+    const entering = topic({
+      id: 'topic-enter-leaving',
+      responses: ['Step inside.'],
+      effects: [{ kind: 'enter-node', actorId: ACTOR_ID, nodeId: NODE_ID }],
+    });
+    const bundle = npcBundle({
+      topics: [entering, defaultTopic()],
+      nodes: [
+        node({
+          id: NODE_ID,
+          onEnterEffects: [{ kind: 'exit-node', actorId: ACTOR_ID }],
+        }),
+      ],
+    });
+
+    const { events, state } = await submitNpc(asks('lamp'), {
+      bundle,
+      state: talkingState(),
+    });
+
+    expect(events).toContainEqual({
+      type: 'node-entered',
+      actorId: ACTOR_ID,
+      nodeId: NODE_ID,
+    });
+    expect(exitsFor(events)).toHaveLength(1);
+    expect(state.npcs[ACTOR_ID]).not.toHaveProperty('activeNodeId');
+  });
+
+  it('DM-NEST-1: a nested exit-node yields one node-exited', async () => {
+    const special = topic({
+      id: 'topic-why-leave',
+      match: { kind: 'special', keywords: ['why'] },
+      responses: ['Because the lesson ends.'],
+      effects: [
+        { kind: 'enter-node', actorId: ACTOR_ID, nodeId: NESTED_NODE_ID },
+      ],
+    });
+    const bundle = npcBundle({
+      topics: [special, defaultTopic()],
+      nodes: [
+        node({ id: NODE_ID, topics: [special] }),
+        node({
+          id: NESTED_NODE_ID,
+          onEnterEffects: [{ kind: 'exit-node', actorId: ACTOR_ID }],
+        }),
+      ],
+    });
+
+    const { events, state } = await submitNpc(asks('why'), {
+      bundle,
+      state: activeState(),
+    });
+
+    expect(spoken(events)).toContain('Because the lesson ends.');
+    expect(exitsFor(events)).toHaveLength(1);
+    expect(state.npcs[ACTOR_ID]).not.toHaveProperty('activeNodeId');
+  });
+
+  it('DM-NEST-1: an exit for another actor does not suppress the special exit', async () => {
+    const foreign = topic({
+      id: 'topic-foreign-exit',
+      match: { kind: 'special', keywords: ['why'] },
+      responses: ['Because the lesson ends.'],
+      effects: [
+        { kind: 'enter-node', actorId: ACTOR_ID, nodeId: NESTED_NODE_ID },
+      ],
+    });
+    const bundle = npcBundle({
+      topics: [foreign, defaultTopic()],
+      nodes: [
+        node({ id: NODE_ID, topics: [foreign] }),
+        node({
+          id: NESTED_NODE_ID,
+          onEnterEffects: [{ kind: 'exit-node', actorId: 'npc-2' }],
+        }),
+      ],
+    });
+
+    const { events, state } = await submitNpc(asks('why'), {
+      bundle,
+      state: activeState(),
+    });
+
+    expect(exitsFor(events)).toHaveLength(1);
+    expect(events).toContainEqual({
+      type: 'node-exited',
+      actorId: 'npc-2',
+    });
     expect(state.npcs[ACTOR_ID]).not.toHaveProperty('activeNodeId');
   });
 });

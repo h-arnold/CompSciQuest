@@ -11,11 +11,11 @@
 import { expect, test, type Page } from 'playwright/test';
 import {
   passAuthoredQuiz,
-  reachRelayHall,
   seedStorage,
   startFromLiveSave,
   submit,
   transcript,
+  waitForLine,
   watchConsole,
 } from './helpers';
 
@@ -56,6 +56,30 @@ function completionLines(lines: readonly string[]): readonly string[] {
   return lines.filter((line) => line.startsWith('Topic completed:'));
 }
 
+// Canonical route observed in the running app: the Arrival Bay leads east to
+// the Network Hub, east again to the Lexicon Dome, then east to the Relay Dock.
+// The winding key and the engineer's rehearsal open the Relay Hall stair.
+async function reachRelayHallFromLiveSave(page: Page): Promise<void> {
+  await startFromLiveSave(page, { 'tutorial-complete': true });
+  await submit(page, 'east');
+  await waitForLine(page, 'The Network Hub');
+  await submit(page, 'east');
+  await waitForLine(page, 'The Lexicon Dome');
+  await submit(page, 'east');
+  await waitForLine(page, 'The Relay Dock');
+  await submit(page, 'take winding key');
+  await waitForLine(page, '> take winding key');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Switch Gallery');
+  await submit(page, 'ask engineer about switch to bit');
+  await waitForLine(page, '> ask engineer about switch to bit');
+  await expect(page.locator('.quiz-panel')).toBeVisible();
+  await passAuthoredQuiz(page, 'quiz-relay-prologue');
+  await submit(page, 'use winding key on operating lever');
+  await submit(page, 'up');
+  await waitForLine(page, 'The Relay Hall');
+}
+
 async function command(page: Page, raw: string): Promise<string[]> {
   const beforeLines = await transcript(page);
   const before = beforeLines.length;
@@ -83,13 +107,11 @@ test('ENG22-SUCCESSIDS-01 — a passed quiz shows one friendly completion and no
 
   await command(page, 'east');
   await command(page, 'east');
+  await command(page, 'east');
   await command(page, 'take winding key');
   await command(page, 'up');
-  const questions = await command(page, 'ask engineer about switch to bit');
-  expect(
-    questions.some((line) => /^\d+\. /u.test(line)),
-    'numbered question options still render as inherited',
-  ).toBe(true);
+  await command(page, 'ask engineer about switch to bit');
+  await expect(page.locator('.quiz-panel')).toBeVisible();
 
   const beforeAnswers = await transcript(page);
   await passAuthoredQuiz(page, QUIZ_ID);
@@ -119,8 +141,7 @@ test('ENG22-SUCCESSIDS-01 — a solved puzzle drops the solved line and keeps th
   const errors = watchConsole(page);
   // Group 8: the accepted route takes the winding key, rehearses with the
   // engineer and uses it on the lever before reaching the Relay Hall.
-  await startFromLiveSave(page, { 'tutorial-complete': true });
-  await reachRelayHall(page, true);
+  await reachRelayHallFromLiveSave(page);
 
   expect(await command(page, 'take type legend')).toContain('Taken.');
   await command(page, 'use type legend on bin rack');
@@ -150,9 +171,10 @@ test('ENG22-SUCCESSIDS-01 — a solved puzzle drops the solved line and keeps th
     expect(line).toContain(DATA_TYPES_TITLE);
     expect(line).not.toContain('data-types');
   }
-  // A real gain still prints once; suppression is render-time only.
+  // A real gain still prints once; suppression is render-time only. A single
+  // point reads in the singular (application-and-ui.md section 6.1).
   expect(
-    solved.filter((line) => /earned \d+ points\./u.test(line)),
+    solved.filter((line) => /^You earned \d+ points?\.$/u.test(line)),
   ).toHaveLength(1);
   await expect(page.locator('.score-panel')).toContainText('Score: 1');
 

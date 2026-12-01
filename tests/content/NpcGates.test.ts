@@ -60,6 +60,7 @@ function topic(overrides: Data = {}): Data {
     responses: ['Types sort the world.'],
     strategy: { kind: 'once' },
     effects: [],
+    prompt: '(You could ask about data types.)',
     ...overrides,
   };
 }
@@ -346,7 +347,6 @@ describe('npc-content gate', () => {
       { kind: 'askTell', objectIds: ['data-types'] },
       { kind: 'give', itemIds: ['item-cache'] },
       { kind: 'show', itemIds: ['item-cache'] },
-      { kind: 'command', keywords: ['types'] },
       { kind: 'special', keywords: ['why'] },
     ];
     const strategies: readonly Data[] = [

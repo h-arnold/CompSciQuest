@@ -3,7 +3,6 @@
 import { expect, test, type Page } from 'playwright/test';
 import { areas } from '../src/content/authored/areas';
 import { hazards } from '../src/content/authored/hazards';
-import { rooms } from '../src/content/authored/rooms';
 import {
   expectHazardOutcome,
   hazardAnnouncement,
@@ -270,8 +269,6 @@ async function expectAreaConsistency(page: Page, state: SavedState): Promise<voi
   expect(lines.filter((line) => line === `Score: ${current.earnedScore} / ${current.maxScore}`)).toHaveLength(1);
   expect(lines.filter((line) => line.startsWith('Rooms visited:'))).toEqual([`Rooms visited: ${new Set(current.visitedRooms).size} / ${currentArea.roomIds.length}`]);
   expect(state.progress.filter((row) => row.areaId !== current.areaId).every((row) => shown.every((line) => !line.endsWith(` — ${areaById.get(row.areaId)?.name ?? ''}`)))).toBe(true);
-  // Group 5: the accepted Relay Tower reauthor declares 21 rooms.
-  expect(rooms).toHaveLength(21);
 }
 
 // prettier-ignore
@@ -392,6 +389,8 @@ test('W7 Beat C — hub route text and scoped escape topic', async ({ page }) =>
 test('W7 Beat E — overheat follows room text, fires once and safe re-entry is calm', async ({ page }) => {
   const errors = watchConsole(page);
   await continueFromCompletedWard(page);
+  // The canonical east route is arrival, hub, Lexicon Dome, Relay Dock.
+  await command(page, 'east');
   await command(page, 'east');
   await command(page, 'east');
   // Group 1/4: dock then up without the winding key triggers the overheat and
@@ -434,7 +433,9 @@ test('W7 non-quiz trace — room text, item actions and the Relay Tower gates', 
   await command(page, 'east');
   // Group 1: the winding key prevents the entry hazard and the engineer's
   // rehearsal opens the arch to the hall. The quiz itself is out of scope.
-  await reachRelayHall(page);
+  // The arrival step flag drives the two east hops from the hub through the
+  // Lexicon Dome to the Relay Dock before the gallery and hall sequence.
+  await reachRelayHall(page, true);
   const hallEntry = ['The Relay Hall', 'A route diagram painted on the floor shows five arches', 'down, north, east, south, in'] as const;
   const deckEntry = ['The Counting Deck', 'A stuck lamp drips spare ones into a tray', 'south'] as const;
   const racksEntry = ['The Mark Racks', 'A glyph corner missing and grey dust', 'west'] as const;
@@ -493,6 +494,9 @@ test('W7 non-quiz trace — room text, item actions and the Relay Tower gates', 
     { raw: 'use ratio measure on capacity ladder', flags: ['ratio-size-units'], puzzles: ['puzzle-bale-the-archive'] },
     { raw: 'north', entry: hallEntry },
     { raw: 'in', entry: loftEntry },
+    // The loft's west port opens into the Lexicon Dome; one more west reaches
+    // the Network Hub on the canonical route.
+    { raw: 'west', entry: ['The Lexicon Dome', 'The mind map has no centre and no bottom', 'west, east'] },
     { raw: 'west', entry: ['The Network Hub', 'The hub copies every packet to every port', 'west, east, north, south'] },
   ];
   for (const step of steps) await runStep(page, step);

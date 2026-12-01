@@ -48,6 +48,7 @@ it('MD-UI-08: conversation and hint text use block Markdown without extra entrie
         actorId: 'npc-stub',
         actorName: 'AI',
         prompt,
+        options: [],
       },
     }),
   );

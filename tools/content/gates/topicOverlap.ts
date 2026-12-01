@@ -227,41 +227,12 @@ function isExclusive(left: DataRecord, right: DataRecord): boolean {
   return areLiteralsExclusive(first, second);
 }
 
-function normaliseKeyword(keyword: string): string {
-  return keyword.trim().toLowerCase();
-}
-
-function keywordsOf(topic: TopicInfo): readonly string[] {
-  return stringList(topic.match['keywords'])
-    .map((keyword) => normaliseKeyword(keyword))
-    .filter((keyword) => keyword.length > 0);
-}
-
 function itemIdsOf(topic: TopicInfo): readonly string[] {
   return stringList(topic.match['itemIds']);
 }
 
-// Mirrors TopicSelection.hasKeyword: one keyword equals the other or is a
-// whitespace-separated word of the other (npcs.md §3, §7).
-function areKeywordsOverlapping(
-  left: readonly string[],
-  right: readonly string[],
-): boolean {
-  return left.some((first) =>
-    right.some(
-      (second) =>
-        first === second ||
-        second.split(' ').includes(first) ||
-        first.split(' ').includes(second),
-    ),
-  );
-}
-
 function isFreeTextClass(topic: TopicInfo): boolean {
-  return (
-    ASK_TELL_KINDS.has(topic.kind) ||
-    (topic.kind === 'command' && keywordsOf(topic).length > 0)
-  );
+  return ASK_TELL_KINDS.has(topic.kind);
 }
 
 function isGiveShowClass(topic: TopicInfo): boolean {
@@ -269,32 +240,21 @@ function isGiveShowClass(topic: TopicInfo): boolean {
 }
 
 function isCandidate(topic: TopicInfo): boolean {
-  if (ASK_TELL_KINDS.has(topic.kind)) {
-    // A catch-all ask/tell topic is the fallback, not a competing target.
-    return stringList(topic.match['objectIds']).length > 0;
-  }
-  if (topic.kind === 'command') return keywordsOf(topic).length > 0;
-  return GIVE_SHOW_KINDS.has(topic.kind) && itemIdsOf(topic).length > 0;
+  // A catch-all ask/tell topic is the fallback, not a competing target.
+  return ASK_TELL_KINDS.has(topic.kind)
+    ? stringList(topic.match['objectIds']).length > 0
+    : GIVE_SHOW_KINDS.has(topic.kind) && itemIdsOf(topic).length > 0;
 }
 
 function isTopicOverlap(left: TopicInfo, right: TopicInfo): boolean {
   const areBothFreeText = isFreeTextClass(left) && isFreeTextClass(right);
-  // Free text does not distinguish ask from tell, and a command keyword is a
-  // phrase that any non-default ask/tell topic also accepts.
-  const isFreeTextOverlap =
-    left.kind !== 'command' ||
-    right.kind !== 'command' ||
-    areKeywordsOverlapping(keywordsOf(left), keywordsOf(right));
   // Cross-class pairs are out of scope: objectIds name spec topics, itemIds
   // name items.
   const areBothGiveShow = isGiveShowClass(left) && isGiveShowClass(right);
   const isGiveShowOverlap =
     left.kind === right.kind &&
     itemIdsOf(left).some((itemId) => itemIdsOf(right).includes(itemId));
-  return (
-    (areBothFreeText && isFreeTextOverlap) ||
-    (areBothGiveShow && isGiveShowOverlap)
-  );
+  return areBothFreeText || (areBothGiveShow && isGiveShowOverlap);
 }
 
 function topicInfos(cards: ParsedCardSet): readonly TopicInfo[] {

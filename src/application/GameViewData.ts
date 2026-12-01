@@ -45,6 +45,10 @@ export interface ConversationView {
   readonly actorId: string;
   readonly actorName: string;
   readonly prompt?: string; // omitted when there is no suggestion
+  readonly options: readonly {
+    readonly index: number;
+    readonly label: string;
+  }[];
 }
 
 export interface HintView {
