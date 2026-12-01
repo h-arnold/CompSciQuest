@@ -42,7 +42,8 @@ quizzes:
           The audit stays open. Nothing moves. No life is spent. There is no limit
           on attempts, and the explanations stay under every answer. `hint` will
           point at the next step without giving you the option. Read the answer you
-          missed. Ask AI about the orientation again to begin.
+          missed. Talk to the AI and choose the orientation line from its numbered
+          menu to begin again.
     hintSequenceId: hint-assistance-orientation
 
 questions:

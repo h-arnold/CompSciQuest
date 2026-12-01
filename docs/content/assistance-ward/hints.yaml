@@ -18,10 +18,10 @@ hintSequences:
           the dial in the Records Office. If the audit has not been passed, the
           Records Office has three jobs in order: Priya's choice and reason, the
           four question audit, then the calibration. If Priya's column is marked
-          and her reason is written, the open job is the audit, so
-          `ask AI about the orientation` to begin. If it is not, `talk-to Priya`,
-          then `ask Priya about the audit card`. That card prints a claim and its
-          evidence for the reason.
+          and her reason is written, the open job is the audit, so select the
+          orientation topic from the AI's menu to begin. If it is not,
+          `talk-to Priya`, then select the audit card topic from her menu. That
+          card prints a claim and its evidence for the reason.
         unlock:
           {
             kind: counter-at-least,
@@ -50,9 +50,9 @@ hintSequences:
           step after them. The recovery board lists all five, the dial carries
           the same five labels, and all five sockets are lit once those records
           are complete. If a socket is still dark, that record is the one to
-          finish. When every socket is lit in the Records Office, use
-          `ask AI about the calibration` before you turn the dial and it will
-          name the last step. The dial is the last thing between you and the
+          finish. When every socket is lit in the Records Office, select the
+          calibration topic from the AI's menu before you turn the dial and it
+          will name the last step. The dial is the last thing between you and the
           teaching ports.
         unlock:
           {
@@ -70,8 +70,8 @@ hintSequences:
           job is east to the Demonstration Ward. If it is not, the observation
           card is clipped flat on the counter and Nia asks the AI to describe it
           first. Examine the card yourself with `examine observation card`, then
-          `ask Nia about the observation card`. Looking is your job, and the AI
-          will not do it for her.
+          `talk-to Nia` and select the observation card topic from her menu.
+          Looking is your job, and the AI will not do it for her.
         unlock:
           {
             kind: counter-at-least,
@@ -95,8 +95,9 @@ hintSequences:
           the open job is east through the doorway to the Demonstration Ward.
           The tally token is optional carrying practice, not part of the record.
           If her record is not written, use `examine observation card`, then
-          `ask Nia about the observation card`, and she writes the record when
-          you ask. Looking is your job, and the AI will not do it for her.
+          `talk-to Nia` and select the observation card topic from her menu, and
+          she writes the record when you ask. Looking is your job, and the AI
+          will not do it for her.
         unlock:
           {
             kind: counter-at-least,
@@ -135,9 +136,11 @@ hintSequences:
           }
       - level: 3
         text: >-
-          The reading step and the turning step are both finished by asking
-          Mateo or Kofi at the source. Examine the instruction card, then ask
-          Mateo about it. Examine the practice crank, then ask Kofi about it.
+          The reading step and the turning step are both finished by talking to
+          Mateo or Kofi at the source. Examine the instruction card, then talk to
+          Mateo and select the instruction card topic from his menu. Examine the
+          practice crank, then talk to Kofi and select the practice crank topic
+          from his menu.
           Take the practice key from its thread, then work the cabinet in the
           order the card prints: turn the lock with the key, open the door, put
           the practice block inside, then close the door. The block is the

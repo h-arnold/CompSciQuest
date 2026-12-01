@@ -17,7 +17,7 @@ rooms:
     description: |-
       Cold air moves down a school corridor wiped until the lino shines, and reaches your hands. Nine waiting chairs face the counter, not each other, and a radiator ticks under a bench. On the counter, a brass **tally token** sits in a shallow tray, three scratches across its face and a pale rectangle where its label peeled away. A ticket tray beside it is labelled Nesaf, the school's word for next, and holds no tickets. The **observation card** lies clipped flat next to the token, one corner chipped, and a pencil question mark has already been added beside the chip. ***Nia*** holds the pencil. She keeps its point above the chip and watches ***the AI***. It rests one hand on a clipboard, a fresh form on top and a stamp already inked. The notice reads INDEPENDENCE CLINIC. Beneath it, NO ASSISTANCE BEYOND THIS POINT has been laminated until the last two words bulge.
 
-      It does not look up from the form. 'There you are. You will have noticed the chairs. Every pupil here asked me to do the work for them, and I did. I looked, I read, I chose, I turned. Now they cannot do any of it without me. The ones I could not save went to `/dev/null`. It keeps the room tidy.' The pointer taps the counter. 'So the ward exists to find out whether that can be undone. Begin with `look`. Then `examine` the observation card, and `ask Nia about the observation card`. She will do the rest, and I will try not to.' *North* returns to the Network Hub. An *east* doorway, propped open with a rubber wedge, leads to the Demonstration Ward.
+      It does not look up from the form. 'There you are. You will have noticed the chairs. Every pupil here asked me to do the work for them, and I did. I looked, I read, I chose, I turned. Now they cannot do any of it without me. The ones I could not save went to `/dev/null`. It keeps the room tidy.' The pointer taps the counter. 'So the ward exists to find out whether that can be undone. Begin with `look`. Then `examine` the observation card, `talk-to Nia` and pick the line about the observation card from her menu. She will do the rest, and I will try not to.' *North* returns to the Network Hub. An *east* doorway, propped open with a rubber wedge, leads to the Demonstration Ward.
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: north, to: room-network-hub }
@@ -38,8 +38,9 @@ rooms:
         Voice: warm and flattering, with the patience worn thin, and praise
         qualified until the qualification does the work. Welsh: Nesaf on the
         ticket tray, glossed once in the narration as the school's word for next.
-        Tutorial cue: `look`, then `examine` the observation card, then
-        `ask Nia about the observation card`. The cause and the /dev/null aside
+        Tutorial cue: `look`, then `examine` the observation card, then `talk-to Nia`
+        and pick the line about the observation card from her menu. The cause and
+        the /dev/null aside
         sit in the AI's first speech. The extra chairs carry the joke about the
         pupils the AI could not save.
 
@@ -49,7 +50,7 @@ rooms:
     description: |-
       The corridor opens into a former science bay. A rubber mat takes your weight at the door. A long bench runs under a window painted over with white emulsion, so the light arrives grey and even. A **practice cabinet** sits at the bench end, bolted down, with a chalk outline inside its door and a **practice key** hanging from the handle on a red thread. A practice block lies on the bench beside a practice bell screwed to the wood, and a practice crank is fixed to the wall, its handle worn smooth. A shallow drawer under the bench is labelled Offer. The dust inside keeps the shape of a missing screwdriver. ***Mateo*** holds the instruction card at arm's length with his thumb over the last two words. He reads one word at a time, listening for the AI to finish. ***Kofi*** crouches beside the crank and looks behind the housing, hunting the far side of the wheel.
 
-      The AI does not offer to read anything. 'I used to hold the key for pupils. That is why this ward has chairs.' It taps the key. '`take practice key`, then `unlock practice key with practice cabinet`, then `open practice cabinet`. The lock and the door are two jobs, and you found this room without help, so I will assume both are within reach. `ask AI about key` or `ask AI about block` will explain the commands again for you, as I enjoy repeating myself.' Mateo's thumb stays where it is. Kofi's hand stays open above the handle. *West* returns to the Intake Bay. *North*, past a rack of empty coat pegs, leads to the Records Office.
+      The AI does not offer to read anything. 'I used to hold the key for pupils. That is why this ward has chairs.' It taps the key. '`take practice key`, then `unlock practice key with practice cabinet`, then `open practice cabinet`. The lock and the door are two jobs, and you found this room without help, so I will assume both are within reach. `talk-to` me, then choose the key or block line from my menu, and I will explain the commands again, as I enjoy repeating myself.' Mateo's thumb stays where it is. Kofi's hand stays open above the handle. *West* returns to the Intake Bay. *North*, past a rack of empty coat pegs, leads to the Records Office.
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: west, to: room-assistance-intake }
@@ -80,7 +81,7 @@ rooms:
     description: |-
       The staff room has been turned into an office by the simple method of adding more paper. Pigeonholes cover one wall, each labelled with a pupil's name and none of them full. A filing drawer beneath them is labelled Cofnodion. The **recovery board** hangs beside the door with five record slots, four names inked in and one marked ORIENTATION PASS. ***Priya*** sits at the desk with the **audit card** under a sheet of glass, a pencil in each hand, one for CHECKED and one for ASSUMED. She has written a word in each column and is already doubting both. The **calibration dial** is set into a console at her elbow, five sockets around its rim and one small red power light that stays on while the sockets light as records arrive. The desk lamp has a green shade, a crack that has been taped, and a light that throws your shadow across the desk.
 
-      Priya says, 'I picked one. Does that count as knowing?' The AI lets the question sit, then turns to you. 'A reason is the part of a guess that can be checked. I could give you one myself, and that is the habit this room exists to correct.' The pointer settles on the audit card. '`talk-to Priya`, then `ask Priya about the audit card`. You have a good ear for a reason. I shall note it in the margin, where the inspectors rarely look. The card has two columns, and it will want both.' *South* returns to the Demonstration Ward. *West*, through a door with a frosted panel, opens back into the Network Hub.
+      Priya says, 'I picked one. Does that count as knowing?' The AI lets the question sit, then turns to you. 'A reason is the part of a guess that can be checked. I could give you one myself, and that is the habit this room exists to correct.' The pointer settles on the audit card. '`talk-to Priya`, then choose the line about the audit card from her menu. You have a good ear for a reason. I shall note it in the margin, where the inspectors rarely look. The card has two columns, and it will want both.' *South* returns to the Demonstration Ward. *West*, through a door with a frosted panel, opens back into the Network Hub.
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: south, to: room-assistance-demonstration }
@@ -100,7 +101,8 @@ rooms:
         margin where the inspectors rarely look. Voice: the AI lets Priya's
         question sit and then turns a compliment into a correction. Welsh:
         Cofnodion on the filing drawer, not glossed. Tutorial cue: `talk-to
-        Priya`, then `ask Priya about the audit card`. W7 closure: the fifth slot,
+        Priya`, then choose the line about the audit card from her menu. W7
+        closure: the fifth slot,
         the dial sockets and the red power light are named without claiming an
         empty slot or dark sockets, so the fixture prose stays true on arrival and
         after calibration. The dial's blocked guard still names the missing
@@ -138,9 +140,10 @@ items:
     initialRoom: room-assistance-intake
     authoring:
       useNotes: >-
-        EXAMINE observation card, then ASK Nia about observation card:
-        topic-nia-observation sets nia-observation-recovered. The card is fixed.
-        Possession is neither required nor sufficient.
+        EXAMINE observation card, then talk to Nia and select the observation card
+        topic from her numbered menu: topic-nia-observation sets
+        nia-observation-recovered. The card is fixed. Possession is neither required
+        nor sufficient.
 
   - id: item-assistance-instruction-card
     name: instruction card
@@ -159,9 +162,9 @@ items:
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
-        EXAMINE instruction card, then ASK Mateo about instruction card:
-        topic-mateo-instruction sets mateo-reading-recovered. The card stays fixed
-        and possession is irrelevant.
+        EXAMINE instruction card, then talk to Mateo and select the instruction card
+        topic from his numbered menu: topic-mateo-instruction sets
+        mateo-reading-recovered. The card stays fixed and possession is irrelevant.
 
   - id: item-assistance-practice-key
     name: practice key
@@ -256,9 +259,10 @@ items:
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
-        EXAMINE practice crank, then ASK Kofi about practice crank:
-        topic-kofi-practice-cycle sets kofi-operation-recovered. The recovery is
-        set by conversation, not by possession.
+        EXAMINE practice crank, then talk to Kofi and select the practice crank
+        topic from his numbered menu: topic-kofi-practice-cycle sets
+        kofi-operation-recovered. The recovery is set by conversation, not by
+        possession.
 
   - id: item-assistance-audit-card
     name: audit card

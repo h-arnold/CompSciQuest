@@ -1,10 +1,17 @@
-// Generic regression pins for success signalling (matrix E-02). These use a
+// Regression pins for success signalling (matrix E-02). The generic pins use a
 // purpose-built fixture topic that authors `complete-topic`; the Priya card
-// pins are a separate step 8 block and deliberately absent here. No Category B
-// fixture is used and no assertion depends on authored prose.
+// pins at the foot of the file use the real authored topics and node from the
+// generated assistance ward bundle. No Category B fixture is used.
 import { expect, it } from 'vitest';
-import { menuLabel } from '../../src/application/Game';
+import { menuLabel, type Game } from '../../src/application/Game';
+import { conversationTopics } from '../../src/content/authored/conversation-topics';
+import { nodes } from '../../src/content/authored/nodes';
+import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { GameEvent } from '../../src/core/events/GameEvent';
+import type { GameState } from '../../src/core/GameState';
+import type { ConversationNode } from '../../src/core/npcs/ConversationNode';
+import type { ConversationTopic } from '../../src/core/npcs/ConversationTopic';
+import { activeTopicsFor } from '../../src/core/npcs/TopicMenu';
 import {
   AFTER_PROMPT,
   AFTER_REPLY,
@@ -14,13 +21,14 @@ import {
   DEFAULT_TOPIC_ID,
   FIRST_ACTOR_ID,
   FIRST_ALIAS,
+  seedConversation,
   sessionBundle,
   sessionGame,
   sessionState,
   spokenOf,
 } from '../fixtures/conversationSession';
 import { COMPLETE_FLAG } from '../fixtures/conversationSession';
-import { topic } from '../fixtures/npcs';
+import { npcDto, topic } from '../fixtures/npcs';
 
 const FINAL_REPLY = 'You have lit the fixture record.';
 
@@ -125,4 +133,137 @@ it('E-02: the next menu offers the flag gated after topic with a prompt label', 
   const labels =
     game.getViewData().conversation?.options.map((entry) => entry.label) ?? [];
   expect(labels).toContain(menuLabel(AFTER_PROMPT));
+});
+
+// Priya card pins. Every id, prompt and reply below is read from the generated
+// assistance ward bundle, so the tests exercise the real authored wiring.
+const PRIYA_ID = 'npc-priya';
+const CHOICE_NODE_ID = 'node-priya-choice';
+const CHOICE_FLAG = 'priya-choice-taken';
+const REASON_FLAG = 'priya-reasoning-recovered';
+const REASON_TOPIC_ID = 'topic-priya-choice-reason';
+const CONFIRM_TOPIC_ID = 'topic-priya-recovered-default';
+const TUTORIAL_MECHANICS = 'tutorial-mechanics';
+const CONFIRM_LABEL = 'What did you write down, Priya?';
+
+function authoredTopic(id: string): ConversationTopic {
+  const found = conversationTopics.find((entry) => entry.id === id);
+  if (found === undefined) throw new Error(`missing authored topic ${id}`);
+  return found;
+}
+
+function authoredNode(id: string): ConversationNode {
+  const found = nodes.find((entry) => entry.id === id);
+  if (found === undefined) throw new Error(`missing authored node ${id}`);
+  return found;
+}
+
+function authoredReply(id: string): string {
+  const found = authoredTopic(id).responses[0];
+  if (found === undefined) throw new Error(`missing authored reply for ${id}`);
+  return found;
+}
+
+function priyaBundle(): ContentBundle {
+  return sessionBundle({
+    actorIds: [PRIYA_ID],
+    topics: [authoredTopic(REASON_TOPIC_ID), authoredTopic(CONFIRM_TOPIC_ID)],
+    nodes: [authoredNode(CHOICE_NODE_ID)],
+  });
+}
+
+// The player is mid node: the choice is taken, the reason is not yet written.
+function priyaSetup(): { game: Game; state: GameState; bundle: ContentBundle } {
+  const bundle = priyaBundle();
+  const state = sessionState({
+    actorIds: [PRIYA_ID],
+    flags: { [CHOICE_FLAG]: true },
+    dtoOverrides: {
+      player: {
+        position: {
+          worldId: 'world-wjec-gcse-computer-science-2025-spec',
+          areaId: 'area-assistance-ward',
+          roomId: 'room-assistance-records',
+        },
+        inventory: [],
+        lives: 3,
+      },
+      npcs: { [PRIYA_ID]: npcDto({ activeNodeId: CHOICE_NODE_ID }) },
+    },
+  });
+  seedConversation(state, PRIYA_ID);
+  const { game, state: live } = sessionGame({ bundle, state });
+  return { game, state: live, bundle };
+}
+
+function selectTopicId(
+  game: Game,
+  state: GameState,
+  bundle: ContentBundle,
+  topicId: string,
+): readonly GameEvent[] {
+  const index =
+    activeTopicsFor(bundle, state, PRIYA_ID).findIndex(
+      (entry) => entry.id === topicId,
+    ) + 1;
+  return game.submit(String(index));
+}
+
+function completingPriyaTurn(): readonly GameEvent[] {
+  const { game, state, bundle } = priyaSetup();
+  return selectTopicId(game, state, bundle, REASON_TOPIC_ID);
+}
+
+it('E-02: the authored Priya reason topic emits topic-completed for tutorial-mechanics alongside its flag', () => {
+  const events = completingPriyaTurn();
+
+  expect(events).toContainEqual({
+    type: 'topic-completed',
+    topicId: TUTORIAL_MECHANICS,
+  });
+  expect(events).toContainEqual({
+    type: 'flag-changed',
+    flag: REASON_FLAG,
+    value: true,
+  });
+});
+
+it('E-02: the authored Priya final reply is spoken before its flag lands in the same turn', () => {
+  const events = completingPriyaTurn();
+
+  expect(spokenOf(events)).toContain(authoredReply(REASON_TOPIC_ID));
+  expect(events).toContainEqual({
+    type: 'flag-changed',
+    flag: REASON_FLAG,
+    value: true,
+  });
+  expect(indexOfType(events, 'npc-spoke')).toBeLessThan(
+    indexOfType(events, 'flag-changed'),
+  );
+});
+
+it('E-02: the next Priya menu offers the flag gated confirmation topic with its authored label while the session stays open', () => {
+  const { game, state, bundle } = priyaSetup();
+
+  selectTopicId(game, state, bundle, REASON_TOPIC_ID);
+
+  expect(
+    activeTopicsFor(bundle, state, PRIYA_ID).map((entry) => entry.id),
+  ).toContain(CONFIRM_TOPIC_ID);
+  const labels =
+    game.getViewData().conversation?.options.map((entry) => entry.label) ?? [];
+  expect(labels).toContain(CONFIRM_LABEL);
+  expect(game.getViewData().conversation?.actorId).toBe(PRIYA_ID);
+});
+
+it('E-02: the authored Priya confirmation states the REASON record, the help and the ward moving on', () => {
+  const { game, state, bundle } = priyaSetup();
+
+  selectTopicId(game, state, bundle, REASON_TOPIC_ID);
+  const events = selectTopicId(game, state, bundle, CONFIRM_TOPIC_ID);
+
+  const spoken = spokenOf(events).join(' ');
+  expect(spoken).toContain('The REASON record is lit');
+  expect(spoken).toContain('You helped me say why I chose that column');
+  expect(spoken).toContain('The ward can move on');
 });

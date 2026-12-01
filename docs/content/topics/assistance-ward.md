@@ -525,8 +525,9 @@ diagnosis and none is a claim about what they are capable of.
   separate hint command, its nudge only behaviour, its zero score cost and its
   cooldown, without giving an answer. `topic-ai-ward-failure` explains the zero
   life, unmoved, unlimited retry terms. `topic-ai-ward-save` teaches save, load,
-  download, import and restart, promises no undo and no slot, and keeps ward
-  progress off destructive actions. `topic-ai-ward-quiz` states the three of four
+  download, import and restart, the five manual and five auto slots and the live
+  autosave that replaces the last snapshot after each turn, promises no undo, and
+  keeps ward progress off destructive actions. `topic-ai-ward-quiz` states the three of four
   audit, zero score, zero life, unlimited retries and answer forms, then starts
   `quiz-assistance-orientation` only when all four recoveries are recorded.
   `topic-ai-ward-calibration` gives `use calibration dial` in its first reply,
@@ -617,7 +618,7 @@ warranted (N6, N8; narrative-principles §2).
   `**CLIVE**` marked in bold as a handleable thing, so the room description does
   not name CLIVE before that.
 - **Collection:** first acquisition counts permanently; the side panel reads
-  `Ducks collected: 0 / 1` from the first session. No score, gate, flag, hint,
+  `Ducks collected: 0 / 3` from the first session. No score, gate, flag, hint,
   quiz or route depends on it.
 - **Prose:** one or two sentences; the name is inked on the underside and nobody
   has explained it. The reveal line is generated with `**CLIVE**` in bold, so
@@ -928,7 +929,7 @@ explains it. The pupil's recovery is the practice, not the puzzle.
 | ----------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | look, examine, take, drop, inventory, movement, score, help | `topic-ai-ward-intake`        | `look`, `examine <thing>`, `take <thing>`, `drop <thing>`, `inventory`, `<direction>` or `go <direction>`, `score`, `help`                                 | `examine observation card`, then `take tally token`, then `inventory`                               |
 | unlock, open, close, put, use, show, give                   | `topic-ai-ward-demonstration` | `unlock <key> with <lock>`, `open <thing>`, `close <thing>`, `put <thing> in <container>`, `use <thing>`, `show <person> <thing>`, `give <person> <thing>` | `take practice key`, then `unlock practice key with practice cabinet`, then `open practice cabinet` |
-| talk-to, ask, tell, bye                                     | `topic-ai-ward-conversation`  | `talk-to <person>`, `ask <person> about <thing>`, `tell <person> about <thing>`, `bye`                                                                     | `talk-to Priya`, then `ask Priya about the audit card`                                              |
+| talk-to, numbered menu picks, bye                           | `topic-ai-ward-conversation`  | `talk-to <person>`, the number beside a menu line, `bye`                                                                                                   | `talk-to Priya`, then choose the audit card line from her menu                                      |
 | answer                                                      | `topic-ai-ward-answers`       | `answer <number>`, a bare `<number>`, or the exact option text                                                                                             | `answer 2`                                                                                          |
 | hint                                                        | `topic-ai-ward-hints`         | `hint`                                                                                                                                                     | `hint`                                                                                              |
 | lives and failure                                           | `topic-ai-ward-failure`       | no typed command, the AI explains the three lives and the restart                                                                                          | `restart`                                                                                           |
@@ -967,33 +968,34 @@ carries `actorId`; locality is expressed through `in-room`/`in-area` in
 
 ### 7.1 AI topics in `assistance-ward/npcs.yaml`
 
-| Topic                         | Match and scope                                                                                                                           | Role                                                                                                       |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `topic-ai-ward-default`       | `askTell`, empty objects; `in-area` ward                                                                                                  | Ward greeting and catch-all in the weary guide voice.                                                      |
-| `topic-ai-ward-intake`        | `special`; Intake                                                                                                                         | `look`, `examine`, carrying, movement, `score`, `help`.                                                    |
-| `topic-ai-ward-demonstration` | `special`; Demonstration                                                                                                                  | `use`, `put`, `open`, `close`, `unlock`, `show`, `give`.                                                   |
-| `topic-ai-ward-records`       | `special`; Records; `records`, `record`, `paperwork`                                                                                      | Weary framing of the office, recovery board and audit card.                                                |
-| `topic-ai-ward-conversation`  | `special`; Records; `talk`, `talk-to`, `ask`, `tell`, `bye`                                                                               | Conversation verbs: talk-to opens a conversation, ask/tell address a subject, bye ends it.                 |
-| `topic-ai-ward-answers`       | `special`; Records; `answer`, `quiz answers`, `option`                                                                                    | Answer forms only — `answer N`, bare `N`, exact option text — without starting the audit.                  |
-| `topic-ai-ward-hints`         | `special`; Records; `hint`, `hints`, `stuck`                                                                                              | The separate `hint` command, nudge-only behaviour, cooldown and zero score cost.                           |
-| `topic-ai-ward-failure`       | `special`; Records; `fail`, `lives`, `retry`                                                                                              | Zero-life failure, no movement and unlimited retries.                                                      |
-| `topic-ai-ward-save`          | `special`; Records; `save`, `load`, `download`, `import`, `restart`                                                                       | Manual browser storage and portable file; no undo or slot choice, with one slot autosaved after each turn. |
-| `topic-ai-ward-quiz`          | `special`; Records; `orientation`, `audit`, `test`, `practice test`, `start quiz`, `begin quiz`; all four recovery flags; not quiz-passed | Explains the 3-of-4, zero-life, unlimited-retry audit and starts `quiz-assistance-orientation`.            |
-| `topic-ai-ward-quiz-gate`     | `special`; Records; the same orientation keyword set; at least one recovery flag missing; not quiz-passed                                 | Refuses an early audit ask in the AI's voice and names the four signed records and their sources.          |
-| `topic-ai-ward-calibration`   | `special`; Records; quiz-passed; not puzzle-solved                                                                                        | Names `use calibration dial` in the first reply, then restates the board as a checklist.                   |
-| `topic-ai-ward-complete`      | `special`; ward; puzzle-solved                                                                                                            | Confirms the teaching-zone ports are open.                                                                 |
+| Topic                         | Match and scope                                                                                  | Role                                                                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `topic-ai-ward-default`       | `askTell`, empty objects; `in-area` ward                                                         | Ward greeting and catch-all in the weary guide voice.                                                                  |
+| `topic-ai-ward-intake`        | `askTell` catch all, empty objects; Intake                                                       | `look`, `examine`, carrying, movement, `score`, `help`.                                                                |
+| `topic-ai-ward-demonstration` | `askTell` catch all, empty objects; Demonstration                                                | `use`, `put`, `open`, `close`, `unlock`, `show`, `give`.                                                               |
+| `topic-ai-ward-records`       | `askTell` catch all, empty objects; Records                                                      | Weary framing of the office, recovery board and audit card.                                                            |
+| `topic-ai-ward-conversation`  | `askTell` catch all, empty objects; Records                                                      | Conversation controls: `talk-to` opens a conversation, a numbered menu selects the line, `bye` ends it.                |
+| `topic-ai-ward-answers`       | `askTell` catch all, empty objects; Records                                                      | Answer forms only, `answer N`, bare `N` or exact option text, without starting the audit.                              |
+| `topic-ai-ward-hints`         | `askTell` catch all, empty objects; Records                                                      | The separate `hint` command, nudge only behaviour, cooldown and zero score cost.                                       |
+| `topic-ai-ward-failure`       | `askTell` catch all, empty objects; Records                                                      | Zero life cost, no movement and unlimited retries.                                                                     |
+| `topic-ai-ward-save`          | `askTell` catch all, empty objects; Records                                                      | Manual browser storage and portable file, no undo, five manual and five auto slots, live autosave after each turn.     |
+| `topic-ai-ward-quiz`          | `askTell` catch all, empty objects; Records; all four recovery flags; not quiz-passed            | Explains the three of four pass mark, zero life cost and unlimited retries, then starts `quiz-assistance-orientation`. |
+| `topic-ai-ward-quiz-gate`     | `askTell` catch all, empty objects; Records; at least one recovery flag missing; not quiz-passed | Refuses an early audit ask in the AI's voice and names the four signed records and their sources.                      |
+| `topic-ai-ward-calibration`   | `askTell` catch all, empty objects; Records; quiz-passed; not puzzle-solved                      | Names `use calibration dial` in the first reply, then restates the board as a checklist.                               |
+| `topic-ai-ward-complete`      | `askTell` catch all, empty objects; ward; puzzle-solved                                          | Confirms the teaching-zone ports are open.                                                                             |
 
 `topic-ai-ward-quiz-gate` is the W7 addition approved by the user on
 2026-11-28. The writer proposed the ID and the editor ratified it under D2 on
-the same date. It reuses the existing orientation keyword
-set. It declares no new keyword, flag, quiz key or exit. Its `isActive` is the
-complement of the quiz topic's four flag gates, so exactly one of the two is
+the same date. Its match is an `askTell` catch all with empty `objectIds`, as is
+the quiz topic's. It declares no new flag, quiz key or exit. Its `isActive` is
+the complement of the quiz topic's four flag gates, so exactly one of the two is
 active in Records before the quiz passes. The gate topic declares no
 `start-quiz` effect. Its menu label is `(Can I start the orientation audit
 early?)` and the quiz topic's is `(How do I start the orientation audit now?)`.
-The two topics are never active together. Each line names the declared
-orientation and audit keywords that reach its own topic, so each state advertises
-reachable wording (T6). It is declared before `topic-ai-ward-quiz`.
+The two topics are never active together. Each line is a numbered menu label in
+the state that reaches its own topic, so each state advertises a reachable line
+(T6). No typed wording selects either topic. It is declared before
+`topic-ai-ward-quiz`.
 
 The existing global `topic-ai-default` must gain a negated ward `in-area`
 condition in `entry-interface/npcs.yaml`. The runtime selector now chooses the
@@ -1009,9 +1011,9 @@ question. `quiz` is deliberately **not** a quiz-start keyword: answer-format
 questions go to `topic-ai-ward-answers`, while `orientation`, `audit`, `test`,
 `practice test`, `start quiz` and `begin quiz` start the audit. Starting a quiz
 is an explicit, idempotent runtime contract so another AI question cannot
-silently replace a live attempt. All six remain actor-bound and Records-scoped;
-because they are `special` topics, they sit outside the T5 free-text overlap
-proof.
+silently replace a live attempt. All six remain actor-bound and Records-scoped.
+They are now `askTell` catch alls, which T5 treats as fallback rather than
+competing targets.
 
 Every non-default ward topic carries a D6 `dialoguePlan` in `authoring`. The
 `intent` is pinned at Stage 4 with the profile, and the other fields are completed
@@ -1030,23 +1032,22 @@ only. It is not repeated, not a topic, and not a mechanic.
 
 ### 7.2 Pupil topics and recovery actions
 
-| Actor | Topics                                                                                                                                     | Recovery contract                                                                                                                                                                                            |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Nia   | `topic-nia-default`, `topic-nia-recovered-default`, `topic-nia-observation`                                                                | The player examines the fixed observation card, then `ask nia about observation card`. Nia identifies its chipped corner herself; the topic sets `nia-observation-recovered` and `actorstate-nia-observant`. |
-| Mateo | `topic-mateo-default`, `topic-mateo-recovered-default`, `topic-mateo-instruction`                                                          | Examine the instruction card, then `ask mateo about instruction card`. The topic sets `mateo-reading-recovered` and `actorstate-mateo-reading`.                                                              |
-| Kofi  | `topic-kofi-default`, `topic-kofi-recovered-default`, `topic-kofi-practice-cycle`                                                          | Examine the practice crank, then `ask kofi about practice crank`. The topic sets `kofi-operation-recovered` and `actorstate-kofi-cycling`.                                                                   |
-| Priya | `topic-priya-default`, `topic-priya-recovered-default`, `topic-priya-choice-start`, `topic-priya-choice-made`, `topic-priya-choice-reason` | `choice-start` enters `node-priya-choice`; `choice-made` sets `priya-choice-taken`; `choice-reason` sets `priya-reasoning-recovered`, applies `actorstate-priya-reasoning` and exits the node.               |
+| Actor | Topics                                                                                                                                     | Recovery contract                                                                                                                                                                                                                                       |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nia   | `topic-nia-default`, `topic-nia-recovered-default`, `topic-nia-observation`                                                                | The player examines the fixed observation card, then `talk-to nia` and selects the observation card topic from her numbered menu. Nia identifies its chipped corner herself. The topic sets `nia-observation-recovered` and `actorstate-nia-observant`. |
+| Mateo | `topic-mateo-default`, `topic-mateo-recovered-default`, `topic-mateo-instruction`                                                          | Examine the instruction card, then `talk-to mateo` and select the instruction card topic from his numbered menu. The topic sets `mateo-reading-recovered` and `actorstate-mateo-reading`.                                                               |
+| Kofi  | `topic-kofi-default`, `topic-kofi-recovered-default`, `topic-kofi-practice-cycle`                                                          | Examine the practice crank, then `talk-to kofi` and select the practice crank topic from his numbered menu. The topic sets `kofi-operation-recovered` and `actorstate-kofi-cycling`.                                                                    |
+| Priya | `topic-priya-default`, `topic-priya-recovered-default`, `topic-priya-choice-start`, `topic-priya-choice-made`, `topic-priya-choice-reason` | `choice-start` enters `node-priya-choice`; `choice-made` sets `priya-choice-taken`; `choice-reason` sets `priya-reasoning-recovered`, applies `actorstate-priya-reasoning` and exits the node.                                                          |
 
 `node-priya-choice` is sticky because the recovery deliberately needs a
 choose-then-justify exchange. `topic-priya-default` is its non-producing default,
 available before and after `priya-choice-taken` while recovery is incomplete; it
 repeats the choice prompt before the choice and asks for a reason afterwards,
-without granting progress. There is no timeout. `ask priya checked` or
-`ask priya assumed` selects the choice; a subsequent natural
-`tell priya <what was checked and what it showed>` reaches the explicit
-`topic-priya-choice-reason` producer. `talk-to priya` or a repeated retired choice
+without granting progress. There is no timeout. The card line in Priya's menu
+records the choice of CHECKED or ASSUMED. The reason line in the same menu then
+reaches the explicit `topic-priya-choice-reason` producer. `talk-to priya` or a repeated retired choice
 reaches the non-producing default and grants no recovery. Leaving or `bye` ends
-the node safely; asking about the audit card outside it resumes the unfinished
+the node safely. Selecting the audit card topic outside it resumes the unfinished
 exchange (T3, T5).
 
 The `examine` step for Nia, Mateo and Kofi is taught and recorded in the V4 trace,
@@ -1064,11 +1065,11 @@ route without saying that the pupil is waiting for it before the topic will
 work.
 
 Pre/post catch-alls are complementary on each recovery flag. Nia, Mateo and Kofi
-have no non-default free-text `ask`/`tell` topic. Priya's only such topic is the
-explicit post-choice `tell` reason producer, mutually exclusive with the
-choice-start topic on choice state and node membership, so T5 remains
-straightforward. Prompts name the actor and registered fixture explicitly; bare
-`ask about …` is not relied on in shared rooms.
+have no additional menu topic beyond their recovery topic. Priya's extra menu
+topic is the explicit reason producer, mutually exclusive with
+`topic-priya-choice-start` on choice state and node membership, so T5 remains
+straightforward. Prompts name the actor and registered fixture explicitly. No
+shared room relies on a typed subject phrase to select a topic.
 
 ## 8. Flags and dependency contract
 
@@ -1159,7 +1160,7 @@ Congratulations! You have successfully completed all the tasks, demonstrating th
 **`onFail` message.**
 
 ```text
-The audit stays open. Nothing moves. No life is spent. There is no limit on attempts, and the explanations stay under every answer. hint will point at the next step without giving you the option. Read the answer you missed. Ask AI about the orientation again to begin.
+The audit stays open. Nothing moves. No life is spent. There is no limit on attempts, and the explanations stay under every answer. hint will point at the next step without giving you the option. Read the answer you missed. Talk to the AI, then choose the orientation line from its numbered menu to begin again.
 ```
 
 **`topic-ai-ward-quiz` handoff.**
@@ -1170,13 +1171,12 @@ Four recovery records are complete. The ward has not seen a full set in some tim
 
 The Gate 1 NPC brief must format the command forms as inline code in the card.
 The audit starts as soon as the topic is selected, so the handoff does not tell
-the player to ask again for the first question. The quiz topic's own menu line
-is the pupil's question "How do I start the orientation audit now?". It names the
-orientation and audit keywords that select this topic. The gate topic's
+the player to select the topic again for the first question. The quiz topic's own
+menu line is the pupil's question "How do I start the orientation audit now?".
+Selecting that line after `talk-to` starts the audit. The gate topic's
 complementary line "Can I start the orientation audit early?" is truthful in the
-other flag state, where that topic is the active one (T6). The audit and practice
-test keywords still work with their original `for` wording, but they are no
-longer advertised because the `about` forms resolve to items.
+other flag state, where that topic is the active one (T6). Each line is a label
+in the numbered menu. Typed words never select a topic.
 
 **`topic-ai-ward-answers` guide.**
 
