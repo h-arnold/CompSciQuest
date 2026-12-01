@@ -15,6 +15,8 @@ import type { TurnContext } from '../TurnContext';
 import type { ConversationNode } from './ConversationNode';
 import type { ConversationTopic } from './ConversationTopic';
 import type { NpcDependencies } from './NpcDependencies';
+import type { ResolvedTopic } from './ResolvedTopic';
+import { activeTopicsFor } from './TopicMenu';
 import { activeNode } from './ActiveNode';
 import {
   findDefaultTopic,
@@ -298,63 +300,46 @@ function fallBackAfterOnce(
     : { topic: fallback, fromNode: false, isDefault: true };
 }
 
-export function handleConversationTopic(
+// The panel enumerates active topics through TopicMenu. A bare index picks
+// the same item. An index outside that list is refused with one friendly
+// message and no state change.
+function selectionFromIndex(
   context: TurnContext,
   actorId: string,
   dependencies: NpcDependencies,
-  resolver: TopicResolver,
+  index: number,
   events: GameEvent[],
-): void {
-  const phrase = phraseOf(context.command);
-  if (phrase === undefined) return;
-  const npc = mutableNpc(context.state, actorId);
-  if (npc === undefined) return;
-  const node = activeNode(context.bundle, context.state, actorId);
-  const resolved = resolver.resolve(phrase, context.state, node, actorId);
-  const selected = fallBackAfterOnce(
-    context,
-    dependencies,
-    actorId,
-    node,
-    selectTopic(
-      context,
-      dependencies.evaluator,
-      actorId,
-      node,
-      resolved,
-      phrase.trim().toLowerCase(),
-    ),
-  );
-  if (selected === undefined) {
-    // No concrete topic matched. The default catch-all keeps the conversation
-    // open and replies through the idle path, which does not count a topic use
-    // (npcs.md §5, W7-HANDOFF.md §103 fix 2).
-    const fallback = findDefaultTopic(
-      context,
-      dependencies.evaluator,
-      actorId,
-      node,
+): SelectedTopic | undefined {
+  const topics = activeTopicsFor(context.bundle, context.state, actorId);
+  const topic = topics[index - 1];
+  if (topic === undefined) {
+    applyAll(
+      [
+        {
+          kind: 'message',
+          text: `Choose a number from 1 to ${topics.length}.`,
+        },
+      ],
+      dependencies.applier,
+      events,
     );
-    if (fallback !== undefined) {
-      speakIdleTopic(
-        npc,
-        fallback,
-        actorId,
-        dependencies,
-        events,
-        context.state,
-      );
-      return;
-    }
-    if (isActorOutOfRoom(context, dependencies.evaluator, actorId)) {
-      applyAll(
-        [{ kind: 'message', text: 'You cannot see that here.' }],
-        dependencies.applier,
-        events,
-      );
-    }
-    return;
+    return undefined;
   }
+  return { topic, fromNode: false, isDefault: false };
+}
+
+// One owner for the reply and effects of a matched topic, shared by the phrase
+// commands and by a panel index choice. Both paths count the same topic use.
+function respondToTopic(
+  context: TurnContext,
+  actorId: string,
+  dependencies: NpcDependencies,
+  events: GameEvent[],
+  npc: MutableNpcState,
+  node: ConversationNode | undefined,
+  resolved: ResolvedTopic,
+  selected: SelectedTopic,
+): void {
   const { topic } = selected;
   const uses = incrementUses(npc, topic.id);
   const response = responseFor(topic, uses - 1);
@@ -405,6 +390,98 @@ export function handleConversationTopic(
   ) {
     expireNode(context, actorId, dependencies, events);
   }
+}
+
+export function handleConversationTopic(
+  context: TurnContext,
+  actorId: string,
+  dependencies: NpcDependencies,
+  resolver: TopicResolver,
+  events: GameEvent[],
+): void {
+  const command = context.command;
+  const npc = mutableNpc(context.state, actorId);
+  if (npc === undefined) return;
+  const node = activeNode(context.bundle, context.state, actorId);
+  if (command.kind === 'select-topic') {
+    const selected = selectionFromIndex(
+      context,
+      actorId,
+      dependencies,
+      command.index,
+      events,
+    );
+    if (selected !== undefined) {
+      respondToTopic(
+        context,
+        actorId,
+        dependencies,
+        events,
+        npc,
+        node,
+        { kind: 'free-text', text: '' },
+        selected,
+      );
+    }
+    return;
+  }
+  const phrase = phraseOf(command);
+  if (phrase === undefined) return;
+  const resolved = resolver.resolve(phrase, context.state, node, actorId);
+  const selected = fallBackAfterOnce(
+    context,
+    dependencies,
+    actorId,
+    node,
+    selectTopic(
+      context,
+      dependencies.evaluator,
+      actorId,
+      node,
+      resolved,
+      phrase.trim().toLowerCase(),
+    ),
+  );
+  if (selected === undefined) {
+    // No concrete topic matched. The default catch-all keeps the conversation
+    // open and replies through the idle path, which does not count a topic use
+    // (npcs.md §5, W7-HANDOFF.md §103 fix 2).
+    const fallback = findDefaultTopic(
+      context,
+      dependencies.evaluator,
+      actorId,
+      node,
+    );
+    if (fallback !== undefined) {
+      speakIdleTopic(
+        npc,
+        fallback,
+        actorId,
+        dependencies,
+        events,
+        context.state,
+      );
+      return;
+    }
+    if (isActorOutOfRoom(context, dependencies.evaluator, actorId)) {
+      applyAll(
+        [{ kind: 'message', text: 'You cannot see that here.' }],
+        dependencies.applier,
+        events,
+      );
+    }
+    return;
+  }
+  respondToTopic(
+    context,
+    actorId,
+    dependencies,
+    events,
+    npc,
+    node,
+    resolved,
+    selected,
+  );
 }
 
 // A one-turn node that falls through to its catch-all ends with the

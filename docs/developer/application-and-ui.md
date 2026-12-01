@@ -398,6 +398,7 @@ export type Command =
   | { readonly kind: 'show'; readonly actorId: string; readonly itemId: string }
   | { readonly kind: 'unseen-actor'; readonly actorId: string }
   | { readonly kind: 'bye' }
+  | { readonly kind: 'select-topic'; readonly index: number }
   // quiz combat
   | { readonly kind: 'answer'; readonly option: number }
   // hints
@@ -489,6 +490,16 @@ the room, otherwise `I don't understand that.`.
 
 A bare `N` during a quiz is accepted in place of `answer N` with the same
 1-based option ([combat.md §4](combat.md#4-commands-and-events)).
+
+A bare integer typed while a conversation is active emits `select-topic` with
+an index starting at one that resolves through the same topic enumeration the
+conversation panel rendered. A quiz-active bare integer keeps `answer`
+precedence, so `answer` wins while a quiz is running. With no conversation
+active, a bare integer stays the friendly `unknown` command.
+
+An out of range or inactive index produces an engine generated refusal
+message rather than a parser error: `Choose a number from 1 to <n>.`, where
+`<n>` is the count of available topics. This resolves matrix gap 4.
 
 ```ts
 // src/core/commands/CommandHandler.ts

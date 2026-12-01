@@ -7,6 +7,7 @@ import type { Command } from '../core/commands/Command';
 import { createNameResolver } from '../core/commands/NameResolver';
 import { parse } from '../core/commands/Parser';
 import type { GameState } from '../core/GameState';
+import { speakingActorIds } from '../core/npcs/ConversationFlow';
 import type { ConversationTopic } from '../core/npcs/ConversationTopic';
 import type { Condition } from '../core/rules/Condition';
 import type { Direction, Position } from '../types/domain';
@@ -427,6 +428,17 @@ export function resolveGameCommand(
   if (tokens.length === 0) {
     const bareAnswer = bareAnswerCommand(parsed.verb, state);
     if (bareAnswer !== undefined) return bareAnswer;
+    // A bare number outside a quiz selects the panel item while someone is
+    // talking (application-and-ui.md §5). The index stays 1-based. The NPC
+    // turn selects the exact enumerated topic rather than re-matching text.
+    const numeric = Number(parsed.verb);
+    if (
+      /^\d+$/u.test(parsed.verb) &&
+      Number.isSafeInteger(numeric) &&
+      speakingActorIds(state).length > 0
+    ) {
+      return { kind: 'select-topic', index: numeric };
+    }
   }
   if (parsed.verb === 'hint') {
     if (tokens.length === 0) return { kind: 'hint' };

@@ -470,6 +470,9 @@ const HANDLERS: { readonly [K in Command['kind']]: CommandHandler } = {
   show: npcHandler,
   'unseen-actor': unseenActorHandler,
   bye: npcHandler,
+  // A panel index choice is delivered by the DialogueSystem turn, like the
+  // other NPC commands. This precondition handler adds nothing.
+  'select-topic': npcHandler,
   // Quiz answers and hint requests are delivered by their domain systems
   // (`QuizSystem.handle` in phase 3 and `HintSystem.react` in phase 4).
   answer: () => [],

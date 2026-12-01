@@ -35,5 +35,6 @@ export type Command =
   | { readonly kind: 'show'; readonly actorId: string; readonly itemId: string }
   | { readonly kind: 'unseen-actor'; readonly actorId: string }
   | { readonly kind: 'bye' }
+  | { readonly kind: 'select-topic'; readonly index: number }
   | { readonly kind: 'answer'; readonly option: number }
   | { readonly kind: 'hint'; readonly targetId?: string };
