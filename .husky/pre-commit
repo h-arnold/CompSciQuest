@@ -1,0 +1,32 @@
+#!/usr/bin/env sh
+set -u
+
+root=$(git rev-parse --show-toplevel) || {
+  printf '%s\n' 'pre-commit: cannot locate the repository root' >&2
+  exit 1
+}
+
+cd "$root" || {
+  printf 'pre-commit: cannot enter %s\n' "$root" >&2
+  exit 1
+}
+
+find . -maxdepth 1 -type f -iname 'PLAYTEST*' -exec sh -c '
+  for file do
+    if git ls-files --error-unmatch -- "$file" >/dev/null 2>&1; then
+      git rm -f --quiet -- "$file" || {
+        printf "pre-commit: failed to remove tracked file %s\n" "$file" >&2
+        exit 1
+      }
+    else
+      rm -f -- "$file" || {
+        printf "pre-commit: failed to remove untracked file %s\n" "$file" >&2
+        exit 1
+      }
+    fi
+    printf "Removed %s\n" "$file"
+  done
+' sh {} + || {
+  printf '%s\n' 'pre-commit: failed to clean PLAYTEST files' >&2
+  exit 1
+}
