@@ -168,7 +168,7 @@ actors:
         recurringPhrase: 'It will never fit.'
 
   - id: npc-predecessor
-    aliases: [predecessor, former pupil, glitch]
+    aliases: [predecessor, former pupil, glitch, the predecessor]
     displayName: the predecessor
     initialStateId: actorstate-ready
     authoring:
