@@ -494,10 +494,11 @@ A bare `N` during a quiz is accepted in place of `answer N` with the same
 A bare integer typed while a conversation is active emits `select-topic` with
 an index starting at one that resolves through the same topic enumeration the
 conversation panel rendered. A quiz-active bare integer keeps `answer`
-precedence, so `answer` wins while a quiz is running. With no conversation
-active, a bare integer stays the friendly `unknown` command. An indexed
-selection applies the same conversation rules as answering the same topic with
-free text, including node exit and the handling of a default topic
+precedence, so `answer` wins while a quiz is running. The conversation menu is
+suppressed in that state (§7.2). With no conversation active, a bare integer
+stays the friendly `unknown` command. An indexed selection applies the same
+conversation rules as answering the same topic with free text, including node
+exit and the handling of a default topic
 ([npcs.md §5](npcs.md#5-conversation-nodes)).
 
 An out of range or inactive index produces an engine generated refusal
@@ -973,7 +974,7 @@ export interface ConversationView {
   readonly options: readonly {
     readonly index: number;
     readonly label: string;
-  }[]; // enumerated topics, supplied by Game.getViewData() while talking
+  }[]; // enumerated topics from activeTopicsFor. Empty while a quiz is active
 }
 
 export interface HintView {
@@ -1026,9 +1027,12 @@ NOT also render `conversation.prompt`. A numbered selection keeps that canonical
 `ConversationView.options` carries the enumerated conversation topics while an
 actor is talking: each entry has an `index` starting at one and a `label`
 derived from the topic's `prompt` via `menuLabel`, not from
-`ConversationView.prompt`. `Game.getViewData()` supplies the list from
-`activeTopicsFor` during a conversation. When no conversation is active the
-whole `conversation` view is undefined, so the list is absent with it.
+`ConversationView.prompt`. With no quiz active, `Game.getViewData()` supplies
+the list from `activeTopicsFor`. While a quiz is active the conversation menu
+is suppressed, so `options` is empty and the `Talking with X.` chrome remains.
+In that state a bare number is an `answer` (§5). When no conversation is
+active the whole `conversation` view is undefined, so the list is absent with
+it.
 
 `ConversationPanel` renders `Talking with X.` followed by the numbered
 `options` list as an `<ol class="conversation-options">` when entries exist,

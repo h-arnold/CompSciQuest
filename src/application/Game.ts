@@ -510,7 +510,7 @@ export function createGame(dependencies: GameDependencies): Game {
               actorName: displayNameOf(actor, actor?.aliases[0] ?? speaking[0]),
               ...(conversationPrompt && { prompt: conversationPrompt }),
               options:
-                activeQuiz === undefined
+                state.quiz.activeQuizId === undefined
                   ? topics.map((topic, index) => ({
                       index: index + 1,
                       label: menuLabel(topic.prompt),
