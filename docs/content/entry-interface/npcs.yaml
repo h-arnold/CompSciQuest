@@ -180,15 +180,16 @@ conversationTopics:
         }
       - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-verdict }
     prompt: >-
-      (You could ask me anything.)
+      (What's the verdict?)
     authoring:
       note: >-
         The verdict is addressed by a `special` keyword, so it can't shadow the
         other topics or the default (T5). The node trigger and all effects are
         unchanged. It's scoped to `room-arrival` alongside the condition that
-        the topic isn't known, so it can't be raised later. Its prompt names
-        only generic wording that reaches the actor's catch all. Mastery of Unit
-        1 is the premise's verdict, not a taught course fact.
+        the topic isn't known, so it can't be raised later. Its prompt is the
+        pupil's own question, naming the verdict keyword that reaches this
+        topic. Mastery of Unit 1 is the premise's verdict, not a taught course
+        fact.
       dialoguePlan:
         playerQuestion: What's the verdict, and why does it apply to me?
         intent: >-
@@ -205,8 +206,8 @@ conversationTopics:
           reachable later or elsewhere. No flag, gate, quiz or taught course
           fact.
         promptPromise: >-
-          generic ask me anything wording that reaches the actor's catch all
-          wherever the verdict fires
+          the pupil asks what the verdict is, naming the verdict keyword that
+          reaches this topic
         repeatBehaviour: >-
           Once. A repeat falls through to the catch all in voice.
 
@@ -221,7 +222,7 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: >-
-      (You could ask me anything.)
+      (What about programming?)
     authoring:
       note: >-
         Flavour only (bible §2). No spec topic covers programming in this area,
@@ -238,8 +239,8 @@ conversationTopics:
           Globally active (`all` of nothing). No room scope, flag, gate, score or
           spec topic.
         promptPromise: >-
-          generic ask me anything wording that reaches the actor's catch all
-          wherever the taunt fires
+          the pupil asks about programming, naming the programming keyword that
+          reaches this topic
         repeatBehaviour: Once. A repeat reaches the catch all.
 
   - id: topic-ai-why-here
@@ -261,7 +262,7 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: >-
-      (You could ask me anything.)
+      (Why am I here?)
     authoring:
       note: >-
         Scoped to `room-arrival` by an `in-room` condition (npcs.md T2). Arrival
@@ -283,8 +284,8 @@ conversationTopics:
           Only in `room-arrival`. Not available in the hub or the ward. No room
           prose, quiz or spec fact depends on it.
         promptPromise: >-
-          generic ask me anything wording that reaches the actor's catch all
-          wherever the arrival topic fires
+          the pupil asks why they are here, naming the why am i here keyword
+          that reaches this topic
         repeatBehaviour: >-
           Once. Later asks fall through to the catch all.
 
@@ -304,7 +305,7 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: >-
-      (You could ask me anything.)
+      (What happens if I fail?)
     authoring:
       note: >-
         Scoped to `room-arrival` by an `in-room` condition (npcs.md T2). Replaces
@@ -327,8 +328,8 @@ conversationTopics:
           Only in `room-arrival`. Not available in the hub or the ward. No
           mechanic list, flag or spec fact.
         promptPromise: >-
-          generic ask me anything wording that reaches the actor's catch all
-          wherever the failure topic fires
+          the pupil asks what happens if they fail, naming the fail keyword
+          that reaches this topic
         repeatBehaviour: Once. Repeats reach the catch all.
 
   - id: topic-ai-recycling-bin
@@ -345,7 +346,7 @@ conversationTopics:
     effects:
       - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-respectable }
     prompt: >-
-      (You could ask ai yes or ask ai no.)
+      (Why is there no recycling bin?)
     authoring:
       note: >-
         The Linux line is the AI's in character opinion, not a course fact. It's
@@ -364,7 +365,9 @@ conversationTopics:
         scopeCheck: >-
           Only in `room-arrival`. Entering the node keeps the question open until
           you answer or leave. Not available in the hub or the ward.
-        promptPromise: ask ai yes / ask ai no
+        promptPromise: >-
+          the pupil asks why there is no recycling bin, naming the recycling bin
+          keyword that reaches this topic
         repeatBehaviour: >-
           Once. Inside the node the default keeps the question open until you put
           your answer to the AI or leave.
@@ -382,7 +385,7 @@ conversationTopics:
     effects:
       - { kind: exit-node, actorId: npc-the-ai }
     prompt: >-
-      (You could ask me anything.)
+      (Yes, I'm respectable.)
     authoring:
       note: >-
         Eager, slightly overdone praise only. No flag, gate, score or topic
@@ -399,8 +402,7 @@ conversationTopics:
           Only inside `node-ai-respectable`. Inactive in any other state, node or
           room. Effect is `exit-node` alone.
         promptPromise: >-
-          generic ask me anything wording that reaches the actor's catch all
-          after the node closes
+          the pupil answers yes, naming the yes keyword that reaches this topic
         repeatBehaviour: >-
           Once. The node has exited, so any further input reaches the catch all.
 
@@ -418,7 +420,7 @@ conversationTopics:
     effects:
       - { kind: change-lives, delta: -3, reason: Not respectable after all }
     prompt: >-
-      (There is nothing further to ask here.)
+      (No, I'm not respectable.)
     authoring:
       note: >-
         Exactly one terminal effect: `change-lives` with delta -3, from three
@@ -427,7 +429,8 @@ conversationTopics:
         flat, warmly polite cartoon absurdity, into `/dev/null`, part of the
         empty void, never seen or heard from again, so the immediate `game-over`
         lands the joke without any label. No `move-player`, flag or effect
-        follows it. The closing prompt promises no further question.
+        follows it. Its prompt is the pupil's own short answer, so it does not
+        flag the loss in advance.
       dialoguePlan:
         playerQuestion: No, I'm not respectable. (asked as `ask ai no`)
         intent: >-
@@ -444,8 +447,7 @@ conversationTopics:
           Only inside `node-ai-respectable`. Inactive in any other state, node or
           room. One effect only, with no flag or move.
         promptPromise: >-
-          closing prompt only. No conversational topic is reachable after the
-          run ends
+          the pupil answers no, naming the no keyword that reaches this topic
         repeatBehaviour: >-
           Once. The loss is terminal and the existing restart control starts a
           new game.
@@ -463,15 +465,15 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (You could ask ai yes or ask ai no.)
+      (Can I think about it?)
     authoring:
       note: >-
         The catch all inside the node (an `askTell` with empty `objectIds`) and
         the node's `defaultTopicId`. It wins over the global default while the
         node is open (T2, T5). Its lines inside the world ask you to put the word
-        to the AI as a question. The parenthetical prompt names the reachable ask
-        form, because a bare yes or no isn't a command and `answer` belongs to
-        quizzes. No parser syntax appears in speech. No effects, so stalling gains
+        to the AI as a question. Its prompt is a short line the pupil says while
+        they decide, and it stays distinct from the yes and no answers. No parser
+        syntax appears in speech. No effects, so stalling gains
         nothing.
 
   - id: topic-ai-default
@@ -496,6 +498,8 @@ conversationTopics:
         `/dev/null`, and I'd rather you didn't end up there.
     strategy: { kind: rotating }
     effects: []
+    prompt: >-
+      (What should I do next?)
     authoring:
       note: >-
         Free text DefaultAskTellTopic: unmatched input lands here in voice
@@ -505,10 +509,10 @@ conversationTopics:
         authored `topic-ai-ward-default` to resolve there (T2, T5). The landed
         first active default selector contract picks the first active eligible
         catalogue default in declaration order, preserving this default
-        elsewhere without adding a second global default. It carries no prompt:
-        as a catch all in every room outside the ward it can't guarantee a
-        further unconsumed topic, so advertising one would land back here with no
-        new information (T6). The three rotations are distinct and useful: the
+        elsewhere without adding a second global default. Its prompt is a short
+        pupil line that reaches this catch all wherever the actor can be
+        addressed outside the ward (T6). The three rotations are distinct and
+        useful: the
         attention observation, the teacher's direction and the mastery demand,
         getting back to the Network Hub and going south to the Assistance Ward, and
         a reminder of where mistakes go (A6).

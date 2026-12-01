@@ -338,6 +338,16 @@ and its [Voice and temperament](../developer/npcs.md#voice-and-temperament) sect
 Every conversational input resolves in character (T1) and teaching beats stay
 diegetic (N3).
 
+### Menu labels in the pupil's voice
+
+A numbered conversation option is the short line the pupil says to the actor.
+It is written inside parentheses in the authored `prompt`. It follows the same
+plain English, readability and harm floor rules as other player facing text and
+carries no Markdown styling. It is not a place for NPC voice or fourth wall
+commentary. The parenthesised line is the transcript suggestion and the menu
+shows the same words without parentheses. The authoring rule is
+[npcs.md T6](../developer/npcs.md#technical-conversation-rules-t).
+
 ## 8. Harm floor
 
 - No sexual content; no slurs; no gore or realistic cruelty; no real-world

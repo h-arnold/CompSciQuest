@@ -989,9 +989,11 @@ the same date. It reuses the existing orientation keyword
 set. It declares no new keyword, flag, quiz key or exit. Its `isActive` is the
 complement of the quiz topic's four flag gates, so exactly one of the two is
 active in Records before the quiz passes. The gate topic declares no
-`start-quiz` effect. Its prompt uses the same wording as the quiz topic, so the
-forms it advertises reach the active topic in both states (T6). It is declared
-before `topic-ai-ward-quiz`.
+`start-quiz` effect. Its menu label is `(Can I start the orientation audit
+early?)` and the quiz topic's is `(How do I start the orientation audit now?)`.
+The two topics are never active together. Each line names the declared
+orientation and audit keywords that reach its own topic, so each state advertises
+reachable wording (T6). It is declared before `topic-ai-ward-quiz`.
 
 The existing global `topic-ai-default` must gain a negated ward `in-area`
 condition in `entry-interface/npcs.yaml`. The runtime selector now chooses the
@@ -1168,11 +1170,13 @@ Four recovery records are complete. The ward has not seen a full set in some tim
 
 The Gate 1 NPC brief must format the command forms as inline code in the card.
 The audit starts as soon as the topic is selected, so the handoff does not tell
-the player to ask again for the first question. The topic's prompt names only
-`ask AI about the orientation`, which selects the active one of the quiz topic
-and its gate topic, so the prompt stays truthful in both flag states (T6). The
-audit and practice test keywords still work with their original `for` wording,
-but they are no longer advertised because the `about` forms resolve to items.
+the player to ask again for the first question. The quiz topic's own menu line
+is the pupil's question "How do I start the orientation audit now?". It names the
+orientation and audit keywords that select this topic. The gate topic's
+complementary line "Can I start the orientation audit early?" is truthful in the
+other flag state, where that topic is the active one (T6). The audit and practice
+test keywords still work with their original `for` wording, but they are no
+longer advertised because the `about` forms resolve to items.
 
 **`topic-ai-ward-answers` guide.**
 

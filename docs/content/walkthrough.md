@@ -77,11 +77,12 @@ counterplay are noted where they matter.
   science, says your teacher asked it to help you get the perfect score, states
   that mastery of the whole of Unit 1 is the route out, sets
   `npc-knows ai-ethics-and-implications` and enters `node-ai-verdict`. The verdict
-  is keyword-addressed, so it cannot swallow the two scoped questions below (T5);
-  its prompt points to the catch-all, whose rotations restate the attention
-  premise and mastery demand, getting back to the Network Hub and going south to
-  the Assistance Ward, and where mistakes go. No direction is named from the
-  Lexicon Dome, where east leads to the Relay Tower.
+  is keyword-addressed, so it cannot swallow the two scoped questions below (T5).
+  Its menu label is the pupil's own question, "What's the verdict?", which names
+  the verdict keyword that reaches this topic. The catch-all rotations restate
+  the attention premise and mastery demand, getting back to the Network Hub and
+  going south to the Assistance Ward, and where mistakes go. No direction is
+  named from the Lexicon Dome, where east leads to the Relay Tower.
 - **B — Conversation with `npc-the-ai` in `room-arrival`.** `topic-ai-why-here`
   (keywords such as "why here", "attendance") says plainly that the pupil was
   pulled into the machine's world and stays until they have shown they understand
@@ -174,7 +175,10 @@ CLIVE.` with `CLIVE` in bold as a handleable thing (N10); `take clive` moves
   socket rule that stays true as sockets light.
 - **C2.6 — Priya recovery.** `ask priya about audit card` enters sticky
   `node-priya-choice`. Use `ask priya checked` or `ask priya assumed`;
-  `topic-priya-choice-made` sets `priya-choice-taken`. Follow the prompt and
+  `topic-priya-choice-made` sets `priya-choice-taken`. Its menu label is the
+  pupil's own words, "I looked at the card, Priya. Is it CHECKED or ASSUMED?"
+  Both printed columns stay open, so the choice remains the player's. Then pick
+  the reason option, "Let me tell you why I chose that column, Priya.", and
   `tell` Priya in your own words what you checked and what it showed;
   `topic-priya-choice-reason` sets `priya-reasoning-recovered`, applies
   `actorstate-priya-reasoning` and exits the node. `talk-to priya` or repeating
@@ -190,16 +194,18 @@ CLIVE.` with `CLIVE` in bold as a handleable thing (N10); `take clive` moves
   stalled step without giving the answer, has a two-turn cooldown, no score
   penalty and no automatic offer.
 - **C2.8 — Orientation quiz.** Ask AI about the orientation, as in
-  `ask ai about orientation`, because a bare keyword is not a command. This is
-  the only wording the printed prompt advertises. The audit and practice test
-  keywords still select the topic with their original `for` wording, but their
-  `about` forms resolve to items and are not advertised.
-  Before all four records are signed, the same wording reaches
-  `topic-ai-ward-quiz-gate`, which names the four records and their sources,
-  sends the player back to each classmate and starts no quiz. Its prompt is the
-  same as the quiz topic's, so both states advertise reachable wording.
-  `topic-ai-ward-quiz` is active only with all four recovery flags and starts
-  `quiz-assistance-orientation`; an answer-format question routes to
+  `ask ai about orientation`, because a bare keyword is not a command. The audit
+  and practice test keywords still select the topic with their original `for`
+  wording, but their `about` forms resolve to items and are not advertised.
+  Before all four records are signed, the orientation wording reaches
+  `topic-ai-ward-quiz-gate`, whose menu label is the pupil's own question, "Can I
+  start the orientation audit early?". It names the four records and their
+  sources, sends the player back to each classmate and starts no quiz. With all
+  four records signed, `topic-ai-ward-quiz` instead shows "How do I start the
+  orientation audit now?" and starts `quiz-assistance-orientation`. Both labels
+  name the orientation and audit keywords that reach their own topic, so each
+  state advertises reachable wording even though the labels differ. An
+  answer-format question routes to
   `topic-ai-ward-answers` instead, and another AI question cannot silently
   restart a live attempt. All three taught answer forms work: `answer N`, a
   bare `N`, and a displayed option copied verbatim. Pass 3 of 4. A fail costs 0

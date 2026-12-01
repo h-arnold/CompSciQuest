@@ -320,6 +320,8 @@ conversationTopics:
       - kind: set-actor-state
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
+    prompt: >-
+      (Can I ask you something else?)
     authoring:
       note: >-
         Area-scoped free-text DefaultAskTellTopic for the AI inside the ward (A6,
@@ -329,8 +331,8 @@ conversationTopics:
         prop and warns that the key must be kept until the cabinet is unlocked,
         because a handed over item does not return. The code owner owns the
         announcement text. Both replies open in the warm arrival register with one
-        plain clause after the warmth. No prompt is advertised, because one wording
-        cannot reach all three rooms and the catch-all keeps A4, A5 and A6 unchanged.
+        plain clause after the warmth. Its pupil line is a catch-all question, safe in
+        every ward room because any free-text wording reaches this area-scoped default.
         The arrival-card amendment excludes the ward from topic-ai-default; the landed
         selector then chooses this active scoped default.
 
@@ -371,7 +373,7 @@ conversationTopics:
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (You could ask AI about look, examine, take or inventory.)
+      (How do I look at things and pick them up?)
     authoring:
       note: >-
         Intake-only command lesson. It teaches look, examine, take, drop, inventory,
@@ -390,7 +392,7 @@ conversationTopics:
         scopeCheck: >-
           Active only in room-assistance-intake. Inactive elsewhere in the ward and
           outside it.
-        promptPromise: '(You could ask AI about look, examine, take or inventory.)'
+        promptPromise: '(How do I look at things and pick them up?)'
         repeatBehaviour: >-
           Sequence, so a repeated question moves to the second reply and then stays
           there. Both replies stay in the Intake lesson.
@@ -440,7 +442,7 @@ conversationTopics:
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (You could ask AI about the key or the block.)
+      (How do I use the key and open the cabinet?)
     authoring:
       note: >-
         Demonstration-only object lesson. It teaches `use <thing>` and names the
@@ -465,7 +467,7 @@ conversationTopics:
         scopeCheck: >-
           Active only in room-assistance-demonstration. Inactive elsewhere in the
           ward and outside it.
-        promptPromise: '(You could ask AI about the key or the block.)'
+        promptPromise: '(How do I use the key and open the cabinet?)'
         repeatBehaviour: >-
           Sequence, so a repeated question moves to the second reply and then stays
           there. The second reply repeats the permanence rule and adds no progress.
@@ -493,7 +495,7 @@ conversationTopics:
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (You could ask AI about records, a record or the paperwork.)
+      (What is kept in the records office?)
     authoring:
       note: >-
         Records-only special topic for the obvious question word. Its keyword set
@@ -511,7 +513,7 @@ conversationTopics:
         scopeCheck: >-
           Active only in room-assistance-records for the keywords records, record
           and paperwork.
-        promptPromise: '(You could ask AI about records, a record or the paperwork.)'
+        promptPromise: '(What is kept in the records office?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the other reply. Both replies
           signpost and grant no progress.
@@ -534,7 +536,7 @@ conversationTopics:
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (You could ask AI how to talk, ask, tell or say bye.)
+      (How do I talk to someone and ask or tell them something?)
     authoring:
       note: >-
         Carries the original conversation-verb teaching. Its keyword set (talk,
@@ -550,7 +552,7 @@ conversationTopics:
           it.
         scopeCheck: >-
           Active only in room-assistance-records for the conversation keywords.
-        promptPromise: '(You could ask AI how to talk, ask, tell or say bye.)'
+        promptPromise: '(How do I talk to someone and ask or tell them something?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the same single reply.
 
@@ -577,7 +579,7 @@ conversationTopics:
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (You could ask AI how to answer a quiz question.)
+      (How do I answer a quiz question?)
     authoring:
       note: >-
         Carries the original answer-form teaching: answer N, a bare N, exact option
@@ -592,7 +594,7 @@ conversationTopics:
           and the numbering starts at 1.
         scopeCheck: >-
           Active only in room-assistance-records for the answer keywords.
-        promptPromise: '(You could ask AI how to answer a quiz question.)'
+        promptPromise: '(How do I answer a quiz question?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the other reply. Neither reply
           names an option.
@@ -617,7 +619,7 @@ conversationTopics:
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (You could ask AI what a hint does.)
+      (What does the hint command do?)
     authoring:
       note: >-
         Carries the original hint teaching: a separate command that nudges without
@@ -632,7 +634,7 @@ conversationTopics:
           hint is separate from conversation, costs no score, and nudges without
           giving the answer.
         scopeCheck: Active only in room-assistance-records for the hint keywords.
-        promptPromise: '(You could ask AI what a hint does.)'
+        promptPromise: '(What does the hint command do?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the other reply. Neither reply
           gives an answer.
@@ -657,7 +659,7 @@ conversationTopics:
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (You could ask AI about failure, lives or retry.)
+      (What happens if I fail?)
     authoring:
       note: >-
         Carries the original zero-life, no-movement and unlimited-retry teaching.
@@ -669,7 +671,7 @@ conversationTopics:
           A failed attempt costs no life, leaves you where you stand, and can be
           retried without limit.
         scopeCheck: Active only in room-assistance-records for the failure keywords.
-        promptPromise: '(You could ask AI about failure, lives or retry.)'
+        promptPromise: '(What happens if I fail?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the other reply. Both replies
           change no flag, life or score.
@@ -696,7 +698,7 @@ conversationTopics:
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (You could ask AI about save, load or restart.)
+      (How do I save and load my work?)
     authoring:
       note: >-
         Carries the original manual browser-storage and portable-file teaching. It
@@ -713,7 +715,7 @@ conversationTopics:
           save and load use browser storage, download and import move a portable
           file, and restart begins again.
         scopeCheck: Active only in room-assistance-records for the save keywords.
-        promptPromise: '(You could ask AI about save, load or restart.)'
+        promptPromise: '(How do I save and load my work?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the same single reply.
 
@@ -760,7 +762,7 @@ conversationTopics:
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (You could ask AI about the orientation.)
+      (Can I start the orientation audit early?)
     authoring:
       note: >-
         W7 closure addition approved 2026-11-28. The ID was proposed by the writer
@@ -770,8 +772,8 @@ conversationTopics:
         exactly one of the two topics answers the orientation keywords. It carries
         no start-quiz effect and sets no flag. It names the four signed records and
         their sources and sends the player to each classmate at the source. Its
-        prompt matches the quiz topic so both states advertise reachable wording
-        (T6).
+        pupil line names the orientation keywords, which reach this gate before all
+        four records are signed (T6).
       dialoguePlan:
         playerQuestion: >-
           I have not finished the four records yet. Can I start the audit now?
@@ -787,7 +789,7 @@ conversationTopics:
           four flags are set and after the pass. It is the exact complement of
           topic-ai-ward-quiz.
         promptPromise: >-
-          (You could ask AI about the orientation.)
+          (Can I start the orientation audit early?)
         repeatBehaviour: >-
           Rotating, so a repeated early ask returns the other reply. Both name the
           four sources and neither grants progress.
@@ -835,7 +837,7 @@ conversationTopics:
         quizId: quiz-assistance-orientation
         actorId: npc-the-ai
     prompt: >-
-      (You could ask AI about the orientation.)
+      (How do I start the orientation audit now?)
     authoring:
       note: >-
         Repeatable after failure because the strategy is rotating, not once. All four
@@ -859,7 +861,7 @@ conversationTopics:
           Active only in room-assistance-records, after all four recovery flags and
           before the quiz is passed. Inactive earlier and after the pass.
         promptPromise: >-
-          (You could ask AI about the orientation.)
+          (How do I start the orientation audit now?)
         repeatBehaviour: >-
           Rotating, so a failed attempt can be retried and a repeated question
           returns the other reply. The quiz start effect remains on every use.
@@ -900,7 +902,7 @@ conversationTopics:
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (You could ask AI about calibration.)
+      (What should I do with the calibration dial?)
     authoring:
       note: >-
         Records-only post-quiz lesson. It reads the board as the five record
@@ -918,7 +920,7 @@ conversationTopics:
         scopeCheck: >-
           Active only in room-assistance-records, after the quiz is passed and
           before the calibration puzzle is solved.
-        promptPromise: '(You could ask AI about calibration.)'
+        promptPromise: '(What should I do with the calibration dial?)'
         repeatBehaviour: >-
           Sequence, so the dial reply with the command comes first and the checklist
           reply second, then the checklist repeats.
@@ -950,7 +952,7 @@ conversationTopics:
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (You could ask AI whether the ward is finished.)
+      (Is the ward finished?)
     authoring:
       note: >-
         Area-scoped confirmation after puzzle-calibrate-assistance is solved. It
@@ -963,7 +965,7 @@ conversationTopics:
         scopeCheck: >-
           Active anywhere in area-assistance-ward after puzzle-calibrate-assistance
           is solved.
-        promptPromise: '(You could ask AI whether the ward is finished.)'
+        promptPromise: '(Is the ward finished?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the other reply. Both confirm
           completion and change nothing.
@@ -990,7 +992,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (You could ask Nia about the observation card.)
+      (What would you like to ask me, Nia?)
     authoring:
       note: >-
         Intake-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag negation
@@ -1018,7 +1020,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (You could ask Nia what she noticed.)
+      (What did you notice on the card, Nia?)
     authoring:
       note: >-
         Intake-scoped post-recovery DefaultAskTellTopic. The flag condition is the
@@ -1050,7 +1052,7 @@ conversationTopics:
         actorId: npc-nia
         stateId: actorstate-nia-observant
     prompt: >-
-      (You could ask Nia about the observation card.)
+      (What does the observation card show?)
     authoring:
       note: >-
         The sole producer of nia-observation-recovered. The response stages Nia's
@@ -1070,7 +1072,7 @@ conversationTopics:
         scopeCheck: >-
           Active only in room-assistance-intake before nia-observation-recovered is
           set.
-        promptPromise: '(You could ask Nia about the observation card.)'
+        promptPromise: '(What does the observation card show?)'
         repeatBehaviour: >-
           Once, so after recovery the topic is spent and topic-nia-recovered-default
           answers. The flag is set on the single use.
@@ -1096,7 +1098,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (You could ask Mateo about the instruction card.)
+      (Are you ready to read, Mateo?)
     authoring:
       note: >-
         Demonstration-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag
@@ -1124,7 +1126,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (You could ask Mateo what he read.)
+      (What did you read on the card, Mateo?)
     authoring:
       note: >-
         Demonstration-scoped post-recovery DefaultAskTellTopic. The flag condition
@@ -1154,7 +1156,7 @@ conversationTopics:
         actorId: npc-mateo
         stateId: actorstate-mateo-reading
     prompt: >-
-      (You could ask Mateo about the instruction card.)
+      (What does the instruction card say?)
     authoring:
       note: >-
         The sole producer of mateo-reading-recovered. Mateo asks the AI to take the
@@ -1173,7 +1175,7 @@ conversationTopics:
         scopeCheck: >-
           Active only in room-assistance-demonstration before mateo-reading-recovered
           is set.
-        promptPromise: '(You could ask Mateo about the instruction card.)'
+        promptPromise: '(What does the instruction card say?)'
         repeatBehaviour: >-
           Once, so after recovery the topic is spent and
           topic-mateo-recovered-default answers. The flag is set on the single use.
@@ -1199,7 +1201,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (You could ask Kofi about the practice crank.)
+      (Where do you want to start, Kofi?)
     authoring:
       note: >-
         Demonstration-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag
@@ -1225,7 +1227,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (You could ask Kofi about the cycle.)
+      (How did the cycle go, Kofi?)
     authoring:
       note: >-
         Demonstration-scoped post-recovery DefaultAskTellTopic. The flag condition
@@ -1255,7 +1257,7 @@ conversationTopics:
         actorId: npc-kofi
         stateId: actorstate-kofi-cycling
     prompt: >-
-      (You could ask Kofi about the practice crank.)
+      (Can you turn the practice crank, Kofi?)
     authoring:
       note: >-
         The sole producer of kofi-operation-recovered. Kofi asks the AI to turn the
@@ -1275,7 +1277,7 @@ conversationTopics:
         scopeCheck: >-
           Active only in room-assistance-demonstration before
           kofi-operation-recovered is set.
-        promptPromise: '(You could ask Kofi about the practice crank.)'
+        promptPromise: '(Can you turn the practice crank, Kofi?)'
         repeatBehaviour: >-
           Once, so after recovery the topic is spent and
           topic-kofi-recovered-default answers. The flag is set on the single use.
@@ -1304,9 +1306,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (Ask Priya about the audit card to enter or resume. If no choice exists, ask
-      her CHECKED or ASSUMED. Once you have chosen, tell her in your own words what
-      you checked and what it showed.)
+      (What do you need from me, Priya?)
     authoring:
       note: >-
         Records-scoped, non-producing DefaultAskTellTopic and the default inside
@@ -1339,7 +1339,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (You could ask Priya about her reason.)
+      (What did you write down, Priya?)
     authoring:
       note: >-
         Records-scoped post-recovery DefaultAskTellTopic. The flag condition is the
@@ -1382,9 +1382,7 @@ conversationTopics:
         actorId: npc-priya
         nodeId: node-priya-choice
     prompt: >-
-      (Ask Priya about the audit card to enter or resume. If no choice exists, ask
-      her CHECKED or ASSUMED. Once you have chosen, tell her in your own words what
-      you checked and what it showed.)
+      (What should I mark on the audit card, Priya?)
     authoring:
       note: >-
         Repeatable entry/resume topic for the sticky teaching node. Its reply is
@@ -1411,9 +1409,7 @@ conversationTopics:
           set. Inside the node it is inactive after priya-choice-taken, and outside
           the node it stays active to resume the exchange.
         promptPromise: >-
-          (Ask Priya about the audit card to enter or resume. If no choice exists,
-          ask her CHECKED or ASSUMED. Once you have chosen, tell her in your own
-          words what you checked and what it showed.)
+          (What should I mark on the audit card, Priya?)
         repeatBehaviour: >-
           Rotating, so a repeated question re-enters or resumes the exchange without
           producing a flag. The node keeps the exchange open until a choice and a
@@ -1436,7 +1432,7 @@ conversationTopics:
     effects:
       - { kind: set-flag, flag: priya-choice-taken, value: true }
     prompt: >-
-      (Tell Priya in your own words what you checked and what it showed.)
+      (I looked at the card, Priya. Is it CHECKED or ASSUMED?)
     authoring:
       note: >-
         Accepts either printed choice through ask and is the sole producer of
@@ -1454,7 +1450,7 @@ conversationTopics:
           the player's own words.
         scopeCheck: >-
           Active only inside node-priya-choice before priya-choice-taken is set.
-        promptPromise: '(Tell Priya in your own words what you checked and what it showed.)'
+        promptPromise: '(I looked at the card, Priya. Is it CHECKED or ASSUMED?)'
         repeatBehaviour: >-
           Once, so the choice is written and the topic then becomes inactive. A
           repeated choice reaches the node default, not a second reply.
@@ -1483,7 +1479,7 @@ conversationTopics:
         stateId: actorstate-priya-reasoning
       - { kind: exit-node, actorId: npc-priya }
     prompt: >-
-      (Tell Priya why you chose that column.)
+      (Let me tell you why I chose that column, Priya.)
     authoring:
       note: >-
         Explicit non-default tell producer and the sole producer of
@@ -1505,7 +1501,7 @@ conversationTopics:
         scopeCheck: >-
           Active only inside node-priya-choice, after priya-choice-taken and before
           priya-reasoning-recovered is set.
-        promptPromise: '(Tell Priya why you chose that column.)'
+        promptPromise: '(Let me tell you why I chose that column, Priya.)'
         repeatBehaviour: >-
           Once, so the recovery is recorded on the single use and the topic then
           retires. The recovered default answers later questions.

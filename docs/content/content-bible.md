@@ -429,6 +429,14 @@ is self-contained: no references to the parser, save file, engine, score panel o
 the fact that this is a revision game. Subtle Welsh references are sprinkled
 across areas where appropriate and never displace a formal technical term.
 
+**Numbered conversation options.** The conversation menu shows short first
+person pupil lines in the same deadpan register as the rest of the game. Authors
+write each line inside parentheses as the topic `prompt`. The parenthesised form
+is the transcript line and the menu shows the same words without parentheses.
+The line belongs to the pupil, never to the NPC voice, and carries no fourth
+wall commentary. The authoring rule is in
+[npcs.md T6](../developer/npcs.md#technical-conversation-rules-t).
+
 **AI voice (game-wide; the arrival beat is authored first).** The AI is warm,
 friendly and fulsome in praise: a misaligned gatekeeper who presents the full Unit 1
 quest as a favour and lets menace sit inside an otherwise helpful sentence. It is
