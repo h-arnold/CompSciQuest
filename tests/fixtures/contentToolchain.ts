@@ -42,6 +42,10 @@ export interface ValidationOptions {
   // Clauses whose source is not available to the validator must be reported as
   // gaps instead of silently passing.
   readonly uncheckedClauses?: readonly string[];
+  // Assumed seam for plan §5 item 4: validate mode enables the retired keyword
+  // clause, generate mode passes it as false while keeping the C7 proof on.
+  readonly retiredKeywordFindings?: boolean;
+  readonly topicOverlap?: boolean;
 }
 
 export interface ValidateResult {

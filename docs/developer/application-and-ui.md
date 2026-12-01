@@ -394,8 +394,6 @@ export type Command =
   | { readonly kind: 'unknown'; readonly raw: string; readonly reply?: string }
   // NPCs
   | { readonly kind: 'talk-to'; readonly actorId: string }
-  | { readonly kind: 'ask'; readonly actorId: string; readonly topic: string }
-  | { readonly kind: 'tell'; readonly actorId: string; readonly topic: string }
   | { readonly kind: 'give'; readonly actorId: string; readonly itemId: string }
   | { readonly kind: 'show'; readonly actorId: string; readonly itemId: string }
   | { readonly kind: 'unseen-actor'; readonly actorId: string }
@@ -486,17 +484,14 @@ v1 recognises the canonical verbs with these aliases:
 | `score`         | —                                                                                  |
 | `help`          | `?`                                                                                |
 | `talk-to`       | `talk`, `talk to`                                                                  |
-| `ask` / `tell`  | —                                                                                  |
 | `give` / `show` | —                                                                                  |
 | `bye`           | `goodbye`                                                                          |
 | `answer`        | —                                                                                  |
 | `hint`          | —                                                                                  |
 
-`ask about <topic>` omits the actor. An actor qualifies when a conversation topic
-bound to it by `actorId` has an `isActive` location scope matching the player's
-`Position` ([npcs.md §2](npcs.md#2-model), [shared-rules.md §3](shared-rules.md#3-condition)).
-Inference applies only when exactly one actor qualifies; `ask <npc> about <topic>`
-names the actor, and zero or several candidates take the `unknown` path.
+Typed `ask` and `tell` are not verbs. They take the standard `unknown` reply
+with no bespoke nudge. Only the numbered menu selects a topic
+([npcs.md §3](npcs.md#3-commands-and-topic-resolution)).
 
 `give` and `show` accept the canonical `give <npc> <item>` and
 `show <npc> <item>` and the item first forms `give <item> to <npc>` and
@@ -510,14 +505,14 @@ the actor outside the room, otherwise `I don't understand that.`.
 A bare `N` during a quiz is accepted in place of `answer N` with the same
 1-based option ([combat.md §4](combat.md#4-commands-and-events)).
 
-A bare integer typed while a conversation is active emits `select-topic` with
-an index starting at one that resolves through the same topic enumeration the
-conversation panel rendered. A quiz-active bare integer keeps `answer`
-precedence, so `answer` wins while a quiz is running. The conversation menu is
-suppressed in that state (§7.2). With no conversation active, a bare integer
-stays the friendly `unknown` command. An indexed selection applies the same
-conversation rules as answering the same topic with free text, including node
-exit and the handling of a default topic
+A bare integer typed while a conversation session is open emits `select-topic`
+with an index starting at one that resolves through the same topic enumeration
+the conversation panel rendered. The session replaces any scan of actor states.
+A quiz-active bare integer keeps `answer` precedence, so `answer` wins while a
+quiz is running. The conversation menu is suppressed in that state (§7.2).
+With no session open, a bare integer stays the friendly `unknown` command. An
+indexed selection applies the same conversation rules as any other topic pick,
+including node exit and the handling of a default topic
 ([npcs.md §5](npcs.md#5-conversation-nodes)).
 
 An out of range or inactive index produces an engine generated refusal
@@ -1050,10 +1045,11 @@ transcript line (§6.1). `ConversationPanel` renders `Talking with X.` and MUST
 NOT also render `conversation.prompt`. A numbered selection keeps that canonical
 `topic-suggested` line.
 
-`ConversationView.options` carries the enumerated conversation topics while an
-actor is talking: each entry has an `index` starting at one and a `label`
-derived from the topic's `prompt` via `menuLabel`, not from
-`ConversationView.prompt`. The label is the pupil's own short line, the question
+`ConversationView` is built from the runtime conversation session, which holds
+the session actor's ID and carries no authored state. `ConversationView.options`
+carries the enumerated topics for that actor while a session is open: each entry
+has an `index` starting at one and a `label` derived from the topic's `prompt`
+via `menuLabel`, not from `ConversationView.prompt`. The label is the pupil's own short line, the question
 or request they say to the actor. An authored topic carries a non blank `prompt`
 ([npcs.md §10](npcs.md#10-structural-validation-gates)), and `menuLabel` strips
 the surrounding parentheses. The parenthesised transcript line and the
@@ -1064,8 +1060,11 @@ fails the `npc-content` gate in authored content, so an empty label occurs only
 for a malformed imported save. With no quiz active, `Game.getViewData()` supplies
 the list from `activeTopicsFor`. While a quiz is active the conversation menu is
 suppressed, so `options` is empty and the `Talking with X.` chrome remains. In
-that state a bare number is an `answer` (§5). When no conversation is active the
-whole `conversation` view is undefined, so the list is absent with it.
+that state a bare number is an `answer` (§5). When no session is open the whole
+`conversation` view is undefined, so the list is absent with it. A load, import,
+restart or new game creates no session. Terminal `won` or `lost` status closes
+the session in the session observer, which emits a `conversation-ended` event
+that is suppressed in the transcript.
 
 `ConversationPanel` renders `Talking with X.` followed by the numbered
 `options` list as an `<ol class="conversation-options">` when entries exist, and
@@ -1166,15 +1165,10 @@ export interface NameResolver {
   ): string | undefined;
 }
 
-// src/core/commands/TopicResolver.ts (ResolvedTopic is defined in npcs.md §3)
-export interface TopicResolver {
-  resolve(
-    phrase: string,
-    state: GameState,
-    node?: ConversationNode,
-    actorId?: string,
-  ): ResolvedTopic;
-}
+`src/core/commands/TopicResolver.ts` resolves a `give` or `show` phrase to the
+object the command already names, with actor binding preserved. It reads state
+only and applies no topic gate
+([npcs.md §3](npcs.md#3-commands-and-topic-resolution)).
 
 // src/core/World.ts, Room.ts, Exit.ts
 export interface World {

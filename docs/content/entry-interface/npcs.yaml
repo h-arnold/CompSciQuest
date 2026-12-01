@@ -167,8 +167,7 @@ conversationTopics:
           Globally active (`all` of nothing). No room scope, flag, gate, score or
           spec topic.
         promptPromise: >-
-          the pupil asks about programming, naming the programming keyword that
-          reaches this topic
+          the pupil picks the menu line asking about programming
         repeatBehaviour: Once. A repeat reaches the catch all.
 
   - id: topic-ai-why-here
@@ -217,10 +216,9 @@ conversationTopics:
           Only in `room-arrival`. Not available in the hub or the ward. No room
           prose, quiz or spec fact depends on it.
         promptPromise: >-
-          the pupil asks why they are here, naming the why am i here keyword
-          that reaches this topic, whose reply now carries the greeting, the
-          attention premise, the mastery demand, the route and the moved
-          teaching and node effects
+          the pupil picks the menu line asking why they are here, whose reply
+          now carries the greeting, the attention premise, the mastery demand,
+          the route and the moved teaching and node effects
         repeatBehaviour: >-
           Once. Later asks fall through to the catch all.
 
@@ -263,8 +261,7 @@ conversationTopics:
           Only in `room-arrival`. Not available in the hub or the ward. No
           mechanic list, flag or spec fact.
         promptPromise: >-
-          the pupil asks what happens if they fail, naming the fail keyword
-          that reaches this topic
+          the pupil picks the menu line asking what happens if they fail
         repeatBehaviour: Once. Repeats reach the catch all.
 
   - id: topic-ai-recycling-bin
@@ -301,8 +298,7 @@ conversationTopics:
           Only in `room-arrival`. Entering the node keeps the question open until
           you answer or leave. Not available in the hub or the ward.
         promptPromise: >-
-          the pupil asks why there is no recycling bin, naming the recycling bin
-          keyword that reaches this topic
+          the pupil picks the menu line asking why there is no recycling bin
         repeatBehaviour: >-
           Once. Inside the node the default keeps the question open until you put
           your answer to the AI or leave.
@@ -327,7 +323,7 @@ conversationTopics:
         progress. Active solely inside `node-ai-respectable` (T2), and its single
         effect closes the beat.
       dialoguePlan:
-        playerQuestion: Yes, I'm respectable. (asked as `ask ai yes`)
+        playerQuestion: Yes, I'm respectable. (I pick this from the menu.)
         intent: >-
           Reward the answer with warm praise and close the question beat.
         takeaway: >-
@@ -337,7 +333,7 @@ conversationTopics:
           Only inside `node-ai-respectable`. Inactive in any other state, node or
           room. Effect is `exit-node` alone.
         promptPromise: >-
-          the pupil answers yes, naming the yes keyword that reaches this topic
+          the pupil picks the menu line answering yes
         repeatBehaviour: >-
           Once. The node has exited, so any further input reaches the catch all.
 
@@ -367,7 +363,7 @@ conversationTopics:
         follows it. Its prompt is the pupil's own short answer, so it does not
         flag the loss in advance.
       dialoguePlan:
-        playerQuestion: No, I'm not respectable. (asked as `ask ai no`)
+        playerQuestion: No, I'm not respectable. (I pick this from the menu.)
         intent: >-
           Deliver the terminal consequence as a flat, warmly polite cartoon
           absurdity. You are cast into `/dev/null`, part of the empty void, never
@@ -382,7 +378,7 @@ conversationTopics:
           Only inside `node-ai-respectable`. Inactive in any other state, node or
           room. One effect only, with no flag or move.
         promptPromise: >-
-          the pupil answers no, naming the no keyword that reaches this topic
+          the pupil picks the menu line answering no
         repeatBehaviour: >-
           Once. The loss is terminal and the existing restart control starts a
           new game.
@@ -403,13 +399,13 @@ conversationTopics:
       (Can I think about it?)
     authoring:
       note: >-
-        The catch all inside the node (an `askTell` with empty `objectIds`) and
-        the node's `defaultTopicId`. It wins over the global default while the
-        node is open (T2, T5). Its lines inside the world ask you to put the word
-        to the AI as a question. Its prompt is a short line the pupil says while
-        they decide, and it stays distinct from the yes and no answers. No parser
-        syntax appears in speech. No effects, so stalling gains
-        nothing.
+        The node's catch all and `defaultTopicId`. Its `askTell` match with empty
+        `objectIds` is retained as inert metadata; the menu is the only topic
+        selection surface. It wins over the global default while the node is open
+        (T2, T5). Its lines inside the world ask you to put the word to the AI as
+        a question. Its prompt is a short line the pupil says while they decide,
+        and it stays distinct from the yes and no answers. No parser syntax
+        appears in speech. No effects, so stalling gains nothing.
 
   - id: topic-ai-default
     actorId: npc-the-ai
@@ -437,20 +433,18 @@ conversationTopics:
       (What should I do next?)
     authoring:
       note: >-
-        Free text DefaultAskTellTopic: unmatched input lands here in voice
-        outside the Assistance Ward (A6). Its negated `in-area` condition
-        excludes `area-assistance-ward` within
+        The catch all for unmatched menu turns in voice outside the Assistance
+        Ward (A6). Its `askTell` match with empty `objectIds` is retained as inert
+        metadata; the menu is the only topic selection surface. Its negated
+        `in-area` condition excludes `area-assistance-ward` within
         `world-wjec-gcse-computer-science-2025-spec`, leaving the separately
-        authored `topic-ai-ward-default` to resolve there (T2, T5). The landed
-        first active default selector contract picks the first active eligible
-        catalogue default in declaration order, preserving this default
-        elsewhere without adding a second global default. Its prompt is a short
-        pupil line that reaches this catch all wherever the actor can be
+        authored `topic-ai-ward-default` to resolve there (T2, T5). One default
+        stays active outside the ward without adding a second global default.
+        Its prompt is a short pupil line offered wherever the actor can be
         addressed outside the ward (T6). The three rotations are distinct and
-        useful: the
-        attention observation, the teacher's direction and the mastery demand,
-        getting back to the Network Hub and going south to the Assistance Ward, and
-        a reminder of where mistakes go (A6).
+        useful: the attention observation, the teacher's direction and the
+        mastery demand, getting back to the Network Hub and going south to the
+        Assistance Ward, and a reminder of where mistakes go (A6).
 
 conversationNodes:
   - id: node-ai-verdict
@@ -461,7 +455,7 @@ conversationNodes:
     authoring:
       note: >-
         A single turn taunt beat: the Unit 2 flavour line lands, then the actor's
-        catch all keeps any further input in voice. No turn timeout (T3).
+        catch all keeps any further menu choices in voice. No turn timeout (T3).
 
   - id: node-ai-respectable
     actorId: npc-the-ai
@@ -477,5 +471,5 @@ conversationNodes:
         stays open until you put your answer to the AI or leave the room, as
         there's no turn timeout (T3). The yes topic exits the node. The no topic
         is a terminal life loss. The catch all inside the node keeps neutral
-        input in voice with no effects. `bye`, leaving `room-arrival` or another
-        node entry ends the node safely.
+        menu choices in voice with no effects. `bye`, leaving `room-arrival` or
+        another node entry ends the node safely.

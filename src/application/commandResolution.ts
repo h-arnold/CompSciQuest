@@ -7,10 +7,8 @@ import type { Command } from '../core/commands/Command';
 import { createNameResolver } from '../core/commands/NameResolver';
 import { parse } from '../core/commands/Parser';
 import type { GameState } from '../core/GameState';
-import { speakingActorIds } from '../core/npcs/ConversationFlow';
-import type { ConversationTopic } from '../core/npcs/ConversationTopic';
-import type { Condition } from '../core/rules/Condition';
-import type { Direction, Position } from '../types/domain';
+import { conversationOf } from '../core/npcs/ConversationFlow';
+import type { Direction } from '../types/domain';
 
 // Both the full name and the shortcut are aliases of `go` (§5.2), so both map
 // to the canonical Direction name held in the table.
@@ -146,69 +144,6 @@ function actorAndRemainder(
   return undefined;
 }
 
-type LocationCondition = Extract<
-  Condition,
-  { readonly kind: 'in-room' | 'in-area' }
->;
-
-function isLocationMatch(
-  condition: LocationCondition,
-  position: Position,
-): boolean {
-  return condition.kind === 'in-room'
-    ? condition.roomId === position.roomId
-    : condition.worldId === position.worldId &&
-        condition.areaId === position.areaId;
-}
-
-// shared-rules.md §3: a location scope is an in-room/in-area condition or an
-// all holding at least one. `not` and `any` are never a single location scope.
-function isMatchingLocationScope(
-  condition: Condition,
-  position: Position,
-): boolean {
-  if (condition.kind === 'in-room' || condition.kind === 'in-area') {
-    return isLocationMatch(condition, position);
-  }
-  if (condition.kind === 'all') {
-    return condition.of.some(
-      (of) =>
-        (of.kind === 'in-room' || of.kind === 'in-area') &&
-        isLocationMatch(of, position),
-    );
-  }
-  return false;
-}
-
-// `ask about <topic>` names no actor. Infer one only when the existing bundle
-// relations identify exactly one present, actor-bound topic (npcs.md §2), so
-// there is never a disambiguation prompt (application-and-ui.md §5.2).
-function inferAskActor(
-  tokens: readonly string[],
-  state: GameState,
-  bundle: ContentBundle,
-): string | undefined {
-  if (tokens[0] !== 'about' || tokens.length < 2) return undefined;
-  const position = state.player.position;
-  const topics: readonly ConversationTopic[] = [
-    ...bundle.conversationTopics.all,
-    ...bundle.nodes.all.flatMap((node) => node.topics),
-  ];
-  const present = new Set<string>();
-  for (const topic of topics) {
-    const actorId = topic.actorId;
-    if (
-      actorId === undefined ||
-      bundle.actors.getById(actorId) === undefined ||
-      !isMatchingLocationScope(topic.isActive, position)
-    ) {
-      continue;
-    }
-    present.add(actorId);
-  }
-  return present.size === 1 ? [...present][0] : undefined;
-}
-
 // `give <item> to <npc>` and `show <item> to <npc>` are the item first forms of
 // the canonical actor first commands (application-and-ui.md §5.2). Both orders
 // resolve each noun phrase with the same resolver and yield the same shape.
@@ -228,46 +163,25 @@ function itemFirstGiveShow(
 }
 
 function conversationCommand(
-  kind: 'ask' | 'tell' | 'give' | 'show',
+  kind: 'give' | 'show',
   tokens: readonly string[],
   resolve: (phrase: string) => string | undefined,
   bundle: ContentBundle,
-  state: GameState,
   unknown: () => Command,
 ): Command {
-  if (kind === 'give' || kind === 'show') {
-    const itemFirst = itemFirstGiveShow(tokens, resolve, bundle);
-    if (itemFirst !== undefined) {
-      return { kind, actorId: itemFirst[0], itemId: itemFirst[1] };
-    }
+  const itemFirst = itemFirstGiveShow(tokens, resolve, bundle);
+  if (itemFirst !== undefined) {
+    return { kind, actorId: itemFirst[0], itemId: itemFirst[1] };
   }
   const parts = actorAndRemainder(tokens, resolve, bundle);
-  if (parts === undefined) {
-    if (kind === 'ask') {
-      const actorId = inferAskActor(tokens, state, bundle);
-      if (actorId !== undefined) {
-        return {
-          kind: 'ask',
-          actorId,
-          topic: tokens.slice(1).join(' '),
-        };
-      }
-    }
-    return unknown();
-  }
+  if (parts === undefined) return unknown();
   const [actorId, remainder] = parts;
-  if (kind === 'ask' || kind === 'tell') {
-    const topic = remainder[0] === 'about' ? remainder.slice(1) : remainder;
-    return { kind, actorId, topic: topic.join(' ') };
-  }
   const itemId = resolve(remainder.join(' '));
-  if (itemId !== undefined) return { kind, actorId, itemId };
-  // An unresolved item for give/show still names an actor. Keep the actor so
-  // the handler can give the canonical out-of-room absence line (WR4-C1-FIX);
-  // every other unresolved path keeps the fixed unknown line.
-  return kind === 'give' || kind === 'show'
+  // An unresolved item still names an actor. Keep the actor so the handler can
+  // give the canonical out-of-room absence line (WR4-C1-FIX).
+  return itemId === undefined
     ? { kind: 'unseen-actor', actorId }
-    : unknown();
+    : { kind, actorId, itemId };
 }
 
 function useCommand(
@@ -358,15 +272,12 @@ function targetedCommand(
   tokens: readonly string[],
   resolve: (phrase: string) => string | undefined,
   bundle: ContentBundle,
-  state: GameState,
   unknown: () => Command,
 ): Command {
   switch (verb) {
-    case 'ask':
-    case 'tell':
     case 'give':
     case 'show': {
-      return conversationCommand(verb, tokens, resolve, bundle, state, unknown);
+      return conversationCommand(verb, tokens, resolve, bundle, unknown);
     }
     case 'use': {
       return useCommand(tokens, resolve, unknown);
@@ -483,14 +394,15 @@ export function resolveGameCommand(
   if (tokens.length === 0) {
     const bareAnswer = bareAnswerCommand(parsed.verb, state);
     if (bareAnswer !== undefined) return bareAnswer;
-    // A bare number outside a quiz selects the panel item while someone is
-    // talking (application-and-ui.md §5). The index stays 1-based. The NPC
-    // turn selects the exact enumerated topic rather than re-matching text.
+    // A bare number outside a quiz selects the panel item while a runtime
+    // conversation session is open (application-and-ui.md §5). The index stays
+    // one based. The NPC turn selects the exact enumerated topic from the menu
+    // rather than matching free text.
     const numeric = Number(parsed.verb);
     if (
       /^\d+$/u.test(parsed.verb) &&
       Number.isSafeInteger(numeric) &&
-      speakingActorIds(state).length > 0
+      conversationOf(state) !== undefined
     ) {
       return { kind: 'select-topic', index: numeric };
     }
@@ -505,5 +417,5 @@ export function resolveGameCommand(
       ? { kind: 'hint' }
       : { kind: 'hint', targetId };
   }
-  return targetedCommand(parsed.verb, tokens, resolve, bundle, state, unknown);
+  return targetedCommand(parsed.verb, tokens, resolve, bundle, unknown);
 }

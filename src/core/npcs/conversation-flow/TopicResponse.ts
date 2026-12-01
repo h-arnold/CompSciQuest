@@ -1,6 +1,5 @@
 // Topic resolution, selection, reply and effect application (npcs.md §4 step
 // 3, §5, §6). The response paths share one topic-use counter and one applier.
-import type { Command } from '../../commands/Command';
 import {
   isItemRequiredByUnsolvedPuzzle,
   PROTECTED_ITEM_REFUSAL,
@@ -18,7 +17,6 @@ import { activeNode } from '../ActiveNode';
 import type { ConversationNode } from '../ConversationNode';
 import type { ConversationTopic } from '../ConversationTopic';
 import type { NpcDependencies } from '../NpcDependencies';
-import type { ResolvedTopic } from '../ResolvedTopic';
 import { activeTopicsFor } from '../TopicMenu';
 import {
   findDefaultTopic,
@@ -32,24 +30,7 @@ import {
   applyAll,
   mutableNpc,
   type MutableNpcState,
-  TALKING_STATE,
 } from './ConversationState';
-
-function phraseOf(command: Command): string | undefined {
-  switch (command.kind) {
-    case 'ask':
-    case 'tell': {
-      return command.topic;
-    }
-    case 'give':
-    case 'show': {
-      return command.itemId;
-    }
-    default: {
-      return undefined;
-    }
-  }
-}
 
 export function createNpcTopicResolver(
   dependencies: NpcDependencies,
@@ -107,30 +88,6 @@ function responseFor(
   return responses[index] ?? first;
 }
 
-// Authored states describe presentation. The talking role belongs to the
-// conversation, so an authored state change cannot silently end it. An explicit
-// conversation end for this actor always wins (npcs.md §4, application-and-ui
-// §7.2).
-function restoreTalkingRole(
-  npc: MutableNpcState,
-  actorId: string,
-  dependencies: NpcDependencies,
-  events: GameEvent[],
-  wasTalking: boolean,
-): void {
-  if (!wasTalking || npc.stateId === TALKING_STATE) return;
-  const isEnded = events.some(
-    (event) =>
-      event.type === 'conversation-ended' && event.actorId === actorId,
-  );
-  if (isEnded) return;
-  applyAll(
-    [{ kind: 'set-actor-state', actorId, stateId: TALKING_STATE }],
-    dependencies.applier,
-    events,
-  );
-}
-
 function applyTopicEffects(
   topic: ConversationTopic,
   npc: MutableNpcState,
@@ -140,7 +97,6 @@ function applyTopicEffects(
   state: GameState,
 ): { readonly exited: boolean } {
   const { applier, bundle } = dependencies;
-  const wasTalking = npc.stateId === TALKING_STATE;
   let isExited = false;
   for (const effect of topic.effects) {
     // A repeated lesson must not claim new knowledge twice; the effect is
@@ -174,10 +130,7 @@ function applyTopicEffects(
     // A nested transition inside onEnterEffects is a real transition (user
     // ruling, DM-NEST-1): the applier is the sole writer of activeNodeId, so
     // no re-write follows here. A nested exit for this conversation's own
-    // actor counts as an exit for the turn so the special exit path cannot
-    // fire a second node-exited. Exits for other actors are still applied and
-    // emitted, but they belong to another conversation and never suppress
-    // this one's special exit (DM-NEST-1 hardening).
+    // actor counts as an exit for the turn so no second node-exited fires.
     if (
       events
         .slice(nestedStart)
@@ -188,7 +141,6 @@ function applyTopicEffects(
       isExited = true;
     }
   }
-  restoreTalkingRole(npc, actorId, dependencies, events, wasTalking);
   return { exited: isExited };
 }
 
@@ -269,15 +221,12 @@ function fallBackAfterOnce(
 
 interface IndexedSelection {
   readonly selected: SelectedTopic;
-  readonly resolved: ResolvedTopic;
 }
 
 // The panel enumerates active topics through TopicMenu. A bare index picks
-// the same item with the same node and default semantics as a phrase answer:
-// node membership comes from the open node and the default flag from the
-// topic itself. A keyword topic carries a keyword resolution so its special
-// exit can fire. An index outside the list is refused with one friendly
-// message and no state change.
+// the same item with the same node and default semantics as an object choice.
+// An index outside the list is refused with one friendly message and no state
+// change.
 function selectionFromIndex(
   context: TurnContext,
   actorId: string,
@@ -309,22 +258,19 @@ function selectionFromIndex(
     );
     return undefined;
   }
-  const resolved: ResolvedTopic =
-    topic.match.kind === 'special'
-      ? { kind: 'keyword', topicId: topic.id }
-      : { kind: 'free-text', text: '' };
   return {
     selected: {
       topic,
       fromNode: node?.topics.some((entry) => entry.id === topic.id) === true,
       isDefault: isDefaultTopic(topic),
     },
-    resolved,
   };
 }
 
-// One owner for the reply and effects of a matched topic, shared by the phrase
-// commands and by a panel index choice. Both paths count the same topic use.
+// One owner for the reply and effects of a matched topic, shared by the panel
+// index choice and the give/show object path. Both count the same topic use.
+// The reply is spoken before effects, so a completing turn carries its success
+// line and its flag event in the same batch (plan §2 Success signalling).
 function respondToTopic(
   context: TurnContext,
   actorId: string,
@@ -332,7 +278,6 @@ function respondToTopic(
   events: GameEvent[],
   npc: MutableNpcState,
   node: ConversationNode | undefined,
-  resolved: ResolvedTopic,
   selected: SelectedTopic,
 ): void {
   const { topic } = selected;
@@ -363,22 +308,13 @@ function respondToTopic(
   const isExited =
     isExitedDuringEffects ||
     topic.effects.some((effect) => effect.kind === 'exit-node');
-  const specialExit =
-    selected.fromNode &&
-    resolved.kind === 'keyword' &&
-    node !== undefined &&
-    !node.isSticky &&
-    !isExited;
-  if (specialExit) {
-    applyAll([{ kind: 'exit-node', actorId }], dependencies.applier, events);
-  }
   // The authored default catches unmatched input and keeps the node open
-  // (npcs.md §8). A matched non-special topic consumes a one-turn node instead.
+  // (npcs.md §8). A consumed topic exits a one-turn node and closes the
+  // session. An authored exit-node has already ended only the node.
   if (
     isHadNode &&
     !entered &&
     !isExited &&
-    !specialExit &&
     node !== undefined &&
     !node.isSticky &&
     !selected.isDefault
@@ -415,15 +351,18 @@ export function handleConversationTopic(
         events,
         npc,
         node,
-        indexed.resolved,
         indexed.selected,
       );
     }
     return;
   }
-  const phrase = phraseOf(command);
-  if (phrase === undefined) return;
-  const resolved = resolver.resolve(phrase, context.state, node, actorId);
+  if (command.kind !== 'give' && command.kind !== 'show') return;
+  const resolved = resolver.resolve(
+    command.itemId,
+    context.state,
+    node,
+    actorId,
+  );
   const selected = fallBackAfterOnce(
     context,
     dependencies,
@@ -435,53 +374,38 @@ export function handleConversationTopic(
       actorId,
       node,
       resolved,
-      phrase.trim().toLowerCase(),
+      command.itemId.trim().toLowerCase(),
     ),
   );
-  if (selected === undefined) {
-    // No concrete topic matched. The default catch-all keeps the conversation
-    // open and replies through the idle path, which does not count a topic use
-    // (npcs.md §5, W7-HANDOFF.md §103 fix 2).
-    const fallback = findDefaultTopic(
-      context,
-      dependencies.evaluator,
-      actorId,
-      node,
-    );
-    if (fallback !== undefined) {
-      speakIdleTopic(
-        npc,
-        fallback,
-        actorId,
-        dependencies,
-        events,
-        context.state,
-      );
-      return;
-    }
-    if (isActorOutOfRoom(context, dependencies.evaluator, actorId)) {
-      applyAll(
-        [{ kind: 'message', text: 'You cannot see that here.' }],
-        dependencies.applier,
-        events,
-      );
-    }
+  if (selected !== undefined) {
+    respondToTopic(context, actorId, dependencies, events, npc, node, selected);
     return;
   }
-  respondToTopic(
+  // No concrete object topic matched. The default catch-all keeps the
+  // conversation open and replies through the idle path, which does not count
+  // a topic use (npcs.md §5).
+  const fallback = findDefaultTopic(
     context,
+    dependencies.evaluator,
     actorId,
-    dependencies,
-    events,
-    npc,
     node,
-    resolved,
-    selected,
   );
+  if (fallback !== undefined) {
+    speakIdleTopic(npc, fallback, actorId, dependencies, events, context.state);
+    return;
+  }
+  if (isActorOutOfRoom(context, dependencies.evaluator, actorId)) {
+    applyAll(
+      [{ kind: 'message', text: 'You cannot see that here.' }],
+      dependencies.applier,
+      events,
+    );
+  }
 }
 
-// `talk-to` on an actor already talking is an idle conversational turn: the
-// actor speaks from its active topic without counting as a topic question.
+// `talk-to` on the session actor is an idle conversational turn: the actor
+// speaks from its catch-all topic without counting as a topic question and
+// without expiring an open node (plan §5 item 6).
 export function handleIdleTopic(
   context: TurnContext,
   actorId: string,
@@ -489,27 +413,14 @@ export function handleIdleTopic(
   events: GameEvent[],
 ): void {
   const node = activeNode(context.bundle, context.state, actorId);
-  if (node !== undefined && !node.isSticky) {
-    expireNode(context, actorId, dependencies, events);
-    return;
-  }
-  const selected = selectTopic(
+  const fallback = findDefaultTopic(
     context,
     dependencies.evaluator,
     actorId,
     node,
-    { kind: 'free-text', text: '' },
-    '',
   );
-  if (selected === undefined) return;
+  if (fallback === undefined) return;
   const npc = mutableNpc(context.state, actorId);
   if (npc === undefined) return;
-  speakIdleTopic(
-    npc,
-    selected.topic,
-    actorId,
-    dependencies,
-    events,
-    context.state,
-  );
+  speakIdleTopic(npc, fallback, actorId, dependencies, events, context.state);
 }

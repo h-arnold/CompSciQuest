@@ -29,8 +29,6 @@ export type Command =
       readonly reply?: string;
     }
   | { readonly kind: 'talk-to'; readonly actorId: string }
-  | { readonly kind: 'ask'; readonly actorId: string; readonly topic: string }
-  | { readonly kind: 'tell'; readonly actorId: string; readonly topic: string }
   | { readonly kind: 'give'; readonly actorId: string; readonly itemId: string }
   | { readonly kind: 'show'; readonly actorId: string; readonly itemId: string }
   | { readonly kind: 'unseen-actor'; readonly actorId: string }

@@ -109,6 +109,14 @@ export interface NpcStateDto {
   readonly topicUses: Readonly<Record<string, number>>;
 }
 
+`stateId` carries the actor's authored presentation state only. The active
+conversation is a runtime only `conversation?: { actorId: string }` on
+`GameState`. It is absent from `GameStateDto` in the same way as the derived
+`score`, so it is never persisted, imported or exported. `createFromDto` creates
+every restored state with no conversation, and a load, import, restart or new
+game cannot resurrect a speaker. Terminal status closes the session in the
+session observer without writing a DTO field.
+
 export interface HazardStateDto {
   readonly lastFiredTurn?: number; // omitted until first fire
   readonly timesFired: number;

@@ -4,6 +4,7 @@
 // built by authoredGame and the existing FakeElement document.
 import { afterEach, describe, expect, it } from 'vitest';
 import { authoredGame } from '../fixtures/authored';
+import { seedConversation } from '../fixtures/conversationSession';
 import {
   AI_ID,
   CHROME_AI_LINE,
@@ -23,9 +24,13 @@ import { ConversationPanel } from '../../src/ui/ConversationPanel';
 
 function chromeOf(actor: TransportActorDefinition): string {
   installFakeDocument();
+  const state = seedConversation(
+    transportState({ actorIds: [actor.id] }),
+    actor.id,
+  );
   const { game } = authoredGame({
     bundle: transportBundle({ actors: [actor] }),
-    state: transportState({ actorIds: [actor.id] }),
+    state,
   });
   const panel = new ConversationPanel();
   panel.refresh(game.getViewData());

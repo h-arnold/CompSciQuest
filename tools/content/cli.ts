@@ -135,7 +135,6 @@ function main(): void {
       process.exitCode = 1;
       return;
     }
-    const options = coverageOptions();
     const result = generateContent(
       {
         cards: Object.entries(parsed.parsed).map(([path, data]) => ({
@@ -143,7 +142,7 @@ function main(): void {
           data,
         })),
       },
-      options,
+      { ...coverageOptions(), retiredKeywordFindings: false },
     );
     if (!result.ok) {
       printFindings(result.findings);

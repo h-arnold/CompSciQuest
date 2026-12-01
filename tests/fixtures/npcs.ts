@@ -282,15 +282,13 @@ export interface NpcGameDependencies extends GameDependencies {
 function resolveNpcRaw(raw: string, actorId: string): Command | undefined {
   const phrase = raw.trim().toLowerCase();
   if (phrase === 'bye') return { kind: 'bye' };
-  const match = /^(talk|ask|tell|give|show) guide(?: (.+))?$/u.exec(phrase);
+  const match = /^(talk|give|show) guide(?: (.+))?$/u.exec(phrase);
   if (match === null) return undefined;
   const verb = match[1];
   if (verb === 'talk') return { kind: 'talk-to', actorId };
   const object = match[2];
   if (object === undefined) return undefined;
   const resolved = object === 'ring' ? ITEM_ID : object;
-  if (verb === 'ask') return { kind: 'ask', actorId, topic: resolved };
-  if (verb === 'tell') return { kind: 'tell', actorId, topic: resolved };
   return { kind: verb === 'give' ? 'give' : 'show', actorId, itemId: resolved };
 }
 
@@ -337,12 +335,6 @@ export async function submitNpc(
   );
   return { events: game.submit('npc command'), game, state };
 }
-
-export const askRing: Command = {
-  kind: 'ask',
-  actorId: ACTOR_ID,
-  topic: ITEM_ID,
-};
 
 export const talkToGuide: Command = {
   kind: 'talk-to',

@@ -106,20 +106,6 @@ export const COMMAND_TABLE: readonly CommandSpec[] = [
     group: 'People',
   },
   {
-    verb: 'ask',
-    syntax: 'ask <npc> about <topic>',
-    aliases: [],
-    group: 'People',
-    detail:
-      'Also ask about <topic>: the NPC is inferred when exactly one is present.',
-  },
-  {
-    verb: 'tell',
-    syntax: 'tell <npc> about <topic>',
-    aliases: [],
-    group: 'People',
-  },
-  {
     verb: 'give',
     syntax: 'give <npc> <item>',
     aliases: [],
@@ -162,7 +148,7 @@ const READING_THE_ROOM: readonly string[] = [
 ];
 
 // The five meta actions are UI commands, not parser verbs; COMMAND_TABLE keeps
-// its 21 verbs and this list is their single source in the Saves help group.
+// its 19 verbs and this list is their single source in the Saves help group.
 const SAVE_ACTIONS: readonly string[] = [
   'save',
   'load',

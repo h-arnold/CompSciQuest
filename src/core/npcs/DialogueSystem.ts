@@ -5,15 +5,14 @@
 import type { GameEvent } from '../events/GameEvent';
 import type { TurnContext } from '../TurnContext';
 import {
+  conversationOf,
   createNpcTopicResolver,
   endConversation,
   handleConversationTopic,
   handleIdleTopic,
   hasHandledNpcTurn,
   isLeavingRoom,
-  speakingActorIds,
   startConversation,
-  TALKING_STATE,
 } from './ConversationFlow';
 import type { NpcDependencies } from './NpcDependencies';
 
@@ -28,15 +27,13 @@ function actorIdOf(context: TurnContext): string | undefined {
   const command = context.command;
   switch (command.kind) {
     case 'talk-to':
-    case 'ask':
-    case 'tell':
     case 'give':
     case 'show': {
       return command.actorId;
     }
     case 'select-topic': {
-      // A panel choice names the speaker by position, not by actor id.
-      return speakingActorIds(context.state)[0];
+      // A panel choice names the speaker through the runtime session.
+      return conversationOf(context.state)?.actorId;
     }
     default: {
       return undefined;
@@ -48,24 +45,16 @@ function hasItem(context: TurnContext, itemId: string): boolean {
   return context.state.player.inventory.includes(itemId);
 }
 
-// The addressed actor owns the single ConversationView, so any other speaker
-// exits before the new conversation starts (npcs.md §4 step 1).
+// The runtime session owns the single ConversationView. Addressing another
+// actor ends the first session before the new one opens (npcs.md §4 step 1).
 function endOtherConversations(
   context: TurnContext,
   actorId: string,
-  dependencies: NpcDependencies,
   events: GameEvent[],
 ): void {
-  for (const speakingId of speakingActorIds(context.state)) {
-    if (speakingId !== actorId) {
-      endConversation(
-        context,
-        speakingId,
-        'another actor was addressed',
-        dependencies,
-        events,
-      );
-    }
+  const speakingId = conversationOf(context.state)?.actorId;
+  if (speakingId !== undefined && speakingId !== actorId) {
+    endConversation(context, speakingId, 'another actor was addressed', events);
   }
 }
 
@@ -74,16 +63,14 @@ function farewell(
   dependencies: NpcDependencies,
   events: GameEvent[],
 ): void {
-  const speaking = speakingActorIds(context.state);
-  if (speaking.length === 0) return;
+  const actorId = conversationOf(context.state)?.actorId;
+  if (actorId === undefined) return;
   const acknowledgement = dependencies.applier.apply({
     kind: 'message',
     text: 'Goodbye.',
   });
-  for (const event of acknowledgement) events.push(event);
-  for (const actorId of speaking) {
-    endConversation(context, actorId, 'said goodbye', dependencies, events);
-  }
+  events.push(...acknowledgement);
+  endConversation(context, actorId, 'said goodbye', events);
 }
 
 export function createDialogueSystem(
@@ -97,14 +84,9 @@ export function createDialogueSystem(
       const command = context.command;
 
       if (isLeavingRoom(command, bufferedEvents)) {
-        for (const actorId of speakingActorIds(context.state)) {
-          endConversation(
-            context,
-            actorId,
-            'left the room',
-            dependencies,
-            events,
-          );
+        const actorId = conversationOf(context.state)?.actorId;
+        if (actorId !== undefined) {
+          endConversation(context, actorId, 'left the room', events);
         }
         return events;
       }
@@ -122,10 +104,9 @@ export function createDialogueSystem(
       ) {
         return events;
       }
-      const npc = context.state.npcs[actorId];
-      if (npc === undefined) return events;
-      endOtherConversations(context, actorId, dependencies, events);
-      if (npc.stateId !== TALKING_STATE) {
+      if (context.state.npcs[actorId] === undefined) return events;
+      endOtherConversations(context, actorId, events);
+      if (conversationOf(context.state)?.actorId !== actorId) {
         startConversation(context, actorId, dependencies, events);
       }
       if (command.kind === 'talk-to') {

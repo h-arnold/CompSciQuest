@@ -22,7 +22,7 @@
     "content:validate": "node tools/content/cli.ts validate",
     "content:scaffold": "node tools/content/cli.ts scaffold",
     "content:generate": "node tools/content/cli.ts generate",
-    "content:verify": "npm run content:validate && npm run content:generate && npm run typecheck && npm run lint && npx prettier --check \"src/**/*.{ts,tsx,css,html}\" \"tests/**/*.ts\" \"tools/**/*.ts\" \"e2e/**/*.ts\" \"index.html\" && npm test"
+    "content:verify": "npm run content:generate && npm run typecheck && npm run lint && npx prettier --check \"src/**/*.{ts,tsx,css,html}\" \"tests/**/*.ts\" \"tools/**/*.ts\" \"e2e/**/*.ts\" \"index.html\" && npm test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

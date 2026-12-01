@@ -1,13 +1,10 @@
-// Mutable NPC conversation state and the primitive that routes an effect list
-// through the injected applier (npcs.md §4, §5). No authored content lives here.
+// Mutable NPC conversation state, the runtime session accessors and the
+// primitive that routes an effect list through the injected applier (npcs.md
+// §4, §5). No authored content lives here.
 import type { Effect } from '../../effects/Effect';
 import type { EffectApplier } from '../../effects/EffectApplier';
 import type { GameEvent } from '../../events/GameEvent';
-import type { GameState } from '../../GameState';
-
-// Engine roles from npcs.md §4/§6, not authored content IDs. The ready state is
-// the actor's declared initial state; "talking" is the conversation role.
-export const TALKING_STATE = 'talking';
+import type { ConversationSession, GameState } from '../../GameState';
 
 export interface MutableNpcState {
   stateId: string;
@@ -24,6 +21,21 @@ export function mutableNpc(
   return state.npcs[actorId] as MutableNpcState | undefined;
 }
 
+// The conversation is runtime state. These accessors are its single owner so
+// effects, lifecycle and the façade never re-derive a speaker from NPC states.
+export function conversationOf(
+  state: GameState,
+): ConversationSession | undefined {
+  return state.conversation;
+}
+
+export function setConversation(
+  state: GameState,
+  conversation: ConversationSession | undefined,
+): void {
+  Reflect.set(state, 'conversation', conversation);
+}
+
 export function applyAll(
   effects: readonly Effect[],
   applier: EffectApplier,
@@ -32,10 +44,4 @@ export function applyAll(
   for (const effect of effects) {
     for (const event of applier.apply(effect)) events.push(event);
   }
-}
-
-export function speakingActorIds(state: GameState): readonly string[] {
-  return Object.entries(state.npcs)
-    .filter(([, record]) => record.stateId === TALKING_STATE)
-    .map(([id]) => id);
 }

@@ -14,6 +14,10 @@ import type { PuzzleStateDto } from '../PuzzleStateDto';
 import type { QuizStateDto } from '../QuizStateDto';
 import type { GameEvent, RoomSummary } from '../events/GameEvent';
 import type { Random } from '../Random';
+import {
+  conversationOf,
+  setConversation,
+} from '../npcs/conversation-flow/ConversationState';
 import type { Effect } from './Effect';
 
 export interface EffectApplierDependencies {
@@ -441,6 +445,16 @@ function endQuiz(
   const ready = bundle?.actors.getById(actorId)?.initialStateId ?? 'ready';
   npc.stateId = ready;
   events.push({ type: 'actor-state-changed', actorId, stateId: ready });
+  // The documented reset applies to the quiz actor. The session closes only
+  // when that actor owns it; another actor's conversation stays open.
+  if (conversationOf(state)?.actorId === actorId) {
+    setConversation(state, undefined);
+    events.push({
+      type: 'conversation-ended',
+      actorId,
+      reason: 'quiz ended',
+    });
+  }
   return events;
 }
 

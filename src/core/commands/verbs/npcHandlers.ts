@@ -3,7 +3,7 @@
 // the phase-4 DialogueSystem, so these cover just the friendly preconditions.
 import type { TurnContext } from '../../TurnContext';
 import type { Effect } from '../../effects/Effect';
-import { TALKING_STATE } from '../../npcs/ConversationFlow';
+import { conversationOf } from '../../npcs/ConversationFlow';
 import type { Command } from '../Command';
 import type { CommandHandler } from '../CommandHandler';
 
@@ -11,10 +11,8 @@ function message(text: string): Effect {
   return { kind: 'message', text };
 }
 
-function isTalking(context: TurnContext): boolean {
-  return Object.values(context.state.npcs).some(
-    (npc) => npc.stateId === TALKING_STATE,
-  );
+function isInConversation(context: TurnContext): boolean {
+  return conversationOf(context.state) !== undefined;
 }
 
 function hasItem(context: TurnContext, itemId: string): boolean {
@@ -27,7 +25,7 @@ export const npcHandler: CommandHandler = (
 ): readonly Effect[] => {
   switch (command.kind) {
     case 'bye': {
-      return isTalking(context)
+      return isInConversation(context)
         ? []
         : [message('You are not in a conversation.')];
     }

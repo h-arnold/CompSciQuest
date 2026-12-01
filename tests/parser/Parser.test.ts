@@ -41,8 +41,6 @@ const NO_ALIAS_VERBS = [
   PUT,
   'look',
   'score',
-  'ask',
-  'tell',
   'give',
   'show',
   'answer',

@@ -26,7 +26,7 @@ const NEVER_DRAWN_RANDOM: Random = {
 };
 
 // A look command keeps the context neutral: the enumeration is not a
-// resolution turn, so no ask, tell, give or show verb may leak into it.
+// turn, so no give or show verb may leak into it.
 const MENU_COMMAND: Command = { kind: 'look' };
 
 function menuContext(bundle: ContentBundle, state: GameState): TurnContext {

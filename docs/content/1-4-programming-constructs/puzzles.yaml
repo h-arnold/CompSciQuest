@@ -5,7 +5,7 @@
 # KINDS list; this card carries the schema's "kind: puzzle" (zone-1 precedent).
 kind: puzzle
 areaId: 1-4-programming-constructs
-status: draft # draft | reviewed | approved (V1)
+status: approved # draft | reviewed | approved (V1)
 topicIds: [algorithms-and-pseudocode, programming-constructs]
 
 puzzles:

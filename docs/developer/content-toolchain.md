@@ -234,26 +234,40 @@ missing target.
 | `world-graph`    | Exactly one `worlds` declaration per world and every `definition.worldId` resolves; a world is declared by the area its `startAreaId` names; `startAreaId` and that area's `startRoomId` resolve by ID; when several worlds are declared, the world owning the authored start area is first in declaration order, because `GameState.createInitial()` boots from `worlds.all[0]`; every room is reachable from an area's `startRoomId`; every `covered` topic with evidence has a `complete-topic` completion source.                                                                   |
 | `hint-content`   | 2–4 levels in ascending order from 1; unlock keys from the counter namespaces; targets name a declared spec topic, puzzle, quiz or room; no level matches answer-revealing phrasing; `scorePenalty` absent or 0.                                                                                                                                                                                                                                                                                                                                                                        |
 | `hazard-content` | `authoring.telegraph` present; effects from the shared union and no `set-puzzle-*`; a declared `schedule` has positive `remainingTurns`; the area's `startRoomId` names a declared room.                                                                                                                                                                                                                                                                                                                                                                                                |
-| `npc-content`    | Defined in [npcs.md §10](npcs.md#10-structural-validation-gates), including the T5 overlap proof and the clause that reports an authored topic with a missing or blank `prompt`. Fix by adding a non blank `prompt` to the topic. It runs at authoring time and again before generation; it does not run against the runtime bundle.                                                                                                                                                                                                                                                    |
+| `npc-content`    | Defined in [npcs.md §10](npcs.md#10-structural-validation-gates), including the T5 overlap proof and the clause that reports an authored topic with a missing or blank `prompt`. Fix by adding a non blank `prompt` to the topic. `content:validate` also reports every remaining `special` keyword as a finding. Generation runs the gate with that retired keyword clause unchecked and `topicOverlap` enabled, and emits no keyword matching. It runs at authoring time and again before generation; it does not run against the runtime bundle.                                     |
 | `score-content`  | Every room, puzzle and quiz declares a non-negative integer `score`; every `spec-topics.yaml` entry carries the `SpecTopic` fields declared in [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures) and a non-empty evidence note; the mapped room, puzzle and quiz scores total at most `maxScore` ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)); every area's `startRoomId` names a declared room.                                                                                                                |
 
 ### Free-text topic-overlap proof
 
 The T5 proof is owned by [npcs.md §10.1](npcs.md#101-free-text-topic-overlap-proof).
-It runs with `npc-content` at authoring time and proves structure only;
-usefulness, tone and comprehension are authoring tests in the
+It runs with `npc-content` at authoring time and again before generation, and
+proves structure only. Typed words no longer select a topic at runtime, so a
+finding is not a claim that a menu item is unreachable. Usefulness, tone and
+comprehension are authoring tests in the
 [npcs.md A rules](npcs.md#authoring-conversation-rules-a).
 
 ## 5. Generation
 
 `npm run content:generate` validates first and, only on success, aggregates all
-areas into one generated file per kind. `npm run content:verify` runs the normal
-mechanical integration gate: `content:validate`, `content:generate`,
-`typecheck`, `lint`, a scoped Prettier check over code/test/tool/html files, and
-`test`. `content-editor` may run it as a deliberate W6 boundary exception
-because generation writes generated `src/content/authored/*.ts`; it must not
-author toolchain code or hand-edit generated files, and toolchain/verification
-failures go to `code-lead`.
+areas into one generated file per kind. Validation is split by mode.
+`npm run content:validate` runs every gate, including the clause that reports
+remaining `special` topic keywords as findings, so the cleanup list covers all
+areas at once. `npm run content:generate` validates with an explicit options
+object that leaves that retired keyword clause unchecked while keeping
+`topicOverlap` enabled. It emits no keyword matching, so generation succeeds
+while cards still carry inert match metadata. `npm run content:verify` is the
+mechanical integration gate and runs `content:generate`, `typecheck`, `lint`, a
+scoped Prettier check over code, test, tool and html files, and `test`. It
+starts at `content:generate` because that command already validates with the
+split options (retired keyword clause unchecked, `topicOverlap` enabled) and
+emits no keyword matching. This lets the gate complete while cards in not yet
+migrated areas still carry inert `special` match metadata. Standalone
+`npm run content:validate` remains the full audit that reports every remaining
+retired `special` keyword as a finding naming the owning card, so the cleanup
+list stays available in one command. `content-editor` may run `content:verify` as
+the deliberate W6 boundary exception because generation writes generated
+`src/content/authored/*.ts`. It must not author toolchain code or edit generated
+files by hand, and toolchain or verification failures go to `code-lead`.
 
 | Source                          | Generated output                                                                          |
 | ------------------------------- | ----------------------------------------------------------------------------------------- |

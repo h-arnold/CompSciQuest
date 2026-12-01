@@ -6,7 +6,7 @@
 # A1–A6, T1–T6, D6, N3–N5, D2–D4, PCK-TEACH, PCK-ACC.
 kind: npc
 areaId: 1-4-programming-constructs
-status: draft # draft | reviewed | approved (V1)
+status: approved # draft | reviewed | approved (V1)
 topicIds: [algorithms-and-pseudocode, programming-constructs]
 
 authoring:

@@ -1,0 +1,183 @@
+// Red tests for menu enumeration and index selection (plan §2 Selection;
+// matrix P-02). The enumeration contract is stable; the index path must read
+// the runtime session rather than an engine talking role.
+import { describe, expect, it } from 'vitest';
+import { resolveGameCommand } from '../../src/application/commandResolution';
+import type { Command } from '../../src/core/commands/Command';
+import type { GameState } from '../../src/core/GameState';
+import { activeTopicsFor } from '../../src/core/npcs/TopicMenu';
+import { node, topic } from '../fixtures/npcs';
+import {
+  conversationOf,
+  DEFAULT_TOPIC_ID,
+  FIRST_ACTOR_ID,
+  messagesOf,
+  NODE_ID,
+  seedConversation,
+  sessionBundle,
+  sessionGame,
+  sessionState,
+} from '../fixtures/conversationSession';
+import { catalogueOf } from '../fixtures/persistence';
+
+const QUIZ_ID = 'quiz-1';
+const QUESTION_ID = 'q-fixture-menu';
+const STANDING_FIRST = 'topic-standing-first';
+const STANDING_SECOND = 'topic-standing-second';
+const NODE_FIRST = 'topic-node-first';
+const NODE_SECOND = 'topic-node-second';
+
+function namedTopic(id: string, response: string) {
+  return topic({
+    id,
+    match: { kind: 'askTell', objectIds: [] },
+    responses: [response],
+    strategy: { kind: 'sequence' },
+  });
+}
+
+function menuBundle() {
+  const nodeFirst = namedTopic(NODE_FIRST, 'The node first reply.');
+  const nodeSecond = namedTopic(NODE_SECOND, 'The node second reply.');
+  return {
+    ...sessionBundle({
+      topics: [
+        namedTopic(DEFAULT_TOPIC_ID, 'The default reply.'),
+        namedTopic(STANDING_FIRST, 'The standing first reply.'),
+        namedTopic(STANDING_SECOND, 'The standing second reply.'),
+        nodeFirst,
+        nodeSecond,
+      ],
+      nodes: [node({ id: NODE_ID, topics: [nodeFirst, nodeSecond] })],
+    }),
+    questions: catalogueOf([
+      {
+        id: QUESTION_ID,
+        prompt: 'Fixture question?',
+        options: ['first', 'second'],
+        correctOptionIds: [0],
+        explanation: 'Fixture explanation.',
+      },
+    ]),
+    quizzes: catalogueOf([
+      {
+        id: QUIZ_ID,
+        actorId: FIRST_ACTOR_ID,
+        topicId: DEFAULT_TOPIC_ID,
+        score: 0,
+        questionIds: [QUESTION_ID],
+        passMark: 1,
+        onPass: [],
+        onFail: [],
+      },
+    ]),
+  };
+}
+
+function withActiveQuiz(state: GameState): GameState {
+  const quiz = state.quiz as {
+    activeQuizId?: string;
+    questionIds: readonly string[];
+  };
+  quiz.activeQuizId = QUIZ_ID;
+  quiz.questionIds = [QUESTION_ID];
+  return state;
+}
+
+describe('conversation menu selection (npcs.md §5, application-and-ui.md §5)', () => {
+  it('P-02: activeTopicsFor lists open node topics first, then standing topics in authored order', () => {
+    const bundle = menuBundle();
+    const state = sessionState({ activeNodeId: NODE_ID });
+
+    expect(
+      activeTopicsFor(bundle, state, FIRST_ACTOR_ID).map((entry) => entry.id),
+    ).toEqual([
+      NODE_FIRST,
+      NODE_SECOND,
+      DEFAULT_TOPIC_ID,
+      STANDING_FIRST,
+      STANDING_SECOND,
+    ]);
+    expect(
+      activeTopicsFor(bundle, sessionState(), FIRST_ACTOR_ID).map(
+        (entry) => entry.id,
+      ),
+    ).toEqual([DEFAULT_TOPIC_ID, STANDING_FIRST, STANDING_SECOND]);
+  });
+
+  it('P-02: a bare integer emits select-topic with a one based index from the session', () => {
+    const bundle = menuBundle();
+    const state = seedConversation(sessionState(), FIRST_ACTOR_ID);
+
+    const command: Command = resolveGameCommand('2', state, bundle);
+
+    expect(command).toEqual({ kind: 'select-topic', index: 2 });
+  });
+
+  it('P-02: the enumerated index answers the same topic through a full turn', () => {
+    const bundle = menuBundle();
+    const state = sessionState();
+    const { game } = sessionGame({ bundle, state });
+    game.submit('talk guide');
+
+    const events = game.submit('1');
+
+    expect(events).toContainEqual({
+      type: 'npc-spoke',
+      actorId: FIRST_ACTOR_ID,
+      text: 'The default reply.',
+    });
+    expect(conversationOf(state)?.actorId).toBe(FIRST_ACTOR_ID);
+  });
+
+  it('P-02: a bare number during a quiz remains an answer even with a session open', () => {
+    const bundle = menuBundle();
+    const state = withActiveQuiz(
+      seedConversation(sessionState(), FIRST_ACTOR_ID),
+    );
+
+    expect(resolveGameCommand('3', state, bundle)).toEqual({
+      kind: 'answer',
+      option: 3,
+    });
+  });
+
+  it('P-02: an out of range index is refused with a friendly message and no state delta', () => {
+    const bundle = menuBundle();
+    const state = seedConversation(sessionState(), FIRST_ACTOR_ID);
+    const before = JSON.stringify(state.npcs);
+    const { game } = sessionGame({ bundle, state });
+
+    const events = game.submit('9');
+
+    expect(messagesOf(events)).toEqual(['Choose a number from 1 to 3.']);
+    expect(JSON.stringify(state.npcs)).toBe(before);
+    expect(conversationOf(state)?.actorId).toBe(FIRST_ACTOR_ID);
+  });
+
+  it('P-02: an empty topic list is refused with the documented message and no state delta', () => {
+    const bundle = sessionBundle();
+    const state = seedConversation(sessionState(), FIRST_ACTOR_ID);
+    const before = JSON.stringify(state.npcs);
+    const { game } = sessionGame({ bundle, state });
+
+    const events = game.submit('1');
+
+    expect(messagesOf(events)).toEqual(['There are no topics to choose from.']);
+    expect(JSON.stringify(state.npcs)).toBe(before);
+  });
+
+  it('P-02: an active quiz keeps the session chrome but suppresses the numbered menu', () => {
+    const bundle = menuBundle();
+    const state = withActiveQuiz(
+      seedConversation(sessionState(), FIRST_ACTOR_ID),
+    );
+    const { game } = sessionGame({ bundle, state });
+
+    const view = game.getViewData();
+
+    expect(view.conversation?.actorId).toBe(FIRST_ACTOR_ID);
+    expect(view.activeQuiz?.quizId).toBe('quiz-1');
+    expect(view.conversation?.options).toEqual([]);
+  });
+});

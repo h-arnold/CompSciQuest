@@ -16,7 +16,7 @@ import type { Session } from '../core/lifecycle/Session';
 import type { Random } from '../core/Random';
 import { createHazardSystem } from '../core/hazards/HazardSystem';
 import { createDialogueSystem } from '../core/npcs/DialogueSystem';
-import { TALKING_STATE } from '../core/npcs/ConversationFlow';
+import { conversationOf } from '../core/npcs/ConversationFlow';
 import { activeTopicsFor } from '../core/npcs/TopicMenu';
 import { createPuzzleSystem } from '../core/puzzles/PuzzleSystem';
 import { createQuizSystem } from '../core/combat/QuizSystem';
@@ -488,26 +488,26 @@ export function createGame(dependencies: GameDependencies): Game {
       startFresh(createFreshState());
     },
     getViewData(): GameViewData {
-      const speaking = Object.entries(state.npcs).find(
-        ([, npc]) => npc.stateId === TALKING_STATE,
-      );
+      // The runtime session is the only conversation source. Actor states keep
+      // authored presentation and cannot resurrect a stale menu after a load.
+      const actorId = conversationOf(state)?.actorId;
       const actor =
-        speaking === undefined
+        actorId === undefined
           ? undefined
-          : dependencies.bundle.actors.getById(speaking[0]);
+          : dependencies.bundle.actors.getById(actorId);
       const topics =
-        speaking === undefined
+        actorId === undefined
           ? []
-          : activeTopicsFor(dependencies.bundle, state, speaking[0]);
+          : activeTopicsFor(dependencies.bundle, state, actorId);
       const activeQuiz = quizView(state, dependencies.bundle);
       // While a quiz runs a bare number is read as an answer, so the numbered
       // conversation menu is hidden. The talking chrome and quiz view stay.
       const conversation =
-        speaking === undefined
+        actorId === undefined
           ? undefined
           : {
-              actorId: speaking[0],
-              actorName: displayNameOf(actor, actor?.aliases[0] ?? speaking[0]),
+              actorId,
+              actorName: displayNameOf(actor, actor?.aliases[0] ?? actorId),
               ...(conversationPrompt && { prompt: conversationPrompt }),
               options:
                 state.quiz.activeQuizId === undefined

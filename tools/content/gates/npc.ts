@@ -165,6 +165,24 @@ function topicPromptFindings(cards: ParsedCardSet): readonly Finding[] {
     );
 }
 
+// Typed keyword matching is inert at runtime. Validate mode lists every
+// remaining `special` match so content work has an explicit cleanup list.
+function retiredKeywordFindings(cards: ParsedCardSet): readonly Finding[] {
+  return authoredTopics(cards).flatMap((topic) => {
+    const match = asRecord(topic.data['match']);
+    if (match?.['kind'] !== 'special') return [];
+    const keywords = stringList(match['keywords']);
+    return [
+      finding(
+        topic.path,
+        topic.entry,
+        `retired special match with keywords '${keywords.join(', ')}' needs a menu topic instead`,
+        'npc-content',
+      ),
+    ];
+  });
+}
+
 export function checkNpc(
   cards: ParsedCardSet,
   options: ValidationOptions = {},
@@ -208,6 +226,9 @@ export function checkNpc(
     ...topicPromptFindings(cards),
     ...nodeFindings,
     ...readyStateFindings(collection(cards, 'actorStates')),
+    ...(options.retiredKeywordFindings === false
+      ? []
+      : retiredKeywordFindings(cards)),
     // C7 is opt-in so direct validateCards() callers keep the eight-gate
     // contract; content:validate and generation enable it.
     ...(options.topicOverlap === true ? checkTopicOverlap(cards) : []),

@@ -1,10 +1,9 @@
 // Shared phrase-to-declared-object helper from npcs.md §3. Both the command
 // resolver and the topic selector use this one owner: a phrase that names a
-// declared ask/tell object ID is a stronger match than free text, and the
-// uniqueness rule prevents an ambiguous phrase from selecting an object.
+// declared object ID is a stronger match than free text, and the uniqueness
+// rule prevents an ambiguous phrase from selecting an object.
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { ConversationTopic } from './ConversationTopic';
-import type { TopicMatch } from './TopicMatch';
 
 export interface DeclaredObjectPhrase {
   readonly objectId: string;
@@ -28,15 +27,6 @@ function isBoundToActor(
   return topic.actorId === undefined || topic.actorId === actorId;
 }
 
-type AskTellMatch = Extract<
-  TopicMatch,
-  { readonly kind: 'ask' | 'tell' | 'askTell' }
->;
-
-function isAskTellMatch(match: TopicMatch): match is AskTellMatch {
-  return 'objectIds' in match;
-}
-
 function collectMatches(
   phrase: string,
   bundle: ContentBundle,
@@ -46,7 +36,7 @@ function collectMatches(
   for (const topic of bundle.conversationTopics.all) {
     if (!isBoundToActor(topic, actorId)) continue;
     const { match } = topic;
-    if (!isAskTellMatch(match)) continue;
+    if (!('objectIds' in match)) continue;
     for (const objectId of match.objectIds) {
       if (!isObjectName(objectId, phrase)) continue;
       const topics = matches.get(objectId) ?? [];

@@ -342,6 +342,7 @@ general game-difficulty guidance without creating a second set of runtime rules.
 ### Always provide on the baseline path
 
 - Clearly stated goals and visible obstacles.
+- Clear outcome feedback for every task and meaningful attempt, so the player knows whether to retry or move on ([content-bible.md](content-bible.md) §9, Task outcome feedback).
 - All essential clues obtainable through ordinary exploration, with at least two
   discoverable clues for every gate or puzzle (N6).
 - A clue and objective recap through existing content surfaces, without assuming

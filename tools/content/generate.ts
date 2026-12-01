@@ -9,6 +9,7 @@ import type {
   ValidationOptions,
 } from './contracts.ts';
 import {
+  asRecord,
   asText,
   collection,
   normalisedCards,
@@ -139,6 +140,16 @@ function push(outputs: Map<string, Data[]>, name: string, data: Data): void {
   outputs.get(name)?.push(data);
 }
 
+// Retired keyword matching never reaches generated content: a `special`
+// match becomes the inert catch-all the menu already enumerates.
+function emittedTopic(data: Data): Data {
+  const entry = cleanEntry(data);
+  const match = asRecord(entry['match']);
+  return match?.['kind'] === 'special'
+    ? { ...entry, match: { kind: 'askTell', objectIds: [] } }
+    : entry;
+}
+
 function nodeEntry(node: Data, topics: ReadonlyMap<string, Data>): Data {
   const topicIds = stringList(node['topicIds']);
   // Only the node's authoring-only actorId is dropped. An embedded
@@ -146,7 +157,7 @@ function nodeEntry(node: Data, topics: ReadonlyMap<string, Data>): Data {
   const clean = cleanEntry(node, 'topicIds', 'actorId');
   const embedded = topicIds.flatMap((id) => {
     const topic = topics.get(id);
-    return topic === undefined ? [] : [cleanEntry(topic)];
+    return topic === undefined ? [] : [emittedTopic(topic)];
   });
   return { ...clean, topics: embedded };
 }
@@ -154,7 +165,7 @@ function nodeEntry(node: Data, topics: ReadonlyMap<string, Data>): Data {
 function collectTopics(card: ParsedCard): readonly (readonly [string, Data])[] {
   return collection({ cards: [card] }, 'conversationTopics').map((topic) => [
     asText(topic.data['id']),
-    cleanEntry(topic.data),
+    emittedTopic(topic.data),
   ]);
 }
 
@@ -167,7 +178,13 @@ function collectCard(
   for (const key of EMITTED_EXTRA_COLLECTION_KEYS) {
     const target = TARGET_OF[key] ?? key;
     for (const item of collection(one, key)) {
-      push(outputs, target, cleanEntry(item.data));
+      push(
+        outputs,
+        target,
+        target === 'conversationTopics'
+          ? emittedTopic(item.data)
+          : cleanEntry(item.data),
+      );
     }
   }
   for (const node of collection(one, 'conversationNodes')) {
@@ -179,9 +196,13 @@ export function generateContent(
   cards: ParsedCardSet,
   options?: ValidationOptions,
 ): GenerationResult {
-  // Generation runs C7 by default; an explicit caller options object still
-  // overrides this default.
-  const settings = options ?? { topicOverlap: true };
+  // Generation always leaves retired keyword findings to validate mode. C7
+  // stays on unless a caller passes an explicit options object.
+  const settings: ValidationOptions = {
+    topicOverlap: true,
+    ...options,
+    retiredKeywordFindings: false,
+  };
   const normalised = normalisedCards(cards);
   const findings = validateCards(normalised, settings);
   if (findings.length > 0) return { ok: false, findings, files: [] };

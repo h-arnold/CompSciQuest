@@ -2,8 +2,8 @@
 // This module keeps the original import path; the implementations are grouped
 // by responsibility under ./conversation-flow.
 export {
-  speakingActorIds,
-  TALKING_STATE,
+  conversationOf,
+  setConversation,
 } from './conversation-flow/ConversationState';
 export {
   endConversation,

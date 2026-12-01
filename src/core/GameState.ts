@@ -36,9 +36,19 @@ export interface GameStateDto {
 // `score` is deliberately absent: it is derived from progress[].earnedScore
 // at restore (storage-schema.md §3.1, §7).
 
-// Runtime view of state: same data plus the derived score. createInitial()
-// starts at turn 0 (skeleton-decisions.md, S-GAP-01).
-export type GameState = GameStateDto & { readonly score: number };
+// Runtime only conversation owner. It is absent from GameStateDto so no save,
+// import or export can carry a stale speaker (storage-schema.md §3.2).
+export interface ConversationSession {
+  readonly actorId: string;
+}
+
+// Runtime view of state: same data plus the derived score and the current
+// conversation. createInitial() starts at turn 0 (skeleton-decisions.md,
+// S-GAP-01).
+export type GameState = GameStateDto & {
+  readonly score: number;
+  readonly conversation?: ConversationSession;
+};
 
 export type { AreaProgress } from './AreaProgress';
 export type { HazardStateDto } from './HazardStateDto';
@@ -78,6 +88,8 @@ function stateToDto(state: GameStateDto): GameStateDto {
 
 // Restore factory: derives the runtime total and refreshes no content-derived
 // values here — SaveManager owns the content lookup (storage-schema.md §7).
+// stateToDto enumerates persisted keys, so a restored state opens with no
+// conversation even if a caller supplies one on the incoming object.
 export function createFromDto(dto: GameStateDto): RuntimeGameState {
   const state = stateToDto(dto);
   // `score` is a live derivation, never a snapshot: ScoreTracker rewrites
@@ -95,6 +107,32 @@ export function createFromDto(dto: GameStateDto): RuntimeGameState {
       return stateToDto(runtime);
     },
   };
+  // A runtime state already has live collaborators bound to its mutable
+  // substates. When one is normalised again, share the conversation and quiz
+  // fields only, so a session or quiz opened through the derived state is
+  // visible on the live state without copying counters such as the turn.
+  // A plain DTO gets no session.
+  if ('score' in dto) {
+    const source = dto as GameState;
+    Object.defineProperties(runtime, {
+      conversation: {
+        configurable: true,
+        enumerable: true,
+        get: (): ConversationSession | undefined => source.conversation,
+        set: (value: ConversationSession | undefined): void => {
+          Reflect.set(source, 'conversation', value);
+        },
+      },
+      quiz: {
+        configurable: true,
+        enumerable: true,
+        get: () => source.quiz,
+        set: (value: GameStateDto['quiz']): void => {
+          Reflect.set(source, 'quiz', value);
+        },
+      },
+    });
+  }
   return runtime;
 }
 

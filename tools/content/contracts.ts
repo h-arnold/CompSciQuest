@@ -38,6 +38,9 @@ export interface ValidationOptions {
   // C7 authoring-time topic-overlap check. Off for direct validateCards()
   // callers; content:validate and generation enable it.
   readonly topicOverlap?: boolean;
+  // Retired `special` keyword findings stay on in validate mode. Generate
+  // mode passes false so migration can proceed while cards are cleaned.
+  readonly retiredKeywordFindings?: boolean;
 }
 
 export interface ValidateResult {

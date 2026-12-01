@@ -1,13 +1,6 @@
 // Canonical contracts from architecture.md §7.
 export type Direction =
-  | 'north'
-  | 'south'
-  | 'east'
-  | 'west'
-  | 'up'
-  | 'down'
-  | 'in'
-  | 'out';
+  'north' | 'south' | 'east' | 'west' | 'up' | 'down' | 'in' | 'out';
 
 export interface Position {
   readonly worldId: string;

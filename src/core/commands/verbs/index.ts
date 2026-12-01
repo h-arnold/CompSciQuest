@@ -312,6 +312,8 @@ function useHandler(command: Command, context: TurnContext): readonly Effect[] {
   );
 }
 
+// During a conversation this shows the actor's authored state description:
+// the runtime session never overwrites stateId with an engine role.
 function examineHandler(
   command: Command,
   context: TurnContext,
@@ -475,8 +477,6 @@ const HANDLERS: { readonly [K in Command['kind']]: CommandHandler } = {
   help: () => [message(helpText())],
   unknown: fixedMessage(UNKNOWN_COMMAND_MESSAGE),
   'talk-to': npcHandler,
-  ask: npcHandler,
-  tell: npcHandler,
   give: npcHandler,
   show: npcHandler,
   'unseen-actor': unseenActorHandler,
