@@ -210,7 +210,7 @@ does not receive the intended line.
 | T3  | Node flow                  | Use a `ConvNode` only for a deliberate teaching beat. A node whose `isSticky` is false closes on the first answer that is not its default, or on an idle turn ([§5](#5-conversation-nodes)). `isSticky: true` needs an explicit reason. Conversation ends on `bye`, leaving the room or starting a quiz. There is no turn timeout.                                                                                                                                                                                                   | `content-critic`, `npc-content`                            | A4                                                                                     |
 | T4  | Bindings and data shape    | Use the shared `Effect` union and IDs and aliases from the brief and approved cards; never duplicate their vocabulary. Bind every authored topic and node with `actorId`; a global topic is valid only when the brief explicitly asks for one, and the runtime admits an unbound topic as globally reachable. Give every actor an in-character free-text catch-all, keep the ready state silent, mark an unproduced node reserved with a reason, and use only schema-admitted variants. Authoring metadata stays under `authoring:`. | `npc-content`, `content-critic` (D6 placement)             | [shared-rules.md §9](shared-rules.md#9-content-registration), [§8](#8-npc-card-format) |
 | T5  | One live free-text target  | Leave at most one non-default `ask`/`tell`/`askTell` topic selectable for any input. Free text reaches the first active topic in declaration order; order and IDs are not specificity rules. Make overlaps mutually exclusive with complementary `isActive` conditions; `ask` and `tell` are one class ([§3](#3-commands-and-topic-resolution)).                                                                                                                                                                                     | `npc-content`, [§10.1](#101-free-text-topic-overlap-proof) | [§3](#3-commands-and-topic-resolution)                                                 |
-| T6  | Prompt truthfulness        | Each non-default topic with a D6 `takeaway` carries a `prompt`. A `prompt` advertises only player vocabulary that reaches an active topic in the same state, node and location. It never names an internal ID or promises a room-scoped topic from a global catch-all; a global catch-all prompt is safe wherever the actor can be addressed.                                                                                                                                                                                        | `content-critic`, V4 trace                                 | A2, D6                                                                                 |
+| T6  | Prompt truthfulness        | Every authored topic carries a non blank `prompt`. A `prompt` advertises only player vocabulary that reaches an active topic in the same state, node and location. It never names an internal ID or promises a room-scoped topic from a global catch-all; a global catch-all prompt is safe wherever the actor can be addressed.                                                                                                                                                                                                     | `npc-content`, `content-critic`, V4 trace                  | A2, D6                                                                                 |
 
 ### Choosing the mechanism
 
@@ -301,6 +301,13 @@ export interface ConversationTopic {
   readonly prompt?: string; // "(You could ask why.)"
 }
 ```
+
+Every authored conversation topic carries a non blank `prompt`. The
+`npc-content` gate reports a topic whose `prompt` is missing or blank. The
+prompt supplies the numbered menu label with parentheses stripped
+([application-and-ui.md §7.2](application-and-ui.md#72-view-data)). The runtime
+DTO keeps `prompt` optional so an imported save with no prompt still loads.
+Only authored content must supply it.
 
 A topic may carry an optional `actorId` binding
 ([§8 "Actor binding"](#8-npc-card-format)): a bound topic is reachable only from
@@ -492,11 +499,13 @@ the sole writer of `activeNodeId`: the flow layer never re-writes it.
 
 - A node's special topics match on keywords from `ParsedCommand` tokens, not on
   resolved object IDs. This is why `TopicResolver` exists.
-- Non-default topics with a D6 `takeaway` carry a `prompt`, surfaced through
-  `topic-suggested` (T6). The panel derives each numbered label from that
-  prompt ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)).
-  Authors keep the active prompts on one actor distinct, because the engine
-  does not disambiguate two labels that match.
+- Every authored topic carries a non blank `prompt` (T6), surfaced through
+  `topic-suggested` when the topic is selected. The panel derives each numbered
+  label from that prompt with parentheses stripped
+  ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)). A missing
+  or blank prompt fails `npc-content`, so an empty numbered label occurs only in
+  a malformed imported save. Authors keep the active prompts on one actor
+  distinct, because the engine does not disambiguate two labels that match.
 
 Example shape: after explaining a topic, the NPC enters node `explain-evaluate`;
 its special topic `ask why` is active until asked; the default topic repeats the
@@ -601,6 +610,10 @@ conversationNodes:
       note: Deliberate one-turn teaching beat (T3).
 ```
 
+Every conversation topic on an authored card carries a non blank `prompt`,
+including default and catch all topics. A missing or blank prompt fails
+`npc-content` ([§10](#10-structural-validation-gates)).
+
 | Concern             | MUST                                                                                                                                                                                                                                                                                                                                                                                    |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Topic vocabulary    | Record `objectIds`, `itemIds` or `keywords` from the brief and approved cards; never duplicate their aliases. Resolve every topic ID to a `## Topic: <id>` heading in `COVERAGE.md` or a declared spec topic; `content-critic` checks conformance with the brief and cards ([§9](#9-reviewer-and-playtest-checks)).                                                                     |
@@ -659,9 +672,9 @@ The `npc-content` gate runs at authoring time in `content:validate` and again
 before generation, never against the runtime bundle
 ([content-toolchain.md §4](content-toolchain.md#4-validation)).
 
-| Gate          | Checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `npc-content` | Every topic and node `actorId` names a declared actor; a resolving `defaultTopicId` belongs to that actor's topics; node `topicIds` resolve; an unproduced node carries `authoring.reserved: true` with a reason; `actorstate-ready` authors no `onEnter`; T5 overlap ([§10.1](#101-free-text-topic-overlap-proof)). It does not check location or catch-all scope, resolve `itemId`s or keywords, or check aliases against the brief and cards; `content-critic` checks those in [§9](#9-reviewer-and-playtest-checks). |
+| Gate          | Checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npc-content` | Every topic and node `actorId` names a declared actor; a resolving `defaultTopicId` belongs to that actor's topics; node `topicIds` resolve; an unproduced node carries `authoring.reserved: true` with a reason; `actorstate-ready` authors no `onEnter`; T5 overlap ([§10.1](#101-free-text-topic-overlap-proof)). Every authored topic carries a non blank `prompt`. It does not check location or catch-all scope, resolve `itemId`s or keywords, or check aliases against the brief and cards; `content-critic` checks those in [§9](#9-reviewer-and-playtest-checks). |
 
 ### 10.1 Free-text topic-overlap proof
 

@@ -229,7 +229,9 @@ the interaction and scenery shape checks shared with authoring:
 NPC actor binding is checked at authoring time: every authored topic and node
 carries an `actorId` that resolves to one actor, except for a brief-approved
 global topic, and the `npc-content` gate enforces it
-([npcs.md §8 "Actor binding"](npcs.md#8-npc-card-format)). That
+([npcs.md §8 "Actor binding"](npcs.md#8-npc-card-format)). The same gate
+requires a non blank `prompt` on every authored topic
+([npcs.md §10](npcs.md#10-structural-validation-gates)). That
 gate is authoring-only, so boot does not re-check it. The remaining shape checks (stray
 keys outside `authoring:`, document `status`, unresolved `todo` placeholders)
 run only in `npm run content:validate` on the YAML. The four
@@ -1051,7 +1053,11 @@ NOT also render `conversation.prompt`. A numbered selection keeps that canonical
 `ConversationView.options` carries the enumerated conversation topics while an
 actor is talking: each entry has an `index` starting at one and a `label`
 derived from the topic's `prompt` via `menuLabel`, not from
-`ConversationView.prompt`. With no quiz active, `Game.getViewData()` supplies
+`ConversationView.prompt`. An authored topic must carry a non blank `prompt`
+([npcs.md §2](npcs.md#2-model)), and `menuLabel` strips parentheses from it. A
+missing or blank prompt fails the `npc-content` gate in authored content, so an
+empty label occurs only for a malformed imported save. With no quiz active,
+`Game.getViewData()` supplies
 the list from `activeTopicsFor`. While a quiz is active the conversation menu
 is suppressed, so `options` is empty and the `Talking with X.` chrome remains.
 In that state a bare number is an `answer` (§5). When no conversation is
