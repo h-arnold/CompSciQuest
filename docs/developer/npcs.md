@@ -281,7 +281,7 @@ export type TopicMatch =
     }
   | { readonly kind: 'give' | 'show'; readonly itemIds: readonly string[] }
   | {
-      readonly kind: 'command' | 'special';
+      readonly kind: 'special';
       readonly keywords: readonly string[];
     };
 
@@ -395,9 +395,9 @@ overlap proof (T5), but the command check applies on the keyword, object and
 free-text paths: an `ask`-only topic cannot answer `tell`, a `tell`-only topic
 cannot answer `ask`, and `askTell` accepts both. Content must not rely on a
 keyword or an ID word as a tie-break inside that class; two such topics on one
-actor must be mutually exclusive in `isActive` (T5). A `command`/`special`
-keyword, or a phrase naming one declared object ID, addresses one topic among
-several active ask/tell topics.
+actor must be mutually exclusive in `isActive` (T5). A `special` keyword, or a
+phrase naming one declared object ID, addresses one topic among several active
+ask/tell topics.
 
 Object and NPC aliases must be **globally unique**, validated when content is
 loaded. This keeps `NameResolver` unambiguous without a disambiguation prompt.
@@ -476,6 +476,12 @@ from the node's own topics exits the node and the conversation continues. Any
 other answer, or an idle `talk-to`, ends the node and the conversation. Set
 `isSticky: true` when the beat needs several of its own answers before it
 closes, and record the reason in `authoring.note` (T3).
+
+A topic picked by its menu index follows these rules exactly as the same topic
+answered by free text does. Node membership and default status come from the
+enumerated topic, not from the input form. A node's `special` topic picked by
+number exits a non-sticky node and keeps the conversation open, while a node's
+default topic picked by number keeps the node open.
 
 **Nested transitions.** A node's `onEnterEffects` join the same sequential
 application as the topic effects that opened the node, with last write
@@ -656,11 +662,11 @@ before generation, never against the runtime bundle
 
 ### 10.1 Free-text topic-overlap proof
 
-This is T5's authoring-time test. The gate compares topics that can receive the
-same free-text input: non-default `ask`/`tell`/`askTell` topics and `command`
-topics with keywords. `give` pairs with `give` and `show` with `show` only when
-their `itemIds` intersect; a give/show topic is never compared with a free-text
-topic. A `special` topic is outside T5.
+This is T5's authoring-time test. The gate compares non-default
+`ask`/`tell`/`askTell` topics that can receive the same free-text input. `give`
+pairs with `give` and `show` with `show` only when their `itemIds` intersect. A
+give/show topic is never compared with a free-text topic. A `special` topic is
+outside T5.
 
 A pair is reported unless `isActive` is provably exclusive. The proof covers
 complements of `flag-set`, `npc-knows`, `has-item`, `visited-room`,

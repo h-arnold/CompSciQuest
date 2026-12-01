@@ -124,7 +124,7 @@ describe('conversation flow (npcs.md §4)', () => {
     });
     const stateTopic = topic({
       id: 'state-why',
-      match: { kind: 'command', keywords: ['why'] },
+      match: { kind: 'special', keywords: ['why'] },
       responses: ['STATE REPLY'],
     });
     const bundle = npcBundle({

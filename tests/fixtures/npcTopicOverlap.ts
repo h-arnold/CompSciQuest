@@ -134,10 +134,6 @@ export function specialTopic(id: string, keywords: readonly string[]): Data {
   return topic({ id, match: { kind: 'special', keywords } });
 }
 
-export function commandTopic(id: string, keywords: readonly string[]): Data {
-  return topic({ id, match: { kind: 'command', keywords } });
-}
-
 export function node(overrides: Data = {}): Data {
   return {
     id: 'node-clerk',

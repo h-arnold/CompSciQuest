@@ -109,7 +109,7 @@ function cleanParsedSet() {
       conversationTopics: [
         {
           id: 'topic-alpha',
-          match: { kind: 'command', keywords: ['alpha'] },
+          match: { kind: 'special', keywords: ['alpha'] },
           isActive: { kind: 'flag-set', flag: GATE_FLAG },
           responses: ['A synthetic reply.'],
           strategy: { kind: 'once' },

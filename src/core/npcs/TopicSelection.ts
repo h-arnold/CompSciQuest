@@ -24,10 +24,7 @@ type AskTellMatch = Extract<
   { readonly kind: 'ask' | 'tell' | 'askTell' }
 >;
 type GiveShowMatch = Extract<TopicMatch, { readonly kind: 'give' | 'show' }>;
-type KeywordMatch = Extract<
-  TopicMatch,
-  { readonly kind: 'command' | 'special' }
->;
+type KeywordMatch = Extract<TopicMatch, { readonly kind: 'special' }>;
 
 // The match kinds are checked in one place so no equality chain is repeated
 // across the selection helpers (npcs.md §2).
@@ -57,15 +54,7 @@ function isGiveShowMatch(match: TopicMatch): match is GiveShowMatch {
 }
 
 function isKeywordMatch(match: TopicMatch): match is KeywordMatch {
-  switch (match.kind) {
-    case 'command':
-    case 'special': {
-      return true;
-    }
-    default: {
-      return false;
-    }
-  }
+  return match.kind === 'special';
 }
 
 // Ask and tell share one free-text class (npcs.md §3/§4); the verb also gates

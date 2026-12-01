@@ -6,6 +6,6 @@ export type TopicMatch =
     }
   | { readonly kind: 'give' | 'show'; readonly itemIds: readonly string[] }
   | {
-      readonly kind: 'command' | 'special';
+      readonly kind: 'special';
       readonly keywords: readonly string[];
     };

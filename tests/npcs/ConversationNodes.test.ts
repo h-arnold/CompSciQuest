@@ -138,7 +138,7 @@ describe('conversation nodes (npcs.md §5)', () => {
   it('NPC-NODE-04: a non-sticky node is no longer active after one turn', async () => {
     const next = topic({
       id: 'topic-again',
-      match: { kind: 'command', keywords: ['again'] },
+      match: { kind: 'askTell', objectIds: ['again'] },
       responses: ['Again.'],
     });
     const bundle = npcBundle({
@@ -243,7 +243,7 @@ describe('conversation nodes (npcs.md §5)', () => {
   it('NPC-GAP-05: one-turn node expiry emits node-exited and restores the ready state', async () => {
     const next = topic({
       id: 'topic-next',
-      match: { kind: 'command', keywords: ['next'] },
+      match: { kind: 'askTell', objectIds: ['next'] },
       responses: ['Next.'],
     });
     const bundle = npcBundle({
