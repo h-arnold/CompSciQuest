@@ -12,12 +12,19 @@ import type { GameEvent } from '../../src/core/events/GameEvent';
 import { loadGame } from '../fixtures/persistence';
 import {
   ACTOR_ID,
+  DEFAULT_TOPIC_ID,
+  defaultTopic,
+  eventTypes,
+  NODE_ID,
+  node,
   npcBundle,
   npcDto,
   npcGameDependencies,
   npcState,
+  spokenTexts,
   TALKING,
   topic,
+  WHY_TOPIC_ID,
 } from '../fixtures/npcs';
 import { makeParserBundle, makeParserState } from '../fixtures/parser';
 import { loadSeam } from '../fixtures/seams';
@@ -100,6 +107,75 @@ describe('DM-SEL-1: a bare integer while talking selects the indexed topic exact
   });
 });
 
+describe('DM-SEL-1: indexed picks keep node semantics (npcs.md §5)', () => {
+  it('DM-SEL-1: a numbered pick of a node special topic exits only the node and keeps talking', async () => {
+    const special = topic({
+      id: WHY_TOPIC_ID,
+      match: { kind: 'special', keywords: ['why'] },
+      responses: ['Because binary matters.'],
+    });
+    const bundle = npcBundle({
+      topics: [special, defaultTopic()],
+      nodes: [node({ isSticky: false, topics: [special] })],
+    });
+    const state = npcState({
+      npcs: {
+        [ACTOR_ID]: npcDto({ stateId: TALKING, activeNodeId: NODE_ID }),
+      },
+    });
+    const game = await loadGame(
+      npcGameDependencies({
+        bundle,
+        state,
+        command: { kind: 'look' },
+        resolve: (raw) => resolveGameCommand(raw, state, bundle),
+      }),
+    );
+
+    // The node topic is enumerated first, so "1" is the special topic.
+    const events = game.submit('1');
+
+    expect(events).toContainEqual({
+      type: 'node-exited',
+      actorId: ACTOR_ID,
+    });
+    expect(spokenTexts(events)).toContain('Because binary matters.');
+    expect(eventTypes(events)).not.toContain('conversation-ended');
+    expect(state.npcs[ACTOR_ID]?.stateId).toBe(TALKING);
+  });
+
+  it('DM-SEL-1: a numbered pick of the node default topic keeps the node open', async () => {
+    const bundle = npcBundle({
+      topics: [defaultTopic('Please answer the question.')],
+      nodes: [node({ isSticky: false, defaultTopicId: DEFAULT_TOPIC_ID })],
+    });
+    const state = npcState({
+      npcs: {
+        [ACTOR_ID]: npcDto({ stateId: TALKING, activeNodeId: NODE_ID }),
+      },
+    });
+    const game = await loadGame(
+      npcGameDependencies({
+        bundle,
+        state,
+        command: { kind: 'look' },
+        resolve: (raw) => resolveGameCommand(raw, state, bundle),
+      }),
+    );
+
+    // The default is the only enumerated topic, so "1" is that default.
+    const events = game.submit('1');
+
+    expect(events).not.toContainEqual({
+      type: 'node-exited',
+      actorId: ACTOR_ID,
+    });
+    expect(eventTypes(events)).not.toContain('conversation-ended');
+    expect(state.npcs[ACTOR_ID]?.activeNodeId).toBe(NODE_ID);
+    expect(spokenTexts(events)).toContain('Please answer the question.');
+  });
+});
+
 describe('DM-SEL-2: a bare number with no conversation stays a friendly unknown', () => {
   it('DM-SEL-2: the resolver returns unknown and leaves state unchanged', async () => {
     const resolve = await loadResolver();
@@ -141,8 +217,7 @@ describe('DM-SEL-3: an out-of-range index is refused without ending the conversa
 
     const texts = messageTexts(events);
     expect(texts).toHaveLength(1);
-    expect(texts[0] ?? '').toMatch(/1/);
-    expect(texts[0] ?? '').toMatch(/2/);
+    expect(texts[0] ?? '').toBe('Choose a number from 1 to 2.');
     expect(events).not.toContainEqual({
       type: 'npc-spoke',
       actorId: ACTOR_ID,

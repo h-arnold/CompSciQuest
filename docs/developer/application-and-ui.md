@@ -495,11 +495,14 @@ A bare integer typed while a conversation is active emits `select-topic` with
 an index starting at one that resolves through the same topic enumeration the
 conversation panel rendered. A quiz-active bare integer keeps `answer`
 precedence, so `answer` wins while a quiz is running. With no conversation
-active, a bare integer stays the friendly `unknown` command.
+active, a bare integer stays the friendly `unknown` command. An indexed
+selection applies the same conversation rules as answering the same topic with
+free text, including node exit and the handling of a default topic
+([npcs.md §5](npcs.md#5-conversation-nodes)).
 
 An out of range or inactive index produces an engine generated refusal
 message rather than a parser error: `Choose a number from 1 to <n>.`, where
-`<n>` is the count of available topics. This resolves matrix gap 4.
+`<n>` is the count of available topics.
 
 ```ts
 // src/core/commands/CommandHandler.ts

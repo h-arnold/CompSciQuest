@@ -21,6 +21,7 @@ import { activeNode } from './ActiveNode';
 import {
   findDefaultTopic,
   isActorOutOfRoom,
+  isDefaultTopic,
   selectTopic,
   type SelectedTopic,
 } from './TopicSelection';
@@ -300,17 +301,34 @@ function fallBackAfterOnce(
     : { topic: fallback, fromNode: false, isDefault: true };
 }
 
+interface IndexedSelection {
+  readonly selected: SelectedTopic;
+  readonly resolved: ResolvedTopic;
+}
+
 // The panel enumerates active topics through TopicMenu. A bare index picks
-// the same item. An index outside that list is refused with one friendly
+// the same item with the same node and default semantics as a phrase answer:
+// node membership comes from the open node and the default flag from the
+// topic itself. A keyword topic carries a keyword resolution so its special
+// exit can fire. An index outside the list is refused with one friendly
 // message and no state change.
 function selectionFromIndex(
   context: TurnContext,
   actorId: string,
   dependencies: NpcDependencies,
+  node: ConversationNode | undefined,
   index: number,
   events: GameEvent[],
-): SelectedTopic | undefined {
+): IndexedSelection | undefined {
   const topics = activeTopicsFor(context.bundle, context.state, actorId);
+  if (topics.length === 0) {
+    applyAll(
+      [{ kind: 'message', text: 'There are no topics to choose from.' }],
+      dependencies.applier,
+      events,
+    );
+    return undefined;
+  }
   const topic = topics[index - 1];
   if (topic === undefined) {
     applyAll(
@@ -325,7 +343,18 @@ function selectionFromIndex(
     );
     return undefined;
   }
-  return { topic, fromNode: false, isDefault: false };
+  const resolved: ResolvedTopic =
+    topic.match.kind === 'special'
+      ? { kind: 'keyword', topicId: topic.id }
+      : { kind: 'free-text', text: '' };
+  return {
+    selected: {
+      topic,
+      fromNode: node?.topics.some((entry) => entry.id === topic.id) === true,
+      isDefault: isDefaultTopic(topic),
+    },
+    resolved,
+  };
 }
 
 // One owner for the reply and effects of a matched topic, shared by the phrase
@@ -404,14 +433,15 @@ export function handleConversationTopic(
   if (npc === undefined) return;
   const node = activeNode(context.bundle, context.state, actorId);
   if (command.kind === 'select-topic') {
-    const selected = selectionFromIndex(
+    const indexed = selectionFromIndex(
       context,
       actorId,
       dependencies,
+      node,
       command.index,
       events,
     );
-    if (selected !== undefined) {
+    if (indexed !== undefined) {
       respondToTopic(
         context,
         actorId,
@@ -419,8 +449,8 @@ export function handleConversationTopic(
         events,
         npc,
         node,
-        { kind: 'free-text', text: '' },
-        selected,
+        indexed.resolved,
+        indexed.selected,
       );
     }
     return;
