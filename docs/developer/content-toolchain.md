@@ -247,7 +247,13 @@ usefulness, tone and comprehension are authoring tests in the
 ## 5. Generation
 
 `npm run content:generate` validates first and, only on success, aggregates all
-areas into one generated file per kind:
+areas into one generated file per kind. `npm run content:verify` runs the normal
+mechanical integration gate: `content:validate`, `content:generate`,
+`typecheck`, `lint`, a scoped Prettier check over code/test/tool/html files, and
+`test`. `content-editor` may run it as a deliberate W6 boundary exception
+because generation writes generated `src/content/authored/*.ts`; it must not
+author toolchain code or hand-edit generated files, and toolchain/verification
+failures go to `code-lead`.
 
 | Source                          | Generated output                                                                          |
 | ------------------------------- | ----------------------------------------------------------------------------------------- |

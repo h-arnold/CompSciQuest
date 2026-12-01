@@ -1,0 +1,63 @@
+#!/bin/sh
+set -u
+
+repo_root=$(git rev-parse --show-toplevel) || {
+  echo "lint-staged: unable to locate the repository root" >&2
+  exit 1
+}
+cd "$repo_root" || {
+  echo "lint-staged: unable to enter $repo_root" >&2
+  exit 1
+}
+
+temporary_directory=$(mktemp -d "${TMPDIR:-/tmp}/compsciquest-lint-staged.XXXXXX") || {
+  echo "lint-staged: unable to create a temporary directory" >&2
+  exit 1
+}
+staged_files="$temporary_directory/staged-files"
+status_file="$temporary_directory/failures"
+
+cleanup() {
+  rm -rf "$temporary_directory"
+}
+trap cleanup 0
+trap 'exit 1' HUP INT TERM
+
+: >"$status_file" || {
+  echo "lint-staged: unable to initialise the failure marker" >&2
+  exit 1
+}
+
+if ! git diff --cached --name-only --diff-filter=ACMR -z >"$staged_files"; then
+  echo "lint-staged: unable to list staged files" >&2
+  exit 1
+fi
+
+if ! xargs -0 -r sh -c '
+  status_file=$1
+  shift
+  for file do
+    case $file in
+      *.js|*.ts)
+        echo "lint-staged: linting $file"
+        if git show ":$file" | npx --no-install eslint --stdin --stdin-filename "$file"; then
+          :
+        else
+          echo 1 >>"$status_file" || exit 1
+        fi
+        ;;
+    esac
+  done
+  exit 0
+' lint-staged "$status_file" <"$staged_files"; then
+  echo "lint-staged: unable to lint every staged file" >&2
+  exit 1
+fi
+
+if [ -s "$status_file" ]; then
+  failure_count=$(wc -l <"$status_file" | tr -d ' ')
+  echo "lint-staged: linting failed for $failure_count staged JavaScript/TypeScript file(s)" >&2
+  exit 1
+fi
+
+exit 0

@@ -201,6 +201,13 @@ requirement.
   `docs/developer/**` and may change either without clearance from another
   agent. Design decisions stay with the user; course facts stay with
   `docs/exam-specs/**`.
+- **Content W6 exception.** `content-editor` may run the mechanical W6
+  integration (`npm run content:validate`, `npm run content:generate`,
+  `npm run content:verify`) for accepted content. This is a deliberate boundary
+  exception because generation writes generated `src/content/authored/*.ts`;
+  `content-editor` must not author toolchain code or hand-edit generated files.
+  Toolchain/generator/verification failures it cannot fix as content go to
+  `code-lead`.
 - AGENTS files route; documentation files own policy; recorded design
   decisions in `docs/developer/**` remain user-owned
   (`content-toolchain.md` §6). Keep `AGENTS.md` cross-cutting: module rules

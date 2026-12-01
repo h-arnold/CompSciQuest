@@ -9,6 +9,7 @@
     "typecheck": "node node_modules/typescript-7/bin/tsc --noEmit",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
+    "prepare": "husky",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "lint:md": "markdownlint-cli2",
@@ -20,7 +21,8 @@
     "test:e2e": "playwright test",
     "content:validate": "node tools/content/cli.ts validate",
     "content:scaffold": "node tools/content/cli.ts scaffold",
-    "content:generate": "node tools/content/cli.ts generate"
+    "content:generate": "node tools/content/cli.ts generate",
+    "content:verify": "npm run content:validate && npm run content:generate && npm run typecheck && npm run lint && npx prettier --check \"src/**/*.{ts,tsx,css,html}\" \"tests/**/*.ts\" \"tools/**/*.ts\" \"e2e/**/*.ts\" \"index.html\" && npm test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -29,6 +31,7 @@
     "eslint-plugin-sonarjs": "^4.2.2",
     "eslint-plugin-unicorn": "^80.0.0",
     "globals": "^17.14.0",
+    "husky": "^9.1.7",
     "markdownlint-cli2": "^0.24.2",
     "playwright": "1.65.1",
     "prettier": "^3.10.1",
