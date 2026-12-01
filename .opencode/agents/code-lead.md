@@ -120,11 +120,14 @@ ID, exact matrix IDs, authoritative document sections, file paths it may edit,
 its scratchpad output path and its definition of done. Do not assume a child saw
 this conversation.
 
-For an accepted content area handed over by `content-editor` in W6, run
-`npm run content:validate`, `npm run content:generate`, then `npm test`,
-`npm run typecheck`, `npm run lint` and `npx prettier --check` on the changed
-files, and commit the generated TypeScript. This is a mechanical handoff, not a
-second authoring pass: do not rewrite YAML cards or invent course facts.
+For an accepted content area, `content-editor` owns the normal W6 mechanical
+integration: `npm run content:validate`, `npm run content:generate`, then
+`npm run content:verify`. Treat this as a deliberate boundary exception where
+the content editor runs the generator command that writes generated
+`src/content/authored/*.ts`; it must not author toolchain code or hand-edit
+generated files. If content-editor reports a generation/verification failure it
+cannot fix as content, take over the slice: diagnose, fix the toolchain or code
+issue, run the same verification, and commit as appropriate.
 
 For that area's W7 content playtest, `content-editor` dispatches `play-tester`
 directly with the accepted area's ordered path, gate table and reachability
