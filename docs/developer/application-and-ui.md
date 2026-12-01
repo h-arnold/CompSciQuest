@@ -802,8 +802,9 @@ other command keeps the echo rule.
 
 The suggested prompt has one on-screen owner: the canonical `topic-suggested`
 line in the `.output-log` transcript, rendered as a Markdown block above.
-`ConversationPanel` shows `Talking with X.` only and MUST NOT also render
-`conversation.prompt`. Both answer forms in a prompt such as
+`ConversationPanel` renders `Talking with X.` (and the numbered options list)
+and MUST NOT also render `conversation.prompt`. Both answer forms in a prompt such
+as
 `(You could ask ai yes or ask ai no.)` therefore appear exactly once each, with
 nothing lost. `ConversationView.prompt` remains in `GameViewData` for other
 consumers and metadata (§7.2).
@@ -955,6 +956,10 @@ export interface ConversationView {
   readonly actorId: string;
   readonly actorName: string;
   readonly prompt?: string; // omitted when there is no suggestion
+  readonly options: readonly {
+    readonly index: number;
+    readonly label: string;
+  }[]; // enumerated topics, supplied by Game.getViewData() while talking
 }
 
 export interface HintView {
@@ -1000,7 +1005,18 @@ shows more visits than the area has rooms.
 
 `ConversationView.prompt` stays in the view model for other consumers and
 metadata. The suggested prompt reaches the player through the `topic-suggested`
-transcript line (§6.1); `ConversationPanel` renders only `Talking with X.`.
+transcript line (§6.1); `ConversationPanel` renders `Talking with X.` and MUST
+NOT also render `conversation.prompt`.
+
+`ConversationView.options` carries the enumerated conversation topics while an
+actor is talking: each entry has an `index` starting at one and a `label`
+derived from the topic's prompt via `menuLabel`. `Game.getViewData()` supplies
+the list from `activeTopicsFor` during a conversation. When no conversation is
+active the whole `conversation` view is undefined, so the list is absent with it.
+
+`ConversationPanel` renders `Talking with X.` followed by the numbered
+`options` list as an `<ol class="conversation-options">` when entries exist,
+and is hidden when no conversation is active.
 
 `ducksCollected` and `ducksTotal` are optional on the interface so hand-built
 views can omit them; `Game.getViewData()` always supplies both. `ducksTotal` is

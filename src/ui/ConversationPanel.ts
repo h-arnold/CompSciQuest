@@ -9,6 +9,8 @@ export class ConversationPanel {
   constructor() {
     this.element = document.createElement('div');
     this.element.className = 'conversation-panel';
+    this.element.setAttribute('role', 'region');
+    this.element.setAttribute('aria-label', 'Conversation');
     this.element.hidden = true;
   }
 

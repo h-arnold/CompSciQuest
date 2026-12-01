@@ -990,7 +990,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (You could ask Nia about the observation card.)
+      (You could ask Nia what the observation card shows.)
     authoring:
       note: >-
         Intake-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag negation
@@ -1096,7 +1096,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (You could ask Mateo about the instruction card.)
+      (You could ask Mateo what the instruction card shows.)
     authoring:
       note: >-
         Demonstration-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag
@@ -1199,7 +1199,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (You could ask Kofi about the practice crank.)
+      (You could ask Kofi what the practice crank shows.)
     authoring:
       note: >-
         Demonstration-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag
@@ -1304,9 +1304,7 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (Ask Priya about the audit card to enter or resume. If no choice exists, ask
-      her CHECKED or ASSUMED. Once you have chosen, tell her in your own words what
-      you checked and what it showed.)
+      (You could ask Priya what the audit card shows.)
     authoring:
       note: >-
         Records-scoped, non-producing DefaultAskTellTopic and the default inside
