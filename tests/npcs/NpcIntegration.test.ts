@@ -104,6 +104,7 @@ describe('NPC integration (application-and-ui.md §4, §8)', () => {
           actorId: ACTOR_ID,
           actorName: 'Guide',
           prompt,
+          options: [],
         },
       }),
     );

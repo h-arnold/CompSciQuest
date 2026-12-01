@@ -25,5 +25,16 @@ export class ConversationPanel {
       this.element,
       `Talking with ${conversation.actorName}.`,
     );
+    if (conversation.options.length === 0) {
+      return;
+    }
+    const list = document.createElement('ol');
+    list.className = 'conversation-options';
+    for (const option of conversation.options) {
+      const item = document.createElement('li');
+      item.append(document.createTextNode(option.label));
+      list.append(item);
+    }
+    this.element.append(list);
   }
 }
