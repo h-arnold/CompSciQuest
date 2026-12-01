@@ -450,6 +450,110 @@ replaced by the recorded sums, or removed, at W5.
 their returns are processed under the per-wave validation/review above; the
 hub amendment validates only once the mill rooms exist (dangling exit
 target), so it is sequenced after the rooms return within wave 1's
-processing. Hints (wave 2) brief after the puzzle ids are ratified. The
-concourse and the hub exit amendment were both authored inside the wave-1
-rooms brief (one rooms-writer, three files), per the ownership rule.
+processing. Hints (wave 2) brief after the puzzle ids are ratified.
+
+## 12. Reauthor record (2026-11-30)
+
+**Selected: Option 3 — the mill's people.** The mill is deepened through
+its residents: each construct room's keeper keeps their station the way a
+person keeps a promise, and the cousin's slop is personal to each of
+them. The room cluster, cast roster, PDG shape, hazards and flag map
+carry forward unchanged from the approved topic file; the deepening is
+the residents' profiles at the profile-depth floor, the sensory palette,
+and the prose lifted to the single-reading test.
+
+- **Dierdre.** The reward duck is **Dierdre**, a duck made of wool: made
+  by the Weft Tally at her counter on the asking topic gated on all six
+  mill fix flags (user decision 2026-12-01; see §13), counted stitch by
+  stitch aloud until the count lands exact ("Exactly one hundred and
+  twelve."), handed over with the woven memorandum already sewn in. The
+  memorandum carries the care instructions as in-world prose: MADE OF
+  WOOL. NOT FOR USE IN THE BATH. HAND WASH ONLY. DO NOT TUMBLE DRY. DO NOT
+  IRON. DO NOT DRY CLEAN. The asking is a conversation topic on the Weft
+  Tally, gated on all six mill fix flags; before the last fix lands, asking
+  yields her in-voice deferral with new information (N5), never a bare
+  refusal. She
+  is the area's one collectable duck per bible §12, replacing
+  `item-mill-duck` in that role; the china duck's decorative slot on the
+  desk is freed and the desk keeps its paned mug, the dye pad and the
+  pigeonhole bank as examinables, so the room's N6 clue block (ratchet,
+  pigeonholes, chalk arithmetic) is untouched.
+- **Item ID:** `item-dierdre` (proposed, needs editor approval at card
+  time), portable true, replacing `item-mill-duck` in the collectable-duck
+  role per bible §12. The china duck's card is retired or reworked into
+  Dierdre at card time, editor's discretion.
+- **No structural change.** The room cluster, cast roster, PDG shape,
+  hazards and flag map above carry forward unchanged. The asking topic is
+  a conversation topic on the Weft Tally gated on all six mill fix flags
+  (user decision 2026-12-01; §13); before the last fix lands, asking yields
+  her in-voice deferral with new information (N5), never a bare refusal.
+
+## 14. Stage 3+4 selection (2026-11-30)
+
+- **The Dierdre beat — Option 3, the apprentice duck.** The Tally teaches
+  the player to make the duck: a three-beat mini-lesson (cast on, count
+  the passes, cast off) in the mill's own counting language, and the duck
+  is handed over at the third beat. The gate is the six mill fix flags
+  (user decision 2026-12-01; §13); the teaching beat is the reward. The
+  china duck's desk keeps its examinables.
+- **Prose cleanup (zone-wide, user-directed).** Existing prose is to be
+  revisited and cleaned up: dense apposition chains, over-qualified
+  sentences and any passage that fails the single-reading test are to be
+  rewritten plain. The prime directive outranks every length rule; clarity
+  wins over brevity, and a sentence that must be read twice is rewritten
+  to be read once.
+
+## 15. Stage 5 selection (2026-11-30)
+
+**Selected: Option 2 — the lift plus re-cut rungs.** Every level text in
+the seven ladders is rewritten to pass the single-reading test, and one
+honest escalation repair is made: in `hint-threading-order` the ladder is
+re-cut so the observation (read the pattern paper's numbers) comes before
+the procedure (hang the cards), and the moral sits inside L2's frame. The
+same re-cut sweeps `hint-colour-court`, whose L1 currently mixes nudge
+and plate mapping. No target, key or threshold moves, so the V4 trace
+stands and no ladder's unlock key changes. The Dierdre beat needs no
+ladder: her in-voice deferral is the un-gated recovery, and
+`hint-finished-rail` already covers the capstone's stuck state.
+
+## 13. Stage 2 selections (2026-11-30)
+
+- **Puzzle redesign — Dierdre's counter.** One new conversation topic on
+  `npc-the-weft-tally`, gated on `master-demonstrated`, with the four
+  constructs named as stitches while she makes the duck: she counts them
+  aloud as stitches, one hundred and ten, eleven, twelve, and the count
+  lands exact, because a count is a promise to whoever queued and her
+  books favour promises.
+- **Reward gate revised (user decision, 2026-12-01).** The asking topic is
+  gated on all six mill fix flags (`bell-mended`, `threading-ordered`,
+  `colours-lifted`, `weft-counted`, `condition-plate-set`,
+  `rogue-thread-filed`) rather than `master-demonstrated`. The original gate
+  could never fire in play: `master-demonstrated` is set by
+  `quiz-finished-rail` onPass, the same batch in which `Session.observe`
+  emits `game-won`, after which the engine refuses `ask`. The six flags are
+  all set by the end of step 28, so the player can ask the Tally while play
+  is still live, once every mill problem is solved. The deferral topic is
+  the complement of that condition, so it answers before the last fix and
+  keeps its in-voice new information (N5). `master-demonstrated` keeps its
+  own role as the rail's despatch beat and the win contribution; it no
+  longer gates the duck.
+- **Item addition — `item-dierdre` (D2, proposed at card time).** One new
+  item: portable, `collection: duck`, `initialRoom: room-weft-counter`,
+  granted by the Tally's asking topic `grant-item` effect. She is the
+  area's one collectable duck per bible §12; the china duck's desk keeps
+  its examinables. The Dierdre lesson is the Tally's counting discipline
+  applied to wool: casting on is the arrays beat, counting the passes is
+  the incremental count (L1259), casting off is the condition that ends
+  the work (L1218). She carries no course fact, gates nothing and is
+  assessed by nothing.
+- **Quiz redesign — the deeper pool.** The pool grows from 24 to about 32
+  authored questions: two variants for each of the four highest-value
+  misconceptions (the nine-stamp count, the `>=` boundary, the rogue value
+  refused as a data error, `MOD` and `DIV` swapped), so a retry meets a
+  different paper from the same bank. Variant discipline: each variant
+  retrieves the same misconception through a different surface story, so a
+  retry tests the rule rather than the memory of the wording (P4). Pool
+  stratification (each drawn 4 must still satisfy at least one AO1 and one
+  AO2) becomes an authoring discipline the validator cannot check, so the
+  fairness argument moves from the validator to the W4 reviewers and the W7
+  playtest.

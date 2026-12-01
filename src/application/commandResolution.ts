@@ -32,6 +32,37 @@ const UNLOCK_PREPOSITIONS: ReadonlySet<string> = new Set(['with', 'using']);
 // (application-and-ui.md §5.1/§5.2; areas.md N5).
 const UNLOCK_NUDGE = 'That lock wants a key in hand; try the key first.';
 
+// Authored IDs use hyphens between words; the tokenizer spells them with
+// spaces. Compare a typed phrase against IDs under the same spelling.
+function idAsTyped(id: string): string {
+  return id.replaceAll('-', ' ');
+}
+
+// Only puzzle and hint sequence IDs address a ladder explicitly (hints.md §3).
+// A name that resolves to an item or scenery ID is not a ladder target, so it
+// stays unrecognised and the hint falls through to context selection.
+function hintTargetId(
+  phrase: string,
+  bundle: ContentBundle,
+  resolve: (phrase: string) => string | undefined,
+): string | undefined {
+  const isLadderId = (id: string): boolean =>
+    bundle.hints.getById(id) !== undefined ||
+    bundle.puzzles.getById(id) !== undefined;
+  const resolved = resolve(phrase);
+  if (resolved !== undefined && isLadderId(resolved)) return resolved;
+  if (isLadderId(phrase)) return phrase;
+  // The tokenizer turns the hyphens in an authored ID into spaces, so compare
+  // the typed phrase with each declared ladder ID under the same spelling.
+  for (const puzzle of bundle.puzzles.all) {
+    if (idAsTyped(puzzle.id) === phrase) return puzzle.id;
+  }
+  for (const sequence of bundle.hints.all) {
+    if (idAsTyped(sequence.id) === phrase) return sequence.id;
+  }
+  return undefined;
+}
+
 function directionCommand(token: string | undefined): Command | undefined {
   const name = token === undefined ? undefined : DIRECTION_BY_TOKEN.get(token);
   return name === undefined
@@ -177,6 +208,24 @@ function inferAskActor(
   return present.size === 1 ? [...present][0] : undefined;
 }
 
+// `give <item> to <npc>` and `show <item> to <npc>` are the item first forms of
+// the canonical actor first commands (application-and-ui.md §5.2). Both orders
+// resolve each noun phrase with the same resolver and yield the same shape.
+function itemFirstGiveShow(
+  tokens: readonly string[],
+  resolve: (phrase: string) => string | undefined,
+  bundle: ContentBundle,
+): readonly [string, string] | undefined {
+  const pivot = tokens.indexOf('to');
+  if (pivot <= 0 || pivot === tokens.length - 1) return undefined;
+  const itemId = resolve(tokens.slice(0, pivot).join(' '));
+  const actorId = resolve(tokens.slice(pivot + 1).join(' '));
+  if (itemId === undefined || actorId === undefined) return undefined;
+  return bundle.actors.getById(actorId) === undefined
+    ? undefined
+    : [actorId, itemId];
+}
+
 function conversationCommand(
   kind: 'ask' | 'tell' | 'give' | 'show',
   tokens: readonly string[],
@@ -185,6 +234,12 @@ function conversationCommand(
   state: GameState,
   unknown: () => Command,
 ): Command {
+  if (kind === 'give' || kind === 'show') {
+    const itemFirst = itemFirstGiveShow(tokens, resolve, bundle);
+    if (itemFirst !== undefined) {
+      return { kind, actorId: itemFirst[0], itemId: itemFirst[1] };
+    }
+  }
   const parts = actorAndRemainder(tokens, resolve, bundle);
   if (parts === undefined) {
     if (kind === 'ask') {
@@ -430,8 +485,9 @@ export function resolveGameCommand(
   }
   if (parsed.verb === 'hint') {
     if (tokens.length === 0) return { kind: 'hint' };
-    const targetId = resolve(tokens.join(' '));
-    // An unresolved phrase acts as a bare hint and runs the context order
+    const phrase = tokens.join(' ');
+    const targetId = hintTargetId(phrase, bundle, resolve);
+    // An unrecognised phrase acts as a bare hint and runs the context order
     // (hints.md §3); it is never a parser error.
     return targetId === undefined
       ? { kind: 'hint' }

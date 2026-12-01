@@ -25,6 +25,8 @@ export interface HintSystemDependencies {
 
 const NO_CONTEXT = 'No hints available here.';
 const EXHAUSTED = 'There is nothing more to suggest just now.';
+const NOT_YET =
+  'Not yet. The loom has not given you enough to offer a hint. Keep at your counts and ask again.';
 
 export function hintCooldownMessage(cooldownTurns: number): string {
   // The hint request itself consumed a turn, so the remaining ordinary commands
@@ -66,12 +68,40 @@ function sequenceForPuzzle(
   return byDeclaration ?? sequenceForTarget(bundle, puzzleId);
 }
 
+// Several ladders may share one spec topic. Within the room context only an
+// active stalled puzzle whose ladder is reachable through this room ID or one
+// of its mapped spec topics competes, and the largest stuck counter names the
+// ladder for the work in hand; the topic lookup is the final fallback
+// (hints.md §2, §3 and §4). Bundle declaration order breaks ties so state
+// insertion order cannot decide.
 function sequenceForRoom(
   bundle: ContentBundle,
   roomId: string,
+  state: GameState,
 ): HintSequence | undefined {
   const direct = sequenceForTarget(bundle, roomId);
   if (direct !== undefined) return direct;
+  const topicIds = bundle.specTopics
+    .getByRoomId(roomId)
+    .map((topic) => topic.id);
+  let chosen:
+    { readonly sequence: HintSequence; readonly counter: number } | undefined;
+  for (const puzzle of bundle.puzzles.all) {
+    const record = state.puzzles[puzzle.id];
+    if (record?.phase !== 'active') continue;
+    const sequence = sequenceForTarget(bundle, puzzle.id);
+    if (sequence === undefined) continue;
+    // A puzzle left active in another area must not compete for this room.
+    const reachable =
+      sequence.targets.includes(roomId) ||
+      topicIds.some((topicId) => sequence.targets.includes(topicId));
+    if (!reachable) continue;
+    const counter = state.counters[`turns-since:${puzzle.id}`] ?? 0;
+    if (chosen === undefined || counter > chosen.counter) {
+      chosen = { sequence, counter };
+    }
+  }
+  if (chosen !== undefined) return chosen.sequence;
   for (const topic of bundle.specTopics.getByRoomId(roomId)) {
     const sequence = sequenceForTarget(bundle, topic.id);
     if (sequence !== undefined) return sequence;
@@ -93,23 +123,34 @@ function resolveContext(
     const quizSequence = sequenceForQuiz(bundle, quizId);
     if (quizSequence !== undefined) return quizSequence;
   }
-  return sequenceForRoom(bundle, context.state.player.position.roomId);
+  return sequenceForRoom(
+    bundle,
+    context.state.player.position.roomId,
+    context.state,
+  );
 }
+
+type NextLevel =
+  | { readonly kind: 'level'; readonly level: HintLevel }
+  | { readonly kind: 'locked' }
+  | { readonly kind: 'exhausted' };
 
 function nextLevel(
   sequence: HintSequence,
   state: GameState,
   context: TurnContext,
   evaluator: ConditionEvaluator,
-): HintLevel | undefined {
+): NextLevel {
   const shown = new Set(state.hints[sequence.id]?.levelsShown);
   // Authored hint levels are declared in ascending order (hints.md §2).
   for (const level of sequence.levels) {
     if (shown.has(level.level)) continue;
     // Independent unlock conditions must not skip a lower unshown level.
-    return evaluator.evaluate(level.unlock, state, context) ? level : undefined;
+    return evaluator.evaluate(level.unlock, state, context)
+      ? { kind: 'level', level }
+      : { kind: 'locked' };
   }
-  return undefined;
+  return { kind: 'exhausted' };
 }
 
 function wasShownThisTurn(
@@ -141,37 +182,75 @@ function applyLevel(
   return applier.apply(effect);
 }
 
-function explicitHint(
+// A second phase-4 pass in the same turn must not repeat an explicit reply.
+// The mark lives on the HintSystem instance so both passes share it, and the
+// turn stamp keeps it from leaking into the next turn.
+interface ReplyMarks {
+  readonly repliedTurn: WeakMap<GameState, number>;
+}
+
+function activeCooldown(
+  context: TurnContext,
+  sequence: HintSequence,
+): number | undefined {
+  const lastShownTurn = context.state.hints[sequence.id]?.lastShownTurn;
+  if (lastShownTurn === undefined || sequence.cooldownTurns === undefined) {
+    return undefined;
+  }
+  return context.turn - lastShownTurn < sequence.cooldownTurns
+    ? sequence.cooldownTurns
+    : undefined;
+}
+
+function levelReply(
   context: TurnContext,
   dependencies: HintSystemDependencies,
+  sequence: HintSequence,
 ): readonly GameEvent[] {
-  const command = context.command;
-  if (command.kind !== 'hint') return [];
-  const sequence = resolveContext(context, dependencies, command.targetId);
-  if (sequence === undefined) {
-    return applyMessage(dependencies.applier, NO_CONTEXT);
-  }
-  if (wasShownThisTurn(context.state, sequence.id, context.turn)) return [];
-  const lastShownTurn = context.state.hints[sequence.id]?.lastShownTurn;
-  if (
-    lastShownTurn !== undefined &&
-    sequence.cooldownTurns !== undefined &&
-    context.turn - lastShownTurn < sequence.cooldownTurns
-  ) {
-    return applyMessage(
-      dependencies.applier,
-      hintCooldownMessage(sequence.cooldownTurns),
-    );
-  }
-  const level = nextLevel(
+  const next = nextLevel(
     sequence,
     context.state,
     context,
     dependencies.evaluator,
   );
-  return level === undefined
-    ? applyMessage(dependencies.applier, EXHAUSTED)
-    : applyLevel(sequence, level, dependencies.applier);
+  if (next.kind === 'level') {
+    return applyLevel(sequence, next.level, dependencies.applier);
+  }
+  const text = next.kind === 'locked' ? NOT_YET : EXHAUSTED;
+  return applyMessage(dependencies.applier, text);
+}
+
+function sequenceReply(
+  context: TurnContext,
+  dependencies: HintSystemDependencies,
+  sequence: HintSequence,
+): readonly GameEvent[] {
+  if (wasShownThisTurn(context.state, sequence.id, context.turn)) return [];
+  const cooldown = activeCooldown(context, sequence);
+  return cooldown === undefined
+    ? levelReply(context, dependencies, sequence)
+    : applyMessage(dependencies.applier, hintCooldownMessage(cooldown));
+}
+
+function explicitHint(
+  context: TurnContext,
+  dependencies: HintSystemDependencies,
+  marks: ReplyMarks,
+): readonly GameEvent[] {
+  const command = context.command;
+  if (
+    command.kind !== 'hint' ||
+    marks.repliedTurn.get(context.state) === context.turn
+  ) {
+    return [];
+  }
+  const sequence = resolveContext(context, dependencies, command.targetId);
+  const reply =
+    sequence === undefined
+      ? applyMessage(dependencies.applier, NO_CONTEXT)
+      : sequenceReply(context, dependencies, sequence);
+  if (reply.length > 0) marks.repliedTurn.set(context.state, context.turn);
+  return reply;
 }
 
 function autoCandidates(
@@ -235,14 +314,18 @@ function automaticHints(
   const emitted: GameEvent[] = [];
   for (const sequence of autoCandidates(context, dependencies, events)) {
     if (wasShownThisTurn(context.state, sequence.id, context.turn)) continue;
-    const level = nextLevel(
+    const next = nextLevel(
       sequence,
       context.state,
       context,
       dependencies.evaluator,
     );
-    if (level === undefined) continue;
-    for (const event of applyLevel(sequence, level, dependencies.applier)) {
+    if (next.kind !== 'level') continue;
+    for (const event of applyLevel(
+      sequence,
+      next.level,
+      dependencies.applier,
+    )) {
       emitted.push(event);
     }
   }
@@ -252,10 +335,11 @@ function automaticHints(
 export function createHintSystem(
   dependencies: HintSystemDependencies,
 ): HintSystem {
+  const marks: ReplyMarks = { repliedTurn: new WeakMap() };
   return {
     react(context, events): readonly GameEvent[] {
       return [
-        ...explicitHint(context, dependencies),
+        ...explicitHint(context, dependencies, marks),
         ...automaticHints(context, dependencies, events),
       ];
     },

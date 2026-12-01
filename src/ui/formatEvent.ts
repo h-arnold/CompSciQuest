@@ -35,7 +35,10 @@ export function formatEvent(
       ];
     }
     case 'score-changed': {
-      return event.delta > 0 ? [`You earned **${event.delta}** points.`] : [];
+      if (event.delta <= 0) return [];
+      return [
+        `You earned **${event.delta}** ${event.delta === 1 ? 'point' : 'points'}.`,
+      ];
     }
     case 'topic-completed': {
       return [`Topic completed: **${topicLabel(bundle, event.topicId)}**.`];
