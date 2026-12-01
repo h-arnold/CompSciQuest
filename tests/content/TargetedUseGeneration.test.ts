@@ -114,6 +114,7 @@ function cleanParsedSet() {
           responses: ['A synthetic reply.'],
           strategy: { kind: 'once' },
           effects: [],
+          prompt: '(You could ask about alpha.)',
         },
       ],
       conversationNodes: [

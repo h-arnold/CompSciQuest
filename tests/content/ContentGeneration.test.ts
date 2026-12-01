@@ -90,6 +90,7 @@ function cleanParsedSet() {
           responses: ['Types sort the world.'],
           strategy: { kind: 'once' },
           effects: [],
+          prompt: '(You could ask about data types.)',
         },
       ],
       conversationNodes: [
@@ -315,6 +316,7 @@ describe('content:generate (content-toolchain.md §5)', () => {
             isActive: { kind: 'flag-set', flag: 'first-flag' },
             strategy: { kind: 'once' },
             effects: [],
+            prompt: '(You could ask about the first topic.)',
           },
           {
             id: 'topic-second',
@@ -323,6 +325,7 @@ describe('content:generate (content-toolchain.md §5)', () => {
             isActive: { kind: 'flag-set', flag: 'second-flag' },
             strategy: { kind: 'once' },
             effects: [],
+            prompt: '(You could ask about the second topic.)',
           },
         ],
         conversationNodes: [

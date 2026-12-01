@@ -60,6 +60,7 @@ function topic(overrides: Data = {}): Data {
     responses: ['Types sort the world.'],
     strategy: { kind: 'once' },
     effects: [],
+    prompt: '(You could ask about data types.)',
     ...overrides,
   };
 }

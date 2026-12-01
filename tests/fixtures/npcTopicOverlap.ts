@@ -86,6 +86,7 @@ export function topic(overrides: Data = {}): Data {
     responses: ['A reply.'],
     strategy: { kind: 'once' },
     effects: [],
+    prompt: '(You could ask about data types.)',
     ...overrides,
   };
 }

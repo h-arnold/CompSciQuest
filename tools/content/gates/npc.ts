@@ -124,6 +124,47 @@ function readyStateFindings(states: readonly CardEntry[]): readonly Finding[] {
   );
 }
 
+// Authored topics may be declared in their own collection or nested inside a
+// conversation node. A card path plus topic id identifies one authored topic.
+function authoredTopics(cards: ParsedCardSet): readonly CardEntry[] {
+  const found: CardEntry[] = [];
+  const seen = new Set<string>();
+  const add = (entry: CardEntry): void => {
+    const key = `${entry.path}\0${entry.entry}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    found.push(entry);
+  };
+  const topics = collection(cards, 'conversationTopics');
+  for (const topic of topics) add(topic);
+  const nodes = collection(cards, 'conversationNodes');
+  for (const node of nodes) {
+    const nestedTopics = asObjectArray(node.data['topics']);
+    for (const nested of nestedTopics) {
+      const id = asText(nested['id']);
+      if (id.length > 0) add({ path: node.path, entry: id, data: nested });
+    }
+  }
+  return found;
+}
+
+function topicPromptFindings(cards: ParsedCardSet): readonly Finding[] {
+  return authoredTopics(cards)
+    .filter(
+      (topic) =>
+        asText(topic.data['prompt']).replaceAll(/[()]/gu, '').trim().length ===
+        0,
+    )
+    .map((topic) =>
+      finding(
+        topic.path,
+        topic.entry,
+        `conversation topic '${topic.entry}' needs a non blank prompt`,
+        'npc-content',
+      ),
+    );
+}
+
 export function checkNpc(
   cards: ParsedCardSet,
   options: ValidationOptions = {},
@@ -164,6 +205,7 @@ export function checkNpc(
   // accepted: unused variants are deliberately not findings (§4.3 point 5).
   return [
     ...topicActorFindings(topics, actorIds),
+    ...topicPromptFindings(cards),
     ...nodeFindings,
     ...readyStateFindings(collection(cards, 'actorStates')),
     // C7 is opt-in so direct validateCards() callers keep the eight-gate
