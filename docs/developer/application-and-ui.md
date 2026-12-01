@@ -405,6 +405,10 @@ export type Command =
   | { readonly kind: 'hint'; readonly targetId?: string };
 ```
 
+`give` and `show` keep one command shape whatever the word order. The canonical
+forms name the actor first. The item first forms with `to` are also accepted
+(§5.2).
+
 ### 5.1 Door and container verbs
 
 Doors and containers have dedicated verbs in v1 rather than relying solely on
@@ -451,6 +455,15 @@ fixture is closed: `put` transfers it without setting
 `container-open:<fixtureId>`. The unlock/open/close/put/take cycle keeps its
 flags and item transfers as described above.
 
+`put`, `give` and `show` do not move an item that is still required by an
+unsolved puzzle. They refuse in world and leave state unchanged, so the actor
+and the item stay where they were ([puzzles.md §2](puzzles.md#2-model)).
+
+An untargeted `use` that supplies only one half of a compound action must not
+emit a success line while a requirement is unmet. It refuses in world and leaves
+state unchanged. The accepted card owns the mechanic and the refusal wording
+([puzzles.yaml](../content/1-4-programming-constructs/puzzles.yaml)).
+
 ### 5.2 Verb table and handler signature
 
 v1 recognises the canonical verbs with these aliases:
@@ -483,10 +496,14 @@ bound to it by `actorId` has an `isActive` location scope matching the player's
 Inference applies only when exactly one actor qualifies; `ask <npc> about <topic>`
 names the actor, and zero or several candidates take the `unknown` path.
 
-`give`/`show` with a resolvable actor but an unresolvable item resolve to
-`unseen-actor` (§5). `unseenActorHandler()` emits exactly one `message` effect:
-`You cannot see that here.` when `isActorOutOfRoom()` reports the actor outside
-the room, otherwise `I don't understand that.`.
+`give` and `show` accept the canonical `give <npc> <item>` and
+`show <npc> <item>` and the item first forms `give <item> to <npc>` and
+`show <item> to <npc>`. Help keeps advertising the actor first forms. Both
+orders resolve each noun phrase with the ordinary name resolver and produce the
+same command shape (§5). An unresolved actor or item keeps the existing
+`unseen-actor` behaviour (§5). `unseenActorHandler()` emits exactly one
+`message` effect, `You cannot see that here.` when `isActorOutOfRoom()` reports
+the actor outside the room, otherwise `I don't understand that.`.
 
 A bare `N` during a quiz is accepted in place of `answer N` with the same
 1-based option ([combat.md §4](combat.md#4-commands-and-events)).
@@ -775,6 +792,12 @@ height. `look` produces the same four-part shape through one shared helper in
 core, so the two paths cannot drift. Authored content headings start at `###`,
 because `##` belongs to the location.
 
+Code owned scenery can answer `examine` with text derived from live flags. At
+the Warp Walk, `examine section lights` reports ORDER from `threading-ordered`,
+COLOURS from `colours-lifted`, COUNTS from `weft-counted` and END from both
+`condition-plate-set` and `rogue-thread-filed`. Room entry prose stays authored
+on the room card.
+
 | Event(s)                                                                                                                                 | Transcript                                                                                                                               | Panel update                |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
 | `message`, `npc-spoke`, `topic-suggested`, `hint-shown`                                                                                  | Markdown block, text as given                                                                                                            | —                           |
@@ -792,18 +815,19 @@ because `##` belongs to the location.
 
 The generated value lines are fixed:
 
-| Generated line   | Transcript text                                       |
-| ---------------- | ----------------------------------------------------- |
-| Score gain       | `You earned **2** points.`                            |
-| `score` command  | `Your score is **12**.`                               |
-| Lives change     | `Lives: **2**.`                                       |
-| Topic completion | `Topic completed: **Data representation**.`           |
-| Fixture reveal   | `You open it. Inside: **CLIVE**, **Practice block**.` |
+| Generated line   | Transcript text                                                               |
+| ---------------- | ----------------------------------------------------------------------------- |
+| Score gain       | `You earned **1** point.` at a delta of 1, `You earned **N** points.` above 1 |
+| `score` command  | `Your score is **12**.`                                                       |
+| Lives change     | `Lives: **2**.`                                                               |
+| Topic completion | `Topic completed: **Data representation**.`                                   |
+| Fixture reveal   | `You open it. Inside: **CLIVE**, **Practice block**.`                         |
 
 Only the value is bold: the interpolated number on the status lines, or each
 revealed item name on the fixture reveal line. The numbers and names are
-examples of the agreed copy, not constants. An empty fixture keeps the plain
-`You open it.` and closing keeps `You close it.`
+examples of the agreed copy, not constants. A delta of 1 uses the singular
+form. An empty fixture keeps the plain `You open it.` and closing keeps
+`You close it.`
 
 A **real gain** means a positive `delta` on `score-changed`; zero and negative
 deltas yield no line. The transcript is a player-facing view, not a complete

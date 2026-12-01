@@ -4,12 +4,14 @@
 import type { Effect } from '../effects/Effect';
 import type { GameState } from '../GameState';
 import type { TurnContext } from '../TurnContext';
+import { sectionLightsText } from './SectionLights';
 
 interface SceneryDefinition {
   readonly id: string;
   readonly roomId: string;
   readonly aliases: readonly string[];
   readonly description: string;
+  readonly describe?: (state: GameState) => string;
 }
 
 interface FlagInteraction {
@@ -18,6 +20,9 @@ interface FlagInteraction {
   readonly roomId: string;
   readonly flags: readonly string[];
   readonly text: string;
+  readonly requires?: readonly string[];
+  readonly blocked?: string;
+  readonly repeated?: string;
 }
 
 // Conditional item uses whose prose comes from the authored item itself, not
@@ -143,8 +148,26 @@ const SCENERY: readonly SceneryDefinition[] = [
   {
     id: 'scenery-plate-frame',
     roomId: 'room-colour-court',
-    aliases: ['plate frame', 'frame'],
+    aliases: [
+      'plate frame',
+      'frame',
+      'diamond slot',
+      'plain slot',
+      'plain rectangular slot',
+      'rectangular slot',
+      'plate slots',
+    ],
     description: 'The plate frame holds a diamond slot and a plain slot.',
+  },
+  {
+    // Code owned scenery: the flags belong to the accepted puzzles, so the
+    // reply can be read from live state while the room's entry prose stays
+    // authored on its card.
+    id: 'scenery-section-lights',
+    roomId: 'room-warp-walk',
+    aliases: ['section lights', 'lights', 'glass section lights'],
+    description: 'The glass sections wait for the loom.',
+    describe: sectionLightsText,
   },
   {
     id: 'scenery-exit-frame',
@@ -265,10 +288,24 @@ const USE_INTERACTIONS: readonly FlagInteraction[] = [
     text: 'The slip tooth comes out of the ratchet. The chalk line reads count = count + 1.',
   },
   {
+    itemId: 'item-shed-plate',
+    targetId: 'scenery-plate-frame',
+    roomId: 'room-colour-court',
+    flags: ['shed-plate-returned'],
+    text: 'The shed plate seats into the diamond slot it was cut for.',
+  },
+  {
     itemId: 'item-counting-ratchet',
     roomId: 'room-weft-counter',
     flags: ['counting-ratchet-reseated'],
     text: 'The ratchet seats true: one tooth, one pass.',
+    // The cousin's extra +1 tooth must come out before the ratchet can count
+    // one pass at a time. Prising it out is the authored targeted use.
+    requires: ['slip-tooth-pried'],
+    blocked:
+      "Your cousin's extra +1 tooth is still in the ratchet. Pry that tooth out with the slip tooth, then set the ratchet back in its cradle so one tooth serves one pass.",
+    repeated:
+      'The ratchet is already seated in its cradle, one tooth to a pass.',
   },
 ];
 
@@ -340,6 +377,33 @@ function normalise(phrase: string): string {
   return phrase.trim().toLowerCase().replaceAll(/\s+/gu, ' ');
 }
 
+// Every flag an item's interactions can write, from the canonical tables and
+// from the authored rows on its own definition. PuzzleItemProtection compares
+// this set with the requirements of unsolved puzzles.
+export function interactionFlagsForItem(
+  context: TurnContext,
+  itemId: string,
+): readonly string[] {
+  const flags: string[] = [];
+  const rows: readonly FlagInteraction[] = [
+    ...USE_INTERACTIONS,
+    ...PUT_INTERACTIONS,
+  ];
+  for (const row of rows) {
+    if (row.itemId === itemId) flags.push(...row.flags);
+  }
+  const authored = AUTHORED_USES.find((row) => row.itemId === itemId);
+  if (authored?.setsFlag !== undefined) flags.push(authored.setsFlag);
+  const item = context.bundle.items.getById(itemId);
+  const targetedUses = item?.targetedUses ?? [];
+  for (const row of targetedUses) {
+    for (const effect of row.effects) {
+      if (effect.kind === 'set-flag') flags.push(effect.flag);
+    }
+  }
+  return flags;
+}
+
 function hasMatchingName(names: readonly string[], phrase: string): boolean {
   const normalised = normalise(phrase);
   return names.some((name) => {
@@ -377,9 +441,10 @@ export function describeScenery(
   context: TurnContext,
   targetId: string,
 ): string | undefined {
-  return sceneryInRoom(context.state.player.position.roomId).find(
-    (entry) => entry.id === targetId,
-  )?.description;
+  const entry = sceneryInRoom(context.state.player.position.roomId).find(
+    (candidate) => candidate.id === targetId,
+  );
+  return entry?.describe?.(context.state) ?? entry?.description;
 }
 
 function flagEffects(interaction: FlagInteraction): readonly Effect[] {
@@ -474,12 +539,24 @@ export function useInteraction(
     command.itemId,
     command.targetId,
   );
-  return interaction === undefined
-    ? undefined
-    : [
-        ...flagEffects(interaction),
-        { kind: 'message', text: interaction.text },
-      ];
+  if (interaction === undefined) return undefined;
+  if (
+    (interaction.requires ?? []).some(
+      (flag) => context.state.flags[flag] !== true,
+    )
+  ) {
+    return [{ kind: 'message', text: interaction.blocked ?? interaction.text }];
+  }
+  if (
+    interaction.repeated !== undefined &&
+    interaction.flags.every((flag) => context.state.flags[flag] === true)
+  ) {
+    return [{ kind: 'message', text: interaction.repeated }];
+  }
+  return [
+    ...flagEffects(interaction),
+    { kind: 'message', text: interaction.text },
+  ];
 }
 
 export function putInteraction(
@@ -492,7 +569,12 @@ export function putInteraction(
     command.itemId,
     command.targetId,
   );
-  return interaction === undefined ? [] : flagEffects(interaction);
+  return interaction === undefined
+    ? []
+    : [
+        ...flagEffects(interaction),
+        { kind: 'message', text: interaction.text },
+      ];
 }
 
 export function examineInteraction(targetId: string): readonly Effect[] {

@@ -89,24 +89,31 @@ Its optional `targetId` is omitted when there is no explicit context.
 
 Context resolution order:
 
-1. an explicit `targetId` (if given), which must resolve to a sequence; an
-   explicit target does not fall through to the next context;
+1. an explicit `targetId`, resolved to its ladder.
 2. the active quiz (`QuizStateDto.activeQuizId`), through the quiz's
-   `hintSequenceId` or a sequence that targets the quiz ID;
-3. the current room — a `HintSequence` whose `targets` includes that room's ID
-   or one of its mapped spec topics.
+   `hintSequenceId` or a sequence that targets the quiz ID.
+3. the current room, through a `HintSequence` whose `targets` includes that
+   room's ID or one of its mapped spec topics.
 
-An explicit `targetId` is a context ID supplied by the caller. The terminal's
-`hint` command is normally typed with no argument. A typed argument is resolved
-through the ordinary name resolver, whose aliases cover items, actors and
-scenery rather than hint, quiz, puzzle or topic IDs; an unresolved phrase is
-treated as a bare `hint` and resolved by the context order above, so an
-unrecognised word never produces a parser error.
+Within the current room, several ladders may share a topic. The active stalled
+puzzle with the largest stuck counter takes precedence over the room topic
+fallback.
+
+A typed argument may name a puzzle ID or a hint sequence ID and resolves to that
+ladder. An unrecognised word acts as a bare `hint` and follows the order above,
+so it never produces a parser error.
 
 When a sequence resolves, `HintSystem` shows the lowest-numbered level that is
-unlocked and has not been shown; independent unlock conditions never skip a
+unlocked and has not been shown. Independent unlock conditions never skip a
 lower unshown level. With no resolved sequence it emits a friendly "no hints
 available here" message.
+
+A resolved ladder whose next level is still locked is distinct from one with no
+levels left. An explicit `hint` before the first level unlocks gets one bounded
+in world reply saying the hint is not available yet. It emits no `hint-shown`
+and changes no hint state. The exhausted reply is reserved for a ladder whose
+levels have all been shown. Unlock keys and thresholds stay on the card
+([§2](#2-model), [§4](#4-adaptive-behaviour)).
 
 Repeated requests are rate-limited: after a hint shown on an earlier turn, a
 request before `cooldownTurns` turns have passed gets a refusal that names the

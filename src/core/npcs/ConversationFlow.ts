@@ -3,6 +3,10 @@
 // assembles events and maintains the one counter no effect kind carries.
 import type { Command } from '../commands/Command';
 import {
+  isItemRequiredByUnsolvedPuzzle,
+  PROTECTED_ITEM_REFUSAL,
+} from '../commands/PuzzleItemProtection';
+import {
   createTopicResolver,
   type TopicResolver,
 } from '../commands/TopicResolver';
@@ -194,6 +198,9 @@ function conversationTransfer(
   if (command.kind !== 'give' && command.kind !== 'show') return undefined;
   if (!context.state.player.inventory.includes(command.itemId))
     return undefined;
+  if (isItemRequiredByUnsolvedPuzzle(context, command.itemId)) {
+    return { kind: 'message', text: PROTECTED_ITEM_REFUSAL };
+  }
   const authoredTransfer = topic.effects.some(
     (effect) =>
       effect.kind === 'transfer-item' && effect.itemId === command.itemId,

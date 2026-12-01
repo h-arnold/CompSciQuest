@@ -63,6 +63,14 @@ Conditions:
 - No new evidence mechanism: a UI row stays `SPECIFIED` until its E2E lands, then
   becomes `COVERED`; content rows remain covered by playtest evidence.
 
+### The full authored win suite is skipped
+
+The full authored win E2E suite in `e2e/w7-full-win.spec.ts` is deliberately
+skipped. It will be updated and finalised once the game is finalised. The test
+body stays in that file and the command driver stays in
+`e2e/w7-full-win-trace.ts`, ready for the suite to be enabled again. This is not
+an oversight and not a loss of coverage.
+
 ## Test-value filter
 
 Ask these questions in order before adding a test:

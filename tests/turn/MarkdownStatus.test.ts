@@ -151,7 +151,7 @@ describe('MD-STATUS generated markdown status lines', () => {
     });
 
     for (const [delta, line] of [
-      [1, 'You earned **1** points.'],
+      [1, 'You earned **1** point.'],
       [7, 'You earned **7** points.'],
     ] as const) {
       const event: GameEvent = {

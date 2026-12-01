@@ -1,6 +1,7 @@
 # quizzes card for 1-4-programming-constructs (Zone A: The Pattern Mill)
 # All course facts from docs/exam-specs/wjec-unit1.md §1.4.1 (L1161-1516).
 # Mill colour sits in prompts only; every option key uses the formal spec term.
+# D2: question IDs q-pc-25 through q-pc-32 approved by the editor 2026-12-01.
 
 kind: quiz
 areaId: 1-4-programming-constructs
@@ -54,8 +55,8 @@ quizzes:
       - kind: change-lives
         delta: -1
         reason: >-
-          The Warp Dresser counts the snarled order and shakes her head:
-          one life is owed for the crossing.
+          The Warp Dresser counts the snarled order and shakes her head.
+          The crossing costs one life.
       - kind: move-player
         roomId: room-pattern-bureau
         reason: >-
@@ -66,8 +67,8 @@ quizzes:
     actorId: npc-the-shed-opener
     topicId: programming-constructs
     score: 2
-    passMark: 3
-    questionIds: [q-pc-09, q-pc-10, q-pc-11, q-pc-12]
+    passMark: 5
+    questionIds: [q-pc-09, q-pc-10, q-pc-11, q-pc-12, q-pc-25, q-pc-26]
     hintSequenceId: hint-colour-court
     onPass:
       - { kind: complete-topic, topicId: programming-constructs }
@@ -76,7 +77,7 @@ quizzes:
       - kind: message
         text: >-
           The demonstration is on record and the pattern card is in your
-          hands. File it back with me - and, said once and never again,
+          hands. File it back with me. And, said once and never again,
           thank you.
     onFail:
       - kind: change-lives
@@ -94,8 +95,8 @@ quizzes:
     actorId: npc-the-weft-tally
     topicId: programming-constructs
     score: 2
-    passMark: 3
-    questionIds: [q-pc-13, q-pc-14, q-pc-15, q-pc-16]
+    passMark: 6
+    questionIds: [q-pc-13, q-pc-14, q-pc-15, q-pc-16, q-pc-27, q-pc-28, q-pc-29, q-pc-30]
     hintSequenceId: hint-weft-tally
     onPass:
       - { kind: complete-topic, topicId: programming-constructs }
@@ -122,8 +123,8 @@ quizzes:
     actorId: npc-the-selvedge-warden
     topicId: programming-constructs
     score: 2
-    passMark: 3
-    questionIds: [q-pc-17, q-pc-18, q-pc-19, q-pc-20]
+    passMark: 4
+    questionIds: [q-pc-17, q-pc-18, q-pc-19, q-pc-20, q-pc-31, q-pc-32]
     hintSequenceId: hint-selvedge
     onPass:
       - { kind: complete-topic, topicId: programming-constructs }
@@ -159,14 +160,14 @@ quizzes:
       - kind: message
         text: >-
           The Loomwright reads your final demonstration against the plate
-          PREDICT. THEN WEAVE. - and it holds. The master cloth is posted on
+          PREDICT. THEN WEAVE. And it holds. The master cloth is posted on
           the Finished Rail for the whole mill to see.
     onFail:
       - kind: change-lives
         delta: -1
         reason: >-
           The Loomwright blots the failed capstone demonstration and prices
-          it one life; the rail wants a better reading.
+          it one life. The rail wants a better reading.
       - kind: move-player
         roomId: room-pattern-bureau
         reason: >-
@@ -218,8 +219,8 @@ questions:
     explanation: >-
       The slanted parallelogram is the flowchart's symbol for input and
       output. The diamond asks a question, the rounded terminator marks
-      start or end, and the plain rectangle carries an operation or process -
-      judge each symbol by the meaning the table gives it, never by which
+      start or end, and the plain rectangle carries an operation or process.
+      Judge each symbol by the meaning the table gives it, never by which
       shape looks busiest.
     authoring:
       assessmentObjective: AO1
@@ -275,7 +276,7 @@ questions:
     explanation: >-
       Braces mark an annotation: a note for the human reader that sits
       outside the algorithm's work. The loom carries out the lines around
-      it; the note is there to be read, never to be carried out.
+      it. The note is there to be read, never to be carried out.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -301,8 +302,9 @@ questions:
     explanation: >-
       Sequence keeps the steps one after another, each carried out in the
       order the card writes them. Change the order and the cloth changes
-      with it, even though every step is still on the card - that is the
-      lesson the cousin's crossed dressing lines left behind (L1253).
+      with it, even though every step is still on the card. That is the
+      lesson the cousin's crossed dressing lines teach: keep the written
+      order and the cloth comes out as the card says.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -328,7 +330,7 @@ questions:
     explanation: >-
       Dry-run the card in order: 2, then 2 + 3 = 5, then the doubling line
       turns the 5 into 10. A trace that stops at the second line gives 5,
-      and one that re-adds the first value gives 7; each line works on
+      and one that re-adds the first value gives 7. Each line works on
       whatever the line before it left stored.
     authoring:
       assessmentObjective: AO2
@@ -411,8 +413,8 @@ questions:
     explanation: >-
       Selection offers a choice of two routes: if the condition holds one
       part runs, otherwise the else part runs. The for and repeat forms
-      repeat work, and while tests a condition to keep a loop turning, not
-      to route a single pick between two sheds (L1255).
+      turn out loops, and while tests a condition to keep one going. Only
+      the if and else pair routes a single pick between two sheds.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -467,8 +469,9 @@ questions:
     explanation: >-
       A case select compares the value once and runs the single case that
       matches it. No neighbouring case opens, and a matched shade never
-      falls through to the cases after it; the other trays stay exactly
-      where their own shades send them (L1255).
+      falls through to the cases after it. The other trays stay exactly
+      where their own shades send them, for a case select opens only the
+      single case that matches.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
@@ -494,8 +497,9 @@ questions:
     explanation: >-
       Selection runs exactly one branch, and only when its condition
       holds. With no else, a routine pick satisfies no condition, so no
-      branch runs and the pick waits unsorted - the pile that grew into
-      the shed's trouble (L1255).
+      branch runs and the pick waits unsorted. That unsorted pick is the
+      pile that grew into the shed's trouble, because a failed if with no
+      else leaves it with nowhere to go.
     authoring:
       assessmentObjective: AO2
       difficulty: hard
@@ -521,8 +525,8 @@ questions:
     explanation: >-
       i takes every value from 1 to 10, counting both ends, so the shuttle
       passes exactly ten times. Reading the to as leaving the end value
-      out gives 9 - the very slip the ratchet's missing tooth made look
-      true (L1217).
+      out gives 9. That is the very slip the cousin's extra tooth made
+      look true: a for loop takes the end value as well as the first.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -550,7 +554,8 @@ questions:
       and stores the result back in count, so it grows once per pass.
       count = 1 holds it at one, count = i stores the pass number instead
       of a tally, and if count = 1 then asks a question rather than storing
-      anything (L1259).
+      anything. The incremental line alone reads the old value and writes
+      a bigger one back.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
@@ -576,9 +581,10 @@ questions:
     correctOptionIds: [2]
     explanation: >-
       Four into 26 goes six whole times, and six bundles of four hold 24
-      sacks, so 2 sacks stay loose - MOD answers exactly that left-over
+      sacks, so 2 sacks stay loose. MOD answers exactly that left-over
       part. DIV would answer 6, the whole bundles, and no operator here
-      reports the decimal share (L1292-1293).
+      reports the decimal share. MOD keeps the remainder, which is exactly
+      what the loose sacks ask for.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
@@ -605,8 +611,8 @@ questions:
       The loop runs ten times and every pass adds 2, so the tally climbs
       2, 4, 6 ... up to 20. Reading only the pass count gives 10, adding
       the 2 a single time gives 12, and multiplying the ten passes by
-      themselves gives 100; none of those follows 2 added ten times over
-      (L1259).
+      themselves gives 100. None of those follows the card, which adds 2
+      on every one of the ten passes.
     authoring:
       assessmentObjective: AO2
       difficulty: hard
@@ -633,8 +639,9 @@ questions:
     explanation: >-
       repeat ... until runs its body first and tests at the end, so the
       body always runs at least once. while ... repeat tests before the
-      body, so a false condition on the first test leaves the body unrun,
-      and a for loop fixes its span before it starts (L1218-1221).
+      body, so a false condition on the first test leaves the body unrun.
+      A for loop fixes its span before it starts. Only repeat ... until
+      guarantees the edge is woven at least once.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -661,8 +668,9 @@ questions:
     explanation: >-
       The -1 is a rogue value: a signal the pattern's writer chose that
       never arrives as real data, its only work to end the line. It is not
-      a shade to store or a strength to tally, and the loop tests for it
-      rather than stumbling on it (L1261).
+      a shade to store or a strength to tally. The loop tests for it on
+      purpose and ends there, because a rogue value never arises in the
+      real data.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
@@ -674,7 +682,7 @@ questions:
   - id: q-pc-19
     prompt: >-
       The compound plate reads until the pick is done AND the edge is
-      signed. The pick is done; the edge is not signed. What does the loop
+      signed. The pick is done. The edge is not signed. What does the loop
       do?
     options:
       - >-
@@ -689,7 +697,8 @@ questions:
     explanation: >-
       AND holds only when both sides are true. The finished pick is true
       but the unsigned edge is false, so the whole condition is false, the
-      until is not satisfied, and the loop goes round again (L1299).
+      until is not satisfied, and the loop goes round again. AND needs
+      both jobs done before it lets the line end.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
@@ -716,7 +725,8 @@ questions:
       A while loop tests before the body and skips the body entirely if
       the condition is false on the first test. The until test sits after
       the body, so a repeat always weaves at least one pass, and a for
-      loop's span fixes its passes before it starts (L1221 against L1218).
+      loop's span fixes its passes before it starts. Only the while loop
+      can finish with nothing woven, because its test comes first.
     authoring:
       assessmentObjective: AO1
       difficulty: medium
@@ -745,7 +755,8 @@ questions:
       passes one to sixty, so the count-controlled for loop fits: its
       control variable walks the pegs in order. Repeat and while wait on a
       condition and never name a pass count, and case select routes a
-      single value rather than repeating work (L1257-1261).
+      single value rather than repeating work. When the number of passes
+      is known in advance, the for loop is the one that fits.
     authoring:
       assessmentObjective: AO3
       difficulty: medium
@@ -773,8 +784,9 @@ questions:
     explanation: >-
       The tally folds in each pass number as the loop counts: 1, then 3,
       then 6, then 10. Printing the pass count (4), stopping after the
-      third pass (6), or folding a fifth pass into the tally (15) all walk
-      past the 10 the four passes reach (L1259).
+      third pass (6), or folding a fifth pass into the tally (15) all miss
+      the mark. The line total = total + i adds each pass number to the
+      running tally, and four passes reach 10.
     authoring:
       assessmentObjective: AO2
       difficulty: hard
@@ -800,8 +812,9 @@ questions:
     explanation: >-
       The joined algorithm reads its values in, works on them, then shows
       the result. Every other order asks the card to show or to work on
-      values it has not yet read - the empty Average: print on the cousin's
-      despatch card is what that order leaves (L1167, L1251).
+      values it has not yet read. The empty Average: print on the cousin's
+      despatch card is what that order leaves. Input must come before
+      compute, and compute before output, or the card has nothing to show.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -832,7 +845,9 @@ questions:
       into the total as it arrives, then print the average once. The
       cousin's order prints before anything is read, the partial averages
       leave nine unfinished figures on the cloth, and a print based on one
-      weight arrives before the other nine can join the total (L1251).
+      weight arrives before the other nine can join the total. The print
+      that names the average must come after the input and the totalling
+      that fill it.
     authoring:
       assessmentObjective: AO2
       difficulty: hard
@@ -840,3 +855,236 @@ questions:
         Output before anything is input (L1251, the spec's own empty
         Average: print). The print that names the average must come after
         the input and the totalling that fill the variables it prints.
+
+  # Deeper pool variants. Ids q-pc-25 to q-pc-32 were approved by the editor
+  # on 2026-12-01 (D2). Each retrieves its parent misconception
+  # through a different surface story from the mill.
+
+  - id: q-pc-25
+    prompt: >-
+      The Shed Opener's plate drops every pick whose weight reads 12 or
+      less. A pick's weight reads exactly 12. Which comparison drops it?
+    options:
+      - >-
+        weight < 12
+      - >-
+        weight <= 12
+      - >-
+        weight > 12
+      - >-
+        weight <> 12
+    correctOptionIds: [1]
+    explanation: >-
+      The rule drops 12 and anything below, so the comparison must include
+      12 itself, and <= does that. A strict < stops just short and leaves
+      the pick on the board, > keeps the heavy picks, and <> sets aside
+      everything except 12. The boundary belongs to <= just as it belongs
+      to >=, so a weight of exactly 12 satisfies <= and fails <.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        The inclusive comparison read as strictly greater or strictly less
+        (L1287 and L1289). The boundary value satisfies <= and >= alike, so a reading
+        of exactly 12 is included by weight <= 12 and excluded by
+        weight < 12.
+
+  - id: q-pc-26
+    prompt: >-
+      The Shed Opener's comparison card lists four symbols. Which symbol
+      reads true when a shade register equals the plate's limit or stands
+      above it?
+    options:
+      - >-
+        shade > limit
+      - >-
+        shade >= limit
+      - >-
+        shade < limit
+      - >-
+        shade <> limit
+    correctOptionIds: [1]
+    explanation: >-
+      The >= comparison is true when the two sides are equal and when the
+      left side is higher, so it covers a register that matches the limit
+      or beats it. A bare > leaves the equal case out, < answers the
+      opposite side, and <> is true only when the values differ. The equal
+      case is the whole point of >=: a register that matches the limit
+      still reads true.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        >= read as strictly greater (L1287). A register equal to the limit
+        satisfies shade >= limit but fails shade > limit. The equal case is
+        the whole point of the boundary operator.
+
+  - id: q-pc-27
+    prompt: >-
+      The Weft Tally sets a new counting frame to for i = 1 to 8 ... next i,
+      with one pass for every value i takes. How many passes does the frame
+      make?
+    options:
+      - >-
+        7
+      - >-
+        8
+      - >-
+        9
+      - >-
+        6
+    correctOptionIds: [1]
+    explanation: >-
+      i takes every value from 1 to 8, counting both ends, so the frame
+      makes exactly eight passes. Reading the to as leaving the end value
+      out gives 7, and adding an extra value gives 9. The span stops when
+      it is spent, and both ends belong to it, so the frame makes eight
+      passes and no more.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        To excludes the end value (L1217, L1257). for i = 1 to 8 runs for
+        every value including 8, so the count is 8, not 7, and the loop
+        stops once the span is used. Reading 1 to 8 as the values strictly
+        between 1 and 8 drops both ends and gives 6.
+
+  - id: q-pc-28
+    prompt: >-
+      A tally card reads for i = 2 to 6 ... next i and ties one knot for
+      each value i takes, starting from an empty row. How many knots are on
+      the row when the loop finishes?
+    options:
+      - >-
+        4
+      - >-
+        5
+      - >-
+        6
+      - >-
+        7
+    correctOptionIds: [1]
+    explanation: >-
+      i takes 2, 3, 4, 5 and 6, so five knots lie on the row. Leaving the
+      end value out gives 4, reading the end figure as the count gives 6,
+      and adding one past the end gives 7. None of those matches the span,
+      which names 2, 3, 4, 5 and 6 and stops at 6.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        To excludes the end value (L1217, L1257), so a pupil ties four knots
+        for the span 2 to 6. The loop includes 6, giving five passes and
+        five knots on the row.
+
+  - id: q-pc-29
+    prompt: >-
+      The bailing beat packs 23 cones into crates of 5. What does 23 MOD 5
+      tell the Weft Tally?
+    options:
+      - >-
+        4, the full crates
+      - >-
+        4.6, the exact share
+      - >-
+        3, the cones left over
+      - >-
+        5, the crate size
+    correctOptionIds: [2]
+    explanation: >-
+      Five goes into 23 four whole times, and four crates hold 20 cones, so
+      3 cones stay loose. MOD answers exactly that leftover part. DIV would
+      answer 4, the full crates, and neither operator gives the exact share
+      of 4.6. MOD keeps the remainder, which is what the loose cones ask
+      for.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        MOD and DIV swapped (L1292 and L1293). DIV keeps the whole number
+        of full crates and MOD keeps the remainder. Neither returns the
+        exact share.
+
+  - id: q-pc-30
+    prompt: >-
+      The Weft Counter's ledger has 17 hanks to bundle, 4 hanks to a
+      bundle. Which operation gives the number of complete bundles?
+    options:
+      - >-
+        17 MOD 4
+      - >-
+        17 DIV 4
+      - >-
+        17 * 4
+      - >-
+        17 + 4
+    correctOptionIds: [1]
+    explanation: >-
+      DIV gives the whole number of times 4 fits into 17, which is 4
+      complete bundles. MOD would give the 1 hank left over, and adding or
+      multiplying the two figures answers a different question altogether.
+      DIV keeps the whole bundles, which is what the ledger asks for here.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        MOD and DIV swapped (L1292 and L1293). A pupil who swaps them picks
+        MOD for the full bundles, when DIV is the operator that keeps the
+        quotient.
+
+  - id: q-pc-31
+    prompt: >-
+      The Warden's finishing ledger takes shade numbers until it reads the
+      word END, a word no dye in this mill has, and then stops. What is END
+      to the ledger?
+    options:
+      - >-
+        A chosen signal that ends the run
+      - >-
+        A fault the ledger must reject
+      - >-
+        A real shade to store in the tally
+      - >-
+        A count of the passes made
+    correctOptionIds: [0]
+    explanation: >-
+      END is a rogue value: a signal the pattern's writer chose that cannot
+      arrive as real data, whose only work is to end the run. It is neither
+      a fault to throw out nor a shade to store, and it does not count
+      passes. The loop watches for that chosen signal and stops when it
+      appears.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        The rogue value refused as a data error or accepted as a datum
+        (L1261). A rogue value is a chosen signal that ends input. It is
+        neither a real value to record nor a fault to reject.
+
+  - id: q-pc-32
+    prompt: >-
+      A selvedge loop reads weights and stops only when it meets 0, a
+      weight this pattern never produces. The Warden asks what the loop
+      must do with that 0.
+    options:
+      - >-
+        Store it as the last real weight
+      - >-
+        Treat it as a fault and start again
+      - >-
+        Test for it and stop the loop
+      - >-
+        Add it to the running total
+    correctOptionIds: [2]
+    explanation: >-
+      The 0 is the rogue value, chosen because it cannot occur as real
+      data. The loop tests for it and ends there, so it is never stored as
+      a weight, never treated as a fault, and never added to the total. A
+      rogue value is the signal the pattern chooses to close the loop.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        The rogue value refused as a data error or accepted as a datum
+        (L1261). The chosen signal ends the input loop. It is not a value
+        to record and not a mistake to reject.
