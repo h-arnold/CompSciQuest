@@ -493,7 +493,10 @@ the sole writer of `activeNodeId`: the flow layer never re-writes it.
 - A node's special topics match on keywords from `ParsedCommand` tokens, not on
   resolved object IDs. This is why `TopicResolver` exists.
 - Non-default topics with a D6 `takeaway` carry a `prompt`, surfaced through
-  `topic-suggested` (T6).
+  `topic-suggested` (T6). The panel derives each numbered label from that
+  prompt ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)).
+  Authors keep the active prompts on one actor distinct, because the engine
+  does not disambiguate two labels that match.
 
 Example shape: after explaining a topic, the NPC enters node `explain-evaluate`;
 its special topic `ask why` is active until asked; the default topic repeats the

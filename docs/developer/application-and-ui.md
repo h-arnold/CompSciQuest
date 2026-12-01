@@ -817,12 +817,11 @@ other command keeps the echo rule.
 
 The suggested prompt has one on-screen owner: the canonical `topic-suggested`
 line in the `.output-log` transcript, rendered as a Markdown block above.
-`ConversationPanel` renders `Talking with X.` (and the numbered options list)
-and MUST NOT also render `conversation.prompt`. Both answer forms in a prompt such
-as
-`(You could ask ai yes or ask ai no.)` therefore appear exactly once each, with
-nothing lost. `ConversationView.prompt` remains in `GameViewData` for other
-consumers and metadata (§7.2).
+`ConversationPanel` renders `Talking with X.` and numbered labels derived from
+topic prompts (§7.2). It MUST NOT also render `conversation.prompt`. The full
+parenthesised prompt therefore appears once, in the transcript.
+`ConversationView.prompt` remains in `GameViewData` for other consumers and
+metadata (§7.2).
 
 ## 7. UI structure and view-model
 
@@ -1020,14 +1019,16 @@ shows more visits than the area has rooms.
 
 `ConversationView.prompt` stays in the view model for other consumers and
 metadata. The suggested prompt reaches the player through the `topic-suggested`
-transcript line (§6.1); `ConversationPanel` renders `Talking with X.` and MUST
-NOT also render `conversation.prompt`.
+transcript line (§6.1). `ConversationPanel` renders `Talking with X.` and MUST
+NOT also render `conversation.prompt`. A numbered selection keeps that canonical
+`topic-suggested` line.
 
 `ConversationView.options` carries the enumerated conversation topics while an
 actor is talking: each entry has an `index` starting at one and a `label`
-derived from the topic's prompt via `menuLabel`. `Game.getViewData()` supplies
-the list from `activeTopicsFor` during a conversation. When no conversation is
-active the whole `conversation` view is undefined, so the list is absent with it.
+derived from the topic's `prompt` via `menuLabel`, not from
+`ConversationView.prompt`. `Game.getViewData()` supplies the list from
+`activeTopicsFor` during a conversation. When no conversation is active the
+whole `conversation` view is undefined, so the list is absent with it.
 
 `ConversationPanel` renders `Talking with X.` followed by the numbered
 `options` list as an `<ol class="conversation-options">` when entries exist,
