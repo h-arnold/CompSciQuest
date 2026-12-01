@@ -97,6 +97,7 @@ conversationTopics:
         every one is accurate. The east arch hasn't moved, whenever you're done.
     strategy: { kind: rotating }
     effects: []
+    prompt: (You could ask me what is worth a look.)
     authoring:
       note: >-
         Dome-scoped default catch-all (an askTell topic with empty objectIds),

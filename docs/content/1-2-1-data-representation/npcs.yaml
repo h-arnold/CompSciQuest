@@ -270,6 +270,7 @@ conversationTopics:
         He checks the log and closes it. 'One clean tick and the log closes. That is the whole job. Ask me about the switch.'
     strategy: { kind: rotating }
     effects: []
+    prompt: (You could ask the engineer anything.)
     authoring:
       note: >-
         In-character free text catch all for the engineer, scoped to room-switch-gallery. Each reply offers a clue, a reaction or a next question (A6), and none lists lives, resets or progress costs.
@@ -372,6 +373,7 @@ conversationTopics:
         She gives the lids one last pat. 'The bins were made for samples, not by anyone upstairs. Ask me about the legend.'
     strategy: { kind: rotating }
     effects: []
+    prompt: (You could ask the bin warden anything.)
     authoring:
       note: >-
         In-character free text catch all, scoped to room-relay-hall. Every reply gives a reaction, a clue or a next question (A6) and none lists lives, resets or progress costs.
@@ -473,6 +475,7 @@ conversationTopics:
         He straightens his collar. 'I have never been wrong in this room. Ask me about the count and I shall show you why.'
     strategy: { kind: rotating }
     effects: []
+    prompt: (You could ask the surveyor anything.)
     authoring:
       note: >-
         In-character free text catch all, scoped to room-counting-deck. Each reply changes stance or offers a next question (A6) with no mechanic list.
@@ -574,6 +577,7 @@ conversationTopics:
         She taps the form. 'An untidy entry is a flaw in the record. Ask me about a character and I shall number it.'
     strategy: { kind: rotating }
     effects: []
+    prompt: (You could ask the character registrar anything.)
     authoring:
       note: >-
         In-character free text catch all for the registrar, scoped to room-mark-racks. The sweet surface and the plain barb both stay in voice (A6).
@@ -703,6 +707,7 @@ conversationTopics:
         He checks the corners again. 'I would not trust a quality score nobody defines. Give me a grid I can count.'
     strategy: { kind: rotating }
     effects: []
+    prompt: (You could ask the framer anything.)
     authoring:
       note: >-
         In-character free text catch all for the framer, scoped to room-mark-racks. It stays respectful to the pupil and fussy about objects (A6).
@@ -804,6 +809,7 @@ conversationTopics:
         She taps the bench once. 'Noise is noise. A measurement is right or it is not. Ask about the sample.'
     strategy: { kind: rotating }
     effects: []
+    prompt: (You could ask the sampler anything.)
     authoring:
       note: >-
         In-character free text catch all for the sampler, scoped to room-signal-vault. Each reply is short and offers a next question (A6).
@@ -933,6 +939,7 @@ conversationTopics:
         He taps a flaking label. 'Bit rot gets in where a label is missing. That is all it needs.'
     strategy: { kind: rotating }
     effects: []
+    prompt: (You could ask the auditor anything.)
     authoring:
       note: >-
         In-character free text catch all for the auditor, scoped to room-signal-vault. The self assurance stays in voice and no mechanic list appears (A6).
@@ -1034,6 +1041,7 @@ conversationTopics:
         He pats a finished bale. 'Lossy keeps less. I never said it kept everything. Ask about the method.'
     strategy: { kind: rotating }
     effects: []
+    prompt: (You could ask the packer anything.)
     authoring:
       note: >-
         In-character free text catch all, scoped to room-archive-loft. The valleys line is one unobtrusive place flavoured aside and is never a joke target (Welsh references rule). Pessimism targets objects and the situation, never the pupil.
@@ -1103,6 +1111,7 @@ conversationTopics:
         He tilts his head. 'The AI reads everything twice, slowly. I read it once. Duck, definitely duck.'
     strategy: { kind: rotating }
     effects: []
+    prompt: (You could ask the predecessor anything.)
     authoring:
       note: >-
         Global free text catch all for the predecessor. It advertises only the globally reachable cartridge topic and never the hall scoped duck topic or any room scoped quiz (T6). Every reply gives a reaction or a useful next question (A6).

@@ -496,6 +496,7 @@ conversationTopics:
         `/dev/null`, and I'd rather you didn't end up there.
     strategy: { kind: rotating }
     effects: []
+    prompt: (You could ask me how to get out.)
     authoring:
       note: >-
         Free text DefaultAskTellTopic: unmatched input lands here in voice
@@ -505,10 +506,9 @@ conversationTopics:
         authored `topic-ai-ward-default` to resolve there (T2, T5). The landed
         first active default selector contract picks the first active eligible
         catalogue default in declaration order, preserving this default
-        elsewhere without adding a second global default. It carries no prompt:
-        as a catch all in every room outside the ward it can't guarantee a
-        further unconsumed topic, so advertising one would land back here with no
-        new information (T6). The three rotations are distinct and useful: the
+        elsewhere without adding a second global default. Its prompt is a general
+        invitation about getting out, which is safe for the scope of the catch all.
+        The three rotations are distinct and useful: the
         attention observation, the teacher's direction and the mastery demand,
         getting back to the Network Hub and going south to the Assistance Ward, and
         a reminder of where mistakes go (A6).

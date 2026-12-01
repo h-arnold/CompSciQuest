@@ -320,6 +320,7 @@ conversationTopics:
       - kind: set-actor-state
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
+    prompt: (You could ask me about the ward.)
     authoring:
       note: >-
         Area-scoped free-text DefaultAskTellTopic for the AI inside the ward (A6,
@@ -329,8 +330,8 @@ conversationTopics:
         prop and warns that the key must be kept until the cabinet is unlocked,
         because a handed over item does not return. The code owner owns the
         announcement text. Both replies open in the warm arrival register with one
-        plain clause after the warmth. No prompt is advertised, because one wording
-        cannot reach all three rooms and the catch-all keeps A4, A5 and A6 unchanged.
+        plain clause after the warmth. Its prompt is a general invitation to ask about
+        the ward, which is safe wherever this scoped default is active.
         The arrival-card amendment excludes the ward from topic-ai-default; the landed
         selector then chooses this active scoped default.
 
