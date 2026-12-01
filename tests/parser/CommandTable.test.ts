@@ -71,16 +71,6 @@ const CANONICAL_COMMANDS: readonly CommandSpec[] = [
     syntax: 'talk-to <npc>',
     aliases: ['talk', 'talk to'],
   },
-  {
-    verb: 'ask',
-    syntax: 'ask <npc> about <topic>',
-    aliases: [],
-  },
-  {
-    verb: 'tell',
-    syntax: 'tell <npc> about <topic>',
-    aliases: [],
-  },
   { verb: 'give', syntax: 'give <npc> <item>', aliases: [] },
   { verb: 'show', syntax: 'show <npc> <item>', aliases: [] },
   { verb: 'bye', syntax: 'bye', aliases: ['goodbye'] },
@@ -120,7 +110,7 @@ function normalise(specs: readonly CommandSpec[]): readonly CommandSpec[] {
 }
 
 describe('ENG2-HELP-01 canonical command table', () => {
-  it('ENG2-HELP-01: COMMAND_TABLE pins all 21 documented verbs with exact syntax and aliases', async () => {
+  it('ENG2-HELP-01: COMMAND_TABLE pins all 19 documented verbs with exact syntax and aliases', async () => {
     const { COMMAND_TABLE } = await loadCommandTable();
 
     expect(normalise(COMMAND_TABLE)).toEqual(normalise(CANONICAL_COMMANDS));
@@ -159,7 +149,6 @@ describe('ENG2-HELP-01 canonical command table', () => {
     expect(byVerb.get('look')).toBe('Looking and handling');
     expect(byVerb.get('examine')).toBe('Looking and handling');
     expect(byVerb.get('talk-to')).toBe('People');
-    expect(byVerb.get('ask')).toBe('People');
     expect(byVerb.get('score')).toBe('Progress');
   });
 
@@ -197,7 +186,6 @@ describe('ENG2-HELP-01 canonical command table', () => {
     for (const placeholder of [
       '<direction>',
       '<item> <target>',
-      '<npc> about <topic>',
       '<npc> <item>',
       '<item> on <target>',
       'N',
@@ -266,28 +254,10 @@ describe('ENG2-HELP-01 canonical command table', () => {
 });
 
 // Follow-up (issue 9): ENGINE_ISSUES.md "Decisions settled with the user" →
-// Batch E1 settles two more supported forms — `ask about <topic>` ("ask syntax")
-// and bare quiz numbers ("Quiz answers"). The "Help" row defines help as one
-// static list of every supported command, alias and required syntax, so both
-// forms must appear in the generated copy. Only helpText() output is observed.
+// Batch E1 settles bare quiz numbers ("Quiz answers"). The "Help" row defines
+// help as one static list of every supported command, alias and required
+// syntax. Only helpText() output is observed.
 describe('issue 9 forms in the generated help text', () => {
-  it('ENG9-ASKINFER-01: helpText() lists ask about <topic> and explains that the NPC is inferred when exactly one is present', async () => {
-    const { helpText } = await loadCommandTable();
-    const text = helpText();
-
-    expect(text, 'help must list the inferred ask syntax').toContain(
-      'ask about <topic>',
-    );
-    expect(
-      text.toLowerCase(),
-      'help must explain that the NPC is inferred',
-    ).toContain('infer');
-    expect(
-      text.toLowerCase(),
-      'help must explain that inference applies when exactly one NPC is present',
-    ).toContain('exactly one');
-  });
-
   it('ENG9-BAREANSWER-01: helpText() lists the bare quiz number forms 1, 2, …', async () => {
     const { helpText } = await loadCommandTable();
     const text = helpText();
@@ -296,16 +266,6 @@ describe('issue 9 forms in the generated help text', () => {
       text,
       'help must list bare quiz numbers as required by ENGINE_ISSUES.md Batch E1',
     ).toContain('1, 2, …');
-  });
-
-  it('ENG2-HELP-01: helpText() keeps ask <npc> about <topic> and answer N alongside the issue 9 forms', async () => {
-    const { helpText } = await loadCommandTable();
-    const text = helpText();
-
-    expect(text, 'the explicit ask form must remain in help').toContain(
-      'ask <npc> about <topic>',
-    );
-    expect(text, 'the answer N form must remain in help').toContain('answer N');
   });
 });
 

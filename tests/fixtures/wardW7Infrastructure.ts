@@ -1,14 +1,11 @@
-// Deterministic fixtures for the `ward-w7-fixes` slice. Every object is an
-// in-memory test literal: no authored content prose, no real storage, clock,
-// random source, network or file system.
+// Deterministic fixtures for the ward unlock, gate and hint infrastructure
+// gates. Every object is an in-memory test literal: no authored content prose,
+// no real storage, clock, random source, network or file system.
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { Command } from '../../src/core/commands/Command';
 import type { Effect } from '../../src/core/effects/Effect';
-import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameState, GameStateDto } from '../../src/core/GameState';
 import type { HintSequence } from '../../src/core/hints/HintSequence';
-import type { ConversationTopic } from '../../src/core/npcs/ConversationTopic';
-import type { Quiz } from '../../src/core/combat/Quiz';
 import type { TurnContext } from '../../src/core/TurnContext';
 import {
   catalogueOf,
@@ -17,7 +14,6 @@ import {
   makeRuntimeState,
   makeStateDto,
 } from './persistence';
-import { actorState, always, npcBundle, npcDto } from './npcs';
 
 export const W7_WORLD_ID = 'world-fixture-ward';
 export const W7_AREA_ID = 'area-fixture-ward';
@@ -113,10 +109,6 @@ export function messageTexts(effects: readonly Effect[]): string[] {
   );
 }
 
-export function eventTexts(events: readonly GameEvent[]): string[] {
-  return events.flatMap((event) => ('text' in event ? [event.text] : []));
-}
-
 // ---------------------------------------------------------------------------
 // W7F-06 — RuleEngine gate denial
 // ---------------------------------------------------------------------------
@@ -172,208 +164,12 @@ export function w7GateState(): GameState {
 }
 
 // ---------------------------------------------------------------------------
-// W7F-08/09/13 — AI keyword topics and quiz starts
+// W7F-08/09/13 — quiz identifiers shared with the hint ladders
 // ---------------------------------------------------------------------------
 
-export const W7_AI_ID = 'npc-fixture-ai';
-export const W7_AI_ALIAS = 'ai';
 export const W7_QUIZ_ID = 'quiz-assistance-orientation';
-export const W7_ANSWERS_TOPIC_ID = 'topic-ai-ward-answers';
-export const W7_EXPLICIT_TOPIC_ID = 'topic-ai-ward-orientation';
-
-export const W7_KEYWORDS = {
-  'topic-ai-ward-records': ['quiz', 'records'],
-  'topic-ai-ward-conversation': ['talk to', 'conversation'],
-  [W7_ANSWERS_TOPIC_ID]: ['quiz answers', 'practice test'],
-  'topic-ai-ward-hints': ['how to answer', 'hints'],
-  'topic-ai-ward-failure': ['failure', 'lives'],
-  'topic-ai-ward-save': ['ask ai about save', 'save'],
-} as const;
-
-export type W7KeywordTopicId = keyof typeof W7_KEYWORDS;
-
-function keywordTopic(
-  id: W7KeywordTopicId,
-  response: string,
-): ConversationTopic {
-  return {
-    id,
-    actorId: W7_AI_ID,
-    match: { kind: 'special', keywords: [...W7_KEYWORDS[id]] },
-    isActive: always,
-    responses: [response],
-    strategy: { kind: 'sequence' },
-    effects: [],
-  };
-}
-
-export function w7KeywordTopics(): readonly ConversationTopic[] {
-  return [
-    keywordTopic('topic-ai-ward-records', 'Fixture records reply.'),
-    keywordTopic('topic-ai-ward-conversation', 'Fixture conversation reply.'),
-    keywordTopic(W7_ANSWERS_TOPIC_ID, 'Fixture answers reply.'),
-    keywordTopic('topic-ai-ward-hints', 'Fixture hints reply.'),
-    keywordTopic('topic-ai-ward-failure', 'Fixture failure reply.'),
-    keywordTopic('topic-ai-ward-save', 'Fixture save reply.'),
-  ];
-}
-
-export function w7ExplicitTopics(): readonly ConversationTopic[] {
-  const start: Effect = {
-    kind: 'start-quiz',
-    quizId: W7_QUIZ_ID,
-    actorId: W7_AI_ID,
-  };
-  // In the guard fixture `practice test` is an explicit start form, so the
-  // answers topic only owns the non-starting `quiz answers` phrase.
-  const answers = keywordTopic(W7_ANSWERS_TOPIC_ID, 'Fixture answers reply.');
-  const keywordWithoutStart = w7KeywordTopics().map((topic) =>
-    topic.id === W7_ANSWERS_TOPIC_ID
-      ? {
-          ...answers,
-          match: { kind: 'special' as const, keywords: ['quiz answers'] },
-        }
-      : topic,
-  );
-  return [
-    ...keywordWithoutStart,
-    {
-      id: W7_EXPLICIT_TOPIC_ID,
-      actorId: W7_AI_ID,
-      match: {
-        kind: 'special',
-        keywords: ['orientation', 'audit', 'test', 'practice test'],
-      },
-      isActive: always,
-      responses: ['Fixture explicit start reply.'],
-      strategy: { kind: 'sequence' },
-      effects: [start],
-    },
-  ];
-}
 
 export const W7_QUESTION_IDS = ['q-w7-1', 'q-w7-2'] as const;
-
-export function w7QuizBundle(
-  topics: readonly ConversationTopic[],
-  items: ContentBundle['items']['all'] = [],
-): ContentBundle {
-  const base = npcBundle({
-    actors: [
-      {
-        id: W7_AI_ID,
-        aliases: [W7_AI_ALIAS],
-        initialStateId: 'actorstate-fixture-ai',
-      },
-    ],
-    states: [actorState('actorstate-fixture-ai'), actorState('talking')],
-    topics,
-  });
-  const quiz: Quiz = {
-    id: W7_QUIZ_ID,
-    actorId: W7_AI_ID,
-    topicId: 'topic-fixture-ward',
-    score: 0,
-    questionIds: [...W7_QUESTION_IDS],
-    passMark: 1,
-    onPass: [],
-    onFail: [],
-  };
-  return {
-    ...base,
-    items: catalogueOf([...items]),
-    quizzes: catalogueOf([quiz]),
-    questions: catalogueOf(
-      W7_QUESTION_IDS.map((id, index) => ({
-        id,
-        prompt: `Fixture question ${String(index + 1)}.`,
-        options: ['First', 'Second'],
-        correctOptionIds: [0],
-        explanation: `Fixture explanation ${String(index + 1)}.`,
-      })),
-    ),
-  };
-}
-
-export interface W7QuizStateOptions {
-  readonly activeQuizId?: string;
-  readonly heldItems?: readonly string[];
-  readonly activeNodeId?: string;
-}
-
-export function w7QuizState(options: W7QuizStateOptions = {}): GameState {
-  return makeRuntimeState(
-    makeStateDto({
-      player: {
-        position: {
-          worldId: W7_WORLD_ID,
-          areaId: W7_AREA_ID,
-          roomId: W7_ROOM_ID,
-        },
-        inventory: [...(options.heldItems ?? [])],
-        lives: 3,
-      },
-      rooms: { [W7_ROOM_ID]: { inventory: [] } },
-      flags: {},
-      npcs: {
-        [W7_AI_ID]: npcDto({
-          stateId: 'actorstate-fixture-ai',
-          ...(options.activeNodeId && {
-            activeNodeId: options.activeNodeId,
-          }),
-        }),
-      },
-      quiz:
-        options.activeQuizId === undefined
-          ? { questionIds: [], index: 0, correctCount: 0, answers: [] }
-          : {
-              activeQuizId: options.activeQuizId,
-              questionIds: [...W7_QUESTION_IDS],
-              index: 1,
-              correctCount: 1,
-              answers: [0],
-            },
-      quizAttempts:
-        options.activeQuizId === undefined ? {} : { [W7_QUIZ_ID]: 1 },
-    }),
-  );
-}
-
-// ---------------------------------------------------------------------------
-// W7F-10 — SHOW/GIVE transfer feedback
-// ---------------------------------------------------------------------------
-
-export const W7_TRANSFER_ITEM_ID = 'item-fixture-tally-token';
-export const W7_TRANSFER_ITEM_NAME = 'Tally token';
-
-export function w7TransferItem(): ContentBundle['items']['all'][number] {
-  return {
-    id: W7_TRANSFER_ITEM_ID,
-    name: W7_TRANSFER_ITEM_NAME,
-    aliases: ['tally token'],
-    portable: true,
-    description: 'A small token.',
-    initialRoom: W7_ROOM_ID,
-  };
-}
-
-export function w7TransferTopic(
-  id: string,
-  effects: readonly Effect[],
-): ConversationTopic {
-  return {
-    id,
-    actorId: W7_AI_ID,
-    match: {
-      kind: 'askTell',
-      objectIds: [W7_TRANSFER_ITEM_ID],
-    },
-    isActive: always,
-    responses: ['Fixture teaching line stays unchanged.'],
-    strategy: { kind: 'sequence' },
-    effects,
-  };
-}
 
 // ---------------------------------------------------------------------------
 // W7F-12 — room-scoped hint ladders
@@ -437,7 +233,7 @@ export function w7HintBundle(): ContentBundle {
     quizzes: catalogueOf([
       {
         id: W7_QUIZ_ID,
-        actorId: W7_AI_ID,
+        actorId: 'npc-fixture-ai',
         topicId: 'topic-fixture-ward',
         score: 0,
         questionIds: [...W7_QUESTION_IDS],
@@ -466,7 +262,7 @@ export function w7HintState(
     readonly intakeLevelShown?: boolean;
   } = {},
 ): GameStateDto {
-  const dto = makeStateDto({
+  return makeStateDto({
     player: {
       position: { worldId: W7_WORLD_ID, areaId: W7_AREA_ID, roomId },
       inventory: [],
@@ -497,5 +293,4 @@ export function w7HintState(
             answers: [],
           },
   });
-  return dto;
 }

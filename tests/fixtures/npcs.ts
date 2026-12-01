@@ -43,7 +43,7 @@ export { loadGame } from './persistence';
 export const ACTOR_ID = 'npc-1';
 export const ACTOR_ALIAS = 'guide';
 export const READY = 'ready';
-export const TALKING = 'talking';
+export const SPEAKING = 'actorstate-speaking';
 export const NODE_ID = 'node-explain';
 export const DEFAULT_TOPIC_ID = 'default-ask-tell';
 export const RING_TOPIC_ID = 'topic-ring';
@@ -199,7 +199,7 @@ export function npcBundle(options: NpcBundleOptions = {}): ContentBundle {
       ],
     ),
     actorStates: catalogueOf(
-      options.states ?? [actorState(READY), actorState(TALKING)],
+      options.states ?? [actorState(READY), actorState(SPEAKING)],
     ),
     conversationTopics: catalogueOf(options.topics ?? []),
     nodes: catalogueOf(options.nodes ?? []),
@@ -219,7 +219,7 @@ export function defaultTopic(
 export function npcDto(overrides: Partial<NpcStateDto> = {}): NpcStateDto {
   const { activeNodeId, ...rest } = overrides;
   const base: NpcStateDto = {
-    stateId: TALKING,
+    stateId: SPEAKING,
     knownTopics: [],
     inventory: [],
     topicUses: {},

@@ -16,7 +16,7 @@ import {
   type CardSet,
   type ParseResult,
 } from '../fixtures/contentToolchain';
-import { W7_AUTHORS_BLOCKED_TEXT } from '../fixtures/wardW7Fixes';
+import { W7_AUTHORS_BLOCKED_TEXT } from '../fixtures/wardW7Infrastructure';
 
 const ROOM_SOURCE_ID = 'room-source';
 

@@ -20,7 +20,7 @@ import {
   w7UnlockBundle,
   w7UnlockContext,
   w7UnlockState,
-} from '../fixtures/wardW7Fixes';
+} from '../fixtures/wardW7Infrastructure';
 
 // Pinned once: the accepted in-world nudge for the one-target unlock form.
 const NUDGE = 'That lock wants a key in hand; try the key first.';

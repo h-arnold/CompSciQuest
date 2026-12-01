@@ -15,7 +15,7 @@ import {
   w7UnlockBundle,
   w7UnlockContext,
   w7UnlockState,
-} from '../fixtures/wardW7Fixes';
+} from '../fixtures/wardW7Infrastructure';
 
 const EXPECTED_UNLOCK_COMMAND: Command = W7_UNLOCK_COMMAND;
 

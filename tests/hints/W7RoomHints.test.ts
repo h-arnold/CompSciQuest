@@ -11,7 +11,7 @@ import {
   W7_ROOM_ID,
   w7HintBundle,
   w7HintState,
-} from '../fixtures/wardW7Fixes';
+} from '../fixtures/wardW7Infrastructure';
 
 describe('W7 room-scoped hints (assistance-ward.md §9.3)', () => {
   it('W7F-12: a demonstration hint starts at level 1 after an intake hint', () => {

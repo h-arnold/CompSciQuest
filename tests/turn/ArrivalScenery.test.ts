@@ -13,7 +13,7 @@ import {
   makeRuntimeState,
   makeStateDto,
 } from '../fixtures/persistence';
-import { messageTexts, stateSnapshot } from '../fixtures/wardW7Fixes';
+import { messageTexts, stateSnapshot } from '../fixtures/wardW7Infrastructure';
 
 const ARRIVAL_ROOM_ID = 'room-arrival';
 

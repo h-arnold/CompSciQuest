@@ -19,7 +19,7 @@ import {
   w7UnlockBundle,
   w7UnlockContext,
   w7UnlockState,
-} from '../fixtures/wardW7Fixes';
+} from '../fixtures/wardW7Infrastructure';
 
 // The bolted-down cabinet is offered as the key-like item and the portable key
 // as the lock: exactly the order the round-2 playtest found misleading.

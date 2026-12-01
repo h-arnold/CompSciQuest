@@ -13,7 +13,7 @@ import {
   w7GateBundle,
   w7GateState,
   type W7GateExit,
-} from '../fixtures/wardW7Fixes';
+} from '../fixtures/wardW7Infrastructure';
 
 const GO_EAST: Command = { kind: 'go', direction: 'east' };
 

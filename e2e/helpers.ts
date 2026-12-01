@@ -344,8 +344,12 @@ export async function reachRelayHall(
   await waitForLine(page, '> take winding key');
   await submit(page, 'up');
   await waitForLine(page, 'The Switch Gallery');
-  await submit(page, 'ask engineer about switch to bit');
-  await waitForLine(page, '> ask engineer about switch to bit');
+  // The switch lesson is the engineer's first enumerated standing topic, so
+  // open the conversation and pick it by number instead of a typed ask.
+  await submit(page, 'talk-to engineer');
+  await waitForLine(page, '> talk-to engineer');
+  await submit(page, '1');
+  await waitForLine(page, '> 1');
   await expect(page.locator('.quiz-panel')).toBeVisible();
   await passAuthoredQuiz(page, 'quiz-relay-prologue');
   await submit(page, 'use winding key on operating lever');
