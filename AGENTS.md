@@ -147,10 +147,13 @@ its exact output path; no agent invents one.
 4. Briefs must be self-contained: child agents have fresh context. Include the
    slice ID, exact matrix IDs, document sections, permitted file paths, output
    path and definition of done.
-5. Route every blocker and major finding back to the owning worker. Never accept
-   a FAIL verdict, never change a test or expectation to make it pass, and
-   escalate `BLOCKED: <reason> — needs <owner>` to the user after two revision
-   rounds.
+5. Route every finding, however minor, back to the owning worker before the
+   slice advances; acceptance requires zero open findings. If a finding is
+   outside the slice, verify it, then hand it to the user to decide whether to
+   fix it in this slice or defer it to a GitHub issue. Never accept a `FAIL` or
+   `PASS WITH MINORS` verdict, change a test or expectation to make it pass, or
+   create the issue without that decision. Escalate
+   `BLOCKED: <reason> — needs <owner>` to the user after two revision rounds.
 6. Verify with `npm test`, `npm run typecheck`, `npm run lint` and
    `npx prettier --check` on the files the slice changed. The repo-wide
    `npm run format:check` may be red on user-owned docs and configuration and is
