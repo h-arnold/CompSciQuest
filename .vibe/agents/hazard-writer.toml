@@ -1,0 +1,6 @@
+description = "Designs telegraphed hazards and their life-loss consequences as YAML cards"
+agent_type = "subagent"
+system_prompt_id = "hazard-writer"
+
+# Web access is denied in the OpenCode frontmatter; keep it denied here.
+disabled_tools = ["connector_web_search_*"]

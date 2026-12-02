@@ -45,6 +45,7 @@ permissions:
     resource: "*"
     effect: deny
 ---
+<!-- Generated from agents/test-planner.md by `npm run sync:vibe`. Edit the canonical file, not this one. -->
 
 You are the test planner for CompSciQuest. You turn the canonical design
 documents into one finite, traceable checklist of gameplay branches. You write

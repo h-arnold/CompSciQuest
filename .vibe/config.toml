@@ -1,0 +1,27 @@
+# Generated from opencode.json by `npm run sync:vibe`. Edit opencode.json,
+# not this file. Project config loads only when this folder is trusted.
+
+default_agent = "content-editor"
+
+# MCP server 'coverage-local' from opencode.json (runs in the session working directory).
+[[mcp_servers]]
+name = "coverage-local"
+transport = "stdio"
+command = "graphify-mcp"
+args = ["docs/graphify-out/graph.json"]
+
+# MCP server 'graphify-local' from opencode.json (runs in the session working directory).
+[[mcp_servers]]
+name = "graphify-local"
+transport = "stdio"
+command = "graphify-mcp"
+args = ["graphify-out/graph.json"]
+
+# MCP server 'playwright' from opencode.json (runs in the session working directory).
+[[mcp_servers]]
+name = "playwright"
+transport = "stdio"
+command = "playwright-mcp"
+args = ["--no-sandbox", "--headless", "--browser", "chromium"]
+
+# opencode.json keys with no Vibe equivalent: permissions, experimental.subagent_depth.

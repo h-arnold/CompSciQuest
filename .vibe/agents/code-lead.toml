@@ -1,0 +1,5 @@
+description = "Orchestrates code work: dispatches planning, Vitest, implementation, review and browser QA slices in TDD order"
+system_prompt_id = "code-lead"
+
+# Web access is denied in the OpenCode frontmatter; keep it denied here.
+disabled_tools = ["connector_web_search_*"]

@@ -114,6 +114,7 @@ permissions:
     resource: "*"
     effect: allow
 ---
+<!-- Generated from agents/docs.md by `npm run sync:vibe`. Edit the canonical file, not this one. -->
 
 # Documentation agent instructions
 
@@ -185,7 +186,11 @@ before editing. Do not skip or shortcut this step.
    non-obvious rule or gotcha is required, existing instructions conflict with
    current architecture or workflow, or delegation has changed. Keep the
    "Key documentation references" section in `code-reviewer.md` synchronised
-   with the documentation you maintain.
+   with the documentation you maintain. Agent instruction bodies and shared
+   config are single-sourced across OpenCode and Vibe — see
+   [agent-config-sync.md](../../docs/developer/agent-config-sync.md); after
+   editing `agents/` or `opencode.json`, run `npm run sync:vibe` and keep this
+   landscape in step.
 
 ## 2. Documentation decision rules
 
@@ -326,6 +331,7 @@ Provide a concise handoff summary including:
 │   │   ├── README.md                                    # Index: one line per developer doc, naming its owned subject
 │   │   ├── documentation-style-guide.md                 # Canonical writing authority: writing rules, ownership, audit scope
 │   │   ├── architecture.md                              # Layer boundaries and dependency direction, module layout, module responsibilities and code conventions.
+│   │   ├── agent-config-sync.md                         # OpenCode/Vibe single-sourcing: canonical agents/ + opencode.json, generated .opencode/ and .vibe/ files, npm run sync:vibe
 │   │   ├── testing.md                                   # Testing strategy: verification evidence, red-first scope, test-value filter, generated-copy pinning, committed save fixtures
 │   │   ├── shared-rules.md                              # Conditions, triggers, effects, scheduler, seeded `Random`; owns the turn-pipeline contract
 │   │   ├── content-toolchain.md                         # YAML authoring format, review labels, D/V1 rules, scaffolds, validator, generator and the authoring-to-bundle handoff
@@ -347,15 +353,18 @@ Provide a concise handoff summary including:
 │   └── exam-specs/
 │       ├── gcse-unit-1-computer-science.pdf             # Source PDF (read-only)
 │       └── wjec-unit1.md                                # Read-only authority for course facts
-└── .opencode/
-    ├── agents/                                          # Agent instruction files; code-reviewer.md carries Key documentation references
-    ├── commands/
-    │   └── docs-reconcile.md                            # Periodic documentation audit; slices governed by the style guide
-    ├── plugins/  ·  skills/                             # Tool-managed; not yours to edit
-    └── scratchpad/                                      # Working artefacts only; never the record of a settled fact
+├── agents/                                              # Canonical agent instruction bodies; .opencode/agents/ and .vibe/config.toml are generated via `npm run sync:vibe`
+├── .opencode/
+│   ├── agents/                                          # Generated from agents/ (frontmatter + body); code-reviewer.md carries Key documentation references
+│   ├── commands/
+│   │   └── docs-reconcile.md                            # Periodic documentation audit; slices governed by the style guide
+│   ├── plugins/  ·  skills/                             # Tool-managed; not yours to edit
+│   └── scratchpad/                                      # Working artefacts only; never the record of a settled fact
+└── .vibe/
+    ├── agents/                                          # Vibe agent configs (permissions); instructions come from .vibe/prompts/ via system_prompt_id
+    └── prompts/                                         # Symlinks to agents/<name>.md
 ```
 
----
 
 **REMEMBER**: the documentation must reflect the implemented code, and no
 scratchpad entry, decision log or amendment note substitutes for that.

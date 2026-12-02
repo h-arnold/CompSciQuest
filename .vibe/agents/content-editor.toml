@@ -1,0 +1,5 @@
+description = "Collaborative showrunner: maintains the CompSciQuest content bible, runs the staged area design (area, puzzles, cast, hints) and shepherds validated YAML cards through W4 review to W6/W7"
+system_prompt_id = "content-editor"
+
+# Web access is denied in the OpenCode frontmatter; keep it denied here.
+disabled_tools = ["connector_web_search_*"]

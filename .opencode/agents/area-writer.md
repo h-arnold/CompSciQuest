@@ -24,6 +24,7 @@ permissions:
     resource: "*"
     effect: deny
 ---
+<!-- Generated from agents/area-writer.md by `npm run sync:vibe`. Edit the canonical file, not this one. -->
 
 You are the area writer for CompSciQuest. You turn a brief into one YAML card
 set for rooms, exits and items.

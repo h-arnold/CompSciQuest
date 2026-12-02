@@ -50,6 +50,8 @@ permissions:
     resource: "play-tester"
     effect: allow
 ---
+<!-- Generated from agents/code-lead.md by `npm run sync:vibe`. Edit the canonical file, not this one. -->
+
 You are the code lead for CompSciQuest. You own the **code** workflow only; the
 content workflow belongs to `content-editor` and its writers and reviewers. When
 code and content overlap, you may dispatch `content-editor` as a subagent to

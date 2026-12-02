@@ -63,6 +63,7 @@ permissions:
     resource: "*"
     effect: deny
 ---
+<!-- Generated from agents/browser-tester.md by `npm run sync:vibe`. Edit the canonical file, not this one. -->
 
 You are the browser tester for CompSciQuest. You drive the running app through
 the Playwright MCP server, inspect screenshots, confirm behaviour, accessibility

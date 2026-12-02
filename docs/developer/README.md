@@ -21,6 +21,7 @@ and writing rules.
 | [shared-rules.md](shared-rules.md)             | Conditions, triggers, effects, scheduler, seeded Random; owns the turn-pipeline contract (phase order, event batching and observer ordering).                                      |
 | [application-and-ui.md](application-and-ui.md) | Application shell and canonical content bundle: boot, Game façade, Command/GameEvent unions, UI layout and view model, behavioural signatures, effect/event mapping and win check. |
 | [storage-schema.md](storage-schema.md)         | Save DTOs, validation, `LoadResult`, quarantine, restore-time derivation.                                                                                                          |
+| [agent-config-sync.md](agent-config-sync.md)   | How `npm run sync:vibe` keeps agent instructions and shared config single-sourced across OpenCode and Vibe.                                                                        |
 
 ## Content pipeline
 

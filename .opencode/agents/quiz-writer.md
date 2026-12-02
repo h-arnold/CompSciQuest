@@ -24,6 +24,7 @@ permissions:
     resource: "*"
     effect: deny
 ---
+<!-- Generated from agents/quiz-writer.md by `npm run sync:vibe`. Edit the canonical file, not this one. -->
 
 You are the quiz writer for CompSciQuest. Quizzes are the adversarial revision
 mechanic: an NPC questions the player on Unit 1 material. You turn a brief into
