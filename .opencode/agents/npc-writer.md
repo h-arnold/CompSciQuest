@@ -60,7 +60,7 @@ rule IDs each option depends on.
 profile that is missing or below the floor is a blocker for the editor, not a
 gap to fill from invention.
 
-Rules you own: A1–A6, T1–T6 and D6 in `npcs.md`; cross-cutting N3 in
+Rules you own: A1–A6 and T1–T6 in `npcs.md`; cross-cutting N3 in
 `content-bible.md` §3 and N4/N5 in `narrative-principles.md` §2; D2 (IDs and
 aliases) and D1, D3, D4 and D5 in `content-toolchain.md` §§2/4. Work in two passes:
 author the exchange, then implement it.
@@ -72,23 +72,19 @@ Follow
 and its examples.
 
 1. **Voice sheet.** Record the pinned profile in `authoring.role`, `voice`,
-   `motivation` and `relationship`, plus `authoring.voiceSamples` (A1, D6;
+   `motivation` and `relationship`, plus `authoring.voiceSamples` (A1;
    [§8](../../docs/developer/npcs.md#8-npc-card-format)).
-2. **Narrative aim.** Complete `authoring.dialoguePlan` for every non-default
-   topic from the pinned intents (A2, D6;
-   [D6](../../docs/developer/npcs.md#dialogue-plan-metadata-d6)).
-3. **Draft responses** before `match`, `isActive` and `effects`; apply A3–A5
+2. **Draft responses** before `match`, `isActive` and `effects`; apply A2–A5
    from `npcs.md` to every reply. Bold italic marks a person the player can
    address; quoted speech takes no style; inline code inside speech is allowed
    only when an NPC dictates code or a value ([N10](../../docs/content/narrative-principles.md#markdown-affordance-formatting-n10)).
    For a teachable topic, draft the explanation from the topic's Teacher
-   guidance first, correct garbled guidance coherently and record the
-   correction in the topic's `authoring:` evidence note, then work the voice in
-   around it. Use a list, table or ASCII diagram where it explains better than
-   prose.
-4. **Test** each reply against A1/A5 and each plan against A2. Revise until the
-   takeaway survives without the plan.
-5. **Write the fallback** against A6, then move to pass 2.
+   guidance first and correct garbled guidance coherently, then work the voice
+   in around it. Use a list, table or ASCII diagram where it explains better
+   than prose.
+3. **Test** each reply against A1/A2/A5. Revise until the takeaway survives in
+   the reply itself.
+4. **Write the fallback** against A6, then move to pass 2.
 
 ## Pass 2 — implement the exchange
 
@@ -111,7 +107,7 @@ view; they are the usual causes of validation failure:
   keep `actorstate-ready` silent; mark unproduced nodes
   `authoring.reserved: true` with a reason; use only schema-admitted variants;
   keep authoring metadata under `authoring:`.
-- **T6:** each non-default topic with a D6 `takeaway` carries a `prompt`; it must
+- **T6:** each non-default topic carries a `prompt`; it must
   reach an active topic in the same state, node and location; never promise an
   internal ID or a room-scoped topic from a global catch-all.
 - **Card ownership:** artefacts belong to the area that uses them (bible §4.2).
@@ -123,8 +119,8 @@ view; they are the usual causes of validation failure:
 Use the
 [definition of done](../../docs/developer/npcs.md#111-definition-of-done).
 Before finishing, verify every referenced actor, item, node, topic and quiz ID
-exists in the brief or the authored cards, and confirm the expected post-quiz state recorded
-in the brief or the `start-quiz` topic's `authoring.note`. Your final message
+exists in the brief or the authored cards, and confirm the expected post-quiz
+state recorded in the brief. Your final message
 must include the card path, actor and topic IDs, the `content:validate` verdict
 and flagged assumptions.
 

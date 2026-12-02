@@ -41,7 +41,7 @@ contract docs and the toolchain.
 | [combat.md](combat.md)   | Quiz authoring (P3–P5) and adversarial combat: questions, grading, pass/fail effects, retries, seeded question order. |
 | [hazards.md](hazards.md) | Hazard authoring (H1) and declarative, scheduled life-loss rules.                                                     |
 | [hints.md](hints.md)     | Hint authoring (H2, H3): escalating ladders, cooldowns and score penalties.                                           |
-| [npcs.md](npcs.md)       | NPC authoring (A1–A6, T1–T6, D6), actors, states, topics, `ConvNode`, knowledge gating and `TopicResolver`.           |
+| [npcs.md](npcs.md)       | NPC authoring (A1–A6, T1–T6), actors, states, topics, `ConvNode`, knowledge gating and `TopicResolver`.               |
 | [puzzles.md](puzzles.md) | Puzzle authoring (N7) and action-flag completion, rewards and Puzzle Dependency Graph validation.                     |
 
 ## Documentation outside this folder

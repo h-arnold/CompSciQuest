@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Give agents a queryable, directed map of authored game interactions so they can follow a chain from an area or room through items, actors, topics, quizzes, puzzles, hazards, hints and flags without reading every card by hand.
+Give agents a queryable, directed map of authored game interactions so they can follow a chain from an area or room through items, actors, topics, conversation nodes, quizzes, puzzles, hazards, hints and flags without reading every card by hand.
 
 The map is a derived artefact. It must match what the content generator emits, stay in step with generated source, and never become a second authority for course facts.
 
@@ -37,7 +37,7 @@ Agent briefs must name all three graph servers and state which one owns the ques
 
 - `graphify-local` for code structure, call paths and toolchain implementation.
 - `coverage-local` for specification topics and the coverage map.
-- `interactions-local` for authored entity chains and gameplay reachability.
+- `interactions-local` for authored entity chains, conversation flow and gameplay reachability.
 
 Workers use the MCP equivalents of the CLI operations they already know:
 
@@ -58,6 +58,7 @@ The CLI remains available for tests, exports and agents that do not have the MCP
 ```bash
 graphify query "npc item room flag" --graph graphify-out/interactions/graph.json --dfs
 graphify path "npc-nia" "flag-tutorial-complete" --graph graphify-out/interactions/graph.json
+graphify path "topic-ai-recycling-bin" "topic-ai-respectable-yes" --graph graphify-out/interactions/graph.json
 graphify explain "item-assistance-practice-key" --graph graphify-out/interactions/graph.json
 graphify export html --graph graphify-out/interactions/graph.json
 ```
@@ -135,6 +136,9 @@ Every edge is `EXTRACTED` from a canonical field. Effects are stored on the edge
 - room holds item, from `item.initialRoom`.
 - item acts on item, from `targetedUses.targetId`, with the use room and effect flags on the edge.
 - actor speaks topic, from `topic.actorId`.
+- node contains topic, from `conversationNode.topicIds`, with `defaultTopicId` marked on its edge.
+- topic enters node, from `effects.enter-node`.
+- topic exits node, from `effects.exit-node`.
 - topic active in room, from `isActive` and nested `in-room` conditions.
 - topic references item, from `match.objectIds` and item bearing effects.
 - topic starts quiz, from `effects.start-quiz`.
@@ -197,6 +201,8 @@ There is no browser slice. Visual checks use Graphify exports and are recorded i
 - Item ownership edge follows `initialRoom`.
 - Targeted use edge carries target item, room and effect flags.
 - Actor to topic edge follows `actorId`.
+- Node to topic edges follow `topicIds`, with the `defaultTopicId` edge marked.
+- Topic to node edges follow `enter-node` and `exit-node` effects.
 - Topic to quiz and topic to item edges follow effects and match objects.
 - Every edge endpoint resolves to a node and every confidence is `EXTRACTED`.
 - Node ids and ordering are stable across two builds from the same cards.
@@ -216,6 +222,7 @@ npm run content:generate
 git diff --exit-code src/content/authored
 graphify query "item room flag" --graph graphify-out/interactions/graph.json
 graphify path "item-clock-key" "flag-master-set" --graph graphify-out/interactions/graph.json
+graphify path "topic-ai-recycling-bin" "topic-ai-respectable-yes" --graph graphify-out/interactions/graph.json
 graphify export html --graph graphify-out/interactions/graph.json
 graphify update .
 ```
