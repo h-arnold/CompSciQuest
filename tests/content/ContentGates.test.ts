@@ -1,4 +1,4 @@
-// Red tests for the eight cross-artifact gates at the toolchain layer.
+// Red tests for the nine cross-artifact gates at the toolchain layer.
 // Findings are asserted with their gate ID; negative cases also assert that no
 // artefact was mutated. These are YAML/toolchain-layer assertions, not repeats
 // of the runtime-bundle assertions in StructuralGates/ScoreGates/CoverageGates.
@@ -97,7 +97,7 @@ function specTopic(overrides: Data = {}): Data {
 }
 
 describe('structural gates at authoring time (content-toolchain.md §4)', () => {
-  it('CT-GATE-01: all eight gates run and any single finding fails the command', async () => {
+  it('CT-GATE-01: all nine gates run and any single finding fails the command', async () => {
     const { GATE_IDS, validateCommand, validateCards } = await loadValidation();
 
     expectSameMembers([...GATE_IDS], [...GATE_NAMES]);

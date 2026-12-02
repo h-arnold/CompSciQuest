@@ -188,14 +188,14 @@ never edit the schema, validator or generator.
 ## 4. Validation
 
 `npm run content:validate` parses every card with the `yaml` package, applies the
-Zod shapes and runs the eight cross-artefact gates below as plain TypeScript:
+Zod shapes and runs the nine cross-artefact gates below as plain TypeScript:
 `content-ids`, `quiz-content`, `puzzle-graph`, `world-graph`, `hint-content`,
-`hazard-content`, `npc-content` and `score-content`. Findings print as
-`path/to/file.yaml:entry — what is wrong — gate ID`, and any finding fails the
-command with a non-zero exit code.
+`hazard-content`, `npc-content`, `score-content` and `flag-graph`. Findings
+print as `path/to/file.yaml:entry — what is wrong — gate ID`, and any finding
+fails the command with a non-zero exit code.
 
 A card set is not ready for review or generation until validation passes with no
-findings (D5). These eight gates with their boot and test mirrors are the V1
+findings (D5). These nine gates with their boot and test mirrors are the V1
 structural-gate rule. Validation is a structural gate before `content-critic`
 and `pck-reviewer`, never a replacement for either. `content-critic` checks voice,
 fairness and data shape against the rules in their owning documents;
@@ -218,9 +218,9 @@ The gates split into two sets:
   checks against the generated `ContentBundle`
   ([application-and-ui.md §3.3](application-and-ui.md#33-loading-and-validation)),
   so authoring, test and boot cannot drift for these four.
-- **Authoring-only** — `world-graph`, `quiz-content`, `hint-content` and
-  `npc-content` run at authoring time in `content:validate` and again before
-  generation, never against the runtime bundle.
+- **Authoring-only** — `world-graph`, `quiz-content`, `hint-content`,
+  `npc-content` and `flag-graph` run at authoring time in `content:validate`
+  and again before generation, never against the runtime bundle.
 
 Shape checks for stray authoring keys, document `status` and unresolved `todo`
 placeholders run only on YAML and cannot run against the runtime bundle. The
@@ -251,6 +251,7 @@ missing target.
 | `hazard-content` | `authoring.telegraph` present; effects from the shared union and no `set-puzzle-*`; a declared `schedule` has positive `remainingTurns`; the area's `startRoomId` names a declared room.                                                                                                                                                                                                                                                                                                                                                                                                |
 | `npc-content`    | Defined in [npcs.md §10](npcs.md#10-structural-validation-gates), including the T5 overlap proof and the clause that reports an authored topic with a missing or blank `prompt`. Fix by adding a non blank `prompt` to the topic. `content:validate` also reports every remaining `special` keyword as a finding. Generation runs the gate with that retired keyword clause unchecked and `topicOverlap` enabled, and emits no keyword matching. It runs at authoring time and again before generation; it does not run against the runtime bundle.                                     |
 | `score-content`  | Every room, puzzle and quiz declares a non-negative integer `score`; every `spec-topics.yaml` entry carries the `SpecTopic` fields declared in [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures) and a non-empty evidence note; the mapped room, puzzle and quiz scores total at most `maxScore` ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)); every area's `startRoomId` names a declared room.                                                                                                                |
+| `flag-graph`     | Every `flag-set` condition and every `targetedUses` `requires` entry names a flag that a card `set-flag` effect, a code-owned interaction table row (`USE_INTERACTIONS`, `PUT_INTERACTIONS`, `AUTHORED_USES` in `src/core/commands/interactionTables.ts`) or an engine lock verb (`door-unlocked:`, `container-unlocked:`) actually sets; a producer no card consumes is not a finding. This is the machine check behind the Stage 3 flag map ([content-editor.md](../../.opencode/agents/content-editor.md#design-stages-w1w2)).                                                       |
 
 ### Free-text topic-overlap proof
 

@@ -113,7 +113,7 @@ function cleanParsedSet() {
           isActive: { kind: 'flag-set', flag: GATE_FLAG },
           responses: ['A synthetic reply.'],
           strategy: { kind: 'once' },
-          effects: [],
+          effects: [{ kind: 'set-flag', flag: GATE_FLAG, value: true }],
           prompt: '(You could ask about alpha.)',
         },
       ],
