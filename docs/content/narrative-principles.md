@@ -115,12 +115,12 @@ Emphasis describes an affordance, not a taxonomy: it gives one precedence rule
 when a noun is also a door or a person, matches the parser's command families,
 and can be taught in `help`.
 
-| Style               | Meaning                           | Commands it advertises                   |
-| ------------------- | --------------------------------- | ---------------------------------------- |
-| `**bold**`          | A thing the player can handle     | `examine`, `take`, `use`, `open`, `put`  |
-| `***bold italic***` | A person the player can address   | `talk-to`, `ask`, `tell`, `give`, `show` |
-| `*italic*`          | A way through                     | `go` or a direction                      |
-| Plain               | Scene, atmosphere, abstract nouns | None                                     |
+| Style               | Meaning                           | Commands it advertises                               |
+| ------------------- | --------------------------------- | ---------------------------------------------------- |
+| `**bold**`          | A thing the player can handle     | `examine`, `take`, `use`, `open`, `put`              |
+| `***bold italic***` | A person the player can address   | `talk-to`, numbered menu pick, `bye`, `give`, `show` |
+| `*italic*`          | A way through                     | `go` or a direction                                  |
+| Plain               | Scene, atmosphere, abstract nouns | None                                                 |
 
 If one noun offers two affordances in one sentence, split the sentence and style
 each affordance once:
@@ -133,6 +133,10 @@ A **port label** on the east socket reads LIVE; *east* leads to the Switchyard.
 Do not stack `***` on a door, or use both bold and italic on one mention unless
 the noun is a person.
 
+In a room description, every interactable is styled on its first mention,
+non-interactables are not styled, and the number of spans is set by the room
+rather than a cap.
+
 Guardrails:
 
 1. **Resolvable spans only.** A bold span must resolve through an item name or
@@ -141,35 +145,33 @@ Guardrails:
    never promise an `EXAMINE` that fails.
 2. **First mention only.** Style a noun on its first mention in a room entry or
    message; repeat mentions are plain.
-3. **Density budget.** At most four bold spans and four italic spans per room
-   description. Move extra detail into `EXAMINE` responses or split the room.
-4. **No rhetorical emphasis.** No `*very*`, no `**never**` and no bold for
+3. **No rhetorical emphasis.** No `*very*`, no `**never**` and no bold for
    shouting. Rewrite a sentence that needs stress; the three styles stay
    unambiguous.
-5. **Formatting supplements presence.** Every styled noun still sits in a
+4. **Formatting supplements presence.** Every styled noun still sits in a
    physical clause; no "Items here:" lists or labels standing in for prose
    ([§11](#11-pattern-log-living)).
-6. **No styles in titles, names, aliases, topic prompts or quoted speech.**
+5. **No styles in titles, names, aliases, topic prompts or quoted speech.**
    Dialogue stays in quotation marks. Inline code inside speech is allowed when
    an NPC dictates code or a value.
-7. **No emphasis in hints, quiz prompts, quiz options or quiz explanations.**
+6. **No emphasis in hints, quiz prompts, quiz options or quiz explanations.**
    Inline code, lists, tables and fences are enough; emphasis must not cue an
    answer.
-8. **Accessibility does not depend on emphasis.** Screen readers flatten bold
+7. **Accessibility does not depend on emphasis.** Screen readers flatten bold
    and italic, so emphasis is an additional cue and the words carry the meaning.
 
 Where each format belongs:
 
-| Context                   | Paragraphs                                  | Bold / bold italic / italic    | Inline code              | Lists                                         | Tables                                      | Fences                                                     | Links                             |
-| ------------------------- | ------------------------------------------- | ------------------------------ | ------------------------ | --------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------- | --------------------------------- |
-| Room description          | Yes                                         | Yes, within the density budget | Sparingly                | No                                            | No                                          | No                                                         | No                                |
-| Item or actor description | Yes                                         | Yes                            | Yes                      | Yes when it teaches, otherwise sparingly      | Reference objects, or a teaching comparison | ASCII diagram when it teaches                              | No                                |
-| NPC dialogue or node text | Yes                                         | No                             | Yes, for code and values | Yes in a teachable reply, otherwise sparingly | Yes in a teachable reply                    | Machine readouts, or an ASCII diagram in a teachable reply | No                                |
-| Hint                      | Yes                                         | No                             | Yes                      | Yes, for steps                                | Yes, for comparisons                        | Yes, for code                                              | No                                |
-| Quiz prompt and options   | Prompt yes; options no                      | No                             | Yes, for expressions     | No                                            | No                                          | No                                                         | No                                |
-| Quiz explanation          | Yes                                         | No                             | Yes                      | Yes                                           | Yes                                         | Yes                                                        | No                                |
-| Help, title and credits   | Yes                                         | Group headings and the legend  | Yes, for syntax          | Yes                                           | Directions if useful                        | No                                                         | GitHub Pages only, when requested |
-| Anywhere                  | No raw HTML, no images, no decorative rules |                                |                          |                                               |                                             |                                                            |                                   |
+| Context                   | Paragraphs                                  | Bold / bold italic / italic                           | Inline code              | Lists                                         | Tables                                      | Fences                                                     | Links                             |
+| ------------------------- | ------------------------------------------- | ----------------------------------------------------- | ------------------------ | --------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------- | --------------------------------- |
+| Room description          | Yes                                         | Yes, following the room's interactables; no fixed cap | Sparingly                | No                                            | No                                          | No                                                         | No                                |
+| Item or actor description | Yes                                         | Yes                                                   | Yes                      | Yes when it teaches, otherwise sparingly      | Reference objects, or a teaching comparison | ASCII diagram when it teaches                              | No                                |
+| NPC dialogue or node text | Yes                                         | No                                                    | Yes, for code and values | Yes in a teachable reply, otherwise sparingly | Yes in a teachable reply                    | Machine readouts, or an ASCII diagram in a teachable reply | No                                |
+| Hint                      | Yes                                         | No                                                    | Yes                      | Yes, for steps                                | Yes, for comparisons                        | Yes, for code                                              | No                                |
+| Quiz prompt and options   | Prompt yes; options no                      | No                                                    | Yes, for expressions     | No                                            | No                                          | No                                                         | No                                |
+| Quiz explanation          | Yes                                         | No                                                    | Yes                      | Yes                                           | Yes                                         | Yes                                                        | No                                |
+| Help, title and credits   | Yes                                         | Group headings and the legend                         | Yes, for syntax          | Yes                                           | Directions if useful                        | No                                                         | GitHub Pages only, when requested |
+| Anywhere                  | No raw HTML, no images, no decorative rules |                                                       |                          |                                               |                                             |                                                            |                                   |
 
 A **teachable reply** or **teaching item text** is one whose job is to teach or
 clarify a topic point (see [Teachable interactions](#teachable-interactions)).

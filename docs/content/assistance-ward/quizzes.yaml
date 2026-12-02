@@ -3,7 +3,7 @@
 # Applicable rules: N3, N4, N5, P1, P3, P4, P5, P6, D1, D2, D3, D4
 kind: quiz
 areaId: assistance-ward
-status: approved
+status: draft
 topicIds: [tutorial-mechanics]
 
 quizzes:
@@ -24,11 +24,10 @@ quizzes:
         stateId: actorstate-ai-reluctant-guide
       - kind: message
         text: >-
-          Congratulations! You have successfully completed all the tasks,
-          demonstrating that you can still function as a human being. The mark
-          column stays empty, because the ward awards no score for orientation.
-          Final calibration is the last step before the teaching ports open, and
-          the dial in the Records Office is waiting for it.
+          The audit is passed. You have demonstrated that you can still function
+          as a human being. The mark column stays empty, because the ward awards
+          no score for orientation. One step remains: the final calibration at
+          the dial in the Records Office, and then the teaching ports open.
     onFail:
       - kind: change-lives
         delta: 0

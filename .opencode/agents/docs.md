@@ -177,9 +177,10 @@ before editing. Do not skip or shortcut this step.
    extending an owning doc beats starting a rival.
 4. **Root README**: keep it accurate under the style guide's "Root README"
    section.
-5. **COVERAGE.md ownership**: keep the document, its structure and its references
-   consistent; never change a coverage state, evidence claim, room ID or score
-   budget. Such a change is a decision for `content-editor`.
+5. **COVERAGE.md ownership**: keep the document's form and its mirror of
+   `docs/content/spec-topics.yaml` consistent. That card is the authority for
+   coverage facts; never change a status, evidence claim, room ID or score budget
+   here. Such a change is a decision for `content-editor` in `spec-topics.yaml`.
 6. **Agent guidance**: update agent instruction files only when a new
    non-obvious rule or gotcha is required, existing instructions conflict with
    current architecture or workflow, or delegation has changed. Keep the
@@ -320,7 +321,7 @@ Provide a concise handoff summary including:
 ├── README.md                                            # Environment, toolchain and setup prose (in scope)
 ├── docs/
 │   ├── coverage/
-│   │   └── COVERAGE.md                                  # Spec → topic → room → code mapping (docs agent owns the document; content editor decides states)
+│   │   └── COVERAGE.md                                  # Readable mirror of spec-topics.yaml (docs agent owns form; content editor authors coverage facts)
 │   ├── developer/
 │   │   ├── README.md                                    # Index: one line per developer doc, naming its owned subject
 │   │   ├── documentation-style-guide.md                 # Canonical writing authority: writing rules, ownership, audit scope
@@ -340,7 +341,7 @@ Provide a concise handoff summary including:
 │   ├── content/                                         # Owned by docs agent: content-bible.md,
 │   │                                                    #   narrative-principles.md (cross-cutting register, harm floor and teachable-interaction doctrine),
 │   │                                                    #   difficulty-and-fairness.md (cross-content difficulty, fairness and playtest guidance),
-│   │                                                    #   walkthrough.md, topics/<section>.md, <area-id>/<kind>.yaml, spec-topics.yaml;
+│   │                                                    #   walkthrough.md, topics/<section>.md (approved zone design), <area-id>/<kind>.yaml and spec-topics.yaml (authoritative);
 │   │                                                    #   per-card state lives in each card's status: front matter.
 │   │                                                    #   Design decisions remain user-owned
 │   └── exam-specs/

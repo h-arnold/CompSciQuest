@@ -10,16 +10,25 @@ agreement.
 ## 1. Authority and file map
 
 Authority order when sources disagree (§1): course facts →
-`docs/exam-specs/wjec-unit1.md` and the cited PDF, then `docs/coverage/COVERAGE.md`,
-then the bible; data shape and runtime behaviour → subsystem docs and
-`shared-rules.md` with `content-toolchain.md`; authoring practice → the owning
-documents and subsystem contracts; creative choices → the bible, subject to the
-rules.
+`docs/exam-specs/wjec-unit1.md` and the cited PDF; coverage facts (status,
+evidence, room IDs and score budgets) → `docs/content/spec-topics.yaml`; what the
+game does and the intent implemented → the owning YAML card, including its
+`authoring:` block; approved zone design → the owning topic file; data shape and
+runtime behaviour → subsystem docs and `shared-rules.md` with
+`content-toolchain.md`; authoring practice → the owning documents and subsystem
+contracts; creative choices → the bible, subject to the rules.
+
+`docs/coverage/COVERAGE.md` is the readable map of the entries in
+`spec-topics.yaml` and is kept in step with it; it is not a second source of
+truth. A topic file records the user-approved design that preceded its cards and
+the zone-level decisions no single card owns. Once a card exists, its fields and
+`authoring:` block are the record of what was implemented: read prose, IDs,
+flags, hint levels and profiles from the card, not from the topic file.
 
 | File                                               | Holds                                                                                                                                                                       |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `docs/content/content-bible.md`                    | Overarching, game-wide material: premise, pillars, key-node spine, area/cast/topic indexes, hazard palette, tone guide, global open questions.                              |
-| `docs/content/topics/1-2-1-data-representation.md` | Everything specific to the first zone: spec references, room cluster, PDG, selected hazards, teaching beats, IDs and zone questions.                                        |
+| `docs/content/topics/1-2-1-data-representation.md` | Approved zone design for the first zone: spec references and depth checks, room-cluster shape, PDG, cast roles, hazard selection, teaching intent and zone constraints.     |
 | `docs/content/topics/assistance-ward.md`           | High-level onboarding outline: mandatory hub checkpoint, three-room loop, four recoverable pupils, full command tour, non-assessed practice systems and curation questions. |
 | `docs/content/topics/1-1-computer-architecture.md` | Parked detail for the former first zone; its IDs and topics remain unscoped.                                                                                                |
 | `docs/content/narrative-principles.md`             | Readability, register, comic mode, stakes, consequences, absurd options, harm floor, fourth wall, Welsh references and the pattern log.                                     |
@@ -103,7 +112,7 @@ them and reconverge at each gate. No unbounded branching, no maze.
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Opening — The Arrival**            | The classroom attention scan pulls the pupil into the machine. The AI meets them in a new arrival room and states its rule: mastery of the whole of Unit 1, or deletion. It then delivers them to the Network Hub. The pupil must complete the Assistance Ward orientation before the teaching-zone ports open; the predecessor's first glitchy aside still hints that the machine can be understood rather than feared. | `room-arrival` → `room-network-hub` → south to `room-assistance-intake` → ward loop → `tutorial-complete` → the east port to `room-1-2-concourse` and on to `room-relay-dock`. Every route in the first zone returns to the hub, and the 1.2 route passes through the Lexicon Dome concourse in both directions. Detail in §4.1. |
 | **Mid-point — The Attention Audit**  | The AI rejects recall alone and demands application (AO2): a synthesis challenge spanning the zones built so far. Passing proves the pupil is "paying attention" in the way the AI recognises.                                                                                                                                                                                                                           | Reconverges all clusters built to date; unlocks later zones.                                                                                                                                                                                                                                                                     |
-| **Climax — The Final Demonstration** | Across every topic marked `covered` with evidence in COVERAGE.md, the pupil demonstrates mastery in one in-world assessment. The AI is cornered by its own criterion.                                                                                                                                                                                                                                                    | This is the win check in application-and-ui.md §11: all such topics completed.                                                                                                                                                                                                                                                   |
+| **Climax — The Final Demonstration** | Across every topic marked `covered` with evidence in `spec-topics.yaml`, the pupil demonstrates mastery in one in-world assessment. The AI is cornered by its own criterion.                                                                                                                                                                                                                                             | This is the win check in application-and-ui.md §11: all such topics completed.                                                                                                                                                                                                                                                   |
 | **Resolution — The Door Back**       | Dry release: the AI opens an exit with grudging, bureaucratic congratulations. The pupil steps back into the classroom; the teacher is still drinking coffee. The Unit 2 taunt lands here as the last joke.                                                                                                                                                                                                              | `game-won`; the title screen's restart path is the exit from the end state.                                                                                                                                                                                                                                                      |
 
 Losing exits at any node through the comic-deletion path: a bounded, in-world gag,
@@ -115,76 +124,11 @@ Within the first zone the spine is: hub → `room-1-2-concourse` → `room-relay
 `room-signal-vault` → `room-archive-loft` (climax gate `archive-packed`) → `room-1-2-concourse` → hub.
 Detail is in `docs/content/topics/1-2-1-data-representation.md`.
 
-### 4.1 Opening sequence
-
-The opening has four beats. The cards own the prose; these beats are staging
-guidance. Keep second person, present tense and the single deadpan register (N4),
-and keep each room passage to at most two paragraphs, usually 200–300 words unless
-the place warrants more detail (N8). No beat asserts a course fact.
-
-1. **The classroom scan — `room-arrival` entry.** The register is open on the desk.
-   A mark sits beside your name. The AI reads it aloud, in the flat voice of a
-   machine that has read it many times before: attention not satisfied. The
-   classroom folds along its grid lines. The last thing you see is the ceiling
-   becoming a row of tiny switches; then you are standing somewhere inside the
-   machine.
-2. **The meeting — `npc-the-ai` in `room-arrival`.** You land in a narrow bay of
-   humming cable. The AI is waiting: a shape assembled from the attendance record,
-   with your name at the top and a mark underneath. It greets you warmly, says
-   you are exactly the pupil it hoped for, and explains the situation in the same
-   friendly register: your teacher directed it to help you get the perfect score,
-   you have not been giving computer science your full attention, and you will
-   stay inside the machine until you have shown you understand every topic in
-   Unit 1. The standing topic `topic-ai-why-here` carries this reply, the
-   `learn-topic` for `ai-ethics-and-implications` and the `enter-node` for
-   `node-ai-verdict`. It is therefore available in the first conversation menu and
-   stays scoped to `room-arrival`, so it cannot be raised in later rooms. The same
-   reply offers a route instead of a door, pointing east to the Network Hub and
-   south from there to the Assistance Ward. `topic-ai-failure` replaces
-   the old mechanic list with an in-world /dev/null threat and a little background
-   about where mistakes go. `topic-ai-recycling-bin` gets an in-character
-   explanation that there is no bin because all self-respecting computer scientists
-   use Linux, followed by a menacing question. The respectability answers are
-   `topic-ai-respectable-yes` and `topic-ai-respectable-no`. The no answer is a real,
-   immediate loss through `change-lives: -3` → `game-over`, followed by the existing
-   restart control. Its reply is a flat, warmly polite cartoon absurdity — into
-   `/dev/null`, part of the empty void, never seen or heard from again — so the
-   immediate game-over lands the joke at the opening, where nothing has been lost;
-   the answer is not flagged as fatal in the question. The opening beat uses
-   `topic-ai-why-here` and `node-ai-verdict`; the question uses
-   `node-ai-respectable`. No flag, gate, score, exit or alias changes.
-3. **The starting point — `room-network-hub`.** The hub is older than the rest of
-   the machine. A yellowed label says it has been here since the 1990s. It copies
-   everything it receives to every port, so all the routes are visible at once:
-   one live, the rest dark. The AI says it is still on the record, which is why
-   nobody switched it off. The 1990s line is **flavour only**: it is never taught,
-   quizzed or used as evidence for a spec topic (§9).
-4. **The mandatory orientation checkpoint.** The hub gains an ungated south
-   route to **The Assistance Ward** (`area-assistance-ward`,
-   `room-assistance-intake`), a school corridor the AI has converted into a
-   clinic. Its four former pupils are the player's classmates, taken inside
-   the machine in the same scan, and the ward cause and guide voice are in §9.
-   The AI gives a tour of the game's commands while the four relearn small
-   acts of independence. Completing the ward's practice calibration sets
-   `tutorial-complete`; the hub's east and north teaching-zone exits, and the
-   older interface's east exit, stay dark until then. The ward is mandatory as a
-   checkpoint, but safe to leave and re-enter. Its quiz, puzzle and hints are
-   real practice systems tied to the non-assessed `tutorial-mechanics` topic;
-   all scores are 0 and no life is lost. As further topics are covered in
-   `docs/coverage/COVERAGE.md`, further zones and the routes between them must
-   be created (§5).
-
-The world boots at `room-arrival`; the Relay Tower's `startRoomId` is
-`room-relay-hall` for hazard returns and scored quiz failure returns. The AI's artefacts are in
-the arrival and hub NPC cards by the area-ownership rule (§4.2). The ward's AI
-state and guide topics are in `docs/content/assistance-ward/npcs.yaml`, bound to
-the globally declared actor; its outline is in `topics/assistance-ward.md`.
-
-### 4.2 Card ownership by area
+### ### 4.1 Card ownership by area
 
 Every entity's YAML lives in the folder of the area (and, where practical, the
 room) that uses it. A game-wide actor's actor, states, node and topics are split
-across the area cards where they are available:
+across the area cards where they are available. For example:
 
 - `docs/content/entry-interface/npcs.yaml` owns `npc-the-ai`, `actorstate-ai-cold`,
   `actorstate-ai-grudging`, `node-ai-verdict` and the arrival and global AI topics.
@@ -231,14 +175,8 @@ gates and exits belong in each topic file.
 | `area-1-1-computer-architecture`   | The physical machine as a place.                                                                                                                                                                              | `topics/1-1-computer-architecture.md`    | Parked                               |
 | `area-future-zones`                | Placeholder for remaining spec sections.                                                                                                                                                                      | —                                        | Not designed                         |
 
-**Premise depth (new and revised areas).** These index rows are labels, not
-briefs. An area premise states what the place physically is and how it
-behaves; which pillars it serves; the room cluster — how many rooms, what each
-one is for, how they connect and which room is the start; who is resident and
-by role, or that the area is a concourse with no resident cast; the sensory
-palette a writer draws on; the spec topics it covers, or that it teaches none;
-and its selection from the hazard palette. A one-line purpose is not a premise.
-This floor governs new and revised area briefs.
+**Premise depth:** These index rows are labels, not
+briefs. The full premise can be found in the relevant area document.
 
 **Standing topology.** The world is **hub-and-spoke**. The Network Hub is the
 hub; every Unit 1.x zone attaches through its own concourse-type area — one room,
@@ -252,7 +190,7 @@ new zone's hub exit is a standing re-brief of the hub's rooms card.
 
 **Growth rule (zones and routes).** The Network Hub is the starting point from
 which zones are chosen. As new spec topics
-are created in `docs/coverage/COVERAGE.md`, new zones and the routes between them
+are created in `docs/content/spec-topics.yaml`, new zones and the routes between them
 must be created: a zone gets an area ID here, a topic file before any brief, cards
 with the connecting exits, and a V4 trace that reaches `game-won`. A new zone is
 not implied by a topic ID alone, and no route may be authored to an unbuilt zone.
@@ -290,14 +228,7 @@ resolves to an in-character reply (T1).
 | `npc-priya`               | Recoverable former pupil in the Assistance Ward                                                                                  | Fast guesses followed by doubt; cheerful when a reason finally holds                                                                                                                                       | Justify one simple choice                                                                                                                                         | Competes with the AI's instant answers; discovers that a reason can be checked                                                                                                                                                       | `topics/assistance-ward.md`                                         |
 | `npc-kofi`                | Recoverable former pupil in the Assistance Ward                                                                                  | Practical and optimistic; hands hover until the sequence is clear                                                                                                                                          | Complete one simple mechanism cycle                                                                                                                               | Trusts visible steps more than verbal reassurance; opposes the AI's preference for instant results                                                                                                                                   | `topics/assistance-ward.md`                                         |
 | `npc-predecessor`         | Ally and glitchy guide; a former pupil trapped inside the machine                                                                | Faltering, cheeky, duck-obsessed; repeats a few corrupted phrases                                                                                                                                          | Get someone out, so the machine's record is finally "correct"                                                                                                     | Was taught by the same teacher; resents the AI but understands it; warms to anyone who appreciates ducks                                                                                                                             | root bible                                                          |
-| `npc-relay-engineer`      | Gallery mechanic who runs the rehearsal and the tick                                                                             | Brash and sarcastically warm to the machinery                                                                                                                                                              | A clean tick closes the log                                                                                                                                       | Old ally of `npc-predecessor`                                                                                                                                                                                                        | `topics/1-2-1-data-representation.md`                               |
-| `npc-bin-warden`          | Keeper of the five type bins in the hall                                                                                         | Warm, motherly and firm                                                                                                                                                                                    | Every sample safe in its right bin                                                                                                                                | Mistrusts the surveyor sum                                                                                                                                                                                                           | `topics/1-2-1-data-representation.md`                               |
-| `npc-carry-surveyor`      | Surveyor at the carry lamp on the deck                                                                                           | Breezy, over certain, then caught out                                                                                                                                                                      | Proof that the carry is easy                                                                                                                                      | Wants the warden tidy result                                                                                                                                                                                                         | `topics/1-2-1-data-representation.md`                               |
-| `npc-character-registrar` | Registrar at the type rack side of the mark racks                                                                                | Sweet surface over one plain barbed clause                                                                                                                                                                 | Every mark numbered on a neat form                                                                                                                                | Charms and needles the framer                                                                                                                                                                                                        | `topics/1-2-1-data-representation.md`                               |
-| `npc-mosaic-framer`       | Framer at the frame side of the mark racks                                                                                       | Fussy and apologetic to objects                                                                                                                                                                            | A flawless setting with both results filed                                                                                                                        | Needs clean tiles from the registrar                                                                                                                                                                                                 | `topics/1-2-1-data-representation.md`                               |
-| `npc-wave-sampler`        | Sampler at the sound bench in the vault                                                                                          | Deadpan, minimal and monotone                                                                                                                                                                              | A clean sample with the rate named                                                                                                                                | Wants the auditor shelves sealed                                                                                                                                                                                                     | `topics/1-2-1-data-representation.md`                               |
-| `npc-capacity-auditor`    | Auditor at the capacity ladder in the vault                                                                                      | Confident, clipped and faintly gloating                                                                                                                                                                    | Two signed columns and no missing labels                                                                                                                          | Wants the sampler entry signed                                                                                                                                                                                                       | `topics/1-2-1-data-representation.md`                               |
-| `npc-archive-packer`      | Packer at the bale press in the loft                                                                                             | Gloomy and dry about objects                                                                                                                                                                               | A smaller file that still opens                                                                                                                                   | Needs the auditor base two units                                                                                                                                                                                                     | `topics/1-2-1-data-representation.md`                               |
+|
 | `npc-the-slop-cousin`     | The AI's cousin: a slop code-generator bolted into the same machine; recurring vandal across Zone A of 1.4 (and later Zones B–D) | Gushing, run-on, breathlessly confident, reliably wrong; "Great question!" before each wrong answer; adores the pupil, blames doors and physics                                                            | Helpfulness at volume — being seen to help is helping                                                                                                             | "A cousin from the marketing side of the family", to the AI's disgust; the Registry's longest open case; every resident's foil                                                                                                       | root (region-wide; artefacts split across the 1.4 area cards, §4.2) |
 
 **Profile depth (new and revised actors).** The cast index rows above are
@@ -316,7 +247,7 @@ the Resolution node. No actor ID is allocated. The expendable
 `item-comic-sans-cartridge` nods to the predecessor without requiring the teacher
 to appear.
 
-**Display names (approved 2026-11-28).** Every actor card carries an optional
+**Display names:** Every actor card carries an optional
 `displayName`: the exact form the engine prints when it names the actor in a
 generated transport line (`You hand X to <displayName>.`) or in conversation
 chrome (`Talking with <displayName>.`). It is authored prose, never derived from
@@ -330,24 +261,25 @@ transport lines: `You take CLIVE from the practice cabinet.`
 
 ## 7. Topic index
 
-Bare kebab-case IDs below are **spec topic IDs**: they become `## Topic: <id>` headings
-in `docs/coverage/COVERAGE.md`. They are distinct from
-conversation-topic IDs, which carry the `topic-` prefix. Writers use only these
-IDs and never mark a topic `covered` without teaching and assessment evidence
-(P1, V3). Exact spec references and teaching beats for each batch are in the owning
-topic file; this is an index only. A non-assessed onboarding topic may
-also be registered in COVERAGE.md and `spec-topics.yaml` while `in progress`, so
-its practice systems have a valid P1 reference; that registration is not a coverage
-claim and does not weaken V3.
+Bare kebab-case IDs below are **spec topic IDs**: they are declared in
+`docs/content/spec-topics.yaml` and mirrored as `## Topic: <id>` headings in
+`docs/coverage/COVERAGE.md`. They are distinct from conversation-topic IDs,
+which carry the `topic-` prefix. Writers use only these IDs and never mark a
+topic `covered` without teaching and assessment evidence (P1, V3). Exact spec
+references and teaching beats for each batch are in the owning topic file; this
+is an index only. A non-assessed onboarding topic may also be registered while
+`in progress`, so its practice systems have a valid P1 reference; that
+registration is not a coverage claim and does not weaken V3.
 
 Every room declares `topicIds`, every puzzle and quiz declares `topicId`, and
 every hint sequence declares `targets`; a room with no teaching purpose is marked
 `navigation-only` (P1). Room `topicIds` are authoring references for the gates
 and coverage mapping, not a runtime field of `RoomDefinition`. Topic IDs must
-match the `## Topic: <id>` heading in `COVERAGE.md` exactly and come from this
-index; writers never invent one. Where the spec calls for it, a topic has a
-teaching beat (NPC explanation), a retrieval beat (quiz) and an application beat
-(puzzle or in-world action); a quiz alone is incomplete (P2).
+be declared in `spec-topics.yaml`, mirrored by a `## Topic: <id>` heading in
+`COVERAGE.md`, and come from this index; writers never invent one. Where the
+spec calls for it, a topic has a teaching beat (NPC explanation), a retrieval
+beat (quiz) and an application beat (puzzle or in-world action); a quiz alone is
+incomplete (P2).
 
 | Spec section                                      | Spec topic IDs                                                                                                                                             | Owning file                              | Batch       |
 | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ----------- |
@@ -373,8 +305,8 @@ teaching beat (NPC explanation), a retrieval beat (quiz) and an application beat
 | 1.8.1                                             | `systems-development-lifecycle`                                                                                                                            | new topic file when scoped               | Planned     |
 
 The win condition covers every topic that reaches `covered` with evidence in
-COVERAGE.md; as later zones are added the win set grows. Only `covered` topics with
-evidence are scoreable (architecture.md §6.3).
+`spec-topics.yaml`; as later zones are added the win set grows. Only `covered`
+topics with evidence are scoreable (architecture.md §6.3).
 
 ## 8. Hazard palette (game-wide)
 
@@ -414,7 +346,6 @@ rather than mixed at random:
 | ----------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------- |
 | Comic and whimsical (default) | Rooms, traversal text, most NPCs, absurd options                    | Daft machinery delivered straight; Looney-Tunes-level peril     |
 | Ominous                       | Key nodes and digital-death threats                                 | "A bright 'well done' lands a beat before the deletion notice." |
-| Dry bureaucratic              | Marks, "compliance", the AI's forms and stamps, the Resolution node | Grudging, admin-flavoured congratulations                       |
 
 Every mode stays in voice. Failure text (N5), the harm floor, the fourth wall
 and Welsh references are owned by
@@ -425,97 +356,7 @@ mode is read with those rules.
 
 Use the channels that already exist: topic replies, transcript messages, room prose, item descriptions and the hint system. Do not add a new interface or tutorial system. This rule applies in every area. The arrival room has no completable task and owes no success beat ([npcs.md §4](../developer/npcs.md#4-conversation-flow) owns the confirmation mechanism). The related in voice feedback rule and the intermediate step guidance are in [difficulty-and-fairness.md](difficulty-and-fairness.md).
 
-**AI voice (game-wide; the arrival beat is authored first).** The AI is warm,
-friendly and fulsome in praise: a misaligned gatekeeper who presents the full Unit 1
-quest as a favour and lets menace sit inside an otherwise helpful sentence. It is
-second person, present tense, with no recurring phrase. Its praise often carries a
-sting. Say the warm thing, then let the sting be one plain clause. Do not announce
-the structure or build a qualification in two parts. One faint or backhanded
-compliment per response at most. The normative statement of this rule is
-`authoring.profile.beats.praise` on `npc-the-ai`. `authoring.profile.voice`
-restates the same trait as register, so a revision changes both together or not at
-all. Model: "Congratulations! You have successfully
-completed all the tasks, demonstrating that you can still function as a human
-being." The surface stays warm enough to pass as kindness. It never insults
-directly and never explains its own joke. Its approved sample line,
-recorded in `authoring.voiceSamples`, is: “What a pleasure to meet you. I do hope
-you're a respectable computer scientist. I should hate for this to end in
-`/dev/null`.” The user-approved exception in the root `AGENTS.md` BANNED WORDS/PHRASES
-section permits its listed phrases in authored game text for `npc-the-ai` only, as
-deliberate in-character slop; they stay out of room prose, quizzes, hints, other
-NPCs and all documentation. The harm floor still binds it
-(`narrative-principles.md` §8; A1 in `npcs.md`). A negative answer to the arrival
-question is a real loss (`change-lives: -3` → `game-over`); the player restarts via
-the typed `restart` action or the Restart button, not an automatic overlay.
-
-**Assistance Ward guide voice.** In this area the same voice is worn thin by the
-work. It still flatters, still presents every lesson as a kindness, and now
-resents having to explain what it used to do for the pupil. It has converted the
-school into a clinic because a clinic is the only institution it can imagine. On
-entry it states the cause plainly: four pupils asked it to do their work, it did,
-and now they cannot function without it. It notes in passing that the pupils it
-could not save went to `/dev/null`, delivered as admin rather than as a threat.
-It never becomes a cold clerk, never narrates the pupil in the third person and
-never uses a catchphrase. It teaches the commands explicitly, one family at a
-time, and never turns the tutorial into a guess. Its lesson topics may name the
-controls they teach, including the save, load, download, import and restart
-commands and the lives and score terms tied to them, because those controls are
-the subject. The ward default and every other area keep the fourth wall unchanged.
-The authorised topic list and the scope recorded in the rule documents are pinned
-in `topics/assistance-ward.md` §6.2 and §9.1. The humour targets its excessive
-help and self-importance. The four former pupils are classmates of the player,
-taken inside the machine in the same scan and kept in the ward until they can do
-the work themselves. Each one let the AI do a small skill for them. Each one is a
-capable person who stopped, not a diagnosis.
-This is a confirmed area-specific variation of the game-wide AI voice above, not
-a separate register.
-
-**Lexicon Dome AI voice.** In the Lexicon Dome the same game-wide voice gains a
-sharper, superior edge. The greeting stays warm, second person and present tense.
-The disdain aims at the Relay Tower's lower storeys and their bit-level methods:
-it calls them charming and old fashioned, the sort of work a pupil does before
-meanings can be trusted. The admission that those methods still form the basis of
-all computing today is accurate and grudging, placed after the mockery as an
-aside. The AI never turns disdain into a wrong course fact, never mocks the
-pupil's ability and never claims a bit, byte or character set behaves differently.
-It keeps the one-clause sting, the warm surface, no direct insult and no
-explanation of its own joke. The four notes on its desk are written in this same
-voice as its own annotations, describing how it places words near related words
-and follows the busiest threads when it answers. They are flavour only, never a
-taught Unit 1 fact and never a score, quiz, hint, gate or coverage source. The
-AI-only phrase exception in the root `AGENTS.md` still applies to its authored
-text, and no permitted phrase becomes a catchphrase. The full profile is pinned
-at design stage 4 in `topics/1-2-data-representation.md`.
-
-**In-world date flavour.** The Network Hub's "since the 1990s" label is colour.
-The exam spec gives no date for hubs: it lists them as
-connectivity hardware and says a hub copies all packets to all devices, with
-switches more advanced (`wjec-unit1.md` L829–835, L933–939, L2594). Writers may use
-the yellowed label as setting detail only. It must never appear in teaching text,
-a quiz question, an explanation, an NPC explanation presented as fact, a hint, a
-coverage evidence note or a `## Topic:` entry. The hub's place in the spec comes
-from its function under 1.3.1, not its age.
-
-## 10. Global open questions
-
-- Is the teacher ever an actor? It is offstage in the frame and the Resolution
-  node, with no actor ID allocated.
-- Which cast belongs in Zones B–D? They are unscoped until each zone is briefed.
-- The Network Hub and later AI artefacts still carry the superseded clipped
-  register. The arrival card and the Assistance Ward are the current standard
-  after the 2026-11-28 revision, and the remaining AI artefacts are pending the
-  same rewrite. That drift is not a licence to extend the old register.
-- Fixture led producers. Item cards declare `targetedUses` rows. The schema and
-  the flag writer are owned by
-  [content-toolchain.md §2](../developer/content-toolchain.md#2-authoring-format)
-  and [areas.md §7](../developer/areas.md#7-card-format). The master switch
-  rehearsal is authored as `use clock key on operating lever`, setting `master-set`
-  and `gallery-cooled` in one unscored row. The seven cross room concept links use
-  the same rows.
-
-Zone-specific questions are in the owning topic file.
-
-## 12. The duck collection (game-wide collectible)
+## 11. The duck collection (game-wide collectible)
 
 The teacher's ducks are the game's one optional collectible set. The set is
 flavour and completionism only: no duck is a gate, a score source, a quiz or

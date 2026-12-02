@@ -189,7 +189,7 @@ Place a new doc by subject, matching the folders already in use:
 | root `README.md`                | Environment, toolchain and setup as a contributor meets them.                                                                                                   |
 | root `AGENTS.md`                | The delegation contract and routing signposts only.                                                                                                             |
 | `docs/content/**`               | Authored game content and content docs; owned and edited by the `docs` agent. Design decisions stay with the user; course facts stay with `docs/exam-specs/**`. |
-| `docs/coverage/COVERAGE.md`     | The spec → topic → room → code mapping; split-governed.                                                                                                         |
+| `docs/coverage/COVERAGE.md`     | Readable mirror of `docs/content/spec-topics.yaml`; split-governed.                                                                                             |
 
 Before creating a doc, check whether an owning doc already covers the subject.
 Extend that doc rather than start a rival. Split a doc when it covers subjects
@@ -199,13 +199,13 @@ count, and keep the original as a short index.
 
 ## COVERAGE.md is split-governed
 
-The docs agent owns the document. The content editor decides the coverage
-_states_: topic status, evidence, room IDs and score budgets, written at W5 per
-`content-editor.md` Gate 3. The `docs` agent decides its _form_: structure,
-headings matching `## Topic: <id>`, no duplication with the developer docs that
-describe the same machinery, stale references corrected. A fix that would change
-a coverage state, an evidence claim, a room ID or a budget is a content decision
-for `content-editor`, not a form fix.
+Coverage facts — topic status, evidence, room IDs and score budgets — are
+authored in `docs/content/spec-topics.yaml`, which is the authority. `COVERAGE.md`
+mirrors them in readable `## Topic: <id>` form. The docs agent owns that form:
+structure, headings, references and no duplication with the developer docs that
+describe the same machinery. A fix that would change a coverage fact is a
+content decision for `content-editor` in `spec-topics.yaml`, not a form fix; the
+docs agent then updates the mirror.
 
 ## Root README
 

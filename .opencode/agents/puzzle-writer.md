@@ -96,7 +96,7 @@ rules in view; they are the usual causes of validation failure:
   `complete-topic` when a `topicId` is set, never write score (D3).
 - **Ownership:** artefacts belong to the area that uses them (bible §4.2); IDs
   and aliases come from the brief and the authored cards, and topic IDs from
-  `COVERAGE.md` (D2, P1). Mark a new ID or alias
+  `docs/content/spec-topics.yaml` (D2, P1). Mark a new ID or alias
   `proposed — needs editor approval (D2)` in your return; the editor ratifies
   proposed puzzle IDs when the puzzle card passes review.
 

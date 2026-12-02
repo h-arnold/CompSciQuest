@@ -231,9 +231,14 @@ requirement.
   `docs/content/**`, and may update `AGENTS.md` when a workflow or delegation
   change requires it; `opencode.json` remains user-owned, and the `docs` agent
   proposes changes to it rather than applying edits.
-- `docs/coverage/COVERAGE.md` is owned by the `docs` agent. Coverage states and
-  evidence are decided by `content-editor`; the document's form is decided by
-  `docs`.
+- Authored content lives in `docs/content/<area-id>/*.yaml` and
+  `docs/content/spec-topics.yaml`: those cards record what the game does and the
+  intent implemented in `authoring:` blocks. `docs/content/topics/*.md` records
+  user-approved zone design made before cards exist; once a card exists, the
+  card wins for implemented content. Course facts stay with `docs/exam-specs/**`.
+- Coverage facts are authored in `docs/content/spec-topics.yaml` by
+  `content-editor`. `docs/coverage/COVERAGE.md` is the readable mirror owned by
+  the `docs` agent, which maintains its form and keeps it in step with the card.
 - `.opencode/agents/code-reviewer.md` keeps a "Key documentation references"
   section; the `docs` agent keeps it synchronised, along with
   `docs/developer/README.md`.
@@ -300,7 +305,7 @@ Rules:
 
 - **Codebase graph** — `graphify-out/graph.json` at the repo root, exposed as MCP server `graphify-local`. AST-only; refresh with `graphify update .` (or git hooks). Use it for how the game code is structured and connected.
 - **Coverage graph** — `docs/graphify-out/graph.json`, exposed as MCP server `coverage-local`. Built from the `docs/` folder so it includes `docs/exam-specs/*.pdf` and `docs/coverage/COVERAGE.md`. Use it for specification topics and how they map to rooms/game content. It needs a semantic backend (the OpenCode session's model via the graphify skill, or Ollama); its `graph.json` does not exist until the first build, so `coverage-local` will appear unavailable until then.
-- `docs/coverage/COVERAGE.md` is the authoritative spec → topic → room → code mapping. The coverage graph is evidence, not proof: check confidence-tagged edges and PDF citations before treating a topic as covered. An absent path is not proof of a gap.
+- `docs/content/spec-topics.yaml` is the authoritative record of coverage facts, mirrored in readable form by `docs/coverage/COVERAGE.md`. The coverage graph is evidence, not proof: check confidence-tagged edges and PDF citations before treating a topic as covered. An absent path is not proof of a gap.
 - Root `.graphifyignore` keeps `docs/exam-specs/` and coverage graph outputs out of the codebase scan. Keep it — otherwise a full scan at the repo root would pull the specification into the code graph.
 - Choose the graph by MCP tool namespace: `graphify-local` for code, `coverage-local` for source material/coverage. CLI equivalents: from the repo root, `graphify query "..."` reads the code graph; from `docs/` it reads the coverage graph, or pass `--graph <path>` explicitly.
 - To build the coverage graph, change the working directory to `docs/` first — the graphify skill always writes `graphify-out/` relative to the current directory — then use the skill on that folder. Never run the coverage build from the repo root: it would overwrite `graphify-out/graph.json`, the codebase graph. For strictly offline extraction use `cd docs` then `graphify extract . --backend ollama --max-concurrency 1` (requires the `ollama` extra; CLI flags override `GRAPHIFY_BACKEND=none`). Rebuild the coverage graph only when the spec or coverage map changes.

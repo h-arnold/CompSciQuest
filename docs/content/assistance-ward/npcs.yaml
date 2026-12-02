@@ -1,6 +1,6 @@
 kind: npc
 areaId: assistance-ward
-status: approved
+status: draft
 topicIds: [tutorial-mechanics]
 
 authoring:
@@ -23,13 +23,15 @@ authoring:
       explicit reason topic, mutually exclusive with her audit-card entry/resume
       topic on priya-choice-taken and node-priya-choice (A6, T5).
     - >-
-      SHOW and GIVE both transfer a carried item whenever a topic is selected,
-      including a selected default. No suppression field, self-transfer effect or
-      non-transferring-show workaround is authored. Required fixtures are fixed.
-      The practice block is the handover prop. The practice key is not, because the
-      cabinet keeps what it holds and a handed over item does not come back. The key
-      stays in your hand after the unlock and must be kept until the cabinet is unlocked.
-      Any carried item, including the tally token, is handed over by SHOW or GIVE.
+      `show` presents a carried item to a person and leaves it in the player's
+      inventory. The person looks or answers and ownership does not change. `give`
+      moves the item to the person permanently, and nothing brings it back. The
+      practice block is the safe `show` prop, so the cabinet put and take practice
+      and the rest of the ward remain available. If the player gives the block away,
+      the cabinet put and take practice is optional and the four records, the audit
+      and the dial still complete the ward. The practice key is never the handover
+      prop: the player keeps it until the cabinet is unlocked, and showing it is safe
+      while giving it is not. Required fixtures are fixed.
     - >-
       The four recovery flags and Priya's intermediate choice flag each have
       exactly one producer in this card. The quiz-pass flag,
@@ -89,7 +91,7 @@ actors:
         and she writes chip in it anyway. Her admission: she stopped describing what
         she saw because the AI described it first and better.
       topics: >-
-        topic-nia-default, topic-nia-recovered-default, topic-nia-observation.
+        topic-nia-observation, topic-nia-default, topic-nia-recovered-default.
 
   - id: npc-mateo
     aliases: [mateo]
@@ -138,7 +140,7 @@ actors:
         thumb off the page. His admission: he asked for the answer when the card was
         already in his hand.
       topics: >-
-        topic-mateo-default, topic-mateo-recovered-default, topic-mateo-instruction.
+        topic-mateo-instruction, topic-mateo-default, topic-mateo-recovered-default.
 
   - id: npc-priya
     aliases: [priya]
@@ -146,46 +148,48 @@ actors:
     initialStateId: actorstate-ready
     authoring:
       role: >-
-        The ward's recorder. She keeps the audit card and writes in both columns,
-        and without her the Records Office has no choice on file and the REASON line
-        stays blank.
+        The ward's recorder. She keeps the audit card and its claim, and without
+        her the Records Office has no choice on file and the REASON line stays
+        blank.
       reliance: >-
-        She reads everything and commits to nothing. She stopped deciding when the AI
-        began confirming her answers before she said them, and a confirmation is
-        quicker than a judgement. It cost her the column: she has read the audit
-        card, marked both columns and can quote the evidence, and she still wants the
-        AI to say which one is right.
+        She reads everything and commits to nothing. She stopped deciding when the
+        AI began confirming her answers before she said them, and a confirmation is
+        quicker than a judgement. It cost her the choice: she has read the audit
+        card and can quote the evidence, and she still wants the AI to say which
+        reading is right.
       voice: >-
         Fast, bright bursts that stop when she hears herself guessing. Longer turns
         than the other three, then a short flat sentence when the doubt arrives. She
-        likes a comparison, a column and a rule she can point at, and she turns
-        questions back on the player. Truths she never says: she can quote every
-        word on the card, and being slow frightens her more than being wrong.
+        likes a comparison, a clear rule and a reason she can point at, and she
+        turns questions back on the player. Truths she never says: she can quote
+        every word on the card, and being slow frightens her more than being wrong.
       motivation: >-
-        She wants to say why she chose a column, in her own words, and be able to
-        check it again. She holds that a choice is made only when the reason can be
-        said twice the same way. She would trade a written copy of the player's
-        reason, tested against the card with them. The fear is that the next
-        question will be answered before she has read it.
+        She wants to make one choice and say why it holds, in her own words, and be
+        able to check it again. She holds that a choice is made only when the reason
+        can be said twice the same way. She would trade a written reason she can
+        test against the card. The fear is that the next question will be answered
+        before she has read it.
       relationship: >-
         With Mateo, they were lab partners for one term and finished nothing. He
         would not read the method aloud. She read it and would not pick one. The
-        sheet was read and nothing was decided. With the AI, it wants one column
-        filled so the form is complete, and it does not care which. Priya has
-        noticed.
+        sheet was read and nothing was decided. With the AI, it wants the form
+        complete and does not care which reading she picks. Priya has noticed.
       voiceSamples:
         toneMode: quick, cheerful, self interrupting, deadpan about her own speed
         addressForm: second person present, often returning the question
-        sampleLine: 'I can pick a column in a second. Ask me why and I need the card.'
+        sampleLine: 'I can pick in a second. Ask me why and I need the card.'
       beats: >-
-        Priya reads the audit card and asks the AI which column is right. The AI
-        refuses to choose for her. The player marks CHECKED or ASSUMED, then tells her
-        the reason in their own words. Priya writes the reason beside the choice,
-        says it back in her own words, points at the printed evidence and underlines
-        her sentence. The AI records a choice and a reason. Her admission: she read
-        it all and still wanted the AI to tell her she was right.
+        Priya turns to the AI and says "Which one is right? Say the word and I will
+        write it." The AI says "No. I will not choose for you." and turns to the
+        player with the audit card line in her menu and the reason that the card
+        gives her a claim and its evidence, and a choice is not right without a
+        reason. The player talks to her, chooses the audit card line and helps her
+        choose: "You have the evidence, Priya. You can choose." Priya makes the
+        choice and asks for the reason. The player asks her to say why, and Priya
+        writes her reason beside the choice and points at the printed evidence. Her
+        admission: "I read it all. I still wanted it to tell me I was right."
       topics: >-
-        topic-priya-default, topic-priya-recovered-default, topic-priya-choice-start,
+        topic-priya-choice-start, topic-priya-default, topic-priya-recovered-default,
         topic-priya-choice-made, topic-priya-choice-reason.
 
   - id: npc-kofi
@@ -234,7 +238,7 @@ actors:
         wipes his palm on his trousers. His admission: he let it turn things for him
         when the handle was right there.
       topics: >-
-        topic-kofi-default, topic-kofi-recovered-default, topic-kofi-practice-cycle.
+        topic-kofi-practice-cycle, topic-kofi-default, topic-kofi-recovered-default.
 
 actorStates:
   - id: actorstate-ai-reluctant-guide
@@ -273,7 +277,7 @@ actorStates:
 
   - id: actorstate-priya-reasoning
     stateDesc: >-
-      Priya holds her chosen word beside the audit card and taps the evidence with
+      Priya holds the written word beside the audit card and taps the evidence with
       one finger.
     specialDesc: >-
       Priya glances from her written reason to the card, then nods.
@@ -294,47 +298,67 @@ actorStates:
         progress gate.
 
 conversationTopics:
-  - id: topic-ai-ward-default
+  - id: topic-ai-ward-records
     actorId: npc-the-ai
-    match: { kind: askTell, objectIds: [] }
-    isActive:
-      kind: in-area
-      worldId: world-wjec-gcse-computer-science-2025-spec
-      areaId: area-assistance-ward
+    match:
+      kind: askTell
+      objectIds: []
+    isActive: { kind: in-room, roomId: room-assistance-intake }
     responses:
       - >-
-        The AI's pointer sinks onto the clipboard. 'There you are. I had hoped you
-        would find us, and you have, which is rather more than the chairs managed.'
-        When you show or give a carried item to someone here, it leaves your hand for
-        good, even if the answer is a general one. A short line tells you the moment
-        it goes.
+        The AI lays its pointer on the clipboard and looks up from the form. 'This
+        is the Assistance Ward, a clinic for pupils who let me do their work. You
+        are here because I need one pupil to prove that independence can be taught
+        before the teaching ports carry traffic. The ward keeps four records. Nia
+        provides OBSERVE at the observation card. Mateo provides READ at the
+        instruction card. Priya provides REASON at the audit card. Kofi provides
+        OPERATE at the crank.
+        Then comes ORIENTATION PASS, the practice audit, and after that the
+        calibration dial. The board in the Records Office lists the four records
+        and ORIENTATION PASS, five entries in all, and the ports stay dark until
+        the calibration mark is on record.'
       - >-
-        A stamped form slides under the pointer. 'You are welcome to ask as many
-        questions as you like, and I do like a clear answer. I would rather not fill
-        the form in twice.' Fixed ward fixtures stay where they are. The practice
-        block is the thing to hand over. Any carried item, including the key and the
-        tally token, leaves your hand if you offer it, and nothing brings it back.
-        Keep the key until the cabinet is unlocked.
+        The AI turns the form towards you. 'The order is simple enough. Start here
+        with the card and Nia, so OBSERVE is signed. Then the bench, where Mateo
+        reads and Kofi turns. Then the Records Office, for Priya, the audit and the
+        dial. My other menu lines teach looking and carrying, `talk-to`, the answer
+        forms, hints, the failure terms and the saves, so the ward does not have to
+        explain itself twice.'
     strategy: { kind: rotating }
     effects:
       - kind: set-actor-state
         actorId: npc-the-ai
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
-      (Can I ask you something else?)
+      (What is this place and why am I here?)
     authoring:
       note: >-
-        Area-scoped catch-all topic for the AI inside the ward (A6, T2). It describes
-        the landed SHOW/GIVE transfer behaviour, including selected defaults, and
-        states that a short line tells the player the moment a transfer happens, which
-        the runtime emits. It names the practice block as the handover prop and warns
-        that the key must be kept until the cabinet is unlocked, because a handed over
-        item does not return. The code owner owns the announcement text. Both replies
-        open in the warm arrival register with one plain clause after the warmth. Its
-        pupil line is a catch-all question, safe in every ward room because the menu
-        offers this area-scoped default in each ward room. The arrival-card amendment
-        excludes the ward from topic-ai-default; the landed selector then chooses this
-        active scoped default.
+        Ward opening explanation, scoped to the Intake Bay. The ID is retained for
+        compatibility; its name records its origin, not its scope. The first reply
+        names the clinic, the four records and their sources, ORIENTATION PASS and
+        the calibration dial, and states that the board lists all five entries and
+        the ports stay dark until the calibration mark is on record. The second
+        reply gives the order and points at the sibling Intake lessons. It grants no
+        flag, quiz or progress and repeats no `/dev/null` aside, because the Intake
+        room prose owns that joke. It carries no faint or backhanded compliment.
+      dialoguePlan:
+        playerQuestion: 'What is this place, and why am I here?'
+        intent: >-
+          States the clinic and the player's purpose, names the four records and
+          their sources, ORIENTATION PASS and the calibration dial, then gives the
+          order from the card to the bench and the Records Office and signposts the
+          sibling Intake lessons.
+        takeaway: >-
+          The ward needs four signed records, the orientation pass and the
+          calibration mark before the ports carry traffic, and the work starts here
+          with the card and Nia.
+        scopeCheck: >-
+          Active only in room-assistance-intake. Inactive elsewhere in the ward and
+          outside it.
+        promptPromise: '(What is this place and why am I here?)'
+        repeatBehaviour: >-
+          Rotating, so a repeated question alternates the opening explanation and
+          the order. Neither reply grants progress.
 
   - id: topic-ai-ward-intake
     actorId: npc-the-ai
@@ -386,126 +410,19 @@ conversationTopics:
           Sequence, so a repeated question moves to the second reply and then stays
           there. Both replies stay in the Intake lesson.
 
-  - id: topic-ai-ward-demonstration
-    actorId: npc-the-ai
-    match:
-      kind: askTell
-      objectIds: []
-    isActive: { kind: in-room, roomId: room-assistance-demonstration }
-    responses:
-      - >-
-        The AI points at the practice cabinet. '`use <thing>` applies an action that
-        the thing supports. The `use` that matters is the calibration dial in the
-        Records Office, and I will give you that command when the records are
-        complete. Take the practice key from its thread first, because `unlock` reads
-        the key from your hand. `unlock practice key with practice cabinet` turns the
-        lock and does not use the key up. The lock and the door are two jobs, so
-        `open practice cabinet` and `close practice cabinet` are separate. `put
-        practice block in practice cabinet` places the block inside, and `take
-        practice block` lifts it out again. The block is the item to practise the
-        handover with: `show Mateo practice block` or `give Mateo practice block`.'
-      - >-
-        'Both commands move the item out of your hand for good, so hand it over last,
-        and losing the block strands nothing. Keep the key until the cabinet is
-        unlocked. When you speak to someone here, either command hands the item over
-        even if the answer is a general reply. Any carried item transfers the same
-        way, including the practice key and the tally token, and nothing brings it
-        back.'
-    strategy: { kind: sequence }
-    effects:
-      - kind: set-actor-state
-        actorId: npc-the-ai
-        stateId: actorstate-ai-reluctant-guide
-    prompt: >-
-      (How do I use the key and open the cabinet?)
-    authoring:
-      note: >-
-        Demonstration-only object lesson. It teaches `use <thing>` and names the
-        calibration dial as the fixture that matters without copying the final
-        command, the take-first unlock, open and close as separate jobs, put and take
-        with the cabinet, and the person-first show and give with the block as the
-        handover prop. It records that the key stays in your hand after the unlock and
-        must be kept until the cabinet is unlocked. The bell and the dial are both live in
-        the authored use table.
-      dialoguePlan:
-        playerQuestion: >-
-          How do I use, unlock, open, put and close things, and how does show or give
-          work?
-        intent: >-
-          Teaches `use`, put, open, close, unlock, show and give at the bench, keeps
-          the lock and the door as two jobs, names the calibration dial as the fixture
-          that matters, names the block as the handover prop, and leaves Mateo's card
-          and Kofi's crank to their own scenes.
-        takeaway: >-
-          The key unlocks the cabinet from your hand, the door is a second job, and
-          the block is the item you hand over.
-        scopeCheck: >-
-          Active only in room-assistance-demonstration. Inactive elsewhere in the
-          ward and outside it.
-        promptPromise: '(How do I use the key and open the cabinet?)'
-        repeatBehaviour: >-
-          Sequence, so a repeated question moves to the second reply and then stays
-          there. The second reply repeats the permanence rule and adds no progress.
-
-  - id: topic-ai-ward-records
-    actorId: npc-the-ai
-    match:
-      kind: askTell
-      objectIds: []
-    isActive: { kind: in-room, roomId: room-assistance-records }
-    responses:
-      - >-
-        The AI gestures towards the shelves without lifting its pointer. 'Records
-        Office. The recovery board lists the five entries and the audit card is on
-        the desk under the glass. Choose a line from my menu about the conversation
-        controls, the answer forms, hints, failure or saving and each will be
-        explained in its own turn.'
-      - >-
-        'The calibration dial sits at her elbow with five sockets around its rim,
-        one for each label on the board,' it adds. 'The sockets light as the records
-        arrive, and I do like a form that fills itself. One subject at a time is how
-        I keep the forms legible, and I shall answer whichever one you name.'
-    strategy: { kind: rotating }
-    effects:
-      - kind: set-actor-state
-        actorId: npc-the-ai
-        stateId: actorstate-ai-reluctant-guide
-    prompt: >-
-      (What is kept in the records office?)
-    authoring:
-      note: >-
-        Records-only topic for the obvious question about the room. Its match
-        keywords are inert metadata and distinct from the five sibling topics. It
-        gives a short weary framing of the room, board and card and signposts the
-        siblings. It grants no flag, quiz or progress.
-      dialoguePlan:
-        playerQuestion: 'What is this room and what is on the recovery board?'
-        intent: >-
-          Frames the Records Office, the recovery board and the audit card and
-          signposts the sibling topics without granting progress.
-        takeaway: >-
-          The Records Office holds the board, the audit card and the dial, and each
-          subject has its own explanation.
-        scopeCheck: >-
-          Active only in room-assistance-records.
-        promptPromise: '(What is kept in the records office?)'
-        repeatBehaviour: >-
-          Rotating, so a repeated question returns the other reply. Both replies
-          signpost and grant no progress.
-
   - id: topic-ai-ward-conversation
     actorId: npc-the-ai
     match:
       kind: askTell
       objectIds: []
-    isActive: { kind: in-room, roomId: room-assistance-records }
+    isActive: { kind: in-room, roomId: room-assistance-intake }
     responses:
       - >-
         '`talk-to` opens a conversation,' the AI says without looking up. 'The
         numbered menu shows the lines you can say. Type the number beside the line
         you want and I shall answer it. `bye` ends the conversation. A simple
         arrangement, and it needs no further commentary from me. For practice,
-        `talk-to Priya`, then choose the line about the audit card from her menu.'
+        `talk-to Nia`, then choose the observation card line from her menu.'
     strategy: { kind: rotating }
     effects:
       - kind: set-actor-state
@@ -515,18 +432,21 @@ conversationTopics:
       (How do I talk to someone and pick a line from the menu?)
     authoring:
       note: >-
-        Conversation teaching after the numbered menu became the only topic
-        selection surface. Its match keywords are inert metadata (A6, T2, T5).
+        Intake-only conversation teaching after the numbered menu became the only
+        topic selection surface. Its match keywords are inert metadata (A6, T2, T5).
+        It sends the player to Nia, whose observation card line is the first pupil
+        practice line in the ward.
       dialoguePlan:
         playerQuestion: >-
           How do I talk to someone, choose a line from the menu and end the
           conversation?
-        intent: Teaches talk-to, numbered menu selection and bye, and sends the player to Priya.
+        intent: Teaches talk-to, numbered menu selection and bye, and sends the player to Nia.
         takeaway: >-
           Talk-to opens a conversation, a numbered menu lists the lines you can
           say, and bye ends it.
         scopeCheck: >-
-          Active only in room-assistance-records.
+          Active only in room-assistance-intake. Inactive elsewhere in the ward and
+          outside it.
         promptPromise: '(How do I talk to someone and pick a line from the menu?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the same single reply.
@@ -536,7 +456,7 @@ conversationTopics:
     match:
       kind: askTell
       objectIds: []
-    isActive: { kind: in-room, roomId: room-assistance-records }
+    isActive: { kind: in-room, roomId: room-assistance-intake }
     responses:
       - >-
         The AI does not look up from the form. 'Each option in the audit is numbered
@@ -557,8 +477,8 @@ conversationTopics:
       (How do I answer a quiz question?)
     authoring:
       note: >-
-        Carries the original answer-form teaching: answer N, a bare N, exact option
-        text and numbering from 1. Questions about answer forms are addressed here,
+        Intake-only answer-form teaching: answer N, a bare N, exact option text
+        and numbering from 1. Questions about answer forms are addressed here,
         never by topic-ai-ward-quiz. No correct option is named (N3).
       dialoguePlan:
         playerQuestion: 'How do I answer a quiz question?'
@@ -567,7 +487,8 @@ conversationTopics:
           An answer can be typed as answer 2, a bare 2 or the exact option text,
           and the numbering starts at 1.
         scopeCheck: >-
-          Active only in room-assistance-records.
+          Active only in room-assistance-intake. Inactive elsewhere in the ward and
+          outside it.
         promptPromise: '(How do I answer a quiz question?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the other reply. Neither reply
@@ -578,7 +499,7 @@ conversationTopics:
     match:
       kind: askTell
       objectIds: []
-    isActive: { kind: in-room, roomId: room-assistance-records }
+    isActive: { kind: in-room, roomId: room-assistance-intake }
     responses:
       - >-
         'Use the `hint` command for help from the ward's hint system. It is separate
@@ -597,9 +518,9 @@ conversationTopics:
       (What does the hint command do?)
     authoring:
       note: >-
-        Carries the original hint teaching: a separate command that nudges without
-        giving the answer, costs no score and has a cooldown. Distinct subject; no
-        answer is supplied here (H2, H3).
+        Intake-only hint teaching: a separate command that nudges without giving
+        the answer, costs no score and has a cooldown. Distinct subject; no answer
+        is supplied here (H2, H3).
       dialoguePlan:
         playerQuestion: 'What does the hint command do?'
         intent: >-
@@ -608,7 +529,9 @@ conversationTopics:
         takeaway: >-
           hint is separate from conversation, costs no score, and nudges without
           giving the answer.
-        scopeCheck: Active only in room-assistance-records.
+        scopeCheck: >-
+          Active only in room-assistance-intake. Inactive elsewhere in the ward and
+          outside it.
         promptPromise: '(What does the hint command do?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the other reply. Neither reply
@@ -619,15 +542,16 @@ conversationTopics:
     match:
       kind: askTell
       objectIds: []
-    isActive: { kind: in-room, roomId: room-assistance-records }
+    isActive: { kind: in-room, roomId: room-assistance-intake }
     responses:
       - >-
         'A failed ward attempt costs no life and does not move you. Retries are
         unlimited,' the AI says. 'Ward scores remain zero. The paperwork is
         remarkably forgiving.'
       - >-
-        'Start again as often as needed,' it adds. 'The record notes another
-        attempt. Nothing is lost except time.'
+        'Three lives are on the record,' it adds. 'A retry spends none of them, and
+        the ward leaves you where you stand. `restart` is not a retry. It begins a
+        new game from the start and loses the progress you have made.'
     strategy: { kind: rotating }
     effects:
       - kind: set-actor-state
@@ -637,15 +561,20 @@ conversationTopics:
       (What happens if I fail?)
     authoring:
       note: >-
-        Carries the original zero-life, no-movement and unlimited-retry teaching.
-        Distinct subject; changes no flag, life or score (P5).
+        Intake-only zero-life, no-movement and unlimited-retry teaching, which also
+        names the game's three starting lives and separates a free retry from the
+        `restart` control. `restart` begins a new game from the start and loses
+        current progress, so it is not the retry control. Distinct subject; changes
+        no flag, life or score (P5).
       dialoguePlan:
         playerQuestion: 'What happens if I fail an attempt or lose a life?'
         intent: Explains the zero life, unmoved, unlimited retry terms.
         takeaway: >-
           A failed attempt costs no life, leaves you where you stand, and can be
           retried without limit.
-        scopeCheck: Active only in room-assistance-records.
+        scopeCheck: >-
+          Active only in room-assistance-intake. Inactive elsewhere in the ward and
+          outside it.
         promptPromise: '(What happens if I fail?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the other reply. Both replies
@@ -656,7 +585,7 @@ conversationTopics:
     match:
       kind: askTell
       objectIds: []
-    isActive: { kind: in-room, roomId: room-assistance-records }
+    isActive: { kind: in-room, roomId: room-assistance-intake }
     responses:
       - >-
         'You would like your work kept, and it is,' the AI says, smoothing a crease
@@ -679,7 +608,7 @@ conversationTopics:
       (How do I save and load my work?)
     authoring:
       note: >-
-        Carries the manual browser storage and portable file teaching. Rewritten
+        Intake-only manual browser storage and portable file teaching. Rewritten
         after W7 finding 2, because the former claim of one save with no second
         fallback contradicted the documented interface. The reply now names five
         manual slots, the auto bank of the last five area arrivals, `save`, `load`,
@@ -697,10 +626,104 @@ conversationTopics:
           save and load use browser storage, download and import move a portable
           file, the Saves panel offers five manual slots and five auto slots, and
           restart begins again.
-        scopeCheck: Active only in room-assistance-records.
+        scopeCheck: >-
+          Active only in room-assistance-intake. Inactive elsewhere in the ward and
+          outside it.
         promptPromise: '(How do I save and load my work?)'
         repeatBehaviour: >-
           Rotating, so a repeated question returns the same single reply.
+
+  - id: topic-ai-ward-demonstration
+    actorId: npc-the-ai
+    match:
+      kind: askTell
+      objectIds: []
+    isActive: { kind: in-room, roomId: room-assistance-demonstration }
+    responses:
+      - >-
+        The AI lays the lesson sheet flat on the bench. 'You are going to learn how
+        to use a container, and it takes five steps. Step one is the card. `examine
+        instruction card` while it is in Mateo's hand, then `talk-to Mateo` and
+        choose "What does the instruction card say?". He reads the four commands
+        aloud and the READ record is signed. Step two is the key: `take practice
+        key`, then `unlock practice key with practice cabinet`. The key turns the
+        lock but does not open the door. Step three is the door: `open practice
+        cabinet`. Step four is the block and the door: `put practice block in
+        practice cabinet`, then `take practice block` to lift it out, then `close
+        practice cabinet`. Step five is the presentation: `show Mateo practice block`.
+        He looks at the block and nods, and it stays in your hand. Begin with step
+        one.'
+      - >-
+        The AI turns the sheet over. 'The five steps again, shorter. One, the card:
+        `examine instruction card`, then `talk-to Mateo` and choose "What does the
+        instruction card say?". Two, the key: `take practice key`, then `unlock
+        practice key with practice cabinet`. Three, the door: `open practice
+        cabinet`. Four, the block: `put practice block in practice cabinet`, then
+        `take practice block`, then `close practice cabinet`. Five, the presentation:
+        `show Mateo practice block`. If the cabinet says it is locked, you have not
+        done step two. If you have given the block away, the cabinet put and take
+        are optional, and the four records, the audit and the dial still complete
+        the ward. `show` keeps the block in your hand. `give Mateo practice block`
+        is the permanent, optional handover, and `use practice bell` is harmless
+        practice. Keep the key until the cabinet is unlocked: showing it is safe,
+        and giving it is not.'
+      - >-
+        The AI sets the lesson sheet aside. 'The card is Mateo's and the crank is
+        Kofi's. If either record is still blank, `talk-to` that pupil and choose
+        their line now. The cabinet is yours to practise while the block is still in
+        your hand. If you have given it away, the four records, the audit and the
+        dial still complete the ward. The crank and the cabinet do not wait for each
+        other.
+        When you are ready, take the north door to the Records Office. The board
+        there lists the four records and ORIENTATION PASS, and the dial is the last
+        step.'
+    strategy: { kind: sequence }
+    effects:
+      - kind: set-actor-state
+        actorId: npc-the-ai
+        stateId: actorstate-ai-reluctant-guide
+    prompt: >-
+      (What is the bench lesson?)
+    authoring:
+      note: >-
+        Demonstration-only tutorial lesson. It states the goal, using a container,
+        and the five steps before it issues any command. Step one sends the player
+        to the fixed instruction card and Mateo's card line. Step two takes the key
+        and turns the lock without opening the door. Step three opens the cabinet.
+        Step four puts the block in, takes it out and closes the cabinet. Step five
+        presents the block to Mateo, and the block stays in the player's hand. The
+        second reply repeats the steps compactly,
+        recovers a locked cabinet and a given-away block, separates `show`, which
+        keeps the item in hand, from `give`, which is the permanent, optional
+        handover, and names `use practice bell` as harmless practice. The key must
+        be kept until the cabinet is unlocked: showing it is safe and giving it is
+        not. The third reply names the card as Mateo's and the crank as Kofi's,
+        sends the player to either pupil if that record is still blank, leaves the
+        cabinet practice independent of the crank, and then hands off to the
+        Records Office, the board and the dial. The topic sets no flag, starts no
+        quiz and changes no item. It covers the full demonstration command family:
+        unlock, open, close, put, use, show and give. It uses the tutorial exception
+        for command lists (A4, A5, A6; assistance-ward.md §6.2 and §9.1).
+      dialoguePlan:
+        playerQuestion: 'What is the bench lesson?'
+        intent: >-
+          States the goal and five steps for using a container, sends the player
+          through the card, key, door, block, close and show beats, names `use
+          practice bell` and the optional `give` handover, recovers the
+          locked-cabinet and given-block cases, and hands off to the Records Office.
+        takeaway: >-
+          The bench lesson is five steps: the card, the key, the open door, the
+          block in and out and the close, and showing the block. Use practice bell
+          is harmless, give is optional, and show keeps the block in hand.
+        scopeCheck: >-
+          Active only in room-assistance-demonstration. Inactive elsewhere in the
+          ward and outside it.
+        promptPromise: '(What is the bench lesson?)'
+        repeatBehaviour: >-
+          Sequence, so a repeated question moves through the compact repeat and the
+          hand-off, then stays on the hand-off. The later replies add the
+          locked-cabinet, given-block and full command-family detail without
+          changing progress.
 
   - id: topic-ai-ward-quiz-gate
     actorId: npc-the-ai
@@ -810,9 +833,10 @@ conversationTopics:
         stand. Attempts are unlimited. The audit adds no score. The first question
         follows.'
       - >-
-        'Another audit form,' the AI says, with elaborate reluctance. 'Three of four
-        passes. A failed attempt costs no life and does not move you. Retry as often
-        as the paperwork requires.'
+        'Another audit form,' the AI says, with elaborate reluctance. 'Three of
+        four passes. Answer with `answer N`, a bare `N`, or the exact option text.
+        `N` is the number beside the option, counting from 1. A failed attempt
+        costs no life and does not move you. Retries are unlimited.'
     strategy: { kind: rotating }
     effects:
       - kind: set-actor-state
@@ -830,9 +854,10 @@ conversationTopics:
         precedes start-quiz. The approved quiz's onPass and onFail effects restore
         actorstate-ai-reluctant-guide after quiz-ended. The audit starts only from
         its own topic selection in Records. Questions about answer forms are handled
-        by topic-ai-ward-answers and never start the quiz. Another AI question must
-        not reset a quiz already in progress. The runtime owner implements that
-        guard.
+        by topic-ai-ward-answers and never start the quiz. Both replies restate the
+        three answer forms and the count from 1 at the point of use, so no one has
+        to walk back to the Intake mid-audit. Another AI question must not reset a
+        quiz already in progress. The runtime owner implements that guard.
       dialoguePlan:
         playerQuestion: 'I have all four records. How do I start the audit?'
         intent: >-
@@ -918,11 +943,11 @@ conversationTopics:
         - { kind: puzzle-solved, puzzleId: puzzle-calibrate-assistance }
     responses:
       - >-
-        The AI stamps the ward record with a sigh that lasts slightly too long.
-        'Calibration recorded. The teaching ports are open.'
-      - >-
         The pointer circles the completed form. 'The ward is complete. The east and
         north teaching routes are live. You may leave by the usual exits.'
+      - >-
+        The AI stamps the ward record with a sigh that lasts slightly too long.
+        'Calibration recorded. The teaching ports are open.'
     strategy: { kind: rotating }
     effects:
       - kind: set-actor-state
@@ -947,6 +972,97 @@ conversationTopics:
           Rotating, so a repeated question returns the other reply. Both confirm
           completion and change nothing.
 
+  - id: topic-ai-ward-default
+    actorId: npc-the-ai
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: in-area
+      worldId: world-wjec-gcse-computer-science-2025-spec
+      areaId: area-assistance-ward
+    responses:
+      - >-
+        The AI's pointer lifts from the clipboard. 'You start with whoever this room
+        puts first, on the first line of their menu. I have sorted the lessons by
+        room, and the first line is the one this room needs. Choose it and the work
+        begins at the beginning.'
+      - >-
+        A stamped form slides under the pointer. 'The first line of the menu is
+        where this room starts, whether it is my line or a classmate's. The rest can
+        wait until the lesson has begun. I would rather not explain a lesson twice,
+        and the form has room for only one beginning.'
+    strategy: { kind: rotating }
+    effects:
+      - kind: set-actor-state
+        actorId: npc-the-ai
+        stateId: actorstate-ai-reluctant-guide
+    prompt: >-
+      (Where do I start?)
+    authoring:
+      note: >-
+        Area-scoped catch-all topic for the AI inside the ward (A6, T2). Its two
+        replies stay generic across the ward and point at the first line in the
+        current room's menu, which is that room's lesson topic. In the Records
+        Office that first line belongs to Priya, not the AI, so the replies say
+        whoever this room puts first rather than my menu. They do not name the
+        bench, the Records Office or any room. Rotating, so a repeat returns the
+        other nudge. It applies the reluctant-guide state and changes no flag. The
+        arrival-card amendment excludes the ward from topic-ai-default; the landed
+        selector then chooses this active scoped default.
+
+  - id: topic-nia-observation
+    actorId: npc-nia
+    match: { kind: askTell, objectIds: [item-assistance-observation-card] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-assistance-intake }
+        - { kind: not, of: { kind: flag-set, flag: nia-observation-recovered } }
+    responses:
+      - >-
+        Nia keeps the pencil point above the chip and turns to the AI. 'Look at the
+        card and tell me what is on it. You are quicker.' The AI does not lean in.
+        'No. Looking is the thing I cannot do for you.' The AI turns to you, the
+        card open on the counter. Nia lowers the point and names the chipped
+        corner in her own words. The AI writes on the clipboard. 'Well done,
+        Nia. You looked at the card and said what you saw. I have written it in the
+        space provided, which is not large.' She looks at the small space and writes
+        the word chip in it anyway. 'I stopped describing what I saw. It described it
+        first, and better.'
+    strategy: { kind: once }
+    effects:
+      - { kind: set-flag, flag: nia-observation-recovered, value: true }
+      - kind: set-actor-state
+        actorId: npc-nia
+        stateId: actorstate-nia-observant
+      - { kind: message, text: 'OBSERVE record signed: Nia named the chipped corner.' }
+    prompt: >-
+      (What does the observation card show?)
+    authoring:
+      note: >-
+        The sole producer of nia-observation-recovered. The response stages Nia's
+        request, the AI's refusal, the AI turning to the player with the card open
+        on the counter, Nia's own observation, the ward's one praise line and her
+        closing admission. It does not gate on a tracked examine action or a second
+        player reply; the fixture is fixed and possession is irrelevant. It applies
+        the actor state on the single use, then prints the signed OBSERVE record
+        message.
+      dialoguePlan:
+        playerQuestion: 'Nia, what is on the observation card?'
+        intent: >-
+          Shows Nia asking the AI to describe the card, the AI refusing and turning
+          to the player, and Nia naming the chipped corner and the habit that
+          stopped her.
+        takeaway: >-
+          Nia can name the chipped corner herself, and the record is hers once she
+          says what she saw.
+        scopeCheck: >-
+          Active only in room-assistance-intake before nia-observation-recovered is
+          set.
+        promptPromise: '(What does the observation card show?)'
+        repeatBehaviour: >-
+          Once, so after recovery the topic is spent and topic-nia-recovered-default
+          answers. The flag is set on the single use.
+
   - id: topic-nia-default
     actorId: npc-nia
     match: { kind: askTell, objectIds: [] }
@@ -957,15 +1073,15 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: nia-observation-recovered } }
     responses:
       - >-
-        Nia keeps the pencil point above the chip. 'Inspector, may I ask something?
-        Should I read the label first, or look at the card? I would not like to look
-        at the wrong detail.'
+        Nia keeps the pencil point above the chip. 'Inspector, I am ready to look.
+        Choose the observation card line from my menu, and I will say what I see.'
       - >-
-        Nia glances towards the AI, then back at the card. 'Do I wait for it to tell
-        me what I saw? It is quicker than I am.'
+        Nia glances towards the AI, then back at the card. 'I keep waiting for it to
+        tell me what I saw. Choose the line about the card, and I will try without
+        it.'
       - >-
-        Nia turns the card slightly towards you. 'Is this the thing to examine, or
-        another instruction? I would like to be sure before I write.'
+        Nia turns the card towards you. 'The card is here. Choose the observation
+        card line from my menu, and I will name the detail myself.'
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -973,8 +1089,9 @@ conversationTopics:
     authoring:
       note: >-
         Intake-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag negation
-        complements topic-nia-recovered-default (A6, T2, T5). Its replies show Nia
-        checking herself and waiting for the AI before any recovery.
+        complements topic-nia-recovered-default (A6, T2, T5). Its replies nudge the
+        player to choose the observation card line, which is the producing line,
+        and grant no flag.
 
   - id: topic-nia-recovered-default
     actorId: npc-nia
@@ -1003,59 +1120,56 @@ conversationTopics:
         Intake-scoped post-recovery DefaultAskTellTopic. The flag condition is the
         complement of topic-nia-default (A6, T2, T5).
 
-  - id: topic-nia-observation
-    actorId: npc-nia
-    match: { kind: askTell, objectIds: [item-assistance-observation-card] }
+  - id: topic-mateo-instruction
+    actorId: npc-mateo
+    match: { kind: askTell, objectIds: [item-assistance-instruction-card] }
     isActive:
       kind: all
       of:
-        - { kind: in-room, roomId: room-assistance-intake }
-        - { kind: not, of: { kind: flag-set, flag: nia-observation-recovered } }
+        - { kind: in-room, roomId: room-assistance-demonstration }
+        - { kind: not, of: { kind: flag-set, flag: mateo-reading-recovered } }
     responses:
       - >-
-        Nia keeps the pencil point above the chip and turns to the AI. 'Look at the
-        card and tell me what is on it. You are quicker.' The AI does not lean in.
-        'No. Looking is the thing I cannot do for you.' The AI turns to you, the
-        card open on the counter. Nia lowers the point and names the chipped
-        corner in her own words. The AI writes on the clipboard. 'Well done,
-        Nia. You looked at the card and said what you saw. I have written it in the
-        space provided, which is not large.' She looks at the small space and writes
-        the word chip in it anyway. 'I stopped describing what I saw. It described it
-        first, and better.'
+        Mateo holds the instruction card at arm's length and turns to the AI. 'Read
+        the four commands. You do the last two.' The AI stays where it is. 'No. I am
+        not the source.' The AI turns to you, the card held out with four lines
+        printed on it. Mateo lowers the card, moves his thumb off the last two
+        words and reads at his own pace. 'UNLOCK. OPEN. PUT. CLOSE.' The AI writes without
+        looking up. 'Recorded. Four commands, read aloud.' Mateo keeps his thumb off
+        the page. 'I asked it for the answer. The card was already in my hand.'
     strategy: { kind: once }
     effects:
-      - { kind: set-flag, flag: nia-observation-recovered, value: true }
-      - { kind: complete-topic, topicId: tutorial-mechanics }
+      - { kind: set-flag, flag: mateo-reading-recovered, value: true }
       - kind: set-actor-state
-        actorId: npc-nia
-        stateId: actorstate-nia-observant
+        actorId: npc-mateo
+        stateId: actorstate-mateo-reading
+      - { kind: message, text: 'READ record signed: Mateo read the four commands aloud.' }
     prompt: >-
-      (What does the observation card show?)
+      (What does the instruction card say?)
     authoring:
       note: >-
-        The sole producer of nia-observation-recovered. The response stages Nia's
-        request, the AI's refusal, the AI turning to the player with the card open
-        on the counter, Nia's own observation, the ward's one praise line and her
-        closing admission. It does not gate on a tracked examine action or a second
-        player reply; the fixture is fixed and possession is irrelevant. It authors
-        `complete-topic` so the completed topic line appears in the transcript
-        alongside the flag event, then applies the actor state on the single use.
+        The sole producer of mateo-reading-recovered. Mateo asks the AI to take the
+        last two commands, the AI refuses, the AI turns to the player with the four
+        lines printed on the card, Mateo reads all four printed commands and the AI
+        records the reading. The fixture is fixed and possession is irrelevant. It
+        applies the actor state on the single use, then prints the signed READ record
+        message.
       dialoguePlan:
-        playerQuestion: 'Nia, what is on the observation card?'
+        playerQuestion: 'Mateo, what does the instruction card say?'
         intent: >-
-          Shows Nia asking the AI to describe the card, the AI refusing and turning
-          to the player, and Nia naming the chipped corner and the habit that
-          stopped her.
+          Shows Mateo asking the AI to take the last two commands, the AI refusing
+          and turning to the player, and Mateo reading all four commands with his own
+          pauses before naming the habit.
         takeaway: >-
-          Nia can name the chipped corner herself, and the record is hers once she
-          says what she saw.
+          Mateo can read the four printed commands himself, and the card was already
+          in his hand.
         scopeCheck: >-
-          Active only in room-assistance-intake before nia-observation-recovered is
-          set.
-        promptPromise: '(What does the observation card show?)'
+          Active only in room-assistance-demonstration before mateo-reading-recovered
+          is set.
+        promptPromise: '(What does the instruction card say?)'
         repeatBehaviour: >-
-          Once, so after recovery the topic is spent and topic-nia-recovered-default
-          answers. The flag is set on the single use.
+          Once, so after recovery the topic is spent and
+          topic-mateo-recovered-default answers. The flag is set on the single use.
 
   - id: topic-mateo-default
     actorId: npc-mateo
@@ -1067,23 +1181,25 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: mateo-reading-recovered } }
     responses:
       - >-
-        Mateo squares the instruction card with the edge of the desk. 'One command
-        at a time. If I start before I'm ready, the AI will finish it for me.'
+        Mateo squares the instruction card with the edge of the desk. 'I am ready
+        to read it. Choose the card line from my menu, and I will take the four
+        commands at my own pace.'
       - >-
         'Four commands,' he says, then stops. 'I want to read them all myself. The
-        AI can wait.'
+        AI can wait. Choose the card line when you are ready.'
       - >-
-        His finger rests below the first printed command. 'Do not say it yet. Let me
-        get there.'
+        His finger rests below the first printed command. 'I am ready now. The line
+        about the instruction card is the one to choose.'
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (Are you ready to read, Mateo?)
+      (What are you waiting for, Mateo?)
     authoring:
       note: >-
         Demonstration-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag
         negation complements topic-mateo-recovered-default (A6, T2, T5). Its replies
-        show Mateo checking himself and waiting for the AI to finish his line.
+        nudge the player to choose the instruction card line, which is the producing
+        line, and grant no flag.
 
   - id: topic-mateo-recovered-default
     actorId: npc-mateo
@@ -1112,56 +1228,56 @@ conversationTopics:
         Demonstration-scoped post-recovery DefaultAskTellTopic. The flag condition
         is the complement of topic-mateo-default (A6, T2, T5).
 
-  - id: topic-mateo-instruction
-    actorId: npc-mateo
-    match: { kind: askTell, objectIds: [item-assistance-instruction-card] }
+  - id: topic-kofi-practice-cycle
+    actorId: npc-kofi
+    match: { kind: askTell, objectIds: [item-assistance-practice-crank] }
     isActive:
       kind: all
       of:
         - { kind: in-room, roomId: room-assistance-demonstration }
-        - { kind: not, of: { kind: flag-set, flag: mateo-reading-recovered } }
+        - { kind: not, of: { kind: flag-set, flag: kofi-operation-recovered } }
     responses:
       - >-
-        Mateo holds the instruction card at arm's length and turns to the AI. 'Read
-        the four commands. You do the last two.' The AI stays where it is. 'No. I am
-        not the source.' The AI turns to you, the card held out with four lines
-        printed on it. Mateo lowers the card, moves his thumb off the last two
-        words and reads at his own pace. 'UNLOCK. OPEN. PUT. CLOSE.' The AI writes without
-        looking up. 'Recorded. Four commands, read aloud.' Mateo keeps his thumb off
-        the page. 'I asked it for the answer. The card was already in my hand.'
+        Kofi's hand opens above the handle and he turns to the AI. 'Turn it for me.
+        One full turn and I will watch where it stops.' The AI does not reach for
+        it. 'No. The marks are on the housing, where you can see them.' The AI turns
+        to you, the marks plain on the housing. Kofi sets his palm on the handle,
+        finds the start mark and turns one cycle until the two chalk marks meet. The AI writes without looking up. 'Recorded. One complete
+        cycle.' Kofi wipes his palm on his trousers. 'I let it turn things for me.
+        The handle was right there.'
     strategy: { kind: once }
     effects:
-      - { kind: set-flag, flag: mateo-reading-recovered, value: true }
-      - { kind: complete-topic, topicId: tutorial-mechanics }
+      - { kind: set-flag, flag: kofi-operation-recovered, value: true }
       - kind: set-actor-state
-        actorId: npc-mateo
-        stateId: actorstate-mateo-reading
+        actorId: npc-kofi
+        stateId: actorstate-kofi-cycling
+      - { kind: message, text: 'OPERATE record signed: Kofi turned one full cycle.' }
     prompt: >-
-      (What does the instruction card say?)
+      (Can you turn the practice crank, Kofi?)
     authoring:
       note: >-
-        The sole producer of mateo-reading-recovered. Mateo asks the AI to take the
-        last two commands, the AI refuses, the AI turns to the player with the four
-        lines printed on the card, Mateo reads all four printed commands and the AI
-        records the reading. The fixture is fixed and possession is irrelevant. It
-        authors `complete-topic` so the completed topic line appears in the transcript
-        alongside the flag event, then applies the actor state on the single use.
+        The sole producer of kofi-operation-recovered. Kofi asks the AI to turn the
+        crank, the AI refuses, the AI turns to the player with the marks plain on
+        the housing, Kofi finds the start mark and completes one cycle, and the AI
+        records it. The response does not claim a runtime crank action; the fixture
+        is fixed and possession is irrelevant. It applies the actor state on the
+        single use, then prints the signed OPERATE record message.
       dialoguePlan:
-        playerQuestion: 'Mateo, what does the instruction card say?'
+        playerQuestion: 'Kofi, can you turn the crank?'
         intent: >-
-          Shows Mateo asking the AI to take the last two commands, the AI refusing
-          and turning to the player, and Mateo reading all four commands with his own
-          pauses before naming the habit.
+          Shows Kofi asking the AI to turn the crank, the AI refusing and turning to
+          the player, and Kofi finding the start mark and completing one cycle
+          before naming the habit.
         takeaway: >-
-          Mateo can read the four printed commands himself, and the card was already
-          in his hand.
+          Kofi can find the start mark and turn one full cycle himself, from mark to
+          mark.
         scopeCheck: >-
-          Active only in room-assistance-demonstration before mateo-reading-recovered
-          is set.
-        promptPromise: '(What does the instruction card say?)'
+          Active only in room-assistance-demonstration before
+          kofi-operation-recovered is set.
+        promptPromise: '(Can you turn the practice crank, Kofi?)'
         repeatBehaviour: >-
           Once, so after recovery the topic is spent and
-          topic-mateo-recovered-default answers. The flag is set on the single use.
+          topic-kofi-recovered-default answers. The flag is set on the single use.
 
   - id: topic-kofi-default
     actorId: npc-kofi
@@ -1173,23 +1289,24 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: kofi-operation-recovered } }
     responses:
       - >-
-        Kofi keeps both hands open above the handle. 'The AI can turn it first. I
-        watch where it stops, then I take my turn.'
+        Kofi keeps both hands open above the handle. 'I am ready for my turn.
+        Choose the crank line from my menu, and I will find the start mark.'
       - >-
-        'I can see the handle and the chalk mark. I want to know where the cycle
-        starts and ends before I move.'
+        'I can see the handle and the chalk mark. Choose the practice crank line,
+        and I will take the cycle myself.'
       - >-
-        'Tell me it is simple and I will worry. Show me the sequence and I will try
-        it.'
+        'Start, turn, finish. Choose the line about the practice crank, and I will
+        show you.'
     strategy: { kind: rotating }
     effects: []
     prompt: >-
-      (Where do you want to start, Kofi?)
+      (What should I do at the crank, Kofi?)
     authoring:
       note: >-
         Demonstration-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag
         negation complements topic-kofi-recovered-default (A6, T2, T5). Its replies
-        show Kofi waiting for the AI to take the first turn.
+        nudge the player to choose the practice crank line, which is the producing
+        line, and grant no flag.
 
   - id: topic-kofi-recovered-default
     actorId: npc-kofi
@@ -1216,57 +1333,74 @@ conversationTopics:
         Demonstration-scoped post-recovery DefaultAskTellTopic. The flag condition
         is the complement of topic-kofi-default (A6, T2, T5).
 
-  - id: topic-kofi-practice-cycle
-    actorId: npc-kofi
-    match: { kind: askTell, objectIds: [item-assistance-practice-crank] }
+  - id: topic-priya-choice-start
+    actorId: npc-priya
+    match: { kind: askTell, objectIds: [item-assistance-audit-card] }
     isActive:
       kind: all
       of:
-        - { kind: in-room, roomId: room-assistance-demonstration }
-        - { kind: not, of: { kind: flag-set, flag: kofi-operation-recovered } }
+        - { kind: in-room, roomId: room-assistance-records }
+        - { kind: not, of: { kind: flag-set, flag: priya-reasoning-recovered } }
+        - { kind: not, of: { kind: flag-set, flag: priya-choice-taken } }
+        - {
+            kind: not,
+            of:
+              {
+                kind: in-node,
+                actorId: npc-priya,
+                nodeId: node-priya-choice,
+              },
+          }
     responses:
       - >-
-        Kofi's hand opens above the handle and he turns to the AI. 'Turn it for me.
-        One full turn and I will watch where it stops.' The AI does not reach for
-        it. 'No. The marks are on the housing, where you can see them.' The AI turns
-        to you, the marks plain on the housing. Kofi sets his palm on the handle,
-        finds the start mark and turns one cycle until the two chalk marks meet. The AI writes without looking up. 'Recorded. One complete
-        cycle.' Kofi wipes his palm on his trousers. 'I let it turn things for me.
-        The handle was right there.'
-    strategy: { kind: once }
+        Priya taps the audit card under the glass and turns to the AI. 'Which one is
+        right? Say the word and I will write it.' The AI does not look at the card.
+        'No. I will not choose for you. The card gives a claim and its evidence, and
+        a choice is not right without a reason.' The AI turns to you. Priya taps the
+        card again. 'I can quote all of it. The claim, the evidence, every word. I
+        still cannot choose. Help me choose, and then I will say why.'
+    strategy: { kind: rotating }
     effects:
-      - { kind: set-flag, flag: kofi-operation-recovered, value: true }
-      - { kind: complete-topic, topicId: tutorial-mechanics }
-      - kind: set-actor-state
-        actorId: npc-kofi
-        stateId: actorstate-kofi-cycling
+      - kind: enter-node
+        actorId: npc-priya
+        nodeId: node-priya-choice
     prompt: >-
-      (Can you turn the practice crank, Kofi?)
+      (What should I do about the audit card, Priya?)
     authoring:
       note: >-
-        The sole producer of kofi-operation-recovered. Kofi asks the AI to turn the
-        crank, the AI refuses, the AI turns to the player with the marks plain on
-        the housing, Kofi finds the start mark and completes one cycle, and the AI
-        records it. The response does not claim a runtime crank action; the fixture
-        is fixed and possession is irrelevant. It authors `complete-topic` so the
-        completed topic line appears in the transcript alongside the flag event, then
-        applies the actor state on the single use.
+        Repeatable entry topic for the sticky teaching node. Its reply is Priya
+        speaking and stages the pinned dependency beat: she asks the AI to choose,
+        the AI refuses and turns to the player, and Priya says she can quote all of
+        it and still cannot choose, then asks the player to help her choose before
+        she says why. Both steps are stated without producing a flag. Priya makes
+        the choice and gives the reason; the player supplies the support. Top-level
+        not-in-node and not-choice-taken conditions make it the outside-node entry
+        before the choice only. After the choice the reason line resumes the
+        exchange. Inside the node the menu holds topic-priya-choice-made and the
+        default before the choice, then topic-priya-choice-reason and the default
+        after it. These conditions make it mutually exclusive with the reason
+        producer (T5). The fixed card cannot be carried away.
       dialoguePlan:
-        playerQuestion: 'Kofi, can you turn the crank?'
+        playerQuestion: 'What should I do about the audit card, Priya?'
         intent: >-
-          Shows Kofi asking the AI to turn the crank, the AI refusing and turning to
-          the player, and Kofi finding the start mark and completing one cycle
-          before naming the habit.
+          Opens the choose then justify exchange, with Priya asking the AI to
+          choose, the AI refusing and pointing the player at her, and Priya asking
+          the player to help her choose before she says why, with both steps stated
+          without producing a flag.
         takeaway: >-
-          Kofi can find the start mark and turn one full cycle himself, from mark to
-          mark.
+          Priya can quote every word on the card and still cannot choose; the player
+          helps her choose, and Priya then supplies the reason.
         scopeCheck: >-
-          Active only in room-assistance-demonstration before
-          kofi-operation-recovered is set.
-        promptPromise: '(Can you turn the practice crank, Kofi?)'
+          Active only in room-assistance-records before priya-reasoning-recovered is
+          set. It is inactive inside node-priya-choice at every step and inactive
+          after priya-choice-taken, so it is the outside-node entry before the
+          choice only. After the choice the reason line resumes the exchange.
+        promptPromise: >-
+          (What should I do about the audit card, Priya?)
         repeatBehaviour: >-
-          Once, so after recovery the topic is spent and
-          topic-kofi-recovered-default answers. The flag is set on the single use.
+          Rotating, so a repeated question re-enters the exchange without
+          producing a flag. The node keeps the exchange open until Priya has chosen
+          and said why.
 
   - id: topic-priya-default
     actorId: npc-priya
@@ -1279,18 +1413,19 @@ conversationTopics:
     responses:
       - >-
         Priya taps the audit card, then glances at the AI. 'It would choose in a
-        second. It always chooses faster than I do.' She looks back at you. 'Choose
-        the audit card line from my menu. You mark the column first, then give me
-        the reason.'
+        second. It always chooses faster than I do.' She looks back at you. 'My menu
+        holds the line you have not used. If I have not chosen, choose the card line
+        and help me choose. If the choice is written, choose the reason line, and I
+        will say why it holds.'
       - >-
-        Priya holds her pencil above the card. 'If we start again, choose the audit
-        card line from my menu. I should not need it to say the word, but I still
-        listen for it. You choose the column, then tell me what you checked and what
-        it showed.'
+        Priya holds her pencil above the card. 'The card line is where you help me
+        choose. The reason line is where I say why. Pick whichever of those two my
+        menu still offers, and I will do the rest.'
       - >-
-        'Wait, which column would you mark?' Priya points at the two columns, then at
-        the AI. 'It would answer before I finished asking. Choose the audit card line
-        from my menu to get back to this. You choose, then I write the reason.'
+        'Wait, where did we get to?' Priya points at the choice line and the reason
+        line, then at the AI. 'It would answer before I finished asking. If I have
+        not chosen, choose the card line and help me choose. If the choice is
+        written, choose the reason line and let me say why.'
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -1298,13 +1433,16 @@ conversationTopics:
     authoring:
       note: >-
         Records-scoped, non-producing DefaultAskTellTopic and the default inside
-        node-priya-choice. Its three replies are Priya speaking, each naming the
-        next move once: ask about the audit card to enter or resume, make the choice
-        first, then give the reason. The player chooses and the player checked;
-        Priya writes, repeats and points. The topic grants no choice or recovery
+        node-priya-choice. It is active before and after priya-choice-taken, inside
+        and outside the node. Before the choice the card line is offered, and after
+        it the reason line is offered, inside the node and, after the choice,
+        outside it too. Replies 1 and 3 branch on the choice. Reply 2 names both
+        lines and relies on the menu offering whichever is open. Each asks for the
+        reason once the choice is made. Priya supplies the choice and the reason;
+        the player supplies the support. The topic grants no choice or recovery
         progress; topic-priya-choice-reason remains the sole recovery producer. It
-        is complementary with the recovered default on priya-reasoning-recovered (A6,
-        T3, T2, T5).
+        is complementary with the recovered default on priya-reasoning-recovered
+        (A6, T3, T2, T5).
 
   - id: topic-priya-recovered-default
     actorId: npc-priya
@@ -1317,8 +1455,8 @@ conversationTopics:
     responses:
       - >-
         Priya keeps one finger beside the chosen word. 'The REASON record is lit.
-        You helped me say why I chose that column, and I can say the reason back
-        without guessing. The ward can move on.'
+        You helped me choose, and I said why the choice holds. I can say the reason
+        back without guessing. The ward can move on.'
       - >-
         'Wait, I can test that reason again.' She smiles. 'That is better than being
         fast.'
@@ -1333,78 +1471,9 @@ conversationTopics:
       note: >-
         Records-scoped post-recovery catch-all topic. The flag condition is the
         complement of topic-priya-default (A6, T2, T5). Priya speaks as the person
-        who now owns the written reason, while the choice remains the player's. Its
-        first reply is the after completion confirmation: the REASON record is lit,
-        the player helped Priya and the ward can move on.
-
-  - id: topic-priya-choice-start
-    actorId: npc-priya
-    match: { kind: askTell, objectIds: [item-assistance-audit-card] }
-    isActive:
-      kind: all
-      of:
-        - { kind: in-room, roomId: room-assistance-records }
-        - { kind: not, of: { kind: flag-set, flag: priya-reasoning-recovered } }
-        - kind: any
-          of:
-            - { kind: not, of: { kind: flag-set, flag: priya-choice-taken } }
-            - {
-                kind: not,
-                of:
-                  {
-                    kind: in-node,
-                    actorId: npc-priya,
-                    nodeId: node-priya-choice,
-                  },
-              }
-    responses:
-      - >-
-        Priya taps the glass over the fixed audit card and turns to the AI. 'Which
-        column is right? Say the word and I will write it.' The AI does not look at
-        the card. 'No. I will not choose for you. The card gives a claim and its
-        evidence, and a column is not right without a reason.' The AI turns to you.
-        Priya taps the glass over the two columns. 'You mark CHECKED or
-        ASSUMED. Then
-        you tell me what you checked and what it showed. I write it down, and the
-        reason stays yours.'
-    strategy: { kind: rotating }
-    effects:
-      - kind: enter-node
-        actorId: npc-priya
-        nodeId: node-priya-choice
-    prompt: >-
-      (What should I mark on the audit card, Priya?)
-    authoring:
-      note: >-
-        Repeatable entry/resume topic for the sticky teaching node. Its reply is
-        Priya speaking and stages the pinned dependency beat: she asks the AI which
-        column is right, the AI refuses and turns to the player, and both steps are
-        stated without producing a flag. The player chooses and the player checked.
-        Priya writes the choice and the reason. Before priya-choice-taken it enters
-        the node. After the choice it is inactive inside the node, so the reason
-        topic selected from the menu reaches topic-priya-choice-reason. Outside the
-        node it remains active, so selecting the audit card topic resumes the
-        unfinished exchange. These conditions make it mutually exclusive with the
-        reason producer (T5). The fixed card cannot be carried away.
-      dialoguePlan:
-        playerQuestion: 'Priya, what am I supposed to do with the audit card?'
-        intent: >-
-          Opens the choose then justify exchange, with Priya asking the AI which
-          column is right, the AI refusing and pointing the player at her, and both
-          steps stated without producing a flag.
-        takeaway: >-
-          The player marks the column and supplies the reason, and Priya writes
-          both.
-        scopeCheck: >-
-          Active only in room-assistance-records before priya-reasoning-recovered is
-          set. Inside the node it is inactive after priya-choice-taken, and outside
-          the node it stays active to resume the exchange.
-        promptPromise: >-
-          (What should I mark on the audit card, Priya?)
-        repeatBehaviour: >-
-          Rotating, so a repeated question re-enters or resumes the exchange without
-          producing a flag. The node keeps the exchange open until a choice and a
-          reason are given.
+        who now owns both the choice and the written reason. Its first reply is the
+        after completion confirmation: the REASON record is lit, the player helped
+        Priya and the ward can move on.
 
   - id: topic-priya-choice-made
     actorId: npc-priya
@@ -1416,32 +1485,35 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: priya-choice-taken } }
     responses:
       - >-
-        Priya writes the word you chose beside the card. 'Done. No, done is not a
-        reason.' She looks up. 'Tell me what you checked and what it showed, in your
-        own words.'
+        Priya looks at the chipped corner named on the audit card. She writes the
+        choice on the line beside the claim, then sets her pencil down. 'There. I
+        have chosen.' She looks up. 'Ask me why.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: priya-choice-taken, value: true }
     prompt: >-
-      (I looked at the card, Priya. Is it CHECKED or ASSUMED?)
+      (You have the evidence, Priya. You can choose.)
     authoring:
       note: >-
-        Accepts either printed choice from the numbered menu and is the sole producer
-        of priya-choice-taken. Priya writes the choice the player made and asks for
-        the player's reason. The topic records the choice without granting the
-        recovery flag. After priya-choice-taken it is inactive and cannot intercept a
-        reason containing checked or assumed.
+        The prompt is the player's support that lets Priya choose. Priya makes the
+        choice herself, writes it on the line beside the claim and asks the player
+        to ask her why. It is the sole producer of priya-choice-taken and records
+        the choice event, not which reading she chose, because either reading is
+        accepted and no later content branches on it. It grants no recovery flag.
+        After priya-choice-taken it is inactive and cannot intercept the reason.
       dialoguePlan:
-        playerQuestion: 'The audit card says CHECKED or ASSUMED. Which do I mark?'
+        playerQuestion: 'You have the evidence, Priya. You can choose.'
         intent: >-
-          Records the player's choice of CHECKED or ASSUMED in Priya's hand and asks
-          for the reason in the player's words, producing only the choice flag.
+          Records that Priya has made the choice from the evidence and asks the
+          player to ask her why. It records the choice event, not which reading she
+          chose, because either reading is accepted and no later content branches on
+          it, and it produces only the choice flag.
         takeaway: >-
-          The player's mark is written down, and the reason still has to be given in
-          the player's own words.
+          Priya has chosen from what the evidence shows, and her reason still has
+          to be said by her.
         scopeCheck: >-
           Active only inside node-priya-choice before priya-choice-taken is set.
-        promptPromise: '(I looked at the card, Priya. Is it CHECKED or ASSUMED?)'
+        promptPromise: '(You have the evidence, Priya. You can choose.)'
         repeatBehaviour: >-
           Once, so the choice is written and the topic then becomes inactive. A
           repeated choice reaches the node default, not a second reply.
@@ -1452,51 +1524,54 @@ conversationTopics:
     isActive:
       kind: all
       of:
-        - { kind: in-node, actorId: npc-priya, nodeId: node-priya-choice }
+        - { kind: in-room, roomId: room-assistance-records }
         - { kind: flag-set, flag: priya-choice-taken }
         - { kind: not, of: { kind: flag-set, flag: priya-reasoning-recovered } }
     responses:
       - >-
-        Priya listens, then writes your reason beside your choice. 'Yes. That is
-        what you checked and what it showed. I have written it in my own words.'
-        She points at the printed evidence, then underlines her sentence. The AI writes in the margin.
-        'Recorded. A choice, and a reason for it.' Priya looks up. 'I read it all. I
-        still wanted it to tell me I was right.'
+        Priya keeps her eyes on the audit card and writes her reason under the
+        choice. 'The evidence is the chipped corner. I chose from what I could see.'
+        She points at the printed evidence and underlines her sentence. The AI
+        writes in the margin. 'Recorded. A choice, and a reason for it.' Priya looks
+        up. 'I read it all. I still wanted it to tell me I was right.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: priya-reasoning-recovered, value: true }
-      - { kind: complete-topic, topicId: tutorial-mechanics }
       - kind: set-actor-state
         actorId: npc-priya
         stateId: actorstate-priya-reasoning
+      - { kind: message, text: 'REASON record signed: Priya wrote her reason.' }
       - { kind: exit-node, actorId: npc-priya }
     prompt: >-
-      (Let me tell you why I chose that column, Priya.)
+      (Say why the evidence supports your choice, Priya.)
     authoring:
       note: >-
         Explicit non-default reason topic and the sole producer of
         priya-reasoning-recovered. It is `once`, so its single reply is spoken on the
-        completing turn and lands the flag in that same turn. It authors
-        `complete-topic` so the completed topic line appears in the transcript
-        alongside the flag event. It is active only inside node-priya-choice,
-        after priya-choice-taken and before recovery. Priya writes the player's
-        reason, repeats it in her own words, points at the printed evidence, records
-        the neutral line and names the habit. The player supplies the choice and the
-        reason. The prompt invites the player's own wording and names no fixed
-        phrase. The game records the exchange without claiming to grade arbitrary
-        prose. It applies the recovered state and exits the node.
+        completing turn and lands the flag in that same turn. It is active inside
+        node-priya-choice after priya-choice-taken and before recovery, and, after
+        the choice, as a standing topic outside the node. Leaving mid-exchange and
+        returning resumes at the reason. Priya writes her own reason beside her
+        choice, points at the printed evidence, records the neutral line and names
+        the habit. Priya supplies the choice and the reason; the player supplies the
+        support. The prompt asks Priya to say why and names no fixed phrase. The game
+        records the exchange without claiming to grade arbitrary prose. It applies
+        the recovered state, prints the signed REASON record message and exits the
+        node.
       dialoguePlan:
-        playerQuestion: 'I saw the chip myself, so the claim is CHECKED. I checked the evidence.'
+        playerQuestion: 'Say why the evidence supports your choice, Priya.'
         intent: >-
-          Takes the player's reason, lets Priya say it back in her own words,
-          records the recovery, names the habit and closes the beat.
+          Takes Priya's reason, records the recovery, names the habit and closes the
+          beat.
         takeaway: >-
-          A choice needs a reason the player can point at, and Priya can repeat that
-          reason without the AI.
+          A choice needs a reason she can point at, and Priya writes her own reason
+          beside the choice she made.
         scopeCheck: >-
-          Active only inside node-priya-choice, after priya-choice-taken and before
-          priya-reasoning-recovered is set.
-        promptPromise: '(Let me tell you why I chose that column, Priya.)'
+          Active inside node-priya-choice after priya-choice-taken and before
+          priya-reasoning-recovered is set. After the choice it is also a standing
+          topic outside the node, so leaving mid-exchange and returning resumes at
+          the reason.
+        promptPromise: '(Say why the evidence supports your choice, Priya.)'
         repeatBehaviour: >-
           Once, so the recovery is recorded on the single use and the topic then
           retires. The recovered default answers later questions.
@@ -1511,11 +1586,16 @@ conversationNodes:
     authoring:
       note: >-
         Sticky because the approved recovery deliberately needs a choice and then a
-        reason. The player chooses and supplies the reason. Priya writes, repeats and
-        points. topic-priya-default is the non-producing node default before and after
-        priya-choice-taken, so talk-to and retired ask choices grant no progress. After
-        the choice, topic-priya-choice-reason records the player's reason and completes
-        the recovery. topic-priya-choice-start is inactive inside the node so it cannot
-        shadow that reason topic. No onEnterEffects are declared and there is no turn
-        timeout. Bye, leaving Records or another enter-node ends the node safely, and
-        selecting the audit card topic outside it resumes the unfinished exchange.
+        reason. Priya makes the choice and gives the reason; the player supplies the
+        support. Priya writes and points. topic-priya-default is the non-producing
+        node default before and after priya-choice-taken, so talk-to and a retired
+        choice grant no progress. Before the choice the menu holds
+        topic-priya-choice-made plus the default. After it, the menu holds
+        topic-priya-choice-reason plus the default, and the reason topic records
+        Priya's reason and completes the recovery. topic-priya-choice-start carries
+        top-level not-in-node and not-choice-taken conditions, so it is inactive
+        inside the node and after the choice, and cannot shadow the reason topic. No
+        onEnterEffects are declared and there is no turn timeout. Bye, leaving
+        Records or another enter-node ends the node safely. Before the choice the
+        outside resume line is the audit card line. After the choice the reason line
+        is available outside the node and resumes directly.

@@ -1,10 +1,15 @@
 # Coverage map
 
-This file is the authoritative mapping from the GCSE Computer Science Unit 1
+This file is the readable mapping from the GCSE Computer Science Unit 1
 specification to game content, together with explicitly non-assessed onboarding
-entries. The separate coverage graph built from `docs/`
-(indexed at `docs/graphify-out/graph.json`) includes this file and the source
-PDF; it is **evidence** for these mappings, not proof that a topic is covered.
+entries. Coverage facts — status, evidence, room IDs and score budgets — are
+authored in `docs/content/spec-topics.yaml`, which is the authority; each
+`## Topic: <id>` heading with an entry there mirrors that entry.
+`ai-ethics-and-implications` is a framing-only heading with no
+`spec-topics.yaml` record yet. The separate coverage
+graph built from `docs/` (indexed at `docs/graphify-out/graph.json`) includes
+this file and the source PDF; it is **evidence** for these mappings, not proof
+that a topic is covered.
 See [Two separate graphs](../../AGENTS.md#two-separate-graphs) in the root
 `AGENTS.md` for the two graphs and their build rules.
 
@@ -13,9 +18,9 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
 
 ## Conventions
 
-- Use one `## Topic: <id>` heading per coverage topic, including explicitly
-  non-assessed onboarding topics; the id must match the entry in
-  `docs/content/spec-topics.yaml`.
+- Use one `## Topic: <id>` heading per `spec-topics.yaml` entry, including
+  explicitly non-assessed onboarding topics; keep status, evidence, room IDs and
+  score budgets in step with that entry.
 - ID prefixes follow the fixed set in
   [`contentIds.ts`](../../tools/content/gates/contentIds.ts) (D2); `content-ids`
   enforces unique IDs and globally unique aliases over all cards. IDs and aliases
@@ -288,9 +293,9 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
 | `room-arrival`                  | World boot start: classroom scan, AI meeting and three in-character AI topics                                                   | east: `room-network-hub`                                                                                                                                                                                                                                                                                                 | ai-ethics-and-implications (framing)                                  |
 | `room-network-hub`              | Zone-choice hub; south ward route open, east Relay Tower and north teaching ports dark until calibration | west: `room-arrival`, east: `room-1-2-concourse` (`tutorial-complete`), north: `room-1-4-concourse` (`tutorial-complete`), south: `room-assistance-intake` | none (navigation-only) |
 | `room-1-2-concourse`            | The Lexicon Dome: domed word web, AI greeting and four desk notes; navigation-only front hall for 1.2 | west: `room-network-hub`, east: `room-relay-dock` | none (navigation-only) |
-| `room-assistance-intake`        | Ward command tour: looking, examining, carrying and Nia's observation recovery                                                  | north: `room-network-hub`, east: `room-assistance-demonstration`                                                                                                                                                                                                                                                         | tutorial-mechanics (non-assessed practice) |
+| `room-assistance-intake`        | Ward opening explanation and command tour: looking, examining, carrying, conversation, answer forms, hints, failure terms, saves, and Nia's observation recovery | north: `room-network-hub`, east: `room-assistance-demonstration`                                                                                                                                                                                                                                                         | tutorial-mechanics (non-assessed practice) |
 | `room-assistance-demonstration` | Ward object/door practice and Mateo/Kofi recoveries                                                                             | west: `room-assistance-intake`, north: `room-assistance-records`                                                                                                                                                                                                                                                         | tutorial-mechanics (non-assessed practice) |
-| `room-assistance-records`       | Ward conversation, quiz, hint, records and final calibration practice                                                           | south: `room-assistance-demonstration`, west: `room-network-hub`                                                                                                                                                                                                                                                         | tutorial-mechanics (non-assessed practice) |
+| `room-assistance-records`       | Ward audit, quiz, Priya's reason, records checklist and final calibration practice                                               | south: `room-assistance-demonstration`, west: `room-network-hub`                                                                                                                                                                                                                                                         | tutorial-mechanics (non-assessed practice) |
 | `room-relay-dock`               | Relay Tower entry; heat warning and clock key before the gallery                                                               | west: `room-1-2-concourse`, up: `room-switch-gallery`                                                                                                                                                                                                                                                                     | none (navigation-only) |
 | `room-switch-gallery`           | Prologue prologue rack; transistor as a tiny switch, master switch rehearsal                                                   | down: `room-relay-dock`, up: `room-relay-hall` (`master-set`)                                                                                                                                                                                                                                                             | switch-to-bit |
 | `room-relay-hall`               | Relay Tower `startRoomId`; five type bins, housing, route diagram, duck handover and four arches                               | down: `room-switch-gallery`, north: `room-counting-deck`, east: `room-mark-racks` (`counting-done`), south: `room-signal-vault` (`marks-done`), in: `room-archive-loft` (`signals-done`)                                                                                                                              | data-types |
@@ -367,18 +372,23 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
   `docs/content/content-bible.md` §4.1 and §5.
 - Code locations under `src/content/authored/` are generated from the accepted
   cards by `npm run content:generate`; generation has been confirmed for the
-  current card set.
-- **Assistance Ward (2026-11-26/27, Gate 0 approved; W4 PASS).**
+  previously accepted card set.
+- **Assistance Ward (2026-11-26/27, Gate 0 approved; earlier W4 PASS; tutorial
+  overhaul re-opened for W4 on 2026-12-02).**
   `tutorial-mechanics` is a non-assessed onboarding topic, `in progress`,
-  `maxScore 0`, and outside the win set. All six ward cards and five owning-card
-  amendments are content-accepted; batch and final focused content/PCK reviews
-  are green, CC-01–CC-07 and AW-PCK-01–AW-PCK-10 are closed, and all six cards now
-  carry `status: approved` and revalidate cleanly. The three approved room IDs are
-  populated so the explicit hint ladder resolves in every ward room. The V4
-  insertion routes through the ward and proves `tutorial-complete` before the three
-  teaching-zone gates. The final whole-set V4 review returned PASS WITH MINORS with
-  no blocker or major; the minor ledger records the accepted dial-seam deferral and
-  focused closure confirmation is complete; the approved conditional `use` seam
-  landed in W6 with 92 files / 652 tests green, so the ward W7 playtest is unblocked.
+  `maxScore 0`, and outside the win set. The six ward cards and five owning-card
+  amendments were content-accepted in the 2026-11-26/27 round; the earlier
+  CC-01–CC-07 and AW-PCK-01–AW-PCK-10 ledger is closed. The 2026-12-02 tutorial
+  overhaul re-opened `rooms.yaml`, `npcs.yaml` and `hints.yaml`, which now carry
+  `status: draft`; their W4 re-review is pending. `quizzes.yaml`, `puzzles.yaml`
+  and `hazards.yaml` remain `status: approved`, and the whole six-card set passes
+  `content:validate`. The three approved room IDs are populated so the explicit
+  hint ladder resolves in every ward room. The V4 insertion routes through the
+  ward and proves `tutorial-complete` before the two teaching-zone gates. The
+  earlier whole-set V4 review of the accepted set returned PASS WITH MINORS with
+  no blocker or major; the minor ledger records the accepted dial-seam deferral,
+  and the approved conditional `use` seam landed in W6 with 92 files / 652 tests
+  green. The re-opened card set awaits W4 closure before W6 regeneration and the
+  next ward W7 playtest.
 - `ai-ethics-and-implications` remains `in progress` (framing only) and needs a
   future zone before it can be marked `covered`.

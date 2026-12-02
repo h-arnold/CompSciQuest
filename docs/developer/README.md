@@ -56,8 +56,8 @@ contract docs and the toolchain.
   readability, register, the harm floor and the teachable-interaction doctrine.
   [content-bible.md](../content/content-bible.md) owns character voice, its §6
   cast index and §9 tone guide.
-- `docs/coverage/COVERAGE.md` — the spec → topic → room → code mapping;
-  split-governed (see
+- `docs/coverage/COVERAGE.md` — the readable spec → topic → room mapping mirrored
+  from `docs/content/spec-topics.yaml`; split-governed (see
   [documentation-style-guide.md](documentation-style-guide.md#coveragemd-is-split-governed)).
 - `docs/exam-specs/` — read-only authority for course facts.
 - Root `README.md` — environment, toolchain and setup.

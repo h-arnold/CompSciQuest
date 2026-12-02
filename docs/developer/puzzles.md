@@ -72,10 +72,14 @@ in the dependency graph, but a puzzle may be activated before it is solved).
 `PuzzlePhase` and `PuzzleStateDto` are defined canonically in
 [storage-schema.md §3.2](storage-schema.md#32-entity-and-system-state).
 
-An item still required by an unsolved puzzle is protected from verbs that would
-move it. `put`, `give` and `show` refuse in world and leave state unchanged, so
-the actor and the item stay where they were. This holds for every requirement of
-a puzzle that is not yet solved
+An item still required by an unsolved puzzle is protected from the generic
+transfer paths. An unmatched `put` and a `give` without an authored
+`transfer-item` effect refuse in world and leave state unchanged, so the actor
+and the item stay where they were. `show` has no built-in transfer. A matched
+`put` interaction and an authored `transfer-item` effect still apply, so a
+`give` or `show` topic must not carry a `transfer-item` effect for an item that
+is still required. The refusal holds for every requirement of a puzzle that is
+not yet solved
 ([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
 
 ## 3. Completion detection

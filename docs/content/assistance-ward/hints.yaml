@@ -1,6 +1,6 @@
 kind: hint
 areaId: assistance-ward
-status: approved
+status: draft
 
 hintSequences:
   - id: hint-assistance-orientation
@@ -13,15 +13,8 @@ hintSequences:
       ]
     levels:
       - level: 1
-        text: >-
-          If the audit has been passed, the only open job is the calibration at
-          the dial in the Records Office. If the audit has not been passed, the
-          Records Office has three jobs in order: Priya's choice and reason, the
-          four question audit, then the calibration. If Priya's column is marked
-          and her reason is written, the open job is the audit, so select the
-          orientation topic from the AI's menu to begin. If it is not,
-          `talk-to Priya`, then select the audit card topic from her menu. That
-          card prints a claim and its evidence for the reason.
+        text: |-
+          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if any ward record is still blank, the recovery board lists the ward's five records. Find the record that is still blank. That is the job to finish next. The calibration dial is the last step after all five records.
         unlock:
           {
             kind: counter-at-least,
@@ -29,15 +22,8 @@ hintSequences:
             value: 0,
           }
       - level: 2
-        text: >-
-          If the audit has been passed, all five records are complete and the last
-          job is the calibration dial in the Records Office. If the audit has not
-          been passed, the ORIENTATION PASS record is the four question audit, and
-          each question comes back to something the ward has already shown you.
-          Match the question to its source before you choose: the bench for locks
-          and doors, and the Records Office for answer forms, hints, failure and
-          saving. Look at the options one at a time and pick the one you can
-          explain.
+        text: |-
+          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if a pupil record is still blank, its source is in the room for that step: the observation card and Nia in Intake, the instruction card and Mateo in the Demonstration Ward, the audit card and Priya here, and the practice crank and Kofi in the Demonstration Ward. If the audit has not been passed, once all four pupil records are signed, choose the orientation line from the AI's menu in this room to start the audit.
         unlock:
           {
             kind: counter-at-least,
@@ -45,15 +31,8 @@ hintSequences:
             value: 1,
           }
       - level: 3
-        text: >-
-          The five records are the checklist, and the calibration is the last
-          step after them. The recovery board lists all five, the dial carries
-          the same five labels, and all five sockets are lit once those records
-          are complete. If a socket is still dark, that record is the one to
-          finish. When every socket is lit in the Records Office, select the
-          calibration topic from the AI's menu before you turn the dial and it
-          will name the last step. The dial is the last thing between you and the
-          teaching ports.
+        text: |-
+          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if a pupil record is still blank, examine that pupil's source and then `talk-to` the pupil and choose the matching line from their menu. If the audit is open, answer the question in front of you. If the audit is passed, `talk-to` the AI and choose the calibration topic from its menu. It names the last step.
         unlock:
           {
             kind: counter-at-least,
@@ -65,13 +44,8 @@ hintSequences:
     targets: [room-assistance-intake, tutorial-mechanics]
     levels:
       - level: 1
-        text: >-
-          If Nia's record is written, the OBSERVE step is complete and the open
-          job is east to the Demonstration Ward. If it is not, the observation
-          card is clipped flat on the counter and Nia asks the AI to describe it
-          first. Examine the card yourself with `examine observation card`, then
-          `talk-to Nia` and select the observation card topic from her menu.
-          Looking is your job, and the AI will not do it for her.
+        text: |-
+          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if the OBSERVE record is still blank, the next step is Nia at the counter and the observation card in front of her. She has to name the identifying feature herself, so the record stays hers to write.
         unlock:
           {
             kind: counter-at-least,
@@ -79,10 +53,8 @@ hintSequences:
             value: 0,
           }
       - level: 2
-        text: >-
-          The OBSERVE step asks for one feature, the detail that would pick this
-          card out of a drawer of otherwise identical cards. Compare the card in
-          front of you with that question before you speak to Nia.
+        text: |-
+          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if the OBSERVE record is still blank, look again at the question printed on the observation card. It asks for the one feature that would let you pick this card out of a drawer of otherwise identical cards. Look at the card yourself and find that detail before you speak to Nia. The tally token in the tray is optional carrying practice, not part of the record.
         unlock:
           {
             kind: counter-at-least,
@@ -90,14 +62,8 @@ hintSequences:
             value: 1,
           }
       - level: 3
-        text: >-
-          If Nia's record is written, the OBSERVE step is already finished and
-          the open job is east through the doorway to the Demonstration Ward.
-          The tally token is optional carrying practice, not part of the record.
-          If her record is not written, use `examine observation card`, then
-          `talk-to Nia` and select the observation card topic from her menu, and
-          she writes the record when you ask. Looking is your job, and the AI
-          will not do it for her.
+        text: |-
+          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if the OBSERVE record is still blank, use `examine observation card`, then `talk-to Nia` and choose the observation card line from her menu. She names the feature herself once you ask, so the record is hers to write.
         unlock:
           {
             kind: counter-at-least,
@@ -109,12 +75,8 @@ hintSequences:
     targets: [room-assistance-demonstration, tutorial-mechanics]
     levels:
       - level: 1
-        text: >-
-          You are stuck on the reading step and the turning step, and the
-          cabinet adds a lock and a door that are two separate jobs. The
-          instruction card is in Mateo's grip, with his thumb over the last two
-          words, and the practice crank has two chalk marks facing each other.
-          Look at each source before you act.
+        text: |-
+          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if the bench work is still open, this room holds two pupil records and a cabinet lesson. If the READ record is still blank, Mateo has the instruction card for it. If the OPERATE record is still blank, Kofi is at the practice crank for it. The AI's bench lesson, `(What is the bench lesson?)`, sets out the cabinet order.
         unlock:
           {
             kind: counter-at-least,
@@ -122,12 +84,8 @@ hintSequences:
             value: 0,
           }
       - level: 2
-        text: >-
-          The reading step is printed as four numbered commands, and the second
-          line carries the important information. It separates turning the lock
-          from opening the door. The turning step has two chalk marks that meet
-          after one full turn, so the cycle has a clear start and a clear
-          finish.
+        text: |-
+          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if the bench work is still open, the source for a blank pupil record is the thing in front of that pupil: the instruction card for Mateo, the practice crank for Kofi. The cabinet and the crank are separate jobs, so either can come first. The AI's bench lesson ends by showing the block to Mateo rather than handing it over.
         unlock:
           {
             kind: counter-at-least,
@@ -135,18 +93,8 @@ hintSequences:
             value: 1,
           }
       - level: 3
-        text: >-
-          The reading step and the turning step are both finished by talking to
-          Mateo or Kofi at the source. Examine the instruction card, then talk to
-          Mateo and select the instruction card topic from his menu. Examine the
-          practice crank, then talk to Kofi and select the practice crank topic
-          from his menu.
-          Take the practice key from its thread, then work the cabinet in the
-          order the card prints: turn the lock with the key, open the door, put
-          the practice block inside, then close the door. The block is the
-          spare. It is the thing to place inside, and the thing to lift out and
-          hand over if you want that practice. The key is not used up, so it
-          stays in your hand after the lock turns.
+        text: |-
+          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if the bench work is still open, examine the source in front of a pupil whose record is still blank, then `talk-to` that pupil and choose the matching line from their menu. If the block has not been shown to Mateo, the cabinet order is `take practice key`, `unlock practice key with practice cabinet`, `open practice cabinet`, `put practice block in practice cabinet`, `take practice block`, `close practice cabinet`, then `show Mateo practice block`. `show` is safe and keeps the block in your hand. If you have given the block away, skip the cabinet put and take and the `show`. The four records, the audit and the dial still complete the ward.
         unlock:
           {
             kind: counter-at-least,
@@ -154,3 +102,10 @@ hintSequences:
             value: 2,
           }
     cooldownTurns: 2
+    authoring:
+      stalledStep: |-
+        Goal: complete the Demonstration Ward's bench work: the READ record from Mateo and the instruction card, the OPERATE record from Kofi and the practice crank, and the cabinet lesson that ends by showing the block to Mateo. Obstacle: each pupil record has its source in front of the pupil, and the cabinet stays locked until the key is taken and used. Misconception: the crank and the cabinet must be done in a fixed order, and the block must be handed over rather than shown.
+      notes: |-
+        The AI's bench lesson sets out the cabinet order. The crank's OPERATE record is a separate ward requirement and is not one of the cabinet steps. Level 1 names the instruction card and Mateo for the READ record, the practice crank and Kofi for the OPERATE record, and the AI's bench-lesson line, without giving the examine, talk-to or cabinet procedure. Level 2 points at the source in front of whichever pupil record is still blank, says the cabinet and the crank are separate jobs, and records that the lesson ends by showing the block rather than handing it over. Level 3 gives the record procedure, the cabinet order, the safe show, and the given-away-block recovery, and states that the four records, the audit and the dial still complete the ward. Show keeps the block in hand whereas give moves it for good, so the cabinet put and take practice becomes optional without stranding the ward.
+      counterProducers:
+        "hints-shown:hint-assistance-demonstration": show-hint

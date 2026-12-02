@@ -247,7 +247,10 @@ Conventions:
   Handlers and domain systems **return** effects; they do not write state directly.
 - `transfer-item` uses the reserved owner ID `'player'`; other owners are actor
   IDs or room IDs. It updates both inventories atomically — no separate
-  remove/grant pair is needed for `give`/`show`. Every item has exactly one owner
+  remove/grant pair is needed for `give`. `show` has no built-in transfer, and
+  an authored `transfer-item` effect still applies for either verb, so a `give`
+  or `show` topic must not carry one for an item still required by an unsolved
+  puzzle. Every item has exactly one owner
   ([storage-schema.md §3.3](storage-schema.md#33-invariants)).
 - `enter-node` requires a `nodeId`; `exit-node` has none. Optional properties are
   omitted, never assigned `undefined` (`exactOptionalPropertyTypes`).

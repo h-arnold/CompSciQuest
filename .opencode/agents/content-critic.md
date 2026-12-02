@@ -43,7 +43,7 @@ Check, in order:
 
 **MUST (batch-wide, first order) — 14 year old understandability.** Apply this gate before the checks below. Do not accept a passage that fails it merely because it is structurally valid. Read each player-facing passage as a 14 year old with only basic inference skills would. Use one idea per sentence, and keep every sentence fluent and unambiguous. Do not pack several facts into one sentence. Do not use semicolons, hyphens, dashes or em dashes in player facing prose. Reject clumsy or awkward phrasing. Use plain vocabulary before formal terms, and pair and gloss a technical term on its first use. Never put internal IDs or flag names in player-facing text. A failure is at least a major finding, and a blocker where the passage cannot be followed on a first read. This is a readability and comprehension test, not a subject accuracy, scope or terminology test. `pck-reviewer` owns those. Sources: the [prime directive](../../docs/content/narrative-principles.md#prime-directive), which sets the readability test and outranks length or brevity rules, subject to the harm floor in §8, and its ban on those marks. N9, N10, "Flair before the fact" and "Presence, not labels" in the same document. A4, A5 and `PCK-DIALOGUE` in `docs/developer/npcs.md`. N8 in `docs/developer/areas.md` and N4 in `docs/developer/hints.md` where relevant.
 
-**MUST (batch-wide, N10) — Markdown affordance formatting.** Every bold span resolves to a parser noun, alias or scenery entry; every italic span names a direction the room accepts even when gated; at most four bold and four italic spans per room description; no rhetorical emphasis; no emphasis in hints, quiz prompts, options or explanations; no links unless explicitly requested, and then only inside the Pages allowlist. Screen readers flatten emphasis, so the prose must still work without it.
+**MUST (batch-wide, N10) — Markdown affordance formatting.** Every bold span resolves to a parser noun, alias or scenery entry; every italic span names a direction the room accepts even when gated; in a room description every interactable is styled on first mention and nothing else is; no rhetorical emphasis; no emphasis in hints, quiz prompts, options or explanations; no links unless explicitly requested, and then only inside the Pages allowlist. Screen readers flatten emphasis, so the prose must still work without it.
 
 End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. FAIL means at least one blocker or major finding.
 
@@ -53,10 +53,12 @@ You do **not** adjudicate subject-matter accuracy, GCSE-level scope or terminolo
 
 - Every card path named in the brief was reviewed, and all seven check categories above were covered (category 7 only when the brief supplies the whole card set and the walkthrough trace).
 - The first-order 14 year old understandability gate was applied to every batch before the detailed checks, and recorded for each passage reviewed. A passage that failed it was raised as at least a major finding, and as a blocker where it could not be followed on a first read.
-- The separate N10 affordance check was applied to every batch: bold and
-  italic spans resolve to their affordances, stay within the density budget
-  and carry no rhetorical emphasis, and no links appear unless explicitly
-  requested inside the Pages allowlist.
+- The separate N10 affordance check was applied to every batch:
+  - Bold and italic spans resolve to their affordances.
+  - In a room description, every interactable is styled on first mention and
+    nothing else is.
+  - No rhetorical emphasis appears.
+  - No links appear unless explicitly requested inside the Pages allowlist.
 - Every finding uses exactly `[blocker|major|minor] RULE-ID card-path — issue — why — suggested fix`.
 - The fairness review applies `docs/content/difficulty-and-fairness.md` to clue access, puzzle logic, hints, combat readability and failure/retry friction without overriding the owning rules.
 - Where the brief supplies scoped NPC topics, the review checks the declared location scope against the V4 beat and the actor's catch-all (T2, V4).

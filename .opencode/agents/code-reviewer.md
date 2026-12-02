@@ -85,7 +85,7 @@ an update here.
 | Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T/D6 rules, card format and gates), `puzzles.md` — each owns its kind's authoring rules |
 | Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates); W1–W7 in `content-editor.md`, reviewer rubrics in `content-critic.md` and `pck-reviewer.md` |
 | Content difficulty and playability             | `docs/content/difficulty-and-fairness.md` (docs-owned guidance)              |
-| Spec topics and coverage                      | `docs/coverage/COVERAGE.md` (states decided by `content-editor`, document owned by `docs`) |
+| Spec topics and coverage                      | `docs/content/spec-topics.yaml` (authority, authored by `content-editor`); `docs/coverage/COVERAGE.md` (readable mirror owned by `docs`) |
 | Documentation writing rules                   | `docs/developer/documentation-style-guide.md`                                 |
 | Developer documentation index                 | `docs/developer/README.md`                                                    |
 
