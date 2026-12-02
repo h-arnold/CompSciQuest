@@ -17,9 +17,10 @@ are always better than one compressed sentence with odd word choices. This is a
 rule about understanding the text, not about the difficulty of the task. It never
 justifies padding, a repeated clue or an easier puzzle.
 
-Do not use semicolons, hyphens, dashes or em dashes in prose. They make writing
-dense and difficult to read. Prefer full stops and rewrite the sentence. Do not
-replace a semicolon with a comma splice or a chain of "and".
+The punctuation ban applies to player facing prose only. Do not use semicolons,
+hyphens, dashes or em dashes in it. They make writing dense and difficult to
+read. Prefer full stops and rewrite the sentence. Do not replace a semicolon with
+a comma splice or a chain of "and".
 
 ## 1. Purpose and authority
 
