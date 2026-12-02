@@ -29,12 +29,14 @@ build/test commands.
 - Husky is a **local devDependency**. The `prepare` script is `husky`, so
   `npm install` in the repo root installs the repository hooks in the
   devcontainer.
-- The `pre-commit` hook has two duties. It deletes top level regular files whose
-  names begin with `PLAYTEST`, case insensitive, from the repository root.
+- The `pre-commit` hook has three duties. It deletes top level regular files
+  whose names begin with `PLAYTEST`, case insensitive, from the repository root.
   Tracked matches are removed and staged. Untracked matches are removed from the
-  worktree. Nested files and directories are untouched. It then lints staged
-  `.js` and `.ts` files from the staged blob content through
-  `.husky/lint-staged.sh` and blocks the commit when ESLint fails.
+  worktree. Nested files and directories are untouched. It then formats staged
+  files with Prettier and restages them, and lints staged Markdown with
+  markdownlint plus staged `.js` and `.ts` files from the staged blob content
+  with ESLint, through `.husky/lint-staged.sh`. It blocks the commit when
+  Prettier or either linter fails.
 - Do not use path limited commits. The hook needs to update the index and
   refuses a commit made with explicit paths. It expects GNU or BSD `find` with
   `-maxdepth` and `-iname`, which the devcontainer provides.

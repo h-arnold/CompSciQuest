@@ -33,11 +33,31 @@ if ! git diff --cached --name-only --diff-filter=ACMR -z >"$staged_files"; then
   exit 1
 fi
 
+if [ -s "$staged_files" ]; then
+  echo "lint-staged: formatting staged files with Prettier"
+  if ! xargs -0 -r npx --no-install prettier --write --ignore-unknown -- <"$staged_files"; then
+    echo "lint-staged: Prettier failed to format staged files" >&2
+    exit 1
+  fi
+  if ! xargs -0 -r git add -- <"$staged_files"; then
+    echo "lint-staged: unable to restage files after Prettier" >&2
+    exit 1
+  fi
+fi
+
 if ! xargs -0 -r sh -c '
   status_file=$1
   shift
   for file do
     case $file in
+      *.md)
+        echo "lint-staged: linting Markdown $file"
+        if npx --no-install markdownlint-cli2 --no-globs "$file"; then
+          :
+        else
+          echo 1 >>"$status_file" || exit 1
+        fi
+        ;;
       *.js|*.ts)
         echo "lint-staged: linting $file"
         if git show ":$file" | npx --no-install eslint --stdin --stdin-filename "$file"; then
@@ -56,7 +76,7 @@ fi
 
 if [ -s "$status_file" ]; then
   failure_count=$(wc -l <"$status_file" | tr -d ' ')
-  echo "lint-staged: linting failed for $failure_count staged JavaScript/TypeScript file(s)" >&2
+  echo "lint-staged: linting failed for $failure_count staged file(s)" >&2
   exit 1
 fi
 
