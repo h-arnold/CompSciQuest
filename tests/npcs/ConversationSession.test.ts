@@ -125,6 +125,7 @@ describe('conversation session lifecycle (npcs.md §4, §5, §7)', () => {
     });
     expect(conversationOf(state)?.actorId).toBe(FIRST_ACTOR_ID);
     expect(state.npcs[FIRST_ACTOR_ID]?.stateId).toBe(INITIAL_STATE_ID);
+    expect(eventTypesOf(events)).not.toContain('actor-state-changed');
   });
 
   it('C-06: an addressed show opens a session without writing actor state', () => {
@@ -140,6 +141,7 @@ describe('conversation session lifecycle (npcs.md §4, §5, §7)', () => {
     });
     expect(conversationOf(state)?.actorId).toBe(FIRST_ACTOR_ID);
     expect(state.npcs[FIRST_ACTOR_ID]?.stateId).toBe(INITIAL_STATE_ID);
+    expect(eventTypesOf(events)).not.toContain('actor-state-changed');
   });
 
   it('C-07: addressing a second actor ends the first session before opening the second and keeps the first authored state', () => {

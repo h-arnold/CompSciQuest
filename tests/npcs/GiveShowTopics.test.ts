@@ -4,11 +4,15 @@
 import { describe, expect, it } from 'vitest';
 import { displayNameOf, withArticle } from '../../src/core/displayNames';
 import { PROTECTED_ITEM_REFUSAL } from '../../src/core/commands/PuzzleItemProtection';
+import type { Effect } from '../../src/core/effects/Effect';
 import type { GameEvent } from '../../src/core/events/GameEvent';
+import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import { topic } from '../fixtures/npcs';
 import {
   conversationOf,
+  DEFAULT_REPLY,
+  DEFAULT_TOPIC_ID,
   FIRST_ACTOR_ID,
   FIRST_ALIAS,
   messagesOf,
@@ -30,12 +34,23 @@ const LAMP: ItemDefinition = {
   initialRoom: 'room-stub-start',
 };
 
-function objectTopic() {
+function objectTopic(effects: readonly Effect[] = []) {
   return topic({
     id: 'topic-give-lamp',
     actorId: FIRST_ACTOR_ID,
     match: { kind: 'askTell', objectIds: ['lamp'] },
     responses: [INSTRUCTION],
+    strategy: { kind: 'sequence' },
+    effects,
+  });
+}
+
+function catchAllTopic() {
+  return topic({
+    id: DEFAULT_TOPIC_ID,
+    actorId: FIRST_ACTOR_ID,
+    match: { kind: 'askTell', objectIds: [] },
+    responses: [DEFAULT_REPLY],
     strategy: { kind: 'sequence' },
   });
 }
@@ -60,7 +75,128 @@ function transfers(events: readonly GameEvent[]): GameEvent[] {
   );
 }
 
+function handLineFor(bundle: ContentBundle): string {
+  const actor = bundle.actors.getById(FIRST_ACTOR_ID);
+  return `You hand ${withArticle(LAMP.name)} to ${displayNameOf(actor, FIRST_ALIAS)}.`;
+}
+
+function handLines(events: readonly GameEvent[]): string[] {
+  return messagesOf(events).filter((text) => text.startsWith('You hand '));
+}
+
+function protectedBundle(): ContentBundle {
+  return sessionBundle({
+    topics: [objectTopic()],
+    items: [
+      {
+        ...LAMP,
+        targetedUses: [
+          {
+            targetId: 'fixture-target',
+            roomId: 'room-stub-start',
+            effects: [{ kind: 'set-flag', flag: 'lamp-linked', value: true }],
+          },
+        ],
+      },
+    ],
+    puzzles: [
+      {
+        id: 'fixture-puzzle',
+        topicId: 'fixture-topic',
+        requirements: [{ kind: 'flag-set', flag: 'lamp-linked' }],
+        onSolve: [],
+        score: 1,
+        dependsOn: [],
+      },
+    ],
+  });
+}
+
 describe('give and show object topics (npcs.md §3, §4)', () => {
+  it.each([`give ${FIRST_ALIAS} lamp`, `give lamp to ${FIRST_ALIAS}`])(
+    'NPC-SHOW-GIVE-01-01: %s transfers the carried item and announces the hand line once',
+    (command) => {
+      const bundle = sessionBundle({ topics: [objectTopic()] });
+      const state = sessionState();
+      const handLine = handLineFor(bundle);
+      const { game } = sessionGame({ bundle, state });
+
+      const events = game.submit(command);
+
+      expect(
+        spokenOf(events).filter((text) => text === INSTRUCTION),
+      ).toHaveLength(1);
+      expect(transfers(events)).toHaveLength(1);
+      expect(handLines(events)).toEqual([handLine]);
+      expect(state.player.inventory).not.toContain('lamp');
+      expect(
+        (state.npcs[FIRST_ACTOR_ID]?.inventory ?? []).filter(
+          (id) => id === 'lamp',
+        ),
+      ).toHaveLength(1);
+    },
+  );
+
+  it('NPC-SHOW-GIVE-01-02: give reaches the default catch-all and transfers once', () => {
+    const bundle = sessionBundle({ topics: [catchAllTopic()] });
+    const state = sessionState();
+    const handLine = handLineFor(bundle);
+    const { game } = sessionGame({ bundle, state });
+
+    const events = game.submit(`give ${FIRST_ALIAS} lamp`);
+
+    expect(
+      spokenOf(events).filter((text) => text === DEFAULT_REPLY),
+    ).toHaveLength(1);
+    expect(transfers(events)).toHaveLength(1);
+    expect(handLines(events)).toEqual([handLine]);
+    expect(state.player.inventory).not.toContain('lamp');
+    expect(state.npcs[FIRST_ACTOR_ID]?.inventory).toContain('lamp');
+  });
+
+  it('NPC-SHOW-GIVE-01-11: give still refuses a puzzle-protected item with no transfer or hand line', () => {
+    const bundle = protectedBundle();
+    const state = sessionState();
+    const before = JSON.stringify(state.player.inventory);
+    const { game } = sessionGame({ bundle, state });
+
+    const events = game.submit(`give ${FIRST_ALIAS} lamp`);
+
+    expect(
+      messagesOf(events).filter((text) => text === PROTECTED_ITEM_REFUSAL),
+    ).toHaveLength(1);
+    expect(transfers(events)).toEqual([]);
+    expect(handLines(events)).toEqual([]);
+    expect(JSON.stringify(state.player.inventory)).toBe(before);
+    expect(state.npcs[FIRST_ACTOR_ID]?.inventory ?? []).not.toContain('lamp');
+  });
+
+  it('NPC-SHOW-GIVE-01-12: give with an authored transfer announces the hand line once', () => {
+    const authoredTransfer: Effect = {
+      kind: 'transfer-item',
+      itemId: 'lamp',
+      fromOwnerId: 'player',
+      toOwnerId: FIRST_ACTOR_ID,
+    };
+    const bundle = sessionBundle({
+      topics: [objectTopic([authoredTransfer])],
+    });
+    const state = sessionState();
+    const handLine = handLineFor(bundle);
+    const { game } = sessionGame({ bundle, state });
+
+    const events = game.submit(`give ${FIRST_ALIAS} lamp`);
+
+    expect(transfers(events)).toHaveLength(1);
+    expect(handLines(events)).toEqual([handLine]);
+    expect(state.player.inventory).not.toContain('lamp');
+    expect(
+      (state.npcs[FIRST_ACTOR_ID]?.inventory ?? []).filter(
+        (id) => id === 'lamp',
+      ),
+    ).toHaveLength(1);
+  });
+
   it('P-02: a give resolves the direct object topic and opens the session', () => {
     const bundle = sessionBundle({ topics: [objectTopic()] });
     const state = sessionState();
@@ -101,31 +237,7 @@ describe('give and show object topics (npcs.md §3, §4)', () => {
   });
 
   it('P-02: an item still needed by an unsolved puzzle is refused with no transfer', () => {
-    const bundle = sessionBundle({
-      topics: [objectTopic()],
-      items: [
-        {
-          ...LAMP,
-          targetedUses: [
-            {
-              targetId: 'fixture-target',
-              roomId: 'room-stub-start',
-              effects: [{ kind: 'set-flag', flag: 'lamp-linked', value: true }],
-            },
-          ],
-        },
-      ],
-      puzzles: [
-        {
-          id: 'fixture-puzzle',
-          topicId: 'fixture-topic',
-          requirements: [{ kind: 'flag-set', flag: 'lamp-linked' }],
-          onSolve: [],
-          score: 1,
-          dependsOn: [],
-        },
-      ],
-    });
+    const bundle = protectedBundle();
     const state = sessionState();
     const before = JSON.stringify(state.player.inventory);
     const { game } = sessionGame({ bundle, state });

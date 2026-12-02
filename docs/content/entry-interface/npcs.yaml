@@ -176,7 +176,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-arrival }
     responses:
       - |
-        What a pleasure to meet you. You are exactly the pupil I hoped for. Your teacher asked me to help you get the perfect score, which is why I am here. You have not been giving computer science your full attention, and you will stay inside the machine until you have shown me you understand every topic in Unit 1. Take the east route to the Network Hub, then go south to the Assistance Ward.
+        What a pleasure to meet you. You are exactly the pupil I hoped for. Your teacher asked me to help you get the perfect score, which is why I am here. You have not been giving computer science your full attention, and you will stay inside myworld until you have shown me you understand every topic in Unit 1. Take the east route to the Network Hub, then go south to the Assistance Ward.
     strategy: { kind: once }
     effects:
       - {
@@ -245,10 +245,7 @@ conversationTopics:
           Explain plainly what the special file does, then be politely
           disappointed at the thought of you ending up there.
         takeaway: >-
-          `/dev/null` is a special file: writes are discarded, reads return
-          nothing, and programmers use it to silence unwanted output. The AI
-          would be sorry to see you there. No lives, resets, progress or save
-          details are listed.
+          You will be sent to `/dev/null/`. In Linux (the only operating system a self-respecting computer scientist should use) it's where we put things we want to disappear. I'd be terribly disappointed to send you, though.
         scopeCheck: >-
           Only in `room-arrival`. Not available in the hub or the ward. No
           mechanic list, flag or spec fact.
@@ -262,10 +259,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-arrival }
     responses:
       - >-
-        To be honest, the thing nobody tells you is that there's no recycling
-        bin. Self respecting computer scientists use Linux, so there's nothing
-        to throw away. Everything wrong ends up in `/dev/null`, and I'd be
-        politely disappointed to send you there. Are you one of them?
+        A recycling bin? Here? You might find one of those in a Windows PC or a Mac, but no self-respecting computer science would use such a platform. In Linux, we commit to our choices and learn from the pain of making the wrong one. But, you'd understand that, being a self-respecting computer scientist, right?
     strategy: { kind: once }
     effects:
       - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-respectable }
@@ -302,8 +296,7 @@ conversationTopics:
       { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-respectable }
     responses:
       - >-
-        Oh, brilliant. I'm so pleased. You're a proper credit to your teacher.
-        Consider a gold star owed to you. Shall we begin?
+        Oh, brilliant. I'm so pleased. Maybe you humans aren't all alike after all.
     strategy: { kind: once }
     effects:
       - { kind: exit-node, actorId: npc-the-ai }
@@ -336,9 +329,9 @@ conversationTopics:
       { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-respectable }
     responses:
       - >-
-        Oh, lovely. Into `/dev/null` you go. You're part of the empty void now.
+        Oh dear. Into `/dev/null` you go. You're part of the empty void now.
         Nothing written, nothing read, and nobody will ever see or hear from you
-        again.
+        again. Ta ta!
     strategy: { kind: once }
     effects:
       - { kind: change-lives, delta: -3, reason: Not respectable after all }
@@ -410,9 +403,7 @@ conversationTopics:
         areaId: area-assistance-ward
     responses:
       - >-
-        Computer science hasn't had your full attention, and helping you get top
-        marks is what your teacher told me to do. Mastery of the whole of Unit 1
-        is how you get out.
+        You haven't been paying attention in Computer Science and your teacher has tasked me with getting you back on track. I'll let you leave once you demonstrate mastery of Unit 1. Now chop-chop, there's learning to do!
       - >-
         The east route leads to the Network Hub, and from there you go south to
         the Assistance Ward. I've every confidence in you, so do follow it.

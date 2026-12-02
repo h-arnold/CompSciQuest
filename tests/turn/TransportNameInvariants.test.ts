@@ -98,6 +98,26 @@ describe('transport display-name invariants (content-bible.md §6)', () => {
         `the display field must not change ${raw}`,
       ).toEqual(resolveGameCommand(raw, state, plain));
     }
+    for (const raw of ['give mateo clive', 'give clive to mateo']) {
+      expect(resolveGameCommand(raw, state, authored), raw).toEqual({
+        kind: 'give',
+        actorId: MATEO_ID,
+        itemId: CLIVE_ID,
+      });
+    }
+    for (const raw of ['show mateo clive', 'show clive to mateo']) {
+      expect(resolveGameCommand(raw, state, authored), raw).toEqual({
+        kind: 'show',
+        actorId: MATEO_ID,
+        itemId: CLIVE_ID,
+      });
+    }
+    for (const raw of ['give mateo phantom', 'show mateo phantom']) {
+      expect(resolveGameCommand(raw, state, authored), raw).toEqual({
+        kind: 'unseen-actor',
+        actorId: MATEO_ID,
+      });
+    }
     expect(resolveGameCommand('n', state, authored)).toEqual({
       kind: 'go',
       direction: 'north',
