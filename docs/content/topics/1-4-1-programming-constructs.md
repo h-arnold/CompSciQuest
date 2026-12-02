@@ -107,8 +107,8 @@ reconvergence.
    board is the mill's shared figure; every loom can read it). The cousin's
    floor arrows point both ways ("THIS WAY TO EVERYTHING"). East exit to the
    Finished Rail — **gated**: four section lights over the caption RUNS WHEN
-   PROVEN; clues: the lights + the Loomwright's "the door counts
-   demonstrations, not intentions". Condition: the four construct fix flags —
+   PROVEN; clues: the lights + the caption RUNS WHEN PROVEN.
+   Condition: the four construct fix flags —
    `threading-ordered`, `colours-lifted`, `weft-counted`, and the selvedge
    light needing both of its room's actions (`condition-plate-set` **and**
    `rogue-thread-filed`); the exit's condition is the all-of over the five

@@ -6,7 +6,7 @@ import { resolveGameCommand } from '../../src/application/commandResolution';
 import type { Command } from '../../src/core/commands/Command';
 import type { GameState } from '../../src/core/GameState';
 import { activeTopicsFor } from '../../src/core/npcs/TopicMenu';
-import { node, topic } from '../fixtures/npcs';
+import { node, npcDto, topic } from '../fixtures/npcs';
 import {
   conversationOf,
   DEFAULT_TOPIC_ID,
@@ -26,6 +26,9 @@ const STANDING_FIRST = 'topic-standing-first';
 const STANDING_SECOND = 'topic-standing-second';
 const NODE_FIRST = 'topic-node-first';
 const NODE_SECOND = 'topic-node-second';
+const SECOND_NODE_ID = 'node-two';
+const GATED_NODE_TOPIC = 'topic-node-gated';
+const GATE_FLAG = 'node-gate-open';
 
 function namedTopic(id: string, response: string) {
   return topic({
@@ -98,11 +101,132 @@ describe('conversation menu selection (npcs.md §5, application-and-ui.md §5)',
       STANDING_FIRST,
       STANDING_SECOND,
     ]);
+    // With no node open, node membership is priority, never exclusivity.
+    // Every node topic stays a standing topic with the same id, so all five
+    // authored topics are listed in authored order (npcs.md §5 lines 469-476).
     expect(
       activeTopicsFor(bundle, sessionState(), FIRST_ACTOR_ID).map(
         (entry) => entry.id,
       ),
-    ).toEqual([DEFAULT_TOPIC_ID, STANDING_FIRST, STANDING_SECOND]);
+    ).toEqual([
+      DEFAULT_TOPIC_ID,
+      STANDING_FIRST,
+      STANDING_SECOND,
+      NODE_FIRST,
+      NODE_SECOND,
+    ]);
+  });
+
+  it('P-04: a closed node topic is enumerated in the standing layer under its own isActive', () => {
+    const gated = topic({
+      id: GATED_NODE_TOPIC,
+      match: { kind: 'askTell', objectIds: [] },
+      responses: ['The gated reply.'],
+      strategy: { kind: 'sequence' },
+      isActive: { kind: 'flag-set', flag: GATE_FLAG },
+    });
+    const bundle = sessionBundle({
+      topics: [namedTopic(DEFAULT_TOPIC_ID, 'The default reply.'), gated],
+      nodes: [node({ id: NODE_ID, topics: [gated] })],
+    });
+
+    // The topic's own isActive passes, so the closed node leaves it in the
+    // standing pool at its authored position (npcs.md §5 lines 469-476).
+    const enabled = sessionState({ flags: { [GATE_FLAG]: true } });
+    expect(
+      activeTopicsFor(bundle, enabled, FIRST_ACTOR_ID).map((entry) => entry.id),
+    ).toEqual([DEFAULT_TOPIC_ID, GATED_NODE_TOPIC]);
+
+    // The same standing topic still obeys its own isActive when the flag is
+    // absent; node membership alone neither reveals nor hides it.
+    const disabled = sessionState();
+    expect(
+      activeTopicsFor(bundle, disabled, FIRST_ACTOR_ID).map(
+        (entry) => entry.id,
+      ),
+    ).toEqual([DEFAULT_TOPIC_ID]);
+  });
+
+  it('P-05: an open node copy wins deduplication and each topic id is listed once at its declared position', () => {
+    const nodeFirst = namedTopic(NODE_FIRST, 'The node first reply.');
+    const nodeSecond = namedTopic(NODE_SECOND, 'The node second reply.');
+    const bundle = sessionBundle({
+      topics: [
+        namedTopic(DEFAULT_TOPIC_ID, 'The default reply.'),
+        namedTopic(STANDING_FIRST, 'The standing first reply.'),
+        namedTopic(STANDING_SECOND, 'The standing second reply.'),
+        nodeFirst,
+        nodeSecond,
+      ],
+      nodes: [
+        node({ id: NODE_ID, topics: [nodeFirst] }),
+        node({ id: SECOND_NODE_ID, topics: [nodeSecond] }),
+      ],
+    });
+    const state = sessionState({ activeNodeId: NODE_ID });
+
+    const ids = activeTopicsFor(bundle, state, FIRST_ACTOR_ID).map(
+      (entry) => entry.id,
+    );
+
+    // NODE_FIRST is carried by the open node and also sits in the standing
+    // pool; the node copy wins and NODE_SECOND, carried only by a closed node,
+    // returns to its authored standing position (npcs.md §5 lines 469-476).
+    expect(ids).toEqual([
+      NODE_FIRST,
+      DEFAULT_TOPIC_ID,
+      STANDING_FIRST,
+      STANDING_SECOND,
+      NODE_SECOND,
+    ]);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.filter((id) => id === NODE_FIRST)).toEqual([NODE_FIRST]);
+    expect(ids.indexOf(NODE_FIRST)).toBe(0);
+  });
+
+  it('P-06: a spent once node topic is excluded from the standing layer after its node closes', () => {
+    const nodeFirst = topic({
+      id: NODE_FIRST,
+      match: { kind: 'askTell', objectIds: [] },
+      responses: ['The node first reply.'],
+      strategy: { kind: 'once' },
+    });
+    const nodeSecond = topic({
+      id: NODE_SECOND,
+      match: { kind: 'askTell', objectIds: [] },
+      responses: ['The node second reply.'],
+      strategy: { kind: 'once' },
+    });
+    const bundle = sessionBundle({
+      topics: [
+        namedTopic(DEFAULT_TOPIC_ID, 'The default reply.'),
+        namedTopic(STANDING_FIRST, 'The standing first reply.'),
+        namedTopic(STANDING_SECOND, 'The standing second reply.'),
+        nodeFirst,
+        nodeSecond,
+      ],
+      nodes: [node({ id: NODE_ID, topics: [nodeFirst, nodeSecond] })],
+    });
+    // The spent use is recorded against the shared topic id on this actor.
+    const state = sessionState({
+      dtoOverrides: {
+        npcs: {
+          [FIRST_ACTOR_ID]: npcDto({ topicUses: { [NODE_FIRST]: 1 } }),
+        },
+      },
+    });
+
+    const ids = activeTopicsFor(bundle, state, FIRST_ACTOR_ID).map(
+      (entry) => entry.id,
+    );
+
+    expect(ids).not.toContain(NODE_FIRST);
+    expect(ids).toEqual([
+      DEFAULT_TOPIC_ID,
+      STANDING_FIRST,
+      STANDING_SECOND,
+      NODE_SECOND,
+    ]);
   });
 
   it('P-02: a bare integer emits select-topic with a one based index from the session', () => {
@@ -150,7 +274,7 @@ describe('conversation menu selection (npcs.md §5, application-and-ui.md §5)',
 
     const events = game.submit('9');
 
-    expect(messagesOf(events)).toEqual(['Choose a number from 1 to 3.']);
+    expect(messagesOf(events)).toEqual(['Choose a number from 1 to 5.']);
     expect(JSON.stringify(state.npcs)).toBe(before);
     expect(conversationOf(state)?.actorId).toBe(FIRST_ACTOR_ID);
   });

@@ -121,7 +121,7 @@ actors:
       topics: >-
         topic-loomwright-welcome, topic-loomwright-pseudocode, topic-loomwright-shapes,
         topic-loomwright-demonstration, topic-loomwright-cousin, topic-loomwright-audit,
-        topic-loomwright-default.
+        topic-loomwright-default, topic-loomwright-bureau-quiz-complete.
 
   - id: npc-the-warp-dresser
     aliases: [warp dresser, dresser, the Warp Dresser]
@@ -159,7 +159,8 @@ actors:
       topics: >-
         topic-warp-dresser-order, topic-warp-dresser-order-known, topic-warp-dresser-demonstration,
         topic-warp-dresser-mended, topic-warp-dresser-give, topic-warp-dresser-stray,
-        topic-warp-dresser-default.
+        topic-warp-dresser-default, topic-warp-dresser-threading-quiz-complete,
+        topic-warp-dresser-card-given-complete, topic-warp-dresser-dress-complete.
 
   - id: npc-the-shed-opener
     aliases: [shed opener, opener, the Shed Opener]
@@ -196,7 +197,8 @@ actors:
       topics: >-
         topic-shed-opener-selection, topic-shed-opener-selection-known, topic-shed-opener-demonstration,
         topic-shed-opener-mended, topic-shed-opener-urgent, topic-shed-opener-give,
-        topic-shed-opener-stray, topic-shed-opener-default.
+        topic-shed-opener-stray, topic-shed-opener-default, topic-shed-opener-colour-quiz-complete,
+        topic-shed-opener-card-given-complete, topic-shed-opener-shed-complete.
 
   - id: npc-the-weft-tally
     aliases: [weft tally, tally, the Weft Tally]
@@ -235,7 +237,9 @@ actors:
         topic-weft-tally-mended, topic-weft-tally-pad, topic-weft-tally-dierdre,
         topic-weft-tally-dierdre-waiting, topic-weft-tally-tuesdays,
         topic-weft-tally-prediction, topic-weft-tally-give, topic-weft-tally-stray,
-        topic-weft-tally-default.
+        topic-weft-tally-default, topic-weft-tally-count-quiz-complete,
+        topic-weft-tally-card-given-complete, topic-weft-tally-ratchet-complete,
+        topic-weft-tally-pad-complete, topic-weft-tally-prediction-complete.
 
   - id: npc-the-selvedge-warden
     aliases: [selvedge warden, warden, the Selvedge Warden]
@@ -272,7 +276,9 @@ actors:
       topics: >-
         topic-selvedge-warden-until, topic-selvedge-warden-until-known, topic-selvedge-warden-demonstration,
         topic-selvedge-warden-mended, topic-selvedge-warden-signal, topic-selvedge-warden-whist,
-        topic-selvedge-warden-give, topic-selvedge-warden-stray, topic-selvedge-warden-default.
+        topic-selvedge-warden-give, topic-selvedge-warden-stray, topic-selvedge-warden-default,
+        topic-selvedge-warden-selvedge-quiz-complete, topic-selvedge-warden-card-given-complete,
+        topic-selvedge-warden-plate-complete, topic-selvedge-warden-rogue-complete.
 
   - id: npc-the-bobbin-lad
     aliases: [bobbin lad, lad]
@@ -307,7 +313,8 @@ actors:
           "A fast wrong answer or a slow right one."
       topics: >-
         topic-bobbin-lad-trade, topic-bobbin-lad-average, topic-bobbin-lad-bell,
-        topic-bobbin-lad-prediction, topic-bobbin-lad-paned, topic-bobbin-lad-default.
+        topic-bobbin-lad-prediction, topic-bobbin-lad-paned, topic-bobbin-lad-default,
+        topic-bobbin-lad-bell-complete.
 
   - id: npc-the-slop-cousin
     aliases: [slop cousin, cousin, the slop cousin]
@@ -435,7 +442,7 @@ conversationTopics:
   # --- Pattern Bureau: the Loomwright ----------------------------------------
   - id: topic-loomwright-welcome
     actorId: npc-the-loomwright
-    match: { kind: special, keywords: [hello, morning, good morning, bore da, hi] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-pattern-bureau }
     responses:
       - >-
@@ -506,7 +513,7 @@ conversationTopics:
 
   - id: topic-loomwright-shapes
     actorId: npc-the-loomwright
-    match: { kind: special, keywords: [shapes, symbols, doorway, hoppers, hatch, flowchart] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-pattern-bureau }
     responses:
       - >-
@@ -520,7 +527,7 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: >-
-      (You could ask for the demonstration.)
+      (You could ask about the five shapes.)
     authoring:
       dialoguePlan:
         playerQuestion: ask about the five shapes
@@ -534,13 +541,13 @@ conversationTopics:
         scopeCheck: >-
           Active in the Pattern Bureau only.
         promptPromise: >-
-          (You could ask for the demonstration.)
+          (You could ask about the five shapes.)
         repeatBehaviour: >-
           Once. The shapes stay stencilled; the teaching does not repeat.
 
   - id: topic-loomwright-demonstration
     actorId: npc-the-loomwright
-    match: { kind: special, keywords: [demonstration, demo, audition] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -587,7 +594,7 @@ conversationTopics:
 
   - id: topic-loomwright-cousin
     actorId: npc-the-loomwright
-    match: { kind: special, keywords: [cousin, red ink, improvements, miscellaneous] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-pattern-bureau }
     responses:
       - >-
@@ -622,7 +629,7 @@ conversationTopics:
 
   - id: topic-loomwright-audit
     actorId: npc-the-loomwright
-    match: { kind: special, keywords: [audit, despatch, despatched, dispatch] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -685,17 +692,20 @@ conversationTopics:
             - { kind: in-room, roomId: room-finished-rail }
     responses:
       - >-
-        The ledger is squared. Your question is not registered yet. Ask me
-        about a pattern. The shapes and the pseudo-code come first. Then the
-        demonstration.
+        The ledger is squared. Your question is not registered yet. The book
+        holds two copies of a pattern, the pseudo-code and the five working
+        shapes stencilled in the wood. Neither copy leaves this desk as a
+        record until the demonstration is entered. The shapes come first,
+        then the pseudo-code, then the demonstration.
       - >-
         The book accepts what the book accepts. Ask about the patterns, or
         the cousin's file. The carthen over there, a checked woollen blanket
         folded at the rail for the long winter nights, is not on the record
         and never will be.
       - >-
-        Mill matters are recorded matters. Ask me about a pattern, the
-        shapes, or the licence paperwork, and you will have one clean answer.
+        Mill matters are recorded matters. The pattern, the shapes and the
+        licence paperwork are all on the record. Name one and you will have
+        one clean answer.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -756,7 +766,7 @@ conversationTopics:
 
   - id: topic-warp-dresser-order-known
     actorId: npc-the-warp-dresser
-    match: { kind: special, keywords: [next, order, sequence] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -776,9 +786,8 @@ conversationTopics:
       (You could ask what to do next.)
     authoring:
       note: >-
-        Keyword-addressed T2 AltTopic: after the teaching beat, while the
-        room fix is undone, the beat is reachable as a `special` on [next,
-        order, sequence] rather than by free text. It is no longer `askTell`
+        T2 AltTopic: after the teaching beat, while the room fix is undone,
+        the beat is selected from the numbered menu. It is no longer `askTell`
         because the `special` demonstration must not be shadowed once
         `isIdMatchingPhrase` is removed (npcs.md §3); the V4 trace does not
         ask this beat. Complement of `topic-warp-dresser-order`'s gate.
@@ -801,7 +810,7 @@ conversationTopics:
 
   - id: topic-warp-dresser-demonstration
     actorId: npc-the-warp-dresser
-    match: { kind: special, keywords: [demonstration, demo, prove it, challenge] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -969,9 +978,9 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-threading-order }
     responses:
       - >-
-        Sorry. I was checking the order again. Ask me about the dressing
-        order, sequence, the pattern's first rule, or ask for the
-        demonstration. The loom and I will both be glad of either.
+        Sorry. I was checking the order again. The dressing order is
+        sequence, the pattern's first rule, and the demonstration follows.
+        The loom and I will both be glad of either.
       - >-
         The Shed Opener says I bow to the loom too much. The loom says
         nothing, which is its own kind of guidance. Ask about the step
@@ -1038,7 +1047,7 @@ conversationTopics:
 
   - id: topic-shed-opener-selection-known
     actorId: npc-the-shed-opener
-    match: { kind: special, keywords: [next, shed, selection] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -1057,10 +1066,9 @@ conversationTopics:
       (You could ask what to lift next.)
     authoring:
       note: >-
-        Keyword-addressed T2 AltTopic: after the teaching beat, while the
-        selection fix is undone, the beat is reachable as a `special` on
-        [next, shed, selection] rather than by free text. The text points at
-        the room's work without giving any answer away.
+        T2 AltTopic: after the teaching beat, while the selection fix is
+        undone, the beat is selected from the numbered menu. The text points
+        at the room's work without giving any answer away.
       dialoguePlan:
         playerQuestion: ask what to lift next
         intent: >-
@@ -1079,7 +1087,7 @@ conversationTopics:
 
   - id: topic-shed-opener-demonstration
     actorId: npc-the-shed-opener
-    match: { kind: special, keywords: [demonstration, demo, prove it, challenge] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -1159,7 +1167,7 @@ conversationTopics:
 
   - id: topic-shed-opener-urgent
     actorId: npc-the-shed-opener
-    match: { kind: special, keywords: [urgent, routine, pile, avalanche, tray] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-colour-court }
     responses:
       - >-
@@ -1171,7 +1179,7 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: >-
-      (You could ask about the missing else.)
+      (You could ask about the urgent pile.)
     authoring:
       dialoguePlan:
         playerQuestion: ask about the urgent pile
@@ -1184,7 +1192,7 @@ conversationTopics:
         scopeCheck: >-
           Active in the Colour Court only.
         promptPromise: >-
-          (You could ask about the missing else.)
+          (You could ask about the urgent pile.)
         repeatBehaviour: >-
           Once. The pile is spoken of; the avalanche belongs to the hazard
           card.
@@ -1381,7 +1389,7 @@ conversationTopics:
         evidence and never by declaration order or an ID word. The response
         gives no answer away. `weft-ratchet-heard` is a content key, not a
         registry id (D2 does not apply). British English (D4); no quiz, score
-        or retry change (P5); the card stays draft at V1.
+        or retry change (P5).
       dialoguePlan:
         playerQuestion: ask about the counting ratchet
         intent: >-
@@ -1406,7 +1414,7 @@ conversationTopics:
 
   - id: topic-weft-tally-demonstration
     actorId: npc-the-weft-tally
-    match: { kind: special, keywords: [demonstration, demo, prove it, challenge] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -1522,8 +1530,7 @@ conversationTopics:
         `weft-ratchet-heard` for `prediction` (T2 ladder). Teaching only: the
         counting stays the spec's own (L1259 as world behaviour), and no new
         spec claim is made. `item-dye-pad` is ratified 2026-11-25 (§9).
-        British English (D4); no quiz, score or retry change (P5); the card
-        stays draft at V1.
+        British English (D4); no quiz, score or retry change (P5).
       dialoguePlan:
         playerQuestion: ask her about the dried dye pad
         intent: >-
@@ -1542,7 +1549,7 @@ conversationTopics:
 
   - id: topic-weft-tally-tuesdays
     actorId: npc-the-weft-tally
-    match: { kind: special, keywords: [tuesday, tuesdays, duck, correspondence] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-weft-counter }
     responses:
       - >-
@@ -1608,8 +1615,7 @@ conversationTopics:
         and while `pass-count-predicted` is unset; the positive/negated pair
         separates it from `count-known` and `mended`. One-shot; no teaching
         here: the `-count` topic teaches; the plate in the room carries the
-        bound. British English (D4); no quiz, score or retry change (P5); the
-        card stays draft at V1.
+        bound. British English (D4); no quiz, score or retry change (P5).
       dialoguePlan:
         playerQuestion: book the pass count before the loom runs
         intent: >-
@@ -1840,8 +1846,8 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-weft-counter }
     responses:
       - >-
-        Ask me about the passes, the count, or the ratchet. Precise, prompt,
-        exact. That is how I keep the books, and how I answer.
+        The passes, the count, or the ratchet. Precise, prompt, exact. That
+        is how I keep the books, and how I answer.
       - >-
         You are question six since the bell. Ask about the counting ratchet
         or the demonstration, and I shall count the answer out for you
@@ -1892,7 +1898,7 @@ conversationTopics:
       - { kind: learn-topic, actorId: npc-the-selvedge-warden, topicId: programming-constructs }
       - { kind: enter-node, actorId: npc-the-selvedge-warden, nodeId: node-selvedge-signal }
     prompt: >-
-      (You could ask about the rogue thread.)
+      (You could ask about the cloth's end.)
     authoring:
       dialoguePlan:
         playerQuestion: ask about the cloth's end
@@ -1906,14 +1912,14 @@ conversationTopics:
           Active in the Endless Selvedge only, and only while the construct
           is not yet known.
         promptPromise: >-
-          (You could ask about the rogue thread.)
+          (You could ask about the cloth's end.)
         repeatBehaviour: >-
           Once, then the until-known beat takes over while either fix is
           undone.
 
   - id: topic-selvedge-warden-until-known
     actorId: npc-the-selvedge-warden
-    match: { kind: special, keywords: [next, mend, mending] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -1942,9 +1948,8 @@ conversationTopics:
       (You could ask what to mend next.)
     authoring:
       note: >-
-        Keyword-addressed T2 AltTopic: after the teaching beat and while
-        either selvedge fix is still undone, the beat is reachable as a
-        `special` on [next, mend, mending] rather than by free text.
+        T2 AltTopic: after the teaching beat and while either selvedge fix
+        is still undone, the beat is selected from the numbered menu.
         State-neutral text: truthful before and between the plate and
         rogue-thread fixes, and it gives no answer away.
       dialoguePlan:
@@ -1966,7 +1971,7 @@ conversationTopics:
 
   - id: topic-selvedge-warden-demonstration
     actorId: npc-the-selvedge-warden
-    match: { kind: special, keywords: [demonstration, demo, prove it, challenge] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -2027,7 +2032,7 @@ conversationTopics:
     effects:
       - { kind: set-actor-state, actorId: npc-the-selvedge-warden, stateId: actorstate-selvedge-warden-dismissed }
     prompt: >-
-      (You could ask about the whist table.)
+      (You could ask how the edge ended.)
     authoring:
       dialoguePlan:
         playerQuestion: ask about the whist table
@@ -2041,13 +2046,13 @@ conversationTopics:
           Active in the Endless Selvedge only, and only once both selvedge
           fixes are done.
         promptPromise: >-
-          (You could ask about the whist table.)
+          (You could ask how the edge ended.)
         repeatBehaviour: >-
           Once. The room stays mended; the pour does not repeat.
 
   - id: topic-selvedge-warden-signal
     actorId: npc-the-selvedge-warden
-    match: { kind: special, keywords: [rogue thread, rogue, signal, counterfoil] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-endless-selvedge }
     responses:
       - >-
@@ -2086,7 +2091,7 @@ conversationTopics:
 
   - id: topic-selvedge-warden-whist
     actorId: npc-the-selvedge-warden
-    match: { kind: special, keywords: [whist, cards, hand, table] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-endless-selvedge }
     responses:
       - >-
@@ -2255,7 +2260,7 @@ conversationTopics:
         literal, so the two free-text beats are provably exclusive by
         evidence, not by declaration order (T5). This pair is separate from
         the Weft Tally's `weft-ratchet-heard` ladder. British English (D4);
-        no quiz, score or retry change (P5); the card stays draft at V1.
+        no quiz, score or retry change (P5).
       dialoguePlan:
         playerQuestion: ask about the trade
         intent: >-
@@ -2313,7 +2318,7 @@ conversationTopics:
 
   - id: topic-bobbin-lad-bell
     actorId: npc-the-bobbin-lad
-    match: { kind: special, keywords: [bell, wire, intake, focus, llan, data] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -2349,7 +2354,7 @@ conversationTopics:
 
   - id: topic-bobbin-lad-prediction
     actorId: npc-the-bobbin-lad
-    match: { kind: special, keywords: [predict, prediction, post, posting] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -2389,7 +2394,7 @@ conversationTopics:
 
   - id: topic-bobbin-lad-paned
     actorId: npc-the-bobbin-lad
-    match: { kind: special, keywords: [paned, tea, cuppa, break] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-bobbin-window }
     responses:
       - >-
@@ -2455,7 +2460,7 @@ conversationTopics:
   # --- The Slop Cousin --------------------------------------------------------
   - id: topic-slop-cousin-bureau
     actorId: npc-the-slop-cousin
-    match: { kind: special, keywords: [paperwork, bureau, licence, stamp, stamps] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-pattern-bureau }
     responses:
       - >-
@@ -2487,7 +2492,7 @@ conversationTopics:
 
   - id: topic-slop-cousin-bobbin-window
     actorId: npc-the-slop-cousin
-    match: { kind: special, keywords: [bell, focus, llan, data, village] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-bobbin-window }
     responses:
       - >-
@@ -2520,7 +2525,7 @@ conversationTopics:
 
   - id: topic-slop-cousin-warp-walk
     actorId: npc-the-slop-cousin
-    match: { kind: special, keywords: [arrows, floor, signs, directions] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-warp-walk }
     responses:
       - >-
@@ -2552,7 +2557,7 @@ conversationTopics:
 
   - id: topic-slop-cousin-threading-order
     actorId: npc-the-slop-cousin
-    match: { kind: special, keywords: [order, hangers, shuffle, dressing] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-threading-order }
     responses:
       - >-
@@ -2583,7 +2588,7 @@ conversationTopics:
 
   - id: topic-slop-cousin-colour-court
     actorId: npc-the-slop-cousin
-    match: { kind: special, keywords: [urgent, sells, labels, trays] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-colour-court }
     responses:
       - >-
@@ -2613,7 +2618,7 @@ conversationTopics:
 
   - id: topic-slop-cousin-weft-counter
     actorId: npc-the-slop-cousin
-    match: { kind: special, keywords: [tooth, ratchet, teeth, counting] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-weft-counter }
     responses:
       - >-
@@ -2644,7 +2649,7 @@ conversationTopics:
 
   - id: topic-slop-cousin-selvedge
     actorId: npc-the-slop-cousin
-    match: { kind: special, keywords: [plate, until, while, edge] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-endless-selvedge }
     responses:
       - >-
@@ -2681,8 +2686,8 @@ conversationTopics:
       - >-
         Great question! Whatever it was. Yes! Absolutely! The looms agree and
         the weather agrees and I have improved four rooms this morning
-        alone. Ask me about the improvements. You are the finest mind this
-        mill has ever slopped at, and I mean that.
+        alone. Four rooms, all improved, and I can show you every one. You
+        are the finest mind this mill has ever slopped at, and I mean that.
       - >-
         Great question! The answer involves more of my work, which is
         everywhere, mostly wet ink and wonder. The tide of it! Ask about any
@@ -2724,7 +2729,7 @@ conversationTopics:
   # --- AI cameo (cross-card binding; flavour only) ----------------------------
   - id: topic-ai-licence
     actorId: npc-the-ai
-    match: { kind: special, keywords: [licence, paperwork, margin notes, filed] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-pattern-bureau }
     responses:
       - >-
@@ -2757,6 +2762,487 @@ conversationTopics:
           (You could ask about the licence.)
         repeatBehaviour: >-
           Once. The cameo does not repeat.
+
+  # --- Task confirmations (success feedback on record. Bible §9) -------------
+  - id: topic-loomwright-bureau-quiz-complete
+    actorId: npc-the-loomwright
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-pattern-bureau }
+        - { kind: quiz-passed, quizId: quiz-pattern-bureau }
+    responses:
+      - >-
+        The Loomwright brings the stamp down once and squares the book.
+        "Stamps don't lie. People do. Your demonstration is on record, and
+        the east door has its evidence."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did my Bureau demonstration pass?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did my Bureau demonstration pass?
+        intent: >-
+          Confirm in character that the Bureau demonstration is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The Bureau demonstration is on record, and the east door accepts the stamp as evidence.
+        scopeCheck: >-
+          Active only in room-pattern-bureau for the Loomwright once quiz-pattern-bureau is passed, regardless of any other completion topic. Inactive in every other room and before the demonstration is passed.
+        promptPromise: (Did my Bureau demonstration pass?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-warp-dresser-threading-quiz-complete
+    actorId: npc-the-warp-dresser
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-threading-order }
+        - { kind: quiz-passed, quizId: quiz-threading-order }
+    responses:
+      - >-
+        She smooths a hanger and whispers to the loom first. "Sorry. Sorry.
+        Your demonstration is passed. The sequence card is granted, and the
+        order is on record."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did my sequence demonstration pass?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did my sequence demonstration pass?
+        intent: >-
+          Confirm in character that the sequence demonstration is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The sequence demonstration is passed and the sequence card is granted.
+        scopeCheck: >-
+          Active only in room-threading-order for the Warp Dresser once quiz-threading-order is passed, regardless of any other completion topic. Inactive in every other room and before the demonstration is passed.
+        promptPromise: (Did my sequence demonstration pass?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-shed-opener-colour-quiz-complete
+    actorId: npc-the-shed-opener
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-colour-court }
+        - { kind: quiz-passed, quizId: quiz-colour-court }
+    responses:
+      - >-
+        She raps the plate once. "Your selection check is passed. One arm
+        runs. Never both. The trays route by condition on the record."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did my selection demonstration pass?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did my selection demonstration pass?
+        intent: >-
+          Confirm in character that the selection demonstration is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The selection check is passed, and the trays route by condition on the record.
+        scopeCheck: >-
+          Active only in room-colour-court for the Shed Opener once quiz-colour-court is passed, regardless of any other completion topic. Inactive in every other room and before the demonstration is passed.
+        promptPromise: (Did my selection demonstration pass?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-weft-tally-count-quiz-complete
+    actorId: npc-the-weft-tally
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-weft-counter }
+        - { kind: quiz-passed, quizId: quiz-weft-tally }
+    responses:
+      - >-
+        She ticks one figure in the ledger. "Exactly ten. Your counting
+        demonstration is passed, and the figure is entered."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did my counting demonstration pass?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did my counting demonstration pass?
+        intent: >-
+          Confirm in character that the counting demonstration is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The counting demonstration is passed, and the figure is entered in the ledger.
+        scopeCheck: >-
+          Active only in room-weft-counter for the Weft Tally once quiz-weft-tally is passed, regardless of any other completion topic. Inactive in every other room and before the demonstration is passed.
+        promptPromise: (Did my counting demonstration pass?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-selvedge-warden-selvedge-quiz-complete
+    actorId: npc-the-selvedge-warden
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-endless-selvedge }
+        - { kind: quiz-passed, quizId: quiz-selvedge }
+    responses:
+      - >-
+        She signs the edge with one stroke. "Your demonstration is passed.
+        One end at a time. The edge is on record."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did my selvedge demonstration pass?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did my selvedge demonstration pass?
+        intent: >-
+          Confirm in character that the selvedge demonstration is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The selvedge demonstration is passed, and the edge is on record.
+        scopeCheck: >-
+          Active only in room-endless-selvedge for the Selvedge Warden once quiz-selvedge is passed, regardless of any other completion topic. Inactive in every other room and before the demonstration is passed.
+        promptPromise: (Did my selvedge demonstration pass?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-warp-dresser-card-given-complete
+    actorId: npc-the-warp-dresser
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-threading-order }
+        - { kind: flag-set, flag: card-sequence-given }
+    responses:
+      - >-
+        She files the card and pats the box. "Sorry. Sorry. Your sequence
+        card is in the Order's box. The loom can consult it now."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I file your sequence card?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I file your sequence card?
+        intent: >-
+          Confirm in character that the sequence card is filed in the Order's box, independently of any other completion.
+        takeaway: >-
+          The sequence card is filed, and the loom can consult it.
+        scopeCheck: >-
+          Active only in room-threading-order for the Warp Dresser once card-sequence-given is set, regardless of any other completion topic. Inactive in every other room and before the card is filed.
+        promptPromise: (Did I file your sequence card?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-shed-opener-card-given-complete
+    actorId: npc-the-shed-opener
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-colour-court }
+        - { kind: flag-set, flag: card-selection-given }
+    responses:
+      - >-
+        She taps the Court's box shut. "Your selection card is filed under
+        if. One arm runs. Never both. The case rail can see it now."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I file your selection card?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I file your selection card?
+        intent: >-
+          Confirm in character that the selection card is filed in the Court's box, independently of any other completion.
+        takeaway: >-
+          The selection card is filed under if, and the case rail can see it.
+        scopeCheck: >-
+          Active only in room-colour-court for the Shed Opener once card-selection-given is set, regardless of any other completion topic. Inactive in every other room and before the card is filed.
+        promptPromise: (Did I file your selection card?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-weft-tally-card-given-complete
+    actorId: npc-the-weft-tally
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-weft-counter }
+        - { kind: flag-set, flag: card-count-given }
+    responses:
+      - >-
+        She files the card and counts one line. "Your count card is filed
+        under the passes, beside the ratchet. Exactly ten."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I file your count card?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I file your count card?
+        intent: >-
+          Confirm in character that the count card is filed beside the ratchet, independently of any other completion.
+        takeaway: >-
+          The count card is filed under the passes, beside the ratchet.
+        scopeCheck: >-
+          Active only in room-weft-counter for the Weft Tally once card-count-given is set, regardless of any other completion topic. Inactive in every other room and before the card is filed.
+        promptPromise: (Did I file your count card?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-selvedge-warden-card-given-complete
+    actorId: npc-the-selvedge-warden
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-endless-selvedge }
+        - { kind: flag-set, flag: card-condition-given }
+    responses:
+      - >-
+        She lays the card beside the plate. "Your condition card is filed
+        under until. One end at a time. The edge can read its ending."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I file your condition card?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I file your condition card?
+        intent: >-
+          Confirm in character that the condition card is filed with the plate, independently of any other completion.
+        takeaway: >-
+          The condition card is filed under until, and the edge can read its ending.
+        scopeCheck: >-
+          Active only in room-endless-selvedge for the Selvedge Warden once card-condition-given is set, regardless of any other completion topic. Inactive in every other room and before the card is filed.
+        promptPromise: (Did I file your condition card?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-warp-dresser-dress-complete
+    actorId: npc-the-warp-dresser
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-threading-order }
+        - { kind: flag-set, flag: threading-ordered }
+    responses:
+      - >-
+        She runs a hand along the hangers. "The warp is dressed in the
+        pattern's order, every step after the one before. The loom can
+        believe the cloth again."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the warp dressed in order?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is the warp dressed in order?
+        intent: >-
+          Confirm in character that the warp is dressed in the pattern's order, independently of any other completion.
+        takeaway: >-
+          The warp is dressed in the pattern's order, and the loom can believe the cloth again.
+        scopeCheck: >-
+          Active only in room-threading-order for the Warp Dresser once threading-ordered is set, regardless of any other completion topic. Inactive in every other room and before the warp is dressed.
+        promptPromise: (Is the warp dressed in order?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-bobbin-lad-bell-complete
+    actorId: npc-the-bobbin-lad
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-bobbin-window }
+        - { kind: flag-set, flag: bell-mended }
+    responses:
+      - >-
+        He rings the intake bell once. "The bell is mended. Trade in, tea
+        out. The window counts what comes in again."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the intake bell mended?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is the intake bell mended?
+        intent: >-
+          Confirm in character that the intake bell is mended, independently of any other completion.
+        takeaway: >-
+          The bell is mended, and the window counts what comes in again.
+        scopeCheck: >-
+          Active only in room-bobbin-window for the Bobbin Lad once bell-mended is set, regardless of any other completion topic. Inactive in every other room and before the wire is mended.
+        promptPromise: (Is the intake bell mended?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-weft-tally-ratchet-complete
+    actorId: npc-the-weft-tally
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-weft-counter }
+        - { kind: flag-set, flag: weft-counted }
+    responses:
+      - >-
+        She seats the ratchet and counts one pass. "One tooth for every
+        pass. Exactly ten. The ratchet keeps a true count again."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the counting ratchet seated?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is the counting ratchet seated?
+        intent: >-
+          Confirm in character that the counting ratchet is seated and takes one tooth for every pass, independently of any other completion.
+        takeaway: >-
+          The ratchet takes one tooth for every pass and keeps a true count again.
+        scopeCheck: >-
+          Active only in room-weft-counter for the Weft Tally once weft-counted is set, regardless of any other completion topic. Inactive in every other room and before the ratchet is seated.
+        promptPromise: (Is the counting ratchet seated?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-shed-opener-shed-complete
+    actorId: npc-the-shed-opener
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-colour-court }
+        - { kind: flag-set, flag: colours-lifted }
+    responses:
+      - >-
+        She checks the trays and snaps the plate back. "Urgent lifts, the
+        routine pile sits flat. The trays route by condition at last. One
+        arm runs. Never both."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Are the trays routing by condition?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Are the trays routing by condition?
+        intent: >-
+          Confirm in character that the shed plates route the trays by condition, independently of any other completion.
+        takeaway: >-
+          The trays route by condition, urgent lifts and routine sits flat.
+        scopeCheck: >-
+          Active only in room-colour-court for the Shed Opener once colours-lifted is set, regardless of any other completion topic. Inactive in every other room and before the plates are restored.
+        promptPromise: (Are the trays routing by condition?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-selvedge-warden-plate-complete
+    actorId: npc-the-selvedge-warden
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-endless-selvedge }
+        - { kind: flag-set, flag: condition-plate-set }
+    responses:
+      - >-
+        She sets the plate back and reads it. "The condition plate reads
+        the ending. One end at a time. The loop has its test again."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the condition plate seated?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is the condition plate seated?
+        intent: >-
+          Confirm in character that the condition plate reads the ending, independently of any other completion.
+        takeaway: >-
+          The condition plate reads the ending, and the loop has its test again.
+        scopeCheck: >-
+          Active only in room-endless-selvedge for the Selvedge Warden once condition-plate-set is set, regardless of any other completion topic. Inactive in every other room and before the plate is seated.
+        promptPromise: (Is the condition plate seated?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-selvedge-warden-rogue-complete
+    actorId: npc-the-selvedge-warden
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-endless-selvedge }
+        - { kind: flag-set, flag: rogue-thread-filed }
+    responses:
+      - >-
+        She files the thread at the back of the weft. "The rogue value is
+        filed. Recognised, never counted. One end at a time."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the rogue thread filed?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is the rogue thread filed?
+        intent: >-
+          Confirm in character that the rogue value is filed as the loop's signal to stop, independently of any other completion.
+        takeaway: >-
+          The rogue value is filed, recognised and never counted.
+        scopeCheck: >-
+          Active only in room-endless-selvedge for the Selvedge Warden once rogue-thread-filed is set, regardless of any other completion topic. Inactive in every other room and before the thread is filed.
+        promptPromise: (Is the rogue thread filed?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-weft-tally-pad-complete
+    actorId: npc-the-weft-tally
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-weft-counter }
+        - { kind: flag-set, flag: pad-checked }
+    responses:
+      - >-
+        She sets the pad down after one press. "It crackled, and I stopped.
+        The pad is tested, and the books can trust the count again."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I test the dried dye pad?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I test the dried dye pad?
+        intent: >-
+          Confirm in character that the dried dye pad has been tested once, independently of any other completion.
+        takeaway: >-
+          The pad is tested, and the books can trust the count again.
+        scopeCheck: >-
+          Active only in room-weft-counter for the Weft Tally once pad-checked is set, regardless of any other completion topic. Inactive in every other room and before the pad is tested.
+        promptPromise: (Did I test the dried dye pad?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-weft-tally-prediction-complete
+    actorId: npc-the-weft-tally
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-weft-counter }
+        - { kind: flag-set, flag: pass-count-predicted }
+    responses:
+      - >-
+        She rules a line under your figure in the ledger. "Your figure is
+        booked before the run. The loom will hold you to it, pass for pass."
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is my figure booked?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is my figure booked?
+        intent: >-
+          Confirm in character that the pass count is booked before the loom runs, independently of any other completion.
+        takeaway: >-
+          The figure is booked before the run, and the loom holds the pupil to it pass for pass.
+        scopeCheck: >-
+          Active only in room-weft-counter for the Weft Tally once pass-count-predicted is set, regardless of any other completion topic. Inactive in every other room and before the figure is booked.
+        promptPromise: (Is my figure booked?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
 
 conversationNodes:
   - id: node-loomwright-demonstration

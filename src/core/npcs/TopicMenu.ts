@@ -1,9 +1,12 @@
 // Topic menu enumeration from the dialogue menu plan (design decision 2) and
-// npcs.md §4 step 2. While a node is open, its isActive passing topics are
-// listed in the node's declared order, then the actor's standing topics in
-// authored order. Deduplication is by topic id with the node position
-// winning, so a node topic never appears twice. The function is pure: it
-// reads state and content, applies no effects and emits no events.
+// npcs.md §5. Node membership is priority, never exclusivity. Every node topic
+// is also a standing topic with the same id, so while a node is open its
+// isActive passing topics are listed first in the node's declared order, then
+// all standing topics bound to the actor or unbound in authored order. A closed
+// node's topics remain standing topics under their own isActive and once gates.
+// Deduplication is by topic id with the node position winning, so a node topic
+// never appears twice. The function is pure: it reads state and content,
+// applies no effects and emits no events.
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { Command } from '../commands/Command';
 import type { GameState } from '../GameState';
@@ -65,17 +68,13 @@ export function activeTopicsFor(
   for (const topic of openTopics) {
     consider(topic);
   }
-  // Standing layer: topics bound to this actor or unbound, in authored
-  // order. A topic that any declared node carries is enumerated only through
-  // the node layer, so a closed node contributes nothing.
-  const nodeTopicIds = new Set(
-    bundle.nodes.all.flatMap((node) => node.topics.map((entry) => entry.id)),
-  );
+  // Standing layer: every topic bound to this actor or unbound, in authored
+  // order (npcs.md §5). Node membership is priority, never exclusivity, so a
+  // topic carried by a closed node is still considered here under its own
+  // isActive and once gates. The seen set keeps an open node's copy ahead of
+  // its standing counterpart.
   for (const topic of bundle.conversationTopics.all) {
-    if (
-      nodeTopicIds.has(topic.id) ||
-      (topic.actorId !== undefined && topic.actorId !== actorId)
-    ) {
+    if (topic.actorId !== undefined && topic.actorId !== actorId) {
       continue;
     }
     consider(topic);
