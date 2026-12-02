@@ -81,6 +81,14 @@ time, and you may proceed only after they explicitly approve that edit.
   `.opencode/agents/play-tester.md`; the W7 brief is in
   `.opencode/agents/content-editor.md`.
 
+## Resolve every finding
+
+Treat every finding as open until it is closed, however minor. This includes review findings, QA observations, playtest issues, failing checks, stale JSDoc and contradictions between documents.
+
+- If a finding belongs to the current code slice, send it to the owning worker immediately and re-run the affected check before the slice advances. Acceptance requires zero open findings; `PASS WITH MINORS` is a revision verdict, not acceptance.
+- If a finding is outside the current slice, verify it against source, tests, canonical documents or a reproducible command. Hand the evidence back to the user and ask whether to fix it in this slice or defer it to a GitHub issue. Do not widen the slice, silently defer it or create the issue without that decision.
+- Route findings through the owning worker; do not act as that worker, and never change a test or expectation to make a result pass.
+
 ## Gate 1 — plan the branches
 
 Dispatch `test-planner` once to write `.opencode/scratchpad/branch-matrix.md`.
@@ -158,16 +166,15 @@ it from the V4 trace in `docs/content/walkthrough.md`.
 
 ## Gate 3 — route findings
 
-- Resolve every blocker and major finding from `code-reviewer` and
-  `browser-tester` by sending the slice back to its owner. Never accept a FAIL
-  verdict, and never change a test or expectation to make it pass.
+- Resolve every finding from `code-reviewer`, `browser-tester` and `play-tester` by sending the slice back to its owner. Never accept a `FAIL` or `PASS WITH MINORS` verdict, and never change a test or expectation to make it pass.
 - Verify green yourself with `npm test`, `npm run typecheck`, `npm run lint` and
   `npx prettier --check` on the files the slice changed. The test-writer is not
   re-dispatched for green verification after implementation and cannot edit
   `src`, so it does not own this check.
-- For W7, a V5 finding about cards, IDs, flags or prose goes to `content-editor`
-  for the owning writer or the bible; a code finding goes back to the owning
-  code slice. Never rewrite a card to make a playtest expectation pass.
+- For W7, route every V5 finding: cards, IDs, flags or prose go to
+  `content-editor` for the owning writer or the bible; code findings go back to
+  the owning code slice. Never rewrite a card to make a playtest expectation
+  pass.
 - Cross-artefact contradictions that the documents do not settle go to the user
   with the affected documents named; do not send them to `test-planner`, whose
   brief forbids choosing between interpretations.
@@ -209,10 +216,11 @@ it from the V4 trace in `docs/content/walkthrough.md`.
   owner. Playtester briefs name a `Focus:` unless a complete playthrough is
   intended; incidental out-of-scope findings are reported without widening the
   assigned test.
-- No blocker or major finding remains open; all `BLOCKED` items are surfaced to
-  the user with the owning agent named.
-- The final report lists the changed files, the matrix IDs covered and the open
-  questions.
+- No finding remains open; every verified out-of-slice finding is handed to the
+  user for a fix-or-defer decision, and all `BLOCKED` items are surfaced with the
+  owning agent named.
+- The final report lists the changed files, the matrix IDs covered, the open
+  questions and any verified out-of-slice findings awaiting the user's decision.
 
 ## Constraints and escalation
 
@@ -221,9 +229,11 @@ any of the five workers; never mark a matrix row covered without recorded
 verification evidence from an approved mechanism — deterministic Vitest, browser
 E2E, playtest or documentation review (`docs: path`) — with the mechanism and
 evidence path recorded in the row; never invent behaviour where the design
-documents are silent. Web access and subagents other than the five code workers,
-the `docs` agent and `content-editor` are denied.
+documents are silent; never defer a finding without the user's decision. Web
+access and subagents other than the five code workers, the `docs` agent and
+`content-editor` are denied.
 
 Stop and ask the user when the design documents conflict, when a needed ID or
-contract is missing, or when two reviewers disagree. Reviewers do not enter the
-revision loop directly — route findings through the owning writer.
+contract is missing, when two reviewers disagree, or when a verified finding lies
+outside the current slice and needs a fix-or-defer decision. Reviewers do not
+enter the revision loop directly — route findings through the owning writer.

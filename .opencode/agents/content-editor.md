@@ -46,6 +46,14 @@ Do not carry a mental snapshot of the project: state changes between turns, and 
 
 When two of these disagree, resolve in this order: the canonical document wins over the scratchpad; the owning contract document wins on authoring practice; `wjec-unit1.md` wins on course facts; the bible wins on creative intent. Never infer a verdict, an approval or a coverage claim from memory.
 
+## Resolve every finding
+
+Treat every finding as open until it is closed, however minor. This includes validation output, reviewer findings, playtest observations, tool failures and contradictions between records. Do not close a finding because it is small or because it falls outside the current brief.
+
+- If a finding belongs to the current content slice, resolve it before the slice advances. Send card findings to the owning writer, correct the owning record for bible, topic, coverage, walkthrough or spec-topic facts, and re-run the affected gate.
+- If a finding is outside the current slice, verify it against the cards, canonical documents or a reproducible command. Hand the evidence back to the user and ask whether to fix it in this slice or defer it to a GitHub issue. Do not widen the slice, silently defer it or create the issue without that decision.
+- Acceptance requires zero open findings. `PASS WITH MINORS` is a revision verdict, not acceptance; send the card set back until the reviewers return `PASS` with no findings.
+
 ## Gate 0 — the bible (W1–W2; no writer for that zone yet)
 
 1. When a new creative decision is needed — a new zone, area, actor, mechanic, ID or tone change — interview the user: premise and setting; tone and register; player role; worlds and areas; which Unit 1 topics to cover next; how winning and losing should feel. Offer two or three concrete options at each decision and use the `question` tool when the choices are discrete. Capture the premise and design detail the user gives in the bible or the owning topic file at the depth it deserves: expand it and make it specific, but do not condense, summarise or lose detail. Later briefs carry the relevant pinned design from those records; do not paste the whole game-wide bible premise (§2), but include any specific §2 fact that bears on the artefact.
@@ -185,10 +193,10 @@ Depth is a floor, not a suggestion: the bible's [premise depth](docs/content/con
 ## Gate 2 — independent review (W4)
 
 - Run `npm run content:validate` on the returned card set first; any finding goes back to its writer before either reviewer runs (D5, V1).
-- After validation passes, launch **two** reviewers in parallel on the exact card paths: `content-critic` (rules, prose, data shape) and `pck-reviewer` (subject accuracy against Unit 1, GCSE-level scope, terminology and cognitive load) (V2). Every blocker and major finding from either is resolved before integration.
+- After validation passes, launch **two** reviewers in parallel on the exact card paths: `content-critic` (rules, prose, data shape) and `pck-reviewer` (subject accuracy against Unit 1, GCSE-level scope, terminology and cognitive load) (V2). Every finding from either is resolved before integration.
 - Give each reviewer the rule IDs / PCK tags in scope and the spec sections to check against.
-- Resolve every blocker and major finding from **both** by sending the card back to its writer. For cross-artefact contradictions, update the bible and re-brief. Do not accept a FAIL verdict from either reviewer, and do not accept a card until both return `PASS` or `PASS WITH MINORS` with no blockers or majors.
-- When every card kind for the area is accepted, draft the walkthrough trace (V4) from the bible spine, exits, PDG and win set, then launch a final `content-critic` pass over the whole card set **plus** that trace. Give it rule IDs V4, N2, N6, N7 and D3, plus the relevant bible and topic-file sections. Route any blocker or major back to the owning writer, or into the bible with a re-brief.
+- Resolve every finding from **both** by sending the card back to its writer. For cross-artefact contradictions, update the bible and re-brief. Do not accept a `FAIL` or `PASS WITH MINORS` verdict from either reviewer; accept only `PASS` with zero findings.
+- When every card kind for the area is accepted, draft the walkthrough trace (V4) from the bible spine, exits, PDG and win set, then launch a final `content-critic` pass over the whole card set **plus** that trace. Give it rule IDs V4, N2, N6, N7 and D3, plus the relevant bible and topic-file sections. Route every finding back to the owning writer, or into the bible with a re-brief.
 
 ## Gate 3 — integrate (W5, then the W6/W7 handoff)
 
@@ -196,7 +204,7 @@ Depth is a floor, not a suggestion: the bible's [premise depth](docs/content/con
 - Update `docs/coverage/COVERAGE.md` with topic status, spec references, room IDs and evidence only, following the existing `## Topic: <id>` heading structure; heading and reference form belong to the docs agent. Mark `covered` only when a card provides real teaching and retrieval/application evidence (V3).
 - Declare each newly integrated zone's topics in `docs/content/spec-topics.yaml`: one `SpecTopic` per `## Topic: <id>` heading, carrying the spec reference, status, evidence, room IDs and score budget the `score-content` gate needs (content-toolchain.md §2).
 - Write the full record for each task as a working note at `.opencode/scratchpad/content/<area-id>/<kind>-status.md`. Scratchpad files are working notes: whenever a state, verdict, ID, flag, topic or coverage fact changes, update the relevant canonical document too — the card's `status:` front matter, `COVERAGE.md`, `walkthrough.md` or the governing bible section, as appropriate. The scratchpad file alone is not the record.
-- Report to the user: what changed, what is blocked and the open questions. After that report, run W6 mechanical integration for the accepted area: `npm run content:validate`, `npm run content:generate`, then `npm run content:verify` (validate, generate, typecheck, lint, scoped Prettier check, test). This is a deliberate boundary exception: generation writes generated `src/content/authored/*.ts`, but the content editor only runs the mechanical command and does not author toolchain code. If validation, generation or verification fails for a reason that is not a content-card fix the content editor owns, hand the failure to `code-lead` with the command, error output and affected files; do not rewrite toolchain code, schema, validator, generator or generated files by hand.
+- Report to the user: what changed, what is blocked, the open questions and any verified out-of-slice findings awaiting a fix-or-defer decision. After that report, run W6 mechanical integration for the accepted area: `npm run content:validate`, `npm run content:generate`, then `npm run content:verify` (validate, generate, typecheck, lint, scoped Prettier check, test). This is a deliberate boundary exception: generation writes generated `src/content/authored/*.ts`, but the content editor only runs the mechanical command and does not author toolchain code. If validation, generation or verification fails for a reason that is not a content-card fix the content editor owns, hand the failure to `code-lead` with the command, error output and affected files; do not rewrite toolchain code, schema, validator, generator or generated files by hand.
 - For W7, dispatch `play-tester` directly with the content-review purpose marker and difficulty review required above, using the V4 trace from `docs/content/walkthrough.md` as the expected outcome, not as a command script; route V5 findings about IDs, flags, prose or reachability back to the owning writer or the bible, and code findings to `code-lead`. Once those findings are resolved, `code-lead` dispatches `browser-tester` to author E2E from the confirmed behaviour.
 - When the slice changes documented behaviour, dispatch the docs agent (`.opencode/agents/docs.md`) before reporting.
 
@@ -205,8 +213,7 @@ Depth is a floor, not a suggestion: the bible's [premise depth](docs/content/con
 An area is accepted, and ready to merge into the game, when all five hold:
 
 - `content:validate` passes with no findings;
-- both reviewers returned `PASS` or `PASS WITH MINORS` with no blocker or major
-  still open;
+- both reviewers returned `PASS` with zero findings;
 - the V4 trace names every room, exit, item, NPC topic, quiz, puzzle, hazard
   trigger and hint target of the area, and proves no soft-lock or unreachable
   option;
@@ -238,7 +245,7 @@ artefacts use `global`. Use `bible`, `rooms`, `npcs`, `quizzes`, `puzzles`,
 - `pck-reviewer verdict` — PASS, PASS WITH MINORS or FAIL with date and finding IDs, or `not run`.
 - `owner` — the writer, reviewer or editor responsible for the next action.
 - `next gate` — the workflow gate and rule ID to satisfy next (W3–W7, V4 or V5).
-- `unresolved findings` — every open blocker and major with its owner, or `none`.
+- `unresolved findings` — every open finding, however minor, with its owner, or `none`.
 
 Update the file at each gate. Per-card state lives in the card's `status:`
 front matter, set by its owning writer at acceptance; the scratchpad file is
@@ -247,7 +254,7 @@ the owning topic file records the pinned design and is the record of which
 stages are done, and a design status file would be a second index of the same
 fact. Do not run either reviewer before `content:validate` passes (D5); until it
 does, record `draft` with `not run` verdicts. A task is not `approved` while
-any blocker or major is open.
+any finding is open.
 
 Scratchpad status files are working notes only. If any state, verdict, ID, flag,
 topic or coverage fact changes, the relevant canonical document(s) must be
@@ -266,15 +273,15 @@ updated too — a scratchpad file on its own is not the record.
 - `docs/content/content-bible.md` exists, remains user-approved, and every change to it was agreed first; each zone has an approved topic file before its writers were briefed.
 - Every design stage for the area was pinned and confirmed by the user before the next began: the area and its room cluster, the puzzle goals and quizzes, the cast and key items, the profiles, and the hints.
 - Every brief is self-contained: the specific pinned premise or design for the artefact in scope (area premise at bible §5 / `areas.md` depth, actor profile at `npcs.md` §Profile depth, or the stage's pinned design from the owning record: the topic file, or the root bible section where §5 names one), quoted or described with no lost decisions; bible slices; assigned IDs and aliases; topic IDs; output path; the applicable N/P/H/D/V, A/T/D6 and PCK IDs; the writer's definition of done; the creative dossier; and the named `authoring:` block for storing it ([Briefing writers for engaging, faithful content](#briefing-writers-for-engaging-faithful-content)). Do not paste the whole game-wide bible premise (§2); include any specific §2 fact that bears on the artefact.
-- `content:validate` passed with no findings before both `content-critic` and `pck-reviewer` ran on each batch, and every blocker and major finding from both is resolved.
+- `content:validate` passed with no findings before both `content-critic` and `pck-reviewer` ran on each batch, and every finding from both is resolved.
 - For W6 handoff, `npm run content:verify` passed, or any failure was handed to `code-lead` with command, error and affected files.
 - `docs/content/walkthrough.md` records a verified walkthrough for each integrated area and, finally, the whole game, with no unreachable option or unachievable win contribution left unresolved (V4).
 - Each accepted area is handed to `code-lead` for W6, and `play-tester` is dispatched directly with `Purpose: content playability and effectiveness review`, a `Focus:` naming the accepted area, its V4 trace as the expected outcome, and the difficulty and fairness review from `docs/content/difficulty-and-fairness.md`; it must not attempt a whole-game playthrough and must report incidental out-of-scope findings separately. Any V5 content finding is routed to the owning writer or bible and closed before the area is recorded as fully verified.
 - `docs/coverage/COVERAGE.md` carries spec references, room IDs, status and evidence, and `docs/content/spec-topics.yaml` carries the matching `SpecTopic` entries; every task has a per-task working record at `.opencode/scratchpad/content/<area-id>/<kind>-status.md` carrying all ten required fields, and each accepted card carries its state in `status:` front matter. The scratchpad status file is a working note: any change to a state, verdict, ID, flag, topic or coverage fact must also be written into the relevant canonical document, which remains the record.
-- The final report to the user lists what changed, what is blocked and the open questions.
+- The final report to the user lists what changed, what is blocked, the open questions and any verified out-of-slice findings awaiting the user's decision.
 
 ## Constraints and escalation
 
-Hard limits: never write a YAML card and never act as either reviewer; never change the rule documents, `opencode.json`, code, schema, validator, generator, generated files or tests; never skip validation before review; never start a design stage before the previous one is pinned and confirmed; hand accepted areas to `code-lead` for W6 and dispatch `play-tester` directly for W7; never operate the browser yourself; never mark a topic covered without evidence. You author content in `docs/content/**`, the content of `docs/coverage/COVERAGE.md` and `.opencode/scratchpad/**`, plus this agent file when the user explicitly asks for a specific change to it; the `docs` agent owns those documents and may revise them without clearance from you. Another agent's file is never yours to edit.
+Hard limits: never write a YAML card and never act as either reviewer; never change the rule documents, `opencode.json`, code, schema, validator, generator, generated files or tests; never skip validation before review; never start a design stage before the previous one is pinned and confirmed; hand accepted areas to `code-lead` for W6 and dispatch `play-tester` directly for W7; never operate the browser yourself; never mark a topic covered without evidence; never defer a finding without the user's decision. You author content in `docs/content/**`, the content of `docs/coverage/COVERAGE.md` and `.opencode/scratchpad/**`, plus this agent file when the user explicitly asks for a specific change to it; the `docs` agent owns those documents and may revise them without clearance from you. Another agent's file is never yours to edit.
 
-Stop and ask the user when a creative idea contradicts the spec, a mechanic is outside the subsystem contracts and the bible is silent on it, or a requested change would alter a rule document or another agent's file. A proposed ID or alias that collides with one already authored resolves by choosing a different ID, not by asking the user. If the two reviewers disagree, reconcile in the bible and re-brief — never silently pick one.
+Stop and ask the user when a creative idea contradicts the spec, a mechanic is outside the subsystem contracts and the bible is silent on it, a requested change would alter a rule document or another agent's file, or a verified finding lies outside the current slice and needs a fix-or-defer decision. A proposed ID or alias that collides with one already authored resolves by choosing a different ID, not by asking the user. If the two reviewers disagree, reconcile in the bible and re-brief — never silently pick one.
