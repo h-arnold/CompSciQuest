@@ -6,6 +6,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from 'playwright/test';
 import { helpText } from '../src/core/commands/CommandTable';
+import { helpStyles, readingStyles } from './dark-emphasis-helpers';
 import {
   readStorage,
   SAVE_KEY,
@@ -14,6 +15,7 @@ import {
   selectSavesTab,
   slotRow,
   startNewGame,
+  submit,
   THEME_KEY,
   transcript,
   watchConsole,
@@ -509,5 +511,71 @@ test.describe('terminal theme shell', () => {
       colour: 'rgb(79, 240, 255)',
       offset: '2px',
     });
+  });
+
+  // UI-DARK-EMPHASIS-01 — the dark transcript dims normal prose and gives
+  // handleable bold a white underline. The treatment is scoped to .output-log
+  // strong so Help labels keep their weight without inheriting the underline.
+  test('UI-DARK-EMPHASIS-01 — dark transcript text is off-white and bold is white with a scoped underline', async ({
+    page,
+  }) => {
+    await startNewGame(page);
+    await submit(page, 'look');
+    const bold = page.locator('.output-log strong').first();
+    await expect(bold, 'authored bold content').toContainText('The AI');
+    await expect(bold.locator('em')).toHaveCount(1);
+
+    // -03: light mode keeps normal and strong black, bold and un-underlined.
+    const light = await readingStyles(page);
+    expect(light.theme).toBe('light');
+    expect(light.normal).toBe('rgb(0, 0, 0)');
+    expect(light.bold).toBe('rgb(0, 0, 0)');
+    expect(light.weight).toBe('700');
+    expect(light.line).toBe('none');
+
+    await page.getByRole('button', { name: 'Dark mode' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    const dark = await readingStyles(page);
+
+    // -01: normal transcript prose is softened off-white on the dark background.
+    expect(dark.theme).toBe('dark');
+    expect(dark.normal).toBe('rgb(217, 222, 247)');
+
+    // -02: transcript strong is pure white, bold and underlined in near-white,
+    // with no accent colour and no background tint or geometry of its own.
+    expect(dark.bold).toBe('rgb(255, 255, 255)');
+    expect(dark.weight).toBe('700');
+    expect(dark.line).toContain('underline');
+    const channels = dark.deco.match(/[\d.]+/gu)?.map(Number) ?? [];
+    expect(channels.length).toBeGreaterThanOrEqual(3);
+    expect(channels.slice(0, 3).every((value) => value >= 200)).toBe(true);
+    expect(
+      Math.max(...channels.slice(0, 3)) - Math.min(...channels.slice(0, 3)),
+    ).toBeLessThanOrEqual(20);
+    expect(channels[3] ?? 1).toBeGreaterThanOrEqual(0.5);
+    expect(dark.background).toBe('rgba(0, 0, 0, 0)');
+    expect(dark.padding).toBe('0px');
+    expect(dark.border).toBe('0px');
+    expect(dark.accent).toBe('#4ff0ff');
+
+    // -04: Help bold labels stay bold but gain no underline; its link keeps the
+    // accent colour and underline.
+    await page.getByRole('tab', { name: 'Help', exact: true }).click();
+    const help = await helpStyles(page);
+    expect(help.weight).toBe('700');
+    expect(help.line).toBe('none');
+    expect(help.linkColour).toBe('rgb(79, 240, 255)');
+    expect(help.linkLine).toContain('underline');
+
+    // -05: the decoration adds no geometry or horizontal overflow.
+    await page.getByRole('tab', { name: 'Game', exact: true }).click();
+    const geometry = await readingStyles(page);
+    expect(geometry.overflow).toBe('auto');
+    expect(geometry.width).toBe(light.width);
+    expect(geometry.scrollWidth).toBe(light.scrollWidth);
+    expect(geometry.height).toBe(light.height);
+    expect(geometry.scrollHeight).toBe(light.scrollHeight);
+    expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.width);
+    expect(geometry.blankKeepsHeight).toBe(true);
   });
 });
