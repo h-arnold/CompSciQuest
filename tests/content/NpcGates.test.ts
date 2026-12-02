@@ -59,7 +59,7 @@ function topic(overrides: Data = {}): Data {
     isActive: NOT_KNOWN,
     responses: ['Types sort the world.'],
     strategy: { kind: 'once' },
-    effects: [],
+    effects: [{ kind: 'set-flag', flag: 'data-types-known', value: true }],
     prompt: '(You could ask about data types.)',
     ...overrides,
   };

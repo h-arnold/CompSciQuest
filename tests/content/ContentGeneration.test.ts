@@ -120,6 +120,7 @@ function cleanParsedSet() {
               flag: 'quiz-passed:quiz-data-types',
               value: true,
             },
+            { kind: 'set-flag', flag: 'bins-labelled', value: true },
           ],
           onFail: [
             {
@@ -315,7 +316,7 @@ describe('content:generate (content-toolchain.md §5)', () => {
             match: { kind: 'special', keywords: ['first'] },
             isActive: { kind: 'flag-set', flag: 'first-flag' },
             strategy: { kind: 'once' },
-            effects: [],
+            effects: [{ kind: 'set-flag', flag: 'first-flag', value: true }],
             prompt: '(You could ask about the first topic.)',
           },
           {
@@ -324,7 +325,7 @@ describe('content:generate (content-toolchain.md §5)', () => {
             match: { kind: 'special', keywords: ['second'] },
             isActive: { kind: 'flag-set', flag: 'second-flag' },
             strategy: { kind: 'once' },
-            effects: [],
+            effects: [{ kind: 'set-flag', flag: 'second-flag', value: true }],
             prompt: '(You could ask about the second topic.)',
           },
         ],

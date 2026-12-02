@@ -41,7 +41,7 @@ Do not carry a mental snapshot of the project: state changes between turns, and 
 - `docs/content/content-bible.md` — the user-agreed game-wide rules as they stand now; zone detail lives in the owning topic file. Decision history is in commit messages and the scratchpad, not in the bible.
 - `docs/content/walkthrough.md` — which V4 traces are accepted, for which areas, and to which boot start, gate and `game-won` path they run.
 - `docs/content/spec-topics.yaml` — the authority for which topics are `covered`, their evidence, room IDs and score budgets. `docs/coverage/COVERAGE.md` is the readable mirror kept in step with it; a heading with no `SpecTopic` entry (or the reverse) is a pending integration task, not a covered topic.
-- `docs/content/topics/<spec-section>.md` — the approved zone design: spec references, room-cluster shape, topic scope, puzzle goals and PDG, cast roster, hazard selection and open questions. It records how far the design stages have run. Once a card exists, read implemented content and intent from that card's fields and `authoring:` block, not from a second copy here.
+- `docs/content/topics/<spec-section>.md` — the approved zone design: spec references, room-cluster shape, topic scope, puzzle goals and PDG, cast roster, the flag-map table, hazard selection and open questions. It records how far the design stages have run. Once a card exists, read implemented content and intent from that card's fields and `authoring:` block, not from a second copy here.
 - `docs/content/<area-id>/` — the cards that exist and their `status:` front matter, which carries each card's current state. `.opencode/scratchpad/content/<area-id>/<kind>-status.md` holds the per-task working record behind that state.
 - `git log --oneline -10` and `git status --short` — what has landed, what is uncommitted work in progress, and whose files are dirty.
 
@@ -139,8 +139,14 @@ what it is for.
 **Stage 3 — cast, key items and flags.** Each option states who is resident and
 why that person exists here, which key items exist and what each one is, and the
 action that sets each flag a puzzle goal requires. The flag map is the contract
-between this stage and the puzzle cards. Characterisation is settled in the
-profile stage that follows, not here.
+between this stage and the puzzle cards. The pinned flag map is a table in the
+topic file with one row per flag — `flag | producing action | owning card kind |
+required by` — and every flag a Stage 2 puzzle goal requires has a row before
+Stage 3 closes. The `flag-graph` gate
+([content-toolchain.md §4](../../docs/developer/content-toolchain.md#4-validation))
+then proves at validation time that each flag the written cards consume has a
+live producer, so the pinned table and the cards cannot drift apart.
+Characterisation is settled in the profile stage that follows, not here.
 
 **Stage 4 — profiles.** Each option carries a complete profile for every actor
 in the pinned roster, at
@@ -170,7 +176,7 @@ is for.
 - One brief per (area, kind), one file per (area, kind): `docs/content/<area-id>/<kind>.yaml`, populated from `npm run content:scaffold -- <area-id>`. Briefs may run in parallel; one writer owns each output file.
 - IDs and aliases come from the brief and the authored YAML cards. Require a writer proposing a new ID or alias to mark it `proposed — needs editor approval (D2)` in the return, and approve it before accepting the card; record the approval in the brief or card and the commit history, not in a central table. The `content-ids` gate enforces the fixed prefix set, unique artefact IDs and globally unique aliases: a later area needing an ID another area already uses picks a different ID.
 - Puzzle IDs are proposed by the puzzle-writer in its return and ratified by the editor when the puzzle card passes review. Hold back the hints brief until that ratification, because hint targets cite puzzle IDs.
-- Dispatch Gate 1 briefs against the pinned design, not against each other's drafts: the design stages have already settled the area, the puzzle goals, the cast, the profiles and the flag map, so a puzzle brief can name the action that sets each required flag and an NPC brief can name the quiz it starts. Keep the writing order — rooms, then NPCs, then puzzles and quizzes, then hazards, then hints — so cards that reference each other are written in the order the bindings resolve.
+- Dispatch Gate 1 briefs against the pinned design, not against each other's drafts: the design stages have already settled the area, the puzzle goals, the cast, the profiles and the flag map, so a puzzle brief can name the action that sets each required flag from the pinned flag-map table and an NPC brief can name the quiz it starts. Keep the writing order — rooms, then NPCs, then puzzles and quizzes, then hazards, then hints — so cards that reference each other are written in the order the bindings resolve.
 - **Card ownership follows the area that uses the entity** (bible §4.2): this is the user-directed file structure. Never park a game-wide actor, item or topic in an unrelated zone just because a card already exists there. Split a shared actor's artefacts across the area cards where it is available instead. Cross-card `actorId` binding is valid because `npc-content` resolves actor IDs over the whole card set. Every brief must name the owning area card for each artefact.
 - A writer starts with fresh context: include the specific pinned premise or design for the artefact in scope (area premise at bible §5 / `areas.md` depth, actor profile at `npcs.md` §Profile depth, or the stage's pinned design from the owning record: the topic file, or the root bible section where §5 names one), quoted or described with no lost decisions; the relevant bible and topic-file sections; the `narrative-principles.md` patterns in scope; assigned IDs and aliases; topic IDs; the YAML scaffold path; the rule IDs that apply; and a definition of done. Do not paste the whole game-wide bible premise (§2); include any specific §2 fact that bears on the artefact. For puzzle, hint, quiz, hazard or clue-bearing room briefs, also name `docs/content/difficulty-and-fairness.md` and require the writer to report the fairness checks it applies. Never assume the child saw this conversation.
 - Briefs ask for YAML cards from the named scaffold only — never TypeScript, and never edits to the schema, validator, generator or generated files.
