@@ -41,6 +41,28 @@ find . -maxdepth 1 -type f -iname 'PLAYTEST*' -exec sh -c '
   exit 1
 }
 
+find . -mindepth 1 -maxdepth 1 -type d -iname 'playtest*' -exec sh -c '
+  GIT_LITERAL_PATHSPECS=1
+  export GIT_LITERAL_PATHSPECS
+  for directory do
+    shown=${directory#./}
+    if git ls-files --error-unmatch -- "$directory" >/dev/null 2>&1; then
+      git rm -rf --quiet -- "$directory" || {
+        printf "pre-commit: failed to remove tracked contents of %s\n" "$shown" >&2
+        exit 1
+      }
+    fi
+    rm -rf -- "$directory" || {
+      printf "pre-commit: failed to remove directory %s\n" "$shown" >&2
+      exit 1
+    }
+    printf "Removed %s/\n" "$shown"
+  done
+' sh {} + || {
+  printf '%s\n' 'pre-commit: failed to clean playtest directories' >&2
+  exit 1
+}
+
 if ! sh "$root/.husky/lint-staged.sh"; then
   printf '%s\n' 'pre-commit: staged linting failed' >&2
   exit 1

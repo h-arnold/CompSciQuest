@@ -26,6 +26,18 @@ build/test commands.
   does not install project dependencies.
 - ESLint and its plugins are **local devDependencies** — plugins must resolve
   from the project. Run `npm run lint` (or `npm run lint:fix`).
+- Husky is a **local devDependency**. The `prepare` script is `husky`, so
+  `npm install` in the repo root installs the repository hooks in the
+  devcontainer.
+- The `pre-commit` hook has two duties. It deletes top level regular files whose
+  names begin with `PLAYTEST`, case insensitive, from the repository root.
+  Tracked matches are removed and staged. Untracked matches are removed from the
+  worktree. Nested files and directories are untouched. It then lints staged
+  `.js` and `.ts` files from the staged blob content through
+  `.husky/lint-staged.sh` and blocks the commit when ESLint fails.
+- Do not use path limited commits. The hook needs to update the index and
+  refuses a commit made with explicit paths. It expects GNU or BSD `find` with
+  `-maxdepth` and `-iname`, which the devcontainer provides.
 - Prettier and `markdownlint-cli2` are local devDependencies too. Run
   `npm run format` / `npm run format:check` for formatting and
   `npm run lint:md` / `npm run lint:md:fix` for Markdown linting. Generated

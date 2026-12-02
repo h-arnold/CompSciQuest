@@ -13,6 +13,7 @@ verification-led.
 | Browser E2E assertion     | Player-visible outcomes and each rendered surface                                                                                      | Assertion in an `e2e/` spec and the QA report |
 | Playtest observation      | Player-facing quality, fairness, clue access and prose                                                                                 | Named report and screenshot from the playtest |
 | Documentation review      | Documentation-only changes (developer docs, agent briefs, `AGENTS.md`)                                                                 | Review note or docs-freeze report             |
+| Shell observation         | Developer tooling hooks only                                                                                                           | Named file under `.opencode/scratchpad/slices/<slice-id>/` |
 
 Record the evidence as `mechanism: path` in the matrix row. A row without that
 entry stays `SPECIFIED`, `UNMAPPED` or `GAP`. Do not create a Vitest test solely
@@ -20,6 +21,12 @@ to mark a row covered, and do not fabricate a red report for a verification-led
 slice. For a documentation row, record `docs: path` to a docs agent review note
 or docs-freeze report that records the change, with the markdownlint and
 targeted Prettier check results; no Vitest, E2E or playtest evidence is required.
+
+For a tooling hook row, record `shell: .opencode/scratchpad/slices/<slice-id>/<name>.txt`.
+The named file must state the observed command, output and outcome. Shell
+observation is limited to developer tooling hooks. It does not replace Vitest,
+E2E, playtest or documentation evidence for any other row. Deterministic core
+rows still require a red Vitest test and red report.
 
 A row whose expected result rests on a code-lead or worker reading of a silent
 specification stays `SPECIFIED` (or `GAP` when no document is named to decide it)
@@ -30,7 +37,8 @@ Deterministic-core slices start from a red Vitest test. UI, browser and
 narrative/player-facing slices go straight to implementation; E2E and playtest
 are their primary gates. See [Sequencing](#sequencing) for when E2E is authored.
 A deterministic-core slice has a red report, a UI or browser slice has E2E/QA
-evidence, an accepted content area has W7 playtest evidence, and a
+evidence, an accepted content area has W7 playtest evidence, a tooling hook
+slice has a shell observation in a named scratchpad file, and a
 documentation-only slice has a docs review note or docs-freeze report.
 
 ## Sequencing
@@ -60,8 +68,9 @@ Conditions:
   ordering applies to new player-facing behaviour, not an existing failure with
   a clear reproduction.
 - Do not apply this ordering retroactively to the existing E2E suite.
-- No new evidence mechanism: a UI row stays `SPECIFIED` until its E2E lands, then
-  becomes `COVERED`; content rows remain covered by playtest evidence.
+- Shell observation applies only to developer tooling hooks. A UI row stays
+  `SPECIFIED` until its E2E lands, then becomes `COVERED`, and content rows
+  remain covered by playtest evidence.
 
 ### The full authored win suite is skipped
 
