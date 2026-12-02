@@ -1,6 +1,6 @@
 # Onboarding area: The Assistance Ward
 
-**Status: Gate 0 depth revision approved by the user on 2026-11-28.** The ward's rooms, items, pupil profiles and tutorial presentation are being revised to the arrival card's depth. The area, room cluster, gates, IDs, aliases, flags, quiz keys and puzzle requirements are unchanged. Design stages 1, 2, 3, 4 and 5 are reopened in that order. The six ward cards remain approved for runtime purposes but are not final for this revision. The earlier approval record below is retained as the pre-revision state.
+**Status: Gate 0 depth revision approved by the user on 2026-11-28.** The ward's rooms, items, pupil profiles and tutorial presentation are being revised to the arrival card's depth. The area, room cluster, gates, IDs, aliases, flags, quiz keys and puzzle requirements are unchanged. Design stages 1, 2, 3, 4 and 5 are reopened in that order. The six ward cards remain approved for runtime purposes but are not final for this revision.
 
 **Status: Gate 0 curated set approved by the user on 2026-11-26. All six ward
 cards and five existing-card amendments returned and passed `content:validate`
@@ -508,10 +508,11 @@ diagnosis and none is a claim about what they are capable of.
   addressForm second person present, naming each pupil when it turns to them.
   sampleLine "Welcome to the Assistance Ward. Everything here is for your benefit.
   That is rather the difficulty." recurringPhrase none.
-- **Pinned amendment strings:** recorded in §11 item 6 and not restated here. The
-  four are `profile.beats.wardCause`, `profile.beats.praise`, the `profile.cut`
-  additions and `profile.extension`. `profile.voice` is the arrival card's text
-  with the faint praise trait appended, per §11 item 6.
+- **Pinned amendment strings:** recorded in
+  [Existing-card amendments](#11-existing-card-amendments), item 6, and not
+  restated here. The four are `profile.beats.wardCause`, `profile.beats.praise`,
+  the `profile.cut` additions and `profile.extension`. `profile.voice` is the
+  arrival card's text with the faint praise trait appended, as item 6 records.
 - **Intents.** `topic-ai-ward-intake` teaches look, examine, take, drop, inventory,
   movement, score and help in the Intake Bay, names the observation card as the
   first object and hands the scene to Nia. `topic-ai-ward-demonstration` teaches

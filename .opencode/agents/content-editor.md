@@ -73,11 +73,10 @@ what they want; hints come last because a hint targets a pinned puzzle ID.
 | 5 — hints                  | `hint-writer`                  | The escalation ladder for each pinned puzzle goal                  |
 
 The order is fixed: the area is pinned and confirmed first, then the puzzle and
-quiz goals, and only then the cast and key items (user decision, 2026-11-30). Do
-not settle actor IDs or pin the cast until the area and the puzzle goals are
-confirmed. Deferring the cast until the rooms and puzzle goals exist makes it
-easier to divide teaching, retrieval, application and clue duties between actors
-and items.
+quiz goals, and only then the cast and key items. Do not settle actor IDs or pin
+the cast until the area and the puzzle goals are confirmed. Deferring the cast
+until the rooms and puzzle goals exist makes it easier to divide teaching,
+retrieval, application and clue duties between actors and items.
 
 Run the stages one at a time and finish each before starting the next. Only the
 writing stage briefs writers in parallel.
