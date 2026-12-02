@@ -465,9 +465,13 @@ fixture is closed: `put` transfers it without setting
 `container-open:<fixtureId>`. The unlock/open/close/put/take cycle keeps its
 flags and item transfers as described above.
 
-`put`, `give` and `show` do not move an item that is still required by an
-unsolved puzzle. They refuse in world and leave state unchanged, so the actor
-and the item stay where they were ([puzzles.md §2](puzzles.md#2-model)).
+An item still required by an unsolved puzzle is protected from the generic
+transfer paths. An unmatched `put` and a `give` without an authored
+`transfer-item` effect refuse in world and leave state unchanged, so the actor
+and the item stay where they were. `show` has no built-in transfer. A matched
+`put` interaction and an authored `transfer-item` effect still apply, so a
+`give` or `show` topic must not carry a `transfer-item` effect for an item that
+is still required ([puzzles.md §2](puzzles.md#2-model)).
 
 An untargeted `use` that supplies only one half of a compound action must not
 emit a success line while a requirement is unmet. It refuses in world and leaves
@@ -511,6 +515,14 @@ same command shape (§5). An unresolved actor or item keeps the existing
 `unseen-actor` behaviour (§5). `unseenActorHandler()` emits exactly one
 `message` effect, `You cannot see that here.` when `isActorOutOfRoom()` reports
 the actor outside the room, otherwise `I don't understand that.`.
+
+`give` moves the item to the actor permanently through its authored
+`transfer-item` effect or the runtime's built-in transfer, and the runtime
+announces the handover. `show` has no built-in transfer: it presents the item and
+leaves it in the player's inventory, and the runtime announces the display. An
+authored `transfer-item` effect on a `show` topic still applies and moves the
+item, so a `show` topic must not carry one. Both commands require the item in the
+player's inventory.
 
 A bare `N` during a quiz is accepted in place of `answer N` with the same
 1-based option ([combat.md §4](combat.md#4-commands-and-events)).
@@ -594,10 +606,10 @@ name, target item and room, so the engine hard codes none of them.
 
 ### 5.3 Display names in generated lines
 
-Take-from-container, `put`, `give`/`show` handover and the `Talking with ...`
-conversation chrome name actors and items through one shared display helper. The
-helper governs naming only: command resolution uses the lowercase aliases, and
-IDs are never a display source.
+Take-from-container, `put`, the `give` handover, the `show` display line and the
+`Talking with ...` conversation chrome name actors and items through one shared
+display helper. The helper governs naming only: command resolution uses the
+lowercase aliases, and IDs are never a display source.
 
 An actor card may carry `displayName`, the exact form to print in a transport
 line (`You hand X to <displayName>.`) and in conversation chrome
