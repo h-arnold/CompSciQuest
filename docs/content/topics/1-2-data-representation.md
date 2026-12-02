@@ -34,7 +34,7 @@ a route to the relay area. As this is a central hub, no duck will be found here.
 - The AI's superior tone is the sharper variation: open mockery of the bit-level
   storeys, with the acknowledgement that they form the basis of all computing
   today as a grudging afterthought. The game-wide voice guardrails still hold.
-- Navigation-only concourses are exempt from the one-duck rule in bible §12.
+- Navigation-only concourses are exempt from the one-duck rule in bible §10.
 - Four notes lie in a pile on the AI's desk, written as its own annotations. Each
   may run one or two clear paragraphs for a typical GCSE reader.
 
@@ -80,7 +80,7 @@ and 1.2.3 (`automated-systems`, `ai-ethics-and-implications`); neither is scoped
 so neither carries an exit.
 
 **Hazards and collectables.** No hazard, no life loss and no duck. The room is
-safe navigation under the bible §12 exemption for concourses.
+safe navigation under the bible §10 exemption for concourses.
 
 ## 2. Room cluster and exits
 

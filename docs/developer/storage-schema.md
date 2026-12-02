@@ -168,7 +168,7 @@ export interface AreaProgress {
    `door-open:<itemId>`, `container-open:<itemId>`, `door-unlocked:<itemId>`,
    `container-unlocked:<itemId>`, `item-used:<itemId>` and
    `collected:<itemId>`. `collected:<itemId>` is set on first acquisition of a
-   duck ([bible §12](../content/content-bible.md#12-the-duck-collection-game-wide-collectible))
+   duck ([bible §10](../content/content-bible.md#10-the-duck-collection-game-wide-collectible))
    and stays true through drops, gifts and transfers. It lives in the existing
    `flags` record, so the v1 DTO shape and `SCHEMA_VERSION` in §§1–3.1 cover it.
    A save without the flag is valid under §8.1 and shows a zero tally. There is

@@ -133,7 +133,7 @@ destination. Actions, flags and byte-identical clue strings are in the rooms,
 NPC and puzzles cards (N6).
 
 Items, fixtures, their aliases and the fixture-led producers are in `rooms.yaml`.
-The Super(position) Duck follows bible §12, carries no course fact, and is never
+The Super(position) Duck follows bible §10, carries no course fact, and is never
 taught, quizzed, hinted, scored or used as coverage evidence.
 
 ## 7. Resident profiles

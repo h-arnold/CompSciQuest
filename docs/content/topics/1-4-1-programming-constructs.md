@@ -98,7 +98,7 @@ than `master-demonstrated` because that flag is set in the same batch as
 `game-won`, after which the engine refuses `ask`. Her teaching beats are cast on
 (arrays), count the passes (the incremental count) and cast off (the terminating
 condition). She carries no course fact, gates nothing and is assessed by nothing
-(`npcs.yaml`, bible §12).
+(`npcs.yaml`, bible §10).
 
 ## 5. Puzzle dependency sketch
 
