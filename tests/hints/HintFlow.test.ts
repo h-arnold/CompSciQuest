@@ -279,9 +279,16 @@ describe('authored hint delivery', () => {
       expect(shown.text).not.toContain(question.options[0] ?? '');
     }
 
+    const threshold =
+      authoredBundle.hints.getById('hint-bin-values')?.autoOfferAfter;
+    if (threshold === undefined) {
+      throw new Error(
+        "Authored hint 'hint-bin-values' has no automatic offer threshold.",
+      );
+    }
     const stuckState = authoredState({
       roomId: 'room-relay-hall',
-      counters: { 'turns-since:puzzle-bin-the-values': 3 },
+      counters: { 'turns-since:puzzle-bin-the-values': threshold - 2 },
       puzzles: { 'puzzle-bin-the-values': { phase: 'active' } },
       progress: [switchyardProgress()],
     });
@@ -289,8 +296,8 @@ describe('authored hint delivery', () => {
     expect(
       stuck.game.submit('look').some((event) => event.type === 'hint-shown'),
     ).toBe(false);
-    const threshold = stuck.game.submit('look');
-    expect(threshold).toContainEqual({
+    const crossingBatch = stuck.game.submit('look');
+    expect(crossingBatch).toContainEqual({
       type: 'hint-shown',
       hintId: 'hint-bin-values',
       level: 1,
@@ -300,7 +307,7 @@ describe('authored hint delivery', () => {
       readSave(stuck.game, stuck.storage).dto.state.counters[
         'turns-since:puzzle-bin-the-values'
       ],
-    ).toBe(5);
+    ).toBe(threshold);
   });
 });
 

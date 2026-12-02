@@ -3,7 +3,11 @@
 // resolution still uses lowercase aliases and IDs are never a display source.
 import type { ActorDefinition } from '../content/ActorDefinition';
 
-const LEADING_ARTICLES: ReadonlySet<string> = new Set(['the', 'a', 'an']);
+export const LEADING_ARTICLES: ReadonlySet<string> = new Set([
+  'the',
+  'a',
+  'an',
+]);
 
 // A word written entirely in block capitals is already a display form; keep it
 // verbatim rather than applying title casing.

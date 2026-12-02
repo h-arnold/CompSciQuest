@@ -110,8 +110,13 @@ the marks and options) reject a quiz with `passMark < 1`, a `passMark` above
 4. The player answers using an accepted form (§4), for example `answer 2`. The
    command carries the **1-based** option; `QuizSystem` converts it to the 0-based
    choice index before evaluating. `EffectApplier` records the choice and
-   emits `answer-evaluated` with `correct` and `explanation`; the handler also
-   returns `ask-question` while questions remain or `end-quiz` to finish
+   emits `answer-evaluated` with `correct` and `explanation`. Let
+   `correctCount` include the answer just recorded and `remainingQuestions` be
+   the unanswered questions left after it. The handler returns `ask-question`
+   only while a question remains and
+   `correctCount + remainingQuestions >= passMark`. It returns `end-quiz` when
+   the questions are exhausted or `correctCount + remainingQuestions < passMark`;
+   the latter is the early finish, where the authored `passMark` is unreachable
    ([application-and-ui.md §9](application-and-ui.md#9-effect-to-event-mapping)).
    An out-of-range answer gets a friendly message and does not advance the quiz.
    The `QuizView` wrong-answer allowance is derived from `passMark` and the
@@ -119,7 +124,10 @@ the marks and options) reject a quiz with `passMark < 1`, a `passMark` above
    ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)).
 5. On finish, emit `quiz-ended` with `passed`, then omit `activeQuizId` and
    reset `index`, `correctCount` and `answers` for the next attempt. Apply
-   `onPass` or `onFail` effects through `EffectApplier`.
+   `onPass` or `onFail` effects through `EffectApplier`. An unreachable-pass
+   finish takes the failed path: one `quiz-ended` with `passed: false` and
+   `onFail` applied once on that answer. The cleared attempt emits no second
+   end event and applies `onFail` no second time on a later turn.
 6. `onPass` normally includes `complete-topic` for `topicId` and
    `set-flag('quiz-passed:<quizId>', true)`; the flag backs the `quiz-passed`
    condition ([shared-rules.md §3](shared-rules.md#3-condition)). A pass scores

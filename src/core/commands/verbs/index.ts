@@ -357,6 +357,16 @@ function takeHandler(
         message(item.refusalText || 'You cannot take that item with you.'),
       ];
     }
+    // A second take of a held item must give new information (areas.md N5)
+    // without another transfer. `drop` keeps its player -> room transfer.
+    if (hasItem(context, command.itemId)) {
+      const name = item?.name ?? command.itemId;
+      return [
+        message(
+          `You already have ${withArticle(name)} with you; check your inventory or try using it.`,
+        ),
+      ];
+    }
     // §5.2: hidden fixture contents are not a visible source for take. A
     // refusal is in-voice and leaves every owner and flag untouched.
     if (!isVisible(context, command.itemId)) {

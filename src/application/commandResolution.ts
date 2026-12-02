@@ -6,6 +6,7 @@ import { DIRECTIONS } from '../core/commands/CommandTable';
 import type { Command } from '../core/commands/Command';
 import { createNameResolver } from '../core/commands/NameResolver';
 import { parse } from '../core/commands/Parser';
+import { LEADING_ARTICLES } from '../core/displayNames';
 import type { GameState } from '../core/GameState';
 import { conversationOf } from '../core/npcs/ConversationFlow';
 import type { Direction } from '../types/domain';
@@ -35,6 +36,21 @@ const UNLOCK_NUDGE = 'That lock wants a key in hand; try the key first.';
 // spaces. Compare a typed phrase against IDs under the same spelling.
 function idAsTyped(id: string): string {
   return id.replaceAll('-', ' ');
+}
+
+// A leading article is a display form, not part of an addressed actor alias.
+// Only the talk-to seam drops it before name resolution; every other verb keeps
+// the typed phrase verbatim (application-and-ui.md §5.2/§5.3, npcs.md §3).
+function addressedActorTokens(
+  verb: string,
+  tokens: readonly string[],
+): readonly string[] {
+  const first = tokens[0];
+  return verb === 'talk-to' &&
+    first !== undefined &&
+    LEADING_ARTICLES.has(first)
+    ? tokens.slice(1)
+    : tokens;
 }
 
 // Only puzzle and hint sequence IDs address a ladder explicitly (hints.md §3).
@@ -377,7 +393,7 @@ export function resolveGameCommand(
 
   const parsed = parse(raw);
   const resolver = createNameResolver();
-  const tokens = parsed.nounPhrases;
+  const tokens = addressedActorTokens(parsed.verb, parsed.nounPhrases);
   const resolve = (phrase: string): string | undefined =>
     resolver.resolve(phrase, state, bundle);
   const unknown = (reply?: string): Command =>

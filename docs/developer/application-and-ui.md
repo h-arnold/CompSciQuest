@@ -1123,9 +1123,12 @@ M. Wrong answers allowed: W.`; that paragraph is the live region described in
 §7.1 and is absent when no quiz is active.
 
 `GameViewData.hints` lists hint levels shown in the persisted state. A new quiz
-attempt suppresses that list in the view: `quiz-started` makes `hints` empty,
-and the next `hint-shown` restores it. The suppression is view-only: persisted
-hint records, penalties and cooldown counters are unchanged
+attempt or a change to a different room empties that list in the view, and the
+next `hint-shown` restores it. A ladder also stops appearing once its target
+puzzle or quiz completes, while other displayed ladders stay. These clears are
+view-only: persisted `HintStateDto` records, `hints-shown` counters, hint
+penalties and cooldown counters are unchanged. `HintPanel` renders the list it
+receives and adds no special case for a clear
 ([hints.md §3](hints.md#3-commands-and-delivery),
 [combat.md §3](combat.md#3-flow)). State replacement through `newGame`,
 `continueGame`, `restart`, `load` or an import clears this hint view with the

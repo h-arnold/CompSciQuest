@@ -138,10 +138,13 @@ export function createGame(dependencies: GameDependencies): Game {
   // The current suggestion is view state, not persisted game state. It comes
   // only from the NPC event stream; the panel never computes a prompt itself.
   let conversationPrompt: string | undefined;
-  // Transient hint-view suppression: a new quiz attempt hides hints from the
-  // previous attempt in the view only. Persisted HintStateDto records, hint
+  // Transient hint-view state: a new quiz attempt hides hints from the
+  // previous attempt, and moving to a different room hides them until a fresh
+  // hint-shown. Both are view-only; persisted HintStateDto records, hint
   // penalties, cooldown counters and quiz scoring are never touched.
   let isHintViewSuppressed = false;
+  let isHintViewCleared = false;
+  let hintViewRoomId: string | undefined;
 
   const evaluator = createConditionEvaluator();
   const ruleEngine = createRuleEngine({
@@ -237,8 +240,16 @@ export function createGame(dependencies: GameDependencies): Game {
         isHintViewSuppressed = true;
         break;
       }
+      case 'room-entered': {
+        if (hintViewRoomId !== undefined && event.room.id !== hintViewRoomId) {
+          isHintViewCleared = true;
+        }
+        break;
+      }
       case 'hint-shown': {
         isHintViewSuppressed = false;
+        isHintViewCleared = false;
+        hintViewRoomId = state.player.position.roomId;
         break;
       }
     }
@@ -258,6 +269,8 @@ export function createGame(dependencies: GameDependencies): Game {
     adoptSeed(dependencies.random, state);
     conversationPrompt = undefined;
     isHintViewSuppressed = false;
+    isHintViewCleared = false;
+    hintViewRoomId = undefined;
     rebind();
     dependencies.clearViews?.();
     if (shouldResetSession) session.newGame();
@@ -293,6 +306,8 @@ export function createGame(dependencies: GameDependencies): Game {
       adoptSeed(dependencies.random, state);
       conversationPrompt = undefined;
       isHintViewSuppressed = false;
+      isHintViewCleared = false;
+      hintViewRoomId = undefined;
       rebind();
       dependencies.clearViews?.();
     }
@@ -526,9 +541,10 @@ export function createGame(dependencies: GameDependencies): Game {
         areas: areaViews(state, dependencies.bundle),
         ...(activeQuiz && { activeQuiz }),
         ...(conversation && { conversation }),
-        hints: isHintViewSuppressed
-          ? []
-          : hintViews(state, dependencies.bundle),
+        hints:
+          isHintViewSuppressed || isHintViewCleared
+            ? []
+            : hintViews(state, dependencies.bundle),
         ducksCollected: collectionTally.collected(state, dependencies.bundle),
         ducksTotal: collectionTally.total(dependencies.bundle),
         slots: dependencies.saveManager.slotSummaries(),

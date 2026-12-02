@@ -297,7 +297,7 @@ conversationTopics:
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-types } }
     responses:
       - >-
-        She settles a sample against the first bin and pats the lid. 'Croeso, cariad. Let us pop it in the right box. A Boolean holds a switch state, a character holds one letter, an integer holds a whole number, a real holds a decimal, and a string holds a run of characters. Right bin, right sample.'
+        She settles a sample against the first bin and pats the lid. 'Croeso, cariad. Let us pop it in the right box. A Boolean holds a switch state, a character holds one number, letter or symbol, an integer holds a whole number, a real holds a decimal, and a string holds a run of characters. Right bin, right sample.'
       - >-
         She checks the five lids in turn. 'A value needs a type the way a child needs a coat. Five kinds, five boxes. Tell me which box a sample belongs in and I shall agree, or choose the legend option.'
     strategy: { kind: sequence }
@@ -306,7 +306,7 @@ conversationTopics:
     prompt: (You could ask the bin warden about data types.)
     authoring:
       note: >-
-        Formal spec terms with plain glosses under 1.2.1. It hands off to quiz-relay-types, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended. The not quiz-passed term keeps retries available (P5).
+        Formal spec terms with plain glosses under 1.2.1. It hands off to quiz-relay-types, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended. The not quiz-passed term keeps retries available (P5). The character clause follows the WJEC teacher guidance data types table at L587, where Character is a single number, letter or symbol.
       dialoguePlan:
         playerQuestion: What are the five types and which one does a sample need?
         intent: >-
@@ -535,7 +535,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
-        She holds a tile at the light. 'A glyph corner missing and grey dust.' She sets it down untouched. 'Verify a tile before you lift a tool. The dust gets into everything.'
+        She holds a tile at the light. 'A glyph corner missing and grey dust.' She sets it down untouched. 'Verify a tile before you lift a tool. The dust gets into everything. Use the stamp pad on the tile first.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the character registrar about the glyph tile.)
@@ -544,11 +544,11 @@ conversationTopics:
         - 'A glyph corner missing and grey dust.'
         - 'Verify a tile before you lift a tool. The dust gets into everything.'
       note: >-
-        The registrar's byte identical clue line for glyphs-verified, paired with the tile text owned by the rooms card. No flag is set here.
+        The registrar's byte identical clue line for glyphs-verified, paired with the tile text owned by the rooms card. No flag is set here. The reply also names the supported action use stamp pad on glyph tile, so verify is a clue about checking and not a command for the player to type, with no new verb implied.
       dialoguePlan:
         playerQuestion: What is wrong with the tile, and what should I do first?
         intent: >-
-          The glyph tile clue topic points at the byte identical string Verify a tile before you lift a tool. The dust gets into everything.
+          The glyph tile clue topic points at the byte identical string Verify a tile before you lift a tool. The dust gets into everything. The same reply names the supported use action use stamp pad on glyph tile.
         takeaway: >-
           Check the tile before using a tool, because a missing corner and grey dust mean the glyph is not sound.
         scopeCheck: Active only in room-mark-racks for the registrar. Inactive elsewhere and for the framer.
@@ -849,7 +849,7 @@ conversationTopics:
     prompt: (You could ask the auditor about the storage chain.)
     authoring:
       note: >-
-        Teaches the base two chain and capacity calculation from the prose chain only, with 1 KB as 1024 bytes and no 1000 based step or broken equivalent column. It hands off to quiz-relay-capacity, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
+        Teaches the base two chain and capacity calculation from the prose chain only, with 1 KB as 1024 bytes and no 1000 based step or broken equivalent column. It hands off to quiz-relay-capacity, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended. The WJEC teacher guidance data storage table at L683 to L685 has a copy-paste slip in its Equivalent column: the gigabyte row reads 1024 GB, the terabyte row 1024 TB and the petabyte row 1024 PB. The prose chain at L566 to L570 gives the correct steps from byte upward: 1 KB = 1024 bytes, MB = 1024 KB, GB = 1024 MB, TB = 1024 GB and PB = 1024 TB. The card teaches that corrected prose chain so a learner is not misled by the broken column.
       dialoguePlan:
         playerQuestion: How do bits, bytes and the larger units climb?
         intent: >-

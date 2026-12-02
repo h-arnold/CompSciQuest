@@ -3,6 +3,7 @@
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { GameState } from '../../core/GameState';
 import type { GameEvent, RoomSummary } from '../../core/events/GameEvent';
+import type { HintSequence } from '../../core/hints/HintSequence';
 import {
   WARD_COMPLETE_LABEL,
   type AreaProgressView,
@@ -101,6 +102,60 @@ export function quizView(
   };
 }
 
+// A ladder stops appearing in the view once its own target puzzle is solved
+// or its own target quiz is passed (application-and-ui.md §7.2). Other
+// displayed ladders stay. This only filters HintView entries; persisted hint
+// records and counters are never touched.
+function isLadderComplete(
+  state: GameState,
+  bundle: ContentBundle,
+  sequence: HintSequence,
+): boolean {
+  const puzzleSolved = sequence.targets.some(
+    (targetId) =>
+      bundle.puzzles.getById(targetId) !== undefined &&
+      state.puzzles[targetId]?.phase === 'solved',
+  );
+  if (puzzleSolved) return true;
+
+  // A quiz declares its ladder through hintSequenceId, or the ladder names the
+  // quiz id itself. Only those quizzes' pass flags hide this ladder.
+  const ownQuizIds = new Set(
+    bundle.quizzes.all
+      .filter((quiz) => quiz.hintSequenceId === sequence.id)
+      .map((quiz) => quiz.id),
+  );
+  for (const targetId of sequence.targets) {
+    if (bundle.quizzes.getById(targetId) !== undefined) {
+      ownQuizIds.add(targetId);
+    }
+  }
+  if (ownQuizIds.size > 0) {
+    return [...ownQuizIds].some(
+      (quizId) => state.flags[`quiz-passed:${quizId}`] === true,
+    );
+  }
+
+  // Relay ladders target a spec topic instead of naming a quiz. That fallback
+  // applies only where exactly one quiz and one ladder own the topic, so a
+  // quiz for a shared topic cannot hide an unrelated ladder.
+  return sequence.targets.some((targetId) => {
+    const quizzes = bundle.quizzes.all.filter(
+      (quiz) => quiz.topicId === targetId,
+    );
+    const ladders = bundle.hints.all.filter((ladder) =>
+      ladder.targets.includes(targetId),
+    );
+    const quiz = quizzes[0];
+    return (
+      quizzes.length === 1 &&
+      ladders.length === 1 &&
+      quiz !== undefined &&
+      state.flags[`quiz-passed:${quiz.id}`] === true
+    );
+  });
+}
+
 export function hintViews(
   state: GameState,
   bundle: ContentBundle,
@@ -109,9 +164,11 @@ export function hintViews(
   for (const [hintId, record] of Object.entries(state.hints)) {
     const level = record.levelsShown.at(-1);
     if (level === undefined) continue;
-    const definition = bundle.hints
-      .getById(hintId)
-      ?.levels.find((entry) => entry.level === level);
+    const sequence = bundle.hints.getById(hintId);
+    if (sequence === undefined || isLadderComplete(state, bundle, sequence)) {
+      continue;
+    }
+    const definition = sequence.levels.find((entry) => entry.level === level);
     if (definition === undefined) continue;
     views.push({
       hintId,

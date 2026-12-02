@@ -133,12 +133,16 @@ canonical union in
 [application-and-ui.md §6](application-and-ui.md#6-canonical-event-union-and-rendering);
 `HintPanel` renders it with `textContent`.
 
-A `quiz-started` for a new attempt clears hints from the **view** only: until a
-fresh `hint-shown` arrives, `GameViewData.hints` is empty
-([application-and-ui.md §7.2](application-and-ui.md#72-view-data)). Persisted
-`HintStateDto` records, hint penalties and cooldown counters are unchanged, and
-a blocked retry that emits no `quiz-started` leaves the visible hint in place
-([combat.md §3](combat.md#3-flow)).
+A `quiz-started` for a new attempt or a change to a different room clears
+hints from the **view** only: until a fresh `hint-shown` arrives,
+`GameViewData.hints` is empty. A ladder also stops appearing once its target
+puzzle or quiz completes, while other displayed ladders stay. Persisted
+`HintStateDto` records, `hints-shown` counters, hint penalties and cooldown
+counters are unchanged, and a blocked retry that emits no `quiz-started`
+leaves the visible hint in place
+([application-and-ui.md §7.2](application-and-ui.md#72-view-data),
+[combat.md §3](combat.md#3-flow)). `HintPanel` renders the list it receives and
+adds no special case for a clear.
 
 ## 4. Adaptive behaviour
 

@@ -58,9 +58,16 @@ export function createQuizSystem(
           explanation: question.explanation,
         },
       ];
-      const hasMoreQuestions =
-        state.quiz.index + 1 < state.quiz.questionIds.length;
-      if (hasMoreQuestions) {
+      const correctCount = state.quiz.correctCount + (correct ? 1 : 0);
+      const remainingQuestions =
+        state.quiz.questionIds.length - (state.quiz.index + 1);
+      // Only keep asking while a question remains and the pass mark is still
+      // reachable from this attempt (combat.md §3 step 4). Otherwise the
+      // existing failed finish path ends the quiz on this answer.
+      if (
+        remainingQuestions > 0 &&
+        correctCount + remainingQuestions >= quiz.passMark
+      ) {
         const nextId = state.quiz.questionIds[state.quiz.index + 1];
         const next =
           nextId === undefined
@@ -79,7 +86,6 @@ export function createQuizSystem(
               },
             ];
       }
-      const correctCount = state.quiz.correctCount + (correct ? 1 : 0);
       const isPassed = correctCount >= quiz.passMark;
       const finish: Effect[] = [
         ...attempts,

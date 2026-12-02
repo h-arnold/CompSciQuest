@@ -4,6 +4,7 @@
 import type { Effect } from '../effects/Effect';
 import type { GameState } from '../GameState';
 import type { TurnContext } from '../TurnContext';
+import { withArticle } from '../displayNames';
 import { sectionLightsText } from './SectionLights';
 import {
   type AuthoredUseInteraction,
@@ -315,6 +316,36 @@ function authoredUseEffects(
   return effects;
 }
 
+// An authored targeted-use row has no `repeated` copy and no persisted
+// completion field. Remember, for the life of the live state, which row has
+// already spoken its success, so a repeat gives fresh feedback instead of
+// replaying stale prose. This is the same non-persisted per-state mark pattern
+// HazardSystem and PuzzleSystem use for once-per-turn rules (areas.md N5,
+// shared-rules.md §2); no save shape or item owner is touched.
+const spokenUses = new WeakMap<GameState, Set<string>>();
+
+function hasSpoken(state: GameState, key: string): boolean {
+  return spokenUses.get(state)?.has(key) === true;
+}
+
+function markSpoken(state: GameState, key: string): void {
+  const keys = spokenUses.get(state) ?? new Set<string>();
+  keys.add(key);
+  spokenUses.set(state, keys);
+}
+
+function repeatedUseReply(
+  itemName: string,
+  targetName: string,
+): readonly Effect[] {
+  return [
+    {
+      kind: 'message',
+      text: `${withArticle(itemName)} has already been used on ${withArticle(targetName)}; nothing changes. Try another action or look around.`,
+    },
+  ];
+}
+
 // Card-authored targeted uses are read from the used item itself, so the item
 // match is inherent and no content identifier is embedded here. A matching row
 // with an unmet prerequisite contributes nothing, not even a partial effect.
@@ -333,7 +364,19 @@ function targetedUseEffects(
   const allFlagsSet = (row.requires ?? []).every(
     (flag) => context.state.flags[flag] === true,
   );
-  return allFlagsSet ? row.effects : [];
+  if (!allFlagsSet) return [];
+  const key = `${command.itemId}:${command.targetId}:${context.state.player.position.roomId}`;
+  if (hasSpoken(context.state, key)) {
+    const itemName =
+      context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
+    const targetName =
+      context.bundle.items.getById(command.targetId)?.name ??
+      sceneryDisplayName(context, command.targetId) ??
+      command.targetId;
+    return repeatedUseReply(itemName, targetName);
+  }
+  markSpoken(context.state, key);
+  return row.effects;
 }
 
 export function useInteraction(

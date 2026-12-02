@@ -154,10 +154,17 @@ describe('hint revision contracts', () => {
   });
 
   it('E-HINT-05: the stuck-turn counter delivers once on the crossing turn only', () => {
+    const threshold =
+      authoredBundle.hints.getById('hint-bin-values')?.autoOfferAfter;
+    if (threshold === undefined) {
+      throw new Error(
+        "Authored hint 'hint-bin-values' has no automatic offer threshold.",
+      );
+    }
     const { game, storage } = authoredGame({
       state: authoredState({
         roomId: 'room-relay-hall',
-        counters: { 'turns-since:puzzle-bin-the-values': 3 },
+        counters: { 'turns-since:puzzle-bin-the-values': threshold - 2 },
         puzzles: { 'puzzle-bin-the-values': { phase: 'active' } },
         progress: [switchyardProgress()],
       }),
@@ -173,6 +180,11 @@ describe('hint revision contracts', () => {
       level: 1,
       text: firstHintText('hint-bin-values'),
     });
+    expect(
+      readSave(game, storage).dto.state.counters[
+        'turns-since:puzzle-bin-the-values'
+      ],
+    ).toBe(threshold);
     const quietTurn = game.submit('look');
     expect(quietTurn.some((event) => event.type === 'hint-shown')).toBe(false);
     expect(

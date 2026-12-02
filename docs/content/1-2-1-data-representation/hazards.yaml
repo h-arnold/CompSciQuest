@@ -58,7 +58,8 @@ hazards:
           A spare 1 drops from the lamp into the tray. Then another. The tally rod
           grows a third column that nobody asked for. The surveyor stops mid sentence
           and goes very still. You are back in the relay hall, and the lamp is still
-          dripping somewhere behind you.
+          dripping somewhere behind you. Take the carry token from the bench before
+          you come north, or use it on the lamp to stop the drip.
       - { kind: change-lives, delta: -1, reason: "the carry lamp dripped spare ones on the deck" }
       - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after the carry surge" }
     once: true
@@ -81,7 +82,9 @@ hazards:
       notes: >-
         Fairness. The warning is sensory and in the room you enter. Recovery is the
         level start return with puzzle phase preserved, so no progress is lost and the
-        retry is cheap.
+        retry is cheap. The failure text now names the countermeasure, closing the
+        G-04 audit minor, while the telegraph and on-room-enter trigger remain
+        unchanged.
 
   - id: hazard-bit-rot
     trigger: { kind: on-room-enter, roomId: room-signal-vault }
@@ -97,7 +100,8 @@ hazards:
           it forgets what it holds. Bit rot gets in where a label is missing. The
           auditor checks a second label, finds it flaking too, and writes the number
           down, satisfied. You are back in the relay hall, and the dry smell follows
-          you part of the way.
+          you part of the way. Bring the capacity rule from the mark racks, or use it
+          on the ladder to seal the shelves.
       - { kind: change-lives, delta: -1, reason: "bit rot flaked the vault shelf labels" }
       - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after bit rot in the vault" }
     once: true
@@ -123,7 +127,9 @@ hazards:
       notes: >-
         Fairness. The warning is in the room description before harm. Recovery is the
         level start return with puzzle phase intact, and the cause is named without
-        blaming the AI.
+        blaming the AI. The failure text now names the countermeasure, closing the
+        G-04 audit minor, while the telegraph and on-room-enter trigger remain
+        unchanged.
 
   - id: hazard-glyph-flake
     trigger: { kind: on-item-used, itemId: item-stamp-pad }
