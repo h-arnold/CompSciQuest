@@ -252,10 +252,8 @@ requirement.
   documentation, agent prompts, code comments, commit messages or any other
   prose. The rest of the ban is unchanged.
 
-- **BANNED PUNCTUATION:** Do not use semicolons, hyphens, dashes or em dashes in
-  prose. They make writing dense and difficult to read. Prefer full stops.
-  Rewrite the sentence. Do not replace a semicolon with a comma splice or a chain
-  of "and". See `docs/content/narrative-principles.md` for the full prose rule.
+- Player facing prose rules live in
+  [narrative-principles.md](docs/content/narrative-principles.md).
 
 ## Host gotchas
 
