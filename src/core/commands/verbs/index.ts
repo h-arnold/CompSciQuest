@@ -16,6 +16,7 @@ import {
   examineInteraction,
   isSceneryVisible,
   putInteraction,
+  sceneryDisplayName,
   useInteraction,
 } from '../InteractionRules';
 import {
@@ -209,7 +210,9 @@ function unlockHandler(
     const item =
       context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
     const target =
-      context.bundle.items.getById(command.targetId)?.name ?? command.targetId;
+      context.bundle.items.getById(command.targetId)?.name ??
+      sceneryDisplayName(context, command.targetId) ??
+      command.targetId;
     return [
       message(
         `You need the ${item} in hand before it will turn in the ${target}.`,
