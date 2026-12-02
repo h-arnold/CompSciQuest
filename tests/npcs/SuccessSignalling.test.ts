@@ -214,17 +214,17 @@ function completingPriyaTurn(): readonly GameEvent[] {
   return selectTopicId(game, state, bundle, REASON_TOPIC_ID);
 }
 
-it('E-02: the authored Priya reason topic emits topic-completed for tutorial-mechanics alongside its flag', () => {
+it('E-02: the authored Priya reason topic records the REASON recovery without completing tutorial-mechanics', () => {
   const events = completingPriyaTurn();
 
-  expect(events).toContainEqual({
-    type: 'topic-completed',
-    topicId: TUTORIAL_MECHANICS,
-  });
   expect(events).toContainEqual({
     type: 'flag-changed',
     flag: REASON_FLAG,
     value: true,
+  });
+  expect(events).not.toContainEqual({
+    type: 'topic-completed',
+    topicId: TUTORIAL_MECHANICS,
   });
 });
 
@@ -264,6 +264,9 @@ it('E-02: the authored Priya confirmation states the REASON record, the help and
 
   const spoken = spokenOf(events).join(' ');
   expect(spoken).toContain('The REASON record is lit');
-  expect(spoken).toContain('You helped me say why I chose that column');
+  expect(spoken).toContain(
+    'You helped me choose, and I said why the choice holds',
+  );
+  expect(spoken).toContain('I can say the reason back without guessing');
   expect(spoken).toContain('The ward can move on');
 });
