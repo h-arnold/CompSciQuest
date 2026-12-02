@@ -10,16 +10,25 @@ agreement.
 ## 1. Authority and file map
 
 Authority order when sources disagree (§1): course facts →
-`docs/exam-specs/wjec-unit1.md` and the cited PDF, then `docs/coverage/COVERAGE.md`,
-then the bible; data shape and runtime behaviour → subsystem docs and
-`shared-rules.md` with `content-toolchain.md`; authoring practice → the owning
-documents and subsystem contracts; creative choices → the bible, subject to the
-rules.
+`docs/exam-specs/wjec-unit1.md` and the cited PDF; coverage facts (status,
+evidence, room IDs and score budgets) → `docs/content/spec-topics.yaml`; what the
+game does and the intent implemented → the owning YAML card, including its
+`authoring:` block; approved zone design → the owning topic file; data shape and
+runtime behaviour → subsystem docs and `shared-rules.md` with
+`content-toolchain.md`; authoring practice → the owning documents and subsystem
+contracts; creative choices → the bible, subject to the rules.
+
+`docs/coverage/COVERAGE.md` is the readable map of the entries in
+`spec-topics.yaml` and is kept in step with it; it is not a second source of
+truth. A topic file records the user-approved design that preceded its cards and
+the zone-level decisions no single card owns. Once a card exists, its fields and
+`authoring:` block are the record of what was implemented: read prose, IDs,
+flags, hint levels and profiles from the card, not from the topic file.
 
 | File                                               | Holds                                                                                                                                                                       |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `docs/content/content-bible.md`                    | Overarching, game-wide material: premise, pillars, key-node spine, area/cast/topic indexes, hazard palette, tone guide, global open questions.                              |
-| `docs/content/topics/1-2-1-data-representation.md` | Everything specific to the first zone: spec references, room cluster, PDG, selected hazards, teaching beats, IDs and zone questions.                                        |
+| `docs/content/topics/1-2-1-data-representation.md` | Approved zone design for the first zone: spec references and depth checks, room-cluster shape, PDG, cast roles, hazard selection, teaching intent and zone constraints.     |
 | `docs/content/topics/assistance-ward.md`           | High-level onboarding outline: mandatory hub checkpoint, three-room loop, four recoverable pupils, full command tour, non-assessed practice systems and curation questions. |
 | `docs/content/topics/1-1-computer-architecture.md` | Parked detail for the former first zone; its IDs and topics remain unscoped.                                                                                                |
 | `docs/content/narrative-principles.md`             | Readability, register, comic mode, stakes, consequences, absurd options, harm floor, fourth wall, Welsh references and the pattern log.                                     |
@@ -103,7 +112,7 @@ them and reconverge at each gate. No unbounded branching, no maze.
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Opening — The Arrival**            | The classroom attention scan pulls the pupil into the machine. The AI meets them in a new arrival room and states its rule: mastery of the whole of Unit 1, or deletion. It then delivers them to the Network Hub. The pupil must complete the Assistance Ward orientation before the teaching-zone ports open; the predecessor's first glitchy aside still hints that the machine can be understood rather than feared. | `room-arrival` → `room-network-hub` → south to `room-assistance-intake` → ward loop → `tutorial-complete` → the east port to `room-1-2-concourse` and on to `room-relay-dock`. Every route in the first zone returns to the hub, and the 1.2 route passes through the Lexicon Dome concourse in both directions. Detail in §4.1. |
 | **Mid-point — The Attention Audit**  | The AI rejects recall alone and demands application (AO2): a synthesis challenge spanning the zones built so far. Passing proves the pupil is "paying attention" in the way the AI recognises.                                                                                                                                                                                                                           | Reconverges all clusters built to date; unlocks later zones.                                                                                                                                                                                                                                                                     |
-| **Climax — The Final Demonstration** | Across every topic marked `covered` with evidence in COVERAGE.md, the pupil demonstrates mastery in one in-world assessment. The AI is cornered by its own criterion.                                                                                                                                                                                                                                                    | This is the win check in application-and-ui.md §11: all such topics completed.                                                                                                                                                                                                                                                   |
+| **Climax — The Final Demonstration** | Across every topic marked `covered` with evidence in `spec-topics.yaml`, the pupil demonstrates mastery in one in-world assessment. The AI is cornered by its own criterion.                                                                                                                                                                                                                                             | This is the win check in application-and-ui.md §11: all such topics completed.                                                                                                                                                                                                                                                   |
 | **Resolution — The Door Back**       | Dry release: the AI opens an exit with grudging, bureaucratic congratulations. The pupil steps back into the classroom; the teacher is still drinking coffee. The Unit 2 taunt lands here as the last joke.                                                                                                                                                                                                              | `game-won`; the title screen's restart path is the exit from the end state.                                                                                                                                                                                                                                                      |
 
 Losing exits at any node through the comic-deletion path: a bounded, in-world gag,
@@ -171,8 +180,8 @@ the place warrants more detail (N8). No beat asserts a course fact.
    checkpoint, but safe to leave and re-enter. Its quiz, puzzle and hints are
    real practice systems tied to the non-assessed `tutorial-mechanics` topic;
    all scores are 0 and no life is lost. As further topics are covered in
-   `docs/coverage/COVERAGE.md`, further zones and the routes between them must
-   be created (§5).
+   `docs/content/spec-topics.yaml`, further zones and the routes between them
+   must be created (§5).
 
 The world boots at `room-arrival`; the Relay Tower's `startRoomId` is
 `room-relay-hall` for hazard returns and scored quiz failure returns. The AI's artefacts are in
@@ -252,7 +261,7 @@ new zone's hub exit is a standing re-brief of the hub's rooms card.
 
 **Growth rule (zones and routes).** The Network Hub is the starting point from
 which zones are chosen. As new spec topics
-are created in `docs/coverage/COVERAGE.md`, new zones and the routes between them
+are created in `docs/content/spec-topics.yaml`, new zones and the routes between them
 must be created: a zone gets an area ID here, a topic file before any brief, cards
 with the connecting exits, and a V4 trace that reaches `game-won`. A new zone is
 not implied by a topic ID alone, and no route may be authored to an unbuilt zone.
@@ -330,24 +339,25 @@ transport lines: `You take CLIVE from the practice cabinet.`
 
 ## 7. Topic index
 
-Bare kebab-case IDs below are **spec topic IDs**: they become `## Topic: <id>` headings
-in `docs/coverage/COVERAGE.md`. They are distinct from
-conversation-topic IDs, which carry the `topic-` prefix. Writers use only these
-IDs and never mark a topic `covered` without teaching and assessment evidence
-(P1, V3). Exact spec references and teaching beats for each batch are in the owning
-topic file; this is an index only. A non-assessed onboarding topic may
-also be registered in COVERAGE.md and `spec-topics.yaml` while `in progress`, so
-its practice systems have a valid P1 reference; that registration is not a coverage
-claim and does not weaken V3.
+Bare kebab-case IDs below are **spec topic IDs**: they are declared in
+`docs/content/spec-topics.yaml` and mirrored as `## Topic: <id>` headings in
+`docs/coverage/COVERAGE.md`. They are distinct from conversation-topic IDs,
+which carry the `topic-` prefix. Writers use only these IDs and never mark a
+topic `covered` without teaching and assessment evidence (P1, V3). Exact spec
+references and teaching beats for each batch are in the owning topic file; this
+is an index only. A non-assessed onboarding topic may also be registered while
+`in progress`, so its practice systems have a valid P1 reference; that
+registration is not a coverage claim and does not weaken V3.
 
 Every room declares `topicIds`, every puzzle and quiz declares `topicId`, and
 every hint sequence declares `targets`; a room with no teaching purpose is marked
 `navigation-only` (P1). Room `topicIds` are authoring references for the gates
 and coverage mapping, not a runtime field of `RoomDefinition`. Topic IDs must
-match the `## Topic: <id>` heading in `COVERAGE.md` exactly and come from this
-index; writers never invent one. Where the spec calls for it, a topic has a
-teaching beat (NPC explanation), a retrieval beat (quiz) and an application beat
-(puzzle or in-world action); a quiz alone is incomplete (P2).
+be declared in `spec-topics.yaml`, mirrored by a `## Topic: <id>` heading in
+`COVERAGE.md`, and come from this index; writers never invent one. Where the
+spec calls for it, a topic has a teaching beat (NPC explanation), a retrieval
+beat (quiz) and an application beat (puzzle or in-world action); a quiz alone is
+incomplete (P2).
 
 | Spec section                                      | Spec topic IDs                                                                                                                                             | Owning file                              | Batch       |
 | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ----------- |
@@ -373,8 +383,8 @@ teaching beat (NPC explanation), a retrieval beat (quiz) and an application beat
 | 1.8.1                                             | `systems-development-lifecycle`                                                                                                                            | new topic file when scoped               | Planned     |
 
 The win condition covers every topic that reaches `covered` with evidence in
-COVERAGE.md; as later zones are added the win set grows. Only `covered` topics with
-evidence are scoreable (architecture.md §6.3).
+`spec-topics.yaml`; as later zones are added the win set grows. Only `covered`
+topics with evidence are scoreable (architecture.md §6.3).
 
 ## 8. Hazard palette (game-wide)
 

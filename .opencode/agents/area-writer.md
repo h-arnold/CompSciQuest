@@ -46,10 +46,10 @@ and play-tester). In a card brief the output path is given in the brief and alwa
 and other multi-paragraph prose (a folded `>-` destroys paragraph breaks). Apply
 [N10](../../docs/content/narrative-principles.md#markdown-affordance-formatting-n10):
 bold marks a thing the player can handle, bold italic a person they can address,
-italic a way through; style only resolvable spans on first mention, keep to at
-most four bold and four italic spans per room description, and never use emphasis
-for rhetorical stress. Keep authoring metadata under `authoring:`, and never edit
-the schema, validator, generator or generated TypeScript.
+italic a way through; style only resolvable spans on first mention, style every
+interactable in a room description and nothing else, and never use emphasis for
+rhetorical stress. Keep authoring metadata under `authoring:`, and never edit the
+schema, validator, generator or generated TypeScript.
 
 **Ideation briefs.** When the brief asks for options and names no output path,
 this is a design stage, not a card job. Return two or three options in your
@@ -117,7 +117,7 @@ rules in view; they are the usual causes of validation failure:
 Use the
 [definition of done](../../docs/developer/areas.md#91-definition-of-done).
 Before finishing, check every ID and alias against the brief and the authored
-cards, every topic ID against the bible and `COVERAGE.md`, and re-read each
+cards, every topic ID against the bible and `docs/content/spec-topics.yaml`, and re-read each
 description for voice. Check that multi-paragraph room descriptions
 use literal `|` blocks, since a folded `>-` destroys paragraph breaks. Your final
 message must include the card path, room and topic IDs, flagged assumptions and

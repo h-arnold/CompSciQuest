@@ -104,7 +104,7 @@ export interface RoomStateDto {
 export interface NpcStateDto {
   readonly stateId: string;
   readonly knownTopics: readonly string[];
-  readonly inventory: readonly string[]; // items given/shown to this actor
+  readonly inventory: readonly string[]; // items given to this actor
   readonly activeNodeId?: string; // omitted when no node is active
   readonly topicUses: Readonly<Record<string, number>>;
 }
@@ -219,7 +219,8 @@ The save stores IDs, not content. Content must therefore declare:
   ([areas.md §3](areas.md#3-exits-and-items));
 - each area's `startRoomId` for hazard and quiz-failure teleports, as defined in
   [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions);
-- each topic's `status` and `evidence` in `COVERAGE.md`, used for the covered +
+- each topic's `status` and `evidence` in `docs/content/spec-topics.yaml`,
+  generated into `src/content/authored/spec-topics.ts`, used for the covered +
   evidence scoring rule and for the win check.
 
 Validation receives the content catalogues so it can check that referenced IDs
@@ -427,8 +428,9 @@ writes only its slot key.
 - Unknown extra v1 fields are ignored; missing and wrongly typed fields are
   rejected. Wrong and newer versions are rejected with distinct reasons, and
   content IDs are checked against the catalogues.
-- Every item has exactly one owner after `drop`, `give`, `show` and
-  `transfer-item`.
+- Every item has exactly one owner after `drop`, `give` and every
+  `transfer-item` effect, including one authored on a `show` topic. On a `show`
+  turn, an owner changes only through an authored `transfer-item` effect.
 - `score` is absent from the JSON and derived after restore; `maxScore` is
   refreshed from content.
 - `status` round-trips, and a won save does not re-emit `game-won`.

@@ -6,8 +6,10 @@ This document defines how approved content is authored, validated and turned
 into the runtime `ContentBundle`. It specifies the **mechanism**, not course
 facts or narrative: the bible, narrative principles and subsystem documents own
 what a card means; this document owns how it is stored, checked and generated.
-Course facts come from `docs/exam-specs/wjec-unit1.md` and the cited PDF, then
-`docs/coverage/COVERAGE.md`; the bible owns creative intent.
+Course facts come from `docs/exam-specs/wjec-unit1.md` and the cited PDF.
+`docs/content/spec-topics.yaml` is the authoring source for coverage facts and
+`docs/coverage/COVERAGE.md` is its readable mirror; the bible owns creative
+intent.
 
 ## 2. Authoring format
 
@@ -81,12 +83,25 @@ A world is declared once, in the `worlds` collection of the area whose
 `docs/content/spec-topics.yaml` grows as topics are created; do not enumerate
 the specification up front. Each entry follows the `SpecTopic` contract in
 [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures) and
-`src/core/scoring/SpecTopic.ts`, with `id` taken from a `## Topic: <id>` heading
-in `docs/coverage/COVERAGE.md`. World and area indexing stays in
-`SpecTopicCatalogue` and is not repeated on the entry; these fields are what
-`score-content` needs. Query the coverage graph (`graphify` from `docs/`, or the
-`coverage-local` MCP server) to find the topics that exist, and never invent a
-topic that has no coverage heading.
+`src/core/scoring/SpecTopic.ts`, with `id` taken from the bible's topic index and
+mirrored by a `## Topic: <id>` heading in `docs/coverage/COVERAGE.md`. A heading
+with no `SpecTopic` entry, or the reverse, is a pending integration task, not a
+covered topic. World and area indexing stays in `SpecTopicCatalogue` and is not
+repeated on the entry; these fields are what `score-content` needs. Query the
+coverage graph (`graphify` from `docs/`, or the `coverage-local` MCP server) to
+find the topics that exist, and never invent a topic that has no coverage
+heading.
+
+**Authority of the authoring files.** Cards under `docs/content/<area-id>/` and
+`spec-topics.yaml` are the record of what the game does. A card's `authoring:`
+block is the canonical home for the intent implemented in it: role, voice, area
+detail, fairness and evidence notes. `docs/content/topics/<spec-section>.md`
+holds the user-approved design and the zone-level decisions that precede cards.
+Once a card exists, its fields and `authoring:` block win for implemented
+content and intent; a topic file is not a second copy of card prose, IDs, flags,
+hint levels or profiles. Coverage facts — status, evidence, room IDs and score
+budgets — are authored in `spec-topics.yaml`; `COVERAGE.md` mirrors them for
+readers.
 
 ### Review labels
 
@@ -350,8 +365,8 @@ tests mix small injected fixtures with assertions over the generated
 | `docs/developer/**` — design decisions                    | user-owned design authority                   |
 | `docs/developer/**` — style, drift, duplication           | `docs` agent (documentation-style-guide.md)   |
 | root `README.md`                                          | `docs` agent                                  |
-| `docs/coverage/COVERAGE.md` — form                        | `docs` agent                                  |
-| `docs/coverage/COVERAGE.md` — coverage content            | `content-editor`                              |
+| `docs/coverage/COVERAGE.md` — form and mirror             | `docs` agent                                  |
+| Coverage facts in `spec-topics.yaml`                      | `content-editor` via writers                  |
 | `AGENTS.md` (delegation and routing)                      | `docs` agent                                  |
 | `opencode.json`, recorded design decisions                | user-owned                                    |
 
