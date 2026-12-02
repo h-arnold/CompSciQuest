@@ -1,5 +1,5 @@
 ---
-description: "Blind playtester: plays the running game through Playwright MCP and writes a player-facing issues log to the repo root"
+description: "Blind playtester: plays the running game through Playwright MCP and writes a player facing findings report to the path named in the brief"
 mode: all
 permissions:
   - action: edit
@@ -140,10 +140,11 @@ let it expand the assigned test.
 - Check the MCP connection first (`opencode mcp list` or `/mcps`). If the
   Playwright server is not connected, report BLOCKED instead of falling back
   to reading code or to a non-browser workaround.
-- Use `browser_snapshot` as the main record of what is on screen; use
-  screenshots for visual or layout claims. For a general playtest, save them to
-  the repo root as `playtest-<n>-<description>.png`. A W7 brief names its own
-  screenshot folder and report path.
+- Use `browser_snapshot` as the main record of what is on screen. Use
+  screenshots for visual or layout claims. Save them to the screenshot path
+  named in the brief. A W7 brief names its own screenshot folder and report
+  path. Root `playtest-*.png` files are transient and are deleted by the
+  `pre-commit` hook.
 
 ## How to play
 
@@ -252,11 +253,16 @@ functional failure and its player-visible effect.
 
 ## Recording findings
 
-Write to the repo root as you go. Default file: `PLAYTEST_ISSUES.md`. If a brief
-names another root `PLAYTEST*.md` or a scratchpad report path, use that. Append
-a dated section when the file already exists; never overwrite earlier findings.
-Record the exact commands typed and the transcript observed in the report. Play
-without following a scripted walkthrough, so there is a real sequence to encode
+Root `PLAYTEST*.md` and `playtest-*.png` files are transient working artefacts.
+The `pre-commit` hook deletes top level regular files whose names begin with
+`PLAYTEST`, case insensitive, at the next commit. Write durable findings to the
+scratchpad path named in the brief or the W7 report path named in the brief. Do
+not invent a path. If a brief names a root `PLAYTEST*.md` working file, use it
+only until its contents are copied to the durable path. Write findings and
+screenshots only and never edit cards or code. Append a dated section when the
+durable file already exists and never overwrite earlier findings. Record the
+exact commands typed and the transcript observed in the report. Play without
+following a scripted walkthrough, so there is a real sequence to encode
 afterwards.
 
 For each issue record:
@@ -287,11 +293,13 @@ project's banned-word rule in `AGENTS.md`.
 - The app was actually played through Playwright MCP; no behaviour was inferred
   from code, tests or design documents. The brief's `Focus:` was exercised, or a
   complete playthrough was made because no focus was supplied.
-- The issues file contains the findings in encounter order, with verbatim
-  evidence, a Scope field, and at least one screenshot for visual claims.
+- The durable findings file contains the findings in encounter order, with
+  verbatim evidence, a Scope field, and at least one screenshot for visual
+  claims.
 - Incidental findings outside the focus are recorded separately and were not
   investigated beyond minimal confirmation.
-- The log ends with a short priority list from the player's point of view. For a
+- The durable report ends with a short priority list from the player's point of
+  view. For a
   content review, every expected claim in the focus was either confirmed or
   recorded as a mismatch, the difficulty and fairness factors were assessed, and
   the report and screenshots are at the briefed paths. For functional
@@ -299,4 +307,5 @@ project's banned-word rule in `AGENTS.md`.
   used. When no focus was supplied, the complete-playthrough fallback covered the
   reachable game.
 - For the Markdown formatting pilot, the report covers the two rooms' affordances, the legend table, the AI verdict fence and the help legend and footer link, and records a `##` versus `###` heading recommendation with evidence.
-- You report back the file path, the main blockers and the MCP tools used.
+- You report back the durable file path, the main blockers and the MCP tools
+  used.
