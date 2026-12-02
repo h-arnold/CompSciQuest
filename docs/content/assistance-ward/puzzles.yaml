@@ -35,16 +35,20 @@ puzzles:
         are present and the dial is calibrated. You work from the recovery board,
         the dial labels, the pupils' fixed practice fixtures and the AI's audit.
       producedBy: >-
-        Examining `item-assistance-observation-card` and then asking Nia about the
-        observation card completes `topic-nia-observation`, which sets
-        `nia-observation-recovered`. Examining
-        `item-assistance-instruction-card` and then asking Mateo about the
-        instruction card completes `topic-mateo-instruction`, which sets
-        `mateo-reading-recovered`. Completing Priya's choose-then-justify exchange
-        through `topic-priya-choice-start`, `topic-priya-choice-made` and
+        Examining `item-assistance-observation-card` is the guided route; the
+        topic does not gate on it. Asking Nia about the observation card
+        completes `topic-nia-observation`, which sets `nia-observation-recovered`.
+        Examining `item-assistance-instruction-card` is the guided route; the
+        topic does not gate on it. Asking Mateo about the instruction card
+        completes `topic-mateo-instruction`, which sets
+        `mateo-reading-recovered`. Priya's guided route is talking to her and
+        choosing the audit card line; no examined item is tracked for her.
+        Completing Priya's choose-then-justify exchange through
+        `topic-priya-choice-start`, `topic-priya-choice-made` and
         `topic-priya-choice-reason` sets `priya-reasoning-recovered` at the final
-        topic. Examining `item-assistance-practice-crank` and then asking Kofi
-        about the practice crank completes `topic-kofi-practice-cycle`, which sets
+        topic. Examining `item-assistance-practice-crank` is the guided route;
+        the topic does not gate on it. Asking Kofi about the practice crank
+        completes `topic-kofi-practice-cycle`, which sets
         `kofi-operation-recovered`. The `onPass` effects of
         `quiz-assistance-orientation` set
         `quiz-passed:quiz-assistance-orientation`. The approved conditional
@@ -56,7 +60,8 @@ puzzles:
         tour turns; all six child flags must hold before the puzzle can solve. The
         successful `use assistance dial` producer landed in W6 as an approved
         content-declared action. This card does not author an interaction or claim
-        to implement the runtime itself.
+        to implement the runtime itself. The examine is the guided route, not a
+        condition; the recovery topics do not gate on it.
       clues:
         - >-
           `room-assistance-records`, `item-assistance-recovery-board` text:
