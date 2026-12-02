@@ -22,7 +22,6 @@ area declares `startRoomId: room-arrival`. `GameState.createInitial()` resolves
 (`application-and-ui.md` §3.2, `src/core/GameState.ts` L104–115). Lives start at 3
 and reset on area change (application-and-ui.md §3.2).
 
-
 ## 1. Win set and completion sources
 
 Per application-and-ui.md §11, `game-won` fires when every mapped spec topic with
