@@ -475,7 +475,16 @@ conversationTopics:
   - id: topic-loomwright-pseudocode
     actorId: npc-the-loomwright
     match: { kind: askTell, objectIds: [algorithms-and-pseudocode] }
-    isActive: { kind: not, of: { kind: npc-knows, actorId: npc-the-loomwright, topicId: algorithms-and-pseudocode } }
+    isActive:
+      {
+        kind: not,
+        of:
+          {
+            kind: npc-knows,
+            actorId: npc-the-loomwright,
+            topicId: algorithms-and-pseudocode,
+          },
+      }
     responses:
       - >-
         A pattern is set down twice, so that either copy can be read aloud to
@@ -488,8 +497,16 @@ conversationTopics:
         five shapes stencilled in the wood first.
     strategy: { kind: once }
     effects:
-      - { kind: learn-topic, actorId: npc-the-loomwright, topicId: algorithms-and-pseudocode }
-      - { kind: enter-node, actorId: npc-the-loomwright, nodeId: node-loomwright-demonstration }
+      - {
+          kind: learn-topic,
+          actorId: npc-the-loomwright,
+          topicId: algorithms-and-pseudocode,
+        }
+      - {
+          kind: enter-node,
+          actorId: npc-the-loomwright,
+          nodeId: node-loomwright-demonstration,
+        }
     prompt: >-
       (You could ask about the shapes.)
     authoring:
@@ -552,7 +569,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-pattern-bureau }
-        - { kind: npc-knows, actorId: npc-the-loomwright, topicId: algorithms-and-pseudocode }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-loomwright,
+            topicId: algorithms-and-pseudocode,
+          }
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-pattern-bureau } }
     responses:
       - >-
@@ -566,7 +587,11 @@ conversationTopics:
         give me the demonstration.
     strategy: { kind: rotating }
     effects:
-      - { kind: start-quiz, quizId: quiz-pattern-bureau, actorId: npc-the-loomwright }
+      - {
+          kind: start-quiz,
+          quizId: quiz-pattern-bureau,
+          actorId: npc-the-loomwright,
+        }
     prompt: >-
       (You could ask for the demonstration.)
     authoring:
@@ -649,8 +674,16 @@ conversationTopics:
         as the mill would answer, and the plate is satisfied. Begin.
     strategy: { kind: rotating }
     effects:
-      - { kind: set-actor-state, actorId: npc-the-loomwright, stateId: actorstate-loomwright-complete }
-      - { kind: start-quiz, quizId: quiz-finished-rail, actorId: npc-the-loomwright }
+      - {
+          kind: set-actor-state,
+          actorId: npc-the-loomwright,
+          stateId: actorstate-loomwright-complete,
+        }
+      - {
+          kind: start-quiz,
+          quizId: quiz-finished-rail,
+          actorId: npc-the-loomwright,
+        }
     prompt: >-
       (You could ask the Loomwright to audit the despatch.)
     authoring:
@@ -732,7 +765,16 @@ conversationTopics:
   - id: topic-warp-dresser-order
     actorId: npc-the-warp-dresser
     match: { kind: askTell, objectIds: [programming-constructs] }
-    isActive: { kind: not, of: { kind: npc-knows, actorId: npc-the-warp-dresser, topicId: programming-constructs } }
+    isActive:
+      {
+        kind: not,
+        of:
+          {
+            kind: npc-knows,
+            actorId: npc-the-warp-dresser,
+            topicId: programming-constructs,
+          },
+      }
     responses:
       - >-
         Sorry. Sorry. The loom first. The dressing order is what the spec
@@ -743,7 +785,11 @@ conversationTopics:
         the loom. Have the order by heart, then ask me for the demonstration.
     strategy: { kind: once }
     effects:
-      - { kind: learn-topic, actorId: npc-the-warp-dresser, topicId: programming-constructs }
+      - {
+          kind: learn-topic,
+          actorId: npc-the-warp-dresser,
+          topicId: programming-constructs,
+        }
     prompt: >-
       (You could ask about the dressing order.)
     authoring:
@@ -771,7 +817,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-threading-order }
-        - { kind: npc-knows, actorId: npc-the-warp-dresser, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-warp-dresser,
+            topicId: programming-constructs,
+          }
         - { kind: not, of: { kind: flag-set, flag: threading-ordered } }
     responses:
       - >-
@@ -815,7 +865,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-threading-order }
-        - { kind: npc-knows, actorId: npc-the-warp-dresser, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-warp-dresser,
+            topicId: programming-constructs,
+          }
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-threading-order } }
     responses:
       - >-
@@ -831,7 +885,11 @@ conversationTopics:
         grudge against trying.
     strategy: { kind: rotating }
     effects:
-      - { kind: start-quiz, quizId: quiz-threading-order, actorId: npc-the-warp-dresser }
+      - {
+          kind: start-quiz,
+          quizId: quiz-threading-order,
+          actorId: npc-the-warp-dresser,
+        }
     prompt: >-
       (You could ask for the demonstration.)
     authoring:
@@ -858,7 +916,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-threading-order }
-        - { kind: npc-knows, actorId: npc-the-warp-dresser, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-warp-dresser,
+            topicId: programming-constructs,
+          }
         - { kind: flag-set, flag: threading-ordered }
     responses:
       - >-
@@ -869,7 +931,11 @@ conversationTopics:
         talking over the loom. Thank you.
     strategy: { kind: once }
     effects:
-      - { kind: set-actor-state, actorId: npc-the-warp-dresser, stateId: actorstate-warp-dresser-orderly }
+      - {
+          kind: set-actor-state,
+          actorId: npc-the-warp-dresser,
+          stateId: actorstate-warp-dresser-orderly,
+        }
     prompt: >-
       (You could ask how the cloth is dressing now.)
     authoring:
@@ -902,7 +968,12 @@ conversationTopics:
         hangers.
     strategy: { kind: once }
     effects:
-      - { kind: transfer-item, itemId: item-pattern-card-sequence, fromOwnerId: 'player', toOwnerId: npc-the-warp-dresser }
+      - {
+          kind: transfer-item,
+          itemId: item-pattern-card-sequence,
+          fromOwnerId: 'player',
+          toOwnerId: npc-the-warp-dresser,
+        }
       - { kind: set-flag, flag: card-sequence-given, value: true }
       - kind: message
         text: >-
@@ -932,7 +1003,12 @@ conversationTopics:
     actorId: npc-the-warp-dresser
     match:
       kind: give
-      itemIds: [item-pattern-card-selection, item-pattern-card-count-iteration, item-pattern-card-condition-iteration]
+      itemIds:
+        [
+          item-pattern-card-selection,
+          item-pattern-card-count-iteration,
+          item-pattern-card-condition-iteration,
+        ]
     isActive:
       kind: any
       of:
@@ -1013,7 +1089,16 @@ conversationTopics:
   - id: topic-shed-opener-selection
     actorId: npc-the-shed-opener
     match: { kind: askTell, objectIds: [programming-constructs] }
-    isActive: { kind: not, of: { kind: npc-knows, actorId: npc-the-shed-opener, topicId: programming-constructs } }
+    isActive:
+      {
+        kind: not,
+        of:
+          {
+            kind: npc-knows,
+            actorId: npc-the-shed-opener,
+            topicId: programming-constructs,
+          },
+      }
     responses:
       - >-
         The shed is the gap a loom opens when some threads lift and the rest
@@ -1024,7 +1109,11 @@ conversationTopics:
         logic straight, then ask me for the demonstration.
     strategy: { kind: once }
     effects:
-      - { kind: learn-topic, actorId: npc-the-shed-opener, topicId: programming-constructs }
+      - {
+          kind: learn-topic,
+          actorId: npc-the-shed-opener,
+          topicId: programming-constructs,
+        }
     prompt: >-
       (You could ask about the missing else.)
     authoring:
@@ -1052,7 +1141,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-colour-court }
-        - { kind: npc-knows, actorId: npc-the-shed-opener, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-shed-opener,
+            topicId: programming-constructs,
+          }
         - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
     responses:
       - >-
@@ -1092,7 +1185,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-colour-court }
-        - { kind: npc-knows, actorId: npc-the-shed-opener, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-shed-opener,
+            topicId: programming-constructs,
+          }
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-colour-court } }
     responses:
       - >-
@@ -1107,7 +1204,11 @@ conversationTopics:
         it carries, then commit.
     strategy: { kind: rotating }
     effects:
-      - { kind: start-quiz, quizId: quiz-colour-court, actorId: npc-the-shed-opener }
+      - {
+          kind: start-quiz,
+          quizId: quiz-colour-court,
+          actorId: npc-the-shed-opener,
+        }
     prompt: >-
       (You could ask for the demonstration.)
     authoring:
@@ -1134,7 +1235,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-colour-court }
-        - { kind: npc-knows, actorId: npc-the-shed-opener, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-shed-opener,
+            topicId: programming-constructs,
+          }
         - { kind: flag-set, flag: colours-lifted }
     responses:
       - >-
@@ -1144,7 +1249,11 @@ conversationTopics:
         me. For the trays. Also, slightly, for me. Do not quote that.
     strategy: { kind: once }
     effects:
-      - { kind: set-actor-state, actorId: npc-the-shed-opener, stateId: actorstate-shed-opener-sorted }
+      - {
+          kind: set-actor-state,
+          actorId: npc-the-shed-opener,
+          stateId: actorstate-shed-opener-sorted,
+        }
     prompt: >-
       (You could ask how the trays are running now.)
     authoring:
@@ -1210,7 +1319,12 @@ conversationTopics:
         orderly.
     strategy: { kind: once }
     effects:
-      - { kind: transfer-item, itemId: item-pattern-card-selection, fromOwnerId: 'player', toOwnerId: npc-the-shed-opener }
+      - {
+          kind: transfer-item,
+          itemId: item-pattern-card-selection,
+          fromOwnerId: 'player',
+          toOwnerId: npc-the-shed-opener,
+        }
       - { kind: set-flag, flag: card-selection-given, value: true }
       - kind: message
         text: >-
@@ -1240,7 +1354,12 @@ conversationTopics:
     actorId: npc-the-shed-opener
     match:
       kind: give
-      itemIds: [item-pattern-card-sequence, item-pattern-card-count-iteration, item-pattern-card-condition-iteration]
+      itemIds:
+        [
+          item-pattern-card-sequence,
+          item-pattern-card-count-iteration,
+          item-pattern-card-condition-iteration,
+        ]
     isActive:
       kind: any
       of:
@@ -1317,7 +1436,16 @@ conversationTopics:
   - id: topic-weft-tally-count
     actorId: npc-the-weft-tally
     match: { kind: askTell, objectIds: [programming-constructs] }
-    isActive: { kind: not, of: { kind: npc-knows, actorId: npc-the-weft-tally, topicId: programming-constructs } }
+    isActive:
+      {
+        kind: not,
+        of:
+          {
+            kind: npc-knows,
+            actorId: npc-the-weft-tally,
+            topicId: programming-constructs,
+          },
+      }
     responses:
       - >-
         The weft is the thread that crosses the warp. Each pass of the shuttle
@@ -1330,7 +1458,11 @@ conversationTopics:
         you ask.
     strategy: { kind: once }
     effects:
-      - { kind: learn-topic, actorId: npc-the-weft-tally, topicId: programming-constructs }
+      - {
+          kind: learn-topic,
+          actorId: npc-the-weft-tally,
+          topicId: programming-constructs,
+        }
     prompt: >-
       (You could ask about the passes.)
     authoring:
@@ -1360,7 +1492,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-weft-counter }
-        - { kind: npc-knows, actorId: npc-the-weft-tally, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-weft-tally,
+            topicId: programming-constructs,
+          }
         - { kind: flag-set, flag: pad-checked }
         - { kind: not, of: { kind: flag-set, flag: weft-counted } }
         - { kind: not, of: { kind: flag-set, flag: weft-ratchet-heard } }
@@ -1419,7 +1555,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-weft-counter }
-        - { kind: npc-knows, actorId: npc-the-weft-tally, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-weft-tally,
+            topicId: programming-constructs,
+          }
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-weft-tally } }
     responses:
       - >-
@@ -1433,7 +1573,11 @@ conversationTopics:
         books favour promises.
     strategy: { kind: rotating }
     effects:
-      - { kind: start-quiz, quizId: quiz-weft-tally, actorId: npc-the-weft-tally }
+      - {
+          kind: start-quiz,
+          quizId: quiz-weft-tally,
+          actorId: npc-the-weft-tally,
+        }
     prompt: >-
       (You could ask for the demonstration.)
     authoring:
@@ -1461,7 +1605,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-weft-counter }
-        - { kind: npc-knows, actorId: npc-the-weft-tally, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-weft-tally,
+            topicId: programming-constructs,
+          }
         - { kind: flag-set, flag: pad-checked }
         - { kind: flag-set, flag: weft-counted }
         - { kind: flag-set, flag: pass-count-predicted }
@@ -1473,7 +1621,11 @@ conversationTopics:
         spring to say it to the loom rather than on its behalf.
     strategy: { kind: once }
     effects:
-      - { kind: set-actor-state, actorId: npc-the-weft-tally, stateId: actorstate-weft-tally-exact }
+      - {
+          kind: set-actor-state,
+          actorId: npc-the-weft-tally,
+          stateId: actorstate-weft-tally-exact,
+        }
     prompt: >-
       (You could ask her to count the passes.)
     authoring:
@@ -1500,7 +1652,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-weft-counter }
-        - { kind: npc-knows, actorId: npc-the-weft-tally, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-weft-tally,
+            topicId: programming-constructs,
+          }
         - { kind: not, of: { kind: flag-set, flag: pad-checked } }
     responses:
       - >-
@@ -1585,7 +1741,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-weft-counter }
-        - { kind: npc-knows, actorId: npc-the-weft-tally, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-weft-tally,
+            topicId: programming-constructs,
+          }
         - { kind: flag-set, flag: pad-checked }
         - { kind: flag-set, flag: weft-ratchet-heard }
         - { kind: not, of: { kind: flag-set, flag: pass-count-predicted } }
@@ -1646,7 +1806,12 @@ conversationTopics:
         again, without favour.
     strategy: { kind: once }
     effects:
-      - { kind: transfer-item, itemId: item-pattern-card-count-iteration, fromOwnerId: 'player', toOwnerId: npc-the-weft-tally }
+      - {
+          kind: transfer-item,
+          itemId: item-pattern-card-count-iteration,
+          fromOwnerId: 'player',
+          toOwnerId: npc-the-weft-tally,
+        }
       - { kind: set-flag, flag: card-count-given, value: true }
       - kind: message
         text: >-
@@ -1676,7 +1841,12 @@ conversationTopics:
     actorId: npc-the-weft-tally
     match:
       kind: give
-      itemIds: [item-pattern-card-sequence, item-pattern-card-selection, item-pattern-card-condition-iteration]
+      itemIds:
+        [
+          item-pattern-card-sequence,
+          item-pattern-card-selection,
+          item-pattern-card-condition-iteration,
+        ]
     isActive:
       kind: any
       of:
@@ -1881,7 +2051,16 @@ conversationTopics:
   - id: topic-selvedge-warden-until
     actorId: npc-the-selvedge-warden
     match: { kind: askTell, objectIds: [programming-constructs] }
-    isActive: { kind: not, of: { kind: npc-knows, actorId: npc-the-selvedge-warden, topicId: programming-constructs } }
+    isActive:
+      {
+        kind: not,
+        of:
+          {
+            kind: npc-knows,
+            actorId: npc-the-selvedge-warden,
+            topicId: programming-constructs,
+          },
+      }
     responses:
       - >-
         What you watch is the selvedge, the woven edge that should finish
@@ -1895,8 +2074,16 @@ conversationTopics:
         of the weft.
     strategy: { kind: once }
     effects:
-      - { kind: learn-topic, actorId: npc-the-selvedge-warden, topicId: programming-constructs }
-      - { kind: enter-node, actorId: npc-the-selvedge-warden, nodeId: node-selvedge-signal }
+      - {
+          kind: learn-topic,
+          actorId: npc-the-selvedge-warden,
+          topicId: programming-constructs,
+        }
+      - {
+          kind: enter-node,
+          actorId: npc-the-selvedge-warden,
+          nodeId: node-selvedge-signal,
+        }
     prompt: >-
       (You could ask about the cloth's end.)
     authoring:
@@ -1924,16 +2111,22 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-endless-selvedge }
-        - { kind: npc-knows, actorId: npc-the-selvedge-warden, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-selvedge-warden,
+            topicId: programming-constructs,
+          }
         - {
             kind: not,
-            of: {
-              kind: all,
-              of: [
-                { kind: flag-set, flag: condition-plate-set },
-                { kind: flag-set, flag: rogue-thread-filed },
-              ],
-            },
+            of:
+              {
+                kind: all,
+                of:
+                  [
+                    { kind: flag-set, flag: condition-plate-set },
+                    { kind: flag-set, flag: rogue-thread-filed },
+                  ],
+              },
           }
     responses:
       - >-
@@ -1976,7 +2169,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-endless-selvedge }
-        - { kind: npc-knows, actorId: npc-the-selvedge-warden, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-selvedge-warden,
+            topicId: programming-constructs,
+          }
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-selvedge } }
     responses:
       - >-
@@ -1990,7 +2187,11 @@ conversationTopics:
         demonstration.
     strategy: { kind: rotating }
     effects:
-      - { kind: start-quiz, quizId: quiz-selvedge, actorId: npc-the-selvedge-warden }
+      - {
+          kind: start-quiz,
+          quizId: quiz-selvedge,
+          actorId: npc-the-selvedge-warden,
+        }
     prompt: >-
       (You could ask for the demonstration.)
     authoring:
@@ -2018,7 +2219,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-endless-selvedge }
-        - { kind: npc-knows, actorId: npc-the-selvedge-warden, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-selvedge-warden,
+            topicId: programming-constructs,
+          }
         - { kind: flag-set, flag: condition-plate-set }
         - { kind: flag-set, flag: rogue-thread-filed }
     responses:
@@ -2030,7 +2235,11 @@ conversationTopics:
         plate ever gave me.
     strategy: { kind: once }
     effects:
-      - { kind: set-actor-state, actorId: npc-the-selvedge-warden, stateId: actorstate-selvedge-warden-dismissed }
+      - {
+          kind: set-actor-state,
+          actorId: npc-the-selvedge-warden,
+          stateId: actorstate-selvedge-warden-dismissed,
+        }
     prompt: >-
       (You could ask how the edge ended.)
     authoring:
@@ -2128,7 +2337,12 @@ conversationTopics:
         table approves of you. It approved the moment you came in.
     strategy: { kind: once }
     effects:
-      - { kind: transfer-item, itemId: item-pattern-card-condition-iteration, fromOwnerId: 'player', toOwnerId: npc-the-selvedge-warden }
+      - {
+          kind: transfer-item,
+          itemId: item-pattern-card-condition-iteration,
+          fromOwnerId: 'player',
+          toOwnerId: npc-the-selvedge-warden,
+        }
       - { kind: set-flag, flag: card-condition-given, value: true }
       - kind: message
         text: >-
@@ -2159,7 +2373,12 @@ conversationTopics:
     actorId: npc-the-selvedge-warden
     match:
       kind: give
-      itemIds: [item-pattern-card-sequence, item-pattern-card-selection, item-pattern-card-count-iteration]
+      itemIds:
+        [
+          item-pattern-card-sequence,
+          item-pattern-card-selection,
+          item-pattern-card-count-iteration,
+        ]
     isActive:
       kind: any
       of:
@@ -2240,7 +2459,15 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-bobbin-window }
-        - { kind: not, of: { kind: npc-knows, actorId: npc-the-bobbin-lad, topicId: programming-constructs } }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-the-bobbin-lad,
+                topicId: programming-constructs,
+              },
+          }
     responses:
       - >-
         Trade, plain and quick: bobbins in, cloth out. The spec's input and
@@ -2250,7 +2477,11 @@ conversationTopics:
         printer has been printing while the order was being ignored.
     strategy: { kind: once }
     effects:
-      - { kind: learn-topic, actorId: npc-the-bobbin-lad, topicId: programming-constructs }
+      - {
+          kind: learn-topic,
+          actorId: npc-the-bobbin-lad,
+          topicId: programming-constructs,
+        }
     prompt: >-
       (You could ask what the despatch printer prints.)
     authoring:
@@ -2284,7 +2515,11 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-bobbin-window }
-        - { kind: npc-knows, actorId: npc-the-bobbin-lad, topicId: programming-constructs }
+        - {
+            kind: npc-knows,
+            actorId: npc-the-bobbin-lad,
+            topicId: programming-constructs,
+          }
     responses:
       - >-
         See the despatch printer: Average: and nothing after it. Why? The

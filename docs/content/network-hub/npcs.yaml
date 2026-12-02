@@ -6,8 +6,7 @@ topicIds: []
 conversationTopics:
   - id: topic-ai-escape
     actorId: npc-the-ai
-    match:
-      { kind: ask, objectIds: [] }
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-network-hub }
     responses:
       - >-

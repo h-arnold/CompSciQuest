@@ -26,7 +26,12 @@ hintSequences:
           commit to an answer. The shapes stencilled into the Bureau woodwork
           are the flowchart's five working symbols. You can ask to hear the
           demonstration again.
-        unlock: { kind: counter-at-least, key: failed-attempts:quiz-pattern-bureau, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: failed-attempts:quiz-pattern-bureau,
+            value: 1,
+          }
       - level: 2
         text: >-
           Sit with the card and say what each line is for. Pseudo code puts one
@@ -36,7 +41,12 @@ hintSequences:
           bobbins or figures come in and go out. A rectangle is a process, the
           work done in between. A diamond is a decision, a question the cloth
           must settle before the run goes on.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-pattern-bureau, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-pattern-bureau,
+            value: 1,
+          }
       - level: 3
         text: >-
           A diamond asks its question and both of its exits matter. One arm runs
@@ -45,7 +55,12 @@ hintSequences:
           Start at the rounded terminator and finish at the rounded terminator.
           Let each shape say the one thing shapes say. Then say what sits on the
           rail at the end, in your own words, one figure to a line.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-pattern-bureau, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-pattern-bureau,
+            value: 2,
+          }
     autoOfferAfter: 1
     cooldownTurns: 2
 
@@ -62,7 +77,12 @@ hintSequences:
           which shade comes first, which comes next and which comes last. If the
           figures are hard to follow, ask the Dresser to read the paper aloud
           again.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-dress-the-warp, value: 3 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-dress-the-warp,
+            value: 3,
+          }
       - level: 2
         text: >-
           Sequence is the formal name for one step after another. The mill calls
@@ -71,14 +91,24 @@ hintSequences:
           first stripe, then cross stripe, then border, then hem. A card hung
           out of turn shows across the whole cloth, so let no later step jump
           the queue.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-threading-order, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-threading-order,
+            value: 1,
+          }
       - level: 3
         text: >-
           The Warp Walk reads the hangers from ground to hem. It lights the
           threading proof only when each card carries the number the paper gave
           it and no step has jumped the queue. Work the order out from the paper
           yourself, then let the Walk check it.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-threading-order, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-threading-order,
+            value: 2,
+          }
     autoOfferAfter: 1
     cooldownTurns: 2
 
@@ -96,7 +126,12 @@ hintSequences:
           The mill calls it which colours lift. Selection is the formal name. A condition lifts some threads
           and drops the rest, and no pick runs both arms of a branch. Read the
           condition before you decide where a pick goes.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-lift-the-shed, value: 3 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-lift-the-shed,
+            value: 3,
+          }
       - level: 2
         text: >-
           The plate's condition chooses and the pick obeys it. A pick that
@@ -106,7 +141,12 @@ hintSequences:
           in the plain rectangular one. Neither arm runs until both plates sit
           home. Read the condition before you route the tray's picks 9, 12 and
           15. Those numbers are the court's rehearsals, not the cloth itself.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-colour-court, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-colour-court,
+            value: 1,
+          }
       - level: 3
         text: >-
           Seat the shed plate in its diamond slot and the else plate in its
@@ -116,7 +156,12 @@ hintSequences:
           as you route. With the else plate seated, a pick that fails the
           condition posts routine and the pile holds. A routine label among the
           picks tells you the court is sorted.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-colour-court, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-colour-court,
+            value: 2,
+          }
     autoOfferAfter: 1
     cooldownTurns: 2
 
@@ -133,14 +178,20 @@ hintSequences:
           fewer. Ask her to count aloud again before you run the loom. Let the
           chalk on the bailing bench show what the bound divides. The chalk
           keeps whole bundles only, with the remainder posted over.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-seat-the-ratchet, value: 3 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-seat-the-ratchet,
+            value: 3,
+          }
       - level: 2
         text: >-
           Iteration with a set count keeps its promise through an incremental
           count. Each pass adds one, as in `count = count + 1`, and the bound
           stops the asking. The slip tooth is the cousin's addition. It has been
           telling the ratchet otherwise, so the loom cannot hold ten.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-weft-tally, value: 1 }
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-weft-tally, value: 1 }
       - level: 3
         text: >-
           Look again at the slip tooth and the counting ratchet. The tooth is
@@ -151,7 +202,8 @@ hintSequences:
           your prediction to the Weft Tally before the loom runs. Seat the
           bound at ten and let the chalk say what the remainder does. A
           pattern posts whole bundles only, never the drift a tooth slips in.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-weft-tally, value: 2 }
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-weft-tally, value: 2 }
     autoOfferAfter: 1
     cooldownTurns: 2
 
@@ -169,7 +221,12 @@ hintSequences:
           without a desk. The counterfoil drawer at the Warden's end of the room
           holds paperwork that ends a loop. The rogue thread is a signal, not a
           datum, and filings go where filings go.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-close-the-selvedge, value: 3 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-close-the-selvedge,
+            value: 3,
+          }
       - level: 2
         text: >-
           Iteration that runs until a condition is met starts with the body and
@@ -178,7 +235,8 @@ hintSequences:
           bound. The rogue thread is the mill's rogue value, the dyed colour that
           never arises in this pattern. It reads minus one. It goes to the
           counterfoil drawer, filed like any other signal the mill cannot weave.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-selvedge, value: 1 }
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-selvedge, value: 1 }
       - level: 3
         text: >-
           The until plate goes on the exit gate so the loom asks its question
@@ -187,7 +245,8 @@ hintSequences:
           never ends and the whist evening at the back of the weft never closes
           either. The edge stops because the work says so. The Warden's
           patience, budgeted as it is, thanks you.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-selvedge, value: 2 }
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-selvedge, value: 2 }
     autoOfferAfter: 1
     cooldownTurns: 2
 
@@ -203,7 +262,12 @@ hintSequences:
           until a prediction is on record, and neither will the quiz behind it.
           Say what the final cloth will read, in your own words, before you ask
           the mill to weave it.
-        unlock: { kind: counter-at-least, key: failed-attempts:quiz-finished-rail, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: failed-attempts:quiz-finished-rail,
+            value: 1,
+          }
       - level: 2
         text: >-
           The master cloth joins the four mended procedures. Sequence lays the
@@ -212,14 +276,24 @@ hintSequences:
           in pseudo code and once in shapes, with input to output in a straight
           run. The joining is synthesis. Each construct is the same algorithm
           seen from a different room.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-finished-rail, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-finished-rail,
+            value: 1,
+          }
       - level: 3
         text: >-
           Walk the questions one at a time. For each, find the construct that
           carries it. It may be sequence, selection, a bound on iteration or the
           seam between input and output. Say what each shape commits before you
           commit with it. The rail stamps no cloth it has not seen predicted.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-finished-rail, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-finished-rail,
+            value: 2,
+          }
     autoOfferAfter: 1
     cooldownTurns: 2
 
@@ -239,7 +313,12 @@ hintSequences:
           by the despatch plate, and its addresses have stopped reading as
           places. Stand at each end of the window. Ask what each instrument is
           for and what it would take to do its work again.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-mend-the-bell, value: 3 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-mend-the-bell,
+            value: 3,
+          }
       - level: 2
         text: >-
           Two fixtures carry the window's two jobs, and each wants its own
@@ -251,7 +330,12 @@ hintSequences:
           carries a word it never earned and every letter is still in the rack,
           waiting to be put back. Neither fixture mends by being looked at, and
           the Bobbin Lad mends neither for you.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-bobbin-window, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-bobbin-window,
+            value: 1,
+          }
       - level: 3
         text: >-
           Carry the wire to the window and seat it on the intake bell's hook so
@@ -261,6 +345,11 @@ hintSequences:
           name back letter by letter until the line reads as a place again. Work
           the rack through every address before you call the trade open. The
           last name, like the rest, is yours to read.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-bobbin-window, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-bobbin-window,
+            value: 2,
+          }
     autoOfferAfter: 1
     cooldownTurns: 2

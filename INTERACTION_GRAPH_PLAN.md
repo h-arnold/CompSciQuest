@@ -16,14 +16,14 @@ Do not widen the current codebase graph at `graphify-out/graph.json` and do not 
 
 ## Artefacts
 
-* `tools/content/graph.ts` owns graph construction and serialisation. It is new source code.
-* `tools/content/emit.ts` keeps ownership of compact catalogue emission and gains a line index helper. Its generated TypeScript output must stay byte identical.
-* `tools/content/generate.ts` gains a shared catalogue build seam so the TypeScript files and the graph come from one pass.
-* `tools/content/cli.ts` gains a `graph` command. The existing `generate` command writes both the TypeScript catalogues and the graph.
-* `package.json` gains `content:graph`. The user owned configuration rule does not cover this file, so `code-implementer` may edit it.
-* `graphify-out/interactions/graph.json` is the committed, generated graph.
-* `graphify-out/interactions/GRAPH_REPORT.md`, `graph.html` and wiki output are optional review aids produced by Graphify exports from that graph.
-* `docs/developer/content-toolchain.md` gains a short section describing the new artefact and its regeneration command. The `docs` agent owns that edit in the same slice.
+- `tools/content/graph.ts` owns graph construction and serialisation. It is new source code.
+- `tools/content/emit.ts` keeps ownership of compact catalogue emission and gains a line index helper. Its generated TypeScript output must stay byte identical.
+- `tools/content/generate.ts` gains a shared catalogue build seam so the TypeScript files and the graph come from one pass.
+- `tools/content/cli.ts` gains a `graph` command. The existing `generate` command writes both the TypeScript catalogues and the graph.
+- `package.json` gains `content:graph`. The user owned configuration rule does not cover this file, so `code-implementer` may edit it.
+- `graphify-out/interactions/graph.json` is the committed, generated graph.
+- `graphify-out/interactions/GRAPH_REPORT.md`, `graph.html` and wiki output are optional review aids produced by Graphify exports from that graph.
+- `docs/developer/content-toolchain.md` gains a short section describing the new artefact and its regeneration command. The `docs` agent owns that edit in the same slice.
 
 No generated TypeScript file is hand edited.
 
@@ -35,17 +35,17 @@ The `interactions-local` server runs `graphify-mcp` against `graphify-out/intera
 
 Agent briefs must name all three graph servers and state which one owns the question:
 
-* `graphify-local` for code structure, call paths and toolchain implementation.
-* `coverage-local` for specification topics and the coverage map.
-* `interactions-local` for authored entity chains and gameplay reachability.
+- `graphify-local` for code structure, call paths and toolchain implementation.
+- `coverage-local` for specification topics and the coverage map.
+- `interactions-local` for authored entity chains and gameplay reachability.
 
 Workers use the MCP equivalents of the CLI operations they already know:
 
-* `query` for a broad neighbourhood after vocabulary expansion from node labels.
-* `path` for a chain such as an item to a flag to an exit gate.
-* `explain` for one entity and its direct connections.
-* `affected` for reverse reachability and blast radius.
-* `god-nodes` for hubs such as a widely used flag or room.
+- `query` for a broad neighbourhood after vocabulary expansion from node labels.
+- `path` for a chain such as an item to a flag to an exit gate.
+- `explain` for one entity and its direct connections.
+- `affected` for reverse reachability and blast radius.
+- `god-nodes` for hubs such as a widely used flag or room.
 
 Every report that uses the graph includes a short Graph trace naming the expanded tokens and the cited nodes. A claim about authored content cites `source_file` and `source_location`. Graph edges are leads to confirm in the canonical card or generated entry, never a verdict on its own.
 
@@ -76,10 +76,10 @@ graphify export html --graph graphify-out/interactions/graph.json
 
 The emitted JSON follows the Graphify graph file shape:
 
-* `directed` is `true`, because interaction order matters.
-* `multigraph` is `false` in the first version. Parallel relationships are avoided by giving each pair one edge whose `relation` names the role and whose metadata carries the detail.
-* `nodes` uses stable ids and human readable labels.
-* `links` carries `source`, `target`, `relation`, `confidence`, `source_file`, `source_location` and `_origin`.
+- `directed` is `true`, because interaction order matters.
+- `multigraph` is `false` in the first version. Parallel relationships are avoided by giving each pair one edge whose `relation` names the role and whose metadata carries the detail.
+- `nodes` uses stable ids and human readable labels.
+- `links` carries `source`, `target`, `relation`, `confidence`, `source_file`, `source_location` and `_origin`.
 
 A node looks like this:
 
@@ -107,21 +107,21 @@ Node ids are prefixed and normalised from canonical ids. Labels keep the authore
 
 Create a node for each canonical entry in the generated catalogues:
 
-* world
-* area
-* room
-* item
-* actor
-* actor state
-* conversation topic
-* conversation node
-* quiz
-* question
-* puzzle
-* hazard
-* hint sequence
-* specification topic
-* flag
+- world
+- area
+- room
+- item
+- actor
+- actor state
+- conversation topic
+- conversation node
+- quiz
+- question
+- puzzle
+- hazard
+- hint sequence
+- specification topic
+- flag
 
 Flags become nodes only when a canonical effect or condition names them. No flag is invented.
 
@@ -129,21 +129,21 @@ Flags become nodes only when a canonical effect or condition names them. No flag
 
 Every edge is `EXTRACTED` from a canonical field. Effects are stored on the edge metadata rather than as free text.
 
-* world contains area, from `areaIds`.
-* area contains room, from `roomIds`.
-* room exits to room, from `exits.targetRoomId`, with direction and any preconditions on the edge.
-* room holds item, from `item.initialRoom`.
-* item acts on item, from `targetedUses.targetId`, with the use room and effect flags on the edge.
-* actor speaks topic, from `topic.actorId`.
-* topic active in room, from `isActive` and nested `in-room` conditions.
-* topic references item, from `match.objectIds` and item bearing effects.
-* topic starts quiz, from `effects.start-quiz`.
-* topic requires flag, from flag conditions in `isActive`.
-* topic sets flag, from `effects.set-flag`.
-* puzzle links to room, item and flag from its validated canonical fields.
-* hazard links to room and life loss from its validated canonical fields.
-* hint sequence links to its target topic, room or flag from its validated canonical fields.
-* specification topic covers room, from `roomIds`.
+- world contains area, from `areaIds`.
+- area contains room, from `roomIds`.
+- room exits to room, from `exits.targetRoomId`, with direction and any preconditions on the edge.
+- room holds item, from `item.initialRoom`.
+- item acts on item, from `targetedUses.targetId`, with the use room and effect flags on the edge.
+- actor speaks topic, from `topic.actorId`.
+- topic active in room, from `isActive` and nested `in-room` conditions.
+- topic references item, from `match.objectIds` and item bearing effects.
+- topic starts quiz, from `effects.start-quiz`.
+- topic requires flag, from flag conditions in `isActive`.
+- topic sets flag, from `effects.set-flag`.
+- puzzle links to room, item and flag from its validated canonical fields.
+- hazard links to room and life loss from its validated canonical fields.
+- hint sequence links to its target topic, room or flag from its validated canonical fields.
+- specification topic covers room, from `roomIds`.
 
 The precise extraction for puzzles, hazards and hints is fixed by `test-planner` against the documents that own those cards. No edge is added from prose descriptions in this version. Prose clue edges would need content review and are out of scope.
 
@@ -153,12 +153,12 @@ The precise extraction for puzzles, hazards and hints is fixed by `test-planner`
 
 The graph must not get a second mapping from YAML shorthand to runtime data. The current toolchain already has one owner for that work:
 
-* `parseCardSet()` at `tools/content/schema.ts:L349` reads and shapes the cards.
-* `bundleOf()` at `tools/content/adapt.ts:L90` maps YAML shorthand to canonical DTOs.
-* `generateContent()` at `tools/content/generate.ts:L178` validates and assembles every catalogue.
-* `cleanEntry()` at `tools/content/emit.ts:L21` strips authoring blocks.
-* `OUTPUTS` at `tools/content/generate.ts:L23` and `TARGET_OF` at `L115` own target paths and names.
-* `collectCard()` at `tools/content/generate.ts:L161` and `nodeEntry()` at `L142` own the extra collections and embedded conversation topics.
+- `parseCardSet()` at `tools/content/schema.ts:L349` reads and shapes the cards.
+- `bundleOf()` at `tools/content/adapt.ts:L90` maps YAML shorthand to canonical DTOs.
+- `generateContent()` at `tools/content/generate.ts:L178` validates and assembles every catalogue.
+- `cleanEntry()` at `tools/content/emit.ts:L21` strips authoring blocks.
+- `OUTPUTS` at `tools/content/generate.ts:L23` and `TARGET_OF` at `L115` own target paths and names.
+- `collectCard()` at `tools/content/generate.ts:L161` and `nodeEntry()` at `L142` own the extra collections and embedded conversation topics.
 
 `emitCatalogue()` at `tools/content/emit.ts:L38` is reused only for its compact entry shape and line numbering. It is not turned into a graph serialiser.
 
@@ -191,16 +191,16 @@ There is no browser slice. Visual checks use Graphify exports and are recorded i
 
 ## Red test cases
 
-* Every canonical catalogue id has exactly one graph node.
-* Generated TypeScript output stays byte identical after the seam refactor.
-* Room exit edge carries direction and target room from the canonical entry.
-* Item ownership edge follows `initialRoom`.
-* Targeted use edge carries target item, room and effect flags.
-* Actor to topic edge follows `actorId`.
-* Topic to quiz and topic to item edges follow effects and match objects.
-* Every edge endpoint resolves to a node and every confidence is `EXTRACTED`.
-* Node ids and ordering are stable across two builds from the same cards.
-* The emitted graph is directed and loads in `graphify query`, `path` and `explain`.
+- Every canonical catalogue id has exactly one graph node.
+- Generated TypeScript output stays byte identical after the seam refactor.
+- Room exit edge carries direction and target room from the canonical entry.
+- Item ownership edge follows `initialRoom`.
+- Targeted use edge carries target item, room and effect flags.
+- Actor to topic edge follows `actorId`.
+- Topic to quiz and topic to item edges follow effects and match objects.
+- Every edge endpoint resolves to a node and every confidence is `EXTRACTED`.
+- Node ids and ordering are stable across two builds from the same cards.
+- The emitted graph is directed and loads in `graphify query`, `path` and `explain`.
 
 ## Verification gates
 
@@ -226,16 +226,16 @@ graphify update .
 
 ## Risks and controls
 
-* A second mapper could drift from `bundleOf()`. Control it with the shared `buildCatalogues()` seam and a byte identical generation test.
-* Parallel edges could collapse in a simple directed graph. Control it with one edge per pair and relation, with effects in metadata.
-* `source_location` could mislead if it points at authored cards without line data. Control it by pointing at generated entry lines and keeping card paths as extra metadata.
-* A new MCP server could be confused with the code graph. Control it with explicit graph ownership language in `AGENTS.md`, briefs and the docs update.
-* Generated graph output could be treated as design authority. Control it with the derived artefact statement in this plan and in `docs/developer/content-toolchain.md`.
+- A second mapper could drift from `bundleOf()`. Control it with the shared `buildCatalogues()` seam and a byte identical generation test.
+- Parallel edges could collapse in a simple directed graph. Control it with one edge per pair and relation, with effects in metadata.
+- `source_location` could mislead if it points at authored cards without line data. Control it by pointing at generated entry lines and keeping card paths as extra metadata.
+- A new MCP server could be confused with the code graph. Control it with explicit graph ownership language in `AGENTS.md`, briefs and the docs update.
+- Generated graph output could be treated as design authority. Control it with the derived artefact statement in this plan and in `docs/developer/content-toolchain.md`.
 
 ## Acceptance criteria
 
-* `npm run content:generate` writes generated TypeScript and `graphify-out/interactions/graph.json` from one validated build.
-* The graph and generated TypeScript stay in step for the existing accepted content.
-* `interactions-local` is configured with user approval and answers `query`, `path` and `explain` against the new graph.
-* Agents have documented rules for choosing the graph and for citing its nodes.
-* All verification gates pass, and `code-lead` records the evidence in the branch matrix.
+- `npm run content:generate` writes generated TypeScript and `graphify-out/interactions/graph.json` from one validated build.
+- The graph and generated TypeScript stay in step for the existing accepted content.
+- `interactions-local` is configured with user approval and answers `query`, `path` and `explain` against the new graph.
+- Agents have documented rules for choosing the graph and for citing its nodes.
+- All verification gates pass, and `code-lead` records the evidence in the branch matrix.

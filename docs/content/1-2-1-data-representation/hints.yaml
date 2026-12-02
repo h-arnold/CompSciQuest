@@ -1,7 +1,16 @@
 kind: hint
 areaId: 1-2-1-data-representation
 status: approved
-topicIds: [data-types, number-conversion, character-representation, graphics-representation, sound-representation, data-storage-units, data-compression]
+topicIds:
+  [
+    data-types,
+    number-conversion,
+    character-representation,
+    graphics-representation,
+    sound-representation,
+    data-storage-units,
+    data-compression,
+  ]
 
 hintSequences:
   - id: hint-bin-values
@@ -22,15 +31,18 @@ hintSequences:
       - level: 2
         text: |-
           The warden strokes the rim of one bin and nods at the switch on the wall. A switch settles into a True or False condition, and that kind has its own bin. The legend sorts the rest by the same idea. Match each sample to the description that fits it.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 1 }
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 1 }
       - level: 3
         text: |-
           The warden glances down the stair towards the switch gallery. Down there a tiny switch settles into one of two states, and up here a bin keeps that kind of value. The two ideas meet in the small tag she pressed into your hand. Work out what that tag is for and why she gave it to you.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 2 }
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 2 }
       - level: 4
         text: |-
           The warden folds her arms and waits. Right bin, right sample. Take one sample at a time and read the five kinds on the legend. Ask which one describes the value in your hand. Set it down where that description points. Repeat with the next sample. If a bin refuses it, read the legend again and try another description. You do the matching.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 3 }
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 3 }
     autoOfferAfter: 12
     cooldownTurns: 2
     authoring:
@@ -52,9 +64,9 @@ hintSequences:
         difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
         because it would shadow sibling ladders in a shared room.
       counterProducers:
-        "turns-since:puzzle-bin-the-values": PuzzleSystem
-        "failed-attempts:quiz-relay-types": wrong quiz answers
-        "hints-shown:hint-bin-values": show-hint
+        'turns-since:puzzle-bin-the-values': PuzzleSystem
+        'failed-attempts:quiz-relay-types': wrong quiz answers
+        'hints-shown:hint-bin-values': show-hint
 
   - id: hint-tally-carries
     targets: [number-conversion, puzzle-tally-the-carries]
@@ -74,15 +86,30 @@ hintSequences:
       - level: 2
         text: |-
           The surveyor straightens, then glances at the rod again. The marks on the rod run in a pattern, and a value pushed past one column moves into the next. That is the link between the two clues you have read. Work each column with that in mind. The lamp only stops when the extra value has a proper home.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-tally-carries, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-tally-carries,
+            value: 1,
+          }
       - level: 3
         text: |-
           The surveyor points back towards the relay hall, where whole numbers sit in their own bin. Those integer values become binary patterns when you add them here. The marker he handed you belongs to that connection. Work out what it is for before you use the tray.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-tally-carries, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-tally-carries,
+            value: 2,
+          }
       - level: 4
         text: |-
           The surveyor says it again, plainly pleased with himself. It is just a carry. Begin at the rightmost column and write the total there. If a value has nowhere left to sit, pass it into the next column and include it in that column's total. Move left one column at a time. When the tray goes still, describe the carry that cleared it. The figures come from your own working.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-tally-carries, value: 3 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-tally-carries,
+            value: 3,
+          }
     autoOfferAfter: 12
     cooldownTurns: 2
     authoring:
@@ -103,9 +130,9 @@ hintSequences:
         difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
         because it would shadow sibling ladders in a shared room.
       counterProducers:
-        "turns-since:puzzle-tally-the-carries": PuzzleSystem
-        "failed-attempts:quiz-relay-conversion": wrong quiz answers
-        "hints-shown:hint-tally-carries": show-hint
+        'turns-since:puzzle-tally-the-carries': PuzzleSystem
+        'failed-attempts:quiz-relay-conversion': wrong quiz answers
+        'hints-shown:hint-tally-carries': show-hint
 
   - id: hint-verify-glyphs
     targets: [character-representation, puzzle-verify-the-glyphs]
@@ -125,15 +152,30 @@ hintSequences:
       - level: 2
         text: |-
           The registrar sets the ruler down and straightens the tray. A mark is stored as a number, and a standardised set is the agreed list that gives each mark its number. The tile carries a mark, and a damaged one troubles her because it can pass as a different mark. Compare the tile against the list before you call it safe.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-verify-glyphs, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-verify-glyphs,
+            value: 1,
+          }
       - level: 3
         text: |-
           The registrar nods towards the counting deck below, where patterns of bits stand for numbers. A stored character gets its own number from an agreed list, and that is what the binary patterns there can express. The slip she pressed on you belongs to that link. Work out what it is for before you lift a tool.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-verify-glyphs, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-verify-glyphs,
+            value: 2,
+          }
       - level: 4
         text: |-
           The registrar looks at the tray without smiling. Lovely. Take one tile at a time and check its mark against the list in front of you. If the corner is damaged, set the tile aside and find a clean one. Only a tile you have checked earns a place under the tool. Work through the tray at your own pace. Your eye makes the judgement.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-verify-glyphs, value: 3 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-verify-glyphs,
+            value: 3,
+          }
     autoOfferAfter: 12
     cooldownTurns: 2
     authoring:
@@ -153,9 +195,9 @@ hintSequences:
         difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
         because it would shadow sibling ladders in a shared room.
       counterProducers:
-        "turns-since:puzzle-verify-the-glyphs": PuzzleSystem
-        "failed-attempts:quiz-relay-characters": wrong quiz answers
-        "hints-shown:hint-verify-glyphs": show-hint
+        'turns-since:puzzle-verify-the-glyphs': PuzzleSystem
+        'failed-attempts:quiz-relay-characters': wrong quiz answers
+        'hints-shown:hint-verify-glyphs': show-hint
 
   - id: hint-frame-mosaic
     targets: [graphics-representation, puzzle-frame-the-mosaic]
@@ -175,15 +217,30 @@ hintSequences:
       - level: 2
         text: |-
           The framer sets a clean cloth on the bench. A vector image is stored as a mathematical outline and scales without losing its shape. A raster image is stored as a grid of pixels, and each pixel holds a colour value. The frame wants a tile whose mark has been checked, because an unchecked mark would put the wrong value in that grid. Bring the two ideas together before you set anything.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-frame-mosaic, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-frame-mosaic,
+            value: 1,
+          }
       - level: 3
         text: |-
           The framer looks down towards the counting deck, where binary patterns stand for numbers. A pixel's colour is stored as a binary value, so those patterns are the same idea in a different setting. The chip she gave you belongs to that link. Work out what it is for before you set a tile.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-frame-mosaic, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-frame-mosaic,
+            value: 2,
+          }
       - level: 4
         text: |-
           The framer whispers to the frame. Forgive the frame. Choose a tile you have already checked. Hold its mark up to the light and compare it with the outline you want. Set it into an empty space and see whether the frame accepts it. If it balks, try the other checked tile. The final arrangement is yours.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-frame-mosaic, value: 3 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-frame-mosaic,
+            value: 3,
+          }
     autoOfferAfter: 12
     cooldownTurns: 2
     authoring:
@@ -202,9 +259,9 @@ hintSequences:
         difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
         because it would shadow sibling ladders in a shared room.
       counterProducers:
-        "turns-since:puzzle-frame-the-mosaic": PuzzleSystem
-        "failed-attempts:quiz-relay-graphics": wrong quiz answers
-        "hints-shown:hint-frame-mosaic": show-hint
+        'turns-since:puzzle-frame-the-mosaic': PuzzleSystem
+        'failed-attempts:quiz-relay-graphics': wrong quiz answers
+        'hints-shown:hint-frame-mosaic': show-hint
 
   - id: hint-file-marks
     targets: [character-representation, puzzle-file-the-marks]
@@ -212,15 +269,22 @@ hintSequences:
       - level: 1
         text: |-
           The framer smooths the form on the rack with the flat of her hand. Its own notice describes two results waiting for a place, and her remark beside it says what happens once both are there. Read the two surfaces together. The arch answers to the results themselves, and one of those results may still be missing.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-file-the-marks, value: 0 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-file-the-marks,
+            value: 0,
+          }
       - level: 2
         text: |-
           The framer straightens the form and reads the two notices again. One result comes from a tile you checked at the type rack. The other comes from the frame once it accepted a checked glyph. The storey opens by itself when both results exist. Work out which of the two has not happened yet.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 1 }
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 1 }
       - level: 3
         text: |-
           The framer smooths a corner of the form and steps back. Forgive the frame. Return to the mark racks and check both results at their source. Was the glyph tile stamped with the pad you were given, and was a checked tile set into the frame you have seen? If one of those two actions has not happened, that is the result still missing. Do it there and the storey will settle itself.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 2 }
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 2 }
     autoOfferAfter: 10
     cooldownTurns: 2
     authoring:
@@ -242,8 +306,8 @@ hintSequences:
         difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
         because it would shadow sibling ladders in a shared room.
       counterProducers:
-        "turns-since:puzzle-file-the-marks": PuzzleSystem
-        "hints-shown:hint-file-marks": show-hint
+        'turns-since:puzzle-file-the-marks': PuzzleSystem
+        'hints-shown:hint-file-marks': show-hint
 
   - id: hint-sample-wave
     targets: [sound-representation, puzzle-sample-the-wave]
@@ -263,15 +327,30 @@ hintSequences:
       - level: 2
         text: |-
           The sampler slides the wedge a little and waits. A sample is one measurement taken at a point in time. The sample rate counts how many of those measurements happen each second, and a higher rate keeps more of the original sound. The bit depth counts the bits used for each measurement. The wedge keeps that measurement from drifting. Put those ideas together before you take anything.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-sample-wave, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-sample-wave,
+            value: 1,
+          }
       - level: 3
         text: |-
           The sampler glances towards the mark racks, where each pixel carries a colour value stored in a fixed number of bits. Sound uses bits for each measurement in the same way. The card she handed you is for that comparison. Work out what it is for before you seat anything on the bench.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-sample-wave, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-sample-wave,
+            value: 2,
+          }
       - level: 4
         text: |-
           The sampler writes one line in her notebook. Seat the wedge firmly. Take one measurement at a chosen moment and note when you took it. Take a second measurement a little later and compare the two. Decide what the gap between them does to the quality of the result. Then name the rate that produced them. The figures are yours.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-sample-wave, value: 3 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-sample-wave,
+            value: 3,
+          }
     autoOfferAfter: 12
     cooldownTurns: 2
     authoring:
@@ -291,9 +370,9 @@ hintSequences:
         difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
         because it would shadow sibling ladders in a shared room.
       counterProducers:
-        "turns-since:puzzle-sample-the-wave": PuzzleSystem
-        "failed-attempts:quiz-relay-sound": wrong quiz answers
-        "hints-shown:hint-sample-wave": show-hint
+        'turns-since:puzzle-sample-the-wave': PuzzleSystem
+        'failed-attempts:quiz-relay-sound': wrong quiz answers
+        'hints-shown:hint-sample-wave': show-hint
 
   - id: hint-climb-ladder
     targets: [data-storage-units, puzzle-climb-the-ladder]
@@ -313,15 +392,30 @@ hintSequences:
       - level: 2
         text: |-
           The auditor checks a tally against the ladder and looks pleased with it. I already checked. The units climb in a chain. From the byte upward, each step uses the same multiplier, because the prefixes are based on two. A missing label is where rot gets in.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-climb-ladder, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-climb-ladder,
+            value: 1,
+          }
       - level: 3
         text: |-
           The auditor looks across at the mark racks, where an image's storage is worked out from its dimensions and its bits. A total like that has to be expressed somewhere on a chain of units. The slip he handed you belongs to that connection. Work out what it is for before you touch a shelf.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-climb-ladder, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-climb-ladder,
+            value: 2,
+          }
       - level: 4
         text: |-
           The auditor folds his arms and waits for a total. Start at the unit you have and write it down. Move one step along the chain at a time. Multiply when you climb and divide when you come down, using the multiplier marked at each step. Stop when the unit matches the one you were asked for. Seal the shelves once the labels make sense. The number you reach is your own work.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-climb-ladder, value: 3 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-climb-ladder,
+            value: 3,
+          }
     autoOfferAfter: 12
     cooldownTurns: 2
     authoring:
@@ -341,9 +435,9 @@ hintSequences:
         difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
         because it would shadow sibling ladders in a shared room.
       counterProducers:
-        "turns-since:puzzle-climb-the-ladder": PuzzleSystem
-        "failed-attempts:quiz-relay-capacity": wrong quiz answers
-        "hints-shown:hint-climb-ladder": show-hint
+        'turns-since:puzzle-climb-the-ladder': PuzzleSystem
+        'failed-attempts:quiz-relay-capacity': wrong quiz answers
+        'hints-shown:hint-climb-ladder': show-hint
 
   - id: hint-sign-signals
     targets: [sound-representation, puzzle-sign-the-signals]
@@ -351,15 +445,30 @@ hintSequences:
       - level: 1
         text: |-
           The auditor draws a finger down the ledger's two empty columns and hums. Its own notice describes two results the vault expects, and his remark at the ladder tells you what opens when both are present. Read them together. The lift door answers to the results themselves, and one of the two may still be outstanding.
-        unlock: { kind: counter-at-least, key: turns-since:puzzle-sign-the-signals, value: 0 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-sign-the-signals,
+            value: 0,
+          }
       - level: 2
         text: |-
           The auditor taps the bench side of the vault and then the ladder. One result comes from the sample at the sound bench. The other comes from sealing the shelves with the rule. The lift door opens by itself once both results exist. I already checked. Work out which of those two actions is still missing.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-sign-signals, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-sign-signals,
+            value: 1,
+          }
       - level: 3
         text: |-
           The auditor folds his arms and steps back. Return to the vault and check both results at their source. Was the tone wedge seated on the sound bench, and was the capacity rule used on the ladder? If either action has not happened, that is the result still missing. Use the tools you already hold there and the lift door opens by itself.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-sign-signals, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-sign-signals,
+            value: 2,
+          }
     autoOfferAfter: 10
     cooldownTurns: 2
     authoring:
@@ -381,8 +490,8 @@ hintSequences:
         difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
         because it would shadow sibling ladders in a shared room.
       counterProducers:
-        "turns-since:puzzle-sign-the-signals": PuzzleSystem
-        "hints-shown:hint-sign-signals": show-hint
+        'turns-since:puzzle-sign-the-signals': PuzzleSystem
+        'hints-shown:hint-sign-signals': show-hint
 
   - id: hint-bale-archive
     targets: [data-compression, puzzle-bale-the-archive]
@@ -402,15 +511,30 @@ hintSequences:
       - level: 2
         text: |-
           The packer turns a dial and immediately turns it back. Compression shrinks a file while keeping it usable. Lossless lets you unpack the file again exactly as it was. Lossy reduces more but gives back a changed file. The press wants both the method and the ratio, which sets the original size against the compressed size. Decide what your file needs before you commit.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-bale-archive, value: 1 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-bale-archive,
+            value: 1,
+          }
       - level: 3
         text: |-
           The packer nods down towards the signal vault, where capacity is measured in units along a chain. A compressed file has a size that belongs on that chain, and the ratio relates that size to the original. The measure in your hand belongs to that link. Work out what it is for before you use the press.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-bale-archive, value: 2 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-bale-archive,
+            value: 2,
+          }
       - level: 4
         text: |-
           The packer shrugs and holds out a length of cord. Tie the file first, so the press receives something it can measure. Note the size before compression and the size afterwards. Form the ratio from the original size and the compressed size, in that order. State the method you chose and why the file will still be usable. The figure is yours to give.
-        unlock: { kind: counter-at-least, key: hints-shown:hint-bale-archive, value: 3 }
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-bale-archive,
+            value: 3,
+          }
     autoOfferAfter: 12
     cooldownTurns: 2
     authoring:
@@ -430,6 +554,6 @@ hintSequences:
         difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
         because it would shadow sibling ladders in a shared room.
       counterProducers:
-        "turns-since:puzzle-bale-the-archive": PuzzleSystem
-        "failed-attempts:quiz-relay-compression": wrong quiz answers
-        "hints-shown:hint-bale-archive": show-hint
+        'turns-since:puzzle-bale-the-archive': PuzzleSystem
+        'failed-attempts:quiz-relay-compression': wrong quiz answers
+        'hints-shown:hint-bale-archive': show-hint

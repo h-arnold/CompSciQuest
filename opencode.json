@@ -12,18 +12,12 @@
     "servers": {
       "graphify-local": {
         "type": "local",
-        "command": [
-          "graphify-mcp",
-          "graphify-out/graph.json"
-        ],
+        "command": ["graphify-mcp", "graphify-out/graph.json"],
         "cwd": "."
       },
       "coverage-local": {
         "type": "local",
-        "command": [
-          "graphify-mcp",
-          "docs/graphify-out/graph.json"
-        ],
+        "command": ["graphify-mcp", "docs/graphify-out/graph.json"],
         "cwd": "."
       },
       "playwright": {

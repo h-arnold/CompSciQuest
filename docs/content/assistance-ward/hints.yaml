@@ -108,4 +108,4 @@ hintSequences:
       notes: |-
         The AI's bench lesson sets out the cabinet order. The crank's OPERATE record is a separate ward requirement and is not one of the cabinet steps. Level 1 names the instruction card and Mateo for the READ record, the practice crank and Kofi for the OPERATE record, and the AI's bench-lesson line, without giving the examine, talk-to or cabinet procedure. Level 2 points at the source in front of whichever pupil record is still blank, says the cabinet and the crank are separate jobs, and records that the lesson ends by showing the block rather than handing it over. Level 3 gives the record procedure, the cabinet order, the safe show, and the given-away-block recovery, and states that the four records, the audit and the dial still complete the ward. Show keeps the block in hand whereas give moves it for good, so the cabinet put and take practice becomes optional without stranding the ward.
       counterProducers:
-        "hints-shown:hint-assistance-demonstration": show-hint
+        'hints-shown:hint-assistance-demonstration': show-hint

@@ -5,7 +5,16 @@
 kind: puzzle
 areaId: 1-2-1-data-representation
 status: approved
-topicIds: [data-types, number-conversion, character-representation, graphics-representation, sound-representation, data-storage-units, data-compression]
+topicIds:
+  [
+    data-types,
+    number-conversion,
+    character-representation,
+    graphics-representation,
+    sound-representation,
+    data-storage-units,
+    data-compression,
+  ]
 
 puzzles:
   - id: puzzle-bin-the-values

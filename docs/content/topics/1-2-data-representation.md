@@ -101,8 +101,8 @@ and the threads thicken wherever the sense sits close. The AI calls this the
 cleanest picture of the world it has ever been given. It means the world as it
 reads it, which is not quite the same thing.
 
-***The AI*** waits at the thickest part of the web. Four sheets lie in a pile on
-its desk, the top one headed **token note**. *West* leads back to the Network Hub. *East* leads to the Relay Tower,
+_**The AI**_ waits at the thickest part of the web. Four sheets lie in a pile on
+its desk, the top one headed **token note**. _West_ leads back to the Network Hub. _East_ leads to the Relay Tower,
 where the work is done one bit at a time. Those storeys are quaint, it says, and
 then admits, in the flat way it uses for forms, that they still form the basis of
 all computing today. A slate by the east arch names the section. Two sockets
@@ -168,12 +168,12 @@ prose uses a literal YAML block with backslash hard breaks
 (content-toolchain.md §2). Prose has no semicolons, hyphens or dashes. N10 styling
 applies to item descriptions, and quoted speech carries no styles.
 
-| Proposed ID                | Proposed aliases                       | What it explains                                                              |
-| -------------------------- | -------------------------------------- | ----------------------------------------------------------------------------- |
-| `item-token-note`          | token note, numbered word note         | Text is turned into numbers so the AI can place and compare words.             |
-| `item-neighbour-note`      | neighbour note, close meaning note     | Words that turn up together end up near each other in the web.                 |
-| `item-learned-link-note`   | learned link note, example note        | The threads were learned from many examples, not drawn by hand.                |
-| `item-follow-note`         | following note, answer note            | When the AI answers, it follows the busiest threads from word to neighbour.    |
+| Proposed ID              | Proposed aliases                   | What it explains                                                            |
+| ------------------------ | ---------------------------------- | --------------------------------------------------------------------------- |
+| `item-token-note`        | token note, numbered word note     | Text is turned into numbers so the AI can place and compare words.          |
+| `item-neighbour-note`    | neighbour note, close meaning note | Words that turn up together end up near each other in the web.              |
+| `item-learned-link-note` | learned link note, example note    | The threads were learned from many examples, not drawn by hand.             |
+| `item-follow-note`       | following note, answer note        | When the AI answers, it follows the busiest threads from word to neighbour. |
 
 Every ID and alias above was **ratified by the user on 2026-11-30** under D2 and
 has been checked against the whole card set by `content:validate`.
@@ -234,13 +234,13 @@ collection. No flag is produced or required here. `archive-packed` is owned by t
 Relay Tower packer and read by the loft exit, and `tutorial-complete` is owned by
 the ward and read by the hub exit. Neither is written or consumed by the dome.
 
-| Stage                       | Owner                       | Status                                                   |
-| --------------------------- | --------------------------- | -------------------------------------------------------- |
-| 1 — area                    | area-writer                 | Pinned: original idea confirmed 2026-11-30                |
-| 2 — puzzles and quizzes     | puzzle-writer, quiz-writer  | Pinned: no puzzles or quizzes, 2026-11-30                |
-| 3 — cast, key items, flags  | npc-writer, area-writer     | Pinned by inspection: greeter only, four fixtures, no flags, 2026-11-30 |
-| 4 — profiles                | npc-writer                  | Not applicable: existing game-wide AI profile; dialogue only, 2026-11-30 |
-| 5 — hints                   | hint-writer                 | Not applicable: no puzzles, 2026-11-30                  |
+| Stage                      | Owner                      | Status                                                                   |
+| -------------------------- | -------------------------- | ------------------------------------------------------------------------ |
+| 1 — area                   | area-writer                | Pinned: original idea confirmed 2026-11-30                               |
+| 2 — puzzles and quizzes    | puzzle-writer, quiz-writer | Pinned: no puzzles or quizzes, 2026-11-30                                |
+| 3 — cast, key items, flags | npc-writer, area-writer    | Pinned by inspection: greeter only, four fixtures, no flags, 2026-11-30  |
+| 4 — profiles               | npc-writer                 | Not applicable: existing game-wide AI profile; dialogue only, 2026-11-30 |
+| 5 — hints                  | hint-writer                | Not applicable: no puzzles, 2026-11-30                                   |
 
 **Stage 1 outcome (2026-11-30).** The user rejected all three area-writer options
 and confirmed the original idea as the area design. That is the design already

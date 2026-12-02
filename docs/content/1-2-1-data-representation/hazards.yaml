@@ -1,7 +1,14 @@
 kind: hazard
 areaId: 1-2-1-data-representation
 status: approved
-topicIds: [switch-to-bit, number-conversion, data-storage-units, character-representation, data-types]
+topicIds:
+  [
+    switch-to-bit,
+    number-conversion,
+    data-storage-units,
+    character-representation,
+    data-types,
+  ]
 
 hazards:
   - id: hazard-relay-overheat
@@ -21,8 +28,16 @@ hazards:
           and use it on the operating lever to keep the racks cool for good. The
           maintenance tape prints a short apology and winds on. You are back in
           the relay hall, and the racks keep clicking as if nothing happened.
-      - { kind: change-lives, delta: -1, reason: "the gallery racks overheated on entry" }
-      - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after the gallery racks overheated" }
+      - {
+          kind: change-lives,
+          delta: -1,
+          reason: 'the gallery racks overheated on entry',
+        }
+      - {
+          kind: move-player,
+          roomId: room-relay-hall,
+          reason: 'returned to the level start after the gallery racks overheated',
+        }
     once: true
     authoring:
       telegraph: >-
@@ -60,8 +75,16 @@ hazards:
           and goes very still. You are back in the relay hall, and the lamp is still
           dripping somewhere behind you. Take the carry token from the bench before
           you come north, or use it on the lamp to stop the drip.
-      - { kind: change-lives, delta: -1, reason: "the carry lamp dripped spare ones on the deck" }
-      - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after the carry surge" }
+      - {
+          kind: change-lives,
+          delta: -1,
+          reason: 'the carry lamp dripped spare ones on the deck',
+        }
+      - {
+          kind: move-player,
+          roomId: room-relay-hall,
+          reason: 'returned to the level start after the carry surge',
+        }
     once: true
     authoring:
       telegraph: >-
@@ -102,8 +125,16 @@ hazards:
           down, satisfied. You are back in the relay hall, and the dry smell follows
           you part of the way. Bring the capacity rule from the mark racks, or use it
           on the ladder to seal the shelves.
-      - { kind: change-lives, delta: -1, reason: "bit rot flaked the vault shelf labels" }
-      - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after bit rot in the vault" }
+      - {
+          kind: change-lives,
+          delta: -1,
+          reason: 'bit rot flaked the vault shelf labels',
+        }
+      - {
+          kind: move-player,
+          roomId: room-relay-hall,
+          reason: 'returned to the level start after bit rot in the vault',
+        }
     once: true
     authoring:
       telegraph: >-
@@ -140,8 +171,16 @@ hazards:
           Grey dust puffs from the stamp pad. The corner of a glyph crumbles under your
           hand. The registrar covers the tile with a palm and says nothing at all. You
           are back in the relay hall, with the dust still on your fingers.
-      - { kind: change-lives, delta: -1, reason: "a glyph flaked under the unsealed mark tool" }
-      - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after a glyph flaked" }
+      - {
+          kind: change-lives,
+          delta: -1,
+          reason: 'a glyph flaked under the unsealed mark tool',
+        }
+      - {
+          kind: move-player,
+          roomId: room-relay-hall,
+          reason: 'returned to the level start after a glyph flaked',
+        }
     once: true
     authoring:
       telegraph: >-
@@ -178,8 +217,16 @@ hazards:
           A paper tape prints your name in a typeface so round it can only be Comic
           Sans, then retracts, embarrassed. You are back in the relay hall, and the
           notice is still watching.
-      - { kind: change-lives, delta: -1, reason: "unauthorised font use rang the detention bell" }
-      - { kind: move-player, roomId: room-relay-hall, reason: "returned to the level start after the detention bell" }
+      - {
+          kind: change-lives,
+          delta: -1,
+          reason: 'unauthorised font use rang the detention bell',
+        }
+      - {
+          kind: move-player,
+          roomId: room-relay-hall,
+          reason: 'returned to the level start after the detention bell',
+        }
     once: true
     authoring:
       telegraph: >-

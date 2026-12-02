@@ -96,7 +96,8 @@ quizzes:
     topicId: programming-constructs
     score: 2
     passMark: 6
-    questionIds: [q-pc-13, q-pc-14, q-pc-15, q-pc-16, q-pc-27, q-pc-28, q-pc-29, q-pc-30]
+    questionIds:
+      [q-pc-13, q-pc-14, q-pc-15, q-pc-16, q-pc-27, q-pc-28, q-pc-29, q-pc-30]
     hintSequenceId: hint-weft-tally
     onPass:
       - { kind: complete-topic, topicId: programming-constructs }

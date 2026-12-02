@@ -4,7 +4,17 @@
 kind: quiz
 areaId: 1-2-1-data-representation
 status: approved
-topicIds: [switch-to-bit, data-types, number-conversion, character-representation, graphics-representation, sound-representation, data-storage-units, data-compression]
+topicIds:
+  [
+    switch-to-bit,
+    data-types,
+    number-conversion,
+    character-representation,
+    graphics-representation,
+    sound-representation,
+    data-storage-units,
+    data-compression,
+  ]
 
 quizzes:
   - id: quiz-relay-prologue
@@ -387,7 +397,14 @@ quizzes:
     actorId: npc-archive-packer
     topicId: data-compression
     score: 1
-    questionIds: [q-relay-com-1, q-relay-com-2, q-relay-com-3, q-relay-com-4, q-relay-com-5]
+    questionIds:
+      [
+        q-relay-com-1,
+        q-relay-com-2,
+        q-relay-com-3,
+        q-relay-com-4,
+        q-relay-com-5,
+      ]
     passMark: 4
     onPass:
       - kind: complete-topic

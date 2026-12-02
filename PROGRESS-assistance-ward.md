@@ -20,12 +20,12 @@ with findings and C2.7 failed. The full findings are in
 
 Following the user's decisions, the four content cards were revised:
 
-| Card | Change | State |
-| --- | --- | --- |
-| `rooms.yaml` | Records Office restaged: Priya holds the audit card, a pencil for the choice and one for the reason. Audit card now shows `Choice:` / `Reason:` lines, not CHECKED/ASSUMED columns. Key `show`/`give` warning added. Instruction card gained line 5 (`show practice ______`) with Mateo's thumb covering the last two words. Practice block text names the given-away path and says cabinet practice is optional. | validates 0 findings |
-| `npcs.yaml` | Priya profile and five topics rewritten: she makes the choice with the player's support and writes her own reason. Prompts: `(What should I do about the audit card, Priya?)`, `(You have the evidence, Priya. You can choose.)`, `(Say why the evidence supports your choice, Priya.)`. Signed message: `REASON record signed: Priya wrote her reason.` Completion reply now answers "Is the ward finished?" directly first (east/north live, usual exits), stamp second. No CHECKED/ASSUMED remains. | writer's own validation unverified (shell denied); covered by the pending whole-set run |
-| `quizzes.yaml` | `onPass` now says the audit is passed, keeps the humane sting, and names the final calibration as the one remaining step. Effects, questions, keys, pass mark and score unchanged. | validates 0 findings |
-| `hints.yaml` | All three ladders rewritten: completion guard first, nudge → structure → procedure, no chipped corner / Priya choice / quiz option / flag / dial setting / final `use`. Intake ladder keeps Nia's observation hers; Demonstration ladder carries the cabinet order and the safe `show`; Orientation ladder starts from the recovery board and the blank record. | writer reported `content:validate` exit 0 (run through a one-off automation) |
+| Card           | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | State                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `rooms.yaml`   | Records Office restaged: Priya holds the audit card, a pencil for the choice and one for the reason. Audit card now shows `Choice:` / `Reason:` lines, not CHECKED/ASSUMED columns. Key `show`/`give` warning added. Instruction card gained line 5 (`show practice ______`) with Mateo's thumb covering the last two words. Practice block text names the given-away path and says cabinet practice is optional.                                                                                      | validates 0 findings                                                                    |
+| `npcs.yaml`    | Priya profile and five topics rewritten: she makes the choice with the player's support and writes her own reason. Prompts: `(What should I do about the audit card, Priya?)`, `(You have the evidence, Priya. You can choose.)`, `(Say why the evidence supports your choice, Priya.)`. Signed message: `REASON record signed: Priya wrote her reason.` Completion reply now answers "Is the ward finished?" directly first (east/north live, usual exits), stamp second. No CHECKED/ASSUMED remains. | writer's own validation unverified (shell denied); covered by the pending whole-set run |
+| `quizzes.yaml` | `onPass` now says the audit is passed, keeps the humane sting, and names the final calibration as the one remaining step. Effects, questions, keys, pass mark and score unchanged.                                                                                                                                                                                                                                                                                                                     | validates 0 findings                                                                    |
+| `hints.yaml`   | All three ladders rewritten: completion guard first, nudge → structure → procedure, no chipped corner / Priya choice / quiz option / flag / dial setting / final `use`. Intake ladder keeps Nia's observation hers; Demonstration ladder carries the cabinet order and the safe `show`; Orientation ladder starts from the recovery board and the blank record.                                                                                                                                        | writer reported `content:validate` exit 0 (run through a one-off automation)            |
 
 Design record: `docs/content/topics/assistance-ward.md` §9.1 (quiz message),
 §9.3 (hint withholding) and the Priya beat were updated before the writers ran.
@@ -33,23 +33,23 @@ Walkthrough: `docs/content/walkthrough.md` C2.6/C2.10/C2.11 updated.
 
 ## Finding disposition
 
-| Finding | Disposition |
-| --- | --- |
-| CF-1 (key `give`) | fixed in `rooms.yaml` |
-| CF-2 / CF-3 (Priya choice and reason) | fixed in `rooms.yaml` + `npcs.yaml` |
-| CF-4 (early audit list) | closed — brief-versus-trace mismatch; trace expects all four records |
-| CF-5 (hints) | fixed in `hints.yaml` |
-| CF-6 (instruction card) | fixed in `rooms.yaml` |
-| CF-7 (quiz start) | closed — brief-versus-trace mismatch; quiz starts on the start line |
-| CF-8 (completion reply) | fixed in `npcs.yaml` |
-| CF-9 (hub prose) | **deferred** by the user to tracking issue **#3** (`network-hub/rooms.yaml`) |
-| CF-10 (`onPass`) | fixed in `quizzes.yaml` |
-| CF-11 (block warning) | fixed in `rooms.yaml` |
-| KF-1 (hint panel persistence) | **deferred** by the user to tracking issue **#4** |
-| KF-2 (exit summary) | with `code-lead`; expected to be by the transcript contract |
-| KF-3 (lost-item refusal) | with `code-lead`; fix pending |
-| IF-1 (rooms visited) | incidental; with `code-lead` for a view-data decision |
-| Latent protected-`give` + `transfer-item` bug | queued for `code-lead`, not part of this slice |
+| Finding                                       | Disposition                                                                  |
+| --------------------------------------------- | ---------------------------------------------------------------------------- |
+| CF-1 (key `give`)                             | fixed in `rooms.yaml`                                                        |
+| CF-2 / CF-3 (Priya choice and reason)         | fixed in `rooms.yaml` + `npcs.yaml`                                          |
+| CF-4 (early audit list)                       | closed — brief-versus-trace mismatch; trace expects all four records         |
+| CF-5 (hints)                                  | fixed in `hints.yaml`                                                        |
+| CF-6 (instruction card)                       | fixed in `rooms.yaml`                                                        |
+| CF-7 (quiz start)                             | closed — brief-versus-trace mismatch; quiz starts on the start line          |
+| CF-8 (completion reply)                       | fixed in `npcs.yaml`                                                         |
+| CF-9 (hub prose)                              | **deferred** by the user to tracking issue **#3** (`network-hub/rooms.yaml`) |
+| CF-10 (`onPass`)                              | fixed in `quizzes.yaml`                                                      |
+| CF-11 (block warning)                         | fixed in `rooms.yaml`                                                        |
+| KF-1 (hint panel persistence)                 | **deferred** by the user to tracking issue **#4**                            |
+| KF-2 (exit summary)                           | with `code-lead`; expected to be by the transcript contract                  |
+| KF-3 (lost-item refusal)                      | with `code-lead`; fix pending                                                |
+| IF-1 (rooms visited)                          | incidental; with `code-lead` for a view-data decision                        |
+| Latent protected-`give` + `transfer-item` bug | queued for `code-lead`, not part of this slice                               |
 
 `code-lead` had created the two tracking issues (#3 CF-9, #4 KF-1) and was still
 authoring the red tests for KF-3 when this file was written, so KF-2/KF-3/IF-1

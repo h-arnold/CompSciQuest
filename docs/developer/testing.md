@@ -7,12 +7,12 @@ verification-led.
 
 ## Verification evidence
 
-| Mechanism                 | Use for                                                                                                                                | Evidence                                      |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Deterministic Vitest test | Core logic: parser, command resolution, effects, conditions, scoring, persistence, content validation and renderer security invariants | Named test and the slice's red report         |
-| Browser E2E assertion     | Player-visible outcomes and each rendered surface                                                                                      | Assertion in an `e2e/` spec and the QA report |
-| Playtest observation      | Player-facing quality, fairness, clue access and prose                                                                                 | Named report and screenshot from the playtest |
-| Documentation review      | Documentation-only changes (developer docs, agent briefs, `AGENTS.md`)                                                                 | Review note or docs-freeze report             |
+| Mechanism                 | Use for                                                                                                                                | Evidence                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Deterministic Vitest test | Core logic: parser, command resolution, effects, conditions, scoring, persistence, content validation and renderer security invariants | Named test and the slice's red report                      |
+| Browser E2E assertion     | Player-visible outcomes and each rendered surface                                                                                      | Assertion in an `e2e/` spec and the QA report              |
+| Playtest observation      | Player-facing quality, fairness, clue access and prose                                                                                 | Named report and screenshot from the playtest              |
+| Documentation review      | Documentation-only changes (developer docs, agent briefs, `AGENTS.md`)                                                                 | Review note or docs-freeze report                          |
 | Shell observation         | Developer tooling hooks only                                                                                                           | Named file under `.opencode/scratchpad/slices/<slice-id>/` |
 
 Record the evidence as `mechanism: path` in the matrix row. A row without that

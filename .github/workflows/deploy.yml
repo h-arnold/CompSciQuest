@@ -56,6 +56,9 @@ jobs:
       - name: Lint (Markdown)
         run: npm run lint:md
 
+      - name: Check formatting (Prettier)
+        run: npm run format:check
+
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
