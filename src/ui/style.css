@@ -8,6 +8,8 @@
   --panel-bg: #f2f5f9;
   --code-bg: #e8eef6;
   --selection-bg: #cfe0f5;
+  --reading-fg: var(--fg);
+  --strong-fg: var(--fg);
   --font-mono:
     ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', 'Courier New',
     monospace;
@@ -25,6 +27,8 @@
   --panel-bg: #0d1480;
   --code-bg: #0f1894;
   --selection-bg: #2358cf;
+  --reading-fg: #d9def7;
+  --strong-fg: #ffffff;
 }
 
 body {
@@ -218,6 +222,7 @@ aside[hidden],
   padding: 0.75rem;
   border: 1px solid var(--border);
   background: var(--bg);
+  color: var(--reading-fg);
   line-height: 1.5;
   max-width: 100%;
   box-sizing: border-box;
@@ -250,6 +255,18 @@ aside[hidden],
 .output-log p:last-child,
 .help-panel p:last-child {
   margin-bottom: 0;
+}
+
+/* In dark mode transcript bold is pure white with a subtle near-white
+   underline, so emphasis works as an extra cue rather than colour alone. The
+   rule is scoped to the transcript, leaving Help labels bold but unmarked. */
+:root[data-theme='dark'] .output-log strong {
+  color: var(--strong-fg);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 65%);
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.08em;
 }
 
 /* Headings use the accent rather than colourless chrome, in both themes. */

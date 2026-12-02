@@ -908,11 +908,20 @@ palettes are CSS custom properties on a `data-theme` attribute on the document
 element. Light mode uses a blue accent and dark mode a cyan accent on a dark
 blue background. The accent colours the active tab, inline code, headings,
 links, focus rings and selected text. Text, borders and focus rings stay
-readable in both palettes. The choice is written to browser storage under its
-own key and stays out of game saves and the JSON export. With no stored choice
-the app opens in light mode, and the toggle tolerates storage that is absent or
-failing. All text surfaces use a fixed width font stack defined in the
-stylesheet.
+readable in both palettes.
+
+Dark mode uses a softened off-white for normal transcript text and keeps bold
+transcript text pure white at weight 700 with a subtle underline. The underline
+is scoped to transcript bold, so Help panel section labels keep their bold
+weight without it. The dark-mode treatment keeps the
+[N10 bold affordance](../content/narrative-principles.md#markdown-affordance-formatting-n10)
+distinct without reusing the accent. Light mode renders bold in the foreground
+colour at bold weight.
+
+The choice is written to browser storage under its own key and stays out of
+game saves and the JSON export. With no stored choice the app opens in light
+mode, and the toggle tolerates storage that is absent or failing. All text
+surfaces use a fixed width font stack defined in the stylesheet.
 
 Panels are mounted once at bootstrap and toggled from the view model, the event
 stream or tab selection. They are never destroyed and recreated during a turn.
