@@ -506,26 +506,7 @@ a quiz question, an explanation, an NPC explanation presented as fact, a hint, a
 coverage evidence note or a `## Topic:` entry. The hub's place in the spec comes
 from its function under 1.3.1, not its age.
 
-## 10. Global open questions
-
-- Is the teacher ever an actor? It is offstage in the frame and the Resolution
-  node, with no actor ID allocated.
-- Which cast belongs in Zones B–D? They are unscoped until each zone is briefed.
-- The Network Hub and later AI artefacts still carry the superseded clipped
-  register. The arrival card and the Assistance Ward are the current standard
-  after the 2026-11-28 revision, and the remaining AI artefacts are pending the
-  same rewrite. That drift is not a licence to extend the old register.
-- Fixture led producers. Item cards declare `targetedUses` rows. The schema and
-  the flag writer are owned by
-  [content-toolchain.md §2](../developer/content-toolchain.md#2-authoring-format)
-  and [areas.md §7](../developer/areas.md#7-card-format). The master switch
-  rehearsal is authored as `use clock key on operating lever`, setting `master-set`
-  and `gallery-cooled` in one unscored row. The seven cross room concept links use
-  the same rows.
-
-Zone-specific questions are in the owning topic file.
-
-## 12. The duck collection (game-wide collectible)
+## 11. The duck collection (game-wide collectible)
 
 The teacher's ducks are the game's one optional collectible set. The set is
 flavour and completionism only: no duck is a gate, a score source, a quiz or
