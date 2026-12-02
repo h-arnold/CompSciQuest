@@ -22,11 +22,6 @@ area declares `startRoomId: room-arrival`. `GameState.createInitial()` resolves
 (`application-and-ui.md` §3.2, `src/core/GameState.ts` L104–115). Lives start at 3
 and reset on area change (application-and-ui.md §3.2).
 
-> **Reauthor note.** The area was rebuilt from scratch as The Relay Tower on
-> 2026-11-30 under the W1 to W7 workflow. All retired Switchyard room, item,
-> actor, quiz, puzzle, hazard and hint IDs were replaced. The accepted YAML cards
-> under `docs/content/1-2-1-data-representation/` are the only authority for this
-> zone; historical Markdown names elsewhere are provenance only.
 
 ## 1. Win set and completion sources
 
@@ -123,33 +118,49 @@ counterplay are noted where they matter.
   this room and directs the player south. The hub itself is navigation-only and
   owns no teaching topic or score.
 - **C2.1 — South → `room-assistance-intake`.** Ungated hub south exit. Starting
-  lives remain 3. Use `look`, `examine observation card`, `take` the tally token,
-  `drop` it, check `inventory`, `score` and `help`. Use `talk-to AI` and choose
-  "How do I look at things and pick them up?" from its numbered menu to reach
-  `topic-ai-ward-intake`. The menu offers this lesson beside the ward default,
-  so the room's name selects no topic. Every ward score is 0. No hazard or
-  life-loss trigger exists.
+  lives remain 3. The AI's first menu line is
+  `(What is this place and why am I here?)` on `topic-ai-ward-records`, which
+  explains the clinic, the four records,
+  the audit and the dial before the player meets the card. The command tour is
+  `(How do I look at things and pick them up?)` on `topic-ai-ward-intake`; the
+  talk-to, answer-form, hint, failure and save lessons follow in the same menu.
+  Use `look`, `examine observation card`, `take` the tally token, `drop` it, check
+  `inventory`, `score` and `help`. Every ward score is 0. No hazard or life-loss
+  trigger exists.
 - **C2.2 — Nia recovery.** `talk-to nia` and choose "What does the observation
   card show?" from her numbered menu to select `topic-nia-observation`. Nia
-  identifies the fixed card's chipped corner and records it herself. The topic
-  sets `nia-observation-recovered` and `actorstate-nia-observant`. The card
-  cannot be lost.
-- **C2.3 — East → `room-assistance-demonstration`.** Examine the fixed
-  instruction card and practice crank. The room prints the working first move:
-  `take practice key`, then `unlock practice key with practice cabinet`, then
-  `open practice cabinet`. The unlock accepts the documented item-first form and
-  the same command with `with`, and it does not consume the key. OPEN, CLOSE,
-  PUT and TAKE give reversible practice. Use `talk-to AI` and choose "How do I
-  use the key and open the cabinet?" from its numbered menu to reach
-  `topic-ai-ward-demonstration`. The block is left on the bench and the
-  cabinet's chalk outline shows where it belongs, so the placement result stays
-  visible in-game. `use practice bell` belongs
-  here, where the bell is screwed to the bench, and reuses the item description
-  with no flag or score change. The block is the handover prop: `show Mateo
-practice block` or `give Mateo practice block` moves it out of your hand for
-  good, and losing it strands nothing. Both conversation verbs transfer any
-  carried item, including the key and the tally token, so the key must be kept
-  until the cabinet is unlocked and no hand-over is a required step.
+  identifies the fixed card's chipped corner in her own words, and the AI writes
+  the record. The topic
+  sets `nia-observation-recovered`, applies `actorstate-nia-observant` and prints
+  `OBSERVE record signed: Nia named the chipped corner.` The card cannot be lost.
+- **C2.2a — Intake interface lessons.** The Intake menu carries the opening
+  explanation and the command tour in C2.1, then five further interface topics:
+  `topic-ai-ward-conversation` with "How do I talk to someone and pick a line from
+  the menu?", `topic-ai-ward-answers` with
+  "How do I answer a quiz question?", `topic-ai-ward-hints` with "What does the
+  hint command do?", `topic-ai-ward-failure` with "What happens if I fail?" and
+  `topic-ai-ward-save` with "How do I save and load my work?". The conversation
+  practice line sends the player to Nia, not Priya. `hint` may be used explicitly;
+  one three-level ladder resolves per ward room, names the stalled step without
+  giving the answer, has a two-turn cooldown, no score penalty and no automatic
+  offer.
+- **C2.3 — East → `room-assistance-demonstration`.** The room names the first
+  move: `talk-to` the AI and choose "What is the bench lesson?". The AI states the
+  goal and five steps. Examine the fixed instruction card and practice crank, then
+  `talk-to Mateo` and choose the card line and `talk-to Kofi` and choose the crank
+  line. The cabinet order is `take practice key`, `unlock practice key with
+practice cabinet`, then `open practice cabinet`. The unlock accepts the
+  documented item-first form and the same command with `with`, and it does not
+  consume the key. OPEN, CLOSE, PUT and TAKE give reversible practice. The block is
+  left on the bench and the cabinet's chalk outline shows where it belongs, so the
+  placement result stays visible in-game. `use practice bell` belongs here, where
+  the bell is screwed to the bench, and reuses the item description with no flag or
+  score change. Finish with `show Mateo practice block`; `show` displays the item
+  and leaves it in your hand. `give Mateo practice block` is optional and moves it
+  to Mateo for good; if the block is given away, the cabinet put/take practice is
+  optional and the ward still completes through the four records, the audit and the
+  dial. The key must be kept until the cabinet is unlocked; showing it is safe,
+  giving it is not.
 - **C2.3a — Optional CLIVE collection.** Inside the closed practice cabinet is
   `item-duck-clive`, a tiny yellow resin duckling. It is not visible or nameable
   before the cabinet opens. Examining the cabinet gives the only in-world
@@ -169,34 +180,37 @@ CLIVE.` with `CLIVE` in bold as a handleable thing (N10); `take clive` moves
   it cannot strand the player.
 - **C2.4 — Mateo and Kofi recoveries.** `talk-to mateo` and choose "What does
   the instruction card say?" from his numbered menu sets
-  `mateo-reading-recovered`. `talk-to kofi` and choose "Can you turn the practice
-  crank, Kofi?" from his numbered menu sets `kofi-operation-recovered`. The
-  recoveries are order-independent.
+  `mateo-reading-recovered` and prints `READ record signed: Mateo read the four
+commands aloud.` `talk-to kofi` and choose "Can you turn the practice crank,
+  Kofi?" from his numbered menu sets `kofi-operation-recovered` and prints
+  `OPERATE record signed: Kofi turned one full cycle.` The producing line is the
+  first menu line; the default follows and nudges towards it. The recoveries are
+  order-independent.
 - **C2.5 — North → `room-assistance-records`.** Examine the fixed audit card,
   recovery board and calibration dial. The board carries four printed classmate
   labels (OBSERVE is Nia, READ is Mateo, REASON is Priya, OPERATE is Kofi) and a
   fifth slot marked ORIENTATION PASS; the dial repeats those five labels and a
-  socket rule that stays true as sockets light.
-- **C2.6 — Priya recovery.** `talk-to priya` and choose "What should I mark on
+  socket rule that stays true as sockets light. The Records AI menu keeps the
+  early-audit gate, the audit start, the calibration and the completion; the
+  board and Priya carry the room framing.
+- **C2.6 — Priya recovery.** `talk-to priya` and choose "What should I do about
   the audit card, Priya?" from her numbered menu enters sticky
-  `node-priya-choice`. Its menu carries the pupil's own words, "I looked at the
-  card, Priya. Is it CHECKED or ASSUMED?", and choosing that line through
-  `topic-priya-choice-made` sets `priya-choice-taken`. Both printed columns stay
-  open, so the choice remains the player's. Then choose "Let me tell you why I
-  chose that column, Priya." to select `topic-priya-choice-reason`. Its reply
-  has Priya write the player's reason in her own words, sets
-  `priya-reasoning-recovered`, applies `actorstate-priya-reasoning` and exits
-  the node. An idle `talk-to priya` reaches the default and grants no recovery.
-- **C2.7 — Conversation and help practice.** Six Records topics on the AI's
-  numbered menu answer the obvious questions: `topic-ai-ward-records` with "What
-  is kept in the records office?", `topic-ai-ward-conversation` with "How do I
-  talk to someone and pick a line from the menu?", `topic-ai-ward-answers` with
-  "How do I answer a quiz question?", `topic-ai-ward-hints` with "What does the
-  hint command do?", `topic-ai-ward-failure` with "What happens if I fail?" and
-  `topic-ai-ward-save` with "How do I save and load my work?". `hint` may be
-  used explicitly; one three-level ladder resolves per ward room, names the
-  stalled step without giving the answer, has a two-turn cooldown, no score
-  penalty and no automatic offer.
+  `node-priya-choice`. Its menu carries the player's own words, "(You have the
+  evidence, Priya. You can choose.)", and choosing that line through
+  `topic-priya-choice-made` sets `priya-choice-taken` and lets Priya make the
+  choice. The game records the choice event, not which reading she chose, because
+  either reading is accepted if she can give the reason and no later content
+  branches on it. Then choose "Say why the evidence supports your choice, Priya."
+  to select `topic-priya-choice-reason`. Its reply has Priya write her reason
+  beside the choice, sets `priya-reasoning-recovered`, applies
+  `actorstate-priya-reasoning`, prints `REASON record signed: Priya wrote her
+  reason.` and exits the node. Leaving the Records Office after the choice and
+  returning offers the reason line directly, because `topic-priya-choice-reason`
+  is a standing topic outside the node; the audit card line is inactive once the
+  choice is made. An idle `talk-to priya` reaches the default and grants no
+  recovery.
+- **C2.7 — Intake help practice.** Covered by C2.2a before the player leaves the
+  Intake. The `hint` command is available in every ward room.
 - **C2.8 — Orientation quiz.** `talk-to AI` in Records and choose a line from
   its numbered menu. Before all four records are signed, "Can I start the
   orientation audit early?" reaches `topic-ai-ward-quiz-gate`. It names the four
@@ -204,10 +218,10 @@ CLIVE.` with `CLIVE` in bold as a handleable thing (N10); `take clive` moves
   no quiz. With all four records signed, the menu instead offers "How do I start
   the orientation audit now?" on `topic-ai-ward-quiz`, which starts
   `quiz-assistance-orientation`. Both lines name the orientation and the audit
-  in the pupil's own words, so each state advertises its own reachable line. An
-  answer-format question uses "How do I answer a quiz question?" on
-  `topic-ai-ward-answers` instead, and another AI question cannot silently
-  restart a live attempt. All three taught answer forms work: `answer N`, a
+  in the pupil's own words, so each state advertises its own reachable line. The
+  Intake's `topic-ai-ward-answers` teaches the answer forms early; the quiz topic
+  restates them at the point of use, so the player does not have to walk back to
+  the Intake. All three taught answer forms work: `answer N`, a
   bare `N`, and a displayed option copied verbatim. Pass 3 of 4. A fail costs 0
   lives, does not move the pupil and permits unlimited retries from the current
   room. Pass sets `quiz-passed:quiz-assistance-orientation`.
@@ -224,13 +238,13 @@ CLIVE.` with `CLIVE` in bold as a handleable thing (N10); `take clive` moves
   teaching-zone ports brighten. The engine derives the `tutorial-mechanics`
   completion from the puzzle's topic, and a code guard emits a completion notice
   only on the first transition, so the quiz pass at C2.8 is the single notice.
-  The AI then
-  answers "Is the ward finished?" through `topic-ai-ward-complete` after
-  `talk-to AI`.
+  The AI then answers "Is the ward finished?" through
+  `topic-ai-ward-complete` after `talk-to AI`. The first reply confirms the ward
+  is complete and the east and north routes are live; the second adds the stamp.
 - **C2.11 — West → `room-network-hub`.** The hub's east and north exits now
   satisfy their `tutorial-complete` preconditions. Before that, each blocked
   attempt gives its authored in-world `blockedText` rather than a technical
-  token, and the room prose stays true after the gates open.
+  token. The exits are the state check; the hub's room prose is static.
 - **C2.12 — The hub's live exits.** After `tutorial-complete`, hub east opens to
   `room-1-2-concourse` (The Lexicon Dome) and hub north opens to the Rule Machine
   concourse. The hub has four live exits, all to declared rooms. Take hub east

@@ -226,19 +226,19 @@ All authored topics share one pool and the numbered menu from `activeTopicsFor`
 is the only topic selection surface. Take the first row that fits the exchange
 and implement it with the fields the T rows and [§8](#8-npc-card-format) define.
 
-| The beat should do this                                            | Mechanism                                                                                                                           | Owning rules                                                             |
-| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Let the player raise a subject whenever the actor can be addressed | A standing topic on the actor, scoped with `in-room` or `in-area` in `isActive`                                                     | T2, T4                                                                   |
-| Keep a subject unaskable until the actor mentions it               | `learn-topic` on the mentioning reply and `npc-knows` on the topic, with a negated twin for independent discovery                   | [§4 step 5](#4-conversation-flow), T2                                    |
-| Change the reply once a fact is known or done                      | A twin topic whose `isActive` is the complement, provably exclusive under T5                                                        | T2, T5, [§10.1](#101-free-text-topic-overlap-proof)                      |
-| Record that a beat is finished                                     | Nothing by default, because a `once` topic retires itself. Evidence only when something else must key on the beat                   | [§4 step 2](#4-conversation-flow), A6                                    |
-| Push a question the player must answer before the talk moves on    | A node entered from the producing topic, with `defaultTopicId` repeating the prompt and the node's menu topics carrying the answers | T3, [§5](#5-conversation-nodes)                                          |
-| Give the beat several of its own answers before it closes          | The same node with `isSticky: true` and the reason in `authoring.note`                                                              | T3                                                                       |
-| Confine a topic to the node it serves                              | `in-node` in the topic's `isActive`, because node membership is priority, not exclusivity ([§5](#5-conversation-nodes))             | T2, [§10.1](#101-free-text-topic-overlap-proof)                          |
-| Change how the actor presents from then on                         | A further actor state reached with `set-actor-state`, which changes `stateDesc` and `specialDesc`                                   | [§2](#2-model), [§7](#7-state-events-and-ui)                             |
-| Hand an object over, or hand the player to a quiz                  | A `give`/`show` topic with `transfer-item`, or a `start-quiz` topic that records the state the quiz leaves the actor in             | [§4 step 6](#4-conversation-flow), [§6](#6-link-to-quiz-combat)          |
-| Make every repeat carry something new                              | The strategy that satisfies A6: `once` ends the topic, `sequence` advances, `rotating` cycles                                       | A6, D6 `repeatBehaviour`                                                 |
-| Answer a question the actor has no topic for                       | A default catch all with empty `objectIds` that the menu lists and an idle `talk-to` speaks, which every actor must carry           | T4, A6, [§3](#3-commands-and-topic-resolution), [§8](#8-npc-card-format) |
+| The beat should do this                                                    | Mechanism                                                                                                                                                       | Owning rules                                                             |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Let the player raise a subject whenever the actor can be addressed         | A standing topic on the actor, scoped with `in-room` or `in-area` in `isActive`                                                                                 | T2, T4                                                                   |
+| Keep a subject unaskable until the actor mentions it                       | `learn-topic` on the mentioning reply and `npc-knows` on the topic, with a negated twin for independent discovery                                               | [§4 step 5](#4-conversation-flow), T2                                    |
+| Change the reply once a fact is known or done                              | A twin topic whose `isActive` is the complement, provably exclusive under T5                                                                                    | T2, T5, [§10.1](#101-free-text-topic-overlap-proof)                      |
+| Record that a beat is finished                                             | Nothing by default, because a `once` topic retires itself. Evidence only when something else must key on the beat                                               | [§4 step 2](#4-conversation-flow), A6                                    |
+| Push a question the player must answer before the talk moves on            | A node entered from the producing topic, with `defaultTopicId` repeating the prompt and the node's menu topics carrying the answers                             | T3, [§5](#5-conversation-nodes)                                          |
+| Give the beat several of its own answers before it closes                  | The same node with `isSticky: true` and the reason in `authoring.note`                                                                                          | T3                                                                       |
+| Confine a topic to the node it serves                                      | `in-node` in the topic's `isActive`, because node membership is priority, not exclusivity ([§5](#5-conversation-nodes))                                         | T2, [§10.1](#101-free-text-topic-overlap-proof)                          |
+| Change how the actor presents from then on                                 | A further actor state reached with `set-actor-state`, which changes `stateDesc` and `specialDesc`                                                               | [§2](#2-model), [§7](#7-state-events-and-ui)                             |
+| Hand an object over permanently, present one, or hand the player to a quiz | A `give` topic with `transfer-item`, a `show` topic with no `transfer-item` effect, or a `start-quiz` topic that records the state the quiz leaves the actor in | [§4 step 6](#4-conversation-flow), [§6](#6-link-to-quiz-combat)          |
+| Make every repeat carry something new                                      | The strategy that satisfies A6: `once` ends the topic, `sequence` advances, `rotating` cycles                                                                   | A6, D6 `repeatBehaviour`                                                 |
+| Answer a question the actor has no topic for                               | A default catch all with empty `objectIds` that the menu lists and an idle `talk-to` speaks, which every actor must carry                                       | T4, A6, [§3](#3-commands-and-topic-resolution), [§8](#8-npc-card-format) |
 
 A gate reads the evidence an earlier beat records. By default a finished beat
 records nothing: author the topic `once` and `topicUses` retires it from the
@@ -435,9 +435,18 @@ loaded. This keeps `NameResolver` unambiguous without a disambiguation prompt.
    ring until the NPC mentions it. Where the player could have discovered the
    thing independently, define a second topic with a negated `npc-knows`/
    `has-item` condition (the TADS `AltTopic` pattern).
-6. `give` and `show` use the `transfer-item` effect so player and NPC
-   inventories update atomically, and emit a short in-world transfer message at
-   the moment of that effect.
+6. `give` transfers the item permanently, using its authored `transfer-item`
+   effect or the runtime's built-in transfer when the topic has none, so the
+   player's and the NPC's inventories update atomically, and emits a short
+   in-world handover message at the moment of that transfer. `show` has no
+   built-in transfer: it presents the carried item, leaves it in the player's
+   inventory and emits a display line. An authored `transfer-item` effect on a
+   `show` topic still applies and still moves the item; the same authored path is
+   not blocked on a `give` topic, and the puzzle refusal blocks only the built-in
+   `give` transfer. A `give` or `show` topic must therefore not carry a
+   `transfer-item` effect for an item still required by an unsolved puzzle. The
+   display line is emitted either way. Both commands require the item in the
+   player's inventory and the addressed actor in the room.
 7. A `start-quiz` effect hands the player to a quiz while the session stays open
    and the menu is suppressed. `end-quiz` closes the session only when its actor
    is the quiz's `actorId`, and keeps the documented reset of that quiz actor to
