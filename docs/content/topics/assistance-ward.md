@@ -70,7 +70,7 @@ This file holds the Assistance Ward's approved direction and ratified Gate 1
 contracts. The root bible remains the authority for game-wide rules and cast
 indexes; IDs and aliases are fixed in the approved briefs and cards (D2). Course facts come from
 `docs/exam-specs/wjec-unit1.md`; this area makes no assessed course claim.
-`docs/content/narrative-principles.md` governs readability, voice and the harm
+`docs/content/narrative-principles.md` governs readability, register and the harm
 floor, and
 `docs/content/difficulty-and-fairness.md` governs safe sequencing, clue access and
 retry friction.

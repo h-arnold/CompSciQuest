@@ -104,17 +104,12 @@ avatar, their intelligence and their ability. Wit is the only limit beyond the
 harm floor in
 [narrative-principles.md §8](../content/narrative-principles.md#8-harm-floor).
 
-The **Assistance Ward guide** is a confirmed area-specific variation of the same
-character. The arrival AI's warm, flattering second person is worn thin by the
-work. It still presents every lesson as a kindness and now resents having to
-explain what it used to do for the pupil. It never becomes a cold clerk and never
-narrates the pupil in the third person. Its praise often carries a sting: say the
-warm thing, then let the sting be one plain clause, not a qualification built in
-two parts. One faint or backhanded compliment per response at most. The joke
-targets its excessive help and self-importance. The four former pupils are the
-player's classmates, taken inside the machine in the same scan. Each one let the
-AI do a small skill for them and stopped doing it. They are capable people who
-stopped, not a diagnosis.
+An approved area-specific variation, such as the **Assistance Ward guide** or
+the Lexicon Dome greeting, is a creative decision recorded in
+[content-bible.md §9](../content/content-bible.md#9-tone-guide) and the owning
+topic file. Carry it into the profile as written: never invent a register, add a
+catchphrase or rewrite an approved trait. This section owns how an approved
+voice becomes a profile, not what any character's voice says.
 
 Each NPC has a distinct role, voice, motivation and relationship (A1) and may
 own at most one recurring phrase. There is no global catchphrase cap: variety

@@ -338,7 +338,7 @@ Provide a concise handoff summary including:
 │   │   ├── puzzles.md                                   # Puzzle authoring (N7), action-flag completion, rewards, PDG validation
 │   │   └── writer-agent-pattern.md                      # The three layers of content writing (agent file, contract doc, cross-cutting rules) and the templates for the first two
 │   ├── content/                                         # Owned by docs agent: content-bible.md,
-│   │                                                    #   narrative-principles.md (cross-cutting voice, harm floor and teachable-interaction doctrine),
+│   │                                                    #   narrative-principles.md (cross-cutting register, harm floor and teachable-interaction doctrine),
 │   │                                                    #   difficulty-and-fairness.md (cross-content difficulty, fairness and playtest guidance),
 │   │                                                    #   walkthrough.md, topics/<section>.md, <area-id>/<kind>.yaml, spec-topics.yaml;
 │   │                                                    #   per-card state lives in each card's status: front matter.

@@ -23,16 +23,20 @@ replace a semicolon with a comma splice or a chain of "and".
 
 ## 1. Purpose and authority
 
-- These principles govern readability, voice, humour, stakes and consequences in
-  all game text. They are not game content: no design cards and no TypeScript
+- These principles govern readability, register, humour, stakes and consequences
+  in all game text. They are not game content: no design cards and no TypeScript
   live here.
 - Cross-cutting rules live with the documents that own their subject: N4, N5,
-  N9 and N10 here; N1–N3 and N6 in `content-bible.md`; P1 and P2 in the bible's
-  topic index, P6 in `application-and-ui.md` §10; D rules in
+  N9 and N10, the register, comic mode, stakes, consequences and absurd options
+  here; N1–N3 in `content-bible.md` (N1 premise, N2 key-node spine, N3 pillars
+  and diegetic teaching), with character voice in its §6 cast index and §9 tone
+  guide; N6 and N8 in `areas.md` (N6 is applied to puzzle gates in `puzzles.md`
+  and carried as pillar P-c in the bible) and N7 in `puzzles.md`; P1 and P2 in
+  the bible's topic index, P6 in `application-and-ui.md` §10; D rules in
   `content-toolchain.md`; V rules in the editor and play-tester instructions.
   Kind-specific authoring rules live in the owning contract doc (`areas.md`,
   `npcs.md`, `combat.md`, `puzzles.md`, `hazards.md`, `hints.md`); `npcs.md`
-  owns the A/T rules.
+  owns the A/T rules and how an approved voice becomes a profile.
 - If a principle and a rule disagree, the rule wins and the editor escalates
   rather than quietly choosing one. The prime directive is the exception: its
   readability rule outranks any length or brevity rule. The harm floor in §8
@@ -84,7 +88,8 @@ replace a semicolon with a comma splice or a chain of "and".
   selvedge, heddle, carthen, paned — the area, the items and the NPC conversations
   give a short in-voice explanation on first use: one clause, deadpan, never a lesson
   (N8 discipline still applies). The explanation never displaces a technical term and
-  never becomes the joke.
+  never becomes the joke. The mill's working list is the Zone A glossary in
+  `topics/1-4-1-programming-constructs.md` §8.
 
 **Example:** "The fetch–decode–execute cycle — fetch an instruction, decode it,
 then carry it out — has stalled mid-step. The control unit is still pointing at
@@ -332,9 +337,13 @@ unregistered noun, which turns it into the guess-the-noun trap N6 forbids.
 
 ## 7. NPCs and voice
 
-NPC voice, temperament, recurring phrases and area-specific guides are owned by
+A character's voice is a creative decision: role, motivation, register,
+recurring phrases and area-specific variations are recorded in
+[content-bible.md §6 Cast index](content-bible.md#6-cast-index) and
+[§9 Tone guide](content-bible.md#9-tone-guide).
 [npcs.md §Authoring conversation rules](../developer/npcs.md#authoring-conversation-rules-a)
-and its [Voice and temperament](../developer/npcs.md#voice-and-temperament) section.
+owns how an approved voice becomes a profile and authored lines, including its
+[Voice and temperament](../developer/npcs.md#voice-and-temperament) section.
 Every conversational input resolves in character (T1) and teaching beats stay
 diegetic (N3).
 
@@ -487,7 +496,7 @@ Additional constraints for a cross room task:
 - Keep the receiving puzzle prose to ancestor plot points only
   ([N7](../developer/puzzles.md#4-puzzle-dependency-graph)).
 - Keep two discoverable clues on every gate
-  ([N6](../content/content-bible.md#3-pillars-n1)).
+  ([N6](../content/content-bible.md#3-pillars-n3)).
 - Fixture led actions are authored as `targetedUses` rows; their shape is owned by
   [content-toolchain.md §2](../developer/content-toolchain.md#2-authoring-format).
   Keep the item and its target as registered nouns.
