@@ -28,7 +28,7 @@ authoring:
     - >-
       Each start-quiz topic records its expected post-quiz state in authoring.note. The prologue is unscored, costs no life and returns to room-switch-gallery. Every other quiz scores 1 and returns to room-relay-hall with progress intact. The quizzes card must be rewritten to declare the eight ratified quiz IDs before generation.
     - >-
-      T6 prompts advertise ordinary player wording that reaches an active topic in the same room, not an internal ID. Every non default topic has a prompt. The byte identical strings from topic file section 6 appear verbatim in the clue responses, in authoring.clues and in the relevant dialoguePlan intents.
+      T6 prompts advertise ordinary player wording that reaches an active topic in the same room, not an internal ID. Every non default topic has a prompt. The byte identical strings from topic file section 6 appear verbatim in the clue responses and in authoring.clues.
     - >-
       Fairness checks: each gate has two discoverable surfaces, the fixture text owned by the rooms card and the byte identical NPC line here. Clue topics point at surfaces without quoting a quiz answer. Teaching gives method and terms with glosses, never worked results, so quiz combat stays readable and failure informs the next attempt. All teaching is in second person present tense in the single deadpan register, with one sensory or character beat before the payload. No barbs land on the reader or on Welsh language and culture.
 
@@ -202,10 +202,6 @@ actorStates:
       Hands idle, turning towards you. Ready to speak.
     specialDesc: >-
       Here and available to talk, with nowhere else to be.
-    authoring:
-      note: >-
-        Root registry generic default, declared here for the whole card set. It authors no onEnter effects and no greeting. Every quiz returns its actor to its declared initial state on quiz-ended, and this card sets no different post-quiz state.
-
 conversationTopics:
   - id: topic-engineer-switch-lesson
     actorId: npc-relay-engineer
@@ -228,21 +224,6 @@ conversationTopics:
           actorId: npc-relay-engineer,
         }
     prompt: (You could ask the engineer how a switch becomes a bit.)
-    authoring:
-      note: >-
-        Teaching beat at awareness depth only under 1.1.1, with no transistor physics and no moving parts at switch scale. It hands off to quiz-relay-prologue, which is unscored, costs no life and returns the player to room-switch-gallery. Expected post-quiz state is actorstate-ready on quiz-ended. This card sets no different state. The not quiz-passed term keeps the handoff askable after a retry (P5).
-      dialoguePlan:
-        playerQuestion: How does a switch become a bit, and can I check it for free?
-        intent: >-
-          Teaching switch-to-bit gets the awareness idea across, and the quiz handoff offers the free unscored check and returns to room-switch-gallery.
-        takeaway: >-
-          A transistor works as a tiny switch between a one and a zero, and the rehearsal is a free check with no score at stake.
-        scopeCheck: >-
-          Active only in room-switch-gallery and only before quiz-relay-prologue is passed. Inactive in every other room and for the global predecessor.
-        promptPromise: (You could ask the engineer how a switch becomes a bit.)
-        repeatBehaviour: >-
-          Sequence. A repeat gives the second reply and then holds, and the free check can be taken again.
-
   - id: topic-engineer-lever-clue
     actorId: npc-relay-engineer
     match: { kind: ask, objectIds: [] }
@@ -253,22 +234,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the engineer about the lever.)
-    authoring:
-      clues:
-        - 'Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is scored.'
-        - 'SET EVERY SWITCH, THEN TAKE THE UP STAIR.'
-      note: >-
-        The engineer's byte identical clue line for master-set, paired with the housing inscription owned by the rooms card. No flag is set here. The rehearsal flag comes from the fixture producer.
-      dialoguePlan:
-        playerQuestion: What does the lever want me to do?
-        intent: >-
-          The lever clue topic points at the rehearsal with the byte identical string Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is scored.
-        takeaway: >-
-          Use the winding key on the operating lever once to rehearse, and the tick counts even though the rehearsal scores nothing.
-        scopeCheck: Active only in room-switch-gallery. Inactive in every other room.
-        promptPromise: (You could ask the engineer about the lever.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-engineer-default
     actorId: npc-relay-engineer
     match: { kind: askTell, objectIds: [] }
@@ -283,10 +248,6 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the engineer anything.)
-    authoring:
-      note: >-
-        In-character free text catch all for the engineer, scoped to room-switch-gallery. Each reply offers a clue, a reaction or a next question (A6), and none lists lives, resets or progress costs.
-
   - id: topic-warden-types-lesson
     actorId: npc-bin-warden
     match: { kind: askTell, objectIds: [data-types] }
@@ -304,20 +265,6 @@ conversationTopics:
     effects:
       - { kind: start-quiz, quizId: quiz-relay-types, actorId: npc-bin-warden }
     prompt: (You could ask the bin warden about data types.)
-    authoring:
-      note: >-
-        Formal spec terms with plain glosses under 1.2.1. It hands off to quiz-relay-types, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended. The not quiz-passed term keeps retries available (P5). The character clause follows the WJEC teacher guidance data types table at L587, where Character is a single number, letter or symbol.
-      dialoguePlan:
-        playerQuestion: What are the five types and which one does a sample need?
-        intent: >-
-          Teaching data-types covers the five types and their use, and the quiz handoff returns to room-relay-hall with progress intact.
-        takeaway: >-
-          Boolean, character, integer, real and string each suit a different kind of value, and the hall quiz checks whether you can tell them apart.
-        scopeCheck: >-
-          Active only in room-relay-hall and only before quiz-relay-types is passed. Inactive in every other room.
-        promptPromise: (You could ask the bin warden about data types.)
-        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
-
   - id: topic-warden-legend-clue
     actorId: npc-bin-warden
     match: { kind: ask, objectIds: [] }
@@ -328,22 +275,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the bin warden about the legend.)
-    authoring:
-      clues:
-        - 'The legend names five kinds. Match each sample to its kind.'
-        - 'A switch is a Boolean, a whole number is an integer. Right bin, right sample.'
-      note: >-
-        The warden's byte identical clue line for type-sorted, paired with the type legend text owned by the rooms card. No flag is set here.
-      dialoguePlan:
-        playerQuestion: What does the legend say about sorting the samples?
-        intent: >-
-          The legend clue topic points at the byte identical string The legend names five kinds. Match each sample to its kind.
-        takeaway: >-
-          Match every sample to its named kind, with a switch as a Boolean and a whole number as an integer.
-        scopeCheck: Active only in room-relay-hall. Inactive in every other room.
-        promptPromise: (You could ask the bin warden about the legend.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-warden-quest-c1
     actorId: npc-bin-warden
     match: { kind: ask, objectIds: [] }
@@ -355,19 +286,6 @@ conversationTopics:
     effects:
       - { kind: grant-item, itemId: item-boolean-type-tag }
     prompt: (You could ask the bin warden about the tag.)
-    authoring:
-      note: >-
-        Quest C1. Destination room-switch-gallery is an ancestor of the hall. Concept link from topic file section 6: transistor switch to Boolean bin. No flag is written by this conversation. The boolean type tag is takeable in the hall on the accepted path, so the grant-item here is a backstop and the opening stage direction is neutral to whether the player already holds the tag. The receiving puzzle's flag comes from the item targetedUses producer.
-      dialoguePlan:
-        playerQuestion: Why are you sending me back to the gallery with a tag?
-        intent: >-
-          Quest C1 sends the player to the gallery to link the switch to the Boolean bin.
-        takeaway: >-
-          The transistor switch seen in the gallery is the same idea as the Boolean bin in the hall, and the tag links them.
-        scopeCheck: Active only in room-relay-hall. Inactive in every other room.
-        promptPromise: (You could ask the bin warden about the tag.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-warden-default
     actorId: npc-bin-warden
     match: { kind: askTell, objectIds: [] }
@@ -382,10 +300,6 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the bin warden anything.)
-    authoring:
-      note: >-
-        In-character free text catch all, scoped to room-relay-hall. Every reply gives a reaction, a clue or a next question (A6) and none lists lives, resets or progress costs.
-
   - id: topic-surveyor-conversion-lesson
     actorId: npc-carry-surveyor
     match: { kind: askTell, objectIds: [number-conversion] }
@@ -410,20 +324,6 @@ conversationTopics:
           actorId: npc-carry-surveyor,
         }
     prompt: (You could ask the surveyor about conversion and carries.)
-    authoring:
-      note: >-
-        Conversion, addition and the ideas of arithmetic shift, overflow and underflow with no invented result and no shift or overflow number. It hands off to quiz-relay-conversion, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
-      dialoguePlan:
-        playerQuestion: How do denary, binary and hex line up, and what does a carry do?
-        intent: >-
-          Teaching number-conversion covers conversion, addition, shift and overflow with no invented result, explains underflow as when a number gets too small to show accurately, and the quiz handoff returns to the level start.
-        takeaway: >-
-          The three counting systems describe the same values, and a carry, a shift and an overflow change where the bits end up. Underflow is when a number gets too small to show accurately.
-        scopeCheck: >-
-          Active only in room-counting-deck and only before quiz-relay-conversion is passed. Inactive in every other room.
-        promptPromise: (You could ask the surveyor about conversion and carries.)
-        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
-
   - id: topic-surveyor-lamp-clue
     actorId: npc-carry-surveyor
     match: { kind: ask, objectIds: [] }
@@ -434,22 +334,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the surveyor about the lamp.)
-    authoring:
-      clues:
-        - 'Marks run in threes. A carried one joins the next column.'
-        - 'Clear the lamp first. It keeps dripping spare ones until you do.'
-      note: >-
-        The surveyor's byte identical clue line for counting-done, paired with the tally rod text owned by the rooms card. No flag is set here. The lamp flag comes from the fixture producer.
-      dialoguePlan:
-        playerQuestion: What is wrong with the lamp and what do the marks say?
-        intent: >-
-          The lamp clue topic points at the byte identical string Clear the lamp first. It keeps dripping spare ones until you do.
-        takeaway: >-
-          Clear the lamp before you finish the sum, and read the marks in threes with the carry joining the next column.
-        scopeCheck: Active only in room-counting-deck. Inactive in every other room.
-        promptPromise: (You could ask the surveyor about the lamp.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-surveyor-quest-c2
     actorId: npc-carry-surveyor
     match: { kind: ask, objectIds: [] }
@@ -460,19 +344,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the surveyor about the integer tag.)
-    authoring:
-      note: >-
-        Quest C2. Destination room-relay-hall is an ancestor of the deck. Concept link from topic file section 6: integer types to binary addition. No flag is written by this conversation.
-      dialoguePlan:
-        playerQuestion: Why do you want me back at the bins with an integer tag?
-        intent: >-
-          Quest C2 sends the player to the hall to link integer types to binary addition.
-        takeaway: >-
-          The whole numbers sorted in the hall are the same values you add in binary on the deck.
-        scopeCheck: Active only in room-counting-deck. Inactive in every other room.
-        promptPromise: (You could ask the surveyor about the integer tag.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-surveyor-default
     actorId: npc-carry-surveyor
     match: { kind: askTell, objectIds: [] }
@@ -487,10 +358,6 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the surveyor anything.)
-    authoring:
-      note: >-
-        In-character free text catch all, scoped to room-counting-deck. Each reply changes stance or offers a next question (A6) with no mechanic list.
-
   - id: topic-registrar-characters-lesson
     actorId: npc-character-registrar
     match: { kind: askTell, objectIds: [character-representation] }
@@ -515,20 +382,6 @@ conversationTopics:
           actorId: npc-character-registrar,
         }
     prompt: (You could ask the character registrar about character sets.)
-    authoring:
-      note: >-
-        Explains digital character storage and standardised sets without fixing which characters either set covers and without fixing any Welsh character's key. It hands off to quiz-relay-characters, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
-      dialoguePlan:
-        playerQuestion: How is one character stored, and what are ASCII and Unicode?
-        intent: >-
-          Teaching character-representation explains storage of characters and standardised sets without fixing membership, and the quiz handoff avoids the dropped key and returns to the level start.
-        takeaway: >-
-          A character is kept as a number under an agreed set, with ASCII and Unicode as two named sets, and a run of characters is a string.
-        scopeCheck: >-
-          Active only in room-mark-racks for the registrar and only before quiz-relay-characters is passed. Inactive elsewhere and for the framer.
-        promptPromise: (You could ask the character registrar about character sets.)
-        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
-
   - id: topic-registrar-glyph-clue
     actorId: npc-character-registrar
     match: { kind: ask, objectIds: [] }
@@ -539,22 +392,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the character registrar about the glyph tile.)
-    authoring:
-      clues:
-        - 'A glyph corner missing and grey dust.'
-        - 'Verify a tile before you lift a tool. The dust gets into everything.'
-      note: >-
-        The registrar's byte identical clue line for glyphs-verified, paired with the tile text owned by the rooms card. No flag is set here. The reply also names the supported action use stamp pad on glyph tile, so verify is a clue about checking and not a command for the player to type, with no new verb implied.
-      dialoguePlan:
-        playerQuestion: What is wrong with the tile, and what should I do first?
-        intent: >-
-          The glyph tile clue topic points at the byte identical string Verify a tile before you lift a tool. The dust gets into everything. The same reply names the supported use action use stamp pad on glyph tile.
-        takeaway: >-
-          Check the tile before using a tool, because a missing corner and grey dust mean the glyph is not sound.
-        scopeCheck: Active only in room-mark-racks for the registrar. Inactive elsewhere and for the framer.
-        promptPromise: (You could ask the character registrar about the glyph tile.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-registrar-quest-c3
     actorId: npc-character-registrar
     match: { kind: ask, objectIds: [] }
@@ -565,19 +402,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the character registrar about the code slip.)
-    authoring:
-      note: >-
-        Quest C3. Destination room-counting-deck is an ancestor of the racks. Concept link from topic file section 6: binary values to character codes. No flag is written by this conversation.
-      dialoguePlan:
-        playerQuestion: Why is there a code slip for the deck on your desk?
-        intent: >-
-          Quest C3 sends the player to the deck to link binary values to character codes.
-        takeaway: >-
-          The binary patterns from the deck are the numbers that stand for stored characters on the racks.
-        scopeCheck: Active only in room-mark-racks for the registrar. Inactive elsewhere and for the framer.
-        promptPromise: (You could ask the character registrar about the code slip.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-registrar-default
     actorId: npc-character-registrar
     match: { kind: askTell, objectIds: [] }
@@ -592,10 +416,6 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the character registrar anything.)
-    authoring:
-      note: >-
-        In-character free text catch all for the registrar, scoped to room-mark-racks. The sweet surface and the plain barb both stay in voice (A6).
-
   - id: topic-framer-graphics-lesson
     actorId: npc-mosaic-framer
     match: { kind: askTell, objectIds: [graphics-representation] }
@@ -617,20 +437,6 @@ conversationTopics:
           actorId: npc-mosaic-framer,
         }
     prompt: (You could ask the framer about vector and raster images.)
-    authoring:
-      note: >-
-        Covers vector and raster, resolution, bit depth, colour depth in bits per channel and the storage calculation. No bits per pixel figure is given for colour depth and no raster scaling claim is made. It hands off to quiz-relay-graphics, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
-      dialoguePlan:
-        playerQuestion: How are vector and raster images stored and priced?
-        intent: >-
-          Teaching graphics-representation covers vector and raster, resolution, bit depth, colour depth in bits per channel and the storage calculation, and the quiz handoff returns to the level start.
-        takeaway: >-
-          Vectors scale as outlines while rasters hold pixels. Red, green and blue are the channels, their bits combine into the bits per pixel, and the storage cost follows the pixel count and that total.
-        scopeCheck: >-
-          Active only in room-mark-racks for the framer and only before quiz-relay-graphics is passed. Inactive elsewhere and for the registrar.
-        promptPromise: (You could ask the framer about vector and raster images.)
-        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
-
   - id: topic-framer-frame-clue
     actorId: npc-mosaic-framer
     match: { kind: ask, objectIds: [] }
@@ -641,22 +447,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the framer about the frame.)
-    authoring:
-      clues:
-        - 'The frame has two empty slots and refuses a chipped glyph.'
-        - 'A vector outline scales. A raster grid holds its pixels.'
-      note: >-
-        The framer's byte identical clue line for mosaic-framed, paired with the frame text owned by the rooms card. No flag is set here.
-      dialoguePlan:
-        playerQuestion: Why is the frame refusing the glyph?
-        intent: >-
-          The frame clue topic points at the byte identical string A vector outline scales. A raster grid holds its pixels.
-        takeaway: >-
-          The frame takes whole glyphs in its two slots, and the two image models behave differently when scaled.
-        scopeCheck: Active only in room-mark-racks for the framer. Inactive elsewhere and for the registrar.
-        promptPromise: (You could ask the framer about the frame.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-framer-file-clue
     actorId: npc-mosaic-framer
     match: { kind: ask, objectIds: [] }
@@ -667,22 +457,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the framer about the mark file.)
-    authoring:
-      clues:
-        - 'Two empty slots wait for two results.'
-        - 'Put both results in the two slots. The south arch opens on its own. There is no signing to do.'
-      note: >-
-        The framer's byte identical clue line for marks-done, paired with the mark file text owned by the rooms card. No flag is set here.
-      dialoguePlan:
-        playerQuestion: What does the mark file need before the storey is signed?
-        intent: >-
-          The mark file clue topic points at the byte identical string Put both results in the two slots. The south arch opens on its own. There is no signing to do.
-        takeaway: >-
-          Put both results in the two slots. The south arch opens on its own. There is no signing to do.
-        scopeCheck: Active only in room-mark-racks for the framer. Inactive elsewhere and for the registrar.
-        promptPromise: (You could ask the framer about the mark file.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-framer-quest-c4
     actorId: npc-mosaic-framer
     match: { kind: ask, objectIds: [] }
@@ -693,19 +467,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the framer about the colour chip.)
-    authoring:
-      note: >-
-        Quest C4. Destination room-counting-deck is an ancestor of the racks. Concept link from topic file section 6: binary values to pixel colour. No flag is written by this conversation.
-      dialoguePlan:
-        playerQuestion: What is this colour chip for on the deck?
-        intent: >-
-          Quest C4 sends the player to the deck to link binary values to pixel colour.
-        takeaway: >-
-          The binary patterns from the deck decide a pixel's colour in the frame.
-        scopeCheck: Active only in room-mark-racks for the framer. Inactive elsewhere and for the registrar.
-        promptPromise: (You could ask the framer about the colour chip.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-framer-default
     actorId: npc-mosaic-framer
     match: { kind: askTell, objectIds: [] }
@@ -720,10 +481,6 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the framer anything.)
-    authoring:
-      note: >-
-        In-character free text catch all for the framer, scoped to room-mark-racks. It stays respectful to the pupil and fussy about objects (A6).
-
   - id: topic-sampler-sound-lesson
     actorId: npc-wave-sampler
     match: { kind: askTell, objectIds: [sound-representation] }
@@ -745,20 +502,6 @@ conversationTopics:
           actorId: npc-wave-sampler,
         }
     prompt: (You could ask the sampler about samples and rate.)
-    authoring:
-      note: >-
-        Keeps the spec terms sample, channels, sample rate, bit depth, bit rate and sample quality, with one gloss each and no worked figure. It hands off to quiz-relay-sound, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
-      dialoguePlan:
-        playerQuestion: What is a sample and how does the rate affect the sound?
-        intent: >-
-          Teaching sound-representation covers sampling, channels, sample rate, bit depth, bit rate, sample quality and the storage calculation, and the quiz handoff returns to the level start.
-        takeaway: >-
-          A sample is one measurement, the rate is the samples per second, and rate, depth, channels and seconds set the storage cost.
-        scopeCheck: >-
-          Active only in room-signal-vault for the sampler and only before quiz-relay-sound is passed. Inactive elsewhere and for the auditor.
-        promptPromise: (You could ask the sampler about samples and rate.)
-        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
-
   - id: topic-sampler-bench-clue
     actorId: npc-wave-sampler
     match: { kind: ask, objectIds: [] }
@@ -769,22 +512,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the sampler about the bench.)
-    authoring:
-      clues:
-        - 'The wedges are loose. A sample taken without one drifts.'
-        - 'Seat the wedge before you take a sample. The rate is the point.'
-      note: >-
-        The sampler's byte identical clue line for wave-sampled, paired with the bench text owned by the rooms card. No flag is set here.
-      dialoguePlan:
-        playerQuestion: What does the wedge do before I take a sample?
-        intent: >-
-          The bench clue topic points at the byte identical string Seat the wedge before you take a sample. The rate is the point.
-        takeaway: >-
-          Seat the wedge first, because a sample taken without it drifts and the rate is what matters.
-        scopeCheck: Active only in room-signal-vault for the sampler. Inactive elsewhere and for the auditor.
-        promptPromise: (You could ask the sampler about the bench.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-sampler-quest-c5
     actorId: npc-wave-sampler
     match: { kind: ask, objectIds: [] }
@@ -795,19 +522,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the sampler about the depth comparison card.)
-    authoring:
-      note: >-
-        Quest C5. Destination room-mark-racks is an ancestor of the vault. Concept link from topic file section 6: pixel bit depth to sound bit depth. No flag is written by this conversation.
-      dialoguePlan:
-        playerQuestion: Why compare the glyph tile with a sound depth?
-        intent: >-
-          Quest C5 sends the player to the racks to link pixel bit depth to sound bit depth.
-        takeaway: >-
-          The bits used for one pixel and the bits used for one sound sample are the same kind of choice.
-        scopeCheck: Active only in room-signal-vault for the sampler. Inactive elsewhere and for the auditor.
-        promptPromise: (You could ask the sampler about the depth comparison card.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-sampler-default
     actorId: npc-wave-sampler
     match: { kind: askTell, objectIds: [] }
@@ -822,10 +536,6 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the sampler anything.)
-    authoring:
-      note: >-
-        In-character free text catch all for the sampler, scoped to room-signal-vault. Each reply is short and offers a next question (A6).
-
   - id: topic-auditor-capacity-lesson
     actorId: npc-capacity-auditor
     match: { kind: askTell, objectIds: [data-storage-units] }
@@ -847,20 +557,6 @@ conversationTopics:
           actorId: npc-capacity-auditor,
         }
     prompt: (You could ask the auditor about the storage chain.)
-    authoring:
-      note: >-
-        Teaches the base two chain and capacity calculation from the prose chain only, with 1 KB as 1024 bytes and no 1000 based step or broken equivalent column. It hands off to quiz-relay-capacity, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended. The WJEC teacher guidance data storage table at L683 to L685 has a copy-paste slip in its Equivalent column: the gigabyte row reads 1024 GB, the terabyte row 1024 TB and the petabyte row 1024 PB. The prose chain at L566 to L570 gives the correct steps from byte upward: 1 KB = 1024 bytes, MB = 1024 KB, GB = 1024 MB, TB = 1024 GB and PB = 1024 TB. The card teaches that corrected prose chain so a learner is not misled by the broken column.
-      dialoguePlan:
-        playerQuestion: How do bits, bytes and the larger units climb?
-        intent: >-
-          Teaching data-storage-units covers the base two chain and capacity calculation from the prose chain only, and the quiz handoff returns to the level start.
-        takeaway: >-
-          A byte is eight bits and every unit above it is 1024 of the one before, so capacity is counted along that chain.
-        scopeCheck: >-
-          Active only in room-signal-vault for the auditor and only before quiz-relay-capacity is passed. Inactive elsewhere and for the sampler.
-        promptPromise: (You could ask the auditor about the storage chain.)
-        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
-
   - id: topic-auditor-ladder-clue
     actorId: npc-capacity-auditor
     match: { kind: ask, objectIds: [] }
@@ -871,22 +567,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the auditor about the ladder.)
-    authoring:
-      clues:
-        - 'Labels flake on the upper shelves. Bits and bytes climb in steps of 1024.'
-        - 'Seal the shelves with the rule. Bit rot only gets in where a label is missing.'
-      note: >-
-        The auditor's byte identical clue line for capacity-sealed, paired with the ladder text owned by the rooms card. No flag is set here.
-      dialoguePlan:
-        playerQuestion: Why do the shelves need sealing and what do the labels say?
-        intent: >-
-          The ladder clue topic points at the byte identical string Seal the shelves with the rule. Bit rot only gets in where a label is missing.
-        takeaway: >-
-          Seal the shelves with the rule, because a missing label lets bit rot in and the rungs climb in steps of 1024.
-        scopeCheck: Active only in room-signal-vault for the auditor. Inactive elsewhere and for the sampler.
-        promptPromise: (You could ask the auditor about the ladder.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-auditor-ledger-clue
     actorId: npc-capacity-auditor
     match: { kind: ask, objectIds: [] }
@@ -897,22 +577,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the auditor about the ledger.)
-    authoring:
-      clues:
-        - 'Two empty columns wait for two signatures.'
-        - 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.'
-      note: >-
-        The auditor's byte identical clue line for signals-done, paired with the ledger text owned by the rooms card. No flag is set here.
-      dialoguePlan:
-        playerQuestion: What does the ledger need before the vault is signed off?
-        intent: >-
-          The ledger clue topic points at the byte identical string Write both results in the two columns. The lift door opens on its own. There is no signing to do.
-        takeaway: >-
-          Write both results in the two columns. The lift door opens on its own. There is no signing to do.
-        scopeCheck: Active only in room-signal-vault for the auditor. Inactive elsewhere and for the sampler.
-        promptPromise: (You could ask the auditor about the ledger.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-auditor-quest-c6
     actorId: npc-capacity-auditor
     match: { kind: ask, objectIds: [] }
@@ -923,19 +587,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the auditor about the capacity comparison slip.)
-    authoring:
-      note: >-
-        Quest C6. Destination room-mark-racks is an ancestor of the vault. Concept link from topic file section 6: image storage calculation to capacity chain. No flag is written by this conversation.
-      dialoguePlan:
-        playerQuestion: What do I do with this comparison slip on the racks?
-        intent: >-
-          Quest C6 sends the player to the racks to link image storage calculation to the capacity chain.
-        takeaway: >-
-          The cost of storing an image leads straight into the chain of capacity units.
-        scopeCheck: Active only in room-signal-vault for the auditor. Inactive elsewhere and for the sampler.
-        promptPromise: (You could ask the auditor about the capacity comparison slip.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-auditor-default
     actorId: npc-capacity-auditor
     match: { kind: askTell, objectIds: [] }
@@ -950,10 +601,6 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the auditor anything.)
-    authoring:
-      note: >-
-        In-character free text catch all for the auditor, scoped to room-signal-vault. The self assurance stays in voice and no mechanic list appears (A6).
-
   - id: topic-packer-compression-lesson
     actorId: npc-archive-packer
     match: { kind: askTell, objectIds: [data-compression] }
@@ -978,20 +625,6 @@ conversationTopics:
           actorId: npc-archive-packer,
         }
     prompt: (You could ask the packer about lossy, lossless and ratio.)
-    authoring:
-      note: >-
-        Covers lossy, lossless, the ratio definition and file size reduction with no worked figure and no inverted ratio. It hands off to quiz-relay-compression, which scores 1 and returns the player to room-relay-hall with progress intact. Expected post-quiz state is actorstate-ready on quiz-ended.
-      dialoguePlan:
-        playerQuestion: What is the difference between lossy and lossless, and what is the ratio?
-        intent: >-
-          Teaching data-compression covers lossy, lossless, ratio and file size reduction, and the quiz handoff returns to the level start.
-        takeaway: >-
-          Lossless restores the file exactly, lossy keeps less, and the ratio is original size divided by compressed size.
-        scopeCheck: >-
-          Active only in room-archive-loft and only before quiz-relay-compression is passed. Inactive in every other room.
-        promptPromise: (You could ask the packer about lossy, lossless and ratio.)
-        repeatBehaviour: Sequence. A repeat gives the second reply and then holds, and the quiz can be taken again.
-
   - id: topic-packer-press-clue
     actorId: npc-archive-packer
     match: { kind: ask, objectIds: [] }
@@ -1002,22 +635,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the packer about the press.)
-    authoring:
-      clues:
-        - 'The press rejects loose files. Tie them first.'
-        - 'Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.'
-      note: >-
-        The packer's byte identical clue line for archive-packed, paired with the press text owned by the rooms card. No flag is set here.
-      dialoguePlan:
-        playerQuestion: Why will the press not take the file?
-        intent: >-
-          The press clue topic points at the byte identical string Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.
-        takeaway: >-
-          Tie the files first, choose a method that leaves the file usable and state the ratio yourself.
-        scopeCheck: Active only in room-archive-loft. Inactive in every other room.
-        promptPromise: (You could ask the packer about the press.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-packer-quest-c7
     actorId: npc-archive-packer
     match: { kind: ask, objectIds: [] }
@@ -1028,19 +645,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the packer about the ratio measure.)
-    authoring:
-      note: >-
-        Quest C7. Destination room-signal-vault is an ancestor of the loft. Concept link from topic file section 6: storage units to compression ratio. No flag is written by this conversation.
-      dialoguePlan:
-        playerQuestion: Why do I need a ratio measure down in the vault?
-        intent: >-
-          Quest C7 sends the player to the vault to link storage units to compression ratio.
-        takeaway: >-
-          The sizes counted in the vault are the numbers you divide to state a compression ratio here.
-        scopeCheck: Active only in room-archive-loft. Inactive in every other room.
-        promptPromise: (You could ask the packer about the ratio measure.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-packer-default
     actorId: npc-archive-packer
     match: { kind: askTell, objectIds: [] }
@@ -1055,10 +659,6 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the packer anything.)
-    authoring:
-      note: >-
-        In-character free text catch all, scoped to room-archive-loft. The valleys line is one unobtrusive place flavoured aside and is never a joke target (Welsh references rule). Pessimism targets objects and the situation, never the pupil.
-
   - id: topic-predecessor-duck-handover
     actorId: npc-predecessor
     match: { kind: ask, objectIds: [] }
@@ -1070,20 +670,6 @@ conversationTopics:
     effects:
       - { kind: grant-item, itemId: item-superposition-duck }
     prompt: (You could ask about the duck.)
-    authoring:
-      note: >-
-        Comedy beat only, scoped to room-relay-hall. No lesson, no score, no gate, no quiz, no hint and no coverage evidence. Qubit and superposition are outside assessable Unit 1 content and the duck carries no course fact. A grant is used here instead because the duck starts in room-relay-hall and NPC inventories start empty, so a transfer moved nothing and the collection tally stayed at zero.
-      dialoguePlan:
-        playerQuestion: What is that duck you have been hiding behind the lever?
-        intent: >-
-          The duck handover delivers item-superposition-duck as a delighted comedy beat scoped to room-relay-hall, with no lesson, score, gate or coverage claim.
-        takeaway: >-
-          The predecessor gives you a duck that never settled on a single pond, and it is a joke rather than a fact to learn.
-        scopeCheck: >-
-          Active only in room-relay-hall. Inactive in every other room, and never promised by the global catch all.
-        promptPromise: (You could ask about the duck.)
-        repeatBehaviour: Once only. The duck is granted on the first ask and a repeat falls to the catch all.
-
   - id: topic-predecessor-comic-sans
     actorId: npc-predecessor
     match: { kind: ask, objectIds: [] }
@@ -1094,19 +680,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (You could ask about the cartridge.)
-    authoring:
-      note: >-
-        The comic sans beat treats item-comic-sans-cartridge as an in fiction cursed prop in prose only. No flag, no lesson and no course fact, and the recurring phrase is not used here.
-      dialoguePlan:
-        playerQuestion: What is that warm cartridge?
-        intent: >-
-          The comic sans beat treats the cartridge as an in fiction cursed prop in prose only.
-        takeaway: >-
-          The cartridge is a cursed old habit of the predecessor's and it is best kept away from the forms.
-        scopeCheck: Global, matching the predecessor. It is the safe vocabulary that the global catch all may advertise.
-        promptPromise: (You could ask about the cartridge.)
-        repeatBehaviour: Once only. A repeat falls to the catch all.
-
   - id: topic-predecessor-default
     actorId: npc-predecessor
     match: { kind: askTell, objectIds: [] }
@@ -1121,10 +694,6 @@ conversationTopics:
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the predecessor anything.)
-    authoring:
-      note: >-
-        Global free text catch all for the predecessor. It advertises only the globally reachable cartridge topic and never the hall scoped duck topic or any room scoped quiz (T6). Every reply gives a reaction or a useful next question (A6).
-
   - id: topic-engineer-master-set-complete
     actorId: npc-relay-engineer
     match: { kind: askTell, objectIds: [] }
@@ -1139,19 +708,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Is the master switch set?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Has the rehearsal set the master switch now?
-        intent: >-
-          Confirm in character that the rehearsal at the lever has set the master switch and that the stair up to the hall is live, independently of any other completion.
-        takeaway: >-
-          The master switch rehearsal is done and the up stair to the relay hall is open.
-        scopeCheck: >-
-          Active only in room-switch-gallery once the master-set flag holds, regardless of any other completion topic. Inactive in every other room and before the rehearsal.
-        promptPromise: (Is the master switch set?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-engineer-prologue-complete
     actorId: npc-relay-engineer
     match: { kind: askTell, objectIds: [] }
@@ -1166,19 +722,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Did I pass the check?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Did I pass the free prologue check?
-        intent: >-
-          Confirm in character that the free unscored prologue check is passed, independently of any other completion, without claiming it sets the master switch.
-        takeaway: >-
-          The free prologue check is passed, nothing was scored and nothing lost, and you can move on to setting every switch.
-        scopeCheck: >-
-          Active only in room-switch-gallery once quiz-relay-prologue is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
-        promptPromise: (Did I pass the check?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-warden-c1-complete
     actorId: npc-bin-warden
     match: { kind: askTell, objectIds: [] }
@@ -1193,19 +736,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Is the switch linked to the Boolean bin?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Is the transistor switch linked to the Boolean bin now?
-        intent: >-
-          Confirm in character that the concept link between the transistor switch and the Boolean bin has been recorded, independently of any other completion.
-        takeaway: >-
-          The transistor switch and the Boolean bin are linked, and the link is filed.
-        scopeCheck: >-
-          Active only in room-relay-hall once the boolean-bit-linked flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
-        promptPromise: (Is the switch linked to the Boolean bin?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-surveyor-c2-complete
     actorId: npc-carry-surveyor
     match: { kind: askTell, objectIds: [] }
@@ -1220,19 +750,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Are integers linked to binary?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Are integers linked to binary addition now?
-        intent: >-
-          Confirm in character that the concept link between integer types and binary addition has been recorded, independently of any other completion.
-        takeaway: >-
-          Integers and binary addition are linked, and the link is filed.
-        scopeCheck: >-
-          Active only in room-counting-deck once the integer-binary-linked flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
-        promptPromise: (Are integers linked to binary?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-registrar-c3-complete
     actorId: npc-character-registrar
     match: { kind: askTell, objectIds: [] }
@@ -1247,19 +764,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Is my character code linked?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Is my character code linked to binary values now?
-        intent: >-
-          Confirm in character that the concept link between binary values and character codes has been recorded, independently of any other completion.
-        takeaway: >-
-          Binary values and character codes are linked, and the link is filed.
-        scopeCheck: >-
-          Active only in room-mark-racks for the registrar once the character-code-binary flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
-        promptPromise: (Is my character code linked?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-framer-c4-complete
     actorId: npc-mosaic-framer
     match: { kind: askTell, objectIds: [] }
@@ -1274,19 +778,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Is my pixel colour linked?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Is my pixel colour linked to binary values now?
-        intent: >-
-          Confirm in character that the concept link between binary values and pixel colour has been recorded, independently of any other completion.
-        takeaway: >-
-          Binary values and pixel colour are linked, and the link is filed.
-        scopeCheck: >-
-          Active only in room-mark-racks for the framer once the pixel-colour-binary flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
-        promptPromise: (Is my pixel colour linked?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-sampler-c5-complete
     actorId: npc-wave-sampler
     match: { kind: askTell, objectIds: [] }
@@ -1301,19 +792,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Are pixels linked to sound?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Are pixel bit depth and sound bit depth linked now?
-        intent: >-
-          Confirm in character that the concept link between pixel bit depth and sound bit depth has been recorded, independently of any other completion.
-        takeaway: >-
-          Pixel bit depth and sound bit depth are linked, and the link is recorded.
-        scopeCheck: >-
-          Active only in room-signal-vault for the sampler once the bit-depth-sound-image flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
-        promptPromise: (Are pixels linked to sound?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-auditor-c6-complete
     actorId: npc-capacity-auditor
     match: { kind: askTell, objectIds: [] }
@@ -1328,19 +806,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Is image storage linked to capacity?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Is image storage linked to the capacity chain now?
-        intent: >-
-          Confirm in character that the concept link between image storage calculation and the capacity chain has been recorded, independently of any other completion.
-        takeaway: >-
-          Image storage calculation and the capacity chain are linked, and the link is on the record.
-        scopeCheck: >-
-          Active only in room-signal-vault for the auditor once the storage-units-image flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
-        promptPromise: (Is image storage linked to capacity?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-packer-c7-complete
     actorId: npc-archive-packer
     match: { kind: askTell, objectIds: [] }
@@ -1355,19 +820,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Is the ratio linked to my sizes?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Is the compression ratio linked to my sizes now?
-        intent: >-
-          Confirm in character that the concept link between storage units and compression ratio has been recorded, independently of any other completion.
-        takeaway: >-
-          Storage units and compression ratio are linked, and the link is filed.
-        scopeCheck: >-
-          Active only in room-archive-loft once the ratio-size-units flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
-        promptPromise: (Is the ratio linked to my sizes?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-warden-types-quiz-complete
     actorId: npc-bin-warden
     match: { kind: askTell, objectIds: [] }
@@ -1382,19 +834,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Did I pass the types check?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Did I pass the data types check?
-        intent: >-
-          Confirm in character that the data types quiz is passed, independently of any other completion, without restating the quiz answers.
-        takeaway: >-
-          The data types check is passed, with no progress lost.
-        scopeCheck: >-
-          Active only in room-relay-hall once quiz-relay-types is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
-        promptPromise: (Did I pass the types check?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-surveyor-conversion-quiz-complete
     actorId: npc-carry-surveyor
     match: { kind: askTell, objectIds: [] }
@@ -1409,19 +848,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Did I pass the conversion check?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Did I pass the conversion check?
-        intent: >-
-          Confirm in character that the conversion quiz is passed, independently of any other completion, without restating the quiz answers.
-        takeaway: >-
-          The conversion check is passed, with no progress lost.
-        scopeCheck: >-
-          Active only in room-counting-deck once quiz-relay-conversion is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
-        promptPromise: (Did I pass the conversion check?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-registrar-characters-quiz-complete
     actorId: npc-character-registrar
     match: { kind: askTell, objectIds: [] }
@@ -1436,19 +862,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Did I pass the character check?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Did I pass the character check?
-        intent: >-
-          Confirm in character that the character representation quiz is passed, independently of any other completion, without restating the quiz answers.
-        takeaway: >-
-          The character check is passed, with no progress lost.
-        scopeCheck: >-
-          Active only in room-mark-racks for the registrar once quiz-relay-characters is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
-        promptPromise: (Did I pass the character check?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-framer-graphics-quiz-complete
     actorId: npc-mosaic-framer
     match: { kind: askTell, objectIds: [] }
@@ -1463,19 +876,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Did I pass the graphics check?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Did I pass the graphics check?
-        intent: >-
-          Confirm in character that the graphics representation quiz is passed, independently of any other completion, without restating the quiz answers.
-        takeaway: >-
-          The graphics check is passed, with no progress lost.
-        scopeCheck: >-
-          Active only in room-mark-racks for the framer once quiz-relay-graphics is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
-        promptPromise: (Did I pass the graphics check?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-sampler-sound-quiz-complete
     actorId: npc-wave-sampler
     match: { kind: askTell, objectIds: [] }
@@ -1490,19 +890,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Did I pass the sound check?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Did I pass the sound representation check?
-        intent: >-
-          Confirm in character that the sound representation quiz is passed, independently of any other completion, without restating the quiz answers.
-        takeaway: >-
-          The sound representation check is passed, with no progress lost.
-        scopeCheck: >-
-          Active only in room-signal-vault for the sampler once quiz-relay-sound is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
-        promptPromise: (Did I pass the sound check?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-auditor-capacity-quiz-complete
     actorId: npc-capacity-auditor
     match: { kind: askTell, objectIds: [] }
@@ -1517,19 +904,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Did I pass the capacity check?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Did I pass the data storage units check?
-        intent: >-
-          Confirm in character that the data storage units quiz is passed, independently of any other completion, without restating the quiz answers.
-        takeaway: >-
-          The data storage units check is passed, with no progress lost.
-        scopeCheck: >-
-          Active only in room-signal-vault for the auditor once quiz-relay-capacity is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
-        promptPromise: (Did I pass the capacity check?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-packer-compression-quiz-complete
     actorId: npc-archive-packer
     match: { kind: askTell, objectIds: [] }
@@ -1544,19 +918,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Did I pass the compression check?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Did I pass the data compression check?
-        intent: >-
-          Confirm in character that the data compression quiz is passed, independently of any other completion, without restating the quiz answers.
-        takeaway: >-
-          The data compression check is passed, with no progress lost.
-        scopeCheck: >-
-          Active only in room-archive-loft once quiz-relay-compression is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
-        promptPromise: (Did I pass the compression check?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-warden-bin-values-complete
     actorId: npc-bin-warden
     match: { kind: askTell, objectIds: [] }
@@ -1571,19 +932,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Are all five samples sorted?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Are all five samples sorted into their right bins?
-        intent: >-
-          Confirm in character that every sample is filed under its correct data type, independently of any other completion.
-        takeaway: >-
-          All five samples sit in their matching bins, and the first gate is satisfied.
-        scopeCheck: >-
-          Active only in room-relay-hall once puzzle-bin-the-values is solved, regardless of any other completion topic. Inactive in every other room and before the samples are sorted.
-        promptPromise: (Are all five samples sorted?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-surveyor-tally-carries-complete
     actorId: npc-carry-surveyor
     match: { kind: askTell, objectIds: [] }
@@ -1598,19 +946,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Is my sum balanced?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Is my binary sum balanced and the carry cleared?
-        intent: >-
-          Confirm in character that the addition is worked and the stray carry cleared, independently of any other completion.
-        takeaway: >-
-          The binary sum balances, the carry is cleared, and the counting gate is satisfied.
-        scopeCheck: >-
-          Active only in room-counting-deck once puzzle-tally-the-carries is solved, regardless of any other completion topic. Inactive in every other room and before the sum is balanced.
-        promptPromise: (Is my sum balanced?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-registrar-verify-glyphs-complete
     actorId: npc-character-registrar
     match: { kind: askTell, objectIds: [] }
@@ -1625,19 +960,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Are my glyphs verified?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Are my glyphs verified and the tiles safe to lift?
-        intent: >-
-          Confirm in character that every tile is checked before use, independently of any other completion.
-        takeaway: >-
-          Every mark holds its shape, the tiles are verified, and the marking tools are safe to lift.
-        scopeCheck: >-
-          Active only in room-mark-racks for the registrar once puzzle-verify-the-glyphs is solved, regardless of any other completion topic. Inactive in every other room and before the tiles are verified.
-        promptPromise: (Are my glyphs verified?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-framer-frame-mosaic-complete
     actorId: npc-mosaic-framer
     match: { kind: askTell, objectIds: [] }
@@ -1652,19 +974,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Is my mosaic framed?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Is my mosaic set in the frame and the picture whole?
-        intent: >-
-          Confirm in character that the verified tiles are set and the storage model is named, independently of any other completion.
-        takeaway: >-
-          The setting holds, the picture is whole, and the storage model for the image is on record.
-        scopeCheck: >-
-          Active only in room-mark-racks for the framer once puzzle-frame-the-mosaic is solved, regardless of any other completion topic. Inactive in every other room and before the frame is set.
-        promptPromise: (Is my mosaic framed?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-framer-file-marks-complete
     actorId: npc-mosaic-framer
     match: { kind: askTell, objectIds: [] }
@@ -1679,19 +988,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Are both results filed?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Are both mark storey results filed in the two slots?
-        intent: >-
-          Confirm in character that both results are on record so the storey is complete, independently of any other completion.
-        takeaway: >-
-          The character result and the image result are both filed, and the storey is signed.
-        scopeCheck: >-
-          Active only in room-mark-racks for the framer once puzzle-file-the-marks is solved, regardless of any other completion topic. Inactive in every other room and before both results are filed.
-        promptPromise: (Are both results filed?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-sampler-sample-wave-complete
     actorId: npc-wave-sampler
     match: { kind: askTell, objectIds: [] }
@@ -1706,19 +1002,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Is my sample taken?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Is my sample taken and the rate named?
-        intent: >-
-          Confirm in character that a clean sample is taken and the effect on quality named, independently of any other completion.
-        takeaway: >-
-          A clean sample is taken, the rate is named, and the sound gate is satisfied.
-        scopeCheck: >-
-          Active only in room-signal-vault for the sampler once puzzle-sample-the-wave is solved, regardless of any other completion topic. Inactive in every other room and before the sample is taken.
-        promptPromise: (Is my sample taken?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-auditor-climb-ladder-complete
     actorId: npc-capacity-auditor
     match: { kind: askTell, objectIds: [] }
@@ -1733,19 +1016,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Is my ladder sealed?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Is my capacity ladder climbed and the shelves sealed?
-        intent: >-
-          Confirm in character that the base two chain holds and the shelves are sealed, independently of any other completion.
-        takeaway: >-
-          The capacity chain holds, the shelves are sealed, and the capacity gate is satisfied.
-        scopeCheck: >-
-          Active only in room-signal-vault for the auditor once puzzle-climb-the-ladder is solved, regardless of any other completion topic. Inactive in every other room and before the shelves are sealed.
-        promptPromise: (Is my ladder sealed?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-auditor-sign-signals-complete
     actorId: npc-capacity-auditor
     match: { kind: askTell, objectIds: [] }
@@ -1760,19 +1030,6 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Are my columns signed?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Are both vault results signed in the two columns?
-        intent: >-
-          Confirm in character that both results are on record so the storey is complete, independently of any other completion.
-        takeaway: >-
-          The sound result and the capacity result are both filed, and the vault is signed.
-        scopeCheck: >-
-          Active only in room-signal-vault for the auditor once puzzle-sign-the-signals is solved, regardless of any other completion topic. Inactive in every other room and before both columns are signed.
-        promptPromise: (Are my columns signed?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
   - id: topic-packer-bale-archive-complete
     actorId: npc-archive-packer
     match: { kind: askTell, objectIds: [] }
@@ -1787,17 +1044,4 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (Is my bale tied?)
-    authoring:
-      dialoguePlan:
-        playerQuestion: Is my bale tied and the archive packed?
-        intent: >-
-          Confirm in character that the file is kept usable, the ratio stated, and the press has accepted the bale, independently of any other completion.
-        takeaway: >-
-          The archive is packed, the file stays usable, the ratio is stated, and the final gate is satisfied.
-        scopeCheck: >-
-          Active only in room-archive-loft once puzzle-bale-the-archive is solved, regardless of any other completion topic. Inactive in every other room and before the bale is accepted.
-        promptPromise: (Is my bale tied?)
-        repeatBehaviour: >-
-          Once only. A repeat falls to the catch all.
-
 conversationNodes: []

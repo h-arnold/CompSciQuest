@@ -29,7 +29,8 @@ actors:
 `;
 
 // A dialogue plan sitting directly on the conversation topic, outside any
-// authoring block (npcs.md §8 documents it as `authoring.dialoguePlan`).
+// authoring block (content-toolchain.md §2 lists `dialoguePlan` as an
+// authoring-only key).
 const STRAY_TOPIC_CARD = `kind: npc
 areaId: acceptance-area
 status: draft
