@@ -65,7 +65,7 @@ rooms:
 items:
   - id: item-token-note
     name: token note
-    aliases: [token note, numbered word note]
+    aliases: [token note, numbered word note, desk]
     portable: false
     description: |-
       The top sheet of the pile, its edge rough under the thumb. A line is underlined twice: I turn every word you write into a number before I do anything with it.
@@ -140,7 +140,7 @@ items:
 
   - id: item-follow-note
     name: following note
-    aliases: [following note, answer note]
+    aliases: [following note, answer note, follow note]
     portable: false
     description: |-
       The lowest sheet in the pile, with a faint crease down its middle. In a careful hand: When you ask me something, I follow the busiest threads from one word to the next. A busy thread is one that many examples made thick, so it leads me from a word to the neighbour most often found beside it. I keep stepping from word to neighbour until I have the shape of an answer.

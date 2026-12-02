@@ -542,10 +542,16 @@ export function createGame(dependencies: GameDependencies): Game {
     },
     importSave(text: string): LoadResult {
       const result = importGame(text);
-      const message = result.ok
-        ? 'Game imported.'
-        : 'That save could not be imported.';
-      publish([{ type: 'message', text: message }]);
+      if (result.ok) {
+        // A restore emits the restored room before its single confirmation,
+        // just like the other meta actions that replace state (§4.1).
+        const batch = initialBatch(state, dependencies.bundle);
+        publish([...batch, { type: 'message', text: 'Game imported.' }]);
+      } else {
+        publish([
+          { type: 'message', text: 'That save could not be imported.' },
+        ]);
+      }
       return result;
     },
   };

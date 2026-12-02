@@ -124,10 +124,10 @@ test.describe('meta actions and end states', () => {
     expect(await transcript(page)).toContain('> download');
     expect(await persistedTurn(page)).toBe(0);
 
-    // Import / "import" — both routes report the same friendly status.
+    // Import / "import" — both routes report the same friendly status. A
+    // repeated import replaces the notice instead of appending another one.
     const text = makeSave({ earnedScore: 6 });
     for (const route of ['button', 'typed'] as const) {
-      const before = await countLines(page, 'Game imported.');
       const chooser = page.waitForEvent('filechooser');
       if (route === 'button') {
         await selectSavesTab(page);
@@ -142,9 +142,7 @@ test.describe('meta actions and end states', () => {
         buffer: Buffer.from(text),
       });
       await expect(page.locator('.save-status')).toHaveText('Game imported.');
-      await expect
-        .poll(async () => countLines(page, 'Game imported.'))
-        .toBe(before + 1);
+      await expect.poll(async () => countLines(page, 'Game imported.')).toBe(1);
     }
     await expect(scorePanel(page)).toContainText('Score: 6');
     expect(await persistedTurn(page)).toBe(0);

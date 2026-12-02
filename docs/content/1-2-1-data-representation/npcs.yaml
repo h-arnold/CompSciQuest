@@ -1,7 +1,17 @@
 kind: npc
 areaId: 1-2-1-data-representation
 status: approved
-topicIds: [switch-to-bit, data-types, number-conversion, character-representation, graphics-representation, sound-representation, data-storage-units, data-compression]
+topicIds:
+  [
+    switch-to-bit,
+    data-types,
+    number-conversion,
+    character-representation,
+    graphics-representation,
+    sound-representation,
+    data-storage-units,
+    data-compression,
+  ]
 
 authoring:
   conventions:
@@ -10,11 +20,11 @@ authoring:
     - >-
       The short alias warden is already owned by an actor in docs/content/1-4-programming-constructs/npcs.yaml and stays unavailable here. The alias registrar was also owned there, but the editor has now approved registrar for npc-character-registrar under D2, and a parallel brief renames the Loomwright's conflicting alias to bureau registrar, so there is no collision. To keep the globally unique alias rule (D2, content-ids), the ratified forms of npc-character-registrar are character registrar and registrar, while the warden resident here uses its longer pinned alias only. Restoring the warden short form needs editor arbitration and is flagged in the return.
     - >-
-      T5 proof: each teaching resident owns exactly one live non default askTell target, the teaching topic with the spec topic as its object ID. Quest invitations, clue topics, the duck handover and the cartridge beat are special keyword topics outside the free text class. The catch alls are askTell topics with empty object IDs and are skipped by the overlap proof. Topics group by actor in the gate, so the two residents sharing a room never compete (npcs.md 10.1).
+      T5 proof: each teaching resident owns exactly one live non default askTell target, the teaching topic with the spec topic as its object ID. Quest invitations, clue topics and the duck handover are non default menu topics on the same actor. The catch alls are askTell topics with empty object IDs and are skipped by the overlap proof. Per task confirmation topics are askTell topics with empty object IDs gated on flag-set, quiz-passed or puzzle-solved and never compete with a teaching target. Topics group by actor in the gate, so the two residents sharing a room never compete (npcs.md 10.1).
     - >-
       T2 scope: every resident topic carries in-room for that resident's room, and each resident catch all carries the same scope. The predecessor is the only game wide actor. Its catch all is global and advertises only globally reachable vocabulary, never the hall scoped duck topic and never a room scoped quiz.
     - >-
-      No conversation topic sets a flag. Puzzle and quest flags are written only by the item targetedUses producers in the rooms card. This card authors no set-flag, no learn-topic ladder and no npc-knows AltTopic, because each resident owns one teaching beat whose quiz stays retryable until it passes (P5).
+      No teaching topic sets a flag. Puzzle and quest flags are written only by the item targetedUses producers in the rooms card. This card authors no npc-knows AltTopic, because each resident owns one teaching beat whose quiz stays retryable until it passes (P5).
     - >-
       Each start-quiz topic records its expected post-quiz state in authoring.note. The prologue is unscored, costs no life and returns to room-switch-gallery. Every other quiz scores 1 and returns to room-relay-hall with progress intact. The quizzes card must be rewritten to declare the eight ratified quiz IDs before generation.
     - >-
@@ -30,7 +40,7 @@ actors:
       role: >-
         The gallery mechanic who runs the rehearsal and the tick. Without them master-set never lands and the tower cannot advance. They answer to no one and say so.
       motivation: >-
-        They want the lever thrown so the log closes, and would trade a rare compliment for one clean tick. They believe a switch you will not touch is a switch you do not understand.
+        They want the lever worked so the log closes, and would trade a rare compliment for one clean tick. They believe a switch you will not touch is a switch you do not understand.
       relationship: >-
         With npc-predecessor, whose duck hiding annoys them. The predecessor wants a hiding place behind the lever, the engineer wants it clear.
       voice: >-
@@ -38,7 +48,7 @@ actors:
       voiceSamples:
         toneMode: comic and whimsical, brash sarcastic
         addressForm: second person present, the pupil as a fellow mechanic
-        sampleLine: 'Marvellous. Another one who thinks a switch is just a switch. Throw the lever once to rehearse. The tick counts even when nothing is scored.'
+        sampleLine: 'Marvellous. Another one who thinks a switch is just a switch. Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is scored.'
         recurringPhrase: 'Marvellous.'
 
   - id: npc-bin-warden
@@ -209,10 +219,14 @@ conversationTopics:
       - >-
         The brass cap of the lever is warm under your palm. 'Marvellous. Another one who thinks a switch is just a switch. A transistor is a tiny switch. The early ones replaced vacuum tubes and today they arrive packed onto chips. That is as far as you need to go with it. Ask me for the free check when you are ready.'
       - >-
-        The clockwork tick advances one step and stops. 'Marvellous. Still here, then. The check costs you nothing and it does not touch your score. Take it, or ask me about the lever and I shall say it again.'
+        The clockwork tick advances one step and stops. 'Marvellous. Still here, then. The check costs you nothing and it does not touch your score. Take it, or choose the lever option.'
     strategy: { kind: sequence }
     effects:
-      - { kind: start-quiz, quizId: quiz-relay-prologue, actorId: npc-relay-engineer }
+      - {
+          kind: start-quiz,
+          quizId: quiz-relay-prologue,
+          actorId: npc-relay-engineer,
+        }
     prompt: (You could ask the engineer how a switch becomes a bit.)
     authoring:
       note: >-
@@ -231,28 +245,26 @@ conversationTopics:
 
   - id: topic-engineer-lever-clue
     actorId: npc-relay-engineer
-    match:
-      kind: special
-      keywords: [lever, rehearse, rehearsal, tick]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-switch-gallery }
     responses:
       - >-
-        He taps the brass cap with a fingernail. 'Throw the lever once to rehearse. The tick counts even when nothing is scored.' He nods at the stair. 'The housing downstairs says SET EVERY SWITCH, THEN TAKE THE UP STAIR.'
+        He taps the brass cap with a fingernail. 'Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is scored.' He nods at the stair. 'The housing downstairs says SET EVERY SWITCH, THEN TAKE THE UP STAIR.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the engineer about the lever.)
     authoring:
       clues:
-        - 'Throw the lever once to rehearse. The tick counts even when nothing is scored.'
+        - 'Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is scored.'
         - 'SET EVERY SWITCH, THEN TAKE THE UP STAIR.'
       note: >-
         The engineer's byte identical clue line for master-set, paired with the housing inscription owned by the rooms card. No flag is set here. The rehearsal flag comes from the fixture producer.
       dialoguePlan:
         playerQuestion: What does the lever want me to do?
         intent: >-
-          The lever clue topic points at the rehearsal with the byte identical string Throw the lever once to rehearse. The tick counts even when nothing is scored.
+          The lever clue topic points at the rehearsal with the byte identical string Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is scored.
         takeaway: >-
-          Throw the lever once to rehearse, and the tick counts even though the rehearsal scores nothing.
+          Use the winding key on the operating lever once to rehearse, and the tick counts even though the rehearsal scores nothing.
         scopeCheck: Active only in room-switch-gallery. Inactive in every other room.
         promptPromise: (You could ask the engineer about the lever.)
         repeatBehaviour: Once only. A repeat falls to the catch all.
@@ -265,9 +277,9 @@ conversationTopics:
       - >-
         He wipes a speck from the lever housing. 'Marvellous. The belt ticks whether you understand it or not. Ask me how a switch becomes a bit, or about the lever.'
       - >-
-        He glances towards the stair. 'The predecessor hid something behind this lever and thinks I have not noticed. Ask me about the rehearsal and I shall be civil about it.'
+        He glances towards the stair. 'The predecessor hid something behind this lever and thinks I have not noticed.'
       - >-
-        He checks the log and closes it. 'One clean tick and the log closes. That is the whole job. Ask me about the switch.'
+        He checks the log and closes it. 'One clean tick and the log closes. That is the whole job.'
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the engineer anything.)
@@ -287,7 +299,7 @@ conversationTopics:
       - >-
         She settles a sample against the first bin and pats the lid. 'Croeso, cariad. Let us pop it in the right box. A Boolean holds a switch state, a character holds one letter, an integer holds a whole number, a real holds a decimal, and a string holds a run of characters. Right bin, right sample.'
       - >-
-        She checks the five lids in turn. 'A value needs a type the way a child needs a coat. Five kinds, five boxes. Tell me which box a sample belongs in and I shall agree, or ask me about the legend.'
+        She checks the five lids in turn. 'A value needs a type the way a child needs a coat. Five kinds, five boxes. Tell me which box a sample belongs in and I shall agree, or choose the legend option.'
     strategy: { kind: sequence }
     effects:
       - { kind: start-quiz, quizId: quiz-relay-types, actorId: npc-bin-warden }
@@ -308,9 +320,7 @@ conversationTopics:
 
   - id: topic-warden-legend-clue
     actorId: npc-bin-warden
-    match:
-      kind: special
-      keywords: [legend, bins, samples, sort]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
       - >-
@@ -336,20 +346,18 @@ conversationTopics:
 
   - id: topic-warden-quest-c1
     actorId: npc-bin-warden
-    match:
-      kind: special
-      keywords: [boolean, tag, gallery]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
       - >-
-        She takes a small tag from her apron. 'Before you sort here, take the boolean type tag down to the training bit switch in the gallery. A transistor switch becomes the Boolean bin once you have linked them. It is a short hop and it gives the bins a proper standard.'
+        She pats the first bin. 'Before you sort here, take the boolean type tag down to the training bit switch in the gallery. A transistor switch becomes the Boolean bin once you have linked them. It is a short hop and it gives the bins a proper standard.'
     strategy: { kind: once }
     effects:
       - { kind: grant-item, itemId: item-boolean-type-tag }
-    prompt: (You could ask the bin warden about tag.)
+    prompt: (You could ask the bin warden about the tag.)
     authoring:
       note: >-
-        Quest C1. Destination room-switch-gallery is an ancestor of the hall. Concept link from topic file section 6: transistor switch to Boolean bin. No flag is written by this conversation. The handover now grants the tag to the player so the prose matches the inventory. The receiving puzzle's flag comes from the item targetedUses producer.
+        Quest C1. Destination room-switch-gallery is an ancestor of the hall. Concept link from topic file section 6: transistor switch to Boolean bin. No flag is written by this conversation. The boolean type tag is takeable in the hall on the accepted path, so the grant-item here is a backstop and the opening stage direction is neutral to whether the player already holds the tag. The receiving puzzle's flag comes from the item targetedUses producer.
       dialoguePlan:
         playerQuestion: Why are you sending me back to the gallery with a tag?
         intent: >-
@@ -357,7 +365,7 @@ conversationTopics:
         takeaway: >-
           The transistor switch seen in the gallery is the same idea as the Boolean bin in the hall, and the tag links them.
         scopeCheck: Active only in room-relay-hall. Inactive in every other room.
-        promptPromise: (You could ask the bin warden about tag.)
+        promptPromise: (You could ask the bin warden about the tag.)
         repeatBehaviour: Once only. A repeat falls to the catch all.
 
   - id: topic-warden-default
@@ -366,11 +374,11 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
       - >-
-        She folds a biscuit wrapper into a neat square. 'There are five bins and I keep them all. Ask me about the types, or about the legend.'
+        She folds a biscuit wrapper into a neat square. 'There are five bins and I keep them all.'
       - >-
         She glances towards the counting deck. 'He means well with his carries. I want my samples typed first. Ask me what goes in each bin.'
       - >-
-        She gives the lids one last pat. 'The bins were made for samples, not by anyone upstairs. Ask me about the legend.'
+        She gives the lids one last pat. 'The bins were made for samples, not by anyone upstairs.'
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the bin warden anything.)
@@ -385,7 +393,10 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-counting-deck }
-        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-conversion } }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-conversion },
+          }
     responses:
       - >-
         The carry lamp drips a spare one into the tray with a soft plink. 'Easy. Denary is the counting you know, binary writes it in ones and zeros, and hexadecimal groups those ones and zeros in fours. Addition carries a one into the next column. An arithmetic shift moves the whole pattern along. Overflow pushes a bit past the end. Underflow is when a number gets too small to show accurately. No figures from me, thank you.'
@@ -393,7 +404,11 @@ conversationTopics:
         He rights the lamp with one hand. 'It is just a carry. Muddling through is nearly understanding, as I always say. Take the check and prove me right. If it stings, ask again.'
     strategy: { kind: sequence }
     effects:
-      - { kind: start-quiz, quizId: quiz-relay-conversion, actorId: npc-carry-surveyor }
+      - {
+          kind: start-quiz,
+          quizId: quiz-relay-conversion,
+          actorId: npc-carry-surveyor,
+        }
     prompt: (You could ask the surveyor about conversion and carries.)
     authoring:
       note: >-
@@ -411,9 +426,7 @@ conversationTopics:
 
   - id: topic-surveyor-lamp-clue
     actorId: npc-carry-surveyor
-    match:
-      kind: special
-      keywords: [lamp, carry, tally, drips]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-counting-deck }
     responses:
       - >-
@@ -439,9 +452,7 @@ conversationTopics:
 
   - id: topic-surveyor-quest-c2
     actorId: npc-carry-surveyor
-    match:
-      kind: special
-      keywords: [integer, tag, hall]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-counting-deck }
     responses:
       - >-
@@ -468,11 +479,11 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-counting-deck }
     responses:
       - >-
-        He checks the lamp again and nods as if it agreed. 'It is just a carry. Ask me about the lamp, or about the numbering.'
+        He checks the lamp again and nods as if it agreed. 'It is just a carry.'
       - >-
-        He taps the tally rod. 'The deck and I understand each other. The warden wants everything in boxes. Ask me about conversions.'
+        He taps the tally rod. 'The deck and I understand each other. The warden wants everything in boxes.'
       - >-
-        He straightens his collar. 'I have never been wrong in this room. Ask me about the count and I shall show you why.'
+        He straightens his collar. 'I have never been wrong in this room.'
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the surveyor anything.)
@@ -487,7 +498,10 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-mark-racks }
-        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-characters } }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-characters },
+          }
     responses:
       - >-
         She files a tile into its slot with a neat click. 'Lovely. Another mark to file. Characters are stored as numbers, and a standardised character set is the agreement about which number stands for which mark. ASCII and Unicode are two such sets. One tile holds one character, and a run of tiles makes a string.'
@@ -495,7 +509,11 @@ conversationTopics:
         She straightens the already straight row. 'Every mark gets a number. I do not care which set you choose, so long as you write it down. Take the check when you are ready.'
     strategy: { kind: sequence }
     effects:
-      - { kind: start-quiz, quizId: quiz-relay-characters, actorId: npc-character-registrar }
+      - {
+          kind: start-quiz,
+          quizId: quiz-relay-characters,
+          actorId: npc-character-registrar,
+        }
     prompt: (You could ask the character registrar about character sets.)
     authoring:
       note: >-
@@ -513,9 +531,7 @@ conversationTopics:
 
   - id: topic-registrar-glyph-clue
     actorId: npc-character-registrar
-    match:
-      kind: special
-      keywords: [tile, glyph, dust, verify]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
@@ -541,9 +557,7 @@ conversationTopics:
 
   - id: topic-registrar-quest-c3
     actorId: npc-character-registrar
-    match:
-      kind: special
-      keywords: [slip, deck, codes]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
@@ -574,7 +588,7 @@ conversationTopics:
       - >-
         She glances at the framer. 'He apologises to the frame. I file the marks. Between us the storey signs itself.'
       - >-
-        She taps the form. 'An untidy entry is a flaw in the record. Ask me about a character and I shall number it.'
+        She taps the form. 'An untidy entry is a flaw in the record.'
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the character registrar anything.)
@@ -594,10 +608,14 @@ conversationTopics:
       - >-
         He breathes on the frame and polishes it with his sleeve. 'Forgive the frame. A vector outline scales. A raster grid holds its pixels. Resolution is the number of pixels across and down. Bit depth is the bits used for each pixel, and colour depth here is measured in bits per channel. The channels are red, green and blue. Their bits combine into the bits per pixel that the storage calculation uses. Multiply the pixels by the bits per pixel and divide by eight for bytes, then by 1024 for kilobytes.'
       - >-
-        He lifts a chipped tile away from the frame. 'For a clean result the tile must be whole. Ask me about the frame when you are ready for the check.'
+        He lifts a chipped tile away from the frame. 'For a clean result the tile must be whole.'
     strategy: { kind: sequence }
     effects:
-      - { kind: start-quiz, quizId: quiz-relay-graphics, actorId: npc-mosaic-framer }
+      - {
+          kind: start-quiz,
+          quizId: quiz-relay-graphics,
+          actorId: npc-mosaic-framer,
+        }
     prompt: (You could ask the framer about vector and raster images.)
     authoring:
       note: >-
@@ -615,9 +633,7 @@ conversationTopics:
 
   - id: topic-framer-frame-clue
     actorId: npc-mosaic-framer
-    match:
-      kind: special
-      keywords: [frame, mosaic, slots]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
@@ -643,9 +659,7 @@ conversationTopics:
 
   - id: topic-framer-file-clue
     actorId: npc-mosaic-framer
-    match:
-      kind: special
-      keywords: [file, filed, storey]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
@@ -671,9 +685,7 @@ conversationTopics:
 
   - id: topic-framer-quest-c4
     actorId: npc-mosaic-framer
-    match:
-      kind: special
-      keywords: [chip, colour, deck]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
@@ -702,7 +714,7 @@ conversationTopics:
       - >-
         He dusts the frame's lower rail. 'Forgive the frame. Ask about the frame, the slots or the sets.'
       - >-
-        He regards the registrar's row with respect and worry. 'Her tiles are neat. My frame is particular. Ask me about pixels.'
+        He regards the registrar's row with respect and worry. 'Her tiles are neat. My frame is particular.'
       - >-
         He checks the corners again. 'I would not trust a quality score nobody defines. Give me a grid I can count.'
     strategy: { kind: rotating }
@@ -727,7 +739,11 @@ conversationTopics:
         She writes a single figure and underlines it once. 'A higher rate is not free. Take the check.'
     strategy: { kind: sequence }
     effects:
-      - { kind: start-quiz, quizId: quiz-relay-sound, actorId: npc-wave-sampler }
+      - {
+          kind: start-quiz,
+          quizId: quiz-relay-sound,
+          actorId: npc-wave-sampler,
+        }
     prompt: (You could ask the sampler about samples and rate.)
     authoring:
       note: >-
@@ -745,9 +761,7 @@ conversationTopics:
 
   - id: topic-sampler-bench-clue
     actorId: npc-wave-sampler
-    match:
-      kind: special
-      keywords: [bench, wedge, sampling]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
@@ -773,9 +787,7 @@ conversationTopics:
 
   - id: topic-sampler-quest-c5
     actorId: npc-wave-sampler
-    match:
-      kind: special
-      keywords: [depth, racks, comparison]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
@@ -802,7 +814,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
-        She writes one word and stops. 'Noted. Ask me about the bench or the rate.'
+        She writes one word and stops. 'Noted.'
       - >-
         She glances at the auditor's ladder. 'He wants a signature. I want a clean sample. Ask about the wedge.'
       - >-
@@ -829,7 +841,11 @@ conversationTopics:
         He ticks a box on his clipboard. 'Being right is a form of diligence. Take the check and I shall sign what passes.'
     strategy: { kind: sequence }
     effects:
-      - { kind: start-quiz, quizId: quiz-relay-capacity, actorId: npc-capacity-auditor }
+      - {
+          kind: start-quiz,
+          quizId: quiz-relay-capacity,
+          actorId: npc-capacity-auditor,
+        }
     prompt: (You could ask the auditor about the storage chain.)
     authoring:
       note: >-
@@ -847,9 +863,7 @@ conversationTopics:
 
   - id: topic-auditor-ladder-clue
     actorId: npc-capacity-auditor
-    match:
-      kind: special
-      keywords: [ladder, shelves, rule]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
@@ -875,9 +889,7 @@ conversationTopics:
 
   - id: topic-auditor-ledger-clue
     actorId: npc-capacity-auditor
-    match:
-      kind: special
-      keywords: [ledger, columns, signatures]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
@@ -903,9 +915,7 @@ conversationTopics:
 
   - id: topic-auditor-quest-c6
     actorId: npc-capacity-auditor
-    match:
-      kind: special
-      keywords: [comparison, racks, frame]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
@@ -932,7 +942,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
-        He checks the same total again. 'I already checked. Ask me about the ladder or the ledger.'
+        He checks the same total again. 'I already checked.'
       - >-
         He glances at the sampler's bench. 'Her entry wants a signature. My shelves want a seal. Both are on the ladder.'
       - >-
@@ -951,7 +961,10 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-archive-loft }
-        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-compression } }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-compression },
+          }
     responses:
       - >-
         He pulls a bale cord tight and it holds. 'It will never fit. Compression makes a file smaller while keeping it usable. Lossless gives the file back exactly. Lossy keeps less and looks a little softer. The ratio is the original size divided by the compressed size, and the saved space is the reduction.'
@@ -959,7 +972,11 @@ conversationTopics:
         He tests the knot again. 'Smaller is only good if the thing survives. Take the check. I expect the worst.'
     strategy: { kind: sequence }
     effects:
-      - { kind: start-quiz, quizId: quiz-relay-compression, actorId: npc-archive-packer }
+      - {
+          kind: start-quiz,
+          quizId: quiz-relay-compression,
+          actorId: npc-archive-packer,
+        }
     prompt: (You could ask the packer about lossy, lossless and ratio.)
     authoring:
       note: >-
@@ -977,9 +994,7 @@ conversationTopics:
 
   - id: topic-packer-press-clue
     actorId: npc-archive-packer
-    match:
-      kind: special
-      keywords: [press, bale, cord]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-archive-loft }
     responses:
       - >-
@@ -1005,9 +1020,7 @@ conversationTopics:
 
   - id: topic-packer-quest-c7
     actorId: npc-archive-packer
-    match:
-      kind: special
-      keywords: [measure, vault, units]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-archive-loft }
     responses:
       - >-
@@ -1034,7 +1047,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-archive-loft }
     responses:
       - >-
-        He tests a knot that will not hold and ties it again. 'It will never fit. Ask me about the press or the ratio.'
+        He tests a knot that will not hold and ties it again. 'It will never fit.'
       - >-
         He looks up towards the vault. 'There is a little of the valleys in this loft, all damp slate and rain. The auditor's units are sound. My bales are not.'
       - >-
@@ -1048,9 +1061,7 @@ conversationTopics:
 
   - id: topic-predecessor-duck-handover
     actorId: npc-predecessor
-    match:
-      kind: special
-      keywords: [duck, ducks, superposition, qbit, super]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
       - >-
@@ -1075,9 +1086,7 @@ conversationTopics:
 
   - id: topic-predecessor-comic-sans
     actorId: npc-predecessor
-    match:
-      kind: special
-      keywords: [cartridge, comic, sans, font]
+    match: { kind: ask, objectIds: [] }
     isActive: { kind: all, of: [] }
     responses:
       - >-
@@ -1106,7 +1115,7 @@ conversationTopics:
       - >-
         He glitches half a step out of register. 'You are the new pupil. Good. The record was going stale and I left it half done. Please do not tell the AI I said that.'
       - >-
-        He counts something on his fingers and loses count. 'Ask me about the cartridge. Those are the parts I got right. The rest got away from me.'
+        He counts something on his fingers and loses count. 'Those are the parts I got right. The rest got away from me.'
       - >-
         He tilts his head. 'The AI reads everything twice, slowly. I read it once. Duck, definitely duck.'
     strategy: { kind: rotating }
@@ -1115,5 +1124,680 @@ conversationTopics:
     authoring:
       note: >-
         Global free text catch all for the predecessor. It advertises only the globally reachable cartridge topic and never the hall scoped duck topic or any room scoped quiz (T6). Every reply gives a reaction or a useful next question (A6).
+
+  - id: topic-engineer-master-set-complete
+    actorId: npc-relay-engineer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-switch-gallery }
+        - { kind: flag-set, flag: master-set }
+    responses:
+      - >-
+        A satisfying clunk at the master switch. 'Marvellous. The rehearsal counted, the tick has settled, and the stair up to the hall is live.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the master switch set?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Has the rehearsal set the master switch now?
+        intent: >-
+          Confirm in character that the rehearsal at the lever has set the master switch and that the stair up to the hall is live, independently of any other completion.
+        takeaway: >-
+          The master switch rehearsal is done and the up stair to the relay hall is open.
+        scopeCheck: >-
+          Active only in room-switch-gallery once the master-set flag holds, regardless of any other completion topic. Inactive in every other room and before the rehearsal.
+        promptPromise: (Is the master switch set?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-engineer-prologue-complete
+    actorId: npc-relay-engineer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-switch-gallery }
+        - { kind: quiz-passed, quizId: quiz-relay-prologue }
+    responses:
+      - >-
+        He taps the log shut with a snort. 'Marvellous. The free check is passed, nothing scored and nothing lost. Now set every switch for the real gate.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I pass the check?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I pass the free prologue check?
+        intent: >-
+          Confirm in character that the free unscored prologue check is passed, independently of any other completion, without claiming it sets the master switch.
+        takeaway: >-
+          The free prologue check is passed, nothing was scored and nothing lost, and you can move on to setting every switch.
+        scopeCheck: >-
+          Active only in room-switch-gallery once quiz-relay-prologue is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
+        promptPromise: (Did I pass the check?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-warden-c1-complete
+    actorId: npc-bin-warden
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-relay-hall }
+        - { kind: flag-set, flag: boolean-bit-linked }
+    responses:
+      - >-
+        She beams and pats the first bin. 'Croeso, cariad. The link is filed. Right bin, right sample.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the switch linked to the Boolean bin?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is the transistor switch linked to the Boolean bin now?
+        intent: >-
+          Confirm in character that the concept link between the transistor switch and the Boolean bin has been recorded, independently of any other completion.
+        takeaway: >-
+          The transistor switch and the Boolean bin are linked, and the link is filed.
+        scopeCheck: >-
+          Active only in room-relay-hall once the boolean-bit-linked flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
+        promptPromise: (Is the switch linked to the Boolean bin?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-surveyor-c2-complete
+    actorId: npc-carry-surveyor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - { kind: flag-set, flag: integer-binary-linked }
+    responses:
+      - >-
+        He slaps his tally rod once, as if it voted. 'There it is. The link is filed and your sum is finished. It is just a carry, and this time I was right.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Are integers linked to binary?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Are integers linked to binary addition now?
+        intent: >-
+          Confirm in character that the concept link between integer types and binary addition has been recorded, independently of any other completion.
+        takeaway: >-
+          Integers and binary addition are linked, and the link is filed.
+        scopeCheck: >-
+          Active only in room-counting-deck once the integer-binary-linked flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
+        promptPromise: (Are integers linked to binary?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-registrar-c3-complete
+    actorId: npc-character-registrar
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: flag-set, flag: character-code-binary }
+    responses:
+      - >-
+        She slides the filed slip into a neat folder. 'Lovely. The link is filed. I file everything, eventually.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is my character code linked?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is my character code linked to binary values now?
+        intent: >-
+          Confirm in character that the concept link between binary values and character codes has been recorded, independently of any other completion.
+        takeaway: >-
+          Binary values and character codes are linked, and the link is filed.
+        scopeCheck: >-
+          Active only in room-mark-racks for the registrar once the character-code-binary flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
+        promptPromise: (Is my character code linked?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-framer-c4-complete
+    actorId: npc-mosaic-framer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: flag-set, flag: pixel-colour-binary }
+    responses:
+      - >-
+        He dusts a tile with extreme care. 'Forgive the frame. The link is filed. The grid is sound.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is my pixel colour linked?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is my pixel colour linked to binary values now?
+        intent: >-
+          Confirm in character that the concept link between binary values and pixel colour has been recorded, independently of any other completion.
+        takeaway: >-
+          Binary values and pixel colour are linked, and the link is filed.
+        scopeCheck: >-
+          Active only in room-mark-racks for the framer once the pixel-colour-binary flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
+        promptPromise: (Is my pixel colour linked?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-sampler-c5-complete
+    actorId: npc-wave-sampler
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: flag-set, flag: bit-depth-sound-image }
+    responses:
+      - >-
+        She stamps a receipt and slides it across. 'Noted. The comparison is filed. The link is recorded.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Are pixels linked to sound?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Are pixel bit depth and sound bit depth linked now?
+        intent: >-
+          Confirm in character that the concept link between pixel bit depth and sound bit depth has been recorded, independently of any other completion.
+        takeaway: >-
+          Pixel bit depth and sound bit depth are linked, and the link is recorded.
+        scopeCheck: >-
+          Active only in room-signal-vault for the sampler once the bit-depth-sound-image flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
+        promptPromise: (Are pixels linked to sound?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-auditor-c6-complete
+    actorId: npc-capacity-auditor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: flag-set, flag: storage-units-image }
+    responses:
+      - >-
+        He ticks a fresh column with a gloating click. 'I already checked. The slip is filed. The link is on the record.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is image storage linked to capacity?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is image storage linked to the capacity chain now?
+        intent: >-
+          Confirm in character that the concept link between image storage calculation and the capacity chain has been recorded, independently of any other completion.
+        takeaway: >-
+          Image storage calculation and the capacity chain are linked, and the link is on the record.
+        scopeCheck: >-
+          Active only in room-signal-vault for the auditor once the storage-units-image flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
+        promptPromise: (Is image storage linked to capacity?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-packer-c7-complete
+    actorId: npc-archive-packer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-archive-loft }
+        - { kind: flag-set, flag: ratio-size-units }
+    responses:
+      - >-
+        He ties a knot and sighs at it. 'It will never fit. The measure is filed. This bale at last has a number.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is the ratio linked to my sizes?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is the compression ratio linked to my sizes now?
+        intent: >-
+          Confirm in character that the concept link between storage units and compression ratio has been recorded, independently of any other completion.
+        takeaway: >-
+          Storage units and compression ratio are linked, and the link is filed.
+        scopeCheck: >-
+          Active only in room-archive-loft once the ratio-size-units flag holds, regardless of any other completion topic. Inactive in every other room and before the link is made.
+        promptPromise: (Is the ratio linked to my sizes?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-warden-types-quiz-complete
+    actorId: npc-bin-warden
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-relay-hall }
+        - { kind: quiz-passed, quizId: quiz-relay-types }
+    responses:
+      - >-
+        She smooths her apron. 'The types check is passed, love. Right bin, right sample.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I pass the types check?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I pass the data types check?
+        intent: >-
+          Confirm in character that the data types quiz is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The data types check is passed, with no progress lost.
+        scopeCheck: >-
+          Active only in room-relay-hall once quiz-relay-types is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
+        promptPromise: (Did I pass the types check?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-surveyor-conversion-quiz-complete
+    actorId: npc-carry-surveyor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - { kind: quiz-passed, quizId: quiz-relay-conversion }
+    responses:
+      - >-
+        He straightens his collar and checks his own sums twice. 'The conversion check is passed. I told you it was just a carry. Was I ever wrong?'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I pass the conversion check?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I pass the conversion check?
+        intent: >-
+          Confirm in character that the conversion quiz is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The conversion check is passed, with no progress lost.
+        scopeCheck: >-
+          Active only in room-counting-deck once quiz-relay-conversion is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
+        promptPromise: (Did I pass the conversion check?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-registrar-characters-quiz-complete
+    actorId: npc-character-registrar
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: quiz-passed, quizId: quiz-relay-characters }
+    responses:
+      - >-
+        She stamps a tiny tick on a blank form. 'Lovely. The character check is passed. The record is neat.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I pass the character check?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I pass the character check?
+        intent: >-
+          Confirm in character that the character representation quiz is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The character check is passed, with no progress lost.
+        scopeCheck: >-
+          Active only in room-mark-racks for the registrar once quiz-relay-characters is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
+        promptPromise: (Did I pass the character check?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-framer-graphics-quiz-complete
+    actorId: npc-mosaic-framer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: quiz-passed, quizId: quiz-relay-graphics }
+    responses:
+      - >-
+        He breathes on the frame, which does not help. 'Forgive the frame. The graphics check is passed. Your tiles are clean.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I pass the graphics check?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I pass the graphics check?
+        intent: >-
+          Confirm in character that the graphics representation quiz is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The graphics check is passed, with no progress lost.
+        scopeCheck: >-
+          Active only in room-mark-racks for the framer once quiz-relay-graphics is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
+        promptPromise: (Did I pass the graphics check?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-sampler-sound-quiz-complete
+    actorId: npc-wave-sampler
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: quiz-passed, quizId: quiz-relay-sound }
+    responses:
+      - >-
+        A wedge clicks back into its slot. 'Noted. The sound check is passed.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I pass the sound check?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I pass the sound representation check?
+        intent: >-
+          Confirm in character that the sound representation quiz is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The sound representation check is passed, with no progress lost.
+        scopeCheck: >-
+          Active only in room-signal-vault for the sampler once quiz-relay-sound is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
+        promptPromise: (Did I pass the sound check?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-auditor-capacity-quiz-complete
+    actorId: npc-capacity-auditor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: quiz-passed, quizId: quiz-relay-capacity }
+    responses:
+      - >-
+        He runs a finger down a fresh blank column. 'I already checked. The capacity check is passed.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I pass the capacity check?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I pass the data storage units check?
+        intent: >-
+          Confirm in character that the data storage units quiz is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The data storage units check is passed, with no progress lost.
+        scopeCheck: >-
+          Active only in room-signal-vault for the auditor once quiz-relay-capacity is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
+        promptPromise: (Did I pass the capacity check?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-packer-compression-quiz-complete
+    actorId: npc-archive-packer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-archive-loft }
+        - { kind: quiz-passed, quizId: quiz-relay-compression }
+    responses:
+      - >-
+        He ties a knot around a blank tally. 'It will never fit. The compression check is passed, at least.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Did I pass the compression check?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Did I pass the data compression check?
+        intent: >-
+          Confirm in character that the data compression quiz is passed, independently of any other completion, without restating the quiz answers.
+        takeaway: >-
+          The data compression check is passed, with no progress lost.
+        scopeCheck: >-
+          Active only in room-archive-loft once quiz-relay-compression is passed, regardless of any other completion topic. Inactive in every other room and before the check is passed.
+        promptPromise: (Did I pass the compression check?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-warden-bin-values-complete
+    actorId: npc-bin-warden
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-relay-hall }
+        - { kind: puzzle-solved, puzzleId: puzzle-bin-the-values }
+    responses:
+      - >-
+        She checks each lid in turn and beams. 'Croeso, cariad. Every sample sits in its right bin. Right bin, right sample.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Are all five samples sorted?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Are all five samples sorted into their right bins?
+        intent: >-
+          Confirm in character that every sample is filed under its correct data type, independently of any other completion.
+        takeaway: >-
+          All five samples sit in their matching bins, and the first gate is satisfied.
+        scopeCheck: >-
+          Active only in room-relay-hall once puzzle-bin-the-values is solved, regardless of any other completion topic. Inactive in every other room and before the samples are sorted.
+        promptPromise: (Are all five samples sorted?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-surveyor-tally-carries-complete
+    actorId: npc-carry-surveyor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - { kind: puzzle-solved, puzzleId: puzzle-tally-the-carries }
+    responses:
+      - >-
+        The lamp goes dark. He claps a hand to his tally rod. 'There it is. The sum balances and the lamp has stopped dripping. It is just a carry.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is my sum balanced?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is my binary sum balanced and the carry cleared?
+        intent: >-
+          Confirm in character that the addition is worked and the stray carry cleared, independently of any other completion.
+        takeaway: >-
+          The binary sum balances, the carry is cleared, and the counting gate is satisfied.
+        scopeCheck: >-
+          Active only in room-counting-deck once puzzle-tally-the-carries is solved, regardless of any other completion topic. Inactive in every other room and before the sum is balanced.
+        promptPromise: (Is my sum balanced?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-registrar-verify-glyphs-complete
+    actorId: npc-character-registrar
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: puzzle-solved, puzzleId: puzzle-verify-the-glyphs }
+    responses:
+      - >-
+        She stamps the last tile and dusts her hands on her apron. 'Lovely. Every mark holds its shape. The tiles are safe to lift.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Are my glyphs verified?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Are my glyphs verified and the tiles safe to lift?
+        intent: >-
+          Confirm in character that every tile is checked before use, independently of any other completion.
+        takeaway: >-
+          Every mark holds its shape, the tiles are verified, and the marking tools are safe to lift.
+        scopeCheck: >-
+          Active only in room-mark-racks for the registrar once puzzle-verify-the-glyphs is solved, regardless of any other completion topic. Inactive in every other room and before the tiles are verified.
+        promptPromise: (Are my glyphs verified?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-framer-frame-mosaic-complete
+    actorId: npc-mosaic-framer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: puzzle-solved, puzzleId: puzzle-frame-the-mosaic }
+    responses:
+      - >-
+        He breathes on the last tile, which does not help. 'Forgive the frame. The setting holds. Your picture is whole.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is my mosaic framed?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is my mosaic set in the frame and the picture whole?
+        intent: >-
+          Confirm in character that the verified tiles are set and the storage model is named, independently of any other completion.
+        takeaway: >-
+          The setting holds, the picture is whole, and the storage model for the image is on record.
+        scopeCheck: >-
+          Active only in room-mark-racks for the framer once puzzle-frame-the-mosaic is solved, regardless of any other completion topic. Inactive in every other room and before the frame is set.
+        promptPromise: (Is my mosaic framed?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-framer-file-marks-complete
+    actorId: npc-mosaic-framer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - { kind: puzzle-solved, puzzleId: puzzle-file-the-marks }
+    responses:
+      - >-
+        He pats the mark file. 'Forgive the form. Both results are in the two slots.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Are both results filed?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Are both mark storey results filed in the two slots?
+        intent: >-
+          Confirm in character that both results are on record so the storey is complete, independently of any other completion.
+        takeaway: >-
+          The character result and the image result are both filed, and the storey is signed.
+        scopeCheck: >-
+          Active only in room-mark-racks for the framer once puzzle-file-the-marks is solved, regardless of any other completion topic. Inactive in every other room and before both results are filed.
+        promptPromise: (Are both results filed?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-sampler-sample-wave-complete
+    actorId: npc-wave-sampler
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: puzzle-solved, puzzleId: puzzle-sample-the-wave }
+    responses:
+      - >-
+        The sampler sets down the wedge. 'Noted. A clean sample is taken and the rate is named.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is my sample taken?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is my sample taken and the rate named?
+        intent: >-
+          Confirm in character that a clean sample is taken and the effect on quality named, independently of any other completion.
+        takeaway: >-
+          A clean sample is taken, the rate is named, and the sound gate is satisfied.
+        scopeCheck: >-
+          Active only in room-signal-vault for the sampler once puzzle-sample-the-wave is solved, regardless of any other completion topic. Inactive in every other room and before the sample is taken.
+        promptPromise: (Is my sample taken?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-auditor-climb-ladder-complete
+    actorId: npc-capacity-auditor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: puzzle-solved, puzzleId: puzzle-climb-the-ladder }
+    responses:
+      - >-
+        He seals the last label with a gloating click. 'I already checked. The chain holds and the shelves are sealed.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is my ladder sealed?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is my capacity ladder climbed and the shelves sealed?
+        intent: >-
+          Confirm in character that the base two chain holds and the shelves are sealed, independently of any other completion.
+        takeaway: >-
+          The capacity chain holds, the shelves are sealed, and the capacity gate is satisfied.
+        scopeCheck: >-
+          Active only in room-signal-vault for the auditor once puzzle-climb-the-ladder is solved, regardless of any other completion topic. Inactive in every other room and before the shelves are sealed.
+        promptPromise: (Is my ladder sealed?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-auditor-sign-signals-complete
+    actorId: npc-capacity-auditor
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - { kind: puzzle-solved, puzzleId: puzzle-sign-the-signals }
+    responses:
+      - >-
+        He inks a second column. 'I already checked. Both results are on record.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Are my columns signed?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Are both vault results signed in the two columns?
+        intent: >-
+          Confirm in character that both results are on record so the storey is complete, independently of any other completion.
+        takeaway: >-
+          The sound result and the capacity result are both filed, and the vault is signed.
+        scopeCheck: >-
+          Active only in room-signal-vault for the auditor once puzzle-sign-the-signals is solved, regardless of any other completion topic. Inactive in every other room and before both columns are signed.
+        promptPromise: (Are my columns signed?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
+
+  - id: topic-packer-bale-archive-complete
+    actorId: npc-archive-packer
+    match: { kind: askTell, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-archive-loft }
+        - { kind: puzzle-solved, puzzleId: puzzle-bale-the-archive }
+    responses:
+      - >-
+        He sighs at the finished bale. 'It will never fit. But the press has taken it, and the way out is open.'
+    strategy: { kind: once }
+    effects: []
+    prompt: (Is my bale tied?)
+    authoring:
+      dialoguePlan:
+        playerQuestion: Is my bale tied and the archive packed?
+        intent: >-
+          Confirm in character that the file is kept usable, the ratio stated, and the press has accepted the bale, independently of any other completion.
+        takeaway: >-
+          The archive is packed, the file stays usable, the ratio is stated, and the final gate is satisfied.
+        scopeCheck: >-
+          Active only in room-archive-loft once puzzle-bale-the-archive is solved, regardless of any other completion topic. Inactive in every other room and before the bale is accepted.
+        promptPromise: (Is my bale tied?)
+        repeatBehaviour: >-
+          Once only. A repeat falls to the catch all.
 
 conversationNodes: []

@@ -9,27 +9,8 @@ conversationTopics:
   - id: topic-ai-lexicon-greeting
     actorId: npc-the-ai
     match:
-      kind: special
-      keywords:
-        - hello
-        - hi
-        - greetings
-        - web
-        - word
-        - mind
-        - map
-        - semantic
-        - synonyms
-        - lexicon
-        - dome
-        - storeys
-        - lower
-        - bits
-        - bit
-        - relay
-        - tower
-        - east
-        - route
+      kind: ask
+      objectIds: []
     isActive: { kind: in-room, roomId: room-1-2-concourse }
     responses:
       - >-
@@ -41,23 +22,17 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: >-
-      (You could ask me anything.)
+      (What do you think of the lower storeys?)
     authoring:
       note: >-
-        Ratified topic ID under D2, so this card allocates nothing new. The
-        special match keeps this topic outside the T5 overlap proof. In-room
-        scope confines it to room-1-2-concourse, so it cannot fire in the
-        arrival room, the hub, the ward or the Relay Tower. Each keyword is a
-        single token from the approved list, chosen to avoid the AI's existing
-        arrival and unit two wording. The word route is also claimed by
-        topic-ai-escape, but that topic is scoped to room-network-hub, so the
-        two are mutually exclusive by isActive and are never live at the same
-        time. Unmatched dome input reaches the dome-scoped
-        topic-ai-lexicon-default in voice, so the global topic-ai-default never
-        speaks in this room. The once strategy
-        stops the greeting replaying on every transit between the hub and the
-        Relay Tower. The global catch-all's stale east then south line is a
-        separate entry card re-brief, not part of this area.
+        Ratified topic ID under D2, so this card allocates nothing new. This is
+        a menu match kind that is not the default, with no object ID. In-room
+        scope confines it
+        to room-1-2-concourse, so it cannot fire in the arrival room, the hub,
+        the ward or the Relay Tower. Unmatched dome input reaches the
+        dome-scoped topic-ai-lexicon-default in voice. The once strategy stops
+        the greeting replaying on every transit between the hub and the Relay
+        Tower. The greeting is one item on the numbered menu.
       dialoguePlan:
         playerQuestion: >-
           What do you think of the lower storeys, and where should I go next?
@@ -75,11 +50,11 @@ conversationTopics:
           in the arrival room, hub, ward or Relay Tower. No flag, gate, quiz,
           score, duck or taught spec topic.
         promptPromise: >-
-          generic ask-me-anything wording, which reaches the actor catch-all in
-          this room.
+          What do you think of the lower storeys?
         repeatBehaviour: >-
-          once. After first use the keywords fall through to the actor
-          catch-all in voice, so repeated transits do not replay the greeting.
+          once. After first use the topic retires from the menu. Later repeated
+          selection falls back to the dome-scoped default in voice, and
+          repeated transits do not replay the greeting.
 
   - id: topic-ai-lexicon-default
     actorId: npc-the-ai
@@ -100,25 +75,22 @@ conversationTopics:
     prompt: (You could ask me what is worth a look.)
     authoring:
       note: >-
-        Dome-scoped default catch-all (an askTell topic with empty objectIds),
-        ratified by the editor under D2 on 2026-11-30. The in-room condition
-        confines it to room-1-2-concourse, so it only serves the dome and
-        outranks nothing elsewhere. In the dome the selection contract takes
-        the first active eligible default in catalogue declaration order, and
-        the catalogue visits areas in lexicographic directory order with this
-        card before the entry-interface card, so unmatched dome asks are
-        resolved here in voice and the global topic-ai-default never speaks in
-        this room. Outside the dome the topic is inactive and the existing
-        defaults are unchanged. Like the greeting's special match, a default is
-        outside the T5 pairwise proof. The three rotations each stand alone
-        (A6): the first names the east route to the Relay Tower in the room's
-        own words so a stuck player always gets a direction, the second reacts
-        to the web, and the third reacts to the desk notes. No effects, no
-        prompt and no dialoguePlan, matching the established default-topic
-        pattern, because a catch-all cannot guarantee an unconsumed topic to
-        advertise (T6). The rotations carry no assessable Unit 1 fact, no model
-        name, no product claim and no date, and the words about the work being
-        done one bit at a time are the single sanctioned echo of the room
-        description, not a recurring phrase.
+        Dome-scoped default catch-all, ratified by the editor under D2 on
+        2026-11-30. The in-room condition confines it to room-1-2-concourse,
+        so it only serves the dome and outranks nothing elsewhere. In the dome
+        the selection contract takes the first active eligible default in
+        catalogue declaration order, and the catalogue visits areas in
+        lexicographic directory order with this card before the
+        entry-interface card, so unmatched dome input is resolved here in
+        voice. Outside the dome the topic is inactive and the existing
+        defaults are unchanged. A default is outside the T5 pairwise proof.
+        The three rotations each stand alone under A6: the first names the east
+        route to the Relay Tower in the room's own words so a stuck player
+        always gets a direction, the second reacts to the web, and the third
+        reacts to the desk notes. No effects. The authored prompt is distinct
+        from the greeting prompt. The rotations carry no assessable Unit 1
+        fact, no model name, no product claim and no date, and the words about
+        the work being done one bit at a time are the single sanctioned echo
+        of the room description, not a recurring phrase.
 
 conversationNodes: []

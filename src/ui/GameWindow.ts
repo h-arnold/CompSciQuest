@@ -58,6 +58,9 @@ export class GameWindow {
   private readonly titleScreen: TitleScreen;
   private overlayDismissed = false;
   private publishCount = 0;
+  // Scoped to the synchronous import batch. The restored room event is the
+  // only signal that a restore succeeded before its notice is published.
+  private pendingImport = false;
   readonly element: HTMLElement;
 
   constructor(dependencies: GameWindowDependencies) {
@@ -137,6 +140,13 @@ export class GameWindow {
 
     dependencies.bus.subscribe((event) => {
       this.publishCount += 1;
+      // The bus delivers each event of the import batch synchronously. Clear
+      // once on its restored room event, before the notice is rendered. A
+      // failed import publishes only a message and keeps the old transcript.
+      if (this.pendingImport && event.type === 'room-entered') {
+        this.pendingImport = false;
+        this.outputLog.clear();
+      }
       this.renderBatch([event]);
       this.dismissOverlayAfterFirstBatch();
     });
@@ -185,18 +195,23 @@ export class GameWindow {
         try {
           const text = await openSaveFile();
           // The façade's import result is the single source for status copy.
-          const result = this.game.importSave(text);
-          setStatus(
-            result.ok ? 'Game imported.' : loadFailureMessage(result.reason),
-          );
+          this.pendingImport = true;
+          try {
+            const result = this.game.importSave(text);
+            setStatus(
+              result.ok ? 'Game imported.' : loadFailureMessage(result.reason),
+            );
+          } finally {
+            this.pendingImport = false;
+          }
         } catch {
           setStatus(loadFailureMessage('invalid-json'));
         }
       },
       restart: () => {
-        // application-and-ui.md §4, §6.1: restart alone clears the transcript,
-        // so the synchronous initial batch renders into an empty log and the
-        // typed echo, end message and old commands are gone.
+        // application-and-ui.md §4 and §6.1: restart and a successful import
+        // clear the transcript so the initial batch renders into an empty log
+        // and the typed echo, end message and old commands are gone.
         this.outputLog.clear();
         this.game.restart();
       },

@@ -282,14 +282,17 @@ a slot number outside 1 to 5. A slot load replaces the live game state from the
 slot text and publishes its confirmation, but writes no storage key, so the live
 save keeps its previous contents.
 
-`newGame`, `continueGame` and `restart` replace the current `GameState`, clear
-the views' transient state and emit the initial room batch. `restart` also
-clears the transcript before that batch is emitted, so only the initial room
-batch remains and the earlier `game-over` or `game-won` message is gone.
-`newGame` and `continueGame` leave the boot objective and controls at the
-top of the transcript and append the initial or restored batch beneath them.
-`newGame` and `restart` also write the freshly created state through the same
-seam, so Continue after a reload starts the new game. A reloaded end state does
+`newGame`, `continueGame`, `restart` and a successful import replace the current
+`GameState`, clear the views' transient state and emit the initial room batch.
+`restart` and a successful import clear the transcript before that batch is
+emitted, so the fresh or restored room is the only location left in the log and
+any earlier end message or pre-import room description is gone. A failed import
+keeps the live game and its existing transcript (§4.1). `newGame` and
+`continueGame` leave the boot objective and controls at the top of the
+transcript and append the initial or restored batch beneath them. `newGame` and
+`restart` write the freshly created state through the same seam, so Continue
+after a reload starts the new game. An import writes no storage key
+([storage-schema.md §11](storage-schema.md#11-flow)). A reloaded end state does
 not re-emit `game-won` or `game-over` ([storage-schema.md §7](storage-schema.md#7-restore-time-derivation)).
 
 While `status !== 'playing'`, `submit` accepts only `look`, `examine`,
@@ -328,11 +331,18 @@ transcript and writes that fresh state through the `saveGame()` →
 writes only its slot key. `openSaveFile` is injected from `src/main.ts` and
 `GameWindow` owns the download and import controls; import from a button
 supplies `text` from `openSaveFile`. Typed `import` opens the same file picker
-rather than expecting pasted JSON. `load` rebinds the restored `GameState`,
-refreshes the views without re-emitting an end event, and publishes one
-canonical `message` event with the engine-authored line `Game loaded.` alongside
-the initial room batch. A failed load publishes only
+rather than expecting pasted JSON.
+
+`load` rebinds the restored `GameState`, refreshes the views without re-emitting
+an end event, and publishes one canonical `message` event with the engine-authored
+line `Game loaded.` alongside the initial room batch. A failed load publishes only
 `No saved game could be loaded.`
+
+A successful import clears the transcript, emits the restored room's initial room
+batch and then publishes exactly one `message` event with `Game imported.` The
+initial room batch is the only location left in the log. A failed import leaves
+the live game, its state and its transcript unchanged and publishes only
+`That save could not be imported.`
 
 Typed slot aliases resolve through a pure parser in `MetaAction`, so the
 terminal and the façade share one classification. `save 1` to `save 5` produce
@@ -922,6 +932,10 @@ current narrow viewport rule, buttons take the same focus treatment as other
 buttons, and status text meets the same contrast rule as the rest of the panel.
 CSS owns layout, focus and contrast. The panel adds no styling of its own.
 
+`ConversationPanel` is a labelled region whose topic menu is an ordered list.
+Its CSS decimal markers supply each option's ordinal to assistive technology,
+so explicit numerals must not be added to the option label text or an `aria-label`.
+
 `QuizPanel`'s pass requirement `<p>` is a polite live region
 (`aria-live="polite"`), so assistive technology announces it when a quiz
 starts.
@@ -1106,7 +1120,8 @@ hint records, penalties and cooldown counters are unchanged
 ([hints.md §3](hints.md#3-commands-and-delivery),
 [combat.md §3](combat.md#3-flow)). State replacement through `newGame`,
 `continueGame`, `restart`, `load` or an import clears this hint view with the
-other transient view state. Only `restart` also clears the transcript (§4).
+other transient view state. `restart` and a successful import also clear the
+transcript (§4). A failed import leaves it unchanged.
 
 `Terminal` owns a bounded in-memory command history with no persistence and no
 duplicate suppression, navigated with the up/down arrows. It calls

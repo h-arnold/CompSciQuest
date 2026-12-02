@@ -368,7 +368,7 @@ semicolon, hyphen or dash (H1, N6).
 its kind.` Warden line: `A switch is a Boolean, a whole number is an integer.
 Right bin, right sample.`
 - `master-set`: `SET EVERY SWITCH, THEN TAKE THE UP STAIR.` on the switch housing.
-  Engineer line: `Throw the lever once to rehearse. The tick counts even when
+  Engineer line: `Use the winding key on the operating lever once to rehearse. The tick counts even when
 nothing is scored.`
 - `counting-done`: tally rod `Marks run in threes. A carried one joins the next
 column.` Surveyor line: `Clear the lamp first. It keeps dripping spare ones
@@ -444,7 +444,7 @@ never at the reader or at Welsh language and culture.
 
 **`npc-relay-engineer`**, engineer, gallery. A brash sarcastic mechanic who runs
 the rehearsal and the tick. Without them `master-set` never lands and the tower
-cannot advance. They answer to no one and say so. They want the lever thrown so
+cannot advance. They answer to no one and say so. They want the lever worked so
 the log closes, and would trade a rare compliment for one clean tick. They
 believe a switch you will not touch is a switch you do not understand. Their
 relationship is with `npc-predecessor`, whose duck hiding annoys them. The
@@ -453,7 +453,7 @@ Voice is brash, rude and wittily sarcastic, delivered straight, with a short
 barbed setup before a plain technical sentence. They never say that the tick is
 an audit, that the rehearsal is scored, or that a transistor has moving parts at
 switch scale. Sample line: `Marvellous. Another one who thinks a switch is just
-a switch. Throw the lever once to rehearse. The tick counts even when nothing is
+a switch. Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is
 scored.` Recurring phrase: `Marvellous.` Pinned intents: teaching `switch-to-bit`
 gets the awareness idea across. The quiz handoff offers the free unscored check
 and returns to `room-switch-gallery`. The lever clue topic points at the

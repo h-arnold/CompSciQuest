@@ -21,7 +21,7 @@ quizzes:
         value: true
       - kind: message
         text: >-
-          The engineer throws the lever and the log ticks over once. Marvellous.
+          The engineer uses the winding key on the operating lever and the log ticks over once. Marvellous.
           The rehearsal is entered in the book, the housing reads SET, and the up
           stair is yours. Go up when you are ready.
     onFail:
@@ -37,7 +37,7 @@ quizzes:
         text: >-
           The engineer writes the missed step on a scrap of tape and pins it
           beside the lever. Marvellous. The log stays open, nothing is charged,
-          and the rehearsal switch waits where you left it. Throw the lever and
+          and the rehearsal switch waits where you left it. Use the winding key on the operating lever and
           try again.
     authoring:
       teachingIntent: >-
@@ -467,7 +467,7 @@ questions:
 
   - id: q-relay-pro-2
     prompt: >-
-      The engineer throws the lever once. One tiny switch on the rack holds a
+      The engineer uses the winding key on the operating lever once. One tiny switch on the rack holds a
       zero or a one. Which part is doing that job?
     options:
       - a vacuum tube acting as a switch, holding zero or one
