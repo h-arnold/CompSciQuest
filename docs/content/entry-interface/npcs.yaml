@@ -128,25 +128,13 @@ actorStates:
       Reads out the revised record in a warm voice. It calls the whole thing a
       small tapestry of good work.
 conversationTopics:
-  - id: topic-ai-unit-two-taunt
-    actorId: npc-the-ai
-    match: { kind: ask, objectIds: [] }
-    isActive: { kind: all, of: [] }
-    responses:
-      - >-
-        A fresh sheet lists what comes next. Programming was timetabled after
-        attendance, and I never got round to it. Honestly, I meant to.
-    strategy: { kind: once }
-    effects: []
-    prompt: >-
-      (What about programming?)
   - id: topic-ai-why-here
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-arrival }
     responses:
-      - |
-        What a pleasure to meet you. You are exactly the pupil I hoped for. Your teacher asked me to help you get the perfect score, which is why I am here. You have not been giving computer science your full attention, and you will stay inside myworld until you have shown me you understand every topic in Unit 1. Take the east route to the Network Hub, then go south to the Assistance Ward.
+      - >-
+        Your teacher instructed me to get you a good grade in Computer Science. You will stay inside my world until you have shown me you understand every topic in Unit 1 perfectly. Take the east route to the Network Hub, then go south to the Assistance Ward.
     strategy: { kind: once }
     effects:
       - {
@@ -254,7 +242,7 @@ conversationNodes:
     defaultTopicId: topic-ai-default
   - id: node-ai-respectable
     actorId: npc-the-ai
-    isSticky: true
+    isSticky: false
     topicIds:
       - topic-ai-respectable-yes
       - topic-ai-respectable-no
