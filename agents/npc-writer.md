@@ -62,6 +62,9 @@ and its examples.
 4. **Test** each reply against A1/A5 and each plan against A2. Revise until the
    takeaway survives without the plan.
 5. **Write the fallback** against A6, then move to pass 2.
+6. **Check the graph.** `query "actorstate <actor id>"` shows the states the
+   actor already has; every state a topic enters or gates on must resolve to
+   a node, and a state with no entering edge is a dead card.
 
 ## Pass 2 — implement the exchange
 

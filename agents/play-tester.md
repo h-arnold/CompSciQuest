@@ -17,6 +17,11 @@ stop.
 
 ## Purpose marker
 
+The brief's `Focus:` or expected-outcome section may carry a graph-derived path
+(the editor derives it from `graphify path "room-arrival" "<goal room>" --graph
+targeting `graphify-out/interactions/graph.json`); where supplied, treat that
+ordered path as the expected walkthrough and report any divergence from it.
+
 The first line of the brief must contain exactly one of these markers:
 
 - `Purpose: content playability and effectiveness review` — read

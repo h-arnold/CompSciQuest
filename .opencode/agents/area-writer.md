@@ -92,6 +92,11 @@ Follow
    draft the explanation from that topic's Teacher guidance, correct garbled
    guidance coherently, record the correction in the item's `authoring:`
    evidence note, then work the voice in around it.
+6. **Check the graph.** Query the `interactions-local` MCP server before
+   proposing an ID or alias: `explain "<entity>"` shows the bindings it
+   already carries, and `affected "<id>" --relation requires-flag` names what
+   a rename touches. A proposed alias that resolves to an existing node is a
+   D2 finding, not a new artefact.
 
 ## Pass 2 — implement the scene
 
