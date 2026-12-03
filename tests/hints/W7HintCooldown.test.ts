@@ -48,7 +48,7 @@ describe('W7-F2 — hint cooldown refusal', () => {
 
     expect(messageEvents(batch)).toHaveLength(1);
     const text = messageTexts(batch)[0] ?? '';
-    expect(text).toMatch(/\d/u);
+    expect(text).toContain('one more ordinary command');
     expect(text).toMatch(/turn/iu);
     expect(text).toMatch(/ordinary command/iu);
 

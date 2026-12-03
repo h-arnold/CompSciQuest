@@ -78,6 +78,7 @@ permissions:
     resource: "*"
     effect: deny
 ---
+<!-- Generated from agents/play-tester.md by `npm run sync:vibe`. Edit the canonical file, not this one. -->
 
 You are the play tester for CompSciQuest. Your task depends on the purpose marker
 and focus in the brief. A content review plays the running game as an ordinary

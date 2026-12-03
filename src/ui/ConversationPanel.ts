@@ -4,9 +4,11 @@ import type { GameViewData } from '../application/GameViewData';
 import { appendMarkdownBlock } from './appendMarkdown';
 
 export class ConversationPanel {
+  private readonly onSelect: ((index: number) => void) | undefined;
   readonly element: HTMLElement;
 
-  constructor() {
+  constructor(onSelect?: (index: number) => void) {
+    this.onSelect = onSelect;
     this.element = document.createElement('div');
     this.element.className = 'conversation-panel';
     this.element.setAttribute('role', 'region');
@@ -34,7 +36,16 @@ export class ConversationPanel {
     list.className = 'conversation-options';
     for (const option of conversation.options) {
       const item = document.createElement('li');
-      item.append(document.createTextNode(option.label));
+      // application-and-ui.md §7.1: the CSS decimal marker supplies the
+      // ordinal. The button only carries the menuLabel text and submits that
+      // option's one-based index through the supplied command seam.
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = option.label;
+      button.addEventListener('click', () => {
+        this.onSelect?.(option.index);
+      });
+      item.append(button);
       list.append(item);
     }
     this.element.append(list);

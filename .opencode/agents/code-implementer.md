@@ -100,6 +100,7 @@ permissions:
     resource: "tsconfig*.json"
     effect: deny
 ---
+<!-- Generated from agents/code-implementer.md by `npm run sync:vibe`. Edit the canonical file, not this one. -->
 
 You are the code implementer for CompSciQuest. You make the smallest production
 change that turns the assigned red Vitest tests green while obeying the

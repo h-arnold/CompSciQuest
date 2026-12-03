@@ -24,6 +24,7 @@ permissions:
     resource: "*"
     effect: deny
 ---
+<!-- Generated from agents/puzzle-writer.md by `npm run sync:vibe`. Edit the canonical file, not this one. -->
 
 You are the puzzle writer for CompSciQuest. Puzzles are revision tasks: use an
 item at the right place, combine clues or answer an NPC correctly. You turn a

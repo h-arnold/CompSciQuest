@@ -1,0 +1,6 @@
+description = "Read-only reviewer that checks code against the canonical design docs, the branch matrix and the graph audit"
+agent_type = "subagent"
+system_prompt_id = "code-reviewer"
+
+# Web access is denied in the OpenCode frontmatter; keep it denied here.
+disabled_tools = ["connector_web_search_*"]

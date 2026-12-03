@@ -1,0 +1,1 @@
+../../agents/hazard-writer.md

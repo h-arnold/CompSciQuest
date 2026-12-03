@@ -343,7 +343,10 @@ keyword selects a topic, and no actor is inferred from a topic name. A
 ([§8](#8-npc-card-format)). The resolver reads state only. `isActive` is the
 only gate on availability ([§4](#4-conversation-flow)). Conversation topic IDs
 are never player vocabulary and must not select, rank or promote a topic. The
-default catch all is reached by an idle `talk-to` or by a menu pick.
+default catch all is reached by an idle `talk-to` or by a menu pick. A
+numbered option can be picked by clicking its button or by typing its number;
+both take the same one-based index through `select-topic`
+([application-and-ui.md §7.2](application-and-ui.md#72-view-data)).
 
 Object and NPC aliases must be **globally unique**, validated when content is
 loaded. This keeps `NameResolver` unambiguous without a disambiguation prompt.

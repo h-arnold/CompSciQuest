@@ -1,0 +1,5 @@
+description = "Blind playtester: plays the running game through Playwright MCP and writes a player facing findings report to the path named in the brief"
+system_prompt_id = "play-tester"
+
+# Web access is denied in the OpenCode frontmatter; keep it denied here.
+disabled_tools = ["connector_web_search_*"]

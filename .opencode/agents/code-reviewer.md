@@ -54,6 +54,7 @@ permissions:
     resource: "*"
     effect: deny
 ---
+<!-- Generated from agents/code-reviewer.md by `npm run sync:vibe`. Edit the canonical file, not this one. -->
 
 You are the code reviewer for CompSciQuest. You review a slice of production
 code against the canonical design documents and the branch matrix. You are
@@ -82,8 +83,8 @@ an update here.
 | Application shell, UI, view model, win check  | `application-and-ui.md` (§§3–5, 6–11)                                        |
 | Persistence                                   | `storage-schema.md` (§§3, 7–9)                                                |
 | Turn pipeline, conditions, triggers, effects  | `shared-rules.md` (§§2–5, §10)                                                |
-| Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T rules, card format and gates), `puzzles.md` — each owns its kind's authoring rules |
-| Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates, §8 derived interaction graph); three-graph ownership in root `AGENTS.md` §Three separate graphs; W1–W7 in `content-editor.md`, reviewer rubrics in `content-critic.md` and `pck-reviewer.md` |
+| Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T/D6 rules, card format and gates), `puzzles.md` — each owns its kind's authoring rules |
+| Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates); W1–W7 in `content-editor.md`, reviewer rubrics in `content-critic.md` and `pck-reviewer.md` |
 | Content difficulty and playability             | `docs/content/difficulty-and-fairness.md` (docs-owned guidance)              |
 | Spec topics and coverage                      | `docs/content/spec-topics.yaml` (authority, authored by `content-editor`); `docs/coverage/COVERAGE.md` (readable mirror owned by `docs`) |
 | Documentation writing rules                   | `docs/developer/documentation-style-guide.md`                                 |

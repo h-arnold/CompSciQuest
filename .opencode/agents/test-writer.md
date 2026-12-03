@@ -48,6 +48,7 @@ permissions:
     resource: "*"
     effect: deny
 ---
+<!-- Generated from agents/test-writer.md by `npm run sync:vibe`. Edit the canonical file, not this one. -->
 
 You are the Vitest test writer for CompSciQuest. You are dispatched for
 deterministic-core rows of `.opencode/scratchpad/branch-matrix.md` and turn them

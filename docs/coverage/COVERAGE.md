@@ -374,21 +374,21 @@ extraction at `docs/exam-specs/wjec-unit1.md` (line numbers cited below).
   cards by `npm run content:generate`; generation has been confirmed for the
   previously accepted card set.
 - **Assistance Ward (2026-11-26/27, Gate 0 approved; earlier W4 PASS; tutorial
-  overhaul re-opened for W4 on 2026-12-02).**
+  overhaul re-opened and re-accepted on 2026-12-02).**
   `tutorial-mechanics` is a non-assessed onboarding topic, `in progress`,
   `maxScore 0`, and outside the win set. The six ward cards and five owning-card
   amendments were content-accepted in the 2026-11-26/27 round; the earlier
   CC-01–CC-07 and AW-PCK-01–AW-PCK-10 ledger is closed. The 2026-12-02 tutorial
-  overhaul re-opened `rooms.yaml`, `npcs.yaml` and `hints.yaml`, which now carry
-  `status: draft`; their W4 re-review is pending. `quizzes.yaml`, `puzzles.yaml`
-  and `hazards.yaml` remain `status: approved`, and the whole six-card set passes
-  `content:validate`. The three approved room IDs are populated so the explicit
-  hint ladder resolves in every ward room. The V4 insertion routes through the
-  ward and proves `tutorial-complete` before the two teaching-zone gates. The
-  earlier whole-set V4 review of the accepted set returned PASS WITH MINORS with
-  no blocker or major; the minor ledger records the accepted dial-seam deferral,
-  and the approved conditional `use` seam landed in W6 with 92 files / 652 tests
-  green. The re-opened card set awaits W4 closure before W6 regeneration and the
-  next ward W7 playtest.
+  overhaul re-opened `rooms.yaml`, `npcs.yaml` and `hints.yaml`, and all three
+  were re-accepted after W4. All six cards now carry `status: approved`, both
+  `content-critic` and `pck-reviewer` returned PASS with zero findings, and the
+  whole six-card set passes `content:validate`. The three approved room IDs are
+  populated so the explicit hint ladder resolves in every ward room. The V4
+  insertion routes through the ward and proves `tutorial-complete` before the two
+  teaching-zone gates. The earlier whole-set V4 review of the accepted set
+  returned PASS WITH MINORS with no blocker or major; the minor ledger records the
+  accepted dial-seam deferral, and the approved conditional `use` seam landed in
+  the earlier W6 with the suite green. W6 regeneration is complete and the ward
+  W7 playtest is next.
 - `ai-ethics-and-implications` remains `in progress` (framing only) and needs a
   future zone before it can be marked `covered`.

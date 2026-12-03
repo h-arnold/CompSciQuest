@@ -21,6 +21,9 @@ import {
   PUT_CLIVE_LINE,
   PUT_FALLBACK_LINE,
   PUT_LEGEND_LINE,
+  SHOW_AI_LINE,
+  SHOW_MATEO_LINE,
+  SHOW_PUPIL_LINE,
   TAKE_BLOCK_LINE,
   TAKE_CLIVE_LINE,
   transportActor,
@@ -34,6 +37,7 @@ const HANDOVER_CASES: readonly {
   readonly actor: TransportActorDefinition;
   readonly alias: string;
   readonly line: string;
+  readonly showLine: string;
 }[] = [
   {
     name: 'authored Mateo',
@@ -44,6 +48,7 @@ const HANDOVER_CASES: readonly {
     }),
     alias: 'mateo',
     line: HAND_MATEO_LINE,
+    showLine: SHOW_MATEO_LINE,
   },
   {
     name: 'authored the AI',
@@ -54,6 +59,7 @@ const HANDOVER_CASES: readonly {
     }),
     alias: 'ai',
     line: HAND_AI_LINE,
+    showLine: SHOW_AI_LINE,
   },
   {
     name: 'authored multi-word role',
@@ -64,6 +70,7 @@ const HANDOVER_CASES: readonly {
     }),
     alias: 'former pupil',
     line: HAND_PUPIL_LINE,
+    showLine: SHOW_PUPIL_LINE,
   },
 ];
 
@@ -73,6 +80,20 @@ function movedCount(events: readonly GameEvent[], itemId: string): number {
       event.type === 'item-moved' &&
       event.itemId === itemId &&
       event.fromOwnerId === 'player',
+  ).length;
+}
+
+function movesTo(
+  events: readonly GameEvent[],
+  itemId: string,
+  actorId: string,
+): number {
+  return events.filter(
+    (event) =>
+      event.type === 'item-moved' &&
+      event.itemId === itemId &&
+      event.fromOwnerId === 'player' &&
+      event.toOwnerId === actorId,
   ).length;
 }
 
@@ -179,14 +200,14 @@ describe('transport line display names (content-bible.md §6)', () => {
   });
 
   it.each(HANDOVER_CASES)(
-    'TN-07: $name is printed verbatim on give and show handover',
-    ({ actor, alias, line }) => {
+    'NPC-SHOW-GIVE-01-13/TN-07: $name prints the hand line once on give and the display line once on show',
+    ({ actor, alias, line, showLine }) => {
       const bundle = transportBundle({ actors: [actor] });
-      const state = transportState({
+      const giveState = transportState({
         heldItems: [CLIVE_ID],
         actorIds: [actor.id],
       });
-      const { game } = authoredGame({ bundle, state });
+      const { game } = authoredGame({ bundle, state: giveState });
 
       const giveEvents = game.submit(`give ${alias} clive`);
       expect(
@@ -195,6 +216,13 @@ describe('transport line display names (content-bible.md §6)', () => {
       expect(
         messagesOf(giveEvents).some((text) => text.includes(actor.id)),
       ).toBe(false);
+      expect(movesTo(giveEvents, CLIVE_ID, actor.id)).toBe(1);
+      expect(giveState.player.inventory).not.toContain(CLIVE_ID);
+      expect(
+        (giveState.npcs[actor.id]?.inventory ?? []).filter(
+          (id) => id === CLIVE_ID,
+        ),
+      ).toHaveLength(1);
 
       const showState = transportState({
         heldItems: [CLIVE_ID],
@@ -203,10 +231,14 @@ describe('transport line display names (content-bible.md §6)', () => {
       const { game: showGame } = authoredGame({ bundle, state: showState });
       const showEvents = showGame.submit(`show ${alias} clive`);
       expect(
-        messagesOf(showEvents).filter((text) => text === line),
+        messagesOf(showEvents).filter((text) => text === showLine),
       ).toHaveLength(1);
-      expect(movedCount(showEvents, CLIVE_ID)).toBe(1);
-      expect(showState.npcs[actor.id]?.inventory).toEqual([CLIVE_ID]);
+      expect(
+        messagesOf(showEvents).filter((text) => text === line),
+      ).toHaveLength(0);
+      expect(movedCount(showEvents, CLIVE_ID)).toBe(0);
+      expect(showState.player.inventory).toContain(CLIVE_ID);
+      expect(showState.npcs[actor.id]?.inventory ?? []).toEqual([]);
     },
   );
 });

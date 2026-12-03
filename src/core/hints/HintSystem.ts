@@ -33,8 +33,10 @@ export function hintCooldownMessage(cooldownTurns: number): string {
   // are one fewer than the sequence's total cooldown window.
   const remaining = Math.max(1, cooldownTurns - 1);
   const commands =
-    remaining === 1 ? 'One ordinary command' : `${remaining} ordinary commands`;
-  return `Think about it for a moment. Give it ${cooldownTurns} turns. ${commands} and you can ask again.`;
+    remaining === 1
+      ? 'one more ordinary command'
+      : `${remaining} more ordinary commands`;
+  return `Think about it for a moment. That request used a turn, so ask this hint again after ${commands}.`;
 }
 
 function sequenceForTarget(

@@ -37,6 +37,11 @@ export const HAND_PUPIL_LINE = `You hand ${CLIVE_NAME} to the former pupil.`;
 export const HAND_TUTOR_LINE = `You hand ${CLIVE_NAME} to the Tutor.`;
 export const HAND_AI_FALLBACK_LINE = `You hand ${CLIVE_NAME} to Ai.`;
 export const HAND_CAPS_LINE = `You hand ${CLIVE_NAME} to WARDEN.`;
+// show displays the same carried item through the same naming helpers but
+// moves nothing (NPC-SHOW-GIVE-01, npcs.md §4 step 6).
+export const SHOW_MATEO_LINE = `You show ${CLIVE_NAME} to Mateo.`;
+export const SHOW_AI_LINE = `You show ${CLIVE_NAME} to the AI.`;
+export const SHOW_PUPIL_LINE = `You show ${CLIVE_NAME} to the former pupil.`;
 export const CHROME_MATEO_LINE = 'Talking with Mateo.';
 export const CHROME_AI_LINE = 'Talking with the AI.';
 export const CHROME_PUPIL_LINE = 'Talking with the former pupil.';

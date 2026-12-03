@@ -15,25 +15,20 @@ build/test commands.
 
 ## Environment
 
-- All development happens in the devcontainer (`.devcontainer/`). It runs as
-  **root** intentionally because the host uses rootless Docker; don't "fix" this
-  by adding `sudo` or switching `remoteUser`.
-- The Dockerfile lives at `.devcontainer/Dockerfile` but its build context is
-  `..` (the repo root), so `COPY` paths are root-relative.
-- Vite, Vitest, and Playwright are installed **globally in the container** (see
-  `README.md` / Dockerfile), and Vite and Vitest are **local devDependencies**
-  too: run `npm install` in the repo root as part of setup — the Dockerfile
-  does not install project dependencies.
 - ESLint and its plugins are **local devDependencies** — plugins must resolve
   from the project. Run `npm run lint` (or `npm run lint:fix`).
 - Husky is a **local devDependency**. The `prepare` script is `husky`, so
   `npm install` in the repo root installs the repository hooks in the
   devcontainer.
-- The `pre-commit` hook has three duties. It deletes top level regular files
+- The `pre-commit` hook has four duties. It deletes top level regular files
   whose names begin with `PLAYTEST`, case insensitive, from the repository root.
   Tracked matches are removed and staged. Untracked matches are removed from the
-  worktree. Nested files and directories are untouched. It then formats staged
-  files with Prettier and restages them, and lints staged Markdown with
+  worktree. Nested files and directories are untouched. When `agents/`,
+  `opencode.json` or `tools/sync-vibe.ts` are staged, it runs
+  `npm run sync:vibe` and stages the regenerated `.opencode/agents/` and
+  `.vibe/config.toml` so committed configs stay in sync (see
+  [agent-config-sync.md](docs/developer/agent-config-sync.md)). It then formats
+  staged files with Prettier and restages them, and lints staged Markdown with
   markdownlint plus staged `.js` and `.ts` files from the staged blob content
   with ESLint, through `.husky/lint-staged.sh`. It blocks the commit when
   Prettier or either linter fails.
@@ -72,36 +67,17 @@ build/test commands.
 
 ## Delegation protocol (code work)
 
-There are three ownership areas with separate workflows. `content-editor` owns
-narrative decisions, content cards and coverage decisions; `code-lead` owns
-code, tests and browser QA; `docs` owns all documentation (`docs/**`, root
-`README.md`, `AGENTS.md` and agent instruction files) and may edit it without
-clearance from another agent. Do not cross the code/content boundary: content
-agents never write TypeScript, and code agents never write design cards or
-invent course facts. Course facts remain the authority of `docs/exam-specs/**`.
-The default agent remains `content-editor`; select `code-lead` for code work.
-The workers are subagents, not primaries: `code-lead` dispatches them for code
-slices, except that `content-editor` dispatches `play-tester` directly for W7,
-and both dispatch the `docs` agent when a slice changes documented behaviour.
-For problems where code and content overlap, the leads may dispatch each other
-as subagents: `code-lead` dispatches `content-editor`, and `content-editor`
-dispatches `code-lead` in return, within the `subagent_depth: 2` limit. The
-boundary above still binds either child, and a child `content-editor` reports
-its creative decisions to the parent for user approval rather than treating the
-brief as approval.
-
-For an accepted content area, `content-editor` hands the V4 trace in
-`docs/content/walkthrough.md` to `play-tester` as the expected outcome for a W7
-playtest against the generated authored content (V5, owned by `play-tester.md`). The
-brief begins `Purpose: content playability and effectiveness review`, and the
-tester reads `docs/content/difficulty-and-fairness.md` to assess clue access,
-puzzle fairness, hints, combat readability, failure and challenge. The playtest
-is blind and player-facing: it plays the running app with ordinary commands
-rather than following a scripted walkthrough. Findings about content return to
-`content-editor`; code findings go to `code-lead`. `content-editor` never
-operates the browser itself. A `code-lead` dispatch for functional verification
-begins `Purpose: functional verification only` and skips the difficulty
-assessment.
+Do not cross the code/content boundary: content agents never write TypeScript,
+and code agents never write design cards or invent course facts. Course facts
+remain the authority of `docs/exam-specs/**`. The default agent remains
+`content-editor`; select `code-lead` for code work. Workers are subagents, not
+primaries: `code-lead` dispatches them for code slices; `content-editor`
+dispatches `play-tester` directly for W7 (see "Running a slice" step 3) and
+both dispatch `docs` when a slice changes documented behaviour. Leads may
+dispatch each other as subagents within the `subagent_depth: 2` limit; the
+boundary still binds either child, and a child `content-editor` reports its
+creative decisions to the parent for user approval rather than treating the
+brief as approval. `content-editor` never operates the browser itself.
 
 ### Agents and ownership
 
@@ -114,6 +90,19 @@ assessment.
 | `browser-tester`   | `e2e/**`, `playwright.config.ts`                                                                                                               | `slices/<id>/qa-report.md` and screenshots          |
 | `play-tester`      | Root `PLAYTEST*.md` and `playtest-*.png`; W7 playtest report and screenshots named in the brief                                                | playtest findings and screenshots                   |
 | `docs`             | All documentation: `docs/developer/**`, `docs/content/**`, `docs/coverage/COVERAGE.md`, root `README.md`, `AGENTS.md`, agent instruction files | `docs-audit/` findings and reviews (reconcile only) |
+
+Agent instruction bodies live once in `agents/<name>.md`, and shared config
+lives once in `opencode.json`. Run `npm run sync:vibe` after changing either:
+it regenerates `.opencode/agents/<name>.md` (frontmatter plus body) and
+`.vibe/config.toml` (default agent plus MCP servers). Vibe subagents read
+`.vibe/agents/<name>.toml` with `system_prompt_id` pointing at the symlinked
+`.vibe/prompts/<name>.md`. Edit `agents/<name>.md` for instructions and
+`opencode.json` for shared config; edit each CLI's own generated or native
+config file for that CLI's permissions. Skills need no sync: Vibe adapts
+`.opencode/skills/*/SKILL.md` as a foreign OpenCode plugin, and both CLIs read
+the standard `.agents/skills/` directory natively — put hand-authored skills
+there. `npm run sync:vibe` also validates every shared skill's frontmatter so
+both CLIs can load it.
 
 The ESLint config (`eslint.config.*`) and TypeScript configs (`tsconfig*.json`)
 are user-owned. `opencode.json` denies edits to those paths for every agent;
@@ -250,15 +239,7 @@ requirement.
 
 ## Language and tone
 
-- Use **British English at all times** — in documentation, code comments, commit
-  messages, agent prompts and all game text. Prefer `-ise`/`-isation`, "colour",
-  "behaviour" and "organise"; use British punctuation and date order; never slip
-  into American spellings.
-- The `content-editor` agent should aim to weave **subtle Welsh references** into
-  the game world where appropriate: place and character names, turns of phrase
-  and small cultural details. Keep them accurate and unobtrusive — they should
-  enrich the setting, not become a lesson or obscure the GCSE content. The exam
-  specification remains the authority for all course facts.
+- Use **British English at all times**.
 - **BANNED WORDS/PHRASES:** You are banned from using the following words **unless** you plan on using them in the most literal sense **and** no other word would be appropriate.
   - Quiet/quietly
   - Honest, honestly
@@ -266,19 +247,19 @@ requirement.
   - Delve/delveing/delves
   - Tapestry/tapestries
   - "The thing nobody..." (and variations on that)
-  - "Needs to be owed" / "owed" (unless it literally refers to a debt the player must repay; otherwise it is unclear)
 
-  **Exception (2026-11-27, user-approved):** Quiet/quietly, Honest, honestly,
-  Caveat/Caveats, Delve/delveing/delves, Tapestry/tapestries, "The thing
-  nobody..." (and variations on that) and "Needs to be owed" / "owed" are
-  permitted in **authored game text for `npc-the-ai` only**, where they are
-  used deliberately as that misaligned AI's in-character slop voice. This
-  exception does not apply to room descriptions, quizzes, hints, other NPCs,
-  documentation, agent prompts, code comments, commit messages or any other
-  prose. The rest of the ban is unchanged.
+### Player facing prose rules
 
-- Player facing prose rules live in
-  [narrative-principles.md](docs/content/narrative-principles.md).
+- **ALWAYS** consult and follow [narrative-principles.md](docs/content/narrative-principles.md) when writing player facing prose.
+
+### Non-player facing prose (e.g. docs, comments, chat responses)
+
+**Always** ensure that your writing is:
+
+- **As simple as possible** while preserving clartity and nuance.
+- **As concise as possible** while preserving clarity and nuance.
+- **Avoid filler adjectives** unless one is needed to adequately convey your meaning.
+- **Prefer short lists and bullet points** over long paragraphs.
 
 ## Host gotchas
 

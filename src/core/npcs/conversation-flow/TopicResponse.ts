@@ -149,7 +149,7 @@ function conversationTransfer(
   topic: ConversationTopic,
 ): Effect | undefined {
   const command = context.command;
-  if (command.kind !== 'give' && command.kind !== 'show') return undefined;
+  if (command.kind !== 'give') return undefined;
   if (!context.state.player.inventory.includes(command.itemId))
     return undefined;
   if (isItemRequiredByUnsolvedPuzzle(context, command.itemId)) {
@@ -169,12 +169,30 @@ function conversationTransfer(
       };
 }
 
-// npcs.md §4 step 6: one short in-world announcement at the moment SHOW/GIVE
-// hands over a carried item. It covers both the built-in fallback transfer and
-// an authored transfer-item effect, without touching authored teaching text.
-function announceHandover(context: TurnContext, events: GameEvent[]): void {
+// npcs.md §4 step 6: one short in-world line at the moment a carried item is
+// handled. `give` announces a built-in or authored transfer next to its
+// matching item-moved; `show` appends the non-transferring display line. Both
+// keep authored teaching text untouched.
+function announceItemInteraction(
+  context: TurnContext,
+  events: GameEvent[],
+): void {
   const command = context.command;
   if (command.kind !== 'give' && command.kind !== 'show') return;
+  const itemName =
+    context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
+  const actor = context.bundle.actors.getById(command.actorId);
+  const actorName = displayNameOf(actor, actor?.aliases[0] ?? command.actorId);
+  if (command.kind === 'show') {
+    const text = `You show ${withArticle(itemName)} to ${actorName}.`;
+    if (
+      events.some((event) => event.type === 'message' && event.text === text)
+    ) {
+      return;
+    }
+    events.push({ type: 'message', text });
+    return;
+  }
   const moved = events.findIndex(
     (event) =>
       event.type === 'item-moved' &&
@@ -183,10 +201,6 @@ function announceHandover(context: TurnContext, events: GameEvent[]): void {
       event.toOwnerId === command.actorId,
   );
   if (moved === -1) return;
-  const itemName =
-    context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
-  const actor = context.bundle.actors.getById(command.actorId);
-  const actorName = displayNameOf(actor, actor?.aliases[0] ?? command.actorId);
   const text = `You hand ${withArticle(itemName)} to ${actorName}.`;
   if (events.some((event) => event.type === 'message' && event.text === text)) {
     return;
@@ -302,7 +316,7 @@ function respondToTopic(
     events,
     context.state,
   );
-  announceHandover(context, events);
+  announceItemInteraction(context, events);
 
   const entered = topic.effects.some((effect) => effect.kind === 'enter-node');
   const isExited =

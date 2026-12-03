@@ -1,0 +1,1 @@
+../../agents/hint-writer.md

@@ -30,7 +30,7 @@ closed that blocker with independent PASS; the default-prompt revision also
 validates. Final content-critic and focused PCK re-reviews are PASS with no findings.
 All six ward cards carried `status: approved` and the full set revalidated. The final whole-set V4 review returned PASS WITH MINORS with no blocker or major; focused minor closure is complete at W5 (content-critic PASS WITH MINORS, PCK PASS, no blocker or major) and the conditional dial producer remains an accepted deferral.**
 
-**Gate 0 approved 2026-11-28 for the optional CLIVE duck collectible (§5.1 and bible §12). The `item-duck-clive` card is authored in `assistance-ward/rooms.yaml` and accepted; the container-hiding, collection-tally and bolded-reveal seams have landed. No other ward card changes are authorised by this decision.**
+**Gate 0 approved 2026-11-28 for the optional CLIVE duck collectible (§5.1 and bible §10). The `item-duck-clive` card is authored in `assistance-ward/rooms.yaml` and accepted; the container-hiding, collection-tally and bolded-reveal seams have landed. No other ward card changes are authorised by this decision.**
 
 **W7 round 6b closure decisions, approved by the user on 2026-11-28.** The false examination claims in the four recovery replies are prose defects. The `examine` step stays taught and recorded in the trace, not enforced by a flag (§7.2). The two pinned level 1 hints are amended without changing ladder structure, targets, cooldowns or unlock counters (§9.3). One gated orientation refusal topic is added, reusing the existing orientation keyword set (§7.1). Its ID `topic-ai-ward-quiz-gate` was proposed by the writer and ratified by the editor on 2026-11-28 under D2. The Stage 1 fixture prose is rewritten so it stays true after completion, and the sidebar shows a ward completion label from `tutorial-complete` while `tutorial-mechanics` stays `in progress` (§3, §6.1). The audit `onFail` text names the retry route. The duplicate completion notice is closed by keeping the quiz `onPass` completion, which the `quiz-content` gate requires, removing the authored duplicate from the puzzle `onSolve`, and having the engine emit a completion notice only on the first transition for a topic (§9.1, §9.2). The engine guard is code-owned and is tracked with the W7 code findings.
 
@@ -627,7 +627,7 @@ Every fixed item receives in-world take-refusal text or the approved fallback
 and stay at most two paragraphs, usually 200–300 words unless extra detail is
 warranted (N6, N8; narrative-principles §2).
 
-### 5.1 The ward duck — CLIVE (game-wide collectible, bible §12)
+### 5.1 The ward duck — CLIVE (game-wide collectible, bible §10)
 
 **Gate 0 approved by the user on 2026-11-28.**
 

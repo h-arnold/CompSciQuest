@@ -1,0 +1,6 @@
+description = "Read-only reviewer that checks content accuracy against the Unit 1 spec and GCSE-level scope and terminology"
+agent_type = "subagent"
+system_prompt_id = "pck-reviewer"
+
+# Web access is denied in the OpenCode frontmatter; keep it denied here.
+disabled_tools = ["connector_web_search_*"]

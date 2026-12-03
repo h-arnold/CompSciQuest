@@ -1,6 +1,6 @@
 kind: npc
 areaId: assistance-ward
-status: draft
+status: approved
 topicIds: [tutorial-mechanics]
 
 authoring:

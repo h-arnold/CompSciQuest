@@ -1,0 +1,5 @@
+description = "Owns all documentation in the repository: developer, content and coverage; keeps it accurate, current and free of drift and duplication"
+system_prompt_id = "docs"
+
+# Web access is denied in the OpenCode frontmatter; keep it denied here.
+disabled_tools = ["connector_web_search_*"]

@@ -1,0 +1,6 @@
+description = "Uses the Playwright MCP server to explore the running app, inspect screenshots, check accessibility and aesthetics, and write e2e tests"
+agent_type = "subagent"
+system_prompt_id = "browser-tester"
+
+# Web access is denied in the OpenCode frontmatter; keep it denied here.
+disabled_tools = ["connector_web_search_*"]

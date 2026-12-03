@@ -1,0 +1,6 @@
+description = "Implements the smallest compliant production change that turns assigned red Vitest tests green"
+agent_type = "subagent"
+system_prompt_id = "code-implementer"
+
+# Web access is denied in the OpenCode frontmatter; keep it denied here.
+disabled_tools = ["connector_web_search_*"]

@@ -7,6 +7,8 @@ test-results/
 **/graphify-out/
 docs/exam-specs/
 .opencode/
+.vibe/
+agents/
 src/content/authored/
 
 # Machine-generated lockfile.

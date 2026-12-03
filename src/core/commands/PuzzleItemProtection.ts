@@ -1,5 +1,5 @@
-// An item still required by an unsolved puzzle is protected from put, give and
-// show (puzzles.md §2). The protected set is derived at read time from the live
+// An item still required by an unsolved puzzle is protected from put and give
+// (puzzles.md §2). The protected set is derived at read time from the live
 // puzzle phase and the interaction flags for the item, so no item ID is listed
 // here and authored transfer effects on topics continue to work.
 import type { Condition } from '../rules/Condition';

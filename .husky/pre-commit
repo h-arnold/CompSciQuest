@@ -63,6 +63,18 @@ find . -mindepth 1 -maxdepth 1 -type d -iname 'playtest*' -exec sh -c '
   exit 1
 }
 
+if git diff --cached --name-only --diff-filter=ACMR | grep -Eq '^(agents/|opencode\.json|tools/sync-vibe\.ts)'; then
+  printf '%s\n' 'pre-commit: canonical agent/config sources staged; running sync:vibe'
+  if ! npm run sync:vibe --silent; then
+    printf '%s\n' 'pre-commit: sync:vibe failed' >&2
+    exit 1
+  fi
+  if ! git add -- .opencode/agents .vibe/config.toml; then
+    printf '%s\n' 'pre-commit: unable to stage regenerated configs' >&2
+    exit 1
+  fi
+fi
+
 if ! sh "$root/.husky/lint-staged.sh"; then
   printf '%s\n' 'pre-commit: staged linting failed' >&2
   exit 1
