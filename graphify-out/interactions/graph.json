@@ -7012,6 +7012,252 @@
   ],
   "links": [
     {
+      "source": "content_item_addressing_plate",
+      "target": "content_addressing_plate_re_lettered",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L73",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "USE_INTERACTIONS",
+        "roomId": "room-bobbin-window"
+      }
+    },
+    {
+      "source": "content_item_bell_wire",
+      "target": "content_bell_wire_seated",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L42",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "USE_INTERACTIONS",
+        "roomId": "room-bobbin-window",
+        "targetId": "scenery-intake-bell"
+      }
+    },
+    {
+      "source": "content_item_pick_trolley",
+      "target": "content_tray_routed_by_condition",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L66",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "USE_INTERACTIONS",
+        "roomId": "room-colour-court"
+      }
+    },
+    {
+      "source": "content_item_slip_tooth",
+      "target": "content_slip_tooth_pried",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L43",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "USE_INTERACTIONS",
+        "roomId": "room-weft-counter",
+        "targetId": "item-counting-ratchet"
+      }
+    },
+    {
+      "source": "content_item_shed_plate",
+      "target": "content_shed_plate_returned",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L54",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-colour-court",
+        "targetId": "scenery-plate-frame"
+      }
+    },
+    {
+      "source": "content_item_counting_ratchet",
+      "target": "content_counting_ratchet_reseated",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L56",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "USE_INTERACTIONS",
+        "roomId": "room-weft-counter"
+      }
+    },
+    {
+      "source": "content_item_counting_ratchet",
+      "target": "content_slip_tooth_pried",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L56",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "USE_INTERACTIONS",
+        "roomId": "room-weft-counter"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_assistance_dial_calibrated",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L84",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "AUTHORED_USES",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_nia_observation_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L84",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "AUTHORED_USES",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_mateo_reading_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L84",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "AUTHORED_USES",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_priya_reasoning_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L84",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "AUTHORED_USES",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_kofi_operation_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L84",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "AUTHORED_USES",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_item_assistance_calibration_dial",
+      "target": "content_quiz_passed_quiz_assistance_orientation",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L84",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "AUTHORED_USES",
+        "roomId": "room-assistance-records"
+      }
+    },
+    {
+      "source": "content_room_threading_order",
+      "target": "content_dressing_re_ordered",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-threading-order",
+        "instrumentId": "scenery-shade-cards",
+        "targetId": "scenery-step-hangers"
+      }
+    },
+    {
+      "source": "content_item_else_plate",
+      "target": "content_else_plate_restored",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L55",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-colour-court",
+        "targetId": "scenery-plate-frame"
+      }
+    },
+    {
+      "source": "content_item_condition_plate",
+      "target": "content_until_clause_restored",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L44",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-endless-selvedge",
+        "targetId": "scenery-exit-frame"
+      }
+    },
+    {
+      "source": "content_item_rogue_thread",
+      "target": "content_rogue_thread_in_drawer",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L45",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-endless-selvedge",
+        "targetId": "item-counterfoil-drawer"
+      }
+    },
+    {
       "source": "content_world_wjec_gcse_computer_science_2025_spec",
       "target": "content_area_entry_interface",
       "relation": "contains",
@@ -19087,6 +19333,61 @@
       }
     },
     {
+      "source": "content_quiz_relay_prologue",
+      "target": "content_switch_to_bit",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L5",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "switch-to-bit"
+      }
+    },
+    {
+      "source": "content_quiz_relay_prologue",
+      "target": "content_quiz_passed_quiz_relay_prologue",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L5",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-relay-prologue",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_relay_prologue",
+      "target": "content_quiz_relay_prologue",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L5",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": 0,
+        "reason": "The rehearsal is free and no life is spent on it."
+      }
+    },
+    {
+      "source": "content_quiz_relay_prologue",
+      "target": "content_room_switch_gallery",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L5",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-switch-gallery",
+        "reason": "The rehearsal lever and the old rack are in the switch gallery."
+      }
+    },
+    {
       "source": "content_quiz_relay_types",
       "target": "content_q_relay_typ_1",
       "relation": "contains-question",
@@ -19132,6 +19433,61 @@
       "_origin": "derived",
       "metadata": {
         "questionId": "q-relay-typ-4"
+      }
+    },
+    {
+      "source": "content_quiz_relay_types",
+      "target": "content_data_types",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L6",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "data-types"
+      }
+    },
+    {
+      "source": "content_quiz_relay_types",
+      "target": "content_quiz_passed_quiz_relay_types",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L6",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-relay-types",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_relay_types",
+      "target": "content_quiz_relay_types",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L6",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "A sample went into the wrong bin at the type rack."
+      }
+    },
+    {
+      "source": "content_quiz_relay_types",
+      "target": "content_room_relay_hall",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L6",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-relay-hall",
+        "reason": "The type bins and the legend are in the relay hall."
       }
     },
     {
@@ -19183,6 +19539,61 @@
       }
     },
     {
+      "source": "content_quiz_relay_conversion",
+      "target": "content_number_conversion",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L7",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "number-conversion"
+      }
+    },
+    {
+      "source": "content_quiz_relay_conversion",
+      "target": "content_quiz_passed_quiz_relay_conversion",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L7",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-relay-conversion",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_relay_conversion",
+      "target": "content_quiz_relay_conversion",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L7",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "An unexplained bit turned up on the counting deck."
+      }
+    },
+    {
+      "source": "content_quiz_relay_conversion",
+      "target": "content_room_relay_hall",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L7",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-relay-hall",
+        "reason": "The counting deck is reached through the relay hall."
+      }
+    },
+    {
       "source": "content_quiz_relay_characters",
       "target": "content_q_relay_cha_1",
       "relation": "contains-question",
@@ -19228,6 +19639,61 @@
       "_origin": "derived",
       "metadata": {
         "questionId": "q-relay-cha-4"
+      }
+    },
+    {
+      "source": "content_quiz_relay_characters",
+      "target": "content_character_representation",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L8",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "character-representation"
+      }
+    },
+    {
+      "source": "content_quiz_relay_characters",
+      "target": "content_quiz_passed_quiz_relay_characters",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L8",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-relay-characters",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_relay_characters",
+      "target": "content_quiz_relay_characters",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L8",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "A tile went back into the wrong slot at the type rack."
+      }
+    },
+    {
+      "source": "content_quiz_relay_characters",
+      "target": "content_room_relay_hall",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L8",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-relay-hall",
+        "reason": "The mark racks are reached through the relay hall."
       }
     },
     {
@@ -19279,6 +19745,61 @@
       }
     },
     {
+      "source": "content_quiz_relay_graphics",
+      "target": "content_graphics_representation",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L9",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "graphics-representation"
+      }
+    },
+    {
+      "source": "content_quiz_relay_graphics",
+      "target": "content_quiz_passed_quiz_relay_graphics",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L9",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-relay-graphics",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_relay_graphics",
+      "target": "content_quiz_relay_graphics",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L9",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "The image storage was counted on the wrong materials."
+      }
+    },
+    {
+      "source": "content_quiz_relay_graphics",
+      "target": "content_room_relay_hall",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L9",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-relay-hall",
+        "reason": "The mosaic frame is reached through the relay hall."
+      }
+    },
+    {
       "source": "content_quiz_relay_sound",
       "target": "content_q_relay_sou_1",
       "relation": "contains-question",
@@ -19327,6 +19848,61 @@
       }
     },
     {
+      "source": "content_quiz_relay_sound",
+      "target": "content_sound_representation",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L10",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "sound-representation"
+      }
+    },
+    {
+      "source": "content_quiz_relay_sound",
+      "target": "content_quiz_passed_quiz_relay_sound",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L10",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-relay-sound",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_relay_sound",
+      "target": "content_quiz_relay_sound",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L10",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "A sample was taken without the wedge seated."
+      }
+    },
+    {
+      "source": "content_quiz_relay_sound",
+      "target": "content_room_relay_hall",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L10",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-relay-hall",
+        "reason": "The sound bench is reached through the relay hall."
+      }
+    },
+    {
       "source": "content_quiz_relay_capacity",
       "target": "content_q_relay_cap_1",
       "relation": "contains-question",
@@ -19372,6 +19948,61 @@
       "_origin": "derived",
       "metadata": {
         "questionId": "q-relay-cap-4"
+      }
+    },
+    {
+      "source": "content_quiz_relay_capacity",
+      "target": "content_data_storage_units",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L11",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "data-storage-units"
+      }
+    },
+    {
+      "source": "content_quiz_relay_capacity",
+      "target": "content_quiz_passed_quiz_relay_capacity",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L11",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-relay-capacity",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_relay_capacity",
+      "target": "content_quiz_relay_capacity",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L11",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "A shelf was counted in the wrong base."
+      }
+    },
+    {
+      "source": "content_quiz_relay_capacity",
+      "target": "content_room_relay_hall",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L11",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-relay-hall",
+        "reason": "The capacity ladder is reached through the relay hall."
       }
     },
     {
@@ -19435,6 +20066,61 @@
       }
     },
     {
+      "source": "content_quiz_relay_compression",
+      "target": "content_data_compression",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L12",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "data-compression"
+      }
+    },
+    {
+      "source": "content_quiz_relay_compression",
+      "target": "content_quiz_passed_quiz_relay_compression",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L12",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-relay-compression",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_relay_compression",
+      "target": "content_quiz_relay_compression",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L12",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "The compliance figure at the press did not balance."
+      }
+    },
+    {
+      "source": "content_quiz_relay_compression",
+      "target": "content_room_relay_hall",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L12",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-relay-hall",
+        "reason": "The archive loft is reached through the relay hall."
+      }
+    },
+    {
       "source": "content_quiz_pattern_bureau",
       "target": "content_q_pc_01",
       "relation": "contains-question",
@@ -19483,6 +20169,75 @@
       }
     },
     {
+      "source": "content_quiz_pattern_bureau",
+      "target": "content_algorithms_and_pseudocode",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L13",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "algorithms-and-pseudocode"
+      }
+    },
+    {
+      "source": "content_quiz_pattern_bureau",
+      "target": "content_quiz_passed_quiz_pattern_bureau",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L13",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-pattern-bureau",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_pattern_bureau",
+      "target": "content_demo_on_record",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L13",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "demo-on-record",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_pattern_bureau",
+      "target": "content_quiz_pattern_bureau",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L13",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "The Loomwright blots the failed demonstration and prices it one life."
+      }
+    },
+    {
+      "source": "content_quiz_pattern_bureau",
+      "target": "content_room_pattern_bureau",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L13",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-pattern-bureau",
+        "reason": "The Loomwright walks you back to the Bureau counter to try again."
+      }
+    },
+    {
       "source": "content_quiz_threading_order",
       "target": "content_q_pc_05",
       "relation": "contains-question",
@@ -19528,6 +20283,74 @@
       "_origin": "derived",
       "metadata": {
         "questionId": "q-pc-08"
+      }
+    },
+    {
+      "source": "content_quiz_threading_order",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L14",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_quiz_threading_order",
+      "target": "content_quiz_passed_quiz_threading_order",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L14",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-threading-order",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_threading_order",
+      "target": "content_item_pattern_card_sequence",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L14",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "grant-item",
+        "itemId": "item-pattern-card-sequence"
+      }
+    },
+    {
+      "source": "content_quiz_threading_order",
+      "target": "content_quiz_threading_order",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L14",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "The Warp Dresser counts the snarled order and shakes her head. The crossing costs one life."
+      }
+    },
+    {
+      "source": "content_quiz_threading_order",
+      "target": "content_room_pattern_bureau",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L14",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-pattern-bureau",
+        "reason": "The Warp Dresser walks you back to the Bureau to study the sequence beat again."
       }
     },
     {
@@ -19600,6 +20423,74 @@
       "_origin": "derived",
       "metadata": {
         "questionId": "q-pc-26"
+      }
+    },
+    {
+      "source": "content_quiz_colour_court",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_quiz_colour_court",
+      "target": "content_quiz_passed_quiz_colour_court",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-colour-court",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_colour_court",
+      "target": "content_item_pattern_card_selection",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "grant-item",
+        "itemId": "item-pattern-card-selection"
+      }
+    },
+    {
+      "source": "content_quiz_colour_court",
+      "target": "content_quiz_colour_court",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "The Shed Opener lifts a thread that never should have risen and marks one life against your demonstration."
+      }
+    },
+    {
+      "source": "content_quiz_colour_court",
+      "target": "content_room_pattern_bureau",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-pattern-bureau",
+        "reason": "The Shed Opener sends you back to the Bureau counter to read the selection plate once more."
       }
     },
     {
@@ -19699,6 +20590,74 @@
       }
     },
     {
+      "source": "content_quiz_weft_tally",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_quiz_weft_tally",
+      "target": "content_quiz_passed_quiz_weft_tally",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-weft-tally",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_weft_tally",
+      "target": "content_item_pattern_card_count_iteration",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "grant-item",
+        "itemId": "item-pattern-card-count-iteration"
+      }
+    },
+    {
+      "source": "content_quiz_weft_tally",
+      "target": "content_quiz_weft_tally",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "The Weft Tally counts aloud, books the miscount, and clips one life from your tally."
+      }
+    },
+    {
+      "source": "content_quiz_weft_tally",
+      "target": "content_room_pattern_bureau",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-pattern-bureau",
+        "reason": "The Weft Tally points you back to the Bureau to count again from the beginning."
+      }
+    },
+    {
       "source": "content_quiz_selvedge",
       "target": "content_q_pc_17",
       "relation": "contains-question",
@@ -19771,6 +20730,74 @@
       }
     },
     {
+      "source": "content_quiz_selvedge",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L17",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_quiz_selvedge",
+      "target": "content_quiz_passed_quiz_selvedge",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L17",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-selvedge",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_selvedge",
+      "target": "content_item_pattern_card_condition_iteration",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L17",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "grant-item",
+        "itemId": "item-pattern-card-condition-iteration"
+      }
+    },
+    {
+      "source": "content_quiz_selvedge",
+      "target": "content_quiz_selvedge",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L17",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "The Selvedge Warden declines to argue twice and turns one life over to the book."
+      }
+    },
+    {
+      "source": "content_quiz_selvedge",
+      "target": "content_room_pattern_bureau",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L17",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-pattern-bureau",
+        "reason": "The Selvedge Warden walks you back to the Bureau, patience budgeted and spent."
+      }
+    },
+    {
       "source": "content_quiz_finished_rail",
       "target": "content_q_pc_21",
       "relation": "contains-question",
@@ -19819,6 +20846,75 @@
       }
     },
     {
+      "source": "content_quiz_finished_rail",
+      "target": "content_algorithms_and_pseudocode",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L18",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "algorithms-and-pseudocode"
+      }
+    },
+    {
+      "source": "content_quiz_finished_rail",
+      "target": "content_quiz_passed_quiz_finished_rail",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L18",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-finished-rail",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_finished_rail",
+      "target": "content_master_demonstrated",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L18",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "master-demonstrated",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_finished_rail",
+      "target": "content_quiz_finished_rail",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L18",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": -1,
+        "reason": "The Loomwright blots the failed capstone demonstration and prices it one life. The rail wants a better reading."
+      }
+    },
+    {
+      "source": "content_quiz_finished_rail",
+      "target": "content_room_pattern_bureau",
+      "relation": "sets-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L18",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "move-player",
+        "roomId": "room-pattern-bureau",
+        "reason": "The Loomwright walks you back to the Bureau counter to rehearse the pattern cards before the rail again."
+      }
+    },
+    {
       "source": "content_quiz_assistance_orientation",
       "target": "content_q_ao_01",
       "relation": "contains-question",
@@ -19864,6 +20960,47 @@
       "_origin": "derived",
       "metadata": {
         "questionId": "q-ao-04"
+      }
+    },
+    {
+      "source": "content_quiz_assistance_orientation",
+      "target": "content_quiz_passed_quiz_assistance_orientation",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L19",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "quiz-passed:quiz-assistance-orientation",
+        "value": true
+      }
+    },
+    {
+      "source": "content_quiz_assistance_orientation",
+      "target": "content_tutorial_mechanics",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L19",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "complete-topic",
+        "topicId": "tutorial-mechanics"
+      }
+    },
+    {
+      "source": "content_quiz_assistance_orientation",
+      "target": "content_quiz_assistance_orientation",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/quizzes.ts",
+      "source_location": "L19",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": 0,
+        "reason": "No life is lost during an orientation attempt."
       }
     }
   ]

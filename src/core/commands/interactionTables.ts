@@ -25,89 +25,6 @@ export interface AuthoredUseInteraction {
 
 export const USE_INTERACTIONS: readonly FlagInteraction[] = [
   {
-    itemId: 'item-switch-gauge',
-    targetId: 'scenery-belt',
-    roomId: 'room-switch-floor',
-    flags: ['switch-cooled', 'switches-set'],
-    text: 'The gauge cools the belt and clicks every switch into place.',
-  },
-  {
-    itemId: 'item-hex-nibble-card',
-    targetId: 'scenery-carry-lamp',
-    roomId: 'room-hex-deck',
-    flags: ['carry-cleared'],
-    text: 'The card fits the lamp socket and clears its carry warning.',
-  },
-  {
-    itemId: 'item-hex-nibble-card',
-    targetId: 'scenery-nibble-groups',
-    roomId: 'room-hex-deck',
-    flags: ['hex-read'],
-    text: 'You read the card in nibbles and mark the groups on the deck.',
-  },
-  {
-    itemId: 'scenery-carry-token',
-    targetId: 'scenery-rightmost-column',
-    roomId: 'room-hex-deck',
-    flags: ['carries-added'],
-    text: 'You place the carry token in the rightmost column.',
-  },
-  {
-    itemId: 'scenery-shift-lever',
-    targetId: 'scenery-row',
-    roomId: 'room-hex-deck',
-    flags: ['row-shifted'],
-    text: 'You move the lever and shift the marked row.',
-  },
-  {
-    itemId: 'item-ascii-stamp',
-    targetId: 'scenery-tiles',
-    roomId: 'room-character-tiles',
-    flags: ['characters-matched'],
-    text: 'The stamp matches each character to its place in the case.',
-  },
-  {
-    itemId: 'item-pixel-lens',
-    targetId: 'scenery-mosaic',
-    roomId: 'room-picture-mosaic',
-    flags: ['picture-built'],
-    text: 'Through the lens, the numbered squares form a complete picture.',
-  },
-  {
-    itemId: 'item-pixel-lens',
-    targetId: 'item-hex-nibble-card',
-    roomId: 'room-picture-mosaic',
-    flags: ['pixels-weighed'],
-    text: 'You compare the pixel grid with the values on the nibble card.',
-  },
-  {
-    itemId: 'item-sample-fork',
-    targetId: 'scenery-bit-rate-desk',
-    roomId: 'room-sound-choir',
-    flags: ['sound-sampled'],
-    text: 'The fork sounds a clear sample and the desk records it.',
-  },
-  {
-    itemId: 'item-sample-fork',
-    targetId: 'scenery-unit-ladder',
-    roomId: 'room-storage-stacks',
-    flags: ['stacks-sorted'],
-    text: 'The fork marks each unit as you order the stacks on the ladder.',
-  },
-  {
-    itemId: 'item-compression-die',
-    roomId: 'room-compression-press',
-    flags: ['archive-packed'],
-    text: 'You set the die and pack the archive into its smaller column.',
-  },
-  {
-    itemId: 'item-compression-die',
-    targetId: 'item-ascii-stamp',
-    roomId: 'room-compression-press',
-    flags: ['compression-chosen'],
-    text: 'You compare the stamped characters and choose the compression setting.',
-  },
-  {
     itemId: 'item-addressing-plate',
     roomId: 'room-bobbin-window',
     flags: ['addressing-plate-re-lettered'],
@@ -175,13 +92,6 @@ export const AUTHORED_USES: readonly AuthoredUseInteraction[] = [
 ];
 
 export const PUT_INTERACTIONS: readonly FlagInteraction[] = [
-  {
-    itemId: 'item-decimal-sample',
-    targetId: 'scenery-real-bin',
-    roomId: 'room-binary-hall',
-    flags: ['types-sorted'],
-    text: 'You place the decimal sample in the real bin.',
-  },
   {
     itemId: 'scenery-shade-cards',
     targetId: 'scenery-step-hangers',

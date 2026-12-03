@@ -197,8 +197,29 @@ export async function loadEmitSeam(): Promise<EmitSeam> {
   };
 }
 
+export interface TableInteractionRow {
+  readonly itemId: string;
+  readonly targetId?: string;
+  readonly roomId: string;
+  readonly flags?: readonly string[];
+  readonly text?: string;
+  readonly requires?: readonly string[];
+  readonly setsFlag?: string;
+}
+
+export interface GraphSources {
+  readonly useInteractions?: readonly TableInteractionRow[];
+  readonly putInteractions?: readonly TableInteractionRow[];
+  readonly authoredUses?: readonly TableInteractionRow[];
+  readonly interactionTablesText?: string;
+}
+
 export async function loadGraphSeam(): Promise<
-  (build: BuiltCatalogues, index: LineIndex) => InteractionGraph
+  (
+    build: BuiltCatalogues,
+    index: LineIndex,
+    sources?: GraphSources,
+  ) => InteractionGraph
 > {
   const module = await seam(
     '../../tools/content/graph',
@@ -208,12 +229,13 @@ export async function loadGraphSeam(): Promise<
   return module['emitInteractionGraph'] as (
     build: BuiltCatalogues,
     index: LineIndex,
+    sources?: GraphSources,
   ) => InteractionGraph;
 }
 
 // runCli must be side-effect free on import: main() runs only as an entrypoint.
 export async function loadCliSeam(): Promise<
-  (argv: readonly string[], io: ContentIoLike) => CliRun
+  (argv: readonly string[], io: ContentIoLike, sources?: GraphSources) => CliRun
 > {
   const module = await seam(
     '../../tools/content/cli',
@@ -223,6 +245,7 @@ export async function loadCliSeam(): Promise<
   return module['runCli'] as (
     argv: readonly string[],
     io: ContentIoLike,
+    sources?: GraphSources,
   ) => CliRun;
 }
 
@@ -274,6 +297,7 @@ export interface IndexedGraph {
 // Build one graph through the three pinned seams, with injected in-memory cards.
 export async function buildGraphWithIndex(
   cards: CardSet,
+  sources?: GraphSources,
 ): Promise<IndexedGraph> {
   const generate = await loadGenerateSeam();
   const emit = await loadEmitSeam();
@@ -294,12 +318,82 @@ export async function buildGraphWithIndex(
       locations: emission.locations,
     })),
   );
-  return { graph: emitInteractionGraph(build, index), index, emissions, build };
+  return {
+    graph: emitInteractionGraph(build, index, sources),
+    index,
+    emissions,
+    build,
+  };
 }
 
-export async function graphFrom(cards: CardSet): Promise<InteractionGraph> {
-  const built = await buildGraphWithIndex(cards);
+export async function graphFrom(
+  cards: CardSet,
+  sources?: GraphSources,
+): Promise<InteractionGraph> {
+  const built = await buildGraphWithIndex(cards, sources);
   return built.graph;
+}
+
+// ---------------------------------------------------------------------------
+// Injected code-owned interaction tables (content-toolchain.md §4 flag-graph)
+// ---------------------------------------------------------------------------
+
+// itemId occurrences appear in the same order as the injected rows: the USE
+// row first, then the AUTHORED_USES row, then the PUT row.
+const TABLES_TEXT = [
+  'export const USE_INTERACTIONS: readonly FlagInteraction[] = [',
+  '  {',
+  "    itemId: 'item-sort-plate',",
+  '  },',
+  '];',
+  'export const AUTHORED_USES: readonly AuthoredUseInteraction[] = [',
+  '  {',
+  "    itemId: 'item-register-cache',",
+  '  },',
+  '];',
+  'export const PUT_INTERACTIONS: readonly FlagInteraction[] = [',
+  '  {',
+  "    itemId: 'scenery-shade-hangers',",
+  '  },',
+  '  {',
+  "    itemId: 'item-unknown-table-item',",
+  '  },',
+  '];',
+].join('\n');
+
+export function tableSources(): GraphSources {
+  return {
+    useInteractions: [
+      {
+        itemId: 'item-sort-plate',
+        targetId: 'item-plate-mount',
+        roomId: 'room-sort-bay',
+        flags: ['plate-seated'],
+        requires: ['bins-labelled'],
+      },
+    ],
+    authoredUses: [
+      {
+        itemId: 'item-register-cache',
+        roomId: 'room-binary-hall',
+        requires: ['container-unlocked:item-plate-mount'],
+        setsFlag: 'cache-calibrated',
+      },
+    ],
+    putInteractions: [
+      {
+        itemId: 'scenery-shade-hangers',
+        roomId: 'room-sort-bay',
+        flags: ['dressing-ordered'],
+      },
+      {
+        itemId: 'item-unknown-table-item',
+        roomId: 'room-unknown-table-room',
+        flags: ['ghost-flag'],
+      },
+    ],
+    interactionTablesText: TABLES_TEXT,
+  };
 }
 
 // ---------------------------------------------------------------------------

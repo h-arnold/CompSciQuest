@@ -23,13 +23,20 @@ import { parseCardSet } from './schema.ts';
 import { topicHeadings } from './gates/common.ts';
 import { buildCatalogues } from './generate.ts';
 import { buildLineIndex, emitCatalogueIndexed } from './emit.ts';
-import { emitInteractionGraph } from './graph.ts';
+import { emitInteractionGraph, type InteractionGraphSources } from './graph.ts';
 import { scaffoldArea } from './scaffold.ts';
 import { validateCommand } from './validate.ts';
 
 const ROOT = process.cwd();
 const CONTENT_ROOT = nodePath.join(ROOT, 'docs', 'content');
 const COVERAGE_PATH = nodePath.join(ROOT, 'docs', 'coverage', 'COVERAGE.md');
+const TABLES_SOURCE_PATH = nodePath.join(
+  ROOT,
+  'src',
+  'core',
+  'commands',
+  'interactionTables.ts',
+);
 const GRAPH_PATH = 'graphify-out/interactions/graph.json';
 const USAGE =
   'usage: content:validate | content:scaffold | content:generate | content:graph';
@@ -125,6 +132,7 @@ export function runCli(
   argv: readonly string[],
   io: ContentIo,
   options?: ValidationOptions,
+  sources?: InteractionGraphSources,
 ): CliRun {
   const [command, areaId, ...flags] = argv;
   const stdout: string[] = [];
@@ -189,7 +197,7 @@ export function runCli(
         locations: emission.locations,
       })),
     );
-    const graph = emitInteractionGraph(build, index);
+    const graph = emitInteractionGraph(build, index, sources);
     io.writeFile(GRAPH_PATH, JSON.stringify(graph, undefined, 2));
     if (command === 'generate') {
       for (const emission of emissions) {
@@ -207,7 +215,12 @@ export function runCli(
 }
 
 function main(): void {
-  const result = runCli(process.argv.slice(2), diskIo(), coverageOptions());
+  const interactionTablesText = existsSync(TABLES_SOURCE_PATH)
+    ? readFileSync(TABLES_SOURCE_PATH, 'utf8')
+    : undefined;
+  const result = runCli(process.argv.slice(2), diskIo(), coverageOptions(), {
+    interactionTablesText,
+  });
   for (const line of result.stdout) process.stdout.write(`${line}\n`);
   for (const line of result.stderr) process.stderr.write(`${line}\n`);
   process.exitCode = result.exitCode;

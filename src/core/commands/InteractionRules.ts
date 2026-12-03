@@ -42,78 +42,6 @@ const SCENERY: readonly SceneryDefinition[] = [
       'The register lies open, a mark beside your name. The AI reads the mark aloud in a flat voice. The verdict is attention not satisfied.',
   },
   {
-    id: 'scenery-belt',
-    roomId: 'room-switch-floor',
-    aliases: ['belt', 'switch belt'],
-    description: 'The belt clicks as its tiny switches settle into place.',
-  },
-  {
-    id: 'scenery-carry-lamp',
-    roomId: 'room-hex-deck',
-    aliases: ['carry lamp', 'lamp'],
-    description: 'A carry lamp hangs above a scratched overflow tray.',
-  },
-  {
-    id: 'scenery-carry-token',
-    roomId: 'room-hex-deck',
-    aliases: ['carry token', 'token'],
-    description: 'A bright carry token waits beside the addition columns.',
-  },
-  {
-    id: 'scenery-nibble-groups',
-    roomId: 'room-hex-deck',
-    aliases: ['nibble groups', 'nibbles', 'groups'],
-    description: 'The card groups its marks into nibbles of four.',
-  },
-  {
-    id: 'scenery-rightmost-column',
-    roomId: 'room-hex-deck',
-    aliases: ['rightmost column', 'column'],
-    description: 'The rightmost column is marked for the first carry.',
-  },
-  {
-    id: 'scenery-shift-lever',
-    roomId: 'room-hex-deck',
-    aliases: ['shift lever', 'lever'],
-    description: 'The shift lever has notches for moving the marked row.',
-  },
-  {
-    id: 'scenery-row',
-    roomId: 'room-hex-deck',
-    aliases: ['row', 'marked row'],
-    description: 'A row of bits waits beside the shift gutter.',
-  },
-  {
-    id: 'scenery-tiles',
-    roomId: 'room-character-tiles',
-    aliases: ['tiles', 'character tiles', 'character case'],
-    description: 'The character case holds ordered rows of marked tiles.',
-  },
-  {
-    id: 'scenery-mosaic',
-    roomId: 'room-picture-mosaic',
-    aliases: ['mosaic', 'picture mosaic'],
-    description: 'A square mosaic waits for its missing coloured squares.',
-  },
-  {
-    id: 'scenery-bit-rate-desk',
-    roomId: 'room-sound-choir',
-    aliases: ['bit rate desk', 'bit-rate desk', 'desk'],
-    description: 'The desk carries sampling dials and a blank bit-rate dial.',
-  },
-  {
-    id: 'scenery-unit-ladder',
-    roomId: 'room-storage-stacks',
-    aliases: ['unit ladder', 'ladder'],
-    description: 'The unit ladder climbs from bit to byte and beyond.',
-  },
-  {
-    id: 'scenery-real-bin',
-    roomId: 'room-binary-hall',
-    aliases: ['real bin', 'bin'],
-    description: 'The real bin is labelled for a number with a decimal point.',
-  },
-  {
     id: 'scenery-shade-cards',
     roomId: 'room-threading-order',
     aliases: ['shade cards', 'cards'],
@@ -436,15 +364,4 @@ export function putInteraction(
         ...flagEffects(interaction),
         { kind: 'message', text: interaction.text },
       ];
-}
-
-export function examineInteraction(targetId: string): readonly Effect[] {
-  if (targetId !== 'scenery-tiles') return [];
-  return [
-    { kind: 'set-flag', flag: 'tiles-verified', value: true },
-    {
-      kind: 'message',
-      text: 'You check the marked tiles and verify their order.',
-    },
-  ];
 }
