@@ -131,13 +131,6 @@ describe('interaction graph (INTERACTION_GRAPH_PLAN.md §Graph shape)', () => {
     expect(
       graph.links.some(
         (link) =>
-          byId.get(link.target)?.metadata['node_type'] === 'actor-state',
-      ),
-      'actor-state edges were not approved',
-    ).toBe(false);
-    expect(
-      graph.links.some(
-        (link) =>
           byId.get(link.target)?.metadata['node_type'] === 'scheduled-event',
       ),
       'scheduled-event edges were not approved',
@@ -501,6 +494,29 @@ describe('interaction graph (INTERACTION_GRAPH_PLAN.md §Graph shape)', () => {
       expect(typeof node.metadata['card_path']).toBe('string');
       expect(typeof node.metadata['area_id']).toBe('string');
     }
+  });
+
+  it('IG-20: actor-state effects and conditions produce state edges', async () => {
+    const graph = await graphFrom(graphCardSet());
+    const state = 'content_actorstate_ready';
+    expect(
+      graph.links.some(
+        (link) =>
+          link.relation === 'sets-actor-state' &&
+          link.source === nodeOf(graph, 'topic-give-token').id &&
+          link.target === state,
+      ),
+      'a set-actor-state effect must produce an edge to the state node',
+    ).toBe(true);
+    expect(
+      graph.links.some(
+        (link) =>
+          link.relation === 'requires-actor-state' &&
+          link.source === nodeOf(graph, 'topic-data-types').id &&
+          link.target === state,
+      ),
+      'an actor-state isActive condition must produce a requires-actor-state edge',
+    ).toBe(true);
   });
 
   it('IG-19: two builds are identical and never sorted by id', async () => {
