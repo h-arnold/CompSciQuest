@@ -124,11 +124,11 @@ Create a node for each canonical entry in the generated catalogues:
 - specification topic
 - flag
 
-Flags become nodes only when a canonical effect or condition names them. No flag is invented.
+Flags become nodes only when a canonical effect or condition names them, or when a code-owned interaction table row names them; such a node cites `src/core/commands/interactionTables.ts`. No flag is invented.
 
 ### Edge kinds
 
-Every edge is `EXTRACTED` from a canonical field. Effects are stored on the edge metadata rather than as free text.
+Every edge is `EXTRACTED` from a canonical field or from the same code-owned producers the `flag-graph` gate consumes (§4). Effects are stored on the edge metadata rather than as free text.
 
 - world contains area, from `areaIds`.
 - area contains room, from `roomIds`.
@@ -144,6 +144,10 @@ Every edge is `EXTRACTED` from a canonical field. Effects are stored on the edge
 - topic starts quiz, from `effects.start-quiz`.
 - topic requires flag, from flag conditions in `isActive`.
 - topic sets flag, from `effects.set-flag`.
+- item sets flag, from the code-owned interaction table rows (`USE_INTERACTIONS`, `AUTHORED_USES`, `PUT_INTERACTIONS` in `src/core/commands/interactionTables.ts`), anchored on the item, or on the room when the instrument is scenery.
+- item requires flag, from interaction table row `requires` and `AUTHORED_USES` `requires`.
+- item sets flag, from the engine unlock verb, for `door-unlocked:` and `container-unlocked:` flags a card or table names.
+- quiz onPass and onFail effects become `sets-flag`, `references-topic`, `life-loss` and `sets-room` edges from the quiz.
 - puzzle links to room, item and flag from its validated canonical fields.
 - hazard links to room and life loss from its validated canonical fields.
 - hint sequence links to its target topic, room or flag from its validated canonical fields.

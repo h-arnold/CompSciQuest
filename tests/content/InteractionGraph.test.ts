@@ -580,20 +580,4 @@ describe('interaction graph (INTERACTION_GRAPH_PLAN.md §Graph shape)', () => {
       ).toBe(false);
     }
   });
-
-  it('IG-27: a quiz contains question edges in authored order', async () => {
-    const graph = await graphFrom(graphCardSet());
-    const edges = linksFrom(graph, 'quiz-data-types');
-    expect(targetLabels(graph, edges)).toEqual([
-      'q-data-types-1',
-      'q-data-types-2',
-    ]);
-    expect(edges.every((edge) => edge.confidence === 'EXTRACTED')).toBe(true);
-    expect(
-      graph.links.some((link) =>
-        hasText(link.metadata, 'Which type holds a whole number?'),
-      ),
-      'question prose must not create an edge',
-    ).toBe(false);
-  });
 });

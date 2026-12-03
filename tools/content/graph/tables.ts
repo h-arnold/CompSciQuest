@@ -1,0 +1,199 @@
+// Code-owned flag producers shared with the flag-graph gate
+// (content-toolchain.md §4): the interaction tables and the engine unlock
+// verbs set flags no card names, so the graph imports the same tables the gate
+// consumes instead of mapping them a second time.
+
+import type {
+  AuthoredUseInteraction,
+  FlagInteraction,
+} from '../../../src/core/commands/interactionTables.ts';
+import {
+  AUTHORED_USES,
+  PUT_INTERACTIONS,
+  USE_INTERACTIONS,
+} from '../../../src/core/commands/interactionTables.ts';
+import { addLink } from './edges.ts';
+import {
+  areaIdOf,
+  nodeId,
+  type Context,
+  type Data,
+  type GraphNode,
+} from './types.ts';
+
+export interface InteractionGraphSources {
+  readonly useInteractions?: readonly FlagInteraction[];
+  readonly putInteractions?: readonly FlagInteraction[];
+  readonly authoredUses?: readonly AuthoredUseInteraction[];
+  readonly interactionTablesText?: string;
+}
+
+const ENGINE_PRODUCED_PREFIXES = ['door-unlocked:', 'container-unlocked:'];
+const TABLES_FILE = 'src/core/commands/interactionTables.ts';
+
+type TableName = 'USE_INTERACTIONS' | 'AUTHORED_USES' | 'PUT_INTERACTIONS';
+
+interface TableRow {
+  readonly table: TableName;
+  readonly itemId: string;
+  readonly roomId: string;
+  readonly targetId: string | undefined;
+  readonly sets: readonly string[];
+  readonly requires: readonly string[];
+}
+
+// A row is anchored on its item; a scenery instrument has no item node, so the
+// row anchors on the room where the interaction happens. A row with neither
+// anchor resolves nowhere and invents nothing.
+function anchorOf(context: Context, row: TableRow): string | undefined {
+  if (context.nodesById.has(row.itemId)) return row.itemId;
+  return context.nodesById.has(row.roomId) ? row.roomId : undefined;
+}
+
+function anchorMetadata(row: TableRow, anchor: string): Data {
+  const metadata: Record<string, unknown> = {
+    producer: 'interaction-table',
+    table: row.table,
+    roomId: row.roomId,
+    instrumentId: row.itemId,
+    targetId: row.targetId,
+  };
+  if (anchor === row.itemId) delete metadata['instrumentId'];
+  return metadata;
+}
+
+// Rows in file order so the optional table text can be zipped with itemId
+// occurrence order for exact line citations.
+function rowsOf(sources: InteractionGraphSources): readonly TableRow[] {
+  const rows: TableRow[] = [];
+  const useRows = sources.useInteractions ?? USE_INTERACTIONS;
+  for (const row of useRows) {
+    rows.push({
+      table: 'USE_INTERACTIONS',
+      itemId: row.itemId,
+      roomId: row.roomId,
+      targetId: row.targetId,
+      sets: row.flags,
+      requires: row.requires ?? [],
+    });
+  }
+  const authoredRows = sources.authoredUses ?? AUTHORED_USES;
+  for (const row of authoredRows) {
+    rows.push({
+      table: 'AUTHORED_USES',
+      itemId: row.itemId,
+      roomId: row.roomId,
+      targetId: undefined,
+      sets: row.setsFlag === undefined ? [] : [row.setsFlag],
+      requires: row.requires ?? [],
+    });
+  }
+  const putRows = sources.putInteractions ?? PUT_INTERACTIONS;
+  for (const row of putRows) {
+    rows.push({
+      table: 'PUT_INTERACTIONS',
+      itemId: row.itemId,
+      roomId: row.roomId,
+      targetId: row.targetId,
+      sets: row.flags,
+      requires: row.requires ?? [],
+    });
+  }
+  return rows;
+}
+
+// Line of each row's itemId declaration, in file order. Any count mismatch
+// leaves citations on the shared L1 fallback rather than guessing a line.
+function tableLines(
+  sources: InteractionGraphSources,
+  count: number,
+): readonly number[] {
+  const text = sources.interactionTablesText;
+  if (text === undefined) return [];
+  const found: number[] = [];
+  const lines = text.split('\n');
+  for (const [index, line] of lines.entries()) {
+    if (/^\s*itemId:\s*'/u.test(line)) found.push(index + 1);
+  }
+  return found.length === count ? found : [];
+}
+
+// Flags named only by a table row get nodes citing the table file. A flag a
+// card also names keeps the card citation, so the canonical record stays the
+// authority; a row whose item is not a node invents nothing.
+export function emitTableFlagNodes(
+  context: Context,
+  sources: InteractionGraphSources,
+): void {
+  const rows = rowsOf(sources);
+  const lines = tableLines(sources, rows.length);
+  for (const [index, row] of rows.entries()) {
+    const anchor = anchorOf(context, row);
+    if (anchor === undefined) continue;
+    for (const flag of [...row.sets, ...row.requires]) {
+      if (
+        flag.length === 0 ||
+        context.nodesById.has(flag) ||
+        context.flags.has(flag)
+      ) {
+        continue;
+      }
+      const path = context.build.cardPaths[anchor] ?? '';
+      const node: GraphNode = {
+        id: nodeId(flag),
+        label: flag,
+        source_file: TABLES_FILE,
+        source_location: `L${lines[index] ?? 1}`,
+        file_type: 'code',
+        _origin: 'derived',
+        metadata: {
+          node_type: 'flag',
+          card_path: path,
+          area_id: areaIdOf(path),
+          namedBy: row.table,
+        },
+      };
+      context.nodes.push(node);
+      context.nodesById.set(flag, node);
+    }
+  }
+}
+
+export function emitTableEdges(
+  context: Context,
+  sources: InteractionGraphSources,
+): void {
+  for (const row of rowsOf(sources)) {
+    const anchor = anchorOf(context, row);
+    if (anchor === undefined) continue;
+    for (const flag of row.sets) {
+      addLink(context, anchor, flag, 'sets-flag', anchorMetadata(row, anchor));
+    }
+    for (const flag of row.requires) {
+      addLink(
+        context,
+        anchor,
+        flag,
+        'requires-flag',
+        anchorMetadata(row, anchor),
+      );
+    }
+  }
+}
+
+// The unlock verbs set '<prefix>-unlocked:<itemId>' at runtime; a flag a card
+// or table names gets its producer edge from the container item node.
+export function emitEngineVerbEdges(context: Context): void {
+  for (const node of context.nodes) {
+    if (node.metadata['node_type'] !== 'flag') continue;
+    for (const prefix of ENGINE_PRODUCED_PREFIXES) {
+      if (!node.label.startsWith(prefix)) continue;
+      const itemId = node.label.slice(prefix.length);
+      addLink(context, itemId, node.label, 'sets-flag', {
+        producer: 'engine-unlock-verb',
+        flag: node.label,
+        itemId,
+      });
+    }
+  }
+}

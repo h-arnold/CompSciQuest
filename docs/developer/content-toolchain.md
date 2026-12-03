@@ -408,3 +408,15 @@ edge is a lead to confirm in the cards, never a verdict. Query with `graphify qu
 `graphify path` or `graphify explain`, passing
 `--graph graphify-out/interactions/graph.json`, or through the `interactions-local`
 MCP server (root `AGENTS.md`, "Three separate graphs").
+
+The graph also carries the code-owned flag producers the `flag-graph` gate
+consumes (§4): it imports the same interaction tables from
+`src/core/commands/interactionTables.ts` rather than mapping them a second
+time, and it emits producer edges for the engine unlock verbs
+(`door-unlocked:`, `container-unlocked:`). A table row anchors on its item, or
+on its room when the instrument is scenery, and a flag named only by a table
+row cites the table file as its `source_file`; a flag a card also names keeps
+the card citation. Quiz `onPass` and `onFail` effects become flag, topic and
+consequence edges from the quiz, so `quiz-passed:*` flags resolve in queries
+alongside card-produced flags. Flags produced only at runtime outside these
+seams remain out of scope.

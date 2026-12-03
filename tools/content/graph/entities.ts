@@ -2,7 +2,7 @@
 // bindings, embedded node topics, spec-topic coverage and quiz question order.
 // Declaration order is preserved and no prose reaches metadata.
 
-import { addLink } from './edges.ts';
+import { addLink, linksForEffect } from './edges.ts';
 import { asText, isRecord, list, type Context, type Data } from './types.ts';
 
 // Containment follows generated declaration order: world areaIds, then the
@@ -120,6 +120,12 @@ export function emitSpecAndQuizEdges(context: Context): void {
       }
     }
   }
+  emitQuizEdges(context);
+}
+
+// Questions stay in authored order; onPass and onFail effects become flag,
+// topic and consequence edges so quiz-produced flags resolve in the graph.
+function emitQuizEdges(context: Context): void {
   const quizzes = context.build.catalogues.quizzes;
   for (const entry of quizzes) {
     const id = asText(entry['id']);
@@ -128,6 +134,10 @@ export function emitSpecAndQuizEdges(context: Context): void {
       if (typeof questionId === 'string') {
         addLink(context, id, questionId, 'contains-question', { questionId });
       }
+    }
+    const effects = [...list(entry['onPass']), ...list(entry['onFail'])];
+    for (const effect of effects) {
+      if (isRecord(effect)) linksForEffect(context, id, effect);
     }
   }
 }
