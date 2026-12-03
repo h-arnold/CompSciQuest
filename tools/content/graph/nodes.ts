@@ -1,0 +1,182 @@
+// Node construction and flag discovery. Nodes are the canonical catalogue
+// entries that become src/content/authored/*.ts, plus flags named by canonical
+// effects and conditions; prose and counters never create nodes.
+
+import type { BuiltCatalogues } from '../generate.ts';
+import {
+  registerConditionFlags,
+  registerEffectFlags,
+  registerFlag,
+} from './edges.ts';
+import {
+  NODE_TYPE_OF,
+  areaIdOf,
+  asText,
+  isRecord,
+  list,
+  nodeId,
+  type Context,
+  type GraphNode,
+} from './types.ts';
+
+function makeNode(context: Context, id: string, nodeType: string): GraphNode {
+  const location = context.index[id];
+  const path = context.build.cardPaths[id] ?? '';
+  return {
+    id: nodeId(id),
+    label: id,
+    source_file: location?.source_file ?? path,
+    source_location: location?.source_location ?? 'L1',
+    file_type: 'code',
+    _origin: 'derived',
+    metadata: {
+      node_type: nodeType,
+      card_path: path,
+      area_id: areaIdOf(path),
+    },
+  };
+}
+
+function emitCatalogueNodes(
+  context: Context,
+  name: string,
+  nodeType: string,
+): void {
+  const entries =
+    context.build.catalogues[name as keyof BuiltCatalogues['catalogues']];
+  for (const entry of entries) {
+    const id = asText(entry['id']);
+    if (id.length === 0 || context.nodesById.has(id)) continue;
+    const node = makeNode(context, id, nodeType);
+    context.nodes.push(node);
+    context.nodesById.set(id, node);
+  }
+}
+
+// One node per canonical catalogue id, in catalogue then declaration order.
+export function emitNodes(context: Context): void {
+  const outputs = context.build.outputs;
+  for (const output of outputs) {
+    const nodeType = NODE_TYPE_OF[output.name];
+    if (nodeType === undefined) continue;
+    emitCatalogueNodes(context, output.name, nodeType);
+  }
+}
+
+export function collectFlagsFromItems(context: Context): void {
+  const items = context.build.catalogues.items;
+  for (const entry of items) {
+    const id = asText(entry['id']);
+    const uses = list(entry['targetedUses']);
+    for (const use of uses) {
+      if (!isRecord(use)) continue;
+      const requires = list(use['requires']);
+      for (const flag of requires) {
+        if (typeof flag === 'string') {
+          registerFlag(context, flag, 'targetedUses', id);
+        }
+      }
+      registerEffectFlags(context, use['effects'], 'targetedUses', id);
+    }
+  }
+}
+
+export function collectFlagsFromOwners(context: Context): void {
+  const rooms = context.build.catalogues.rooms;
+  for (const entry of rooms) {
+    const id = asText(entry['id']);
+    const exits = list(entry['exits']);
+    for (const exit of exits) {
+      if (isRecord(exit)) {
+        registerConditionFlags(
+          context,
+          exit['preconditions'],
+          'preconditions',
+          id,
+        );
+      }
+    }
+  }
+}
+
+export function collectFlagsFromConversations(context: Context): void {
+  const topics = context.build.catalogues.conversationTopics;
+  for (const entry of topics) {
+    const id = asText(entry['id']);
+    registerConditionFlags(context, entry['isActive'], 'isActive', id);
+    registerEffectFlags(context, entry['effects'], 'effects', id);
+  }
+  const nodes = context.build.catalogues.nodes;
+  for (const entry of nodes) {
+    registerEffectFlags(
+      context,
+      entry['onEnterEffects'],
+      'onEnterEffects',
+      asText(entry['id']),
+    );
+  }
+  const states = context.build.catalogues.actorStates;
+  for (const entry of states) {
+    const id = asText(entry['id']);
+    registerEffectFlags(context, entry['onEnter'], 'onEnter', id);
+    registerEffectFlags(context, entry['onExit'], 'onExit', id);
+  }
+}
+
+export function collectRuleFlags(context: Context): void {
+  const quizzes = context.build.catalogues.quizzes;
+  for (const entry of quizzes) {
+    const id = asText(entry['id']);
+    registerEffectFlags(context, entry['onPass'], 'onPass', id);
+    registerEffectFlags(context, entry['onFail'], 'onFail', id);
+  }
+  const puzzles = context.build.catalogues.puzzles;
+  for (const entry of puzzles) {
+    const id = asText(entry['id']);
+    registerConditionFlags(context, entry['requirements'], 'requirements', id);
+    registerEffectFlags(context, entry['onSolve'], 'onSolve', id);
+  }
+  const hazards = context.build.catalogues.hazards;
+  for (const entry of hazards) {
+    const id = asText(entry['id']);
+    registerConditionFlags(context, entry['when'], 'when', id);
+    registerEffectFlags(context, entry['effects'], 'effects', id);
+  }
+  const hints = context.build.catalogues.hints;
+  for (const entry of hints) {
+    const id = asText(entry['id']);
+    const levels = list(entry['levels']);
+    for (const level of levels) {
+      if (isRecord(level)) {
+        registerConditionFlags(context, level['unlock'], 'unlock', id);
+      }
+    }
+  }
+}
+
+// Flags are nodes only when a canonical field names them. Prose is never
+// traversed, so counter keys and invented flags cannot enter the graph.
+export function emitFlagNodes(context: Context): void {
+  for (const [flag, info] of context.flags) {
+    if (context.nodesById.has(flag)) continue;
+    const namedBy = info.field;
+    const origin = context.index[info.entryId];
+    const path = context.build.cardPaths[info.entryId] ?? '';
+    const node: GraphNode = {
+      id: nodeId(flag),
+      label: flag,
+      source_file: origin?.source_file ?? path,
+      source_location: origin?.source_location ?? 'L1',
+      file_type: 'code',
+      _origin: 'derived',
+      metadata: {
+        node_type: 'flag',
+        card_path: path,
+        area_id: areaIdOf(path),
+        namedBy,
+      },
+    };
+    context.nodes.push(node);
+    context.nodesById.set(flag, node);
+  }
+}

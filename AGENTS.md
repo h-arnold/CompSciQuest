@@ -186,19 +186,21 @@ requirement.
 
 - Start with `graphify reflect --if-stale` and read
   `graphify-out/reflections/LESSONS.md` when present.
-- Before the first grep or source read for a codebase question, expand it into
-  tokens taken literally from node labels in `graphify-out/graph.json` (there is
-  no guaranteed root `.vocab.txt`), print the expansion, run
-  `graphify query "<tokens>"` and cite `source_location`. Use `path`, `explain`,
-  `section`, `affected` and `god-nodes` for focus.
-- Every worker report includes a short "Graph trace" naming the tokens and cited
-  nodes. `code-implementer` and `code-reviewer` also include a full duplication
-  audit: canonical labels defined twice, hubs bypassed instead of reused,
-  unexpected new hubs and cross-layer edges. Graph edges are leads to confirm in
-  source, never verdicts; INFERRED edges are weaker than EXTRACTED ones.
+- Before the first grep or source read, expand the question into tokens taken
+  literally from node labels of the relevant graph (there is no guaranteed root
+  `.vocab.txt`), print the expansion, run `graphify query "<tokens>"` against
+  that graph and cite `source_location`. Use `path`, `explain`, `section`,
+  `affected` and `god-nodes` for focus.
+- Every report using a graph includes a short "Graph trace" naming the tokens,
+  the graph and the cited nodes. Claims about code cite `source_location`; claims
+  about authored content cite the node's `source_file` and `source_location`.
+  Graph edges are leads to confirm in source or cards, never verdicts; INFERRED
+  edges are weaker than EXTRACTED ones. `code-implementer` and `code-reviewer`
+  also include a full duplication audit: canonical labels defined twice, hubs
+  bypassed instead of reused, unexpected new hubs and cross-layer edges.
 - Use `graphify save-result --outcome useful|dead_end|corrected` to feed lessons
-  back, except from the read-only reviewer. Keep the codebase and coverage graphs
-  separate as described below.
+  back, except from the read-only reviewer. Keep the three graphs separate as
+  described below.
 
 ## Documentation management
 
@@ -221,8 +223,9 @@ requirement.
 - **Content W6 exception.** `content-editor` may run the mechanical W6
   integration (`npm run content:validate`, `npm run content:generate`,
   `npm run content:verify`) for accepted content. This is a deliberate boundary
-  exception because generation writes generated `src/content/authored/*.ts`;
-  `content-editor` must not author toolchain code or hand-edit generated files.
+  exception because generation writes generated `src/content/authored/*.ts` and
+  `graphify-out/interactions/graph.json`; `content-editor` must not author
+  toolchain code or hand-edit generated files.
   Toolchain/generator/verification failures it cannot fix as content go to
   `code-lead`.
 - AGENTS files route; documentation files own policy; recorded design
@@ -290,7 +293,8 @@ requirement.
 
 ## graphify
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+This project keeps three knowledge graphs: one for code structure, one for
+specification coverage and one for authored interactions.
 
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
 
@@ -303,11 +307,12 @@ Rules:
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
 
-### Two separate graphs
+### Three separate graphs
 
 - **Codebase graph** — `graphify-out/graph.json` at the repo root, exposed as MCP server `graphify-local`. AST-only; refresh with `graphify update .` (or git hooks). Use it for how the game code is structured and connected.
 - **Coverage graph** — `docs/graphify-out/graph.json`, exposed as MCP server `coverage-local`. Built from the `docs/` folder so it includes `docs/exam-specs/*.pdf` and `docs/coverage/COVERAGE.md`. Use it for specification topics and how they map to rooms/game content. It needs a semantic backend (the OpenCode session's model via the graphify skill, or Ollama); its `graph.json` does not exist until the first build, so `coverage-local` will appear unavailable until then.
+- **Interaction graph** — `graphify-out/interactions/graph.json`, exposed as MCP server `interactions-local`. A generated, derived map of authored entity chains, conversation flow and gameplay reachability, built from validated cards by the content toolchain. It is not an authority for course facts and its generated JSON is never hand edited; [content-toolchain.md §8](docs/developer/content-toolchain.md#8-interaction-graph) owns the regeneration commands.
 - `docs/content/spec-topics.yaml` is the authoritative record of coverage facts, mirrored in readable form by `docs/coverage/COVERAGE.md`. The coverage graph is evidence, not proof: check confidence-tagged edges and PDF citations before treating a topic as covered. An absent path is not proof of a gap.
 - Root `.graphifyignore` keeps `docs/exam-specs/` and coverage graph outputs out of the codebase scan. Keep it — otherwise a full scan at the repo root would pull the specification into the code graph.
-- Choose the graph by MCP tool namespace: `graphify-local` for code, `coverage-local` for source material/coverage. CLI equivalents: from the repo root, `graphify query "..."` reads the code graph; from `docs/` it reads the coverage graph, or pass `--graph <path>` explicitly.
+- Choose the graph by MCP tool namespace: `graphify-local` for code structure, call paths and toolchain, `coverage-local` for specification topics and the coverage map, `interactions-local` for authored entity chains, conversation flow and gameplay reachability. CLI equivalents: from the repo root, `graphify query "..."` reads the code graph; from `docs/` it reads the coverage graph; pass `--graph <path>` explicitly to target a graph directly, for example `graphify query "item clock key" --graph graphify-out/interactions/graph.json`.
 - To build the coverage graph, change the working directory to `docs/` first — the graphify skill always writes `graphify-out/` relative to the current directory — then use the skill on that folder. Never run the coverage build from the repo root: it would overwrite `graphify-out/graph.json`, the codebase graph. For strictly offline extraction use `cd docs` then `graphify extract . --backend ollama --max-concurrency 1` (requires the `ollama` extra; CLI flags override `GRAPHIFY_BACKEND=none`). Rebuild the coverage graph only when the spec or coverage map changes.

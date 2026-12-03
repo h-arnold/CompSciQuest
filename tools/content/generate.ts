@@ -1,7 +1,9 @@
 // Content generation (content-toolchain.md §5). Validation runs first; on
 // success each kind is emitted once, in directory-then-file declaration order.
 
+import type { ContentBundle } from '../../src/content/ContentBundle.ts';
 import type {
+  Finding,
   GeneratedFile,
   GenerationResult,
   ParsedCard,
@@ -16,17 +18,44 @@ import {
   stringList,
 } from './gates/common.ts';
 import { bundleOf } from './adapt.ts';
-import { cleanEntry, emitCatalogue, type CatalogueEmit } from './emit.ts';
+import { cleanEntry, emitCatalogue } from './emit.ts';
 import { validateCards } from './validate.ts';
 
 type Data = Record<string, unknown>;
 
-const OUTPUTS: readonly {
+export type CatalogueName =
+  | 'worlds'
+  | 'areas'
+  | 'rooms'
+  | 'items'
+  | 'actors'
+  | 'actorStates'
+  | 'conversationTopics'
+  | 'nodes'
+  | 'quizzes'
+  | 'questions'
+  | 'puzzles'
+  | 'hazards'
+  | 'hints'
+  | 'specTopics';
+
+export interface CatalogueOutput {
   readonly path: string;
-  readonly name: string;
+  readonly name: CatalogueName;
   readonly typeName: string;
   readonly importPath: string;
-}[] = [
+}
+
+export interface BuiltCatalogues {
+  readonly ok: boolean;
+  readonly findings: readonly Finding[];
+  readonly bundle: ContentBundle;
+  readonly outputs: readonly CatalogueOutput[];
+  readonly catalogues: Readonly<Record<CatalogueName, readonly Data[]>>;
+  readonly cardPaths: Readonly<Record<string, string>>;
+}
+
+const OUTPUTS: readonly CatalogueOutput[] = [
   {
     path: 'src/content/authored/rooms.ts',
     name: 'rooms',
@@ -136,6 +165,31 @@ function directoryOf(path: string): string {
   return separator === -1 ? '' : path.slice(0, separator);
 }
 
+// Every canonical id in a card maps back to its authored card path. Walking the
+// parsed card (not generated output) keeps this derived index free of any second
+// shorthand mapping and covers embedded actors, topics, questions and spec ids.
+function collectIds(value: unknown, into: string[]): void {
+  if (Array.isArray(value)) {
+    for (const item of value) collectIds(item, into);
+    return;
+  }
+  if (typeof value !== 'object' || value === null) return;
+  const record = value as Data;
+  const id = record['id'];
+  if (typeof id === 'string') into.push(id);
+  for (const child of Object.values(record)) collectIds(child, into);
+}
+
+function cardPathsOf(cards: readonly ParsedCard[]): Record<string, string> {
+  const paths: Record<string, string> = {};
+  for (const card of cards) {
+    const ids: string[] = [];
+    collectIds(card.data, ids);
+    for (const id of ids) paths[id] = card.path;
+  }
+  return paths;
+}
+
 function push(outputs: Map<string, Data[]>, name: string, data: Data): void {
   outputs.get(name)?.push(data);
 }
@@ -192,10 +246,13 @@ function collectCard(
   }
 }
 
-export function generateContent(
+// One validated, normalised build feeds both the generated TypeScript and the
+// interaction graph. Findings are reported but never suppress the entries, so
+// graph inspection works on the same entries a clean generation would emit.
+export function buildCatalogues(
   cards: ParsedCardSet,
   options?: ValidationOptions,
-): GenerationResult {
+): BuiltCatalogues {
   // Generation always leaves retired keyword findings to validate mode. C7
   // stays on unless a caller passes an explicit options object.
   const settings: ValidationOptions = {
@@ -205,7 +262,6 @@ export function generateContent(
   };
   const normalised = normalisedCards(cards);
   const findings = validateCards(normalised, settings);
-  if (findings.length > 0) return { ok: false, findings, files: [] };
 
   const outputs = new Map<string, Data[]>(
     OUTPUTS.map((output) => [output.name, []] as const),
@@ -235,14 +291,33 @@ export function generateContent(
   const topics = new Map(ordered.flatMap((card) => collectTopics(card)));
   for (const card of ordered) collectCard(outputs, card, topics);
 
-  const files: GeneratedFile[] = OUTPUTS.map((output) => {
-    const spec: CatalogueEmit = {
+  const catalogues = Object.fromEntries(
+    OUTPUTS.map((output) => [output.name, outputs.get(output.name) ?? []]),
+  ) as unknown as Record<CatalogueName, readonly Data[]>;
+  return {
+    ok: findings.length === 0,
+    findings,
+    bundle: canonical,
+    outputs: OUTPUTS,
+    catalogues,
+    cardPaths: cardPathsOf(ordered),
+  };
+}
+
+export function generateContent(
+  cards: ParsedCardSet,
+  options?: ValidationOptions,
+): GenerationResult {
+  const build = buildCatalogues(cards, options);
+  if (!build.ok) return { ok: false, findings: build.findings, files: [] };
+  const files: GeneratedFile[] = build.outputs.map((output) => ({
+    path: output.path,
+    text: emitCatalogue({
       name: output.name,
       typeName: output.typeName,
       importPath: output.importPath,
-      entries: outputs.get(output.name) ?? [],
-    };
-    return { path: output.path, text: emitCatalogue(spec) };
-  });
+      entries: build.catalogues[output.name],
+    }),
+  }));
   return { ok: true, findings: [], files };
 }
