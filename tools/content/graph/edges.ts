@@ -149,6 +149,15 @@ export function linksForEffect(
       });
       break;
     }
+    case 'set-actor-state': {
+      const stateId = asText(effect['stateId']);
+      addLink(context, sourceId, stateId, 'sets-actor-state', {
+        effectKind: kind,
+        actorId: asText(effect['actorId']),
+        stateId,
+      });
+      break;
+    }
     case 'grant-item': {
       addItemEffectLink(context, sourceId, effect, kind);
       break;
@@ -241,6 +250,15 @@ export function linksForCondition(
       addLink(context, sourceId, flag, 'requires-flag', {
         conditionKind: kind,
         flag,
+      });
+      break;
+    }
+    case 'actor-state': {
+      const stateId = asText(condition['stateId']);
+      addLink(context, sourceId, stateId, 'requires-actor-state', {
+        conditionKind: kind,
+        actorId: asText(condition['actorId']),
+        stateId,
       });
       break;
     }

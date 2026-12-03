@@ -420,3 +420,25 @@ the card citation. Quiz `onPass` and `onFail` effects become flag, topic and
 consequence edges from the quiz, so `quiz-passed:*` flags resolve in queries
 alongside card-produced flags. Flags produced only at runtime outside these
 seams remain out of scope.
+
+### Reading the graph per agent
+
+An edge is a lead to confirm in the cards, never a verdict. Typical reads per
+role:
+
+| Agent          | Question                                 | Query                                                             |
+| -------------- | ---------------------------------------- | ----------------------------------------------------------------- |
+| content-editor | what a slice touches; load-bearing flags | `god-nodes`, `affected "<id>" --relation requires-flag`           |
+| area-writer    | existing bindings for an entity          | `explain "<entity>"`                                              |
+| npc-writer     | actor states and topic wiring            | `query "actorstate <actor id>"`                                   |
+| puzzle-writer  | flag setter and PDG chain                | `path "<item>" "<flag>"`, `depends-on` edges                      |
+| hazard-writer  | trigger placement and reachability       | `requires-room` edges                                             |
+| hint-writer    | aid targets                              | `targets` edges                                                   |
+| quiz-writer    | teaching coverage                        | `starts-quiz`, `contains-question`, `references-spec-topic` edges |
+| play-tester    | expected path for the focus              | `path "room-arrival" "<goal room>"`                               |
+
+Item `targetedUses` set-flag effects resolve as explicit `sets-flag` edges, so
+one `sets-flag` hop answers "what sets this flag"; `requires-flag` edges name
+what gates on it. A state that no edge enters and no condition requires is a
+dead card, and a required flag with no setter is a soft-lock candidate — both
+are graph checks every writer runs before finishing a card set.

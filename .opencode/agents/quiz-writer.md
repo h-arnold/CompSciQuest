@@ -83,6 +83,10 @@ Follow
    explain the corrected version and record the correction under `authoring:`.
 4. **Check fairness.** Difficulty comes from a misconception or small scenario,
    not trivia or obscure wording; feedback improves the next attempt.
+5. **Check the graph.** The pinned topic's `start-quiz` edge must exist and
+   every `questionIds` entry must resolve (`contains-question`); a quiz whose
+   spec topic carries no `references-spec-topic` edge is teaching nothing the
+   brief can evidence.
 
 ## Pass 2 — implement the quiz
 

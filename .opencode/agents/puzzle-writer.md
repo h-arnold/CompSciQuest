@@ -80,6 +80,10 @@ Follow
    prose to plot points from the puzzle's ancestor set (N7).
 4. **Test fairness.** Reasonable wrong actions must give useful feedback and
    each intermediate step a reward; no red herring that wastes revision time.
+5. **Check the graph.** Every flag in `requirements` must resolve to a node
+   with a setter: `path "<item>" "<flag>"` proves the chain in one query, and
+   the puzzle's `depends-on` edges must reach the area's root puzzle or a
+   soft-lock candidate is found.
 
 ## Pass 2 — implement the puzzle
 

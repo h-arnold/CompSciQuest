@@ -74,6 +74,10 @@ Follow
    inferable from the warning; no sham choice (H1a).
 4. **Bound the harm.** One life, a return to the level start, no puzzle-phase
    reset; bound a repeatable hazard with `once` or `cooldownTurns` (H1b).
+5. **Check the graph.** `requires-room` edges show where the trigger can
+   fire; a trigger room with no path from the area's start room is
+   unreachable content, and a hazard flag with no setter is a soft-lock
+   candidate — both are findings, not assumptions.
 
 ## Pass 2 — implement the hazard
 

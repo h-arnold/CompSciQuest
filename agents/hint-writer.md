@@ -51,6 +51,10 @@ Follow
    level solves the puzzle (H2).
 4. **Test the trigger.** Automatic help arrives only after genuine stuck
    evidence, never on attempt one (H3).
+5. **Check the graph.** Every hint sequence's `targets` must resolve to nodes
+   the graph already carries, and a puzzle or quiz with no `targets` edge from
+   a hint sequence is an unwired aid — flag it in the return rather than
+   leaving it silent.
 
 ## Pass 2 — implement the ladder
 
