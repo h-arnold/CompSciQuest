@@ -159,6 +159,7 @@ export function specialKeywordCards(): ParsedCardSet {
               flag: 'quiz-passed:quiz-data-types',
               value: true,
             },
+            { kind: 'set-flag', flag: 'bins-labelled', value: true },
           ],
           onFail: [
             {

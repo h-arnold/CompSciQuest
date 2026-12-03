@@ -1,4 +1,4 @@
-// Content gates. The eight gate IDs are the public contract; findings are
+// Content gates. The nine gate IDs are the public contract; findings are
 // emitted as path/entry/message/gate.
 
 import type {
@@ -23,6 +23,7 @@ import { checkHint } from './gates/hint.ts';
 import { checkHazard } from './gates/hazard.ts';
 import { checkNpc } from './gates/npc.ts';
 import { checkScore } from './gates/score.ts';
+import { checkFlagGraph } from './gates/flagGraph.ts';
 
 export const GATE_IDS = [
   'content-ids',
@@ -33,6 +34,7 @@ export const GATE_IDS = [
   'hazard-content',
   'npc-content',
   'score-content',
+  'flag-graph',
 ] as const;
 
 function uncheckedFindings(
@@ -65,6 +67,7 @@ export function validateCards(
     ...checkHazard(normalised),
     ...checkNpc(normalised, options),
     ...checkScore(normalised),
+    ...checkFlagGraph(normalised),
     ...targetedUseFindings(normalised),
     ...sharedFindings(normalised, options),
     ...uncheckedFindings(normalised, options),

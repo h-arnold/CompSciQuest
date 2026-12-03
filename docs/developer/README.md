@@ -25,10 +25,10 @@ and writing rules.
 
 ## Content pipeline
 
-| Doc                                                | Owns                                                                                                                                   |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [content-toolchain.md](content-toolchain.md)       | YAML authoring format, review labels, D/V1 rules, scaffolds, Zod shapes, validator, generator and committed generated TypeScript.      |
-| [writer-agent-pattern.md](writer-agent-pattern.md) | The three layers of content writing — writer agent file, contract document, cross-cutting rules — and the templates for the first two. |
+| Doc                                                | Owns                                                                                                                                                             |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [content-toolchain.md](content-toolchain.md)       | YAML authoring format, review labels, D/V1 rules, scaffolds, Zod shapes, validator, generator, committed generated TypeScript and the derived interaction graph. |
+| [writer-agent-pattern.md](writer-agent-pattern.md) | The three layers of content writing — writer agent file, contract document, cross-cutting rules — and the templates for the first two.                           |
 
 The W1–W7 workflow and its gates live in `.opencode/agents/content-editor.md`.
 Content rules live in the bible, `narrative-principles.md`, the subsystem
@@ -42,7 +42,7 @@ contract docs and the toolchain.
 | [combat.md](combat.md)   | Quiz authoring (P3–P5) and adversarial combat: questions, grading, pass/fail effects, retries, seeded question order. |
 | [hazards.md](hazards.md) | Hazard authoring (H1) and declarative, scheduled life-loss rules.                                                     |
 | [hints.md](hints.md)     | Hint authoring (H2, H3): escalating ladders, cooldowns and score penalties.                                           |
-| [npcs.md](npcs.md)       | NPC authoring (A1–A6, T1–T6, D6), actors, states, topics, `ConvNode`, knowledge gating and `TopicResolver`.           |
+| [npcs.md](npcs.md)       | NPC authoring (A1–A6, T1–T6), actors, states, topics, `ConvNode`, knowledge gating and `TopicResolver`.               |
 | [puzzles.md](puzzles.md) | Puzzle authoring (N7) and action-flag completion, rewards and Puzzle Dependency Graph validation.                     |
 
 ## Documentation outside this folder

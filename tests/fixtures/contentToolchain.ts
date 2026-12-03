@@ -209,7 +209,7 @@ export async function loadValidation(): Promise<ValidationModule> {
   const module = await loadTool(
     '../../tools/content/validate',
     ['GATE_IDS', 'validateCards', 'validateCommand'],
-    'content-toolchain.md §4 (eight shared gates)',
+    'content-toolchain.md §4 (nine shared gates)',
   );
   return {
     GATE_IDS: module['GATE_IDS'] as readonly string[],
@@ -348,6 +348,9 @@ quizzes:
     onPass:
       - { kind: complete-topic, topicId: data-types }
       - { kind: set-flag, flag: quiz-passed:quiz-data-types, value: true }
+      - { kind: set-flag, flag: data-types-known, value: true }
+      - { kind: set-flag, flag: bins-labelled, value: true }
+      - { kind: set-flag, flag: cooling-fitted, value: true }
     onFail:
       - { kind: change-lives, delta: -1, reason: A wrong answer costs a life. }
 
@@ -517,6 +520,7 @@ export const GATE_NAMES = [
   'hazard-content',
   'npc-content',
   'score-content',
+  'flag-graph',
 ] as const;
 
 // Generated output paths from content-toolchain.md §5 mapping table.

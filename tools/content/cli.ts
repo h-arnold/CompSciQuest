@@ -1,6 +1,7 @@
-// CLI entry points for the three content scripts (content-toolchain.md §3–§5).
-// Node runs this TypeScript file directly; no runtime or build-time YAML
-// parsing happens in the shipped site.
+// CLI entry points for the content scripts (content-toolchain.md §3–§5 and
+// INTERACTION_GRAPH_PLAN.md §Artefacts). runCli is side-effect free so the
+// seams can be imported by tests; main is the only entrypoint that writes real
+// files or sets process.exitCode.
 
 import {
   existsSync,
@@ -11,22 +12,33 @@ import {
 } from 'node:fs';
 import nodePath from 'node:path';
 import process from 'node:process';
+import { pathToFileURL } from 'node:url';
 import type {
   CardFile,
-  CardSet,
   ContentIo,
   Finding,
   ValidationOptions,
 } from './contracts.ts';
 import { parseCardSet } from './schema.ts';
 import { topicHeadings } from './gates/common.ts';
-import { generateContent } from './generate.ts';
+import { buildCatalogues } from './generate.ts';
+import { buildLineIndex, emitCatalogueIndexed } from './emit.ts';
+import { emitInteractionGraph } from './graph.ts';
 import { scaffoldArea } from './scaffold.ts';
 import { validateCommand } from './validate.ts';
 
 const ROOT = process.cwd();
 const CONTENT_ROOT = nodePath.join(ROOT, 'docs', 'content');
 const COVERAGE_PATH = nodePath.join(ROOT, 'docs', 'coverage', 'COVERAGE.md');
+const GRAPH_PATH = 'graphify-out/interactions/graph.json';
+const USAGE =
+  'usage: content:validate | content:scaffold | content:generate | content:graph';
+
+export interface CliRun {
+  readonly stdout: readonly string[];
+  readonly stderr: readonly string[];
+  readonly exitCode: number;
+}
 
 function yamlFiles(directory: string, prefix: string): readonly string[] {
   if (!existsSync(directory)) return [];
@@ -46,7 +58,12 @@ function diskIo(): ContentIo {
       return existsSync(full) ? readFileSync(full, 'utf8') : undefined;
     },
     writeFile(path: string, text: string): void {
-      const full = nodePath.join(CONTENT_ROOT, path);
+      // Both generated catalogues and the graph are repository-root relative;
+      // only authored card reads and scaffold writes use the content root.
+      const isRootRelative =
+        path.startsWith('graphify-out/') || path.startsWith('src/');
+      const base = isRootRelative ? ROOT : CONTENT_ROOT;
+      const full = nodePath.join(base, path);
       mkdirSync(nodePath.dirname(full), { recursive: true });
       writeFileSync(full, text, 'utf8');
     },
@@ -59,15 +76,6 @@ function diskIo(): ContentIo {
       return existsSync(nodePath.join(CONTENT_ROOT, path));
     },
   };
-}
-
-function readCards(): CardSet {
-  const io = diskIo();
-  const files: CardFile[] = io.listFiles('').flatMap((path) => {
-    const text = io.readFile(path);
-    return text === undefined ? [] : { path, text };
-  });
-  return { files };
 }
 
 // Spec-topic IDs come from the coverage headings at authoring time only.
@@ -85,12 +93,21 @@ function coverageOptions(): ValidationOptions {
     : { topicOverlap: true, coverageHeadings: headings };
 }
 
-function printFindings(findings: readonly Finding[]): void {
-  for (const finding of findings) {
-    process.stdout.write(
-      `${finding.path}:${finding.entry} — ${finding.message} — ${finding.gate}\n`,
-    );
+function cardFilesOf(io: ContentIo): readonly CardFile[] {
+  const files: CardFile[] = [];
+  const paths = io.listFiles('');
+  for (const path of paths) {
+    const text = io.readFile(path);
+    if (text !== undefined) files.push({ path, text });
   }
+  return files;
+}
+
+function findingLines(findings: readonly Finding[]): readonly string[] {
+  return findings.map(
+    (finding) =>
+      `${finding.path}:${finding.entry} — ${finding.message} — ${finding.gate}`,
+  );
 }
 
 function worldOption(areaId: string, argv: readonly string[]) {
@@ -104,63 +121,99 @@ function worldOption(areaId: string, argv: readonly string[]) {
     : { id, startAreaId };
 }
 
-function main(): void {
-  const [command, areaId, ...flags] = process.argv.slice(2);
+export function runCli(
+  argv: readonly string[],
+  io: ContentIo,
+  options?: ValidationOptions,
+): CliRun {
+  const [command, areaId, ...flags] = argv;
+  const stdout: string[] = [];
+  const stderr: string[] = [];
+
   if (command === 'validate') {
-    const result = validateCommand(readCards(), coverageOptions());
-    printFindings(result.findings);
-    process.exitCode = result.exitCode;
-    return;
+    const result = validateCommand({ files: cardFilesOf(io) }, options);
+    stderr.push(...findingLines(result.findings));
+    return { stdout, stderr, exitCode: result.exitCode };
   }
+
   if (command === 'scaffold') {
     if (areaId === undefined || areaId.length === 0) {
-      process.stderr.write('usage: content:scaffold -- <area-id> [--force]\n');
-      process.exitCode = 1;
-      return;
+      stderr.push('usage: content:scaffold -- <area-id> [--force]');
+      return { stdout, stderr, exitCode: 1 };
     }
     const result = scaffoldArea(
       areaId,
       { force: flags.includes('--force'), world: worldOption(areaId, flags) },
-      diskIo(),
+      io,
     );
-    process.stdout.write(
-      `written: ${result.written.join(', ') || 'none'}\nrefused: ${result.refused.join(', ') || 'none'}\n`,
+    stdout.push(
+      `written: ${result.written.join(', ') || 'none'}\nrefused: ${result.refused.join(', ') || 'none'}`,
     );
-    return;
+    return { stdout, stderr, exitCode: 0 };
   }
-  if (command === 'generate') {
-    const parsed = parseCardSet(readCards());
+
+  if (command === 'graph' || command === 'generate') {
+    const parsed = parseCardSet({ files: cardFilesOf(io) });
     if (parsed.findings.length > 0) {
-      printFindings(parsed.findings);
-      process.exitCode = 1;
-      return;
+      stderr.push(...findingLines(parsed.findings));
+      return { stdout, stderr, exitCode: 1 };
     }
-    const result = generateContent(
-      {
-        cards: Object.entries(parsed.parsed).map(([path, data]) => ({
-          path,
-          data,
-        })),
-      },
-      { ...coverageOptions(), retiredKeywordFindings: false },
+    const cards = {
+      cards: Object.entries(parsed.parsed).map(([path, data]) => ({
+        path,
+        data,
+      })),
+    };
+    const settings: ValidationOptions = {
+      topicOverlap: true,
+      ...options,
+      retiredKeywordFindings: false,
+    };
+    const build = buildCatalogues(cards, settings);
+    if (!build.ok) {
+      stderr.push(...findingLines(build.findings));
+      return { stdout, stderr, exitCode: 1 };
+    }
+    const emissions = build.outputs.map((output) => ({
+      path: output.path,
+      ...emitCatalogueIndexed({
+        name: output.name,
+        typeName: output.typeName,
+        importPath: output.importPath,
+        entries: build.catalogues[output.name],
+      }),
+    }));
+    const index = buildLineIndex(
+      emissions.map((emission) => ({
+        path: emission.path,
+        locations: emission.locations,
+      })),
     );
-    if (!result.ok) {
-      printFindings(result.findings);
-      process.exitCode = 1;
-      return;
+    const graph = emitInteractionGraph(build, index);
+    io.writeFile(GRAPH_PATH, JSON.stringify(graph, undefined, 2));
+    if (command === 'generate') {
+      for (const emission of emissions) {
+        io.writeFile(emission.path, emission.text);
+      }
+      stdout.push(`generated ${String(emissions.length)} files`);
+    } else {
+      stdout.push(`wrote ${GRAPH_PATH}`);
     }
-    for (const file of result.files) {
-      const full = nodePath.join(ROOT, file.path);
-      mkdirSync(nodePath.dirname(full), { recursive: true });
-      writeFileSync(full, file.text, 'utf8');
-    }
-    process.stdout.write(`generated ${String(result.files.length)} files\n`);
-    return;
+    return { stdout, stderr, exitCode: 0 };
   }
-  process.stderr.write(
-    'usage: content:validate | content:scaffold | content:generate\n',
-  );
-  process.exitCode = 1;
+
+  stderr.push(USAGE);
+  return { stdout, stderr, exitCode: 1 };
 }
 
-main();
+function main(): void {
+  const result = runCli(process.argv.slice(2), diskIo(), coverageOptions());
+  for (const line of result.stdout) process.stdout.write(`${line}\n`);
+  for (const line of result.stderr) process.stderr.write(`${line}\n`);
+  process.exitCode = result.exitCode;
+}
+
+const entry = process.argv[1];
+if (entry !== undefined && import.meta.url === pathToFileURL(entry).href) {
+  main();
+}

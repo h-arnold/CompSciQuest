@@ -71,7 +71,7 @@ description: |-
 ```
 
 Card allocation follows the ownership rule in
-[bible §4.2](../content/content-bible.md#42-card-ownership-by-area):
+[bible §4.1](../content/content-bible.md#41-card-ownership-by-area):
 an artefact belongs in the card of the area that uses it. The validator and
 generator merge every card into the same catalogue, so this layout needs no
 special handling.
@@ -188,14 +188,14 @@ never edit the schema, validator or generator.
 ## 4. Validation
 
 `npm run content:validate` parses every card with the `yaml` package, applies the
-Zod shapes and runs the eight cross-artefact gates below as plain TypeScript:
+Zod shapes and runs the nine cross-artefact gates below as plain TypeScript:
 `content-ids`, `quiz-content`, `puzzle-graph`, `world-graph`, `hint-content`,
-`hazard-content`, `npc-content` and `score-content`. Findings print as
-`path/to/file.yaml:entry — what is wrong — gate ID`, and any finding fails the
-command with a non-zero exit code.
+`hazard-content`, `npc-content`, `score-content` and `flag-graph`. Findings
+print as `path/to/file.yaml:entry — what is wrong — gate ID`, and any finding
+fails the command with a non-zero exit code.
 
 A card set is not ready for review or generation until validation passes with no
-findings (D5). These eight gates with their boot and test mirrors are the V1
+findings (D5). These nine gates with their boot and test mirrors are the V1
 structural-gate rule. Validation is a structural gate before `content-critic`
 and `pck-reviewer`, never a replacement for either. `content-critic` checks voice,
 fairness and data shape against the rules in their owning documents;
@@ -218,9 +218,9 @@ The gates split into two sets:
   checks against the generated `ContentBundle`
   ([application-and-ui.md §3.3](application-and-ui.md#33-loading-and-validation)),
   so authoring, test and boot cannot drift for these four.
-- **Authoring-only** — `world-graph`, `quiz-content`, `hint-content` and
-  `npc-content` run at authoring time in `content:validate` and again before
-  generation, never against the runtime bundle.
+- **Authoring-only** — `world-graph`, `quiz-content`, `hint-content`,
+  `npc-content` and `flag-graph` run at authoring time in `content:validate`
+  and again before generation, never against the runtime bundle.
 
 Shape checks for stray authoring keys, document `status` and unresolved `todo`
 placeholders run only on YAML and cannot run against the runtime bundle. The
@@ -251,6 +251,7 @@ missing target.
 | `hazard-content` | `authoring.telegraph` present; effects from the shared union and no `set-puzzle-*`; a declared `schedule` has positive `remainingTurns`; the area's `startRoomId` names a declared room.                                                                                                                                                                                                                                                                                                                                                                                                |
 | `npc-content`    | Defined in [npcs.md §10](npcs.md#10-structural-validation-gates), including the T5 overlap proof and the clause that reports an authored topic with a missing or blank `prompt`. Fix by adding a non blank `prompt` to the topic. `content:validate` also reports every remaining `special` keyword as a finding. Generation runs the gate with that retired keyword clause unchecked and `topicOverlap` enabled, and emits no keyword matching. It runs at authoring time and again before generation; it does not run against the runtime bundle.                                     |
 | `score-content`  | Every room, puzzle and quiz declares a non-negative integer `score`; every `spec-topics.yaml` entry carries the `SpecTopic` fields declared in [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures) and a non-empty evidence note; the mapped room, puzzle and quiz scores total at most `maxScore` ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)); every area's `startRoomId` names a declared room.                                                                                                                |
+| `flag-graph`     | Every `flag-set` condition and every `targetedUses` `requires` entry names a flag that a card `set-flag` effect, a code-owned interaction table row (`USE_INTERACTIONS`, `PUT_INTERACTIONS`, `AUTHORED_USES` in `src/core/commands/interactionTables.ts`) or an engine lock verb (`door-unlocked:`, `container-unlocked:`) actually sets; a producer no card consumes is not a finding. This is the machine check behind the Stage 3 flag map ([content-editor.md](../../.opencode/agents/content-editor.md#design-stages-w1w2)).                                                       |
 
 ### Free-text topic-overlap proof
 
@@ -281,8 +282,9 @@ migrated areas still carry inert `special` match metadata. Standalone
 retired `special` keyword as a finding naming the owning card, so the cleanup
 list stays available in one command. `content-editor` may run `content:verify` as
 the deliberate W6 boundary exception because generation writes generated
-`src/content/authored/*.ts`. It must not author toolchain code or edit generated
-files by hand, and toolchain or verification failures go to `code-lead`.
+`src/content/authored/*.ts` and `graphify-out/interactions/graph.json` (§8). It
+must not author toolchain code or edit generated files by hand, and toolchain or
+verification failures go to `code-lead`.
 
 | Source                          | Generated output                                                                          |
 | ------------------------------- | ----------------------------------------------------------------------------------------- |
@@ -353,22 +355,23 @@ tests mix small injected fixtures with assertions over the generated
 
 ## 6. Ownership
 
-| Artefact                                                  | Owner                                         |
-| --------------------------------------------------------- | --------------------------------------------- |
-| `docs/content/**/*.yaml` and `spec-topics.yaml`           | `content-editor` via writers                  |
-| `tools/content/**` — schema, validator, gates, generator  | `code-implementer`                            |
-| `src/**`, including generated `src/content/authored/*.ts` | `code-implementer`                            |
-| `package.json` dependencies (`zod`, `yaml`) and scripts   | `code-implementer`                            |
-| `e2e/**` and `playwright.config.ts`                       | `browser-tester`                              |
-| `.opencode/scratchpad/slices/<id>/qa-report.md`           | `browser-tester` for UI slices                |
-| W7 playtest report and screenshots named in the brief     | `play-tester`, dispatched by `content-editor` |
-| `docs/developer/**` — design decisions                    | user-owned design authority                   |
-| `docs/developer/**` — style, drift, duplication           | `docs` agent (documentation-style-guide.md)   |
-| root `README.md`                                          | `docs` agent                                  |
-| `docs/coverage/COVERAGE.md` — form and mirror             | `docs` agent                                  |
-| Coverage facts in `spec-topics.yaml`                      | `content-editor` via writers                  |
-| `AGENTS.md` (delegation and routing)                      | `docs` agent                                  |
-| `opencode.json`, recorded design decisions                | user-owned                                    |
+| Artefact                                                  | Owner                                                                             |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `docs/content/**/*.yaml` and `spec-topics.yaml`           | `content-editor` via writers                                                      |
+| `tools/content/**` — schema, validator, gates, generator  | `code-implementer`                                                                |
+| `src/**`, including generated `src/content/authored/*.ts` | `code-implementer`                                                                |
+| `graphify-out/interactions/graph.json` — generated graph  | `code-implementer`; `content-editor` regenerates it through the W6 exception (§5) |
+| `package.json` dependencies (`zod`, `yaml`) and scripts   | `code-implementer`                                                                |
+| `e2e/**` and `playwright.config.ts`                       | `browser-tester`                                                                  |
+| `.opencode/scratchpad/slices/<id>/qa-report.md`           | `browser-tester` for UI slices                                                    |
+| W7 playtest report and screenshots named in the brief     | `play-tester`, dispatched by `content-editor`                                     |
+| `docs/developer/**` — design decisions                    | user-owned design authority                                                       |
+| `docs/developer/**` — style, drift, duplication           | `docs` agent (documentation-style-guide.md)                                       |
+| root `README.md`                                          | `docs` agent                                                                      |
+| `docs/coverage/COVERAGE.md` — form and mirror             | `docs` agent                                                                      |
+| Coverage facts in `spec-topics.yaml`                      | `content-editor` via writers                                                      |
+| `AGENTS.md` (delegation and routing)                      | `docs` agent                                                                      |
+| `opencode.json`, recorded design decisions                | user-owned                                                                        |
 
 Code agents never write cards or invent course facts; content agents never write
 TypeScript, schema or tooling.
@@ -385,3 +388,23 @@ the cards through `docs/graphify-out/graph.json` or the `coverage-local` MCP
 server. Never add a hand-maintained Markdown duplicate of a card: it would drift
 from the YAML. After a change to the toolchain, run `graphify update .` from the
 repository root.
+
+## 8. Interaction graph
+
+`npm run content:generate` and `npm run content:graph` both write
+`graphify-out/interactions/graph.json`, a directed, derived map of authored
+entities and the links between them. Both commands build it from one validated,
+normalised `buildCatalogues()` pass (§5): `content:generate` writes the
+TypeScript catalogues and the graph, while `content:graph` writes only the graph.
+Regenerate after a card or generator change; never hand edit the generated JSON.
+
+The graph is a derived map, not a second authority. Cards under `docs/content/`
+stay the record of implemented content (§2) and course facts stay with
+`docs/exam-specs/**` (§1). Nodes name the generated catalogue entry as
+`source_file` and `source_location`, keep `card_path` as metadata and carry
+`_origin: derived`; every link carries those fields and `confidence: EXTRACTED`.
+Cite `source_file` and `source_location` for claims about authored content: an
+edge is a lead to confirm in the cards, never a verdict. Query with `graphify query`,
+`graphify path` or `graphify explain`, passing
+`--graph graphify-out/interactions/graph.json`, or through the `interactions-local`
+MCP server (root `AGENTS.md`, "Three separate graphs").

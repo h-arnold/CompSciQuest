@@ -15,6 +15,3 @@ conversationTopics:
     effects: []
     prompt: >-
       (Which route is open?)
-    authoring:
-      note: >-
-        Amended to explain the Assistance Ward gate: east and north wait for the ward's completion mark, while south stays open to a checkpoint the pupil can leave and re-enter without losing a life. The `in-room` scope, `once` strategy, empty effects and all mechanics are unchanged, and the match is now menu-backed `ask` with no object ID; the gate itself is owned by the rooms amendment. The hub AI stays clipped and bureaucratic, with no route beyond the visible ports promised and no flag, quiz, puzzle, hazard or course claim added.

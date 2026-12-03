@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { normalisedCards } from '../../tools/content/gates/common.ts';
 import {
   AREA_ID,
+  PUZZLES_PATH,
   ROOMS_PATH,
   cardText,
   conformingCardSet,
@@ -21,7 +22,14 @@ import { W7_AUTHORS_BLOCKED_TEXT } from '../fixtures/wardW7Infrastructure';
 const ROOM_SOURCE_ID = 'room-source';
 
 function cardsWithExitBlock(block: string): CardSet {
-  const cards = conformingCardSet();
+  const base0 = conformingCardSet();
+  // Produce the exit-gate flag so the flag-graph gate stays silent and the
+  // only possible findings come from the exit field under test.
+  const puzzles = cardText(base0, PUZZLES_PATH).replace(
+    '      - { kind: complete-topic, topicId: data-types }',
+    '      - { kind: complete-topic, topicId: data-types }\n      - { kind: set-flag, flag: tutorial-complete, value: true }',
+  );
+  const cards = withCard(base0, PUZZLES_PATH, puzzles);
   const base = cardText(cards, ROOMS_PATH);
   const head = base.slice(0, base.indexOf('rooms:\n'));
   const tail = base.slice(base.indexOf('items:\n'));

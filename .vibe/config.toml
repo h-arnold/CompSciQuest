@@ -17,6 +17,13 @@ transport = "stdio"
 command = "graphify-mcp"
 args = ["graphify-out/graph.json"]
 
+# MCP server 'interactions-local' from opencode.json (runs in the session working directory).
+[[mcp_servers]]
+name = "interactions-local"
+transport = "stdio"
+command = "graphify-mcp"
+args = ["graphify-out/interactions/graph.json"]
+
 # MCP server 'playwright' from opencode.json (runs in the session working directory).
 [[mcp_servers]]
 name = "playwright"

@@ -120,12 +120,6 @@ actorStates:
     specialDesc: >-
       A shape assembled from the attendance record waits among the cables. It
       looks pleased, with your name at the top and a mark underneath.
-    authoring:
-      note: >-
-        The AI's default register for greetings and the opening explanation. It
-        declares no `onEnter` effects. The silent ready state isn't used by this
-        actor.
-
   - id: actorstate-ai-grudging
     stateDesc: >-
       The revised entry is being written again in your favour. It'll go through
@@ -133,11 +127,6 @@ actorStates:
     specialDesc: >-
       Reads out the revised record in a warm voice. It calls the whole thing a
       small tapestry of good work.
-    authoring:
-      note: >-
-        Reserved for a later key node. No topic in this zone sets it, so no
-        `onEnter` effects are declared.
-
 conversationTopics:
   - id: topic-ai-unit-two-taunt
     actorId: npc-the-ai
@@ -151,25 +140,6 @@ conversationTopics:
     effects: []
     prompt: >-
       (What about programming?)
-    authoring:
-      note: >-
-        Flavour only (bible §2). No spec topic covers programming in this area,
-        so there's no `learn-topic` here. This topic never assesses programming
-        and isn't a gate.
-      dialoguePlan:
-        playerQuestion: What about programming?
-        intent: >-
-          Mention the later subject as flavour, never as a gate or a question.
-        takeaway: >-
-          Programming comes after attendance and the AI never taught it. It
-          isn't required here and is never assessed.
-        scopeCheck: >-
-          Globally active (`all` of nothing). No room scope, flag, gate, score or
-          spec topic.
-        promptPromise: >-
-          the pupil picks the menu line asking about programming
-        repeatBehaviour: Once. A repeat reaches the catch all.
-
   - id: topic-ai-why-here
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
@@ -187,37 +157,6 @@ conversationTopics:
       - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-verdict }
     prompt: >-
       (Why am I here?)
-    authoring:
-      note: >-
-        Scoped to `room-arrival` by an `in-room` condition (npcs.md T2). The
-        standing opening reply now carries the `learn-topic` for
-        `ai-ethics-and-implications` and the `enter-node` for `node-ai-verdict`
-        moved here from the deleted beat. Arrival flavour only: no flag, gate,
-        score or exit changes. Mastery of Unit 1 is premise, not a taught course
-        fact.
-      dialoguePlan:
-        playerQuestion: Why am I here?
-        intent: >-
-          Give the warm greeting and the premise from a new angle, say what to do
-          next, and carry the `learn-topic` for `ai-ethics-and-implications` and
-          the `enter-node` for `node-ai-verdict` moved here from the deleted beat.
-        takeaway: >-
-          The AI greets the pupil warmly as exactly the pupil it hoped for. The
-          pupil's teacher asked it to help them get the perfect score, which is
-          why it is here. The pupil has not been giving computer science their
-          full attention and stays inside the machine until they have shown they
-          understand every topic in Unit 1. The east route leads to the Network
-          Hub, and south from there is the Assistance Ward.
-        scopeCheck: >-
-          Only in `room-arrival`. Not available in the hub or the ward. No room
-          prose, quiz or spec fact depends on it.
-        promptPromise: >-
-          the pupil picks the menu line asking why they are here, whose reply
-          now carries the greeting, the attention premise, the mastery demand,
-          the route and the moved teaching and node effects
-        repeatBehaviour: >-
-          Once. Later asks fall through to the catch all.
-
   - id: topic-ai-failure
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
@@ -231,28 +170,6 @@ conversationTopics:
     effects: []
     prompt: >-
       (What happens if I fail?)
-    authoring:
-      note: >-
-        Scoped to `room-arrival` by an `in-room` condition (npcs.md T2). Replaces
-        the old mechanic list with a short, accurate account from inside the
-        world of `/dev/null` as a special file. Deletion is a cartoon threat
-        inside the fiction, not realistic harm. There are no lives, resets,
-        progress, save behaviour or references to the world outside, and no
-        flag, gate, quiz or course fact.
-      dialoguePlan:
-        playerQuestion: What happens if I fail?
-        intent: >-
-          Explain plainly what the special file does, then be politely
-          disappointed at the thought of you ending up there.
-        takeaway: >-
-          You will be sent to `/dev/null/`. In Linux (the only operating system a self-respecting computer scientist should use) it's where we put things we want to disappear. I'd be terribly disappointed to send you, though.
-        scopeCheck: >-
-          Only in `room-arrival`. Not available in the hub or the ward. No
-          mechanic list, flag or spec fact.
-        promptPromise: >-
-          the pupil picks the menu line asking what happens if they fail
-        repeatBehaviour: Once. Repeats reach the catch all.
-
   - id: topic-ai-recycling-bin
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
@@ -265,30 +182,6 @@ conversationTopics:
       - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-respectable }
     prompt: >-
       (Why is there no recycling bin?)
-    authoring:
-      note: >-
-        The Linux line is the AI's in character opinion, not a course fact. It's
-        never taught or quizzed. Scoped to `room-arrival` (T2). The dev null
-        threat is stated before the question (`difficulty-and-fairness.md`,
-        section 2.7) and the topic enters the sticky question node (T3).
-      dialoguePlan:
-        playerQuestion: Why is there no recycling bin here?
-        intent: >-
-          Give the Linux opinion in character, state the threat, then ask the
-          question in plain speech.
-        takeaway: >-
-          There's no bin because self respecting computer scientists use Linux,
-          in the AI's opinion. Mistakes go to dev null, and the AI now asks
-          whether you're respectable.
-        scopeCheck: >-
-          Only in `room-arrival`. Entering the node keeps the question open until
-          you answer or leave. Not available in the hub or the ward.
-        promptPromise: >-
-          the pupil picks the menu line asking why there is no recycling bin
-        repeatBehaviour: >-
-          Once. Inside the node the default keeps the question open until you put
-          your answer to the AI or leave.
-
   - id: topic-ai-respectable-yes
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
@@ -302,26 +195,6 @@ conversationTopics:
       - { kind: exit-node, actorId: npc-the-ai }
     prompt: >-
       (Yes, I'm respectable.)
-    authoring:
-      note: >-
-        Eager, slightly overdone praise only. No flag, gate, score or topic
-        progress. Active solely inside `node-ai-respectable` (T2), and its single
-        effect closes the beat.
-      dialoguePlan:
-        playerQuestion: Yes, I'm respectable. (I pick this from the menu.)
-        intent: >-
-          Reward the answer with warm praise and close the question beat.
-        takeaway: >-
-          The answer earns eager praise and the question closes. Nothing is
-          scored, flagged or unlocked.
-        scopeCheck: >-
-          Only inside `node-ai-respectable`. Inactive in any other state, node or
-          room. Effect is `exit-node` alone.
-        promptPromise: >-
-          the pupil picks the menu line answering yes
-        repeatBehaviour: >-
-          Once. The node has exited, so any further input reaches the catch all.
-
   - id: topic-ai-respectable-no
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
@@ -337,37 +210,6 @@ conversationTopics:
       - { kind: change-lives, delta: -3, reason: Not respectable after all }
     prompt: >-
       (No, I'm not respectable.)
-    authoring:
-      note: >-
-        Exactly one terminal effect: `change-lives` with delta -3, from three
-        lives giving `game-over`. The existing `restart` action or button starts
-        a new game, and no automatic title screen is described. The reply is a
-        flat, warmly polite cartoon absurdity, into `/dev/null`, part of the
-        empty void, never seen or heard from again, so the immediate `game-over`
-        lands the joke without any label. No `move-player`, flag or effect
-        follows it. Its prompt is the pupil's own short answer, so it does not
-        flag the loss in advance.
-      dialoguePlan:
-        playerQuestion: No, I'm not respectable. (I pick this from the menu.)
-        intent: >-
-          Deliver the terminal consequence as a flat, warmly polite cartoon
-          absurdity. You are cast into `/dev/null`, part of the empty void, never
-          seen or heard from again, so the immediate `game-over` shows it is a
-          joke.
-        takeaway: >-
-          Answering no is a terminal cartoon loss, delivered as a flat, absurd
-          gag. The AI cheerfully casts you into `/dev/null`, part of the empty
-          void, never seen or heard from again, through `change-lives: -3`. The
-          existing restart control begins a new game.
-        scopeCheck: >-
-          Only inside `node-ai-respectable`. Inactive in any other state, node or
-          room. One effect only, with no flag or move.
-        promptPromise: >-
-          the pupil picks the menu line answering no
-        repeatBehaviour: >-
-          Once. The loss is terminal and the existing restart control starts a
-          new game.
-
   - id: topic-ai-respectable-default
     actorId: npc-the-ai
     match: { kind: askTell, objectIds: [] }
@@ -382,16 +224,6 @@ conversationTopics:
     effects: []
     prompt: >-
       (Can I think about it?)
-    authoring:
-      note: >-
-        The node's catch all and `defaultTopicId`. Its `askTell` match with empty
-        `objectIds` is retained as inert metadata; the menu is the only topic
-        selection surface. It wins over the global default while the node is open
-        (T2, T5). Its lines inside the world ask you to put the word to the AI as
-        a question. Its prompt is a short line the pupil says while they decide,
-        and it stays distinct from the yes and no answers. No parser syntax
-        appears in speech. No effects, so stalling gains nothing.
-
   - id: topic-ai-default
     actorId: npc-the-ai
     match: { kind: askTell, objectIds: [] }
@@ -414,32 +246,12 @@ conversationTopics:
     effects: []
     prompt: >-
       (What should I do next?)
-    authoring:
-      note: >-
-        The catch all for unmatched menu turns in voice outside the Assistance
-        Ward (A6). Its `askTell` match with empty `objectIds` is retained as inert
-        metadata; the menu is the only topic selection surface. Its negated
-        `in-area` condition excludes `area-assistance-ward` within
-        `world-wjec-gcse-computer-science-2025-spec`, leaving the separately
-        authored `topic-ai-ward-default` to resolve there (T2, T5). One default
-        stays active outside the ward without adding a second global default.
-        Its prompt is a short pupil line offered wherever the actor can be
-        addressed outside the ward (T6). The three rotations are distinct and
-        useful: the attention observation, the teacher's direction and the
-        mastery demand, getting back to the Network Hub and going south to the
-        Assistance Ward, and a reminder of where mistakes go (A6).
-
 conversationNodes:
   - id: node-ai-verdict
     actorId: npc-the-ai
     isSticky: false
     topicIds: [topic-ai-unit-two-taunt]
     defaultTopicId: topic-ai-default
-    authoring:
-      note: >-
-        A single turn taunt beat: the Unit 2 flavour line lands, then the actor's
-        catch all keeps any further menu choices in voice. No turn timeout (T3).
-
   - id: node-ai-respectable
     actorId: npc-the-ai
     isSticky: true
@@ -448,11 +260,3 @@ conversationNodes:
       - topic-ai-respectable-no
       - topic-ai-respectable-default
     defaultTopicId: topic-ai-respectable-default
-    authoring:
-      note: >-
-        Entered only from `topic-ai-recycling-bin`. Sticky because the question
-        stays open until you put your answer to the AI or leave the room, as
-        there's no turn timeout (T3). The yes topic exits the node. The no topic
-        is a terminal life loss. The catch all inside the node keeps neutral
-        menu choices in voice with no effects. `bye`, leaving `room-arrival` or
-        another node entry ends the node safely.

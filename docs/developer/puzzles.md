@@ -220,8 +220,9 @@ concept and that reasonable wrong actions produce useful feedback.
 ### 9.2 Hard constraints and escalation
 
 Return `BLOCKED: <reason> — needs <owner>` rather than guessing when an edge
-would create a cycle, a required flag is produced by no other card, or
-multi-step work needs a new puzzle ID. After a review round, revise only your
+would create a cycle, a required flag is produced by no other card (the
+`flag-graph` gate reports this at validation time, so it should never reach a
+review round), or multi-step work needs a new puzzle ID. After a review round, revise only your
 own card for at most two rounds; then return
 `BLOCKED: <finding> requires <owner>` and let the editor resolve it.
 
@@ -229,4 +230,6 @@ own card for at most two rounds; then return
 
 The `puzzle-graph` authoring gate checks resolving `dependsOn` ids, acyclicity,
 action-set requirements, at least two `authoring.clues` and a declared `topicId`
-([content-toolchain.md §4](content-toolchain.md#4-validation)).
+([content-toolchain.md §4](content-toolchain.md#4-validation)). The `flag-graph`
+gate in the same section proves every `flag-set` requirement names a flag that
+some card effect, interaction table row or engine verb actually sets.

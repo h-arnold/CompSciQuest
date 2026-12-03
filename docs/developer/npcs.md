@@ -35,7 +35,7 @@ those fields must serve the exchange, not replace it. The MUST, SHOULD and MUST
 NOT labels and finding severity are defined under
 [review labels](content-toolchain.md#review-labels).
 
-Apply A and T rules in this reading order: P0 D6/T4; P1 A3/A6/T6; P2
+Apply A and T rules in this reading order: P0 T4; P1 A3/A6/T6; P2
 A1/A2/A5/T1; P3 T2/T3/T5; P4 A4. A lower-priority pass never overrides a
 higher-priority finding.
 
@@ -53,7 +53,7 @@ and close with a next action. The one-takeaway rule is about the reply.
 | ID  | Test              | MUST                                                                                                                                                                                                                        | SHOULD                                                                                                                                          | MUST NOT                                                                                                                                | Related IDs            |
 | --- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
 | A1  | Tone and identity | Give the actor a distinct role, voice, motivation and relationship; record the approved tone mode, address form, one sample line and at most one recurring phrase. Cover-test failure is major.                             | Prefer opposing motivations.                                                                                                                    | Drift from the register or use more than one recurring phrase for one NPC.                                                              | N4                     |
-| A2  | Goal and payoff   | Carry a D6 plan on every non-default topic; deliver its takeaway in character so the player can say why the exchange exists and what to do next.                                                                            | Offer a reachable next question after the takeaway.                                                                                             | Restate another topic, add no information, give away a quiz answer, or leave the goal implicit. Each is a major finding.                | D6, T6, V4             |
+| A2  | Goal and payoff   | Give every non-default topic a clear goal and payoff; deliver its takeaway in character so the player can say why the exchange exists and what to do next.                                                                  | Offer a reachable next question after the takeaway.                                                                                             | Restate another topic, add no information, give away a quiz answer, or leave the goal implicit. Each is a major finding.                | T6, V4                 |
 | A3  | Relevance         | Answer the player's question or change the situation. The reply advances one topic. A sentence inside the reply may set up, illustrate or land the point. It does not have to carry a new fact on its own.                  | Add a fresh in-world detail that helps the player continue.                                                                                     | Restate another topic, give no new information, reveal a quiz answer, or add unrelated exposition.                                      | N9, A6                 |
 | A4  | Length            | Limit each reply to one takeaway. A reply may use two or three short sentences to set up, state and land that takeaway. Split the reply only when it has a second takeaway. Let the learner's comprehension set the length. | Cut padding, not explanation: give the concrete beat or example the learner needs to follow the point, and run the reply as long as that takes. | Write a wall of text or stack several topics or mechanics into one reply.                                                               | N8, A2, A6             |
 | A5  | Comprehension     | Let a typical 14–16 learner restate the point, why it matters and the next action; use plain GCSE vocabulary before invented world terms. Never use parser-error phrasing.                                                  | Gloss the first technical term in apposition.                                                                                                   | Use engine or authoring vocabulary, parser phrases, or lists of lives, resets, progress costs, save behaviour or revision-game framing. | N9, T1, `PCK-DIALOGUE` |
@@ -126,28 +126,23 @@ they believe, what they want, who stands in their way, and how they sound, in
 enough detail that a writer can write their lines without inventing a motive.
 
 The minimum for a new or revised actor is the table below. Each row names the
-`authoring:` field and what that field must record. These are the fields the
-card format already carries — four on the actor, one beside them under
-`authoring:`, one on each non-default conversation topic — so a profile needs
-no new schema.
+`authoring:` field and what that field must record. The card format already
+carries these fields on the actor, so a profile needs no new schema.
 
-| Field                            | MUST record                                                                                                                                                                                 | Test the field must pass                                                                                                                |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `authoring.role` (actor)         | What the actor does in the area, who they answer to, and the thing in the world that would not work without them                                                                            | Swap in another actor's name: if the role still fits, it is a job title, not a role                                                     |
-| `authoring.motivation` (actor)   | What the actor wants from the player, what they would trade for it, and the core belief behind the want that they would defend                                                              | The belief predicts behaviour the card never stages                                                                                     |
-| `authoring.relationship` (actor) | One relationship the actor is defined by: who it is with, what that other party wants, and how it shapes the actor's behaviour                                                              | The relationship names a person, not a mood; swap the actor out and it no longer holds. Opposing wants are preferred, not required (A1) |
-| `authoring.voice` (actor)        | Sentence length and shape, register, contractions, point of view, and the truths the actor never says out loud                                                                              | A writer could produce two lines in this voice without looking anything up                                                              |
-| `authoring.voiceSamples` (actor) | The D6 voice plan in full ([D6](#dialogue-plan-metadata-d6))                                                                                                                                | The sample line is something the actor would say, not a description of how they speak                                                   |
-| `authoring.dialoguePlan` (topic) | The D6 plan in full for every non-default topic the actor owns: `intent` is pinned at the profile stage, the rest is completed when the topic is written ([D6](#dialogue-plan-metadata-d6)) | Each intent says what the exchange is for, not what it says                                                                             |
+| Field                            | MUST record                                                                                                                    | Test the field must pass                                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `authoring.role` (actor)         | What the actor does in the area, who they answer to, and the thing in the world that would not work without them               | Swap in another actor's name: if the role still fits, it is a job title, not a role                                                     |
+| `authoring.motivation` (actor)   | What the actor wants from the player, what they would trade for it, and the core belief behind the want that they would defend | The belief predicts behaviour the card never stages                                                                                     |
+| `authoring.relationship` (actor) | One relationship the actor is defined by: who it is with, what that other party wants, and how it shapes the actor's behaviour | The relationship names a person, not a mood; swap the actor out and it no longer holds. Opposing wants are preferred, not required (A1) |
+| `authoring.voice` (actor)        | Sentence length and shape, register, contractions, point of view, and the truths the actor never says out loud                 | A writer could produce two lines in this voice without looking anything up                                                              |
+| `authoring.voiceSamples` (actor) | Approved tone mode and address form; one sample line; at most one recurring phrase                                             | The sample line is something the actor would say, not a description of how they speak                                                   |
 
 A profile passes when it is **specific**: a writer can predict how the actor
 behaves in a situation the game never stages, and can write a line for them
 without inventing a new motive or a new voice. A profile that would fit a
 different actor unchanged is a label, not a profile, and it fails A1's cover
-test — which is a major finding. A missing or contradictory D6 plan is the A2
-finding [D6](#dialogue-plan-metadata-d6) names, and an actor whose profile
-falls short of the actor-level rows above is returned at the profile stage
-before any card is written.
+test — which is a major finding. An actor whose profile falls short of the rows
+above is returned at the profile stage before any card is written.
 
 **Non-example.** "Role: a grumpy but kind mentor. Voice: warm and wise." It
 names no world-need, no belief, no relationship and no sample line, and it
@@ -156,41 +151,12 @@ would fit any mentor in any area.
 The profile is a design decision, not a writing one: it is pinned and approved
 before the dialogue brief is dispatched
 ([design stages](../../.opencode/agents/content-editor.md#design-stages-w1w2)).
-A writer implements the pinned profile in the `authoring:` fields and completes
-each topic's D6 plan from the pinned intent; inventing a new motive,
-relationship or voice departs from the brief rather than revising it.
-
-### Dialogue plan metadata (D6)
-
-Priority: P0 · Applies to: NPC authoring metadata · Checked by: `content-critic`
-
-**MUST**
-
-- Keep plans only under `authoring.voiceSamples` on an actor and
-  `authoring.dialoguePlan` on a topic ([§8](#8-npc-card-format)).
-- Treat a missing or internally contradictory plan as an A2 review finding, not
-  a structural validation finding.
-
-**SHOULD**
-
-- Keep each plan beside the artefact it explains.
-
-**MUST NOT**
-
-- Expect the generator to emit these keys; it drops both blocks.
-
-| Authoring field                          | Applies to        | MUST record                                                                        | Review purpose              |
-| ---------------------------------------- | ----------------- | ---------------------------------------------------------------------------------- | --------------------------- |
-| `authoring.voiceSamples`                 | actor             | Approved tone mode and address form; one sample line; at most one recurring phrase | A1 tone and cover test      |
-| `authoring.dialoguePlan.playerQuestion`  | non-default topic | The question the player is expected to ask                                         | A2 question-to-reply match  |
-| `authoring.dialoguePlan.intent`          | non-default topic | What the reply is for                                                              | A2 purpose check            |
-| `authoring.dialoguePlan.takeaway`        | non-default topic | What the player should understand after the reply                                  | A2, V4 player-outcome check |
-| `authoring.dialoguePlan.scopeCheck`      | non-default topic | Where the topic is active and where it is not                                      | T2, T6 scope check          |
-| `authoring.dialoguePlan.promptPromise`   | non-default topic | Player wording the prompt advertises                                               | T6 prompt-to-topic trace    |
-| `authoring.dialoguePlan.repeatBehaviour` | non-default topic | What happens when the topic is spent or the question repeats                       | A6 fallback check           |
-
-The plan is evidence for review, not a substitute for the response (A2). A
-`promptPromise` must satisfy T6 everywhere the prompt can appear.
+A writer implements the pinned profile in the `authoring:` fields; inventing a
+new motive, relationship or voice departs from the brief rather than revising
+it. The actor profile is the single authoring scaffold for dialogue: topics,
+nodes and actor states carry no `authoring:` metadata of their own, except the
+`authoring.reserved` marker a node with no `enter-node` producer must carry
+([§8](#8-npc-card-format)).
 
 ### Technical conversation rules (T)
 
@@ -201,11 +167,11 @@ does not receive the intended line.
 | ID  | Concern                    | MUST                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Checked by                                                 | Related IDs                                                                            |
 | --- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | T1  | Input resolution           | Every conversational input is a numbered menu pick or a `give`/`show` object named by the command. Other text reaches the actor's catch all. Typed `ask` and `tell` take the standard unknown reply ([§3](#3-commands-and-topic-resolution)); prompts surface reachable vocabulary. Parser-error wording is an A5 failure.                                                                                                                                                                                                                                                     | `content-critic`, runtime topic selection                  | A5, A6                                                                                 |
-| T2  | Knowledge gating and scope | Gate knowledge with `isActive` and `npc-knows`; add a negated second topic when the fact can be found independently ([§4](#4-conversation-flow)). For a lesson ladder, gate the later topic on the earlier beat's evidence and add that evidence as a negated condition on the earlier topic; do not rely on declaration order. Author locality with `in-room`/`in-area`; an unscoped topic is global, and a room-bound actor's catch-all carries the same scope.                                                                                                              | `content-critic` for scope; `npc-content` for card shape   | A2, D6                                                                                 |
+| T2  | Knowledge gating and scope | Gate knowledge with `isActive` and `npc-knows`; add a negated second topic when the fact can be found independently ([§4](#4-conversation-flow)). For a lesson ladder, gate the later topic on the earlier beat's evidence and add that evidence as a negated condition on the earlier topic; do not rely on declaration order. Author locality with `in-room`/`in-area`; an unscoped topic is global, and a room-bound actor's catch-all carries the same scope.                                                                                                              | `content-critic` for scope; `npc-content` for card shape   | A2                                                                                     |
 | T3  | Node flow                  | Use a `ConvNode` only for a deliberate teaching beat. A node whose `isSticky` is false closes on the first selected topic that is not its default. An idle `talk-to` leaves it open ([§5](#5-conversation-nodes)). An authored `exit-node` ends only the node and the session survives. Engine expiry from a consumed non sticky pick closes the session. `isSticky: true` needs an explicit reason. Conversation ends on `bye`, leaving the room, addressing another actor, the end of a quiz whose actor is the session actor, or terminal status. There is no turn timeout. | `content-critic`, `npc-content`                            | A4                                                                                     |
-| T4  | Bindings and data shape    | Use the shared `Effect` union and IDs and aliases from the brief and approved cards; never duplicate their vocabulary. Bind every authored topic and node with `actorId`; a global topic is valid only when the brief explicitly asks for one, and the runtime admits an unbound topic as globally reachable. Give every actor an in character default catch all topic the menu can select, keep the ready state silent, mark an unproduced node reserved with a reason, and use only schema-admitted variants. Authoring metadata stays under `authoring:`.                   | `npc-content`, `content-critic` (D6 placement)             | [shared-rules.md §9](shared-rules.md#9-content-registration), [§8](#8-npc-card-format) |
+| T4  | Bindings and data shape    | Use the shared `Effect` union and IDs and aliases from the brief and approved cards; never duplicate their vocabulary. Bind every authored topic and node with `actorId`; a global topic is valid only when the brief explicitly asks for one, and the runtime admits an unbound topic as globally reachable. Give every actor an in character default catch all topic the menu can select, keep the ready state silent, mark an unproduced node reserved with a reason, and use only schema-admitted variants. Authoring metadata stays under `authoring:`.                   | `npc-content`, `content-critic`                            | [shared-rules.md §9](shared-rules.md#9-content-registration), [§8](#8-npc-card-format) |
 | T5  | Topic overlap              | Keep topics that share a beat mutually exclusive with complementary `isActive` conditions. The authoring overlap proof still reports pairs whose match metadata overlaps, as a structural check rather than a runtime reachability rule ([§3](#3-commands-and-topic-resolution)).                                                                                                                                                                                                                                                                                              | `npc-content`, [§10.1](#101-free-text-topic-overlap-proof) | [§3](#3-commands-and-topic-resolution)                                                 |
-| T6  | Prompt truthfulness        | Every authored topic carries a non blank `prompt`, a short pupil voice line inside parentheses that serves as both the numbered menu label and the transcript suggestion. It advertises the subject of the topic in pupil vocabulary and never names an internal ID. It never promises a room scoped topic from a global catch all. A global catch all prompt is safe wherever the actor can be addressed. Active prompts on one actor stay distinct, because the engine does not disambiguate two labels that match.                                                          | `npc-content`, `content-critic`, V4 trace                  | A2, D6                                                                                 |
+| T6  | Prompt truthfulness        | Every authored topic carries a non blank `prompt`, a short pupil voice line inside parentheses that serves as both the numbered menu label and the transcript suggestion. It advertises the subject of the topic in pupil vocabulary and never names an internal ID. It never promises a room scoped topic from a global catch all. A global catch all prompt is safe wherever the actor can be addressed. Active prompts on one actor stay distinct, because the engine does not disambiguate two labels that match.                                                          | `npc-content`, `content-critic`, V4 trace                  | A2                                                                                     |
 
 **Deprecated "ask me about X" nudges.** A conversation line of the form "ask me
 about X" is deprecated. The numbered menu already enumerates the available
@@ -237,7 +203,7 @@ and implement it with the fields the T rows and [§8](#8-npc-card-format) define
 | Confine a topic to the node it serves                                      | `in-node` in the topic's `isActive`, because node membership is priority, not exclusivity ([§5](#5-conversation-nodes))                                         | T2, [§10.1](#101-free-text-topic-overlap-proof)                          |
 | Change how the actor presents from then on                                 | A further actor state reached with `set-actor-state`, which changes `stateDesc` and `specialDesc`                                                               | [§2](#2-model), [§7](#7-state-events-and-ui)                             |
 | Hand an object over permanently, present one, or hand the player to a quiz | A `give` topic with `transfer-item`, a `show` topic with no `transfer-item` effect, or a `start-quiz` topic that records the state the quiz leaves the actor in | [§4 step 6](#4-conversation-flow), [§6](#6-link-to-quiz-combat)          |
-| Make every repeat carry something new                                      | The strategy that satisfies A6: `once` ends the topic, `sequence` advances, `rotating` cycles                                                                   | A6, D6 `repeatBehaviour`                                                 |
+| Make every repeat carry something new                                      | The strategy that satisfies A6: `once` ends the topic, `sequence` advances, `rotating` cycles                                                                   | A6                                                                       |
 | Answer a question the actor has no topic for                               | A default catch all with empty `objectIds` that the menu lists and an idle `talk-to` speaks, which every actor must carry                                       | T4, A6, [§3](#3-commands-and-topic-resolution), [§8](#8-npc-card-format) |
 
 A gate reads the evidence an earlier beat records. By default a finished beat
@@ -576,7 +542,7 @@ actors:
       voice: clipped, patient # A1
       motivation: ...
       relationship: ...
-      voiceSamples: # D6
+      voiceSamples: # A1
         toneMode: clipped-patient
         addressForm: second person present
         sampleLine: ...
@@ -587,8 +553,6 @@ actorStates:
     stateDesc: ...
     specialDesc: ...
     # onEnter: [...] # optional; the ready state declares no greeting
-    authoring:
-      note: Generic default and return state.
 
 conversationTopics:
   - id: topic-fde-explain
@@ -613,15 +577,6 @@ conversationTopics:
           topicId: fetch-decode-execute,
         }
     prompt: (Why has the cycle stalled?) # pupil voice menu label
-    authoring:
-      misconception: ...
-      dialoguePlan: # A2, D6
-        playerQuestion: ...
-        intent: ...
-        takeaway: ...
-        scopeCheck: ...
-        promptPromise: ...
-        repeatBehaviour: ...
 
 conversationNodes:
   - id: node-fde
@@ -629,8 +584,6 @@ conversationNodes:
     isSticky: false
     topicIds: [topic-fde-why] # generator resolves these to embedded topics
     defaultTopicId: topic-fde-default
-    authoring:
-      note: Deliberate one-turn teaching beat (T3).
 ```
 
 During content migration, cards may still carry `askTell`, `tell` and `special`
@@ -672,14 +625,12 @@ parenthesised line. Both come from the one authored string
 ## 9. Reviewer and playtest checks
 
 Findings use the format in
-[content-critic.md](../../.opencode/agents/content-critic.md). Apply A, T and D6
+[content-critic.md](../../.opencode/agents/content-critic.md). Apply A and T
 as written; those tables are the technical and authoring passes. The checks below
 cover evidence that the tables cannot carry alone.
 
 `content-critic` MUST:
 
-- Compare each D6 plan with its response; a plan is not evidence that the reply
-  delivers the takeaway.
 - Check location scope, catch-all scope, conformance with the brief and cards and the
   `npc-content` gate ([§10](#10-structural-validation-gates)); T5 has no
   same-input overlap.
@@ -701,14 +652,12 @@ and the correction of garbled guidance are checked under `PCK-TEACH`
 ([Teachable interactions](../content/narrative-principles.md#teachable-interactions)).
 
 **V4 — walkthrough audit for NPC beats.** Name the natural player wording for
-each key beat and check the recorded takeaway against the response, not only the
-plan.
+each key beat and check the recorded takeaway against the response.
 
 **V5 — playtest for NPC-focused areas.** Use ordinary commands, follow prompts
 literally and repeat a question to test the fallback. Record whether the player
 can restate what they learned and what to do next; SHOULD record the exact
-wording that exposed a weak reply for comparison with
-`authoring.dialoguePlan.playerQuestion`. The playtest MUST NOT be scripted or
+wording that exposed a weak reply. The playtest MUST NOT be scripted or
 replace the critic's V4 audit.
 
 ## 10. Structural validation gates
@@ -748,15 +697,15 @@ is unreachable. Usefulness, tone and comprehension are A tests.
 
 ### 11.1 Definition of done
 
-- The brief names the approved tone mode and address form and requires the D6
-  dialogue plan ([§8](#8-npc-card-format)).
+- The brief names the approved tone mode and address form and pins the actor
+  profile ([§8](#8-npc-card-format)).
 - Only the named `npcs.yaml` card changed; IDs and aliases come from the brief
   and approved cards and runtime field names match the subsystem docs.
 - `content:validate` passes, including the `npc-content` gate and T5 proof
   ([§10](#10-structural-validation-gates)).
-- A1–A6, T1–T6 and D6 pass; every reviewer blocker and major is resolved.
+- A1–A6 and T1–T6 pass; every reviewer blocker and major is resolved.
 - `start-quiz` topics name a real quiz ID and record the expected post-quiz
-  state in the brief or the topic's `authoring.note`
+  state in the brief
   ([§6](#6-link-to-quiz-combat)).
 - The final report includes the card path, actor and topic IDs, the
   `content:validate` verdict and flagged assumptions.

@@ -1093,9 +1093,8 @@ actor-bound; all six are Intake-scoped, and the records framing topic leads the
 Intake menu. They are now `askTell` catch alls, which T5 treats as fallback rather
 than competing targets.
 
-Every non-default ward topic carries a D6 `dialoguePlan` in `authoring`. The
-`intent` is pinned at Stage 4 with the profile, and the other fields are completed
-when the topic is written. The AI's ward variation is recorded in
+The intent for every non-default ward topic is pinned at Stage 4 with the
+profile; topics themselves carry no `authoring` metadata. The AI's ward variation is recorded in
 `entry-interface/npcs.yaml` on the actor's `profile.voice`, `profile.beats.praise`,
 `profile.cut` and `profile.extension`, not as a second actor in this card. The
 faint or backhanded compliment lands on the first recovery, the cabinet unlock,
@@ -1659,8 +1658,8 @@ the following before the NPC brief is dispatched:
   them, the symptom the player sees, the player's action that gives the pupil the
   chance to do it, the recovery line, and the pupil's reaction to the AI's record
   line. Only Nia's scene carries the faint compliment, per the praise order above.
-- Every topic that is not a default: a D6 plan with `playerQuestion`, `intent`,
-  `takeaway`, `scopeCheck`, `promptPromise` and `repeatBehaviour`.
+- Every topic that is not a default: an intent pinned with the profile at
+  Stage 4; the topic card itself carries no `authoring` metadata.
 
 The AI profile amendment must record the same depth for the same character:
 continuity with the arrival, second person throughout, the teacher identity (it

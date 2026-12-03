@@ -248,55 +248,30 @@ actorStates:
     specialDesc: >-
       The AI stands with its pointer flat on the clipboard and turns one page of
       the ward record while you wait.
-    authoring:
-      note: >-
-        Weary administrative presence, not a threat. Every ward AI topic reapplies
-        this state; no onEnter or onExit effects are declared.
-
   - id: actorstate-nia-observant
     stateDesc: >-
       Nia stands beside the observation card and points to its chipped corner without
       looking towards the AI.
     specialDesc: >-
       Nia compares the chipped corner with the light and writes the detail herself.
-    authoring:
-      note: >-
-        Presentational recovery state; the canonical recovery flag remains the
-        progress gate.
-
   - id: actorstate-mateo-reading
     stateDesc: >-
       Mateo keeps the instruction card level and tracks each printed command with a
       fingertip.
     specialDesc: >-
       Mateo reads at his own pace, leaving a pause before the final command.
-    authoring:
-      note: >-
-        Presentational recovery state; the canonical recovery flag remains the
-        progress gate.
-
   - id: actorstate-priya-reasoning
     stateDesc: >-
       Priya holds the written word beside the audit card and taps the evidence with
       one finger.
     specialDesc: >-
       Priya glances from her written reason to the card, then nods.
-    authoring:
-      note: >-
-        Presentational recovery state; the canonical recovery flag remains the
-        progress gate.
-
   - id: actorstate-kofi-cycling
     stateDesc: >-
       Kofi's hands follow the practice crank's visible sequence and settle after one
       complete turn.
     specialDesc: >-
       Kofi watches the two chalk marks meet and lets the wheel come to rest.
-    authoring:
-      note: >-
-        Presentational recovery state; the canonical recovery flag remains the
-        progress gate.
-
 conversationTopics:
   - id: topic-ai-ward-records
     actorId: npc-the-ai
@@ -331,35 +306,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (What is this place and why am I here?)
-    authoring:
-      note: >-
-        Ward opening explanation, scoped to the Intake Bay. The ID is retained for
-        compatibility; its name records its origin, not its scope. The first reply
-        names the clinic, the four records and their sources, ORIENTATION PASS and
-        the calibration dial, and states that the board lists all five entries and
-        the ports stay dark until the calibration mark is on record. The second
-        reply gives the order and points at the sibling Intake lessons. It grants no
-        flag, quiz or progress and repeats no `/dev/null` aside, because the Intake
-        room prose owns that joke. It carries no faint or backhanded compliment.
-      dialoguePlan:
-        playerQuestion: 'What is this place, and why am I here?'
-        intent: >-
-          States the clinic and the player's purpose, names the four records and
-          their sources, ORIENTATION PASS and the calibration dial, then gives the
-          order from the card to the bench and the Records Office and signposts the
-          sibling Intake lessons.
-        takeaway: >-
-          The ward needs four signed records, the orientation pass and the
-          calibration mark before the ports carry traffic, and the work starts here
-          with the card and Nia.
-        scopeCheck: >-
-          Active only in room-assistance-intake. Inactive elsewhere in the ward and
-          outside it.
-        promptPromise: '(What is this place and why am I here?)'
-        repeatBehaviour: >-
-          Rotating, so a repeated question alternates the opening explanation and
-          the order. Neither reply grants progress.
-
   - id: topic-ai-ward-intake
     actorId: npc-the-ai
     match:
@@ -387,29 +333,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (How do I look at things and pick them up?)
-    authoring:
-      note: >-
-        Intake-only command lesson. It teaches look, examine, take, drop, inventory,
-        directions, zero score and help without adding a search command or a new
-        mechanic, names the observation card as the first object and hands the scene
-        to Nia.
-      dialoguePlan:
-        playerQuestion: 'How do I look at things, pick things up and move around?'
-        intent: >-
-          Teaches look, examine, take, drop, inventory, movement, score and help in
-          the Intake Bay, names the observation card as the first object and hands
-          the scene to Nia.
-        takeaway: >-
-          Look describes the room, examine names one thing, the token is only for
-          carrying practice, and Nia takes the observation from there.
-        scopeCheck: >-
-          Active only in room-assistance-intake. Inactive elsewhere in the ward and
-          outside it.
-        promptPromise: '(How do I look at things and pick them up?)'
-        repeatBehaviour: >-
-          Sequence, so a repeated question moves to the second reply and then stays
-          there. Both replies stay in the Intake lesson.
-
   - id: topic-ai-ward-conversation
     actorId: npc-the-ai
     match:
@@ -430,27 +353,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (How do I talk to someone and pick a line from the menu?)
-    authoring:
-      note: >-
-        Intake-only conversation teaching after the numbered menu became the only
-        topic selection surface. Its match keywords are inert metadata (A6, T2, T5).
-        It sends the player to Nia, whose observation card line is the first pupil
-        practice line in the ward.
-      dialoguePlan:
-        playerQuestion: >-
-          How do I talk to someone, choose a line from the menu and end the
-          conversation?
-        intent: Teaches talk-to, numbered menu selection and bye, and sends the player to Nia.
-        takeaway: >-
-          Talk-to opens a conversation, a numbered menu lists the lines you can
-          say, and bye ends it.
-        scopeCheck: >-
-          Active only in room-assistance-intake. Inactive elsewhere in the ward and
-          outside it.
-        promptPromise: '(How do I talk to someone and pick a line from the menu?)'
-        repeatBehaviour: >-
-          Rotating, so a repeated question returns the same single reply.
-
   - id: topic-ai-ward-answers
     actorId: npc-the-ai
     match:
@@ -475,25 +377,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (How do I answer a quiz question?)
-    authoring:
-      note: >-
-        Intake-only answer-form teaching: answer N, a bare N, exact option text
-        and numbering from 1. Questions about answer forms are addressed here,
-        never by topic-ai-ward-quiz. No correct option is named (N3).
-      dialoguePlan:
-        playerQuestion: 'How do I answer a quiz question?'
-        intent: Teaches the three answer forms and the numbering from 1 and names no option.
-        takeaway: >-
-          An answer can be typed as answer 2, a bare 2 or the exact option text,
-          and the numbering starts at 1.
-        scopeCheck: >-
-          Active only in room-assistance-intake. Inactive elsewhere in the ward and
-          outside it.
-        promptPromise: '(How do I answer a quiz question?)'
-        repeatBehaviour: >-
-          Rotating, so a repeated question returns the other reply. Neither reply
-          names an option.
-
   - id: topic-ai-ward-hints
     actorId: npc-the-ai
     match:
@@ -516,27 +399,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (What does the hint command do?)
-    authoring:
-      note: >-
-        Intake-only hint teaching: a separate command that nudges without giving
-        the answer, costs no score and has a cooldown. Distinct subject; no answer
-        is supplied here (H2, H3).
-      dialoguePlan:
-        playerQuestion: 'What does the hint command do?'
-        intent: >-
-          Explains the separate hint command, its nudge only behaviour, its zero
-          score cost and its cooldown, without giving an answer.
-        takeaway: >-
-          hint is separate from conversation, costs no score, and nudges without
-          giving the answer.
-        scopeCheck: >-
-          Active only in room-assistance-intake. Inactive elsewhere in the ward and
-          outside it.
-        promptPromise: '(What does the hint command do?)'
-        repeatBehaviour: >-
-          Rotating, so a repeated question returns the other reply. Neither reply
-          gives an answer.
-
   - id: topic-ai-ward-failure
     actorId: npc-the-ai
     match:
@@ -559,27 +421,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (What happens if I fail?)
-    authoring:
-      note: >-
-        Intake-only zero-life, no-movement and unlimited-retry teaching, which also
-        names the game's three starting lives and separates a free retry from the
-        `restart` control. `restart` begins a new game from the start and loses
-        current progress, so it is not the retry control. Distinct subject; changes
-        no flag, life or score (P5).
-      dialoguePlan:
-        playerQuestion: 'What happens if I fail an attempt or lose a life?'
-        intent: Explains the zero life, unmoved, unlimited retry terms.
-        takeaway: >-
-          A failed attempt costs no life, leaves you where you stand, and can be
-          retried without limit.
-        scopeCheck: >-
-          Active only in room-assistance-intake. Inactive elsewhere in the ward and
-          outside it.
-        promptPromise: '(What happens if I fail?)'
-        repeatBehaviour: >-
-          Rotating, so a repeated question returns the other reply. Both replies
-          change no flag, life or score.
-
   - id: topic-ai-ward-save
     actorId: npc-the-ai
     match:
@@ -606,33 +447,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (How do I save and load my work?)
-    authoring:
-      note: >-
-        Intake-only manual browser storage and portable file teaching. Rewritten
-        after W7 finding 2, because the former claim of one save with no second
-        fallback contradicted the documented interface. The reply now names five
-        manual slots, the auto bank of the last five area arrivals, `save`, `load`,
-        `download`, `import` and `restart`, and keeps no undo (application-and-ui.md
-        §4.1 and §6, storage-schema.md §2 and §10 to §11). Ward progress still
-        depends on no destructive control or file picker.
-      dialoguePlan:
-        playerQuestion: 'How do saving, loading and restarting work?'
-        intent: >-
-          Teaches save, load, download, import and restart, names the five manual
-          slots and the auto bank of the last five area arrivals, states that the
-          live save is rewritten each turn with no undo, and keeps ward progress
-          off destructive actions.
-        takeaway: >-
-          save and load use browser storage, download and import move a portable
-          file, the Saves panel offers five manual slots and five auto slots, and
-          restart begins again.
-        scopeCheck: >-
-          Active only in room-assistance-intake. Inactive elsewhere in the ward and
-          outside it.
-        promptPromise: '(How do I save and load my work?)'
-        repeatBehaviour: >-
-          Rotating, so a repeated question returns the same single reply.
-
   - id: topic-ai-ward-demonstration
     actorId: npc-the-ai
     match:
@@ -684,47 +498,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (What is the bench lesson?)
-    authoring:
-      note: >-
-        Demonstration-only tutorial lesson. It states the goal, using a container,
-        and the five steps before it issues any command. Step one sends the player
-        to the fixed instruction card and Mateo's card line. Step two takes the key
-        and turns the lock without opening the door. Step three opens the cabinet.
-        Step four puts the block in, takes it out and closes the cabinet. Step five
-        presents the block to Mateo, and the block stays in the player's hand. The
-        second reply repeats the steps compactly,
-        recovers a locked cabinet and a given-away block, separates `show`, which
-        keeps the item in hand, from `give`, which is the permanent, optional
-        handover, and names `use practice bell` as harmless practice. The key must
-        be kept until the cabinet is unlocked: showing it is safe and giving it is
-        not. The third reply names the card as Mateo's and the crank as Kofi's,
-        sends the player to either pupil if that record is still blank, leaves the
-        cabinet practice independent of the crank, and then hands off to the
-        Records Office, the board and the dial. The topic sets no flag, starts no
-        quiz and changes no item. It covers the full demonstration command family:
-        unlock, open, close, put, use, show and give. It uses the tutorial exception
-        for command lists (A4, A5, A6; assistance-ward.md §6.2 and §9.1).
-      dialoguePlan:
-        playerQuestion: 'What is the bench lesson?'
-        intent: >-
-          States the goal and five steps for using a container, sends the player
-          through the card, key, door, block, close and show beats, names `use
-          practice bell` and the optional `give` handover, recovers the
-          locked-cabinet and given-block cases, and hands off to the Records Office.
-        takeaway: >-
-          The bench lesson is five steps: the card, the key, the open door, the
-          block in and out and the close, and showing the block. Use practice bell
-          is harmless, give is optional, and show keeps the block in hand.
-        scopeCheck: >-
-          Active only in room-assistance-demonstration. Inactive elsewhere in the
-          ward and outside it.
-        promptPromise: '(What is the bench lesson?)'
-        repeatBehaviour: >-
-          Sequence, so a repeated question moves through the compact repeat and the
-          hand-off, then stays on the hand-off. The later replies add the
-          locked-cabinet, given-block and full command-family detail without
-          changing progress.
-
   - id: topic-ai-ward-quiz-gate
     actorId: npc-the-ai
     match: { kind: askTell, objectIds: [] }
@@ -776,37 +549,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (Can I start the orientation audit early?)
-    authoring:
-      note: >-
-        W7 closure addition approved 2026-11-28. The ID was proposed by the writer
-        and ratified by the editor under D2 on 2026-11-28. It is the complement of
-        topic-ai-ward-quiz: active in Records only while quiz-assistance-orientation
-        is unpassed and at least one of the four recovery flags is missing, so
-        exactly one of the two topics answers a question about the orientation. It
-        carries no start-quiz effect and sets no flag. It names the four signed
-        records and their sources and sends the player to each classmate at the
-        source. Its pupil line asks about the orientation early, which reaches this
-        gate before all four records are signed (T6).
-      dialoguePlan:
-        playerQuestion: >-
-          I have not finished the four records yet. Can I start the audit now?
-        intent: >-
-          Refuses an early audit ask in the AI's voice and sends the player to each
-          classmate at their source, so no flag is granted and no quiz starts.
-        takeaway: >-
-          The audit waits for four signed records: Nia's observation card, Mateo's
-          instruction card, Priya's audit card and Kofi's crank.
-        scopeCheck: >-
-          Active only in room-assistance-records while quiz-assistance-orientation
-          is unpassed and at least one recovery flag is missing. Inactive once all
-          four flags are set and after the pass. It is the exact complement of
-          topic-ai-ward-quiz.
-        promptPromise: >-
-          (Can I start the orientation audit early?)
-        repeatBehaviour: >-
-          Rotating, so a repeated early ask returns the other reply. Both name the
-          four sources and neither grants progress.
-
   - id: topic-ai-ward-quiz
     actorId: npc-the-ai
     match: { kind: askTell, objectIds: [] }
@@ -847,35 +589,6 @@ conversationTopics:
         actorId: npc-the-ai
     prompt: >-
       (How do I start the orientation audit now?)
-    authoring:
-      note: >-
-        Repeatable after failure because the strategy is rotating, not once. All four
-        recovery flags gate the handoff. Quiz-passed retires it. The state effect
-        precedes start-quiz. The approved quiz's onPass and onFail effects restore
-        actorstate-ai-reluctant-guide after quiz-ended. The audit starts only from
-        its own topic selection in Records. Questions about answer forms are handled
-        by topic-ai-ward-answers and never start the quiz. Both replies restate the
-        three answer forms and the count from 1 at the point of use, so no one has
-        to walk back to the Intake mid-audit. Another AI question must not reset a
-        quiz already in progress. The runtime owner implements that guard.
-      dialoguePlan:
-        playerQuestion: 'I have all four records. How do I start the audit?'
-        intent: >-
-          States the three of four audit, zero score, zero life, unlimited retries
-          and answer forms, then starts quiz-assistance-orientation only when all
-          four recoveries are recorded.
-        takeaway: >-
-          The audit has four questions, three pass, failure costs no life, and
-          orientation starts it.
-        scopeCheck: >-
-          Active only in room-assistance-records, after all four recovery flags and
-          before the quiz is passed. Inactive earlier and after the pass.
-        promptPromise: >-
-          (How do I start the orientation audit now?)
-        repeatBehaviour: >-
-          Rotating, so a failed attempt can be retried and a repeated question
-          returns the other reply. The quiz start effect remains on every use.
-
   - id: topic-ai-ward-calibration
     actorId: npc-the-ai
     match: { kind: askTell, objectIds: [] }
@@ -909,28 +622,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (What should I do with the calibration dial?)
-    authoring:
-      note: >-
-        Records-only post-quiz lesson. It reads the board as the five record
-        checklist and the dial as the same five labels with all sockets lit. Its first
-        reply names use calibration dial, and the checklist follows. It does not ask
-        the player to choose a setting.
-      dialoguePlan:
-        playerQuestion: 'What is left before the teaching ports open?'
-        intent: >-
-          Gives use calibration dial in the dial reply first, then reads the board
-          and the five dial labels as a checklist.
-        takeaway: >-
-          All five records are lit on the dial, and typing use calibration dial is
-          the last step.
-        scopeCheck: >-
-          Active only in room-assistance-records, after the quiz is passed and
-          before the calibration puzzle is solved.
-        promptPromise: '(What should I do with the calibration dial?)'
-        repeatBehaviour: >-
-          Sequence, so the dial reply with the command comes first and the checklist
-          reply second, then the checklist repeats.
-
   - id: topic-ai-ward-complete
     actorId: npc-the-ai
     match: { kind: askTell, objectIds: [] }
@@ -955,23 +646,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (Is the ward finished?)
-    authoring:
-      note: >-
-        Area-scoped confirmation after puzzle-calibrate-assistance is solved. It
-        changes no route, flag, score or item.
-      dialoguePlan:
-        playerQuestion: 'Is the ward finished?'
-        intent: Confirms the ports are open, stamps the record and lets the ward close.
-        takeaway: >-
-          The ward is complete and the east and north teaching routes are open.
-        scopeCheck: >-
-          Active anywhere in area-assistance-ward after puzzle-calibrate-assistance
-          is solved.
-        promptPromise: '(Is the ward finished?)'
-        repeatBehaviour: >-
-          Rotating, so a repeated question returns the other reply. Both confirm
-          completion and change nothing.
-
   - id: topic-ai-ward-default
     actorId: npc-the-ai
     match: { kind: askTell, objectIds: [] }
@@ -997,18 +671,6 @@ conversationTopics:
         stateId: actorstate-ai-reluctant-guide
     prompt: >-
       (Where do I start?)
-    authoring:
-      note: >-
-        Area-scoped catch-all topic for the AI inside the ward (A6, T2). Its two
-        replies stay generic across the ward and point at the first line in the
-        current room's menu, which is that room's lesson topic. In the Records
-        Office that first line belongs to Priya, not the AI, so the replies say
-        whoever this room puts first rather than my menu. They do not name the
-        bench, the Records Office or any room. Rotating, so a repeat returns the
-        other nudge. It applies the reluctant-guide state and changes no flag. The
-        arrival-card amendment excludes the ward from topic-ai-default; the landed
-        selector then chooses this active scoped default.
-
   - id: topic-nia-observation
     actorId: npc-nia
     match: { kind: askTell, objectIds: [item-assistance-observation-card] }
@@ -1040,32 +702,6 @@ conversationTopics:
         }
     prompt: >-
       (What does the observation card show?)
-    authoring:
-      note: >-
-        The sole producer of nia-observation-recovered. The response stages Nia's
-        request, the AI's refusal, the AI turning to the player with the card open
-        on the counter, Nia's own observation, the ward's one praise line and her
-        closing admission. It does not gate on a tracked examine action or a second
-        player reply; the fixture is fixed and possession is irrelevant. It applies
-        the actor state on the single use, then prints the signed OBSERVE record
-        message.
-      dialoguePlan:
-        playerQuestion: 'Nia, what is on the observation card?'
-        intent: >-
-          Shows Nia asking the AI to describe the card, the AI refusing and turning
-          to the player, and Nia naming the chipped corner and the habit that
-          stopped her.
-        takeaway: >-
-          Nia can name the chipped corner herself, and the record is hers once she
-          says what she saw.
-        scopeCheck: >-
-          Active only in room-assistance-intake before nia-observation-recovered is
-          set.
-        promptPromise: '(What does the observation card show?)'
-        repeatBehaviour: >-
-          Once, so after recovery the topic is spent and topic-nia-recovered-default
-          answers. The flag is set on the single use.
-
   - id: topic-nia-default
     actorId: npc-nia
     match: { kind: askTell, objectIds: [] }
@@ -1089,13 +725,6 @@ conversationTopics:
     effects: []
     prompt: >-
       (What would you like to ask me, Nia?)
-    authoring:
-      note: >-
-        Intake-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag negation
-        complements topic-nia-recovered-default (A6, T2, T5). Its replies nudge the
-        player to choose the observation card line, which is the producing line,
-        and grant no flag.
-
   - id: topic-nia-recovered-default
     actorId: npc-nia
     match: { kind: askTell, objectIds: [] }
@@ -1118,11 +747,6 @@ conversationTopics:
     effects: []
     prompt: >-
       (What did you notice on the card, Nia?)
-    authoring:
-      note: >-
-        Intake-scoped post-recovery DefaultAskTellTopic. The flag condition is the
-        complement of topic-nia-default (A6, T2, T5).
-
   - id: topic-mateo-instruction
     actorId: npc-mateo
     match: { kind: askTell, objectIds: [item-assistance-instruction-card] }
@@ -1152,31 +776,6 @@ conversationTopics:
         }
     prompt: >-
       (What does the instruction card say?)
-    authoring:
-      note: >-
-        The sole producer of mateo-reading-recovered. Mateo asks the AI to take the
-        last two commands, the AI refuses, the AI turns to the player with the four
-        lines printed on the card, Mateo reads all four printed commands and the AI
-        records the reading. The fixture is fixed and possession is irrelevant. It
-        applies the actor state on the single use, then prints the signed READ record
-        message.
-      dialoguePlan:
-        playerQuestion: 'Mateo, what does the instruction card say?'
-        intent: >-
-          Shows Mateo asking the AI to take the last two commands, the AI refusing
-          and turning to the player, and Mateo reading all four commands with his own
-          pauses before naming the habit.
-        takeaway: >-
-          Mateo can read the four printed commands himself, and the card was already
-          in his hand.
-        scopeCheck: >-
-          Active only in room-assistance-demonstration before mateo-reading-recovered
-          is set.
-        promptPromise: '(What does the instruction card say?)'
-        repeatBehaviour: >-
-          Once, so after recovery the topic is spent and
-          topic-mateo-recovered-default answers. The flag is set on the single use.
-
   - id: topic-mateo-default
     actorId: npc-mateo
     match: { kind: askTell, objectIds: [] }
@@ -1200,13 +799,6 @@ conversationTopics:
     effects: []
     prompt: >-
       (What are you waiting for, Mateo?)
-    authoring:
-      note: >-
-        Demonstration-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag
-        negation complements topic-mateo-recovered-default (A6, T2, T5). Its replies
-        nudge the player to choose the instruction card line, which is the producing
-        line, and grant no flag.
-
   - id: topic-mateo-recovered-default
     actorId: npc-mateo
     match: { kind: askTell, objectIds: [] }
@@ -1229,11 +821,6 @@ conversationTopics:
     effects: []
     prompt: >-
       (What did you read on the card, Mateo?)
-    authoring:
-      note: >-
-        Demonstration-scoped post-recovery DefaultAskTellTopic. The flag condition
-        is the complement of topic-mateo-default (A6, T2, T5).
-
   - id: topic-kofi-practice-cycle
     actorId: npc-kofi
     match: { kind: askTell, objectIds: [item-assistance-practice-crank] }
@@ -1263,31 +850,6 @@ conversationTopics:
         }
     prompt: >-
       (Can you turn the practice crank, Kofi?)
-    authoring:
-      note: >-
-        The sole producer of kofi-operation-recovered. Kofi asks the AI to turn the
-        crank, the AI refuses, the AI turns to the player with the marks plain on
-        the housing, Kofi finds the start mark and completes one cycle, and the AI
-        records it. The response does not claim a runtime crank action; the fixture
-        is fixed and possession is irrelevant. It applies the actor state on the
-        single use, then prints the signed OPERATE record message.
-      dialoguePlan:
-        playerQuestion: 'Kofi, can you turn the crank?'
-        intent: >-
-          Shows Kofi asking the AI to turn the crank, the AI refusing and turning to
-          the player, and Kofi finding the start mark and completing one cycle
-          before naming the habit.
-        takeaway: >-
-          Kofi can find the start mark and turn one full cycle himself, from mark to
-          mark.
-        scopeCheck: >-
-          Active only in room-assistance-demonstration before
-          kofi-operation-recovered is set.
-        promptPromise: '(Can you turn the practice crank, Kofi?)'
-        repeatBehaviour: >-
-          Once, so after recovery the topic is spent and
-          topic-kofi-recovered-default answers. The flag is set on the single use.
-
   - id: topic-kofi-default
     actorId: npc-kofi
     match: { kind: askTell, objectIds: [] }
@@ -1310,13 +872,6 @@ conversationTopics:
     effects: []
     prompt: >-
       (What should I do at the crank, Kofi?)
-    authoring:
-      note: >-
-        Demonstration-scoped pre-recovery DefaultAskTellTopic. Its recovery-flag
-        negation complements topic-kofi-recovered-default (A6, T2, T5). Its replies
-        nudge the player to choose the practice crank line, which is the producing
-        line, and grant no flag.
-
   - id: topic-kofi-recovered-default
     actorId: npc-kofi
     match: { kind: askTell, objectIds: [] }
@@ -1337,11 +892,6 @@ conversationTopics:
     effects: []
     prompt: >-
       (How did the cycle go, Kofi?)
-    authoring:
-      note: >-
-        Demonstration-scoped post-recovery DefaultAskTellTopic. The flag condition
-        is the complement of topic-kofi-default (A6, T2, T5).
-
   - id: topic-priya-choice-start
     actorId: npc-priya
     match: { kind: askTell, objectIds: [item-assistance-audit-card] }
@@ -1371,42 +921,6 @@ conversationTopics:
         nodeId: node-priya-choice
     prompt: >-
       (What should I do about the audit card, Priya?)
-    authoring:
-      note: >-
-        Repeatable entry topic for the sticky teaching node. Its reply is Priya
-        speaking and stages the pinned dependency beat: she asks the AI to choose,
-        the AI refuses and turns to the player, and Priya says she can quote all of
-        it and still cannot choose, then asks the player to help her choose before
-        she says why. Both steps are stated without producing a flag. Priya makes
-        the choice and gives the reason; the player supplies the support. Top-level
-        not-in-node and not-choice-taken conditions make it the outside-node entry
-        before the choice only. After the choice the reason line resumes the
-        exchange. Inside the node the menu holds topic-priya-choice-made and the
-        default before the choice, then topic-priya-choice-reason and the default
-        after it. These conditions make it mutually exclusive with the reason
-        producer (T5). The fixed card cannot be carried away.
-      dialoguePlan:
-        playerQuestion: 'What should I do about the audit card, Priya?'
-        intent: >-
-          Opens the choose then justify exchange, with Priya asking the AI to
-          choose, the AI refusing and pointing the player at her, and Priya asking
-          the player to help her choose before she says why, with both steps stated
-          without producing a flag.
-        takeaway: >-
-          Priya can quote every word on the card and still cannot choose; the player
-          helps her choose, and Priya then supplies the reason.
-        scopeCheck: >-
-          Active only in room-assistance-records before priya-reasoning-recovered is
-          set. It is inactive inside node-priya-choice at every step and inactive
-          after priya-choice-taken, so it is the outside-node entry before the
-          choice only. After the choice the reason line resumes the exchange.
-        promptPromise: >-
-          (What should I do about the audit card, Priya?)
-        repeatBehaviour: >-
-          Rotating, so a repeated question re-enters the exchange without
-          producing a flag. The node keeps the exchange open until Priya has chosen
-          and said why.
-
   - id: topic-priya-default
     actorId: npc-priya
     match: { kind: askTell, objectIds: [] }
@@ -1435,20 +949,6 @@ conversationTopics:
     effects: []
     prompt: >-
       (What do you need from me, Priya?)
-    authoring:
-      note: >-
-        Records-scoped, non-producing DefaultAskTellTopic and the default inside
-        node-priya-choice. It is active before and after priya-choice-taken, inside
-        and outside the node. Before the choice the card line is offered, and after
-        it the reason line is offered, inside the node and, after the choice,
-        outside it too. Replies 1 and 3 branch on the choice. Reply 2 names both
-        lines and relies on the menu offering whichever is open. Each asks for the
-        reason once the choice is made. Priya supplies the choice and the reason;
-        the player supplies the support. The topic grants no choice or recovery
-        progress; topic-priya-choice-reason remains the sole recovery producer. It
-        is complementary with the recovered default on priya-reasoning-recovered
-        (A6, T3, T2, T5).
-
   - id: topic-priya-recovered-default
     actorId: npc-priya
     match: { kind: askTell, objectIds: [] }
@@ -1472,14 +972,6 @@ conversationTopics:
     effects: []
     prompt: >-
       (What did you write down, Priya?)
-    authoring:
-      note: >-
-        Records-scoped post-recovery catch-all topic. The flag condition is the
-        complement of topic-priya-default (A6, T2, T5). Priya speaks as the person
-        who now owns both the choice and the written reason. Its first reply is the
-        after completion confirmation: the REASON record is lit, the player helped
-        Priya and the ward can move on.
-
   - id: topic-priya-choice-made
     actorId: npc-priya
     match: { kind: askTell, objectIds: [] }
@@ -1498,31 +990,6 @@ conversationTopics:
       - { kind: set-flag, flag: priya-choice-taken, value: true }
     prompt: >-
       (You have the evidence, Priya. You can choose.)
-    authoring:
-      note: >-
-        The prompt is the player's support that lets Priya choose. Priya makes the
-        choice herself, writes it on the line beside the claim and asks the player
-        to ask her why. It is the sole producer of priya-choice-taken and records
-        the choice event, not which reading she chose, because either reading is
-        accepted and no later content branches on it. It grants no recovery flag.
-        After priya-choice-taken it is inactive and cannot intercept the reason.
-      dialoguePlan:
-        playerQuestion: 'You have the evidence, Priya. You can choose.'
-        intent: >-
-          Records that Priya has made the choice from the evidence and asks the
-          player to ask her why. It records the choice event, not which reading she
-          chose, because either reading is accepted and no later content branches on
-          it, and it produces only the choice flag.
-        takeaway: >-
-          Priya has chosen from what the evidence shows, and her reason still has
-          to be said by her.
-        scopeCheck: >-
-          Active only inside node-priya-choice before priya-choice-taken is set.
-        promptPromise: '(You have the evidence, Priya. You can choose.)'
-        repeatBehaviour: >-
-          Once, so the choice is written and the topic then becomes inactive. A
-          repeated choice reaches the node default, not a second reply.
-
   - id: topic-priya-choice-reason
     actorId: npc-priya
     match: { kind: tell, objectIds: [] }
@@ -1549,38 +1016,6 @@ conversationTopics:
       - { kind: exit-node, actorId: npc-priya }
     prompt: >-
       (Say why the evidence supports your choice, Priya.)
-    authoring:
-      note: >-
-        Explicit non-default reason topic and the sole producer of
-        priya-reasoning-recovered. It is `once`, so its single reply is spoken on the
-        completing turn and lands the flag in that same turn. It is active inside
-        node-priya-choice after priya-choice-taken and before recovery, and, after
-        the choice, as a standing topic outside the node. Leaving mid-exchange and
-        returning resumes at the reason. Priya writes her own reason beside her
-        choice, points at the printed evidence, records the neutral line and names
-        the habit. Priya supplies the choice and the reason; the player supplies the
-        support. The prompt asks Priya to say why and names no fixed phrase. The game
-        records the exchange without claiming to grade arbitrary prose. It applies
-        the recovered state, prints the signed REASON record message and exits the
-        node.
-      dialoguePlan:
-        playerQuestion: 'Say why the evidence supports your choice, Priya.'
-        intent: >-
-          Takes Priya's reason, records the recovery, names the habit and closes the
-          beat.
-        takeaway: >-
-          A choice needs a reason she can point at, and Priya writes her own reason
-          beside the choice she made.
-        scopeCheck: >-
-          Active inside node-priya-choice after priya-choice-taken and before
-          priya-reasoning-recovered is set. After the choice it is also a standing
-          topic outside the node, so leaving mid-exchange and returning resumes at
-          the reason.
-        promptPromise: '(Say why the evidence supports your choice, Priya.)'
-        repeatBehaviour: >-
-          Once, so the recovery is recorded on the single use and the topic then
-          retires. The recovered default answers later questions.
-
 conversationNodes:
   - id: node-priya-choice
     actorId: npc-priya
@@ -1588,19 +1023,3 @@ conversationNodes:
     topicIds:
       [topic-priya-choice-made, topic-priya-choice-reason, topic-priya-default]
     defaultTopicId: topic-priya-default
-    authoring:
-      note: >-
-        Sticky because the approved recovery deliberately needs a choice and then a
-        reason. Priya makes the choice and gives the reason; the player supplies the
-        support. Priya writes and points. topic-priya-default is the non-producing
-        node default before and after priya-choice-taken, so talk-to and a retired
-        choice grant no progress. Before the choice the menu holds
-        topic-priya-choice-made plus the default. After it, the menu holds
-        topic-priya-choice-reason plus the default, and the reason topic records
-        Priya's reason and completes the recovery. topic-priya-choice-start carries
-        top-level not-in-node and not-choice-taken conditions, so it is inactive
-        inside the node and after the choice, and cannot shadow the reason topic. No
-        onEnterEffects are declared and there is no turn timeout. Bye, leaving
-        Records or another enter-node ends the node safely. Before the choice the
-        outside resume line is the audit card line. After the choice the reason line
-        is available outside the node and resumes directly.
