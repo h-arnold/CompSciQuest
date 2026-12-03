@@ -181,15 +181,15 @@ that first screen enough to act correctly, and the rest quick to scan.
 
 Place a new doc by subject, matching the folders already in use:
 
-| Location                        | Content                                                                                                                                                         |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `docs/developer/` (root)        | Cross-cutting standards that belong to no single subsystem: this guide and the toolchain contract.                                                              |
-| `docs/developer/<subsystem>.md` | One subsystem contract each: `application-and-ui`, `areas`, `combat`, `hazards`, `hints`, `npcs`, `puzzles`, `shared-rules`.                                    |
-| `docs/developer/README.md`      | The index; one line per doc, naming what it owns.                                                                                                               |
-| root `README.md`                | Environment, toolchain and setup as a contributor meets them.                                                                                                   |
-| root `AGENTS.md`                | The delegation contract and routing signposts only.                                                                                                             |
-| `docs/content/**`               | Authored game content and content docs; owned and edited by the `docs` agent. Design decisions stay with the user; course facts stay with `docs/exam-specs/**`. |
-| `docs/coverage/COVERAGE.md`     | Readable mirror of `docs/content/spec-topics.yaml`; split-governed.                                                                                             |
+| Location                        | Content                                                                                                                                                             |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docs/developer/` (root)        | Cross-cutting standards that belong to no single subsystem: this guide and the toolchain contract.                                                                  |
+| `docs/developer/<subsystem>.md` | One subsystem contract each: `application-and-ui`, `areas`, `combat`, `hazards`, `hints`, `npcs`, `puzzles`, `shared-rules`.                                        |
+| `docs/developer/README.md`      | The index; one line per doc, naming what it owns.                                                                                                                   |
+| root `README.md`                | Game introduction and overview: premise, how the game plays, screenshots and pointers into `docs/developer/`. Setup and toolchain prose stays in `docs/developer/`. |
+| root `AGENTS.md`                | The delegation contract and routing signposts only.                                                                                                                 |
+| `docs/content/**`               | Authored game content and content docs; owned and edited by the `docs` agent. Design decisions stay with the user; course facts stay with `docs/exam-specs/**`.     |
+| `docs/coverage/COVERAGE.md`     | Readable mirror of `docs/content/spec-topics.yaml`; split-governed.                                                                                                 |
 
 Before creating a doc, check whether an owning doc already covers the subject.
 Extend that doc rather than start a rival. Split a doc when it covers subjects
@@ -209,11 +209,13 @@ docs agent then updates the mirror.
 
 ## Root README
 
-The root `README.md` is developer- and environment-facing prose in full
-docs-governance scope. Every command it shows must match a script in
-`package.json` (or a documented container step), and every version claim must
-cite the source of the pin — the Dockerfile, `package.json` or the command
-that reports the value — instead of restating version numbers.
+The root `README.md` introduces the game: premise, how it plays and pointers
+into `docs/developer/`. It is not a setup guide: environment, toolchain and
+setup prose belongs in `docs/developer/devcontainer.md` and the developer docs.
+Every command it shows must match a script in `package.json` (or a documented
+container step), and every version claim must cite the source of the pin — the
+Dockerfile, `package.json` or the command that reports the value — instead of
+restating version numbers.
 
 ## Naming
 
@@ -240,5 +242,6 @@ the authority for all of them.
   under `.opencode/scratchpad/**`, generated `src/content/authored/**`, and
   this guide — it is the standard other files are audited against, not an
   audited file.
-- Judge `README.md` as developer-facing prose; judge `COVERAGE.md` against
+- Judge `README.md` as reader-facing game introduction and overview prose;
+  judge `COVERAGE.md` against
   the split-governance rules above, not the general content rules.

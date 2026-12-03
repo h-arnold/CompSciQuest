@@ -92,7 +92,8 @@ Judge the game by what the player can see and do in the browser. Do not open
 out what the game is supposed to do. The only documentation exception is
 `docs/content/difficulty-and-fairness.md`, and only when the brief carries
 `Purpose: content playability and effectiveness review`. `package.json` and
-the root `README.md` may be read only to learn how to start the server. If you
+`docs/developer/devcontainer.md` may be read only to learn how to start the
+server. If you
 cannot start or reach the app, report `BLOCKED: <reason> — needs <owner>` and
 stop.
 

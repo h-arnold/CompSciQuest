@@ -205,13 +205,14 @@ Provide a concise handoff summary including:
 ```
 .
 ├── AGENTS.md                                            # Root contract: delegation protocol, routing, tone (docs agent may update)
-├── README.md                                            # Environment, toolchain and setup prose (in scope)
+├── README.md                                            # Game introduction and overview (in scope)
 ├── docs/
 │   ├── coverage/
 │   │   └── COVERAGE.md                                  # Readable mirror of spec-topics.yaml (docs agent owns form; content editor authors coverage facts)
 │   ├── developer/
 │   │   ├── README.md                                    # Index: one line per developer doc, naming its owned subject
 │   │   ├── documentation-style-guide.md                 # Canonical writing authority: writing rules, ownership, audit scope
+│   │   ├── devcontainer.md                              # Devcontainer image, pinned tools, bind mounts and local check commands
 │   │   ├── architecture.md                              # Layer boundaries and dependency direction, module layout, module responsibilities and code conventions.
 │   │   ├── agent-config-sync.md                         # OpenCode/Vibe single-sourcing: canonical agents/ + opencode.json, generated .opencode/ and .vibe/ files, npm run sync:vibe
 │   │   ├── testing.md                                   # Testing strategy: verification evidence, red-first scope, test-value filter, generated-copy pinning, committed save fixtures
