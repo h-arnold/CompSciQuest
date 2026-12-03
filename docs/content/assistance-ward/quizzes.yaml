@@ -3,7 +3,7 @@
 # Applicable rules: N3, N4, N5, P1, P3, P4, P5, P6, D1, D2, D3, D4
 kind: quiz
 areaId: assistance-ward
-status: draft
+status: approved
 topicIds: [tutorial-mechanics]
 
 quizzes:
