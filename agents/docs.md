@@ -33,9 +33,9 @@ Before writing any documentation update, you must:
 3. **Read the style guide**: `docs/developer/documentation-style-guide.md` is
    compulsory reading on every task and the source of truth for audience,
    writing style, ownership and what never belongs in a doc. Then read the
-   relevant `docs/developer/` docs; the root `README.md` when tooling or the
-   environment is affected; `docs/coverage/COVERAGE.md` when coverage form is
-   affected. Read the whole of any doc you will touch.
+   relevant `docs/developer/` docs, including `docs/developer/devcontainer.md`
+   when tooling or the environment is affected; `docs/coverage/COVERAGE.md` when
+   coverage form is affected. Read the whole of any doc you will touch.
 4. **Inspect JSDoc**: check JSDoc in the touched files for accuracy against
    actual behaviour. Stale JSDoc is a finding for `code-lead` — you never edit
    it.
@@ -205,13 +205,14 @@ Provide a concise handoff summary including:
 ```
 .
 ├── AGENTS.md                                            # Root contract: delegation protocol, routing, tone (docs agent may update)
-├── README.md                                            # Environment, toolchain and setup prose (in scope)
+├── README.md                                            # Game introduction and overview (in scope)
 ├── docs/
 │   ├── coverage/
 │   │   └── COVERAGE.md                                  # Readable mirror of spec-topics.yaml (docs agent owns form; content editor authors coverage facts)
 │   ├── developer/
 │   │   ├── README.md                                    # Index: one line per developer doc, naming its owned subject
 │   │   ├── documentation-style-guide.md                 # Canonical writing authority: writing rules, ownership, audit scope
+│   │   ├── devcontainer.md                              # Devcontainer image, pinned tools, bind mounts and local check commands
 │   │   ├── architecture.md                              # Layer boundaries and dependency direction, module layout, module responsibilities and code conventions.
 │   │   ├── agent-config-sync.md                         # OpenCode/Vibe single-sourcing: canonical agents/ + opencode.json, generated .opencode/ and .vibe/ files, npm run sync:vibe
 │   │   ├── testing.md                                   # Testing strategy: verification evidence, red-first scope, test-value filter, generated-copy pinning, committed save fixtures

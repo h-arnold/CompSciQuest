@@ -119,8 +119,10 @@ Run these yourself as the batches dispatch; do not delegate them:
   mismatch is an integration finding routed to `content-editor`, not fixed
   here.
 - Terminology: **CompSciQuest** consistently.
-- Root `README.md` commands against `package.json` scripts, and version
-  claims against their pin sources (Dockerfile, `package.json`, `npm ls`).
+- Root `README.md` claims and links against the developer docs: it introduces
+  the game, so premise, play and development-process statements must agree with
+  `docs/developer/**` and `docs/content/**`, and any command or version claim
+  must match its pin source (`package.json`, Dockerfile, `npm ls`).
 
 Record these with origin `central` and IDs prefixed `C-`, assigned to the
 owning batch. A central decision may add an explicitly named file outside the

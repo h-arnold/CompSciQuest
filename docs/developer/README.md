@@ -11,6 +11,12 @@ and writing rules.
 | [documentation-style-guide.md](documentation-style-guide.md) | Writing rules, audience, ownership, decision-record rules and audit scope for all developer documentation. |
 | [README.md](README.md)                                       | This index.                                                                                                |
 
+## Environment
+
+| Doc                                | Owns                                                                    |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| [devcontainer.md](devcontainer.md) | Devcontainer image, pinned tools, bind mounts and local check commands. |
+
 ## Architecture and cross-cutting contracts
 
 | Doc                                            | Owns                                                                                                                                                                               |
@@ -61,5 +67,6 @@ contract docs and the toolchain.
   from `docs/content/spec-topics.yaml`; split-governed (see
   [documentation-style-guide.md](documentation-style-guide.md#coveragemd-is-split-governed)).
 - `docs/exam-specs/` — read-only authority for course facts.
-- Root `README.md` — environment, toolchain and setup.
+- Root `README.md` — game introduction and overview: premise, how the game
+  plays, screenshots and pointers into `docs/developer/`.
 - Root `AGENTS.md` — delegation contract and routing.
