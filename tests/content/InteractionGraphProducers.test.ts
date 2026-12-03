@@ -1,7 +1,8 @@
-// Red tests for the graph's code-owned flag producers: the interaction tables
-// shared with the flag-graph gate, the engine unlock verbs and quiz onPass and
-// onFail effects. Every assertion runs through injected in-memory cards,
-// tables and ContentIo fakes; no filesystem or browser is touched.
+// Red tests for the graph's flag producers: the code-owned interaction tables
+// shared with the flag-graph gate, the engine unlock verbs, quiz onPass and
+// onFail effects and card targetedUses effects. Every assertion runs through
+// injected in-memory cards, tables and ContentIo fakes; no filesystem or
+// browser is touched.
 import { describe, expect, it } from 'vitest';
 import {
   compactCardFiles,
@@ -146,6 +147,52 @@ describe('code-owned flag producers in the interaction graph', () => {
     expect(edge.metadata['producer']).toBe('interaction-table');
     expect(edge.metadata['instrumentId']).toBe('scenery-shade-hangers');
     expect(edge.metadata['roomId']).toBe('room-sort-bay');
+  });
+
+  it('IG-21: a targetedUses set-flag effect produces an explicit sets-flag edge', async () => {
+    const graph = await graphFrom(graphCardSet());
+    const edge = graph.links.find(
+      (link) =>
+        link.relation === 'sets-flag' &&
+        link.source === nodeOf(graph, 'item-sort-plate').id &&
+        link.target === nodeOf(graph, 'plate-aligned').id,
+    );
+    expect(
+      edge,
+      'the card effect must be queryable as a sets-flag edge, not only as acts-on metadata',
+    ).toBeDefined();
+    expect(edge?.metadata['effectKind']).toBe('set-flag');
+    expect(edge?.metadata['flag']).toBe('plate-aligned');
+    expect(edge?.metadata['value']).toBe(true);
+    expect(edge?.source_file).toBe('src/content/authored/items.ts');
+    expect(edge?.source_location).toMatch(/^L\d+$/u);
+  });
+
+  it('IG-27: a table row and a card targeted use setting the same flag merge into one edge', async () => {
+    const graph = await graphFrom(graphCardSet(), {
+      ...tableSources(),
+      useInteractions: [
+        {
+          itemId: 'item-sort-plate',
+          targetId: 'item-plate-mount',
+          roomId: 'room-sort-bay',
+          flags: ['plate-aligned'],
+          requires: [],
+        },
+      ],
+    });
+    const itemId = nodeOf(graph, 'item-sort-plate').id;
+    const flagId = nodeOf(graph, 'plate-aligned').id;
+    const edges = graph.links.filter(
+      (link) =>
+        link.source === itemId &&
+        link.target === flagId &&
+        link.relation === 'sets-flag',
+    );
+    expect(edges, 'the pair must stay a single edge').toHaveLength(1);
+    expect(edges[0]?.metadata['producer']).toBe('interaction-table');
+    expect(edges[0]?.metadata['effectKind']).toBe('set-flag');
+    expect(edges[0]?.metadata['flag']).toBe('plate-aligned');
   });
 
   it('IG-33: quiz effects produce flag, topic and consequence edges', async () => {

@@ -78,6 +78,10 @@ export function emitItemEdges(context: Context): void {
         requires: list(use['requires']),
         effects: list(use['effects']),
       });
+      const effects = list(use['effects']);
+      for (const effect of effects) {
+        if (isRecord(effect)) linksForEffect(context, id, effect);
+      }
     }
   }
 }

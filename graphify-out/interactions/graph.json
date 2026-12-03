@@ -8601,6 +8601,34 @@
       }
     },
     {
+      "source": "content_item_clock_key",
+      "target": "content_master_set",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L8",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "master-set",
+        "value": true
+      }
+    },
+    {
+      "source": "content_item_clock_key",
+      "target": "content_gallery_cooled",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L8",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "gallery-cooled",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_switch_gallery",
       "target": "content_item_master_switch_lever",
       "relation": "holds",
@@ -8659,6 +8687,20 @@
             "text": "The tag fits the practice switch. A switch that is on or off belongs in the Boolean bin."
           }
         ]
+      }
+    },
+    {
+      "source": "content_item_boolean_type_tag",
+      "target": "content_boolean_bit_linked",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L11",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "boolean-bit-linked",
+        "value": true
       }
     },
     {
@@ -8723,6 +8765,20 @@
       }
     },
     {
+      "source": "content_item_type_legend",
+      "target": "content_type_sorted",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L14",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "type-sorted",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_counting_deck",
       "target": "content_item_integer_type_tag",
       "relation": "holds",
@@ -8757,6 +8813,20 @@
             "text": "The tag sits on the integer bin. Whole numbers carry straight into binary addition."
           }
         ]
+      }
+    },
+    {
+      "source": "content_item_integer_type_tag",
+      "target": "content_integer_binary_linked",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "integer-binary-linked",
+        "value": true
       }
     },
     {
@@ -8821,6 +8891,20 @@
       }
     },
     {
+      "source": "content_item_carry_token",
+      "target": "content_counting_done",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L18",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "counting-done",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_mark_racks",
       "target": "content_item_character_code_slip",
       "relation": "holds",
@@ -8855,6 +8939,20 @@
             "text": "You lay the slip beside the marks. A binary pattern can stand for one character."
           }
         ]
+      }
+    },
+    {
+      "source": "content_item_character_code_slip",
+      "target": "content_character_code_binary",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L19",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "character-code-binary",
+        "value": true
       }
     },
     {
@@ -8895,6 +8993,20 @@
       }
     },
     {
+      "source": "content_item_colour_code_chip",
+      "target": "content_pixel_colour_binary",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L20",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "pixel-colour-binary",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_mark_racks",
       "target": "content_item_glyph_tile",
       "relation": "holds",
@@ -8932,6 +9044,20 @@
       }
     },
     {
+      "source": "content_item_glyph_tile",
+      "target": "content_mosaic_framed",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L21",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "mosaic-framed",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_mark_racks",
       "target": "content_item_stamp_pad",
       "relation": "holds",
@@ -8966,6 +9092,20 @@
             "text": "You press the pad to the tile. The stamp covers the chipped corner and the grey dust stays put."
           }
         ]
+      }
+    },
+    {
+      "source": "content_item_stamp_pad",
+      "target": "content_glyphs_verified",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L22",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "glyphs-verified",
+        "value": true
       }
     },
     {
@@ -9030,6 +9170,20 @@
       }
     },
     {
+      "source": "content_item_capacity_comparison_slip",
+      "target": "content_storage_units_image",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L25",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "storage-units-image",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_signal_vault",
       "target": "content_item_depth_comparison_card",
       "relation": "holds",
@@ -9067,6 +9221,20 @@
       }
     },
     {
+      "source": "content_item_depth_comparison_card",
+      "target": "content_bit_depth_sound_image",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L26",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "bit-depth-sound-image",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_signal_vault",
       "target": "content_item_tone_wedge",
       "relation": "holds",
@@ -9101,6 +9269,20 @@
             "text": "You seat the wedge and take a clean sample. The ledger has a rate to record."
           }
         ]
+      }
+    },
+    {
+      "source": "content_item_tone_wedge",
+      "target": "content_wave_sampled",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L27",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "wave-sampled",
+        "value": true
       }
     },
     {
@@ -9150,6 +9332,20 @@
             "text": "You lay the rule along the ladder. Every step is 1024 of the one below, and the shelves are sealed."
           }
         ]
+      }
+    },
+    {
+      "source": "content_item_capacity_rule",
+      "target": "content_capacity_sealed",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L29",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "capacity-sealed",
+        "value": true
       }
     },
     {
@@ -9214,6 +9410,20 @@
       }
     },
     {
+      "source": "content_item_ratio_measure",
+      "target": "content_ratio_size_units",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L32",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "ratio-size-units",
+        "value": true
+      }
+    },
+    {
       "source": "content_room_archive_loft",
       "target": "content_item_bale_cord",
       "relation": "holds",
@@ -9248,6 +9458,20 @@
             "text": "The cord tightens and the press accepts the bale. The packer writes the ratio without a word."
           }
         ]
+      }
+    },
+    {
+      "source": "content_item_bale_cord",
+      "target": "content_archive_packed",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L33",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "archive-packed",
+        "value": true
       }
     },
     {
