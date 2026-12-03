@@ -13,7 +13,6 @@ import { withArticle } from '../../displayNames';
 import { npcHandler } from './npcHandlers';
 import {
   describeScenery,
-  examineInteraction,
   isSceneryVisible,
   putInteraction,
   sceneryDisplayName,
@@ -321,11 +320,9 @@ function examineHandler(
   command: Command,
   context: TurnContext,
 ): readonly Effect[] {
-  if (command.kind !== 'examine') return [];
-  const interaction = examineInteraction(command.targetId);
-  return interaction.length > 0
-    ? interaction
-    : [describeTarget(context, command.targetId)];
+  return command.kind === 'examine'
+    ? [describeTarget(context, command.targetId)]
+    : [];
 }
 
 function goHandler(command: Command, context: TurnContext): readonly Effect[] {
