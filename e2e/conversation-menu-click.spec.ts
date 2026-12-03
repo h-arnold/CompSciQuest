@@ -26,7 +26,11 @@ const ROUTE_REPLY =
   "The south route is always open. It leads into the Assistance Ward, a safe checkpoint where the pupil may leave and re-enter without losing a life. The east and north teaching ports wait for the ward's completion mark. Take south. Let the ward write the mark.";
 const UNKNOWN_REPLY =
   'Nothing here answers to that. Have a look around, or type help for the controls.';
-const FOCUS_OUTLINE = 'rgb(26, 79, 138) solid 2px';
+const FOCUS_OUTLINE = {
+  outlineStyle: 'solid',
+  outlineWidth: '2px',
+  outlineColor: 'rgb(26, 79, 138)',
+};
 const noConsoleErrors: () => readonly string[] = () => [];
 
 async function options(page: Page): Promise<string[]> {
@@ -176,8 +180,15 @@ test.describe('numbered conversation menu interaction', () => {
 
     await focusOptionByTab(page, option);
     expect(
-      await option.evaluate((element) => getComputedStyle(element).outline),
-    ).toBe(FOCUS_OUTLINE);
+      await option.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          outlineStyle: style.outlineStyle,
+          outlineWidth: style.outlineWidth,
+          outlineColor: style.outlineColor,
+        };
+      }),
+    ).toEqual(FOCUS_OUTLINE);
     const before = await transcriptCount(page);
     await page.keyboard.press('Enter');
 
@@ -198,8 +209,15 @@ test.describe('numbered conversation menu interaction', () => {
 
     await focusOptionByTab(page, option);
     expect(
-      await option.evaluate((element) => getComputedStyle(element).outline),
-    ).toBe(FOCUS_OUTLINE);
+      await option.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          outlineStyle: style.outlineStyle,
+          outlineWidth: style.outlineWidth,
+          outlineColor: style.outlineColor,
+        };
+      }),
+    ).toEqual(FOCUS_OUTLINE);
     const before = await transcriptCount(page);
     await page.keyboard.press('Space');
 
