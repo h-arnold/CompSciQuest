@@ -71,7 +71,7 @@ description: |-
 ```
 
 Card allocation follows the ownership rule in
-[bible §4.2](../content/content-bible.md#42-card-ownership-by-area):
+[bible §4.1](../content/content-bible.md#41-card-ownership-by-area):
 an artefact belongs in the card of the area that uses it. The validator and
 generator merge every card into the same catalogue, so this layout needs no
 special handling.
@@ -282,8 +282,9 @@ migrated areas still carry inert `special` match metadata. Standalone
 retired `special` keyword as a finding naming the owning card, so the cleanup
 list stays available in one command. `content-editor` may run `content:verify` as
 the deliberate W6 boundary exception because generation writes generated
-`src/content/authored/*.ts`. It must not author toolchain code or edit generated
-files by hand, and toolchain or verification failures go to `code-lead`.
+`src/content/authored/*.ts` and `graphify-out/interactions/graph.json` (§8). It
+must not author toolchain code or edit generated files by hand, and toolchain or
+verification failures go to `code-lead`.
 
 | Source                          | Generated output                                                                          |
 | ------------------------------- | ----------------------------------------------------------------------------------------- |
@@ -354,22 +355,23 @@ tests mix small injected fixtures with assertions over the generated
 
 ## 6. Ownership
 
-| Artefact                                                  | Owner                                         |
-| --------------------------------------------------------- | --------------------------------------------- |
-| `docs/content/**/*.yaml` and `spec-topics.yaml`           | `content-editor` via writers                  |
-| `tools/content/**` — schema, validator, gates, generator  | `code-implementer`                            |
-| `src/**`, including generated `src/content/authored/*.ts` | `code-implementer`                            |
-| `package.json` dependencies (`zod`, `yaml`) and scripts   | `code-implementer`                            |
-| `e2e/**` and `playwright.config.ts`                       | `browser-tester`                              |
-| `.opencode/scratchpad/slices/<id>/qa-report.md`           | `browser-tester` for UI slices                |
-| W7 playtest report and screenshots named in the brief     | `play-tester`, dispatched by `content-editor` |
-| `docs/developer/**` — design decisions                    | user-owned design authority                   |
-| `docs/developer/**` — style, drift, duplication           | `docs` agent (documentation-style-guide.md)   |
-| root `README.md`                                          | `docs` agent                                  |
-| `docs/coverage/COVERAGE.md` — form and mirror             | `docs` agent                                  |
-| Coverage facts in `spec-topics.yaml`                      | `content-editor` via writers                  |
-| `AGENTS.md` (delegation and routing)                      | `docs` agent                                  |
-| `opencode.json`, recorded design decisions                | user-owned                                    |
+| Artefact                                                  | Owner                                                                             |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `docs/content/**/*.yaml` and `spec-topics.yaml`           | `content-editor` via writers                                                      |
+| `tools/content/**` — schema, validator, gates, generator  | `code-implementer`                                                                |
+| `src/**`, including generated `src/content/authored/*.ts` | `code-implementer`                                                                |
+| `graphify-out/interactions/graph.json` — generated graph  | `code-implementer`; `content-editor` regenerates it through the W6 exception (§5) |
+| `package.json` dependencies (`zod`, `yaml`) and scripts   | `code-implementer`                                                                |
+| `e2e/**` and `playwright.config.ts`                       | `browser-tester`                                                                  |
+| `.opencode/scratchpad/slices/<id>/qa-report.md`           | `browser-tester` for UI slices                                                    |
+| W7 playtest report and screenshots named in the brief     | `play-tester`, dispatched by `content-editor`                                     |
+| `docs/developer/**` — design decisions                    | user-owned design authority                                                       |
+| `docs/developer/**` — style, drift, duplication           | `docs` agent (documentation-style-guide.md)                                       |
+| root `README.md`                                          | `docs` agent                                                                      |
+| `docs/coverage/COVERAGE.md` — form and mirror             | `docs` agent                                                                      |
+| Coverage facts in `spec-topics.yaml`                      | `content-editor` via writers                                                      |
+| `AGENTS.md` (delegation and routing)                      | `docs` agent                                                                      |
+| `opencode.json`, recorded design decisions                | user-owned                                                                        |
 
 Code agents never write cards or invent course facts; content agents never write
 TypeScript, schema or tooling.
@@ -386,3 +388,23 @@ the cards through `docs/graphify-out/graph.json` or the `coverage-local` MCP
 server. Never add a hand-maintained Markdown duplicate of a card: it would drift
 from the YAML. After a change to the toolchain, run `graphify update .` from the
 repository root.
+
+## 8. Interaction graph
+
+`npm run content:generate` and `npm run content:graph` both write
+`graphify-out/interactions/graph.json`, a directed, derived map of authored
+entities and the links between them. Both commands build it from one validated,
+normalised `buildCatalogues()` pass (§5): `content:generate` writes the
+TypeScript catalogues and the graph, while `content:graph` writes only the graph.
+Regenerate after a card or generator change; never hand edit the generated JSON.
+
+The graph is a derived map, not a second authority. Cards under `docs/content/`
+stay the record of implemented content (§2) and course facts stay with
+`docs/exam-specs/**` (§1). Nodes name the generated catalogue entry as
+`source_file` and `source_location`, keep `card_path` as metadata and carry
+`_origin: derived`; every link carries those fields and `confidence: EXTRACTED`.
+Cite `source_file` and `source_location` for claims about authored content: an
+edge is a lead to confirm in the cards, never a verdict. Query with `graphify query`,
+`graphify path` or `graphify explain`, passing
+`--graph graphify-out/interactions/graph.json`, or through the `interactions-local`
+MCP server (root `AGENTS.md`, "Three separate graphs").

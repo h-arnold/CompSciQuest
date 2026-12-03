@@ -35,14 +35,54 @@ function indentJson(value: unknown, spaces: number): string {
   return `${' '.repeat(spaces)}${JSON.stringify(value)}`;
 }
 
-export function emitCatalogue(spec: CatalogueEmit): string {
+export interface CatalogueEmission {
+  readonly text: string;
+  readonly locations: Readonly<Record<string, number>>;
+}
+
+export interface LineIndexEntry {
+  readonly source_file: string;
+  readonly source_location: string;
+}
+
+export type LineIndex = Readonly<Record<string, LineIndexEntry>>;
+
+// The first emitted entry sits on line 5: header, import, blank, declaration.
+const FIRST_ENTRY_LINE = 5;
+
+export function emitCatalogueIndexed(spec: CatalogueEmit): CatalogueEmission {
   const entries = spec.entries.map((entry) => indentJson(entry, 2));
   const body = entries.length === 0 ? '[]' : `[\n${entries.join(',\n')}\n]`;
-  return [
+  const text = [
     '// GENERATED FILE — do not edit. Regenerate with npm run content:generate.',
     `import type { ${spec.typeName} } from '${spec.importPath}';`,
     '',
     `export const ${spec.name}: readonly ${spec.typeName}[] = ${body};`,
     '',
   ].join('\n');
+  const locations: Record<string, number> = {};
+  for (const [index, entry] of spec.entries.entries()) {
+    const id = entry['id'];
+    if (typeof id === 'string') locations[id] = FIRST_ENTRY_LINE + index;
+  }
+  return { text, locations };
+}
+
+export function emitCatalogue(spec: CatalogueEmit): string {
+  return emitCatalogueIndexed(spec).text;
+}
+
+export function buildLineIndex(
+  emissions: readonly {
+    readonly path: string;
+    readonly locations: Readonly<Record<string, number>>;
+  }[],
+): LineIndex {
+  const index: Record<string, LineIndexEntry> = {};
+  for (const emission of emissions) {
+    for (const [id, line] of Object.entries(emission.locations)) {
+      index[id] = { source_file: emission.path, source_location: `L${line}` };
+    }
+  }
+  return index;
 }

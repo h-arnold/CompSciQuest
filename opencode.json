@@ -20,6 +20,11 @@
         "command": ["graphify-mcp", "docs/graphify-out/graph.json"],
         "cwd": "."
       },
+      "interactions-local": {
+        "type": "local",
+        "command": ["graphify-mcp", "graphify-out/interactions/graph.json"],
+        "cwd": "."
+      },
       "playwright": {
         "type": "local",
         "command": [
