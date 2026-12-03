@@ -42,7 +42,9 @@ export class GameWindow {
   private readonly loadResult: LoadResult;
   private readonly actions: SaveActions;
   private readonly outputLog = new OutputLog();
-  private readonly conversationPanel = new ConversationPanel();
+  private readonly conversationPanel = new ConversationPanel((index) => {
+    this.handleCommand(String(index));
+  });
   private readonly quizPanel = new QuizPanel();
   private readonly hintPanel = new HintPanel();
   private readonly helpPanel = new HelpPanel();

@@ -117,13 +117,15 @@ levels have all been shown. Unlock keys and thresholds stay on the card
 
 Repeated requests are rate-limited: after a hint shown on an earlier turn, a
 request before `cooldownTurns` turns have passed gets a refusal that names the
-wait. It opens with `Think about it for a moment.`, states the turn count from
-the sequence's `cooldownTurns`, and says how many ordinary commands clear the
-wait. For the ward ladders (`cooldownTurns: 2`) the line reads `Think about it
-for a moment. Give it 2 turns. One ordinary command and you can ask again.`
-The wait advances on ordinary commands. A refused request leaves the cooldown
-anchor untouched. A hint already shown this turn is not repeated: the command
-produces no new output.
+wait. It opens with `Think about it for a moment.`, then states the remaining
+wait once, as ordinary commands for that ladder. For the ward ladders
+(`cooldownTurns: 2`) the line reads `Think about it for a moment. That request
+used a turn, so ask this hint again after one more ordinary command.` The count
+is one fewer than `cooldownTurns` because the request used a turn. The wait is
+keyed on the ladder's `lastShownTurn`, so a differently targeted ladder keeps
+its own wait. A refusal leaves the anchor untouched and still advances the
+turn. A hint already shown this turn is not repeated: the command produces no
+new output.
 
 Explicit delivery runs in **phase 4**, after the puzzle system, so a puzzle
 solved in the same turn is reported before its hint

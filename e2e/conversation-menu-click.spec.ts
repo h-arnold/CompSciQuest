@@ -1,0 +1,259 @@
+// Durable coverage for the W7 conversation click affordance: matrix rows
+// W7F-CLICK-01, -02, -03 and -05. Transcript copy is pinned from the observed
+// browser output in the functional verification and QA exploration reports,
+// not from authored card prose. The click and keyboard paths submit the same
+// printed index through the existing bare-number `select-topic` seam.
+import { expect, test, type Locator, type Page } from 'playwright/test';
+import {
+  expectWorkspace,
+  seedStorage,
+  startNewGame,
+  submit,
+  transcript,
+  waitForLine,
+  watchConsole,
+} from './helpers';
+
+const PROGRAMMING_LABEL = 'What about programming?';
+const DEFAULT_LABEL = 'What should I do next?';
+const ROUTE_LABEL = 'Which route is open?';
+const OPTION_LABELS = [PROGRAMMING_LABEL, DEFAULT_LABEL, ROUTE_LABEL];
+
+// Verbatim transcript replies observed in the running app on port 5174.
+const PROGRAMMING_REPLY =
+  'A fresh sheet lists what comes next. Programming was timetabled after attendance, and I never got round to it. Honestly, I meant to.';
+const ROUTE_REPLY =
+  "The south route is always open. It leads into the Assistance Ward, a safe checkpoint where the pupil may leave and re-enter without losing a life. The east and north teaching ports wait for the ward's completion mark. Take south. Let the ward write the mark.";
+const UNKNOWN_REPLY =
+  'Nothing here answers to that. Have a look around, or type help for the controls.';
+const FOCUS_OUTLINE = 'rgb(26, 79, 138) solid 2px';
+const noConsoleErrors: () => readonly string[] = () => [];
+
+async function options(page: Page): Promise<string[]> {
+  return page.locator('.conversation-options button').allTextContents();
+}
+
+async function transcriptCount(page: Page): Promise<number> {
+  const lines = await transcript(page);
+  return lines.length;
+}
+
+async function linesSince(page: Page, count: number): Promise<string[]> {
+  const lines = await transcript(page);
+  return lines.slice(count);
+}
+
+async function openHubConversation(page: Page): Promise<void> {
+  await startNewGame(page);
+  await submit(page, 'east');
+  await waitForLine(page, 'The Network Hub');
+  await submit(page, 'talk-to AI');
+  await waitForLine(page, '> talk-to AI');
+  await expect(page.locator('.conversation-options > li')).toHaveCount(3);
+}
+
+// The command textbox keeps focus after a submission; the confirmed order is
+// body, Dark mode, Game tab, log, then the options in DOM order. Tab until the
+// requested option owns focus rather than hard-coding the tab count.
+async function focusOptionByTab(page: Page, option: Locator): Promise<void> {
+  for (let tab = 0; tab < 8; tab += 1) {
+    await page.keyboard.press('Tab');
+    const focused = await option.evaluate(
+      (element) => element === document.activeElement,
+    );
+    if (focused) return;
+  }
+  throw new Error('Conversation option was not reachable by Tab');
+}
+
+test.describe('numbered conversation menu interaction', () => {
+  let errors: () => readonly string[] = noConsoleErrors;
+  let warnings: string[] = [];
+
+  test.beforeEach(async ({ page }) => {
+    errors = watchConsole(page);
+    warnings = [];
+    page.on('console', (message) => {
+      if (message.type() === 'warning') warnings.push(message.text());
+    });
+    await seedStorage(page, {});
+  });
+
+  test.afterEach(() => {
+    expect(errors(), 'no console errors').toEqual([]);
+    expect(warnings, 'no console warnings').toEqual([]);
+  });
+
+  test('W7F-CLICK-02 — the panel keeps its labelled ordered-list DOM and authored labels', async ({
+    page,
+  }) => {
+    await startNewGame(page);
+    const panel = page.locator('.conversation-panel');
+    await expect(panel).toBeHidden();
+
+    await submit(page, 'east');
+    await submit(page, 'talk-to AI');
+
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveAttribute('role', 'region');
+    await expect(panel).toHaveAttribute('aria-label', 'Conversation');
+    await expect(panel.locator('p')).toHaveCount(1);
+    await expect(panel.locator('p').first()).toHaveText('Talking with the AI.');
+    const list = panel.locator('ol.conversation-options');
+    await expect(list).toHaveCount(1);
+    expect(
+      await list.evaluate((element) => getComputedStyle(element).listStyleType),
+    ).toBe('decimal');
+
+    const items = list.locator('li');
+    await expect(items).toHaveCount(3);
+    expect(await options(page)).toEqual(OPTION_LABELS);
+    const itemElements = await items.all();
+    for (const item of itemElements) {
+      const button = item.locator('button');
+      await expect(button).toHaveCount(1);
+      await expect(button).toHaveAttribute('type', 'button');
+      expect(await button.textContent()).toBe(await item.textContent());
+      expect(await button.textContent()).not.toMatch(/^\d/u);
+    }
+    await expect(page.locator('.output-log')).toHaveAttribute(
+      'aria-live',
+      'polite',
+    );
+  });
+
+  test('W7F-CLICK-01 regression — clicking the previously inert option now adds its reply to the transcript', async ({
+    page,
+  }) => {
+    // PLAYTEST-assistance-ward.md item 9: clicking "Which route is open?"
+    // produced no log entry and left the menu unchanged.
+    await openHubConversation(page);
+    const before = await transcriptCount(page);
+
+    await page.getByRole('button', { name: ROUTE_LABEL, exact: true }).click();
+
+    expect(await linesSince(page, before)).toEqual([
+      '> 3',
+      ROUTE_REPLY,
+      `(${ROUTE_LABEL})`,
+    ]);
+    await expect(
+      page.getByRole('button', { name: ROUTE_LABEL, exact: true }),
+    ).toHaveCount(0);
+    await expect(page.locator('.conversation-options button')).toHaveCount(2);
+  });
+
+  test('W7F-CLICK-01 — click and bare digit use the same printed index and consume the same option', async ({
+    page,
+  }) => {
+    await openHubConversation(page);
+    const beforeClick = await transcriptCount(page);
+    await page.getByRole('button', { name: ROUTE_LABEL, exact: true }).click();
+    const clicked = await linesSince(page, beforeClick);
+
+    await page.goto('./');
+    await page.getByRole('button', { name: 'New Game' }).click();
+    await expectWorkspace(page);
+    await submit(page, 'east');
+    await submit(page, 'talk-to AI');
+    const beforeTyped = await transcriptCount(page);
+    await submit(page, '3');
+
+    expect(clicked[0]).toBe('> 3');
+    expect(await linesSince(page, beforeTyped)).toEqual(clicked);
+    expect(await transcript(page)).not.toContain('> select-topic 3');
+  });
+
+  test('W7F-CLICK-03 — Tab then Enter activates the focused option', async ({
+    page,
+  }) => {
+    await openHubConversation(page);
+    const option = page.getByRole('button', {
+      name: PROGRAMMING_LABEL,
+      exact: true,
+    });
+    await expect(page.getByRole('textbox', { name: 'Command' })).toBeFocused();
+
+    await focusOptionByTab(page, option);
+    expect(
+      await option.evaluate((element) => getComputedStyle(element).outline),
+    ).toBe(FOCUS_OUTLINE);
+    const before = await transcriptCount(page);
+    await page.keyboard.press('Enter');
+
+    expect(await linesSince(page, before)).toEqual([
+      '> 1',
+      PROGRAMMING_REPLY,
+      `(${PROGRAMMING_LABEL})`,
+    ]);
+    await expect(option).toHaveCount(0);
+  });
+
+  test('W7F-CLICK-03 — Tab then Space activates the focused option', async ({
+    page,
+  }) => {
+    await openHubConversation(page);
+    const option = page.getByRole('button', { name: ROUTE_LABEL, exact: true });
+    await expect(page.getByRole('textbox', { name: 'Command' })).toBeFocused();
+
+    await focusOptionByTab(page, option);
+    expect(
+      await option.evaluate((element) => getComputedStyle(element).outline),
+    ).toBe(FOCUS_OUTLINE);
+    const before = await transcriptCount(page);
+    await page.keyboard.press('Space');
+
+    expect(await linesSince(page, before)).toEqual([
+      '> 3',
+      ROUTE_REPLY,
+      `(${ROUTE_LABEL})`,
+    ]);
+    await expect(option).toHaveCount(0);
+  });
+
+  test('W7F-CLICK-05 — a bare digit selects the printed topic and an out-of-range digit is refused', async ({
+    page,
+  }) => {
+    await openHubConversation(page);
+    const beforeValid = await transcriptCount(page);
+    await submit(page, '3');
+    expect(await linesSince(page, beforeValid)).toEqual([
+      '> 3',
+      ROUTE_REPLY,
+      `(${ROUTE_LABEL})`,
+    ]);
+
+    const beforeInvalid = await transcriptCount(page);
+    await submit(page, '3');
+    expect(await linesSince(page, beforeInvalid)).toEqual([
+      '> 3',
+      'Choose a number from 1 to 2.',
+    ]);
+    expect(await options(page)).toEqual([PROGRAMMING_LABEL, DEFAULT_LABEL]);
+  });
+
+  test('W7F-CLICK-05 — typed topic text and ask-style forms stay unknown and leave the menu intact', async ({
+    page,
+  }) => {
+    await openHubConversation(page);
+    const typedForms = [
+      DEFAULT_LABEL,
+      `(${DEFAULT_LABEL})`,
+      ROUTE_LABEL,
+      'ask AI about which route is open',
+      'route',
+    ];
+    for (const raw of typedForms) {
+      const before = await transcriptCount(page);
+      await submit(page, raw);
+      expect(await linesSince(page, before)).toEqual([
+        `> ${raw}`,
+        UNKNOWN_REPLY,
+      ]);
+      expect(await options(page)).toEqual(OPTION_LABELS);
+    }
+    expect(await transcript(page)).not.toContain(ROUTE_REPLY);
+    expect(await transcript(page)).not.toContain(PROGRAMMING_REPLY);
+    expect(await transcript(page)).not.toContain(`(${ROUTE_LABEL})`);
+  });
+});

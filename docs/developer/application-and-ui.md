@@ -954,8 +954,11 @@ buttons, and status text meets the same contrast rule as the rest of the panel.
 CSS owns layout, focus and contrast. The panel adds no styling of its own.
 
 `ConversationPanel` is a labelled region whose topic menu is an ordered list.
-Its CSS decimal markers supply each option's ordinal to assistive technology,
-so explicit numerals must not be added to the option label text or an `aria-label`.
+Each option is a `<button type="button">` in its list item, activated by click or
+keyboard; its one-based index goes through `GameWindow.handleCommand`, the same
+command path as a typed digit. CSS decimal markers on the items supply each
+ordinal to assistive technology, so no numeral or `aria-label` is added to the
+button label. Native button focus gives the visible accent focus ring.
 
 `QuizPanel`'s pass requirement `<p>` is a polite live region
 (`aria-live="polite"`), so assistive technology announces it when a quiz
@@ -1103,7 +1106,12 @@ that is suppressed in the transcript.
 
 `ConversationPanel` renders `Talking with X.` followed by the numbered
 `options` list as an `<ol class="conversation-options">` when entries exist, and
-is hidden when no conversation is active.
+is hidden when no conversation is active. Each item holds one button carrying
+exactly the option's `label` from `menuLabel`; the ordered list and its CSS
+decimal markers supply the ordinals, and the button gets no added numeral or
+`aria-label` (§7.1). Clicking or keyboard-activating it submits its one-based
+`index` through `GameWindow.handleCommand(String(index))`, the same `select-topic`
+seam as typing the bare digit.
 
 `ducksCollected` and `ducksTotal` are optional on the interface so hand-built
 views can omit them; `Game.getViewData()` always supplies both. `ducksTotal` is

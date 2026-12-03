@@ -439,6 +439,16 @@ aside[hidden],
   word-break: break-word;
 }
 
+.conversation-options button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
 .terminal input {
   width: 100%;
   padding: 0.5rem;
