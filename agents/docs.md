@@ -33,9 +33,9 @@ Before writing any documentation update, you must:
 3. **Read the style guide**: `docs/developer/documentation-style-guide.md` is
    compulsory reading on every task and the source of truth for audience,
    writing style, ownership and what never belongs in a doc. Then read the
-   relevant `docs/developer/` docs; the root `README.md` when tooling or the
-   environment is affected; `docs/coverage/COVERAGE.md` when coverage form is
-   affected. Read the whole of any doc you will touch.
+   relevant `docs/developer/` docs, including `docs/developer/devcontainer.md`
+   when tooling or the environment is affected; `docs/coverage/COVERAGE.md` when
+   coverage form is affected. Read the whole of any doc you will touch.
 4. **Inspect JSDoc**: check JSDoc in the touched files for accuracy against
    actual behaviour. Stale JSDoc is a finding for `code-lead` — you never edit
    it.

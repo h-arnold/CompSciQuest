@@ -212,10 +212,10 @@ docs agent then updates the mirror.
 The root `README.md` introduces the game: premise, how it plays and pointers
 into `docs/developer/`. It is not a setup guide: environment, toolchain and
 setup prose belongs in `docs/developer/devcontainer.md` and the developer docs.
-Every command it shows must match a script in `package.json` (or a documented
-container step), and every version claim must cite the source of the pin — the
-Dockerfile, `package.json` or the command that reports the value — instead of
-restating version numbers.
+Every npm or shell command it shows must match a script in `package.json` or a
+documented container step, and every version claim must cite the source of the
+pin — the Dockerfile, `package.json` or the command that reports the value —
+instead of restating version numbers.
 
 ## Naming
 

@@ -67,5 +67,6 @@ contract docs and the toolchain.
   from `docs/content/spec-topics.yaml`; split-governed (see
   [documentation-style-guide.md](documentation-style-guide.md#coveragemd-is-split-governed)).
 - `docs/exam-specs/` — read-only authority for course facts.
-- Root `README.md` — environment, toolchain and setup.
+- Root `README.md` — game introduction and overview: premise, how the game
+  plays, screenshots and pointers into `docs/developer/`.
 - Root `AGENTS.md` — delegation contract and routing.
