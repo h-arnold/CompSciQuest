@@ -11,6 +11,12 @@ and writing rules.
 | [documentation-style-guide.md](documentation-style-guide.md) | Writing rules, audience, ownership, decision-record rules and audit scope for all developer documentation. |
 | [README.md](README.md)                                       | This index.                                                                                                |
 
+## Environment
+
+| Doc                                | Owns                                                                    |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| [devcontainer.md](devcontainer.md) | Devcontainer image, pinned tools, bind mounts and local check commands. |
+
 ## Architecture and cross-cutting contracts
 
 | Doc                                            | Owns                                                                                                                                                                               |

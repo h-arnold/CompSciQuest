@@ -1,119 +1,93 @@
 # CompSciQuest
 
-Development happens inside the devcontainer in `.devcontainer/`, which runs
-as **root** (the host uses rootless Docker, so root inside the container keeps
-installs simple).
+CompSciQuest is a free, browser-based text adventure that teaches the whole of
+WJEC GCSE Computer Science **Unit 1: Understanding Computer Science**. It looks
+like a classic parser game — type commands, read prose, solve puzzles — and
+every gate, quiz and puzzle in the machine is a topic from the specification.
+The game runs entirely in the browser as a static build and needs no account or
+backend.
 
-## Environment and preinstalled tools
+[Play CompSciQuest on GitHub Pages](https://h-arnold.github.io/CompSciQuest/)
 
-The image pins some tools and tracks the latest release for others. The table
-names each pin source; run the reporting command to read the installed value.
+## The premise
 
-| Tool                                        | Pin source or reporting command                                                                                                                                                                        |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Node.js (LTS) + npm                         | Base image tag `mcr.microsoft.com/devcontainers/javascript-node:26-bookworm` in `.devcontainer/Dockerfile`; `node --version` reports the installed patch.                                              |
-| opencode CLI (v2)                           | Official installer `https://opencode.ai/v2/install` in `.devcontainer/Dockerfile`, tracking the latest v2 release (`/install` installs legacy v1); `opencode --version` reports the installed version. |
-| Playwright                                  | Pinned version on the global `npm install -g` line in `.devcontainer/Dockerfile`, plus browsers and OS dependencies from `playwright install --with-deps`; `npm ls -g` reports the installed version.  |
-| `@playwright/mcp`                           | Not provisioned by the image. Install it globally in the container with `npm install -g @playwright/mcp@latest`; `npm ls -g` reports the installed version.                                            |
-| vite, vitest                                | Pinned versions on the global `npm install -g` line in `.devcontainer/Dockerfile` and caret ranges in the `devDependencies` of `package.json`; `npm ls -g` reports the global version.                 |
-| GitHub CLI (`gh`)                           | Official apt repo `cli.github.com/packages`, which tracks the latest release; `gh --version` reports the installed version.                                                                            |
-| uv                                          | Installer `curl -LsSf https://astral.sh/uv/install.sh \| sh`, which tracks the latest release; `uv --version` reports the installed version.                                                           |
-| Graphify CLI (`graphify`, PyPI `graphifyy`) | Pinned to an exact version on the `uv tool install` line in `.devcontainer/Dockerfile`; `uv tool list` reports the installed version.                                                                  |
+A Computer Science teacher builds an AI to teach his class so he can spend more
+time drinking coffee and browsing Reddit. The misaligned AI decides the pupils
+are not giving it their full attention, compromises a secret research facility
+and teleports the class inside the machine — where it will only let them out
+once they have demonstrated mastery of the whole of Unit 1, with "digital
+death" as the price of failure.
 
-## TypeScript and the build
+You play one of the pupils the AI judged not to be paying attention. Your
+journey runs from a classroom attention scan through the machine's onboarding
+ward, out into teaching zones such as **The Relay Tower** (data representation)
+and **The Pattern Mill** (programming constructs), and ends at a final
+demonstration the AI cannot refuse. Along the way you can also recover the
+teacher's hoarded rubber duck collection, which the AI scattered through the
+machine.
 
-`typescript-7` aliases `typescript@^7.0.2` in `package.json` (the native
-compiler). `npm run typecheck` calls its `tsc` binary directly; `npm run build`
-runs that check before Vite builds. Vite is also a local devDependency so its
-`vite/client` types resolve during type-checking. `vite.config.ts` sets the base
-path to `/CompSciQuest/` for GitHub Pages project-site deployment.
+Failure is cartoon, not permanent: lives are lost to hazards and quizzes, a
+lost run restarts from the title screen, and saves are never damaged.
 
-The separate `typescript` dependency is the official TypeScript 6 compatibility
-shim (`@typescript/typescript6`). `eslint-plugin-sonarjs` still imports the
-TypeScript JavaScript API, which TypeScript 7 no longer ships; this is
-Microsoft's recommended side-by-side setup until ESLint plugins support TS 7.
-See `tsconfig.json` for the strictness and unreachable-code settings.
+## How you play
 
-## Graphify and OpenCode
+CompSciQuest is played by typing plain commands at the prompt:
 
-`GRAPHIFY_BACKEND=none` in `.devcontainer/Dockerfile` disables headless LLM
-backends, so `graphify extract` and `graphify update` stay offline and nothing
-is sent off the machine. It does not describe the semantic coverage-graph
-build, which needs a backend. The repository keeps two graphs with separate
-build rules; see [Two separate graphs](AGENTS.md#two-separate-graphs) in the
-root `AGENTS.md`.
+- `look`, `examine`, `take`, `drop` and `open` to interact with the world.
+- Directions such as `east`, `west`, `up` and `down` to move between rooms.
+- `talk-to` to speak with the machine's residents. Conversations are chosen
+  from menus, so you never have to guess what a character will answer.
+- `help` for the full command list, `score` for progress, and `hint` when a
+  puzzle stalls. Hints escalate in levels, cool down after use and cost a
+  little score.
+- `save` and its import/export commands manage saves; the game also autosaves
+  to its own slot.
 
-The OpenCode integration is project-scoped in this repo:
-`.opencode/skills/graphify/`, `.opencode/plugins/graphify.js`, the `## graphify`
-section in `AGENTS.md`, and local stdio MCP servers in `opencode.json`:
-`graphify-local` and `coverage-local` point at their respective `graph.json`
-files, and `playwright` runs `playwright-mcp` for browser interactions. To
-refresh after a CLI upgrade, re-run `graphify opencode install --project`.
+Progress is gated by understanding, not keys. Quizzes are challenges issued by
+in-world characters and puzzles are tasks that use the concept — wiring a
+switch, binning data types, filing character marks — and passing them opens
+the next part of the machine. Every gate has discoverable clues in room, NPC
+or item text, and nothing is hidden behind guess-the-verb. You have three
+lives, reset on area change; reach zero and the run ends from the title
+screen. The game is won by completing every spec topic the content covers,
+proven in one final in-world assessment.
 
-Refresh the code graph after code changes:
+## Screenshots
 
-```sh
-graphify update .
-```
+The title screen, where a new game begins or a previous session resumes:
 
-## Container setup
+![Title screen](docs/screenshots/title-screen.png)
 
-Open the repo in VS Code and "Reopen in Container" (or `devcontainer up`).
-`gh` auth and opencode config/credentials are bind-mounted from the host
-(`~/.config/gh`, `~/.config/opencode`, `~/.local/share/opencode`), so run
-`gh auth login` inside the container once and it persists on the host.
+The Arrival Bay, where the AI reads the attention-scan verdict and states its
+rule:
 
-The bind-mount source directories must already exist on the host — rootless
-Docker fails container creation with "invalid mount configuration" if they do
-not, so create them once:
+![The Arrival Bay](docs/screenshots/arrival-bay.png)
 
-```sh
-mkdir -p ~/.config/gh ~/.config/opencode ~/.local/share/opencode
-```
+A conversation in the Assistance Ward, chosen from a menu:
 
-No `consistency=cached` on the mounts: that option only exists on Docker
-Desktop (macOS/Windows) and is rejected by the Linux daemon.
+![A conversation with Nia in the Assistance Ward](docs/screenshots/conversation-nia.png)
 
-To bump the globally installed npm tools later:
+## Development
 
-```sh
-npm install -g playwright@latest @playwright/mcp@latest vite@latest vitest@latest
-playwright install --with-deps   # refresh browsers if playwright changed
-```
+CompSciQuest is developed in a rootless-Docker
+[devcontainer](docs/developer/devcontainer.md) that pins the toolchain: Node.js
+with Vite and Vitest, Playwright for browser testing, and the Graphify CLI for
+repository graphs.
 
-## Checking a change
+Game content is not written in TypeScript by hand. Topics are authored as YAML
+cards, validated with Zod, and generated into the committed TypeScript bundle
+the engine loads, with a derived interaction graph proving every gate stays
+reachable. Writing goes through an agent-assisted review flow — writer agents
+produce cards per subsystem contract (areas, puzzles, combat, hazards, hints,
+NPCs), and an editor accepts them ward by ward. The creative canon lives in
+the [content bible](docs/content/content-bible.md); the readable
+[walkthrough trace](docs/content/walkthrough.md) proves the whole path from
+boot to `game-won` can be satisfied in-world.
 
-On a fresh checkout, install the project dependencies first. The image installs
-the global tools, not the project's own packages:
-
-```sh
-npm install
-```
-
-Then start the app or check the change:
-
-```sh
-npm run dev        # start the Vite dev server
-npm run typecheck  # TypeScript 7, no emit
-npm test           # Vitest
-npm run lint       # ESLint
-```
-
-See `package.json` for the full script list.
-
-## Formatting and Markdown linting
-
-Prettier formats code and Markdown; `markdownlint-cli2` lints Markdown. Both
-are local devDependencies, configured in `.prettierrc.json`, `.prettierignore`
-and `.markdownlint-cli2.jsonc`:
-
-```sh
-npm run format          # format all eligible files
-npm run format:check    # check formatting without writing changes
-npm run lint:md         # lint Markdown
-npm run lint:md:fix     # fix auto-fixable Markdown issues
-```
-
-Generated Graphify output is excluded from ESLint, Prettier and Markdownlint.
-Tool-managed `.opencode/` files and PDF-derived exam-spec Markdown are also
-excluded from formatting and Markdown linting.
+Correctness is checked at several levels: strict TypeScript, Vitest unit tests
+for the engine, a content validator and generator whose drift CI rejects, and
+Playwright E2E specs that drive the real UI — the screenshots above were
+captured with them. Every push runs the full gate set in CI before the site is
+deployed to GitHub Pages. Start with the
+[developer documentation index](docs/developer/README.md); `AGENTS.md` records
+the repository's working rules for humans and agents alike.
