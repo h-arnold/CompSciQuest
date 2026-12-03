@@ -7,14 +7,18 @@
 import { appendLine } from './appendLine';
 import { renderBlock, renderInline } from './markdown/renderMarkdown';
 
-export function appendPlain(parent: HTMLElement, text: string): void {
-  appendLine(parent, text);
+export function appendPlain(parent: HTMLElement, text: string): HTMLElement {
+  return appendLine(parent, text);
 }
 
-export function appendMarkdownBlock(parent: HTMLElement, text: string): void {
+export function appendMarkdownBlock(
+  parent: HTMLElement,
+  text: string,
+): HTMLElement {
   const wrapper = document.createElement('div');
   wrapper.append(...renderBlock(text));
   parent.append(wrapper);
+  return wrapper;
 }
 
 export function appendMarkdownInline(parent: HTMLElement, text: string): void {

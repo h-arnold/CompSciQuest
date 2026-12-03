@@ -1,7 +1,10 @@
-// UI-LOGSCROLL-01/02/03 — browser E2E for OutputLog scroll behaviour on an
+// UI-LOGSCROLL-01..05 — browser E2E for OutputLog scroll behaviour on an
 // overflowing `.output-log`. Pins observable scroll geometry and the
 // `role="log"` / `aria-live="polite"` seam, not private internals; no generated
-// copy is re-pinned. Confirmed by browser exploration QA and W7 playtest:
+// copy is re-pinned. A turn starts at its echoed command: a response shorter
+// than the panel clamps to the newest line, and a longer one leaves that first
+// line at the top so the rest is read by scrolling down. Confirmed by browser
+// exploration QA and W7 playtest:
 // .opencode/scratchpad/slices/ui-log-scroll*/qa-report.md,
 // .opencode/scratchpad/slices/ui-log-scroll-resize/qa-report.md,
 // PLAYTEST-issue1-arrival-ai-final2.md §Steps 8–12. Matrix IDs in test names.
@@ -22,25 +25,42 @@ const PIN_TOLERANCE_PX = 2;
 const WIDE = { width: 1280, height: 900 };
 const NARROW = { width: 390, height: 844 };
 
-interface ScrollGeometry {
+// A command whose response is taller than the panel at every viewport, so the
+// anchored position and the scroll range never coincide by accident.
+const LONG_RESPONSE_COMMAND = 'help';
+
+interface LogGeometry {
   readonly scrollTop: number;
-  readonly scrollHeight: number;
-  readonly clientHeight: number;
   readonly distanceFromBottom: number;
   readonly overflowing: boolean;
+  readonly paddingTop: number;
+  // Distance from the panel's inner top edge to the first line of the last
+  // turn, or null when no command echo is present.
+  readonly turnStartOffset: number | undefined;
+  readonly turnStartText: string | undefined;
 }
 
-async function scrollGeometry(page: Page): Promise<ScrollGeometry> {
+async function logGeometry(page: Page): Promise<LogGeometry> {
   return page.locator('.output-log').evaluate((element) => {
-    const scrollTop = element.scrollTop;
-    const scrollHeight = element.scrollHeight;
-    const clientHeight = element.clientHeight;
+    const paddingTop = Number(
+      getComputedStyle(element).paddingTop.replace('px', ''),
+    );
+    const panelTop = element.getBoundingClientRect().top + element.clientTop;
+    const echoes = [...element.children].filter((child) =>
+      child.textContent?.startsWith('> '),
+    );
+    const turnStart = echoes.at(-1);
     return {
-      scrollTop,
-      scrollHeight,
-      clientHeight,
-      distanceFromBottom: scrollHeight - clientHeight - scrollTop,
-      overflowing: scrollHeight > clientHeight,
+      scrollTop: element.scrollTop,
+      distanceFromBottom:
+        element.scrollHeight - element.clientHeight - element.scrollTop,
+      overflowing: element.scrollHeight > element.clientHeight,
+      paddingTop,
+      turnStartOffset:
+        turnStart === undefined
+          ? undefined
+          : turnStart.getBoundingClientRect().top - panelTop,
+      turnStartText: turnStart?.textContent,
     };
   });
 }
@@ -51,45 +71,67 @@ async function expectLogSemantics(page: Page): Promise<void> {
   await expect(log).toHaveAttribute('aria-live', 'polite');
 }
 
-async function expectPinned(page: Page): Promise<void> {
-  await expectLogSemantics(page);
+async function expectOverflowing(page: Page): Promise<void> {
   await expect
     .poll(
       async () => {
-        const g = await scrollGeometry(page);
-        return g.overflowing;
+        const geometry = await logGeometry(page);
+        return geometry.overflowing;
       },
-      {
-        message: '.output-log overflows',
-      },
+      { message: '.output-log overflows' },
     )
     .toBe(true);
+}
+
+// The newest turn ends at the foot of the panel because its whole response fits.
+async function expectPinnedToLatest(page: Page): Promise<void> {
+  await expectLogSemantics(page);
+  await expectOverflowing(page);
   await expect
     .poll(
       async () => {
-        const g = await scrollGeometry(page);
-        return Math.abs(g.distanceFromBottom);
+        const geometry = await logGeometry(page);
+        return Math.abs(geometry.distanceFromBottom);
+      },
+      { message: 'distance from bottom is 0 within PIN_TOLERANCE_PX' },
+    )
+    .toBeLessThanOrEqual(PIN_TOLERANCE_PX);
+}
+
+// The newest turn begins at the top of the panel, with more of it below.
+async function expectTurnStartAtTop(page: Page): Promise<void> {
+  await expectLogSemantics(page);
+  await expectOverflowing(page);
+  await expect
+    .poll(async () => {
+      const geometry = await logGeometry(page);
+      return geometry.turnStartText;
+    })
+    .toBe(`> ${LONG_RESPONSE_COMMAND}`);
+  await expect
+    .poll(
+      async () => {
+        const geometry = await logGeometry(page);
+        return Math.abs(geometry.turnStartOffset! - geometry.paddingTop);
       },
       {
-        message: 'distance from bottom is 0 within PIN_TOLERANCE_PX',
+        message: 'first line of the turn sits at the top of the panel',
       },
     )
     .toBeLessThanOrEqual(PIN_TOLERANCE_PX);
-  const g = await scrollGeometry(page);
-  expect(
-    Math.abs(g.scrollTop - (g.scrollHeight - g.clientHeight)),
-  ).toBeLessThanOrEqual(PIN_TOLERANCE_PX);
+  const geometry = await logGeometry(page);
+  expect(geometry.distanceFromBottom).toBeGreaterThan(PIN_TOLERANCE_PX);
 }
 
 // Start a fresh New Game and submit ordinary `look` commands (no invented
 // trigger/precondition; `look` produces fresh output and no save/score change)
-// until the transcript overflows and the log is pinned to the newest line.
+// until the transcript overflows and each turn still fits the panel.
 async function produceOverflowingPinnedLog(page: Page): Promise<void> {
   await startNewGame(page);
   await submit(page, 'look');
   await submit(page, 'look');
   await submit(page, 'look');
-  await expectPinned(page);
+  await expectPinnedToLatest(page);
 }
 
 // Deliberate scroll-back: move to an earlier position and leave the log idle.
@@ -99,12 +141,12 @@ async function scrollBack(page: Page): Promise<number> {
   });
   await expect
     .poll(async () => {
-      const g = await scrollGeometry(page);
-      return g.scrollTop;
+      const geometry = await logGeometry(page);
+      return geometry.scrollTop;
     })
     .toBe(0);
-  const g = await scrollGeometry(page);
-  return g.scrollTop;
+  const geometry = await logGeometry(page);
+  return geometry.scrollTop;
 }
 
 interface StateSnapshot {
@@ -135,7 +177,7 @@ test.describe('UI-LOGSCROLL transcript scroll behaviour', () => {
     expect(errors(), 'no console errors').toEqual([]);
   });
 
-  test('E2E-LOGSCROLL-01 / UI-LOGSCROLL-01 — fresh output on overflowing log pins to bottom', async ({
+  test('E2E-LOGSCROLL-01 / UI-LOGSCROLL-01 — a turn that fits the panel clamps to the newest line', async ({
     page,
   }) => {
     await page.setViewportSize(WIDE);
@@ -146,7 +188,7 @@ test.describe('UI-LOGSCROLL transcript scroll behaviour', () => {
     const beforeLength = await page.locator('.output-log > div').count();
     await submit(page, 'look');
 
-    await expectPinned(page);
+    await expectPinnedToLatest(page);
     await expect
       .poll(async () => page.locator('.output-log > div').count())
       .toBeGreaterThan(beforeLength);
@@ -156,113 +198,116 @@ test.describe('UI-LOGSCROLL transcript scroll behaviour', () => {
     ).toBeVisible();
   });
 
-  test('E2E-LOGSCROLL-02 / UI-LOGSCROLL-02 — echo + Markdown block output pins; idle scroll-back not yanked; no state change; fresh output re-pins', async ({
+  test('E2E-LOGSCROLL-02 / UI-LOGSCROLL-02 — a long response starts at the top of the panel and scrolls down from there', async ({
     page,
   }) => {
-    await page.setViewportSize(WIDE);
-    await produceOverflowingPinnedLog(page);
+    // Narrow viewport: the documented mobile case where a response is taller
+    // than the panel.
+    await page.setViewportSize(NARROW);
+    await startNewGame(page);
+    await submit(page, LONG_RESPONSE_COMMAND);
 
-    // One ordinary command: player-command echo `> raw` plus Markdown block
-    // output in the same turn finishes pinned; no save/load/import/download/
-    // restart is involved.
+    await expectTurnStartAtTop(page);
+    // The rest of the response is reachable by scrolling down.
+    const atTop = await logGeometry(page);
+    await page.locator('.output-log').evaluate((element) => {
+      element.scrollTop = element.scrollHeight;
+    });
+    await expect
+      .poll(async () => {
+        const geometry = await logGeometry(page);
+        return Math.abs(geometry.distanceFromBottom);
+      })
+      .toBeLessThanOrEqual(PIN_TOLERANCE_PX);
+    const atBottom = await logGeometry(page);
+    expect(atBottom.scrollTop).toBeGreaterThan(atTop.scrollTop);
+  });
+
+  test('E2E-LOGSCROLL-03 / UI-LOGSCROLL-03 — idle scroll-back is not yanked; no state change; fresh output re-anchors', async ({
+    page,
+  }) => {
+    await page.setViewportSize(NARROW);
+    await startNewGame(page);
+    await submit(page, LONG_RESPONSE_COMMAND);
+    await expectTurnStartAtTop(page);
+
+    // One ordinary command: player-command echo plus Markdown block output in
+    // the same turn; no save/load/import/download/restart is involved.
     const beforeLength = await page.locator('.output-log > div').count();
-    await submit(page, 'look');
-    await expectPinned(page);
+    await submit(page, LONG_RESPONSE_COMMAND);
+    await expectTurnStartAtTop(page);
     await expect(
-      page.locator('.output-log').getByText('> look', { exact: true }).last(),
+      page
+        .locator('.output-log')
+        .getByText(`> ${LONG_RESPONSE_COMMAND}`, { exact: true })
+        .last(),
     ).toBeVisible();
-    // Markdown block output appended after the echo in the same turn.
     await expect
       .poll(async () => page.locator('.output-log > div').count())
       .toBeGreaterThan(beforeLength + 1);
-    await expectLogSemantics(page);
 
     // Snapshot state before an idle scroll-back.
     const beforeIdle = await stateSnapshot(page);
     const scrolledTop = await scrollBack(page);
 
-    // Idle scroll-back: no new output; the viewport is not moved back to
-    // bottom while idle; no save/score/state change.
-    await page.waitForFunction(
-      () => document.querySelector('.output-log')!.scrollTop === 0,
-    );
-    const afterIdleGeometry = await scrollGeometry(page);
-    expect(afterIdleGeometry.scrollTop).toBe(scrolledTop);
-    expect(afterIdleGeometry.distanceFromBottom).toBeGreaterThan(
-      PIN_TOLERANCE_PX,
-    );
+    // Idle scroll-back: no new output; the viewport is not moved back to the
+    // anchored or newest line while idle; no save/score/state change.
+    const afterIdle = await logGeometry(page);
+    expect(afterIdle.scrollTop).toBe(scrolledTop);
+    expect(afterIdle.distanceFromBottom).toBeGreaterThan(PIN_TOLERANCE_PX);
     expect(await stateSnapshot(page)).toEqual(beforeIdle);
     await expectLogSemantics(page);
 
-    // Fresh output after scroll-back re-pins to the bottom.
-    await submit(page, 'look');
-    await expectPinned(page);
+    // Fresh output after scroll-back re-anchors the transcript.
+    await submit(page, LONG_RESPONSE_COMMAND);
+    await expectTurnStartAtTop(page);
   });
 
-  test('E2E-LOGSCROLL-03a / UI-LOGSCROLL-03 — pinned resize re-pins at new height', async ({
+  test('E2E-LOGSCROLL-04 / UI-LOGSCROLL-04 — a following resize keeps the turn start at the top', async ({
     page,
   }) => {
     await page.setViewportSize(WIDE);
-    await produceOverflowingPinnedLog(page);
+    await startNewGame(page);
+    await submit(page, LONG_RESPONSE_COMMAND);
+    await expectTurnStartAtTop(page);
 
-    // Starting pinned on an overflowing log; snapshot state. No new output,
-    // no save/load/import/download/restart.
+    // No new output at either size; the anchored first line survives the
+    // reflow because the response stays taller than the panel.
     const before = await stateSnapshot(page);
-    const beforeResize = await scrollGeometry(page);
-    expect(beforeResize.overflowing).toBe(true);
-    expect(Math.abs(beforeResize.distanceFromBottom)).toBeLessThanOrEqual(
-      PIN_TOLERANCE_PX,
-    );
-
-    // Resize 1280×900 → 390×844.
     await page.setViewportSize(NARROW);
+    await expectTurnStartAtTop(page);
 
-    await expectPinned(page);
-    // Re-pinned at the new height; no new output needed.
-    const afterResize = await scrollGeometry(page);
-    expect(afterResize.overflowing).toBe(true);
-    expect(Math.abs(afterResize.distanceFromBottom)).toBeLessThanOrEqual(
-      PIN_TOLERANCE_PX,
-    );
+    await page.setViewportSize(WIDE);
+    await expectTurnStartAtTop(page);
     expect(await stateSnapshot(page)).toEqual(before);
-    await expectLogSemantics(page);
   });
 
-  test('E2E-LOGSCROLL-03b / UI-LOGSCROLL-03 — resize after idle scroll-back is not yanked to bottom', async ({
+  test('E2E-LOGSCROLL-05 / UI-LOGSCROLL-05 — resize after idle scroll-back is not yanked', async ({
     page,
   }) => {
-    await page.setViewportSize(WIDE);
-    await produceOverflowingPinnedLog(page);
+    await page.setViewportSize(NARROW);
+    await startNewGame(page);
+    await submit(page, LONG_RESPONSE_COMMAND);
+    await expectTurnStartAtTop(page);
 
     // Deliberate scroll-back, then idle.
     await scrollBack(page);
-    await page.waitForFunction(
-      () => document.querySelector('.output-log')!.scrollTop === 0,
-    );
     const before = await stateSnapshot(page);
-    const beforeResize = await scrollGeometry(page);
+    const beforeResize = await logGeometry(page);
     expect(beforeResize.scrollTop).toBe(0);
-    expect(beforeResize.distanceFromBottom).toBeGreaterThan(PIN_TOLERANCE_PX);
 
-    // Resize 1280×900 → 390×844 with no new output; scroll-back preserved,
-    // not re-pinned. No save/load/import/download/restart.
-    await page.setViewportSize(NARROW);
+    // Resize with no new output; scroll-back preserved, not re-anchored.
+    await page.setViewportSize(WIDE);
 
     await expectLogSemantics(page);
+    await expectOverflowing(page);
     await expect
       .poll(async () => {
-        const g = await scrollGeometry(page);
-        return g.overflowing;
-      })
-      .toBe(true);
-    // Not yanked to bottom.
-    await expect
-      .poll(async () => {
-        const g = await scrollGeometry(page);
-        return Math.abs(g.distanceFromBottom);
+        const geometry = await logGeometry(page);
+        return Math.abs(geometry.distanceFromBottom);
       })
       .toBeGreaterThan(PIN_TOLERANCE_PX);
-    const afterResize = await scrollGeometry(page);
+    const afterResize = await logGeometry(page);
     expect(afterResize.scrollTop).toBe(0);
     expect(await stateSnapshot(page)).toEqual(before);
   });

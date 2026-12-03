@@ -2,7 +2,7 @@
 // §2, §7.1). Panels are created once and toggled, never destroyed during a turn.
 import type { Clock } from '../application/Clock';
 import type { Game } from '../application/Game';
-import { metaActionOf } from '../application/MetaAction';
+import { metaActionOf, type MetaAction } from '../application/MetaAction';
 import type { LoadResult } from '../application/SaveDto';
 import type { SlotBank } from '../application/SaveManager';
 import type { ContentBundle } from '../content/ContentBundle';
@@ -60,6 +60,9 @@ export class GameWindow {
   private readonly titleScreen: TitleScreen;
   private overlayDismissed = false;
   private publishCount = 0;
+  // First line of the turn in progress. Batches published during the turn keep
+  // the panel on that line; output from outside a turn keeps the latest line.
+  private turnStart: HTMLElement | undefined;
   // Scoped to the synchronous import batch. The restored room event is the
   // only signal that a restore succeeded before its notice is published.
   private pendingImport = false;
@@ -232,13 +235,25 @@ export class GameWindow {
     const meta = metaActionOf(raw);
     const isImport =
       meta?.kind === 'import' || raw.trim().toLowerCase() === 'import';
-    this.outputLog.appendPlain([`> ${isImport ? 'import' : raw}`]);
-    this.outputLog.scrollToLatest();
+    const echo = this.outputLog.appendPlain([`> ${isImport ? 'import' : raw}`]);
+    // One scroll per turn, anchored on the echoed command, so a long response is
+    // read downwards from where it starts (application-and-ui.md §7.1).
+    this.turnStart = echo;
+    this.runCommand(meta?.kind, isImport, raw);
+    this.outputLog.scrollToTurnStart(echo);
+    this.turnStart = undefined;
+  }
+
+  private runCommand(
+    kind: MetaAction['kind'] | undefined,
+    isImport: boolean,
+    raw: string,
+  ): void {
     if (isImport) {
       void this.actions.openImport();
       return;
     }
-    switch (meta?.kind) {
+    switch (kind) {
       case 'save': {
         this.actions.save();
         return;
@@ -285,7 +300,7 @@ export class GameWindow {
       }
     }
     this.refreshPanels();
-    this.outputLog.scrollToLatest();
+    this.outputLog.scrollToTurnStart(this.turnStart);
   }
 
   private refreshPanels(): void {
