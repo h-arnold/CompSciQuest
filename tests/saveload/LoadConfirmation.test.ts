@@ -4,7 +4,7 @@
 // docs/developer/storage-schema.md §10 (L277–304), §11 (L306–335),
 // §12 (L337–358). Graph owners: Game (src/application/Game.ts:L45),
 // GameWindow (src/ui/GameWindow.ts:L32), SaveActions (src/ui/SaveControls.ts:L4),
-// OutputLog (src/ui/OutputLog.ts:L5), LoadResult (src/application/SaveDto.ts:L17).
+// OutputLog (src/ui/OutputLog.ts:L11), LoadResult (src/application/SaveDto.ts:L17).
 // E-LOADCONFIRM-02 GAP resolved by the user's explicit decision: the exact
 // success line is `Game loaded.` (the established Game saved. / Save downloaded.
 // / Game imported. pattern). No onboarding copy is touched here.

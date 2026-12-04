@@ -4137,23 +4137,10 @@
       }
     },
     {
-      "id": "content_topic_ai_unit_two_taunt",
-      "label": "topic-ai-unit-two-taunt",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L170",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "conversation-topic",
-        "card_path": "entry-interface/npcs.yaml",
-        "area_id": "entry-interface"
-      }
-    },
-    {
       "id": "content_topic_ai_why_here",
       "label": "topic-ai-why-here",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L171",
+      "source_location": "L170",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4166,7 +4153,7 @@
       "id": "content_topic_ai_failure",
       "label": "topic-ai-failure",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L172",
+      "source_location": "L171",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4179,7 +4166,7 @@
       "id": "content_topic_ai_recycling_bin",
       "label": "topic-ai-recycling-bin",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L173",
+      "source_location": "L172",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4192,7 +4179,7 @@
       "id": "content_topic_ai_respectable_yes",
       "label": "topic-ai-respectable-yes",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L174",
+      "source_location": "L173",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4205,7 +4192,7 @@
       "id": "content_topic_ai_respectable_no",
       "label": "topic-ai-respectable-no",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L175",
+      "source_location": "L174",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4218,7 +4205,7 @@
       "id": "content_topic_ai_respectable_default",
       "label": "topic-ai-respectable-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L176",
+      "source_location": "L175",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4231,7 +4218,7 @@
       "id": "content_topic_ai_default",
       "label": "topic-ai-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L177",
+      "source_location": "L176",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4244,7 +4231,7 @@
       "id": "content_topic_ai_escape",
       "label": "topic-ai-escape",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L178",
+      "source_location": "L177",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -12104,18 +12091,6 @@
     },
     {
       "source": "content_npc_the_ai",
-      "target": "content_topic_ai_unit_two_taunt",
-      "relation": "speaks",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/actors.ts",
-      "source_location": "L25",
-      "_origin": "derived",
-      "metadata": {
-        "actorId": "npc-the-ai"
-      }
-    },
-    {
-      "source": "content_npc_the_ai",
       "target": "content_topic_ai_why_here",
       "relation": "speaks",
       "confidence": "EXTRACTED",
@@ -12365,18 +12340,6 @@
       "metadata": {
         "topicId": "topic-priya-default",
         "defaultTopicId": "topic-priya-default"
-      }
-    },
-    {
-      "source": "content_node_ai_verdict",
-      "target": "content_topic_ai_unit_two_taunt",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/nodes.ts",
-      "source_location": "L9",
-      "_origin": "derived",
-      "metadata": {
-        "topicId": "topic-ai-unit-two-taunt"
       }
     },
     {
@@ -17354,7 +17317,7 @@
       "relation": "enters-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L171",
+      "source_location": "L170",
       "_origin": "derived",
       "metadata": {
         "effectKind": "enter-node",
@@ -17368,7 +17331,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L171",
+      "source_location": "L170",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -17381,7 +17344,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L172",
+      "source_location": "L171",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -17394,7 +17357,7 @@
       "relation": "enters-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L173",
+      "source_location": "L172",
       "_origin": "derived",
       "metadata": {
         "effectKind": "enter-node",
@@ -17408,7 +17371,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L173",
+      "source_location": "L172",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -17421,7 +17384,7 @@
       "relation": "exits-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L174",
+      "source_location": "L173",
       "_origin": "derived",
       "metadata": {
         "effectKind": "exit-node",
@@ -17434,7 +17397,7 @@
       "relation": "life-loss",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L175",
+      "source_location": "L174",
       "_origin": "derived",
       "metadata": {
         "effectKind": "change-lives",
@@ -17448,7 +17411,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L178",
+      "source_location": "L177",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
