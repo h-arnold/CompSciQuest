@@ -4293,10 +4293,23 @@
       }
     },
     {
+      "id": "content_node_ai_verdict",
+      "label": "node-ai-verdict",
+      "source_file": "src/content/authored/nodes.ts",
+      "source_location": "L9",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-node",
+        "card_path": "entry-interface/npcs.yaml",
+        "area_id": "entry-interface"
+      }
+    },
+    {
       "id": "content_node_ai_respectable",
       "label": "node-ai-respectable",
       "source_file": "src/content/authored/nodes.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -12712,7 +12725,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/nodes.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "_origin": "derived",
       "metadata": {
         "topicId": "topic-ai-respectable-yes"
@@ -12724,7 +12737,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/nodes.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "_origin": "derived",
       "metadata": {
         "topicId": "topic-ai-respectable-no"
@@ -12736,7 +12749,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/nodes.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "_origin": "derived",
       "metadata": {
         "topicId": "topic-ai-respectable-default",
@@ -17673,6 +17686,20 @@
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "priya-reasoning-recovered"
+      }
+    },
+    {
+      "source": "content_topic_ai_why_here",
+      "target": "content_node_ai_verdict",
+      "relation": "enters-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L170",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "enter-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-verdict"
       }
     },
     {

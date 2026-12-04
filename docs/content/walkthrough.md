@@ -73,9 +73,10 @@ counterplay are noted where they matter.
   to help you get the perfect score, notes that you have not been giving computer
   science your full attention, and says you stay inside the machine until you have
   shown you understand every Unit 1 topic. It sets
-  `npc-knows ai-ethics-and-implications`. The topic is selected from the
-  numbered menu and scoped to `room-arrival`, so it cannot swallow the other
-  scoped questions (T5).
+  `npc-knows ai-ethics-and-implications` and enters `node-ai-verdict`, which
+  declares no topics of its own, so the menu goes on with the AI's standing
+  topics. The topic is selected from the numbered menu and
+  scoped to `room-arrival`, so it cannot swallow the other scoped questions (T5).
   Its menu label is the pupil's own question and names the subject. No typed keyword
   selects this topic. The catch-all rotations restate the attention premise and the Unit 1
   demand, getting back to the Network Hub and going south to the Assistance Ward,

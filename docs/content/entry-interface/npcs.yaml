@@ -155,6 +155,7 @@ conversationTopics:
           actorId: npc-the-ai,
           topicId: ai-ethics-and-implications,
         }
+      - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-verdict }
     prompt: >-
       (Why am I here?)
   - id: topic-ai-failure
@@ -256,6 +257,11 @@ conversationTopics:
     prompt: >-
       (What should I do next?)
 conversationNodes:
+  - id: node-ai-verdict
+    actorId: npc-the-ai
+    isSticky: false
+    topicIds: []
+    defaultTopicId: topic-ai-default
   - id: node-ai-respectable
     actorId: npc-the-ai
     isSticky: false

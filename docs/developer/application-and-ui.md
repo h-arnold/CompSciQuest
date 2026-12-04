@@ -1006,6 +1006,16 @@ users can focus and scroll the transcript in every browser. It appends
 formatted events through the Markdown renderers and keeps the command echo
 plain ([§6.1](#61-event-to-view-mapping)).
 
+A turn anchors the transcript on its echoed command. Content appended during
+the turn scrolls so that echo sits at the top of the panel, clear of the border
+and padding, so a response taller than the panel is read from its first line
+and the rest is reached by scrolling down. A turn that fits inside the panel has
+no such offset inside the scroll range, so the clamp leaves it at the newest
+line. Content published outside a turn, and the first batch after the title
+screen, keep the newest line. A player scroll away from that position is left
+alone until the next turn, and a resize re-applies the current anchor only
+while the player has not scrolled away from it.
+
 Formatted events pass through a `marked`-based boundary. `renderBlock` uses
 `Lexer.lex` and `renderInline` uses `Lexer.lexInline`; both return DOM nodes built
 with `createElement`, `createTextNode`, `append` and `setAttribute`. Neither

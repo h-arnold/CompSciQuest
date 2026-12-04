@@ -7,8 +7,8 @@
 // untouched), §11 (import writes no storage key). The engine owns the failed
 // import line `That save could not be imported.`; loadFailureMessage is UI-only
 // copy for the title-bar status. Graph owners: Game.importSave
-// (src/application/Game.ts:L56), GameWindow.renderBatch (L252), SaveControls
-// (src/ui/SaveControls.ts:L17), OutputLog.clear (src/ui/OutputLog.ts:L59),
+// (src/application/Game.ts:L56), GameWindow.renderBatch (L284), SaveControls
+// (src/ui/SaveControls.ts:L17), OutputLog.clear (src/ui/OutputLog.ts:L104),
 // loadFailureMessage (src/ui/loadFailureMessage.ts:L14) and initialBatch
 // (src/application/game/viewBuilders.ts:L14).
 import { afterEach, describe, expect, it } from 'vitest';
