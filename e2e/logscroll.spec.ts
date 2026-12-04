@@ -1,10 +1,7 @@
 // UI-LOGSCROLL-01/02/03 — browser E2E for OutputLog scroll behaviour on an
 // overflowing `.output-log`. Pins observable scroll geometry and the
 // `role="log"` / `aria-live="polite"` seam, not private internals; no generated
-// copy is re-pinned. Confirmed by browser exploration QA and W7 playtest:
-// .opencode/scratchpad/slices/ui-log-scroll*/qa-report.md,
-// .opencode/scratchpad/slices/ui-log-scroll-resize/qa-report.md,
-// PLAYTEST-issue1-arrival-ai-final2.md §Steps 8–12. Matrix IDs in test names.
+// copy is re-pinned. Matrix IDs in test names.
 import { expect, test, type Page } from 'playwright/test';
 import {
   readStorage,

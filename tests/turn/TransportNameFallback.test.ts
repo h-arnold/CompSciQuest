@@ -1,5 +1,5 @@
 // TN-09: proper-casing fallback when displayName is absent
-// (content-bible.md §6; npcs.md §2). Leading articles stay lowercase, block
+// (application-and-ui.md §5.3; npcs.md §2). Leading articles stay lowercase, block
 // capitals are preserved and `ai` mechanically becomes `Ai`: the acronym `AI`
 // must be authored, with no exception table.
 import { describe, expect, it } from 'vitest';
@@ -19,10 +19,10 @@ import {
 } from '../fixtures/transportNames';
 
 // Pinned here once: the reviewed word-initial fallback for a multi-word alias
-// with no leading article (application-and-ui.md §5.3; content-bible.md §6).
+// with no leading article (application-and-ui.md §5.3).
 const HAND_MULTIWORD_FALLBACK_LINE = 'You hand CLIVE to Former Pupil.';
 
-describe('transport display-name fallback (content-bible.md §6)', () => {
+describe('transport display-name fallback (application-and-ui.md §5.3)', () => {
   it('TN-09: a multi-word role alias keeps its leading article lowercase', () => {
     const actor = transportActor({
       id: 'npc-tn-tutor',

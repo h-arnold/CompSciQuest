@@ -129,8 +129,8 @@ test.describe('numbered conversation menu interaction', () => {
   test('W7F-CLICK-01 regression — clicking the previously inert option now adds its reply to the transcript', async ({
     page,
   }) => {
-    // PLAYTEST-assistance-ward.md item 9: clicking "Which route is open?"
-    // produced no log entry and left the menu unchanged.
+    // Regression: clicking "Which route is open?" used to produce no log entry
+    // and leave the menu unchanged.
     await openHubConversation(page);
     const before = await transcriptCount(page);
 

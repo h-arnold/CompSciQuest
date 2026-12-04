@@ -78,7 +78,7 @@ function solveEffects(puzzle: Puzzle, wasUnsolved: boolean): readonly Effect[] {
     : [];
   const { topicId } = puzzle;
   // An authored completion already emits topic-completed; deriving another
-  // would show the outcome twice (PLAYTEST_ISSUES.md §22).
+  // would show the outcome twice.
   const alreadyCompleted =
     topicId !== undefined &&
     puzzle.onSolve.some(

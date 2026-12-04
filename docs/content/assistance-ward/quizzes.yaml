@@ -6,6 +6,21 @@ areaId: assistance-ward
 status: approved
 topicIds: [tutorial-mechanics]
 
+authoring:
+  notes: >-
+    Teaching and retrieval map: q-ao-01 retrieves the answer forms (`answer
+    N`, a bare `N`, exact option text), taught by topic-ai-ward-answers in the
+    Intake Bay and by the audit itself; q-ao-02 retrieves unlock versus open,
+    taught by topic-ai-ward-demonstration at the cabinet; q-ao-03 retrieves
+    the hint and failure terms, taught by topic-ai-ward-hints and
+    topic-ai-ward-failure in the Intake; q-ao-04 retrieves the save controls,
+    taught by topic-ai-ward-save in the Intake. The Intake command family and
+    the conversation verbs are taught and practised but not retrieved by the
+    audit; the room prose, the three hint ladders and the calibration
+    checklist carry that ground. The quiz starts only after all four recovery
+    flags are set (topic-ai-ward-quiz), attempts are unlimited, no life is
+    lost, no move is forced, and every answer explains its key.
+
 quizzes:
   - id: quiz-assistance-orientation
     actorId: npc-the-ai

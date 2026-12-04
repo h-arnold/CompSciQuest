@@ -4,12 +4,13 @@
 
 This document defines how approved content is authored, validated and turned
 into the runtime `ContentBundle`. It specifies the **mechanism**, not course
-facts or narrative: the bible, narrative principles and subsystem documents own
-what a card means; this document owns how it is stored, checked and generated.
-Course facts come from `docs/exam-specs/wjec-unit1.md` and the cited PDF.
-`docs/content/spec-topics.yaml` is the authoring source for coverage facts and
-`docs/coverage/COVERAGE.md` is its readable mirror; the bible owns creative
-intent.
+facts or narrative: `docs/content/world-design.md`, the narrative principles and
+the subsystem documents own what a card means; this document owns how it is
+stored, checked and generated. Course facts come from
+`docs/exam-specs/wjec-unit1.md` and the cited PDF.
+`docs/content/spec-topics.yaml` is the authoring source for coverage facts;
+creative intent lives in the owning card's `authoring:` block and in
+`world-design.md`.
 
 ## 2. Authoring format
 
@@ -35,7 +36,10 @@ document metadata, the shapes of the collections a card may hold and the
 unresolved `todo` placeholder. Field names come from the subsystem documents
 (D3); the schema follows them. Cross-artefact meaning belongs to the gates in
 §4, not the schema. An item may declare a top-level `useText` with required
-`success` and optional `blocked` prose; the Zod item shape enforces that.
+`success` and optional `blocked` prose; the Zod item shape enforces that. An
+item may also declare an optional top-level `unlockText` string; the Zod item
+shape enforces that. The field belongs on the item being unlocked, not on the
+key used to unlock it.
 
 An item may also declare an optional top-level `targetedUses` array. The schema
 fixes its explicit shape. Each entry has a required string `targetId` naming an
@@ -70,9 +74,13 @@ description: |-
   Signed: ____________
 ```
 
-Card allocation follows the ownership rule in
-[bible §4.1](../content/content-bible.md#41-card-ownership-by-area):
-an artefact belongs in the card of the area that uses it. The validator and
+Card ownership follows the area that uses the entity: an artefact belongs in
+the card of the area that uses it, never parked in an unrelated zone for
+convenience. Cross-card `actorId` binding is permitted — the `npc-content`
+gate resolves actor IDs across the whole card set, so a topic may bind to an
+actor declared in another area's card — and when a topic is scoped to a room in
+another area, its topic card moves with that room. Which area card owns each
+artefact is recorded in the owning card's `authoring:` block. The validator and
 generator merge every card into the same catalogue, so this layout needs no
 special handling.
 
@@ -83,14 +91,12 @@ A world is declared once, in the `worlds` collection of the area whose
 `docs/content/spec-topics.yaml` grows as topics are created; do not enumerate
 the specification up front. Each entry follows the `SpecTopic` contract in
 [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures) and
-`src/core/scoring/SpecTopic.ts`, with `id` taken from the bible's topic index and
-mirrored by a `## Topic: <id>` heading in `docs/coverage/COVERAGE.md`. A heading
-with no `SpecTopic` entry, or the reverse, is a pending integration task, not a
-covered topic. World and area indexing stays in `SpecTopicCatalogue` and is not
+`src/core/scoring/SpecTopic.ts`, with `id` declared in `spec-topics.yaml`
+([coverage-rules.md](coverage-rules.md)). World and area indexing stays in `SpecTopicCatalogue` and is not
 repeated on the entry; these fields are what `score-content` needs. Query the
 coverage graph (`graphify` from `docs/`, or the `coverage-local` MCP server) to
-find the topics that exist, and never invent a topic that has no coverage
-heading.
+find the topics that exist, and never invent a topic that is not declared in
+`spec-topics.yaml`.
 
 **Authority of the authoring files.** Cards under `docs/content/<area-id>/` and
 `spec-topics.yaml` are the record of what the game does. A card's `authoring:`
@@ -100,8 +106,40 @@ holds the user-approved design and the zone-level decisions that precede cards.
 Once a card exists, its fields and `authoring:` block win for implemented
 content and intent; a topic file is not a second copy of card prose, IDs, flags,
 hint levels or profiles. Coverage facts — status, evidence, room IDs and score
-budgets — are authored in `spec-topics.yaml`; `COVERAGE.md` mirrors them for
-readers.
+budgets — are authored in `spec-topics.yaml`.
+
+### Authority and file split
+
+When sources disagree, resolve in this order: course facts →
+`docs/exam-specs/wjec-unit1.md` and the cited PDF; coverage facts (status,
+evidence, room IDs and score budgets) → `docs/content/spec-topics.yaml`; what
+the game does and the intent implemented → the owning YAML card, including its
+`authoring:` block; the game-wide narrative frame →
+`docs/content/world-design.md`; approved zone design → the owning topic file,
+for an area with no cards; data shape and runtime behaviour → the subsystem
+documents and `shared-rules.md`; authoring practice → the owning documents and
+subsystem contracts; creative choices → the owning card's `authoring:` block.
+
+The split follows the same order. `world-design.md` holds only material true
+across the whole game: the premise, pillars, key-node spine and standing
+topology. Zone detail lives in the area cards' `authoring:` blocks, or in a
+labelled topic file under `docs/content/topics/` until the area's first card
+exists. Course facts always cite the spec section in `wjec-unit1.md`, never a
+paraphrase.
+
+### Glossary
+
+- **world** — a group of areas; `WorldDefinition.areaIds` lists them and
+  `WorldDefinition.startAreaId` names the boot area.
+- **area / zone** — one game zone; `AreaDefinition.worldId` names its parent
+  world. "Zone" is the design word, "area" the data-shape word and the ID
+  prefix.
+- **room** — a location inside an area, carrying a `room-` ID.
+- **start point** — the room reached from the world's `startAreaId`, then that
+  area's `startRoomId`.
+
+The data shapes are owned by
+[application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions).
 
 ### Review labels
 
@@ -241,17 +279,17 @@ gate `shape` and the path of the room card that owns the problem. Target
 existence stays with `content-ids`, so a shape finding never substitutes for a
 missing target.
 
-| Gate             | Checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `content-ids`    | Unique artefact IDs; globally unique aliases across items and actors; ID prefixes from the fixed set in `tools/content/gates/contentIds.ts`; every topic ID used by a card, room, puzzle or quiz resolves to a `## Topic: <id>` heading in `COVERAGE.md` or a declared spec topic; hint targets name a declared topic, puzzle, quiz or room; every exit target, `move-player` target and area `startRoomId` names a declared room; item `initialRoom` names a declared room or a declared non-portable item fixture, and a portable item or undeclared ID fails; exit directions valid. |
-| `quiz-content`   | `1 <= passMark <= questionIds.length`; every questionIds entry names a declared question; every question has at least one correct option within range; explanation non-empty; an AO tag and a difficulty in `authoring`; at least one AO1 and one AO2 per quiz; `onPass` sets `quiz-passed:<id>` and emits `complete-topic`; `onFail` includes `change-lives`.                                                                                                                                                                                                                          |
-| `puzzle-graph`   | `dependsOn` IDs exist; the graph is acyclic; requirements are action-set flags rather than bare `has-item`; at least two `authoring.clues`; `topicId` names a declared spec topic.                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `world-graph`    | Exactly one `worlds` declaration per world and every `definition.worldId` resolves; a world is declared by the area its `startAreaId` names; `startAreaId` and that area's `startRoomId` resolve by ID; when several worlds are declared, the world owning the authored start area is first in declaration order, because `GameState.createInitial()` boots from `worlds.all[0]`; every room is reachable from an area's `startRoomId`; every `covered` topic with evidence has a `complete-topic` completion source.                                                                   |
-| `hint-content`   | 2–4 levels in ascending order from 1; unlock keys from the counter namespaces; targets name a declared spec topic, puzzle, quiz or room; no level matches answer-revealing phrasing; `scorePenalty` absent or 0.                                                                                                                                                                                                                                                                                                                                                                        |
-| `hazard-content` | `authoring.telegraph` present; effects from the shared union and no `set-puzzle-*`; a declared `schedule` has positive `remainingTurns`; the area's `startRoomId` names a declared room.                                                                                                                                                                                                                                                                                                                                                                                                |
-| `npc-content`    | Defined in [npcs.md §10](npcs.md#10-structural-validation-gates), including the T5 overlap proof and the clause that reports an authored topic with a missing or blank `prompt`. Fix by adding a non blank `prompt` to the topic. `content:validate` also reports every remaining `special` keyword as a finding. Generation runs the gate with that retired keyword clause unchecked and `topicOverlap` enabled, and emits no keyword matching. It runs at authoring time and again before generation; it does not run against the runtime bundle.                                     |
-| `score-content`  | Every room, puzzle and quiz declares a non-negative integer `score`; every `spec-topics.yaml` entry carries the `SpecTopic` fields declared in [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures) and a non-empty evidence note; the mapped room, puzzle and quiz scores total at most `maxScore` ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)); every area's `startRoomId` names a declared room.                                                                                                                |
-| `flag-graph`     | Every `flag-set` condition and every `targetedUses` `requires` entry names a flag that a card `set-flag` effect, a code-owned interaction table row (`USE_INTERACTIONS`, `PUT_INTERACTIONS`, `AUTHORED_USES` in `src/core/commands/interactionTables.ts`) or an engine lock verb (`door-unlocked:`, `container-unlocked:`) actually sets; a producer no card consumes is not a finding. This is the machine check behind the Stage 3 flag map ([content-editor.md](../../.opencode/agents/content-editor.md#design-stages-w1w2)).                                                       |
+| Gate             | Checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content-ids`    | Unique artefact IDs; globally unique aliases across items and actors; ID prefixes from the fixed set in `tools/content/gates/contentIds.ts`; every topic ID used by a card, room, puzzle or quiz resolves to a declared spec topic; hint targets name a declared topic, puzzle, quiz or room; every exit target, `move-player` target and area `startRoomId` names a declared room; item `initialRoom` names a declared room or a declared non-portable item fixture, and a portable item or undeclared ID fails; exit directions valid.            |
+| `quiz-content`   | `1 <= passMark <= questionIds.length`; every questionIds entry names a declared question; every question has at least one correct option within range; explanation non-empty; an AO tag and a difficulty in `authoring`; at least one AO1 and one AO2 per quiz; `onPass` sets `quiz-passed:<id>` and emits `complete-topic`; `onFail` includes `change-lives`.                                                                                                                                                                                      |
+| `puzzle-graph`   | `dependsOn` IDs exist; the graph is acyclic; requirements are action-set flags rather than bare `has-item`; at least two `authoring.clues`; `topicId` names a declared spec topic.                                                                                                                                                                                                                                                                                                                                                                  |
+| `world-graph`    | Exactly one `worlds` declaration per world and every `definition.worldId` resolves; a world is declared by the area its `startAreaId` names; `startAreaId` and that area's `startRoomId` resolve by ID; when several worlds are declared, the world owning the authored start area is first in declaration order, because `GameState.createInitial()` boots from `worlds.all[0]`; every room is reachable from an area's `startRoomId`; every `covered` topic with evidence has a `complete-topic` completion source.                               |
+| `hint-content`   | 2–4 levels in ascending order from 1; unlock keys from the counter namespaces; targets name a declared spec topic, puzzle, quiz or room; no level matches answer-revealing phrasing; `scorePenalty` absent or 0.                                                                                                                                                                                                                                                                                                                                    |
+| `hazard-content` | `authoring.telegraph` present; effects from the shared union and no `set-puzzle-*`; a declared `schedule` has positive `remainingTurns`; the area's `startRoomId` names a declared room.                                                                                                                                                                                                                                                                                                                                                            |
+| `npc-content`    | Defined in [npcs.md §10](npcs.md#10-structural-validation-gates), including the T5 overlap proof and the clause that reports an authored topic with a missing or blank `prompt`. Fix by adding a non blank `prompt` to the topic. `content:validate` also reports every remaining `special` keyword as a finding. Generation runs the gate with that retired keyword clause unchecked and `topicOverlap` enabled, and emits no keyword matching. It runs at authoring time and again before generation; it does not run against the runtime bundle. |
+| `score-content`  | Every room, puzzle and quiz declares a non-negative integer `score`; every `spec-topics.yaml` entry carries the `SpecTopic` fields declared in [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures) and a non-empty evidence note; the mapped room, puzzle and quiz scores total at most `maxScore` ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)); every area's `startRoomId` names a declared room.                                                                            |
+| `flag-graph`     | Every `flag-set` condition and every `targetedUses` `requires` entry names a flag that a card `set-flag` effect, a code-owned interaction table row (`USE_INTERACTIONS`, `PUT_INTERACTIONS`, `AUTHORED_USES` in `src/core/commands/interactionTables.ts`) or an engine lock verb (`door-unlocked:`, `container-unlocked:`) actually sets; a producer no card consumes is not a finding. This is the machine check behind the Stage 3 flag map ([content-editor.md](../../.opencode/agents/content-editor.md#design-stages-w1w2)).                   |
 
 ### Free-text topic-overlap proof
 
@@ -327,7 +365,10 @@ runtime types declare. For exits that declare it, `bundleOf()` copies the option
 `src/content/authored/rooms.ts` and omitted when the card has no value. For items
 that includes `useText`: `bundleOf()` maps the
 card's `success` and any `blocked` prose into `ItemDefinition.useText`, omitting
-the field when the card has none. An authored `targetedUses` array is copied
+the field when the card has none. An authored `unlockText` string is copied into
+`ItemDefinition.unlockText` the same way, emitted in
+`src/content/authored/items.ts` and omitted when the card has none. An authored
+`targetedUses` array is copied
 mechanically into the canonical `ItemDefinition` in the same way, with every
 `targetId`, `roomId`, `requires` and `effects` value taken verbatim from the card
 and nothing invented. The field is omitted when the card has none. Validation
@@ -368,7 +409,6 @@ tests mix small injected fixtures with assertions over the generated
 | `docs/developer/**` — design decisions                    | user-owned design authority                                                       |
 | `docs/developer/**` — style, drift, duplication           | `docs` agent (documentation-style-guide.md)                                       |
 | root `README.md`                                          | `docs` agent                                                                      |
-| `docs/coverage/COVERAGE.md` — form and mirror             | `docs` agent                                                                      |
 | Coverage facts in `spec-topics.yaml`                      | `content-editor` via writers                                                      |
 | `AGENTS.md` (delegation and routing)                      | `docs` agent                                                                      |
 | `opencode.json`, recorded design decisions                | user-owned                                                                        |
@@ -421,21 +461,21 @@ consequence edges from the quiz, so `quiz-passed:*` flags resolve in queries
 alongside card-produced flags. Flags produced only at runtime outside these
 seams remain out of scope.
 
-### Reading the graph per agent
+### Reading the graph per writer skill
 
 An edge is a lead to confirm in the cards, never a verdict. Typical reads per
-role:
+role — the `writer` loads the named skill for the domain:
 
-| Agent          | Question                                 | Query                                                             |
-| -------------- | ---------------------------------------- | ----------------------------------------------------------------- |
-| content-editor | what a slice touches; load-bearing flags | `god-nodes`, `affected "<id>" --relation requires-flag`           |
-| area-writer    | existing bindings for an entity          | `explain "<entity>"`                                              |
-| npc-writer     | actor states and topic wiring            | `query "actorstate <actor id>"`                                   |
-| puzzle-writer  | flag setter and PDG chain                | `path "<item>" "<flag>"`, `depends-on` edges                      |
-| hazard-writer  | trigger placement and reachability       | `requires-room` edges                                             |
-| hint-writer    | aid targets                              | `targets` edges                                                   |
-| quiz-writer    | teaching coverage                        | `starts-quiz`, `contains-question`, `references-spec-topic` edges |
-| play-tester    | expected path for the focus              | `path "room-arrival" "<goal room>"`                               |
+| Skill            | Question                                 | Query                                                             |
+| ---------------- | ---------------------------------------- | ----------------------------------------------------------------- |
+| content-editor   | what a slice touches; load-bearing flags | `god-nodes`, `affected "<id>" --relation requires-flag`           |
+| `area-writing`   | existing bindings for an entity          | `explain "<entity>"`                                              |
+| `npc-writing`    | actor states and topic wiring            | `query "actorstate <actor id>"`                                   |
+| `puzzle-writing` | flag setter and PDG chain                | `path "<item>" "<flag>"`, `depends-on` edges                      |
+| `hazard-writing` | trigger placement and reachability       | `requires-room` edges                                             |
+| `hint-writing`   | aid targets                              | `targets` edges                                                   |
+| `quiz-writing`   | teaching coverage                        | `starts-quiz`, `contains-question`, `references-spec-topic` edges |
+| play-tester      | expected path for the focus              | `path "room-arrival" "<goal room>"`                               |
 
 Item `targetedUses` set-flag effects resolve as explicit `sets-flag` edges, so
 one `sets-flag` hop answers "what sets this flag"; `requires-flag` edges name

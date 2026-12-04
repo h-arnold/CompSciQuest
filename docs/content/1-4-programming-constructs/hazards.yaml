@@ -3,8 +3,21 @@ areaId: 1-4-programming-constructs
 status: approved
 topicIds: [algorithms-and-pseudocode, programming-constructs]
 
-# Three hazards for The Pattern Mill (ids and designs ratified in
-# topics/1-4-1-programming-constructs.md §7). Every failure returns to the
+authoring:
+  notes: >-
+    Palette selection (ratified 2026-11-25, D2): machine faults lead with the
+    pick avalanche; corruption is the dried dye pad; cartoon school is the
+    cousin's PATTERN WORKBOOK, a tempting-object detour and not a quiz. Three
+    palette themes, three different trap shapes, no room carries two hazards,
+    and the level start (room-pattern-bureau) and the Finished Rail stay
+    clean. A hazard never starts a quiz (hazards.md opens on this: hazards are separate from quiz combat, and §4's failure-effects list allows none). Flavour bar: the
+    quality book's STACK: OVERFLOWED fields are in-world colour only, never in
+    teaching text, a quiz item, a hint, an NPC explanation presented as fact,
+    a coverage evidence note or a topic entry; "stack overflow" is not Unit 1
+    vocabulary and must not be taught or asserted anywhere.
+
+# Three hazards for The Pattern Mill (ids and designs ratified in the
+# accepted cards, D2). Every failure returns to the
 # area's startRoomId, room-pattern-bureau (declared on the area card).
 
 hazards:
@@ -37,11 +50,11 @@ hazards:
     once: true
     authoring:
       telegraph: >-
-        H1 — two in-room telegraphs, both readable before this hazard can arm; the risky moment is the first re-entry after the Colour Court's demonstration passes. (1) The yellowed tally card in the `room-colour-court` description, warning that the pile is "one sheet from going over" (rooms card, wave 1; topic file §7). (2) The Shed Opener's line about the pile, carried in the rooms card and in her NPC dialogue (npcs card, wave 1). Neither telegraph is authored in this card; the rooms and NPC cards own the exact strings. Because the hazard arms only once `quiz-colour-court` has been passed, the player has always had a full visit in which to read both clues before any armed entry; room-entry hazards also fire after the initial room description (hazards.md §8), so the clues are read in the same turn even then.
+        H1 — two in-room telegraphs, both readable before this hazard can arm; the risky moment is the first re-entry after the Colour Court's demonstration passes. (1) The yellowed tally card in the `room-colour-court` description, warning that the pile is "one sheet from going over" (rooms card). (2) The Shed Opener's line about the pile, carried in the rooms card and in her NPC dialogue (npcs card, wave 1). Neither telegraph is authored in this card; the rooms and NPC cards own the exact strings. Because the hazard arms only once `quiz-colour-court` has been passed, the player has always had a full visit in which to read both clues before any armed entry; room-entry hazards also fire after the initial room description (hazards.md §3), so the clues are read in the same turn even then.
       counterplay: >-
-        Real counterplay sits in staying with the work: once `quiz-colour-court` is passed the player is already in the court, and finishing the give-back and the selection puzzle there sets `colours-lifted` (topic file §10, the selection fix flag) without a room-enter event firing, so the avalanche never trips. A player who leaves with the mending half-done steps back into a telegraphed room; `once: true` bounds the penalty to that single armed entry, re-entry after the burial is safe (the pile leans but holds), and no puzzle progress or topic state is touched (H1). Staying out of the court between demonstration and mending also avoids it.
+        Real counterplay sits in staying with the work: once `quiz-colour-court` is passed the player is already in the court, and finishing the give-back and the selection puzzle there sets `colours-lifted` (the selection fix flag, produced by puzzle-lift-the-shed's onSolve in the puzzles card) without a room-enter event firing, so the avalanche never trips. A player who leaves with the mending half-done steps back into a telegraphed room; `once: true` bounds the penalty to that single armed entry, re-entry after the burial is safe (the pile leans but holds), and no puzzle progress or topic state is touched (H1). Staying out of the court between demonstration and mending also avoids it.
       pillar: >-
-        P-b, P-d — selection is the shed, decided by a plate; the avalanche is the mill's own stuck verdict, buried deadpan. The failure text is the written record of the room's own lesson (every pick urgent, routine never offered) and never names the stacking, the incident book's fields or any incident wording (flavour bar, topic file §7).
+        P-b, P-d — selection is the shed, decided by a plate; the avalanche is the mill's own stuck verdict, buried deadpan. The failure text is the written record of the room's own lesson (every pick urgent, routine never offered) and never names the stacking, the incident book's fields or any incident wording (the flavour bar recorded in this card's notes).
       hintsNote: >-
         No hint is offered during or for this hazard: hazards are brief penalties, not puzzles (H1; hazards.md §4). This card attaches no hint sequence and cites no hint id; the area's hint ladders stay with the wave-2 hints card.
 
@@ -66,9 +79,9 @@ hazards:
     once: true
     authoring:
       telegraph: >-
-        H1 — two in-room telegraphs, read on any entry before this hazard can fire. (1) The flaked label on the pad in the `room-weft-counter` description (rooms card, wave 1; the pad has dried to weak tea and its label has flaked, topic file §7). (2) The Weft Tally's line, "if the impression crackles, stop pressing", in her NPC dialogue (npcs card, wave 1). Room-entry hazards fire after the initial room description (hazards.md §8), so both are read before the penalty lands. Neither telegraph is authored in this card; the rooms and NPC cards own the exact strings.
+        H1 — two in-room telegraphs, read on any entry before this hazard can fire. (1) The flaked label on the pad in the `room-weft-counter` description (rooms card; the pad has dried to weak tea and its label has flaked). (2) The Weft Tally's line, "if the impression crackles, stop pressing", in her NPC dialogue (npcs card, wave 1). Room-entry hazards fire after the initial room description (hazards.md §3), so both are read before the penalty lands. Neither telegraph is authored in this card; the rooms and NPC cards own the exact strings.
       counterplay: >-
-        D2 — the disarm is authored on the ratified flag `pad-checked` (topic file §10, 2026-11-25), and its producer is the Weft Tally's crackle-test topic `topic-weft-tally-pad`: ask her about the dried pad and her topic's effects set `pad-checked`; examining the pad in-room is the in-fiction route the player walks to reach her (the Weft Counter's prose already telegraphs the pad; the rooms card owns that string, not this card). The trigger wires on room entry, so the single armed entry cannot be preceded by the test; `once: true` bounds the whole hazard to one firing, so the miscount never repeats, and no puzzle or topic progress is touched (H1). No hint is offered during or for this hazard (hazards.md §4).
+        D2 — the disarm is authored on the ratified flag `pad-checked` (2026-11-25, D2), and its producer is the Weft Tally's crackle-test topic `topic-weft-tally-pad`: ask her about the dried pad and her topic's effects set `pad-checked`; examining the pad in-room is the in-fiction route the player walks to reach her (the Weft Counter's prose already telegraphs the pad; the rooms card owns that string, not this card). The trigger wires on room entry, so the single armed entry cannot be preceded by the test; `once: true` bounds the whole hazard to one firing, so the miscount never repeats, and no puzzle or topic progress is touched (H1). No hint is offered during or for this hazard (hazards.md §4).
       pillar: >-
         P-b, P-d — a count is a promise kept by the machinery; corruption here is the pad giving out while the count goes on, delivered deadpan. The failure text teaches the miscount as world behaviour (counted is counted, dry or not) and costs only the single once-bounded life.
       hintsNote: >-
@@ -97,7 +110,7 @@ hazards:
       telegraph: >-
         H1 — two in-room telegraphs, both readable before the sheet can be used. (1) The workbook itself, the cousin's PATTERN WORKBOOK (mandatory! fun!), sitting on the Threading Order's lectern in the `room-threading-order` description (rooms card, wave 1, where `item-slop-worksheet` is also defined, ratified 2026-11-25 (§9) there; this card only references the id). (2) The Warp Dresser's warning about it, carried in the rooms card and her NPC dialogue (npcs card, wave 1). Both are read before the item is used, so the detour telegraphs itself; neither telegraph is authored in this card.
       counterplay: >-
-        Avoidable action: leaving the cousin's workbook unopened sidesteps the hazard entirely; it is a tempting-object trap (topic file §7), and the Warp Dresser's warning gives the reason to. `once: true` bounds the penalty to that single careless filling, so re-use after the firing cannot repeat it, and no puzzle phase or topic progress is touched (H1; hazards.md §4). The hazard starts no quiz (a hazard never starts a quiz; hazards.md §4) and sets no flag; once `threading-ordered` sets, the sheet bores the pen and cannot fire again. No hint is offered during or for this hazard (hazards.md §4).
+        Avoidable action: leaving the cousin's workbook unopened sidesteps the hazard entirely; it is a tempting-object trap (cartoon school; hazards.md), and the Warp Dresser's warning gives the reason to. `once: true` bounds the penalty to that single careless filling, so re-use after the firing cannot repeat it, and no puzzle phase or topic progress is touched (H1; hazards.md §4). The hazard starts no quiz (a hazard never starts a quiz; hazards.md — separate from quiz combat) and sets no flag; once `threading-ordered` sets, the sheet bores the pen and cannot fire again. No hint is offered during or for this hazard (hazards.md §4).
       pillar: >-
         P-a, P-d — the workbook performs engagement exactly as the cousin performs helpfulness, in deadpan cartoon school: enthusiasm grades high, marks stay at none. Its text never commits to or reveals an answer.
       hintsNote: >-

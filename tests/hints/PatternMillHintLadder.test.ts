@@ -1,5 +1,5 @@
-// Weft Counter hint ladder contracts from PLAYTEST-pattern-mill.md finding 6
-// and docs/developer/hints.md sections 3 and 4. Unlock keys and card copy are
+// Weft Counter hint ladder contracts from docs/developer/hints.md sections 3
+// and 4. Unlock keys and card copy are
 // left to the authored cards, so no level text is pinned here.
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../../src/core/events/GameEvent';

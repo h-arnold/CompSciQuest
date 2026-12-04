@@ -10,6 +10,15 @@ topicIds:
     data-types,
   ]
 
+authoring:
+  notes: >-
+    Machine faults lead because a relay tower runs hot and clicks; corruption
+    suits the marked and stored storeys. One cartoon-school hazard is an
+    avoidable detour around the expendable cartridge. No unavoidable random
+    quiz hazard is selected. Entry hazards are warned before the threshold and
+    offer a real countermeasure before first entry: an avoidable `has-item` arm
+    sits beside the lasting disarm flag (H1a, `shared-rules.md` §3).
+
 hazards:
   - id: hazard-relay-overheat
     trigger: { kind: on-room-enter, roomId: room-switch-gallery }
@@ -150,8 +159,9 @@ hazards:
         capacity rule taken from the mark racks keeps the rot from firing, while sealing
         the ladder is the lasting fix.
       reserved: >-
-        D2. This is the reserved Corruption threats palette ID from the bible section 8.
-        It is kept unchanged.
+        D2. The reserved Corruption threats palette ID, reserved in the pinned
+        Relay Tower design and now owned by the hazard palette in
+        `docs/developer/hazards.md`. It is kept unchanged.
       pillar: >-
         P-b, P-c. Capacity is a physical chain of shelves, and sealing it lets the
         vault sign off.
@@ -197,7 +207,11 @@ hazards:
         D2. The pinned brief names a mark tool without fixing its item ID. The stamp
         pad is the ratified mark tool on the racks and the pinned producer of
         glyphs-verified, so using it on the tile sets the flag in the interaction phase
-        and leaves this hazard disarmed. Any stamp pad use before verification fires it.
+        and leaves this hazard disarmed. The engine fires on-item-used on any use
+        command naming the pad, and triggers are checked in phase 4 against final
+        state (shared-rules.md §4), so the correct verification use never fires the
+        hazard. Any pad use that does not complete the verification, a wrong target
+        or a use matching no producer, leaves the flag unset and fires it.
       pillar: >-
         P-b, P-c. A character set is a physical case of marks, and verified tiles let
         the frame work.

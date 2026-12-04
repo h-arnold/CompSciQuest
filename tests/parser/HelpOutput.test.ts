@@ -101,10 +101,10 @@ describe('ENG2-HELP-01 help handler output', () => {
   });
 });
 
-// Follow-up (issue 9): the player-facing help reply must surface the form
-// added by ENGINE_ISSUES.md Batch E1 ("Quiz answers"), because "Help" is one
-// static list of every supported command and required syntax.
-describe('issue 9 forms in the help reply', () => {
+// The player-facing help reply must surface the bare
+// quiz-number answer forms, because "Help" is one static list of every
+// supported command and required syntax.
+describe('bare quiz-number forms in the help reply', () => {
   it('ENG9-BAREANSWER-01: the help reply lists the bare quiz number forms 1, 2, …', async () => {
     const text = await helpMessage();
 

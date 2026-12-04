@@ -1,6 +1,6 @@
 // TN-01–TN-03: the optional actor displayName through the Zod envelope, the
 // canonical adapter/generator and the in-memory fixture mirror
-// (content-bible.md §6; content-toolchain.md §2/§5; npcs.md §2). Every card is
+// (content-toolchain.md §2/§5; npcs.md §2). Every card is
 // an in-memory string and every collaborator is injected.
 import { describe, expect, it } from 'vitest';
 import { authoredGame } from '../fixtures/authored';
@@ -83,7 +83,7 @@ async function authoredCards(): Promise<{
   return { cards, parsed };
 }
 
-describe('transport display-name authoring (content-bible.md §6)', () => {
+describe('transport display-name authoring (application-and-ui.md §5.3)', () => {
   it('TN-01: an authored displayName is accepted while aliases stay lowercase and an omitted field stays absent', async () => {
     const { parsed } = await authoredCards();
     const cards = parsed.parsed[NPCS_PATH]?.['actors'] as

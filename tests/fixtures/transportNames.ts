@@ -1,5 +1,5 @@
 // Deterministic in-memory fixtures for the 2026-11-28 display-name contract
-// (content-bible.md §6). Opaque IDs and authored names are deliberately
+// (application-and-ui.md §5.3). Opaque IDs and authored names are deliberately
 // unrelated so a display derived from an ID fails rather than passes by luck.
 // No YAML card, authored prose file, browser storage, wall clock, random,
 // network or file system is used.

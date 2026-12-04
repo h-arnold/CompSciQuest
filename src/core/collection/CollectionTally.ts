@@ -1,4 +1,4 @@
-// Single owner of the optional collectible convention (content-bible.md §12,
+// Single owner of the optional collectible convention (areas.md §3,
 // storage-schema.md §3.3(2), application-and-ui.md §7.2): the authoring marker
 // value, the persisted flag key, first-acquisition recording and view tally.
 // It names no content ID and awards no score or effect of its own.

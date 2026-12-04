@@ -1,8 +1,7 @@
 // ENG6-FAVICON-01 — static site / first page load.
-// Canonical decision: ENGINE_ISSUES.md §"Decisions settled with the user"
-// (Batch E2, issue 6) and §"Issues in scope" (issue #6). Part (c) of the row
-// (no 404 in a real browser) belongs to the browser tester; these guards cover
-// the authored SVG asset and the icon declaration in the entry document only.
+// Canonical decision: the site ships a favicon. The no-404-in-a-real-browser
+// check belongs to the browser tester; these guards cover the authored SVG
+// asset and the icon declaration in the entry document only.
 // Both files are read from disk with node:fs — no fixture supplies the asset.
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

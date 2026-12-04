@@ -3,7 +3,7 @@
 export type SpecStatus = 'not started' | 'in progress' | 'covered';
 
 export interface SpecTopic {
-  readonly id: string; // topic name from "## Topic: <name>"
+  readonly id: string; // topic ID declared in docs/content/spec-topics.yaml
   readonly title: string;
   readonly specReference: string; // PDF section/page
   readonly codeLocation: string; // path::symbol; empty when not mapped

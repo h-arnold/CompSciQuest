@@ -1,6 +1,7 @@
 # puzzles card for 1-4-programming-constructs — The Pattern Mill (Zone A).
 # W3 brief PZ-PM-01 (2026-11-25). Six puzzles, all topicId: programming-constructs.
 # Applicable rules: N4, N5, N6, N7, P1, P2, P6, D2, D4.
+# Shape: Bureau root, four independent construct branches in any order, the Finished Rail as sink; acyclic, no branch feeds another, no visit order soft-locks (N2).
 # Note: the scaffolded stub header said "kind: puzzles", which fails the schema's
 # KINDS list; this card carries the schema's "kind: puzzle" (zone-1 precedent).
 kind: puzzle
@@ -33,8 +34,8 @@ puzzles:
       note: >-
         Puzzle id approved for this area. Requirement flags bell-wire-seated
         and addressing-plate-re-lettered are approved with it (allocated
-        in topic file section 10, with the action seam deferred); the onSolve flag
-        bell-mended is allocated there and read by the Bobbin Lad's prediction
+        with the accepted cards, D2, with the action seam deferred); the onSolve flag
+        bell-mended is allocated with the accepted cards and read by the Bobbin Lad's prediction
         topics. hintSequenceId names hint-bobbin-window, whose ladder the wave-2 hint card
         authors for this puzzle.
       pillar: >-
@@ -64,8 +65,8 @@ puzzles:
         the plate fixture in room-bobbin-window — its useNotes, route settled:
         "working the despatch plate's letter rack — re-lettering the slopped
         addresses back — produces addressing-plate-re-lettered, and the zone
-        flag bell-mended lands only via puzzle-mend-the-bell's onSolve (topic
-        file §10)." Neither route reads a conversation: both are the fixtures'
+        flag bell-mended lands only via puzzle-mend-the-bell's onSolve (the
+        puzzles card)." Neither route reads a conversation: both are the fixtures'
         own actions, and bell-mended lands only in this puzzle's onSolve.
       clues:
         - >-
@@ -95,7 +96,7 @@ puzzles:
           prints what it never took in (L1251). This beat sets up the
           prediction: his posted cloth's output line waits for the player's
           answer, and his topics read bell-mended before they teach it — the
-          beat belongs to the NPC card (topic file section 10 stem
+          beat belongs to the NPC card (stem
           topic-bobbin-lad-*); no dialogue is invented here.
 
   - id: puzzle-dress-the-warp
@@ -119,13 +120,11 @@ puzzles:
     authoring:
       note: >-
         Puzzle id approved for this area. The requirement flag
-        dressing-re-ordered is approved with it (allocated in topic file
-        section 10, with the action seam deferred). card-sequence-given is allocated
-        there and read by this puzzle's guard; the brief's line for this puzzle
-        omits it, and this card follows topic file section 10, which lists
-        card-sequence-given as read by the Threading Order puzzle guard
-        (flagged in the return for the editor to confirm or strip).
-        threading-ordered is allocated and feeds the Warp Walk's first light.
+        dressing-re-ordered is approved with it (allocated with the accepted
+        cards, D2, with the action seam deferred). card-sequence-given is
+        allocated with the accepted cards and read by the Threading Order
+        puzzle guard. threading-ordered is allocated and feeds the Warp Walk's
+        first light.
       pillar: >-
         P-b, P-c — sequence (L1253) is a set of instructions processed one
         after another, and the loom weaves whatever order it is actually given.
@@ -150,8 +149,7 @@ puzzles:
         in room-threading-order, carried in the revised room description —
         "her shade cards hang on the step hangers in somebody else's
         sequence". card-sequence-given is set by the Warp Dresser's give
-        topic on item-pattern-card-sequence (topic file section 10; NPC
-        card).
+        topic on item-pattern-card-sequence (the NPC card).
       clues:
         - >-
           room-threading-order description, the pattern paper and the wrong
@@ -165,14 +163,14 @@ puzzles:
           for a player who reads only the room.
         - >-
           item-pattern-card-sequence description (filed after the give, per
-          topic file sections 5 and 10): "Down its margin, in the Warp
+          the NPC card's delivery flow): "Down its margin, in the Warp
           Dresser's careful print, the dressing order: ground first, then the
           first stripe, the cross-stripe, the border, the hem." The re-hang
           works to this card, and the room's paper spells the same five steps
           for a player without it.
         - >-
-          npc-the-warp-dresser dialogue (topic file section 10 stem
-          topic-warp-dresser-*; NPC card): sequence is steps one after another
+          npc-the-warp-dresser dialogue (the
+          NPC card, stem topic-warp-dresser-*): sequence is steps one after another
           (L1253); a thread crossed early snarls the whole cloth, which is why
           the order is kindness. She also warns about the cousin's workbook on
           the lectern (hazard-slop-worksheet telegraph is the hazard card's
@@ -210,8 +208,8 @@ puzzles:
       note: >-
         Puzzle id approved for this area. Requirement flags
         shed-plate-returned, else-plate-restored and tray-routed-by-condition
-        are approved with it (allocated in topic file section 10,
-        with the action seam deferred); card-selection-given is allocated there and
+        are approved with it (allocated with the accepted cards, D2,
+        with the action seam deferred); card-selection-given is allocated with the accepted cards and
         read by this puzzle's guard, and colours-lifted is allocated, feeding
         the Warp Walk's second light and disarming hazard-pick-avalanche.
       pillar: >-
@@ -245,7 +243,7 @@ puzzles:
         misprediction is answered by the pass itself, which lifts what the
         condition says and prints the difference for the tray to be re-read
         (N5). card-selection-given is set by the Shed Opener's give topic on
-        item-pattern-card-selection (topic file section 10; NPC card); the
+        item-pattern-card-selection (the NPC card); the
         loom takes the plates only once the licence is filed.
       clues:
         - >-
@@ -257,8 +255,8 @@ puzzles:
           The missing plate and the symptom in one look; the plain slot for
           the else plate waits in item-else-plate's own description.
         - >-
-          npc-the-shed-opener dialogue (topic file section 10 stem
-          topic-shed-opener-*; NPC card): selection is the plate's condition
+          npc-the-shed-opener dialogue (the
+          NPC card, stem topic-shed-opener-*): selection is the plate's condition
           deciding which picks lift — if the count is twelve or more then the
           pick lifts, else it posts routine (L1255); "or more" counts twelve
           itself (L1282–1291, the same-as-or-higher reading). Without an
@@ -309,10 +307,10 @@ puzzles:
     authoring:
       note: >-
         Puzzle id approved for this area. The requirement flags
-        slip-tooth-pried and counting-ratchet-reseated are approved with it (allocated in topic file section 10, with the action seam deferred);
-        card-count-given is allocated there and read by this puzzle's guard,
+        slip-tooth-pried and counting-ratchet-reseated are approved with it (allocated with the accepted cards, D2, with the action seam deferred);
+        card-count-given is allocated with the accepted cards and read by this puzzle's guard,
         and weft-counted is allocated, feeding the Warp Walk's third light.
-        pass-count-predicted is allocated in topic file section 10 (2026-11-25,
+        pass-count-predicted is allocated with the accepted cards (ratified 2026-11-25,
         editor): its producer is the Weft Tally's prediction topic,
         topic-weft-tally-prediction (ask-topic; in-room; one-shot; NPC card),
         and the puzzle cannot solve without the prediction beat.
@@ -343,14 +341,13 @@ puzzles:
         "Prying the slip tooth from the counting ratchet is the count puzzle's
         first act; with the ratchet re-seated, the puzzle's onSolve sets
         weft-counted"). Telling the Weft Tally the predicted count before the
-        run sets pass-count-predicted — producer allocated in topic file
-        section 10: her prediction topic (ask-topic; in-room; one-shot; NPC
+        run sets pass-count-predicted — producer allocated with the accepted
+        cards: her prediction topic (ask-topic; in-room; one-shot; NPC
         card). A wrong prediction gets her correction in new information — the
         ratchet adds one and only one per pass, from the first pass to the
         last the room's bound names ("ten passes to a pattern, no more, no
         fewer") — and no flag (N5). card-count-given is set by the Weft
-        Tally's give topic on item-pattern-card-count-iteration (topic file
-        section 10; NPC card).
+        Tally's give topic on item-pattern-card-count-iteration (the NPC card).
       clues:
         - >-
           room-weft-counter description: "The counting ratchet clicks under
@@ -373,21 +370,21 @@ puzzles:
           incremental count's seat is one to a pass (L1259); the room's chalk
           line reads "count = count + 1" (room-weft-counter description).
         - >-
-          npc-the-weft-tally dialogue (topic file section 10 stem
-          topic-weft-tally-*; NPC card): predict before the run — the bound is
+          npc-the-weft-tally
+          dialogue (the NPC card, stem topic-weft-tally-*): predict before the run — the bound is
           in the room, "ten passes to a pattern, no more, no fewer"
           (room-weft-counter description); walk the passes between; one to ten
           counts both ends, ten passes (L1217; the shuttle must pass exactly
           ten times). She takes the prediction in ink before the loom may run,
           and her prediction topic is the producer of pass-count-predicted
-          (topic file section 10, allocated row).
+          (allocated with the accepted cards, D2).
         - >-
           room-weft-counter, the bailing bench (room description): "On the
           bailing bench the chalk reads 26 DIV 4: 6 whole bundles, 2 over;
           whole bundles only get posted." The lesson rides the chalk
           (L1292–1293; DIV finds the whole number of times; MOD finds the
           remainder). Her bailing beat rides the same numbers after the run
-          (npc-the-weft-tally dialogue, topic file section 10 stem
+          (npc-the-weft-tally dialogue, the NPC card, stem
           topic-weft-tally-*).
 
   - id: puzzle-close-the-selvedge
@@ -411,9 +408,9 @@ puzzles:
     authoring:
       note: >-
         Puzzle id approved for this area. The requirement flag
-        until-clause-restored is approved with it (allocated in topic
-        file section 10, with the action seam deferred); card-condition-given is
-        allocated there and read by this puzzle's guard, and
+        until-clause-restored is approved with it (allocated with the accepted
+        cards, D2, with the action seam deferred); card-condition-given is
+        allocated with the accepted cards and read by this puzzle's guard, and
         condition-plate-set is allocated, feeding the Warp Walk's fourth light
         together with rogue-thread-filed.
       pillar: >-
@@ -433,15 +430,16 @@ puzzles:
       producedBy: >-
         PUT the condition plate on the exit gate sets until-clause-restored;
         owner: item-condition-plate in room-endless-selvedge (the fixture is
-        recorded in the rooms card, initialRoom included; the cousin's dud
-        plate stays fixed prose scenery in the room's description) — its
+        recorded in the rooms card, initialRoom included; the cousin's re-cut
+        story lives in his own selvedge dialogue, not in the room's
+        description, which stages an empty seat and the plate on the whist
+        table's felt) — its
         useNotes: "PUT the until plate on the selvedge's empty exit frame: the
         verb action sets the intermediate flag until-clause-restored, and the
         zone flag condition-plate-set lands only via
-        puzzle-close-the-selvedge's onSolve (topic file §10)."
+        puzzle-close-the-selvedge's onSolve (the puzzles card)."
         card-condition-given is set by the Selvedge Warden's give topic on
-        item-pattern-card-condition-iteration (topic file section 10; NPC
-        card).
+        item-pattern-card-condition-iteration (the NPC card).
       siblingCheck: >-
         No prose here mentions puzzle-file-the-rogue-thread or whether the
         stop signal is filed; either selvedge action may be done first (N7).
@@ -457,8 +455,8 @@ puzzles:
           same description.
         - >-
           room-endless-selvedge description, the Warden at the frame (her
-          teaching also rides npc-the-selvedge-warden dialogue, topic file
-          section 10 stem topic-selvedge-warden-*): "Condition-controlled," she
+          teaching also rides npc-the-selvedge-warden dialogue, the NPC card,
+          stem topic-selvedge-warden-*): "Condition-controlled," she
           adds. "Repeat the work until the pick is done AND the edge is signed
           — a shape that ends." A repeat ... until loop stops when its
           condition arrives, and not before; a while ... repeat goes on only
@@ -498,9 +496,9 @@ puzzles:
     authoring:
       note: >-
         Puzzle id approved for this area. The requirement flag
-        rogue-thread-in-drawer is approved with it (allocated in topic
-        file section 10, with the action seam deferred); card-condition-given is
-        allocated there and read by this puzzle's guard, and
+        rogue-thread-in-drawer is approved with it (allocated with the accepted
+        cards, D2, with the action seam deferred); card-condition-given is
+        allocated with the accepted cards and read by this puzzle's guard, and
         rogue-thread-filed is allocated, feeding the Warp Walk's fourth light
         together with condition-plate-set.
       pillar: >-
@@ -527,20 +525,24 @@ puzzles:
         spent as a colour and leave the loop waiting", and its useNotes: "it
         sets no flag" (N5) — the loom reads on, waiting for a stop spent as a
         shade. card-condition-given is set by the Selvedge Warden's give topic
-        on item-pattern-card-condition-iteration (topic file section 10; NPC
-        card).
+        on item-pattern-card-condition-iteration (the NPC card).
       siblingCheck: >-
         No prose here mentions puzzle-close-the-selvedge or the state of the
         exit plate; either selvedge action may be done first (N7).
       clues:
         - >-
-          room-endless-selvedge description, the skein shelf: "On the skein
-          shelf — a skein is yarn not yet wound — one colour is dyed that
-          never arises in this pattern: the rogue thread — the rogue value,
-          the mill's name for it — reads -1."
+          the Selvedge Warden's signal topic (the NPC card, stem
+          topic-selvedge-warden-*), her standing prompt (You could ask about the
+          rogue thread.) and her reply: "The rogue thread is the rogue value,
+          the spec's name for it. It reads -1. A value which would not normally
+          arise in this pattern's counts, dyed into no colour the weave will
+          ever ask for. Filed at the back of the weft, it is the loop's signal
+          to stop: recognised, never counted. Colours are data. That one is a
+          signal." — with item-rogue-thread's own description carrying the
+          tagged skein the player files.
         - >-
-          npc-the-selvedge-warden, the signal beat (topic file section 10 stem
-          topic-selvedge-warden-*; NPC card; node-selvedge-signal is the
+          npc-the-selvedge-warden, the signal beat (the NPC card, stem
+          topic-selvedge-warden-*; node-selvedge-signal is the
           approved teaching beat for it): a rogue value is one
           which would not normally arise, put into a loop to stop it; the
           spec's own example reads grade = -1 (L1261). A signal goes in

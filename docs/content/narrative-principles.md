@@ -28,12 +28,14 @@ a comma splice or a chain of "and".
   in all game text. They are not game content: no design cards and no TypeScript
   live here.
 - Cross-cutting rules live with the documents that own their subject: N4, N5,
-  N9 and N10, the register, comic mode, stakes, consequences and absurd options
-  here; N1–N3 in `content-bible.md` (N1 premise, N2 key-node spine, N3 pillars
-  and diegetic teaching), with character voice in its §6 cast index and §9 tone
-  guide; N6 and N8 in `areas.md` (N6 is applied to puzzle gates in `puzzles.md`
-  and carried as pillar P-c in the bible) and N7 in `puzzles.md`; P1 and P2 in
-  the bible's topic index, P6 in `application-and-ui.md` §10; D rules in
+  N9 and N10, the register, comic mode, stakes, consequences, absurd options
+  and the tonal modes here; N1–N3 in `world-design.md` (N1 premise, N2
+  key-node spine, N3 pillars and diegetic teaching), with character voice in
+  the owning card's `authoring:` block; N6 and N8 in `areas.md` (N6 is applied
+  to puzzle gates in `puzzles.md` and carried as pillar P-c in `world-design.md`)
+  and N7 in `puzzles.md`; P1 and P2 in
+  [coverage-rules.md](../developer/coverage-rules.md), P6 in
+  `application-and-ui.md` §10; D rules in
   `content-toolchain.md`; V rules in the editor and play-tester instructions.
   Kind-specific authoring rules live in the owning contract doc (`areas.md`,
   `npcs.md`, `combat.md`, `puzzles.md`, `hazards.md`, `hints.md`); `npcs.md`
@@ -58,8 +60,8 @@ a comma splice or a chain of "and".
   comic beat, with the prime directive setting the length. Cut padding, not
   explanation.
 - Keep second person, present tense and one consistent register (N4).
-  Failed commands, unknown topics and hint text stay in voice; the bible defines
-  the register and a card that drifts from it is a major finding.
+  Failed commands, unknown topics and hint text stay in voice; a card that
+  drifts from the register is a major finding.
 - Every submitted command produces text. Failure text gives new information — a
   clue, a sensory detail, a character reaction — never a bare "you can't" or
   "nothing happens". This includes `use` on the wrong target and `answer`
@@ -90,7 +92,8 @@ a comma splice or a chain of "and".
   give a short in-voice explanation on first use: one clause, deadpan, never a lesson
   (N8 discipline still applies). The explanation never displaces a technical term and
   never becomes the joke. The mill's working list is the Zone A glossary in
-  `topics/1-4-1-programming-constructs.md` §8.
+  [rooms.yaml](1-4-programming-constructs/rooms.yaml)
+  (`definition.authoring.glossary`).
 
 **Example:** "The fetch–decode–execute cycle — fetch an instruction, decode it,
 then carry it out — has stalled mid-step. The control unit is still pointing at
@@ -106,6 +109,23 @@ for examinable props, `portable`, in-world refusals and the confirmed
 "Presence, not labels" pattern. Room prose length is likewise owned by
 [areas.md N8](../developer/areas.md#write-the-room-first): at most two paragraphs,
 usually 200–300 words unless extra detail is warranted.
+
+### Tonal modes
+
+All text is second person, present tense, British English, in one deadpan
+register. That register has two tonal modes, selected by context rather than
+mixed at random:
+
+| Mode                          | Where it applies                                 | Example shape                                                   |
+| ----------------------------- | ------------------------------------------------ | --------------------------------------------------------------- |
+| Comic and whimsical (default) | Rooms, traversal text, most NPCs, absurd options | Daft machinery delivered straight; Looney-Tunes-level peril     |
+| Ominous                       | Key nodes and digital-death threats              | "A bright 'well done' lands a beat before the deletion notice." |
+
+Every mode stays in voice and is read with §2, §8, §9 and §10 of this document.
+Character voice is the exception to the modes: what a character says and how
+they say it is recorded in the owning card's `authoring:` block, and
+[npcs.md §Profile depth](../developer/npcs.md#profile-depth) owns how an
+approved voice becomes a profile.
 
 ### Markdown affordance formatting (N10)
 
@@ -303,7 +323,8 @@ N6 forbids it.
   villain, but it is never actually rendered.
 - **Joke items:** a dedicated expendable item may genuinely be removed from
   inventory with `remove-item`, provided it is registered as expendable in the
-  bible, is required by no puzzle and its loss cannot strand the player.
+  owning item card's `authoring:` block, is required by no puzzle and its loss
+  cannot strand the player.
 - **Cute animals:** peril is cartoonish and reversible. H1 forbids lasting harm,
   so a duck can explode into glitter and be perfectly fine in the next room.
 
@@ -341,9 +362,10 @@ unregistered noun, which turns it into the guess-the-noun trap N6 forbids.
 ## 7. NPCs and voice
 
 A character's voice is a creative decision: role, motivation, register,
-recurring phrases and area-specific variations are recorded in
-[content-bible.md §6 Cast index](content-bible.md#6-cast-index) and
-[§9 Tone guide](content-bible.md#9-tone-guide).
+recurring phrases and area-specific variations are recorded in the owning
+actor card's `authoring:` block
+([npcs.md §Profile depth](../developer/npcs.md#profile-depth)), and the tonal
+modes above colour every mode of speech.
 [npcs.md §Authoring conversation rules](../developer/npcs.md#authoring-conversation-rules-a)
 owns how an approved voice becomes a profile and authored lines, including its
 [Voice and temperament](../developer/npcs.md#voice-and-temperament) section.
@@ -386,8 +408,10 @@ save, load, download, import and restart commands and the lives and score terms
 tied to them. Those controls are the subject of the lesson, so this section is
 read with that exception inside the ward. The ward default and every other area
 keep this section unchanged. The authorised topics and the scope are pinned in
-[assistance-ward.md §6.2](topics/assistance-ward.md#62-explicit-command-guide-contract-2026-11-28)
-and [§9.1](topics/assistance-ward.md#91-quiz-assistance-orientation).
+the ward npcs card's `authoring.conventions`
+([npcs.yaml](assistance-ward/npcs.yaml)): the authorised lesson-topic list,
+including the quiz handoff and the calibration checklist, and the pinned menu
+order.
 
 **Non-example:** "Nice try — the author never planned for that." Fun in a
 different game; forbidden here.
@@ -499,7 +523,7 @@ Additional constraints for a cross room task:
 - Keep the receiving puzzle prose to ancestor plot points only
   ([N7](../developer/puzzles.md#4-puzzle-dependency-graph)).
 - Keep two discoverable clues on every gate
-  ([N6](../content/content-bible.md#3-pillars-n3)).
+  ([N6](../developer/areas.md#write-the-room-first)).
 - Fixture led actions are authored as `targetedUses` rows; their shape is owned by
   [content-toolchain.md §2](../developer/content-toolchain.md#2-authoring-format).
   Keep the item and its target as registered nouns.

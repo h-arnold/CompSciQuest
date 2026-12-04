@@ -9,6 +9,47 @@ definition:
   name: The Pattern Mill
   startRoomId: room-pattern-bureau
   lives: 3
+  authoring:
+    glossary: >-
+      The mill's Welsh references and working glossary. The mill carries the
+      zone's Welshness, the west Wales woollen trade, as setting, never as a
+      joke target (narrative-principles.md §8) and never displacing a formal
+      term (narrative-principles.md §2). Every glossary term gets a short
+      in-voice explanation on first use, one clause, from the area, an item's
+      description or an NPC's dialogue. The words are names and colour, never
+      assessed vocabulary; each term glosses in one clause and the loom work
+      goes on. carthen: a checked woollen blanket, woven on looms like these
+      for the farm beds of west Wales. warp: the threads that run one way,
+      dressed first and in order. weft: the thread that crosses them; each
+      pass lays one row. shed: the gap the loom opens when some threads lift
+      and others stay down; lifting some and not others is the whole of
+      selection. selvedge: the woven edge that finishes itself as the cloth is
+      made; a line that ends because the work says so. heddle, treadle,
+      bobbin, skein: glossed in passing where they appear; the heddles hold
+      the lifting threads, the treadle opens the shed, the bobbin carries the
+      weft, a skein is yarn not yet wound. paned: a cup of tea, obligingly
+      poured, the Bobbin Lad's word for a break. "Bore da": the Loomwright's
+      morning word to the mill, used once before the day's paperwork.
+      Machynlleth: a market town in mid Wales, read on the postmark pad's old
+      frank from the days the mill posted its own cloth. Whist: the card game
+      at the back of the weft, its rules argued with warmth.
+    scoring: >-
+      Scores are recorded, not budgeted (P6): each quiz declares score 2, each
+      puzzle 1, rooms 0. The accepted per-topic totals are maxScore 5 for
+      algorithms-and-pseudocode (quiz-pattern-bureau 2 + quiz-finished-rail 3)
+      and maxScore 14 for programming-constructs (four construct quizzes at 2
+      = 8, six puzzles at 1 = 6). The win check uses the live catalogue, not a
+      topic list in the save (storage-schema.md §7).
+    depth: >-
+      Nothing beyond 1.4.1's list is taught (wjec-unit1.md L1161–1516). The
+      programming-error taxonomy (logical, runtime and syntax errors,
+      L1694–1701) belongs to 1.5.3, so the mill's "correct" work stays at
+      dry-run and trace level (L1169). Truth tables stay with 1.6.1; AND, OR,
+      NOT and XOR appear only as conditions inside algorithms (L1295–1302).
+      Terminology pairing is binding on every writer (narrative-principles.md
+      §2): the world term and the formal term ride together on first use, and
+      afterwards either may lead; quizzes, hint targets and coverage evidence
+      always use the formal term.
 
 rooms:
   - id: room-pattern-bureau
@@ -46,7 +87,7 @@ rooms:
         N6 — the east gate's clues, discoverable in this room before it opens:
         - The bolt legend beside the east door: UNTIL A DEMONSTRATION IS ON RECORD (room prose).
         - The Demonstration Book's brass plate: NOTHING LEAVES THIS DESK WITHOUT A DEMONSTRATION (item text).
-        - The Loomwright's spoken rule: "Demonstration first. Then the stamp. Stamps don't lie. People do." (room prose; his other line, "the door counts demonstrations, not intentions", sits in the Warp Walk's clue block).
+        - The Loomwright's spoken rule: "Demonstration first. Then the stamp. Stamps don't lie. People do." (carried by his NPC dialogue and the pattern cards' refusal text in this card's items, not the room prose; his other line, "the door counts demonstrations, not intentions", sits in the Warp Walk's clue block).
 
   - id: room-warp-walk
     title: The Warp Walk
@@ -248,11 +289,16 @@ rooms:
         P-b, P-c, P-d; the condition that never fires as the room's own
         mechanism, the warden's company as the price of leaving it unmended.
       clues: |-
-        N6 — the selvedge gate's clues, discoverable in this room before either
+        N6 — the selvedge gates' clues, discoverable in this room before either
         gate can demand an action: the empty brass seat on the exit frame where
         the condition plate should rest, worn bright-rimmed while everything
-        else tarnishes, and the rogue thread skein waiting on the breast beam,
-        tagged -1, a signal in search of a drawer that will hold it.
+        else tarnishes (room prose), and the rogue thread's route carried by
+        the Warden's own topics — her standing signal prompt (You could ask
+        about the rogue thread.) and her reply naming the rogue value -1 and
+        the filing at the back of the weft (npcs card, stem
+        topic-selvedge-warden-*; the counterfoil drawer stands open beside her
+        in the room's own prose, and item-rogue-thread's own description
+        carries the tagged skein once found).
       telegraph: >-
         H1 — the mineral damp and the whist table's argument are the room's
         signature sounds, readable on first entry, before either gate can
@@ -393,7 +439,7 @@ items:
         PUT the until plate on the selvedge's empty exit frame: the verb
         action sets the intermediate flag until-clause-restored, and the zone
         flag condition-plate-set lands only via puzzle-close-the-selvedge's
-        onSolve (topic file §10). Carrying the plate sets no flag.
+        onSolve (the puzzles card). Carrying the plate sets no flag.
 
   - id: item-rogue-thread
     name: rogue thread
@@ -409,7 +455,7 @@ items:
         PUT the rogue thread in the counterfoil drawer: the verb action sets
         the intermediate flag rogue-thread-in-drawer, and the zone flag
         rogue-thread-filed lands only via puzzle-file-the-rogue-thread's
-        onSolve (topic file §10). With condition-plate-set it lights the
+        onSolve (the puzzles card). With condition-plate-set it lights the
         selvedge section light. Carrying it sets no flag.
 
   - id: item-counterfoil-drawer
@@ -641,7 +687,7 @@ items:
         guess-the-noun). The hazard card (hazard-dye-pad) owns the disarm
         flag's exact key and its wiring; this item sets no flag itself.
       useNotes: >-
-        The ratified route (topic file §10): asking the Weft Tally about the
+        The ratified route (the NPC card's crackle-test topic): asking the Weft Tally about the
         dried pad runs her crackle-test and sets pad-checked; examining the
         pad in-room is the in-fiction route to that ask. Examining or
         pressing it sets no content flag beyond that hazard's own check.
@@ -793,7 +839,7 @@ items:
     initialRoom: room-colour-court
     authoring:
       note: >-
-        Flavour bar (topic file §7): the STACK: OVERFLOWED fields are colour
+        Flavour bar: the STACK: OVERFLOWED fields are colour
         only — never taught, quizzed, hinted or cited as evidence for any spec
         claim; the overflowed stack is the pick-pile, and the pile is taught by
         the room and the hazard card, never by this page.
@@ -923,5 +969,5 @@ items:
         the addresses. Its route is settled: working the despatch plate's
         letter rack — re-lettering the slopped addresses back — produces
         addressing-plate-re-lettered, and the zone flag bell-mended lands
-        only via puzzle-mend-the-bell's onSolve (topic file §10). Examining
+        only via puzzle-mend-the-bell's onSolve (the puzzles card). Examining
         the plate itself sets no flag.

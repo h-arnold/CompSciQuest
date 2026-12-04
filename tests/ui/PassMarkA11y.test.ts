@@ -3,7 +3,7 @@
 // §7.2 (L638–696). Graph owners: QuizPanel (src/ui/QuizPanel.ts:L6) and its
 // .refresh() (src/ui/QuizPanel.ts:L15), QuizView (src/application/GameViewData.ts:L27).
 // The requirement copy already has a contract in
-// tests/ui/engine-issue-30-passmark.test.ts. Spec §4.5 / MD-UI-07 require the
+// tests/ui/PassMark.test.ts. Spec §4.5 / MD-UI-07 require the
 // paragraph through block Markdown, so plain prose becomes one #text child;
 // this file adds the ARIA live-region requirement and pins that shape without
 // duplicating or weakening inherited coverage.

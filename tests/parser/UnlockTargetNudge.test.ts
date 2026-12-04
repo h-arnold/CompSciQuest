@@ -1,5 +1,4 @@
-// W7UN-01..05 — focused regression for W7 CLIVE playtest Finding 1
-// (.opencode/scratchpad/content/assistance-ward/w7-clive-playtest.md, Findings §1).
+// W7UN-01..05 — focused regression for the W7 CLIVE unlock nudge.
 // The natural `unlock <target>` attempt must teach the item-first form instead
 // of ending in a bare parser refusal. Observable contracts only: resolve each
 // raw phrase, run the resolved command's registered handler, inspect the

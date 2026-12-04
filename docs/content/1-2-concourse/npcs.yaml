@@ -2,6 +2,55 @@ kind: npc
 areaId: 1-2-concourse
 status: approved
 
+authoring:
+  conventions:
+    - >-
+      npc-the-ai is a game-wide actor declared in entry-interface/npcs.yaml and
+      bound across cards (content-toolchain.md §2); it needs no new profile
+      here. Its role in the dome is greeter only: it owns no quiz, puzzle,
+      flag, gate, teaching beat or coverage evidence in this area. topicIds is
+      empty; the dome teaches no spec topic, and the two dark sockets by the
+      east arch are reserved for 1.2.2 (data-and-file-structures) and 1.2.3
+      (automated-systems, with ai-ethics-and-implications framing-only),
+      neither scoped, neither carrying an exit.
+    - >-
+      Implemented greeting binding (ratified 2026-11-30, D2):
+      topic-ai-lexicon-greeting is an `ask` match with empty `objectIds`,
+      `in-room` on room-1-2-concourse, `strategy: once`, empty effects, no
+      conversation node and no new actor state, with the prompt "(What do you
+      think of the lower storeys?)" and no keywords. Keyword matching is
+      legacy (npcs.md): the original design's retired `special`/keyword plan
+      (keywords such as hello, hi, greetings, web, word, mind, map, semantic,
+      synonyms, lexicon, dome, storeys, lower, bits, bit, relay, tower, east
+      and route) was never implemented and is not authorised. A bare
+      `talk-to ai` starts the conversation silently; the greeting topic's
+      menu line carries the prompt above, and the dome-scoped
+      topic-ai-lexicon-default resolves the fallback locally in voice so the
+      global catch-all's stale east-to-hub-then-south line never wins the
+      idle fallback here. The global default's isActive excludes the ward and
+      this concourse (amended 2026-12-04 in entry-interface/npcs.yaml), so
+      npc-the-ai's default topic is not offered in the dome and its stale
+      east-to-hub-then-south line is unreachable here; the dome menu carries
+      the ratified greeter `ask` binding and the dome-scoped
+      topic-ai-lexicon-default fallback only.
+    - >-
+      Greeting constraints: the AI never claims a bit, byte or character set
+      behaves differently, never mocks the pupil's ability, never presents its
+      own opinion as an assessed fact, never explains its own joke and never
+      claims to think or feel as a person does.
+    - >-
+      Course-fact boundary: the semantic web, the synonyms and the AI's
+      account of how it answers are not Unit 1 content (wjec-unit1.md L519 to
+      L578 owns 1.2.1; the spec's 1.2.3 treatment of automated systems is at
+      L741–818 and its AI-impact discussion at L2052–2059). No quiz, hint,
+      score, gate or coverage entry may hang on the dome's web or the desk
+      notes, and no claim may say that an LLM thinks, feels or perceives as a
+      person does; the AI may describe its own representation in character.
+      Keep to simple, defensible ideas and avoid model names, product claims
+      and dates. The four desk notes never assert an assessable Unit 1 fact
+      and are never a teaching beat, retrieval beat, quiz question, hint
+      target, score source or coverage evidence.
+
 actors: []
 actorStates: []
 

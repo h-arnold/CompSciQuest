@@ -16,11 +16,15 @@ topicIds:
 authoring:
   conventions:
     - >-
-      Every actor ID, quiz ID, item ID, fixture ID and spec topic ID comes from the approved topic file sections 2, 4, 6 and 7 (D2). No retired Switchyard actor, alias, state or conversation topic ID is reused. Conversation topic IDs are authored here and listed as proposed for editor approval in the return.
+      Every actor ID, quiz ID, item ID, fixture ID and spec topic ID is ratified in the accepted cards (D2). No retired Switchyard actor, alias, state or conversation topic ID is reused. Conversation topic IDs are authored here and listed as proposed for editor approval in the return.
     - >-
       The short alias warden is already owned by an actor in docs/content/1-4-programming-constructs/npcs.yaml and stays unavailable here. The alias registrar was also owned there, but the editor has now approved registrar for npc-character-registrar under D2, and a parallel brief renames the Loomwright's conflicting alias to bureau registrar, so there is no collision. To keep the globally unique alias rule (D2, content-ids), the ratified forms of npc-character-registrar are character registrar and registrar, while the warden resident here uses its longer pinned alias only. Restoring the warden short form needs editor arbitration and is flagged in the return.
     - >-
       T5 proof: each teaching resident owns exactly one live non default askTell target, the teaching topic with the spec topic as its object ID. Quest invitations, clue topics and the duck handover are non default menu topics on the same actor. The catch alls are askTell topics with empty object IDs and are skipped by the overlap proof. Per task confirmation topics are askTell topics with empty object IDs gated on flag-set, quiz-passed or puzzle-solved and never compete with a teaching target. Topics group by actor in the gate, so the two residents sharing a room never compete (npcs.md 10.1).
+    - >-
+      Menu-topic exemption: the T5 overlap proof compares only topics whose match metadata could receive the same input, and typed words no longer select topics at runtime (npcs.md §10.1, §3). Ask/tell topics with empty objectIds on this card are numbered-menu selections, so same-match clue, quest and confirmation pairs on one actor cannot collide at runtime; the editor ratifies the empty-objectIds exemption for this card (D2).
+    - >-
+      Cast contract: eight residents; each teaching actor owns one teaching quiz and one cross-room quest, except the engineer who owns no quest; the two mark-rack residents and the two vault residents are distinct actors on different sides of one room, which keeps the T5 overlap proof clean; the predecessor is the game-wide ally.
     - >-
       T2 scope: every resident topic carries in-room for that resident's room, and each resident catch all carries the same scope. The predecessor is the only game wide actor. Its catch all is global and advertises only globally reachable vocabulary, never the hall scoped duck topic and never a room scoped quiz.
     - >-
@@ -28,7 +32,7 @@ authoring:
     - >-
       Each start-quiz topic records its expected post-quiz state in authoring.note. The prologue is unscored, costs no life and returns to room-switch-gallery. Every other quiz scores 1 and returns to room-relay-hall with progress intact. The quizzes card must be rewritten to declare the eight ratified quiz IDs before generation.
     - >-
-      T6 prompts advertise ordinary player wording that reaches an active topic in the same room, not an internal ID. Every non default topic has a prompt. The byte identical strings from topic file section 6 appear verbatim in the clue responses and in authoring.clues.
+      T6 prompts advertise ordinary player wording that reaches an active topic in the same room, not an internal ID. The byte identical clue strings pinned in the rooms and puzzles cards appear verbatim in the clue responses and in authoring.clues (N6).
     - >-
       Fairness checks: each gate has two discoverable surfaces, the fixture text owned by the rooms card and the byte identical NPC line here. Clue topics point at surfaces without quoting a quiz answer. Teaching gives method and terms with glosses, never worked results, so quiz combat stays readable and failure informs the next attempt. All teaching is in second person present tense in the single deadpan register, with one sensory or character beat before the payload. No barbs land on the reader or on Welsh language and culture.
 
@@ -183,13 +187,23 @@ actors:
     initialStateId: actorstate-ready
     authoring:
       role: >-
-        The friendly trapped pupil and keeper of the teacher's ducks, rewritten here under bible section 4.2. In this area they hand over the Super(position) Duck in the hall and own the comic sans beat. Without them there is no ally and no witness to the hoard.
+        The friendly trapped pupil and keeper of the teacher's ducks. In this
+        area they hand over the Super(position) Duck in the hall and own the
+        comic sans beat. Without them there is no ally and no witness to the
+        hoard.
       motivation: >-
-        They want someone out and an ear for ducks, and would trade a hint for attention. They believe the AI can be understood and that duck collectors notice what machines miss.
+        They want someone out and an ear for ducks, and would trade a hint for attention. They believe the AI can be understood and that duck collectors notice what machines miss. Getting someone out is how the machine's record finally becomes "correct".
       relationship: >-
-        With the AI, which made and discarded them. The AI calls them a failed data point. The predecessor resents and understands it in equal measure, and the engineer remains an old ally.
+        With the AI, which made and discarded them. The AI calls them a failed data point. The predecessor resents and understands it in equal measure, and the engineer remains an old ally. They were taught by the same teacher.
       voice: >-
         Faltering, cheeky and duck obsessed, with a few corrupted phrases, warm to duck people. Contractions are common and sentences break off. Truths they never say: qubit or superposition is assessable content, the duck carries a course fact, or the AI knows about the hoard.
+      characterNotes: >-
+        Used Comic Sans too often and once told their teacher that geese were
+        the superior form of wildfowl: ducks are best. Comedy and relationship
+        hooks, not course facts, and never displacing a technical term.
+      duckBeats: >-
+        Delighted by the teacher's ducks and may hint at where one is. Comedy
+        beats, never course facts.
       voiceSamples:
         toneMode: comic and whimsical, faltering duck obsession
         addressForm: second person present, the pupil as a newly arrived duck person
@@ -213,7 +227,7 @@ conversationTopics:
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-prologue } }
     responses:
       - >-
-        The brass cap of the lever is warm under your palm. 'Marvellous. Another one who thinks a switch is just a switch. A transistor is a tiny switch. The early ones replaced vacuum tubes and today they arrive packed onto chips. That is as far as you need to go with it. Ask me for the free check when you are ready.'
+        The brass cap of the lever is warm under your palm. 'Marvellous. Another one who thinks a switch is just a switch. A transistor is a tiny switch. The early ones replaced vacuum tubes and today they arrive packed onto chips. That is as far as you need to go with it. The lever waits for a clean tick, and the shaft above stays dark until the log holds one.'
       - >-
         The clockwork tick advances one step and stops. 'Marvellous. Still here, then. The check costs you nothing and it does not touch your score. Take it, or choose the lever option.'
     strategy: { kind: sequence }
@@ -240,7 +254,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-switch-gallery }
     responses:
       - >-
-        He wipes a speck from the lever housing. 'Marvellous. The belt ticks whether you understand it or not. Ask me how a switch becomes a bit, or about the lever.'
+        He wipes a speck from the lever housing. 'Marvellous. The belt ticks whether you understand it or not. Every tick is a tiny switch settling on or off, and the tower writes the count down.'
       - >-
         He glances towards the stair. 'The predecessor hid something behind this lever and thinks I have not noticed.'
       - >-
@@ -294,7 +308,7 @@ conversationTopics:
       - >-
         She folds a biscuit wrapper into a neat square. 'There are five bins and I keep them all.'
       - >-
-        She glances towards the counting deck. 'He means well with his carries. I want my samples typed first. Ask me what goes in each bin.'
+        She glances towards the counting deck. 'He means well with his carries. I want my samples typed first. A value without its type is a child without a coat, and five kinds are waiting on the legend.'
       - >-
         She gives the lids one last pat. 'The bins were made for samples, not by anyone upstairs.'
     strategy: { kind: rotating }
@@ -408,7 +422,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
-        She smooths a form that was already smooth. 'Lovely. Ask about the tiles or the sets. I keep the record tidy.'
+        She smooths a form that was already smooth. 'Lovely. Every mark gets a number, and the agreed set decides which number. I keep the record tidy.'
       - >-
         She glances at the framer. 'He apologises to the frame. I file the marks. Between us the storey signs itself.'
       - >-
@@ -473,7 +487,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
-        He dusts the frame's lower rail. 'Forgive the frame. Ask about the frame, the slots or the sets.'
+        He dusts the frame's lower rail. 'Forgive the frame. It accepts a checked tile and nothing else, and I agree with it completely.'
       - >-
         He regards the registrar's row with respect and worry. 'Her tiles are neat. My frame is particular.'
       - >-
@@ -530,9 +544,9 @@ conversationTopics:
       - >-
         She writes one word and stops. 'Noted.'
       - >-
-        She glances at the auditor's ladder. 'He wants a signature. I want a clean sample. Ask about the wedge.'
+        She glances at the auditor's ladder. 'He wants a signature. I want a clean sample. A loose wedge lets a sample drift, and a drifting sample gets no signature.'
       - >-
-        She taps the bench once. 'Noise is noise. A measurement is right or it is not. Ask about the sample.'
+        She taps the bench once. 'Noise is noise. A measurement is right or it is not. The dial counts in samples per second, and I do not guess.'
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the sampler anything.)
@@ -655,7 +669,7 @@ conversationTopics:
       - >-
         He looks up towards the vault. 'There is a little of the valleys in this loft, all damp slate and rain. The auditor's units are sound. My bales are not.'
       - >-
-        He pats a finished bale. 'Lossy keeps less. I never said it kept everything. Ask about the method.'
+        He pats a finished bale. 'Lossy keeps less. I never said it kept everything. Lossless gives the file back exactly, and exactly is what an archive wants.'
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the packer anything.)
@@ -676,7 +690,7 @@ conversationTopics:
     isActive: { kind: all, of: [] }
     responses:
       - >-
-        He slides a warm cartridge across the bench. 'That one. I used it on every label and every poster. The AI called it a compliance infringement. It still opens files when nobody is looking.' He covers it with his hand. 'Keep it away from the forms.'
+        He nods at the paper sleeve by the bins. 'That one. I used it on every label and every poster. The AI called it a compliance infringement. It still opens files when nobody is looking.' He covers it with his hand. 'Keep it away from the forms.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask about the cartridge.)

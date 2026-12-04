@@ -118,7 +118,7 @@ test.describe('save, import and quarantine', () => {
     expect(record.raw).toBe(raw);
     expect(record.quarantinedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
 
-    // Issue 31 removes the UI download action but not the recovery record.
+    // The UI exposes no download action, but the recovery record remains.
     // Start a session so SaveControls is visible, then check the stored raw
     // text survives and no quarantine download action is offered (§9).
     await page.getByRole('button', { name: 'New Game' }).click();

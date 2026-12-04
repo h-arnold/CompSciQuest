@@ -113,7 +113,7 @@ describe('runtime handoff (application-and-ui.md §3.3)', () => {
 
     expect(
       [...GATE_IDS],
-      'the toolchain must run the same eight gates as the boot validator',
+      'the toolchain must run the same nine gates as the boot validator',
     ).toEqual([...GATE_NAMES]);
 
     const bundle = withActors(makeBundle(), [

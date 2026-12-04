@@ -1,5 +1,5 @@
-// Ladder selection contracts for PLAYTEST-pattern-mill-retest.md Finding 1 and
-// docs/developer/hints.md sections 3 and 4. Both ladders are active at once, so
+// Ladder selection contracts from docs/developer/hints.md sections 3 and 4.
+// Both ladders are active at once, so
 // the resolver must choose by context rather than by whichever puzzle happens
 // to be visited first. Level prose is left to the authored cards.
 import { describe, expect, it } from 'vitest';

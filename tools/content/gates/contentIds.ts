@@ -12,7 +12,6 @@ import {
   asObjectArray,
   asText,
   collection,
-  coverageIds,
   DIRECTIONS,
   finding,
   idsOf,
@@ -35,7 +34,11 @@ const PREFIXES: Readonly<Record<string, string>> = {
   hintSequences: 'hint-',
 };
 
-const COLLECTIONS: readonly string[] = [...Object.keys(PREFIXES), 'areas'];
+const COLLECTIONS: readonly string[] = [
+  ...Object.keys(PREFIXES),
+  'areas',
+  'topics',
+];
 
 function repeats(values: readonly string[]): readonly string[] {
   const seen = new Set<string>();
@@ -216,38 +219,45 @@ function hintTargetFindings(
   );
 }
 
-function coverageTopicFindings(
-  cards: ParsedCardSet,
-  options: ValidationOptions,
-): readonly Finding[] {
-  const declared = new Set(coverageIds(options));
-  return collection(cards, 'topics').flatMap((topic) => {
-    const id = asText(topic.data['id']);
-    return declared.size > 0 && !declared.has(id)
-      ? [
-          finding(
-            topic.path,
-            id,
-            `Topic '${id}' has no coverage heading`,
-            'content-ids',
-          ),
-        ]
-      : [];
-  });
-}
-
 function topicFindings(
   cards: ParsedCardSet,
   options: ValidationOptions,
 ): readonly Finding[] {
   const known = knownTopicIds(cards, options);
-  if (known.size === 0) return coverageTopicFindings(cards, options);
+  // With no known ids there is no registry to check against, so reference
+  // checks are skipped rather than guessed (knownTopicIds() in common.ts owns
+  // that rule).
+  if (known.size === 0) return [];
   return [
     ...metadataTopicFindings(cards, known),
     ...entryTopicFindings(cards, known),
     ...quizTopicFindings(cards, known),
     ...hintTargetFindings(cards, known),
-    ...coverageTopicFindings(cards, options),
+  ];
+}
+
+// Plan §3.7 Step B item 4: the hard replacement for the retired
+// `coverage-topic-headings` unchecked clause. The CLI's coverageOptions() sets
+// `requireSpecTopicRegistry` on the whole-card-set path; fragment fixtures
+// that deliberately omit the spec-topics card keep the flag unset and stay
+// clean.
+function registryFindings(
+  cards: ParsedCardSet,
+  options: ValidationOptions,
+): readonly Finding[] {
+  if (
+    options.requireSpecTopicRegistry !== true ||
+    collection(cards, 'topics').length > 0
+  ) {
+    return [];
+  }
+  return [
+    finding(
+      cards.cards[0]?.path ?? '',
+      'spec-topics',
+      'The spec-topic registry is missing or empty: a spec-topics card must declare a topics collection',
+      'content-ids',
+    ),
   ];
 }
 
@@ -379,6 +389,7 @@ export function checkContentIds(
     ...aliasFindings(cards),
     ...prefixFindings(cards),
     ...topicFindings(cards, options),
+    ...registryFindings(cards, options),
     ...referenceFindings(cards),
   ];
 }

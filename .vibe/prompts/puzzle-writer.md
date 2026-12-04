@@ -1,1 +1,0 @@
-../../agents/puzzle-writer.md

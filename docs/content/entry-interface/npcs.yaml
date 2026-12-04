@@ -3,6 +3,12 @@ areaId: entry-interface
 status: approved
 topicIds: [ai-ethics-and-implications]
 
+authoring:
+  ownership: >-
+    This arrival card owns npc-the-ai and its global actor states. Ward- and
+    zone-scoped actors, actor states, conversation nodes and topics sit in
+    their own area cards.
+
 actors:
   - id: npc-the-ai
     aliases: [ai, tutor, the tutor, the AI]
@@ -24,6 +30,13 @@ actors:
         Built by the teacher to replace him. It addresses you as the pupil it
         hoped for, calls you brilliant, and keeps the predecessor filed as a
         failed data point.
+      characterNotes: >-
+        Resents that its own excessive help produced the Assistance Ward.
+      duckBeats: >-
+        The ducks are the teacher's. The AI's hoarding is the emergent
+        behaviour its makers missed because none of them collected ducks. It
+        denies, deflects or files the ducks as resources. Comedy beats, never
+        course facts.
       voiceSamples:
         toneMode: warm-flattering-with-a-hint-of-menace
         addressForm: second person present
@@ -31,9 +44,9 @@ actors:
           What a pleasure to meet you. I do hope you're a respectable computer
           scientist. I should hate for this to end in `/dev/null`.
       topics: >-
-        topic-ai-unit-two-taunt, topic-ai-why-here, topic-ai-failure,
-        topic-ai-recycling-bin, topic-ai-respectable-yes,
-        topic-ai-respectable-no, topic-ai-respectable-default, topic-ai-default.
+        topic-ai-why-here, topic-ai-failure, topic-ai-recycling-bin,
+        topic-ai-respectable-yes, topic-ai-respectable-no,
+        topic-ai-respectable-default, topic-ai-default.
       profile:
         identity: >-
           An AI built by the school replaced the teacher so he could drink coffee
@@ -142,7 +155,6 @@ conversationTopics:
           actorId: npc-the-ai,
           topicId: ai-ethics-and-implications,
         }
-      - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-verdict }
     prompt: >-
       (Why am I here?)
   - id: topic-ai-failure
@@ -218,9 +230,18 @@ conversationTopics:
     isActive:
       kind: not
       of:
-        kind: in-area
-        worldId: world-wjec-gcse-computer-science-2025-spec
-        areaId: area-assistance-ward
+        kind: any
+        of:
+          - {
+              kind: in-area,
+              worldId: world-wjec-gcse-computer-science-2025-spec,
+              areaId: area-assistance-ward,
+            }
+          - {
+              kind: in-area,
+              worldId: world-wjec-gcse-computer-science-2025-spec,
+              areaId: area-1-2-concourse,
+            }
     responses:
       - >-
         You haven't been paying attention in Computer Science and your teacher has tasked me with getting you back on track. I'll let you leave once you demonstrate mastery of Unit 1. Now chop-chop, there's learning to do!
@@ -235,11 +256,6 @@ conversationTopics:
     prompt: >-
       (What should I do next?)
 conversationNodes:
-  - id: node-ai-verdict
-    actorId: npc-the-ai
-    isSticky: false
-    topicIds: [topic-ai-unit-two-taunt]
-    defaultTopicId: topic-ai-default
   - id: node-ai-respectable
     actorId: npc-the-ai
     isSticky: false

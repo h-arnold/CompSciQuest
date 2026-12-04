@@ -328,7 +328,19 @@ export function useInteraction(
     command.itemId,
     command.targetId,
   );
-  if (interaction === undefined) return undefined;
+  if (interaction === undefined) {
+    // application-and-ui.md §5.2: a bare `use <item>` with no matching targeted
+    // row, authored-use row or fixed interaction speaks the item's own authored
+    // `useText` when its card declares one, changing no state; otherwise the
+    // handler's fixed refusal stands (verbs/index.ts useHandler).
+    if (command.targetId === undefined) {
+      const item = context.bundle.items.getById(command.itemId);
+      if (item?.useText !== undefined) {
+        return [{ kind: 'message', text: item.useText.success }];
+      }
+    }
+    return undefined;
+  }
   if (
     (interaction.requires ?? []).some(
       (flag) => context.state.flags[flag] !== true,

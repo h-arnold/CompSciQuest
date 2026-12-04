@@ -1,7 +1,6 @@
-// Red test for ENG25-CITATION-01 (engine-issue-25).
-// Settled decision: ENGINE_ISSUES.md Batch E2 row `25 (sidebar)` (L51) and
-// issue row `#25` (L86) — "Remove the specification citation from the progress
-// panel; keep the topic title and status." Canonical UI contract:
+// Red test for ENG25-CITATION-01 (e2e/score-citation.spec.ts).
+// Settled decision: the specification citation is removed from the progress
+// panel; the topic title and status stay. Canonical UI contract:
 // docs/developer/application-and-ui.md §7.1 (ScorePanel lives in the sidebar
 // `aside`) and §7.2 (SpecTopicView has title/specReference/status; ScorePanel
 // reads GameViewData only).

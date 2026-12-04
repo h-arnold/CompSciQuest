@@ -31,9 +31,10 @@ quizzes:
         value: true
       - kind: message
         text: >-
-          The engineer uses the winding key on the operating lever and the log ticks over once. Marvellous.
-          The rehearsal is entered in the book, the housing reads SET, and the up
-          stair is yours. Go up when you are ready.
+          The engineer writes the result in the book and the log ticks over once.
+          Marvellous. The rehearsal is entered, nothing is scored and nothing is
+          charged. The lever still waits for its tick. Use the winding key on the
+          operating lever and the shaft opens.
     onFail:
       - kind: change-lives
         delta: 0
@@ -480,7 +481,10 @@ questions:
         the historical list.
       spec: >-
         §1.1.1, guidance "Early Transistors:" at L320, under "learners should be
-        aware of" historical development. Awareness depth only per topic file §2.
+        aware of" historical development. Awareness depth only: a transistor
+        acts as a tiny switch, early transistors replaced vacuum tubes and
+        transistors are packed onto chips; no physics, thresholds or truth
+        tables (1.1.1 awareness scope, `wjec-unit1.md` L320).
 
   - id: q-relay-pro-2
     prompt: >-
@@ -507,7 +511,8 @@ questions:
         transistor physics.
       spec: >-
         §1.1.1 L320 to L321 (early transistors and integrated circuits) framed
-        by the tiny switch teaching note in the approved topic file §2. Byte is
+        by the tiny switch teaching note recorded in the room-switch-gallery
+        authoring notes. Byte is
         eight bits at §1.2.1 L680.
 
   - id: q-relay-typ-1

@@ -1,6 +1,6 @@
-// Deterministic in-memory fixtures for the duck-collection seam (bible §12,
-// assistance-ward §5.1). Synthetic IDs only: no CLIVE card is authored in this
-// slice, and no real storage, clock, randomness, file system or network is used.
+// Deterministic in-memory fixtures for the duck-collection seam (areas.md §3).
+// Synthetic IDs only: no CLIVE card is authored in this slice, and no real
+// storage, clock, randomness, file system or network is used.
 import { expect } from 'vitest';
 import type { Game } from '../../src/application/Game';
 import type { GameViewData } from '../../src/application/GameViewData';

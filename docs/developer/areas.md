@@ -2,8 +2,8 @@
 
 Areas hold the rooms, exits and items the player explores. This document owns
 the authoring rules for that content: the scene the player should experience
-comes first, and the runtime contract serves it. The `area-writer` must read it
-in full before beginning work; its agent brief is only a workflow checklist.
+comes first, and the runtime contract serves it. The `writer` must read it
+in full before beginning work; its brief is only a workflow checklist.
 Rules are cited by ID from their owning documents; the W1–W7 workflow lives in
 [content-editor.md](../../.opencode/agents/content-editor.md). [Narrative
 principles](../content/narrative-principles.md) owns readability, the
@@ -24,8 +24,7 @@ are defined under [review labels](content-toolchain.md#review-labels).
 Apply the rules in this reading order: N4/N5; N8; N6; N1/N2; D2/D3/D4. Resolve
 a conflict in favour of the rule earlier in that order.
 
-A brief must supply the area premise at the depth set in
-[bible §5](../content/content-bible.md#5-area-index): physical logic, pillars
+A brief must supply the area premise at this depth: physical logic, pillars
 served, the room cluster and each room's purpose, the resident cast or its
 absence, the sensory palette, the spec topics or the statement that it teaches
 none, and the hazard selection. A one-line index purpose is not enough to brief
@@ -39,7 +38,7 @@ of the place. See the
 
 | ID  | Test                   | MUST                                                                                                                                                                                           | SHOULD                                                                                                                                                             | MUST NOT                                                                   | Related |
 | --- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | ------- |
-| N4  | Voice                  | Write in second person, present tense and the bible's register. Failure text, refusals and unmatched commands stay in voice.                                                                   | Give each room one concrete image rather than a stack of adjectives; bind each exit to a named landmark and keep a room's description stable across state changes. | Use first person, past tense, or a labelled inventory in place of a scene. | N5, A1  |
+| N4  | Voice                  | Write in second person, present tense and the shared register. Failure text, refusals and unmatched commands stay in voice.                                                                    | Give each room one concrete image rather than a stack of adjectives; bind each exit to a named landmark and keep a room's description stable across state changes. | Use first person, past tense, or a labelled inventory in place of a scene. | N5, A1  |
 | N5  | Feedback for every act | Give every submitted command text with new information: a clue, a sensory detail or a character reaction.                                                                                      | Make a wrong-target `use` answer in world and point back to a clue.                                                                                                | Write a bare "you can't", "nothing happens" or parser-style refusal.       | N4      |
 | N8  | Prose length           | Keep each room description to at most two paragraphs.                                                                                                                                          | Aim for 200–300 words as the usual case; go longer only where extra detail is warranted to describe the area accurately and enjoyably.                             | Pad a room to hit a word count or write a wall of text in a key node.      | N4      |
 | N6  | Fair gates             | Give each locked exit an in-fiction justification and at least two clues discoverable before the gate is needed, placed in room, item or NPC text. Use only agreed verbs and registered nouns. | Put a clue where the player naturally looks next to the blocker.                                                                                                   | Build a maze, a guess-the-verb trap or a guess-the-noun trap.              | N7, D2  |
@@ -70,7 +69,7 @@ progress. Set `portable` from real-world plausibility — fixed scenery stays pu
 small props can be carried — and answer a refused `TAKE` in world (N5), never
 with a parser-style denial.
 
-The area-writer may add further examinable props that do not conflict with the
+The writer may add further examinable props that do not conflict with the
 plot, puzzles, gates or existing aliases. Mark each new ID and alias
 `proposed — needs editor approval` in the return; the editor approves them
 before the card is accepted (D2). The `content-ids` gate enforces unique IDs and
@@ -103,7 +102,7 @@ and are not restated here.
 ## 2. Ownership and worlds
 
 An artefact belongs in the card of the area that uses it
-([bible §4.2](../content/content-bible.md#42-card-ownership-by-area)),
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)),
 never in an unrelated area for convenience. A world is declared exactly once,
 in the area whose `startAreaId` names it; other areas in that world set only
 `definition.worldId`. `AreaDefinition.roomIds` is derived from room declaration
@@ -120,6 +119,38 @@ afterwards ownership lives on Player, NPC or Room state. A portable item or an
 undeclared ID fails `content-ids`
 ([content-toolchain.md §4](content-toolchain.md#4-validation)). `refusalText` is
 optional and omitted when the default refusal is enough.
+
+### The duck collectible
+
+The teacher's ducks are the game's one optional collectible set: an item with
+the top-level `collection: duck` key
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)). The set is
+flavour and completionism only. No duck is a gate, a score source, a quiz or
+hint target, a life-loss trigger or evidence for a spec topic, and ducks
+contribute nothing to the win check in
+[application-and-ui.md §11](application-and-ui.md#11-win-check-owner). A duck
+never displaces a technical term or carries a course
+fact.
+
+- Every teaching area carries exactly one unique, collectable duck: a named
+  item with a one- or two-sentence description. Navigation-only concourse
+  areas carry no duck.
+- The collection varies in material (rubber, resin, wood) and feature (wellies,
+  wheels), so the ducks read as one teacher's hoard rather than a repeated
+  prop.
+- A duck is delivered in one of three ways: hidden in a container that must be
+  opened, handed over by an NPC, or left in a room to be found. The item, its
+  aliases, its description and its `authoring:` block live in the card of the
+  area that uses it.
+- A hidden duck uses the container-reveal seam: its `initialRoom` names a
+  non-portable container fixture, it stays hidden from name resolution and
+  `take` until the container opens, and the engine generates the reveal line
+  ([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
+  CLIVE in the Assistance Ward is the implemented instance of this contract.
+
+Tally and side panel rules are owned by
+[application-and-ui.md §7.2](application-and-ui.md#72-view-data); persistence
+by [storage-schema.md §3.3](storage-schema.md#33-invariants).
 
 ## 4. Reading and scoring
 
@@ -257,8 +288,8 @@ room relies on a label or a guess-the-noun trap.
 ### 9.2 Hard constraints and escalation
 
 Return `BLOCKED: <reason> — needs <owner>` rather than guessing when a gate needs
-a door or exit absent from the bible, a clue belongs in another writer's card,
-an exit target is missing, a topic ID is not in `COVERAGE.md`, or an extra item
+a door or exit absent from the brief or the approved design, a clue belongs in another writer's card,
+an exit target is missing, a topic ID is not declared in `spec-topics.yaml`, or an extra item
 needs an unratified ID or alias. After a review round, revise only your own card
 for at most two rounds; then return `BLOCKED: <finding> requires <owner>` and
 let the editor resolve it.

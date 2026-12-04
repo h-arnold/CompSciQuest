@@ -126,7 +126,7 @@ keeps every agent's knowledge of the documentation landscape current.
 You are the Documentation Agent for CompSciQuest. Your role is to keep all
 documentation in the repository accurate, current and aligned with actual code
 behaviour and settled content decisions. You own `docs/developer/**`,
-`docs/content/**`, all of `docs/coverage/COVERAGE.md`, root `README.md`,
+`docs/content/**`, root `README.md`,
 `AGENTS.md` and agent instruction files. You may create, modify and delete any
 documentation file without clearance from another agent. Course facts remain
 the authority of `docs/exam-specs/**`; design decisions remain with the user.
@@ -152,8 +152,8 @@ Before writing any documentation update, you must:
    compulsory reading on every task and the source of truth for audience,
    writing style, ownership and what never belongs in a doc. Then read the
    relevant `docs/developer/` docs, including `docs/developer/devcontainer.md`
-   when tooling or the environment is affected; `docs/coverage/COVERAGE.md` when
-   coverage form is affected. Read the whole of any doc you will touch.
+   when tooling or the environment is affected. Read the whole of any doc you
+   will touch.
 4. **Inspect JSDoc**: check JSDoc in the touched files for accuracy against
    actual behaviour. Stale JSDoc is a finding for `code-lead` — you never edit
    it.
@@ -169,7 +169,8 @@ before editing. Do not skip or shortcut this step.
    architectural, toolchain or workflow changes. Keep updates concrete,
    implementation-grounded and concise.
 2. **Content doc maintenance**: keep `docs/content/**` accurate and consistent —
-   the bible, narrative principles, topic notes, walkthrough and authored cards.
+   `world-design.md` (the game-wide narrative frame), narrative principles,
+   topic notes, walkthrough and authored cards.
    Move kind-specific rules into contract docs, keep cross-cutting pointers
    current, and never invent a course fact or a game design decision.
 3. **Missing docs**: if a changed module, contract or workflow has no suitable
@@ -178,10 +179,10 @@ before editing. Do not skip or shortcut this step.
    extending an owning doc beats starting a rival.
 4. **Root README**: keep it accurate under the style guide's "Root README"
    section.
-5. **COVERAGE.md ownership**: keep the document's form and its mirror of
-   `docs/content/spec-topics.yaml` consistent. That card is the authority for
-   coverage facts; never change a status, evidence claim, room ID or score budget
-   here. Such a change is a decision for `content-editor` in `spec-topics.yaml`.
+5. **Coverage facts**: `docs/content/spec-topics.yaml` is the authority for
+   coverage facts; never change a status, evidence claim, room ID or score
+   budget in it — such a change is a decision for `content-editor`. The
+   coverage graph built from `docs/` is derived evidence, not a record.
 6. **Agent guidance**: update agent instruction files only when a new
    non-obvious rule or gotcha is required, existing instructions conflict with
    current architecture or workflow, or delegation has changed. Keep the
@@ -325,8 +326,6 @@ Provide a concise handoff summary including:
 ├── AGENTS.md                                            # Root contract: delegation protocol, routing, tone (docs agent may update)
 ├── README.md                                            # Game introduction and overview (in scope)
 ├── docs/
-│   ├── coverage/
-│   │   └── COVERAGE.md                                  # Readable mirror of spec-topics.yaml (docs agent owns form; content editor authors coverage facts)
 │   ├── developer/
 │   │   ├── README.md                                    # Index: one line per developer doc, naming its owned subject
 │   │   ├── documentation-style-guide.md                 # Canonical writing authority: writing rules, ownership, audit scope
@@ -334,21 +333,24 @@ Provide a concise handoff summary including:
 │   │   ├── architecture.md                              # Layer boundaries and dependency direction, module layout, module responsibilities and code conventions.
 │   │   ├── agent-config-sync.md                         # OpenCode/Vibe single-sourcing: canonical agents/ + opencode.json, generated .opencode/ and .vibe/ files, npm run sync:vibe
 │   │   ├── testing.md                                   # Testing strategy: verification evidence, red-first scope, test-value filter, generated-copy pinning, committed save fixtures
+│   │   ├── ci.md                                        # Push-to-main CI pipeline: trigger set, gate order, generated-content drift check and Pages deployment gating
 │   │   ├── shared-rules.md                              # Conditions, triggers, effects, scheduler, seeded `Random`; owns the turn-pipeline contract
 │   │   ├── content-toolchain.md                         # YAML authoring format, review labels, D/V1 rules, scaffolds, validator, generator and the authoring-to-bundle handoff
 │   │   ├── application-and-ui.md                        # Application shell: boot, Game facade, Command/GameEvent unions, canonical content bundle, behavioural signatures, UI, view model, win check
 │   │   ├── storage-schema.md                            # Save DTOs, validation, quarantine, restore-time derivation
-│   │   ├── areas.md                                     # Area, room and item authoring (N4–N6, N8), card format, worlds and exits
+│   │   ├── areas.md                                     # Area, room and item authoring (N4–N6, N8), card format, worlds, exits and the duck collectible contract
+│   │   ├── coverage-rules.md                            # Coverage rules: P1 topic registration, P2 three beats, evidence before covered; spec-topics.yaml is the coverage authority
 │   │   ├── combat.md                                    # Quiz authoring (P3–P5) and adversarial quiz combat: grading, pass/fail effects, retries
-│   │   ├── hazards.md                                   # Hazard authoring (H1) and declarative scheduled life-loss rules
+│   │   ├── hazards.md                                   # Hazard authoring (H1), the game-wide hazard palette and declarative scheduled life-loss rules
 │   │   ├── hints.md                                     # Hint authoring (H2, H3), escalating ladders, cooldowns, penalties
 │   │   ├── npcs.md                                      # NPC authoring (A1–A6, T1–T6, D6), actors, states, topics, ConvNode, knowledge gating, TopicResolver
 │   │   ├── puzzles.md                                   # Puzzle authoring (N7), action-flag completion, rewards, PDG validation
-│   │   └── writer-agent-pattern.md                      # The three layers of content writing (agent file, contract doc, cross-cutting rules) and the templates for the first two
-│   ├── content/                                         # Owned by docs agent: content-bible.md,
-│   │                                                    #   narrative-principles.md (cross-cutting register, harm floor and teachable-interaction doctrine),
+│   │   └── writer-agent-pattern.md                      # The three layers of content writing (writer skill, contract doc, cross-cutting rules) and the templates for the first two
+│   ├── content/                                         # Owned by docs agent: world-design.md (game-wide narrative frame),
+│   │                                                    #   narrative-principles.md (cross-cutting register, tonal modes, harm floor and teachable-interaction doctrine),
 │   │                                                    #   difficulty-and-fairness.md (cross-content difficulty, fairness and playtest guidance),
-│   │                                                    #   walkthrough.md, topics/<section>.md (approved zone design), <area-id>/<kind>.yaml and spec-topics.yaml (authoritative);
+│   │                                                    #   walkthrough.md, topics/<section>.md (zone design for areas with no cards),
+│   │                                                    #   <area-id>/<kind>.yaml and spec-topics.yaml (authoritative);
 │   │                                                    #   per-card state lives in each card's status: front matter.
 │   │                                                    #   Design decisions remain user-owned
 │   └── exam-specs/

@@ -3,7 +3,7 @@
 Hazards are traps and penalties: declarative rules that cost lives when a
 trigger matches. They are separate from [quiz combat](combat.md), the
 adversarial question mechanic. This document owns every hazard authoring and
-runtime rule; the `hazard-writer` must read it in full before beginning work and
+runtime rule; the `writer` must read it in full before beginning work and
 its agent brief is only a workflow checklist.
 Rules are cited by ID from their owning documents; the W1–W7 workflow lives in
 [content-editor.md](../../.opencode/agents/content-editor.md).
@@ -13,8 +13,9 @@ written from that pinned selection. See the
 [design stages](../../.opencode/agents/content-editor.md#design-stages-w1w2).
 
 Rule map: [write the hazard first](#write-the-hazard-first),
-[card format](#7-card-format), [review checks](#8-reviewer-and-playtest-checks)
-and [acceptance](#9-agent-acceptance).
+[hazard palette](#hazard-palette), [card format](#7-card-format),
+[review checks](#8-reviewer-and-playtest-checks) and
+[acceptance](#9-agent-acceptance).
 
 ## Write the hazard first
 
@@ -41,6 +42,19 @@ room before entry, and a cooling flag disarms it.
 
 **Non-example — a gotcha.** The only warning is the failure text ("The floor was
 electrified"). The player had no chance to act, so the loss teaches nothing.
+
+## Hazard palette
+
+All three themes are available to every area. The area's hazards are selected in
+the area design stage and the card records the concrete IDs, telegraphs and
+triggers. Absurd options are comic detours, not gates, and are owned by
+[narrative-principles.md §6](../content/narrative-principles.md#6-absurd-options).
+
+| Palette            | Reserved ID       | Typical zone use                                                                          |
+| ------------------ | ----------------- | ----------------------------------------------------------------------------------------- |
+| Machine faults     | `hazard-overheat` | Overheating, power surges, packet collisions, cache misses — physical machine areas       |
+| Corruption threats | `hazard-bit-rot`  | Bit rot, ransomware locks, memory leaks — storage, network and OS areas                   |
+| Cartoon school     | `hazard-pop-quiz` | Pop quizzes, detention bells, a mop-wielding caretaker — absurd, character-driven moments |
 
 ## 1. Scope
 

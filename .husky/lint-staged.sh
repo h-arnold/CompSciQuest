@@ -33,13 +33,32 @@ if ! git diff --cached --name-only --diff-filter=ACMR -z >"$staged_files"; then
   exit 1
 fi
 
-if [ -s "$staged_files" ]; then
+# Staged symlinks are skipped: Prettier refuses a symlink operand, and a
+# symlink's real content is linted when it is staged at its target path.
+filtered_files="$temporary_directory/staged-files-regular"
+: >"$filtered_files" || {
+  echo "lint-staged: unable to initialise the regular-file list" >&2
+  exit 1
+}
+xargs -0 -r -n1 sh -c '
+  filtered=$1; shift
+  for file do
+    if [ ! -L "$file" ]; then
+      printf "%s\0" "$file" >>"$filtered" || exit 1
+    fi
+  done
+' filter "$filtered_files" <"$staged_files" || {
+  echo "lint-staged: unable to filter staged symlinks" >&2
+  exit 1
+}
+
+if [ -s "$filtered_files" ]; then
   echo "lint-staged: formatting staged files with Prettier"
-  if ! xargs -0 -r npx --no-install prettier --write --ignore-unknown -- <"$staged_files"; then
+  if ! xargs -0 -r npx --no-install prettier --write --ignore-unknown -- <"$filtered_files"; then
     echo "lint-staged: Prettier failed to format staged files" >&2
     exit 1
   fi
-  if ! xargs -0 -r git add -- <"$staged_files"; then
+  if ! xargs -0 -r git add -- <"$filtered_files"; then
     echo "lint-staged: unable to restage files after Prettier" >&2
     exit 1
   fi
@@ -69,7 +88,7 @@ if ! xargs -0 -r sh -c '
     esac
   done
   exit 0
-' lint-staged "$status_file" <"$staged_files"; then
+' lint-staged "$status_file" <"$filtered_files"; then
   echo "lint-staged: unable to lint every staged file" >&2
   exit 1
 fi

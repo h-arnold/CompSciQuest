@@ -1,5 +1,5 @@
 // TN-04–TN-07: item article rules and actor display names on the three
-// transport lines (content-bible.md §6; application-and-ui.md §5.1/§6.1).
+// transport lines (application-and-ui.md §5.1/§5.3/§6.1).
 // All lines are pinned once in tests/fixtures/transportNames.ts. State and
 // events come from authoredGame with injected in-memory content and fakes.
 import { describe, expect, it } from 'vitest';
@@ -97,7 +97,7 @@ function movesTo(
   ).length;
 }
 
-describe('transport line display names (content-bible.md §6)', () => {
+describe('transport line display names (application-and-ui.md §5.3)', () => {
   it('TN-04: block-capital names take no article, other names keep the and dashed names stay verbatim', () => {
     const state = transportState({
       open: true,

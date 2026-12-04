@@ -1,6 +1,6 @@
 // TN-08: conversation chrome uses the same shared display name as the
-// transport lines, with no separate cap-first rule (content-bible.md §6;
-// application-and-ui.md §6.1/§7.1). The panel is exercised through view data
+// transport lines, with no separate cap-first rule (application-and-ui.md
+// §5.3/§6.1/§7.1). The panel is exercised through view data
 // built by authoredGame and the existing FakeElement document.
 import { afterEach, describe, expect, it } from 'vitest';
 import { authoredGame } from '../fixtures/authored';
@@ -37,7 +37,7 @@ function chromeOf(actor: TransportActorDefinition): string {
   return panel.element.textContent;
 }
 
-describe('conversation chrome display name (content-bible.md §6)', () => {
+describe('conversation chrome display name (application-and-ui.md §5.3)', () => {
   afterEach(() => {
     restoreDocument();
   });

@@ -196,6 +196,12 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
             refusalText: item['refusalText'],
           }),
           ...(useText && { useText }),
+          // Preserve the optional §5.2 unlock success prose only when the card
+          // supplies a string; never materialise an explicit `undefined` under
+          // exactOptionalPropertyTypes.
+          ...(typeof item['unlockText'] === 'string' && {
+            unlockText: item['unlockText'],
+          }),
           // Copy the authored rows verbatim; omit the field when the card has
           // none so no value is invented under exactOptionalPropertyTypes.
           ...(Array.isArray(item['targetedUses']) && {

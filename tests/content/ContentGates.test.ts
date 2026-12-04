@@ -574,7 +574,7 @@ describe('structural gates at authoring time (content-toolchain.md §4)', () => 
 
   it('CT-GATE-11: an uncheckable clause is reported as a gap, not silently passed', async () => {
     const { validateCards } = await loadValidation();
-    const clause = 'bible-alias-registry';
+    const clause = 'nonexistent-clause';
     const cards = parsedSet(
       parsedCard(ROOMS_PATH, {
         kind: 'area',

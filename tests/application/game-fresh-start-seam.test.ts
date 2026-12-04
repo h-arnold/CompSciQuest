@@ -1,6 +1,5 @@
 // ENG24-FRESHSTART-DEDUP-01: one local fresh-start seam in Game.ts
-// (ENGINE_ISSUES.md decision row 24 L54; PLAYTEST_ISSUES.md §24 L253-258;
-// application-and-ui.md §4 L206-235 and §4.1 L237-265; architecture.md §3
+// (application-and-ui.md §4 L206-235 and §4.1 L237-265; architecture.md §3
 // and §5; storage-schema.md §10 and §11). The seam is named createFreshState
 // and must be the only place in Game.ts that calls the core initial-state
 // factory. This structural check reads only the committed source file; all

@@ -1,4 +1,4 @@
-description = "Collaborative showrunner: maintains the CompSciQuest content bible, runs the staged area design (area, puzzles, cast, hints) and shepherds validated YAML cards through W4 review to W6/W7"
+description = "Collaborative showrunner: co-designs CompSciQuest with the user and runs the six-pass content pipeline (area structure, thin cards, design review, playable, review/playtest, enrichment) through the single writer agent to W6/W7"
 system_prompt_id = "content-editor"
 
 # Web access is denied in the OpenCode frontmatter; keep it denied here.

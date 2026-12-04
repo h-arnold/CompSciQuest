@@ -30,6 +30,7 @@ export class ThemeToggle {
 
     this.element = document.createElement('button');
     this.element.setAttribute('type', 'button');
+    this.element.className = 'theme-toggle';
     this.element.textContent = 'Dark mode';
     this.element.setAttribute('aria-pressed', String(this.theme === 'dark'));
     this.element.addEventListener('click', () => {

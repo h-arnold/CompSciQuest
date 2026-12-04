@@ -7,12 +7,14 @@ fixes, and review them until no findings remain. Work in three phases: audit,
 remediate, review.
 
 In scope: `docs/developer/**`, `docs/content/**`, root `AGENTS.md`, root
-`README.md`, the form of `docs/coverage/COVERAGE.md`, and the
-documentation-reference duties in `.opencode/agents/*.md`. Judge `docs/content/**`
-against the bible and the owning rule documents; creative decisions and course
-facts are not findings. Out of scope: the style guide itself (it is the
-standard, not an audited file), `docs/exam-specs/**`, both `graphify-out/` trees,
-working notes under `.opencode/scratchpad/**`, and generated sources.
+`README.md`, and the documentation-reference duties in
+`.opencode/agents/*.md`. Judge
+`docs/content/**` against the YAML cards, `docs/content/world-design.md`,
+`docs/developer/coverage-rules.md` and the owning rule documents; creative
+decisions and course facts are not findings. Out of scope: the style guide
+itself (it is the standard, not an audited file), `docs/exam-specs/**`, both
+`graphify-out/` trees, working notes under `.opencode/scratchpad/**`, and
+generated sources.
 
 Audit and review subagents are read-only: they may write only their own
 findings or review file in the scratchpad. Fix subagents may edit only the
@@ -37,10 +39,13 @@ audit; never overwrite it.
 1. Read @docs/developer/documentation-style-guide.md — compulsory reading, the
    source of truth for audience, writing style, ownership, decision rules and
    audit exclusions.
-2. Apply its exclusions: `documentation-style-guide.md` itself, `docs/content/**`,
+2. Apply its exclusions: `documentation-style-guide.md` itself,
    `docs/exam-specs/**`, both `graphify-out/` trees, `.opencode/scratchpad/**`
-   working notes and generated `src/content/authored/**`. Judge `COVERAGE.md`
-   against the split-governance rules only.
+   working notes and generated `src/content/authored/**`. Judge
+   `docs/content/**` against the YAML cards, `docs/content/world-design.md` and
+   `docs/developer/coverage-rules.md`. `docs/content/spec-topics.yaml` is the
+   coverage authority; route any coverage-fact change (status, evidence, room
+   IDs, score budgets) to `content-editor` rather than fixing it here.
 3. Enumerate the in-scope Markdown files and write an exact per-slice manifest
    to `.opencode/scratchpad/docs-audit/slices/manifest.md`. Every in-scope file
    belongs to exactly one slice, and every phase uses the manifest verbatim;
@@ -61,7 +66,7 @@ The manifest from Prepare is the exact file list; the table names each slice.
 | Developer-core      | `architecture.md`, `shared-rules.md`, `application-and-ui.md`, `storage-schema.md` |
 | Subsystems          | `combat.md`, `hazards.md`, `hints.md`, `npcs.md`, `puzzles.md`                 |
 | Toolchain           | `content-toolchain.md`                                                        |
-| Traceability        | `docs/coverage/COVERAGE.md` (form only), root `README.md`                     |
+| Traceability        | root `README.md`                                                              |
 | Agent files         | root `AGENTS.md` (whole file), and the documentation-reference and ownership duties in `.opencode/agents/*.md` |
 | Index               | `docs/developer/README.md`                                                    |
 
@@ -115,9 +120,6 @@ Run these yourself as the batches dispatch; do not delegate them:
 - Decision-log treatment: any "Decision log", "Decided", "Decisions not
   revisited" section, approval record or dated addendum in an in-scope doc is
   a finding; the rule belongs folded into the section it governs.
-- `COVERAGE.md` ↔ `docs/content/spec-topics.yaml` heading agreement: a
-  mismatch is an integration finding routed to `content-editor`, not fixed
-  here.
 - Terminology: **CompSciQuest** consistently.
 - Root `README.md` claims and links against the developer docs: it introduces
   the game, so premise, play and development-process statements must agree with
@@ -147,9 +149,9 @@ Read every returned findings file in full. Write one comprehensive document to
   must name `.opencode/agents/docs.md` in that batch's allowed files (the
   Documentation Landscape update), and `code-reviewer.md` too when its
   reference list is affected.
-- Coverage decisions on `COVERAGE.md` (status, evidence, room IDs, budgets)
-  are never a fix batch's to make: mark such an issue routed to
-  `content-editor` and record it as such.
+- Coverage decisions in `docs/content/spec-topics.yaml` (status, evidence,
+  room IDs, budgets) are never a fix batch's to make: mark such an issue routed
+  to `content-editor` and record it as such.
 - An issue may be marked **Accepted** with a recorded rationale. Accepted
   issues are not fix work and are not re-raised by reviewers.
 - A fix that must edit a user-owned file — `opencode.json`, or a recorded

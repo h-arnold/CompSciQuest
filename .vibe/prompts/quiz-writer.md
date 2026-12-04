@@ -1,1 +1,0 @@
-../../agents/quiz-writer.md

@@ -1,5 +1,5 @@
-// Else plate seating contracts for PLAYTEST-pattern-mill-retest.md Finding 3
-// and docs/developer/application-and-ui.md section 5.2. The slot wording comes
+// Else plate seating contracts from docs/developer/application-and-ui.md
+// section 5.2. The slot wording comes
 // from docs/content/1-4-programming-constructs/rooms.yaml, so the assertions
 // pin ownership, flags, score and the home slot phrase on the authored card.
 import { describe, expect, it } from 'vitest';
@@ -80,7 +80,7 @@ function expectSeated(
   expect(after.player.inventory, label).not.toContain(ELSE_PLATE_ID);
 }
 
-describe('Else plate slot wording (PLAYTEST-pattern-mill-retest.md Finding 3)', () => {
+describe('Else plate slot wording', () => {
   it('W7PM-10: the plain rectangular slot wording seats the else plate', () => {
     for (const raw of [
       'put else plate in plain rectangular slot',

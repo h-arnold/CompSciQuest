@@ -1,5 +1,5 @@
 // Red tests for the duck authoring marker and its toolchain path (D3/D5, V1;
-// content-toolchain.md §2/§4/§5; application-and-ui.md §3.2; bible §12).
+// content-toolchain.md §2/§4/§5; application-and-ui.md §3.2; areas.md §3).
 // Every card is an in-memory string: no YAML card, file or fixture is written.
 import { describe, expect, it } from 'vitest';
 import {
@@ -64,7 +64,7 @@ async function parsedSetOf(cards: CardSet) {
   );
 }
 
-describe('duck collection authoring (content-toolchain.md §2/§4/§5, bible §12)', () => {
+describe('duck collection authoring (content-toolchain.md §2/§4/§5, areas.md §3)', () => {
   it('DUCK-01: a plain top-level collection: duck key parses with no shape finding', async () => {
     const { parseCardSet } = await loadSchema();
 

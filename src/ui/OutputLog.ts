@@ -20,6 +20,8 @@ export class OutputLog {
     // without interrupting the player. No content parsing happens here.
     this.element.setAttribute('role', 'log');
     this.element.setAttribute('aria-live', 'polite');
+    // Scrollable region: deliberate tab stop (application-and-ui.md §7.1).
+    this.element.tabIndex = 0;
     // Remember whether the player was following the newest line. A deliberate
     // scroll-back emits a scroll event; appends and re-pins set the flag again.
     this.element.addEventListener('scroll', () => {

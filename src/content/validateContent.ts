@@ -1,7 +1,6 @@
 // Canonical signature from application-and-ui.md §3.3. The optional coverage
-// argument is a test-owned injection seam: the static runtime cannot read
-// COVERAGE.md, so the `## Topic: <name>` index is supplied as data. The
-// one-argument boot-time signature is unchanged.
+// argument is a test-owned injection seam: the declared spec-topic IDs are
+// supplied as data. The one-argument boot-time signature is unchanged.
 import { hazardContentFindings } from '../core/hazards/HazardValidation.ts';
 import { puzzleGraphFindings } from '../core/puzzles/PuzzleGraph.ts';
 import type { SpecTopic } from '../core/scoring/SpecTopic';

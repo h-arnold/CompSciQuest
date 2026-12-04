@@ -42,8 +42,9 @@ rooms:
         I here?" (`topic-ai-ward-records`), then `look`, then `examine` the
         observation card, then `talk-to Nia` and pick the line about the
         observation card from her menu. The cause and the /dev/null aside sit in
-        the AI's first speech. The extra chairs carry the joke about the pupils
-        the AI could not save.
+        the AI's first speech. The aside is stated once, is never repeated, is
+        no topic and is no mechanic, and no pupil in the ward can be lost. The
+        extra chairs carry the joke about the pupils the AI could not save.
 
   - id: room-assistance-demonstration
     title: Demonstration Ward
@@ -239,6 +240,8 @@ items:
       Turning the lock does not open the door. The lock and the door are separate
       jobs: `unlock practice key with practice cabinet`, then `open practice
       cabinet`.
+    unlockText: >-
+      'The lock turned for you,' says the AI. 'I made sure it would.'
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
@@ -288,12 +291,18 @@ items:
       You find the practice bell screwed to the bench, with a dark felt striker beside
       it. Its label reads HARMLESS PRACTICE. `use practice bell` rings it harmlessly.
     initialRoom: room-assistance-demonstration
+    useText:
+      success: >-
+        You give the striker a light tap and the bell answers with a single
+        flat ding. Nothing else happens, exactly as the label promises.
     authoring:
       useNotes: >-
         USE practice bell is harmless, scoreless and sets no flag. The authored
         use table in application-and-ui.md §5.2 gives it no prerequisites, so the
-        action emits the bell's description and nothing else. The bell is not the
-        taught USE example, so no tutorial step depends on it.
+        row speaks this item's authored useText.success ring line and changes no
+        state, on the first ring and on every repeat. The article form (use the
+        practice bell) resolves to the same action. The bell is not the taught
+        USE example, so no tutorial step depends on it.
 
   - id: item-assistance-practice-crank
     name: practice crank

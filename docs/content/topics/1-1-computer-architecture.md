@@ -1,12 +1,12 @@
 # Topic file: 1.1 Computer architecture — parked
 
-**Status: parked, not briefed.** This file preserves the detail from the originally
-approved bible after the user chose 1.2.1 Data representation as the first zone.
-Nothing here is deleted: the area, topics, rooms, PDG nodes, IDs and aliases are
-reserved for when this zone is scoped. No writer may use this file until the user
-approves a bible revision that promotes it.
+**Status: parked — not briefed.** This file preserves the detail from the
+originally approved design after the user chose 1.2.1 Data representation as
+the first zone. Nothing here is deleted: the area, topics, rooms, PDG nodes,
+IDs and aliases are reserved for when this zone is scoped. No writer may use
+this file until the user approves a design revision that promotes it.
 
-Overarching rules are in `docs/content/content-bible.md`. The parked IDs and
+Overarching rules are in `docs/content/world-design.md`. The parked IDs and
 aliases below need editor and user approval before any brief.
 
 ## 1. Scope
@@ -70,7 +70,7 @@ puzzle, unless a future brief decides otherwise.
 
 Rooms, items, puzzles, quizzes (`quiz-components`, `quiz-fde-cycle`, `quiz-storage`,
 `q-ca-01` … `q-ca-18`) and hints (`hint-bus-map`, `hint-fde-cycle`,
-`hint-storage-sort`) are reserved in §5; no writer may use them until the user
-approves a bible revision that promotes this zone.
+`hint-storage-sort`) are reserved here; no writer may use them until the user
+approves a design revision that promotes this zone.
 No hazard was selected for this zone; choose from the game-wide palette when it is
 briefed.

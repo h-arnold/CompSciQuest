@@ -1,5 +1,5 @@
 // TN-10–TN-11: the display-name change is presentation only
-// (content-bible.md §6; application-and-ui.md §5.1/§5.2/§6.1; architecture.md §5).
+// (application-and-ui.md §5.1/§5.2/§6.1; architecture.md §5).
 // Hidden-until-open, the one-owner rule, the permanent collection tally, the
 // bold reveal, save/load and the parser command shapes are preserved.
 import { describe, expect, it } from 'vitest';
@@ -20,7 +20,7 @@ import {
   transportState,
 } from '../fixtures/transportNames';
 
-describe('transport display-name invariants (content-bible.md §6)', () => {
+describe('transport display-name invariants (application-and-ui.md §5.3)', () => {
   it('TN-10: hidden, reveal, take, tally and save/load stay intact while the line changes', () => {
     const bundle = transportBundle();
     const closed = transportState({ cabinetItems: [CLIVE_ID] });

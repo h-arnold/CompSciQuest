@@ -8,7 +8,7 @@ no tests and no implementation code.
   `application-and-ui.md`, `storage-schema.md`, `shared-rules.md`, `puzzles.md`,
   `hazards.md`, `npcs.md`, `combat.md` and `hints.md`.
   `docs/content/spec-topics.yaml` records the current topic status and evidence;
-  `docs/coverage/COVERAGE.md` is its readable mirror. A covered entry is still
+  it is the coverage authority. A covered entry is still
   not proof of coverage without the evidence it cites.
 - A branch is one decision point with a defined outcome, not a combination of
   game state. The state space is unbounded (turns, counters, inventories), so

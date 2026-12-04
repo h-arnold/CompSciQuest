@@ -1,7 +1,6 @@
-// Deterministic red tests for the settled issue-15 rule: the area-entry life
+// Deterministic red tests for the settled area-entry life-gate rule: life
 // reset is gated on every quiz and puzzle of the DEPARTED area being solved.
-// Sources: ENGINE_ISSUES.md Batch E2 issue 15 + implementation note (lines
-// 65-67), PLAYTEST_ISSUES.md issue 15, walkthrough.md §8.2 via
+// Sources: application-and-ui.md §3.2 and walkthrough.md §8.2 via
 // src/core/effects/EffectApplier.ts areaChangeEvents().
 import { describe, expect, it } from 'vitest';
 import type { AreaDefinition } from '../../src/content/AreaDefinition';
