@@ -5,6 +5,7 @@ permissions:
   - action: subagent
     resource: "*"
     effect: allow
+  # Full shell access: no command is denied or needs an approval prompt.
   - action: shell
     resource: "*"
     effect: allow
