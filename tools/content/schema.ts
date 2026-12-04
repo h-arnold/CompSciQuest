@@ -1,5 +1,5 @@
 // YAML card shapes. The Zod schema guards the authoring envelope;
-// cross-artifact meaning is owned by validate.ts and the eight gates, not by
+// cross-artifact meaning is owned by validate.ts and the nine gates, not by
 // this file.
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
@@ -39,6 +39,7 @@ const targetedUseShape = z.object({
 });
 const itemShape = entryShape.extend({
   useText: useTextShape.optional(),
+  unlockText: z.string().optional(),
   targetedUses: z.array(targetedUseShape).optional(),
   // D3: only the literal `duck` marks an optional collectible; any other
   // value fails this shape (content-toolchain.md §2).
@@ -98,12 +99,14 @@ const AUTHORING_KEYS: ReadonlySet<string> = new Set([
   'voice',
   'motivation',
   'relationship',
+  'characterNotes',
   'misconception',
   'assessmentObjective',
   'difficulty',
   'delivery',
   'note',
   'beats',
+  'duckBeats',
   'conventions',
   'counterplay',
   'dialoguePlan',
@@ -112,6 +115,7 @@ const AUTHORING_KEYS: ReadonlySet<string> = new Set([
   'hintsNote',
   'notes',
   'nameOrigin',
+  'ownership',
   'producedBy',
   'profile',
   'reason',
@@ -141,6 +145,10 @@ const AUTHORING_KEYS: ReadonlySet<string> = new Set([
   'fixtures',
   'noteIntent',
   'readability',
+  'glossary',
+  'scoring',
+  'depth',
+  'withheld',
 ]);
 
 const COLLECTION_KEYS: readonly string[] = [

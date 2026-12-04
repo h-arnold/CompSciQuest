@@ -13,8 +13,10 @@ and hint target is reachable or triggerable, and that no dependency creates a
 soft-lock. It is built from the accepted cards only: the opening cards
 `entry-interface/rooms.yaml` and `network-hub/rooms.yaml`, the two Lexicon Dome
 cards `1-2-concourse/rooms.yaml` and `1-2-concourse/npcs.yaml`, the Relay Tower
-`rooms.yaml` and `npcs.yaml`, plus the six Relay Tower card kinds, the six
-Assistance Ward card kinds, and the approved bible and topic files.
+`rooms.yaml` and `npcs.yaml`, plus the six Relay Tower card kinds and the six
+Assistance Ward card kinds. The remaining files under `docs/content/topics/`
+are ideation or parked records for unbuilt zones and contribute nothing to
+this trace.
 
 **Boot chain.** The single world declares `startAreaId: area-entry-interface`; that
 area declares `startRoomId: room-arrival`. `GameState.createInitial()` resolves
@@ -142,7 +144,10 @@ counterplay are noted where they matter.
   practice line sends the player to Nia, not Priya. `hint` may be used explicitly;
   one three-level ladder resolves per ward room, names the stalled step without
   giving the answer, has a two-turn cooldown, no score penalty and no automatic
-  offer.
+  offer. The Intake ladder's upper rungs are state aware: once Nia's record is
+  written they point east — the east doorway leads to the Demonstration Ward when
+  you are ready (`assistance-ward/hints.yaml`, the 2026-11-28 round-7 pin,
+  implemented 2026-12-04).
 - **C2.3 — East → `room-assistance-demonstration`.** The room names the first
   move: `talk-to` the AI and choose "What is the bench lesson?". The AI states the
   goal and five steps. Examine the fixed instruction card and practice crank, then
@@ -150,7 +155,9 @@ counterplay are noted where they matter.
   line. The cabinet order is `take practice key`, `unlock practice key with
 practice cabinet`, then `open practice cabinet`. The unlock accepts the
   documented item-first form and the same command with `with`, and it does not
-  consume the key. OPEN, CLOSE, PUT and TAKE give reversible practice. The block is
+  consume the key. The unlock's output is the cabinet item's authored
+  `unlockText` — the AI's faint compliment, the 2026-11-28 praise allocation's
+  cabinet-unlock moment, implemented 2026-12-04 (`assistance-ward/rooms.yaml`). OPEN, CLOSE, PUT and TAKE give reversible practice. The block is
   left on the bench and the cabinet's chalk outline shows where it belongs, so the
   placement result stays visible in-game. `use practice bell` belongs here, where
   the bell is screwed to the bench, and reuses the item description with no flag or
@@ -224,7 +231,11 @@ reason.` and exits the node. Leaving the Records Office after the choice and
   bare `N`, and a displayed option copied verbatim. Pass 3 of 4. A fail costs 0
   lives, does not move the pupil and permits unlimited retries from the current
   room. Pass sets `quiz-passed:quiz-assistance-orientation`.
-- **C2.9 — Final calibration.** With all five prerequisites recorded, including
+- **C2.9 — Final calibration.** The calibration topic
+  (`topic-ai-ward-calibration`, asked from the AI's Records menu) names the last
+  step and carries the AI's faint compliment (the 2026-11-28 praise allocation's
+  calibration moment, implemented 2026-12-04; `assistance-ward/npcs.yaml`). With
+  all five prerequisites recorded, including
   the quiz pass, `use calibration dial` sets `assistance-dial-calibrated`, and
   `assistance dial` is an item alias so both resolve; early
   use changes nothing and gives the approved blocked feedback, which now refers
@@ -257,6 +268,11 @@ reason.` and exits the node. Leaving the Records Office after the choice and
   It gives the approved superior line, concedes that the lower storeys still
   form the basis of all computing today and points east. It uses the `once`
   strategy, so later menu picks reach `topic-ai-lexicon-default` in voice. The
+  global catch-all `topic-ai-default` is excluded from this area by its
+  `isActive` (`entry-interface/npcs.yaml`), so the dome menu offers the greeting
+  and this dome-scoped fallback only, and the catch-all's stale
+  east-to-hub-then-south line is unreachable here (`1-2-concourse/npcs.yaml`
+  authoring, T1). The
   four fixed notes lie in one pile on
   the desk and are examinable
   only: `item-token-note`, `item-neighbour-note`, `item-learned-link-note` and
@@ -413,9 +429,10 @@ topics sets a gate flag.
 | Loft `west` → Lexicon Dome  | `archive-packed`    | step 13 bale cord on press | Loft press notice; packer press clue       |
 
 The hall's `down` exit and each spoke's single return exit are ungated. The four
-Relay Tower gates form an acyclic chain with no cycle and no maze (topic file
-§3). The three entry hazards are warned before the threshold and have a
-pre-entry `has-item` arm as well as their lasting flag disarm (topic file §5).
+Relay Tower gates form an acyclic chain with no cycle and no maze, as recorded
+in the Relay Tower rooms and puzzles cards. The three entry hazards are warned
+before the threshold and have a pre-entry `has-item` arm as well as their
+lasting flag disarm, as recorded in the Relay Tower hazards card.
 
 ## 4. Reachability table (opening areas, Assistance Ward and Relay Tower)
 
@@ -530,9 +547,8 @@ the accepted Relay Tower path.
 
 Zone A's cards are the accepted, editor-verified set under
 `docs/content/1-4-programming-constructs/` (`rooms.yaml` incl. the concourse and hub
-amendments, `npcs.yaml`, `puzzles.yaml`, `quizzes.yaml`, `hazards.yaml`, `hints.yaml`),
-built on the approved topic file `docs/content/topics/1-4-1-programming-constructs.md`
-and bible §§5–10. All ids used here are ratified in the approved cards (2026-11-25
+amendments, `npcs.yaml`, `puzzles.yaml`, `quizzes.yaml`, `hazards.yaml`, `hints.yaml`);
+the pinned Zone A design lives in their `authoring:` records. All ids used here are ratified in the approved cards (2026-11-25
 review close-out; reauthor reviewed and approved 2026-12-01);
 quotes byte-match the cards. The reauthor deepened the existing design without
 structural change: the room cluster, cast, PDG, hazards and flag map carry forward,
@@ -548,8 +564,8 @@ rows added). The four construct quizzes each onPass `complete-topic programming-
 the six puzzles each onSolve `complete-topic programming-constructs` (double-covered —
 puzzles ARE the completion sources for their own requirement flags). The two
 `algorithms-and-pseudocode` sources are `quiz-pattern-bureau` and `quiz-finished-rail`
-onPass (§6 of the topic file: L1169 is that topic's write/correct/test/interpret line;
-the rail quiz is the synthesis capstone).
+onPass (L1169 in `wjec-unit1.md` is that topic's write, correct, test and
+interpret line; the rail quiz is the synthesis capstone).
 
 Because `areQuizzesPassed` (`Session.ts`) requires every quiz with questions to have
 been passed, the winning run passes all six Zone A quizzes (the route does anyway —
@@ -733,7 +749,7 @@ shown.
 | `npc-the-warp-dresser` (10 topics: order, order-known, demonstration→`quiz-threading-order`, mended, give→`item-pattern-card-sequence`, stray, default, `topic-warp-dresser-threading-quiz-complete`, `topic-warp-dresser-card-given-complete`, `topic-warp-dresser-dress-complete`)                                                                                                                                                                                                | step 23                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `npc-the-shed-opener` (11 topics: selection, selection-known, demonstration→`quiz-colour-court`, mended, urgent, give→`item-pattern-card-selection`, stray, default, `topic-shed-opener-colour-quiz-complete`, `topic-shed-opener-card-given-complete`, `topic-shed-opener-shed-complete`)                                                                                                                                                                                          | step 27                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `npc-the-weft-tally` (17 topics: count, count-known, demonstration→`quiz-weft-tally`, mended, pad (the crackle-test → `pad-checked`), tuesdays, prediction→`pass-count-predicted`, give→`item-pattern-card-count-iteration`, dierdre→`item-dierdre`, dierdre-waiting, stray, default, `topic-weft-tally-count-quiz-complete`, `topic-weft-tally-card-given-complete`, `topic-weft-tally-ratchet-complete`, `topic-weft-tally-pad-complete`, `topic-weft-tally-prediction-complete`) | step 25 (pad at re-entry, deferral in voice), step 29 (reward ask)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `item-dierdre` (portable, `collection: duck`, no gate, assessed by nothing)                                                                                                                                                                                                                                                                                                                                                                                                         | step 29 (granted by `topic-weft-tally-dierdre` once all six mill fix flags hold; the area's one collectable duck per bible §10, replacing retired `item-mill-duck`)                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `item-dierdre` (portable, `collection: duck`, no gate, assessed by nothing)                                                                                                                                                                                                                                                                                                                                                                                                         | step 29 (granted by `topic-weft-tally-dierdre` once all six mill fix flags hold; the area's one collectable duck per `areas.md` §The duck collectible, replacing retired `item-mill-duck`)                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `npc-the-selvedge-warden` (13 topics: until, until-known, demonstration→`quiz-selvedge`, mended, signal, whist, give→`item-pattern-card-condition-iteration`, stray, default, `topic-selvedge-warden-selvedge-quiz-complete`, `topic-selvedge-warden-card-given-complete`, `topic-selvedge-warden-plate-complete`, `topic-selvedge-warden-rogue-complete`)                                                                                                                          | step 28                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `npc-the-bobbin-lad` (7 topics: trade, average, bell (reads `bell-mended`), prediction, paned, default, `topic-bobbin-lad-bell-complete` — no give topic; the lad files nothing)                                                                                                                                                                                                                                                                                                    | steps 24, 26                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `npc-the-slop-cousin` (8 topics: seven per-room vandal beats — bureau, bobbin-window, warp-walk, threading-order, colour-court, weft-counter, selvedge — + default; flavour only)                                                                                                                                                                                                                                                                                                   | encountered in any room; not a required step                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |

@@ -1,1 +1,0 @@
-../../agents/npc-writer.md

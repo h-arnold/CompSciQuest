@@ -229,7 +229,7 @@ export function checkNpc(
     ...(options.retiredKeywordFindings === false
       ? []
       : retiredKeywordFindings(cards)),
-    // C7 is opt-in so direct validateCards() callers keep the eight-gate
+    // C7 is opt-in so direct validateCards() callers keep the nine-gate
     // contract; content:validate and generation enable it.
     ...(options.topicOverlap === true ? checkTopicOverlap(cards) : []),
   ];

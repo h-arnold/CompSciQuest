@@ -22,6 +22,8 @@ export class OutputLog {
     // without interrupting the player. No content parsing happens here.
     this.element.setAttribute('role', 'log');
     this.element.setAttribute('aria-live', 'polite');
+    // Scrollable region: deliberate tab stop (application-and-ui.md §7.1).
+    this.element.tabIndex = 0;
     // A player scroll that leaves the position the log last set means the
     // player is reading rather than following. Comparing against that position
     // keeps the log's own scroll writes from counting as a departure.

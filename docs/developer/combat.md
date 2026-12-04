@@ -2,7 +2,7 @@
 
 Quiz combat is an adversarial quiz: an NPC questions the player on GCSE
 material. It is both a damage source and the main revision loop. This document
-owns every quiz authoring and runtime rule; the `quiz-writer` must read it in
+owns every quiz authoring and runtime rule; the `writer` must read it in
 full before beginning work and its agent brief is only a workflow checklist.
 Rules are cited by ID from their owning documents; the W1–W7 workflow lives in
 [content-editor.md](../../.opencode/agents/content-editor.md). The exam
@@ -31,7 +31,7 @@ Apply the rules in this reading order: P4; P3; P5; N3/N4/N5; D1–D4.
 | P3  | Objectives        | Tag every question `authoring.assessmentObjective` (AO1/AO2/AO3) and `authoring.difficulty`; each quiz has at least one AO1 and one AO2.                                                      | Use AO3 only for design/evaluation topics such as algorithms and SDLC.                                                                                  | Ask an evaluation question of a recall topic.                                        | PCK-AO         |
 | P5  | Retrieval loop    | Use a `passMark` count between 1 and the question count, unlimited retries unless the brief assigns `attemptsAllowed`, and no timer.                                                          | Let failure cost one life and return to `definition.startRoomId` without resetting topic or puzzle progress.                                            | Imply a clock, reset progress, or invent a retry policy.                             | §3             |
 | N3  | Diegetic learning | Frame the challenge as an in-world character's question.                                                                                                                                      | Let the explanation improve the next attempt.                                                                                                           | Stop the story to ask a bare question.                                               | N4             |
-| N4  | Voice             | Keep the prompt and explanation in second person, present tense and the bible register.                                                                                                       | Aim command words at the tagged objective.                                                                                                              | Use parser or engine vocabulary.                                                     | N5             |
+| N4  | Voice             | Keep the prompt and explanation in second person, present tense and the shared register.                                                                                                      | Aim command words at the tagged objective.                                                                                                              | Use parser or engine vocabulary.                                                     | N5             |
 | D3  | Data shape        | Use 0-based `correctOptionIds` within range and effects only from the shared union; `onPass` sets `quiz-passed:<quizId>` and emits `complete-topic`.                                          | Check `1 <= passMark <= questionIds.length` before finishing.                                                                                           | Write score, use a percentage pass mark, or invent an effect kind.                   | §2             |
 
 **Example — a binary distractor set.** For denary 13 in 4-bit binary, options

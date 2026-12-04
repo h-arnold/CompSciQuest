@@ -1,5 +1,5 @@
-// Player-facing score grammar from application-and-ui.md section 6.1 and
-// PLAYTEST-pattern-mill.md finding 9. A single point reads in the singular.
+// Player-facing score grammar from application-and-ui.md section 6.1. A single
+// point reads in the singular.
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import { makeBundle } from '../fixtures/persistence';

@@ -1,6 +1,6 @@
 # puzzles card for 1-2-1-data-representation
 # Gate 1 rebuild. The retired Switchyard cards are replaced by the nine pinned
-# Relay Tower puzzles from topic file section 6.
+# Relay Tower puzzles from the pinned Relay Tower design.
 # Applicable rules: N6, N7, N10, P1, P2, D1, D2, D3, D4, V1, V4.
 kind: puzzle
 areaId: 1-2-1-data-representation
@@ -15,6 +15,23 @@ topicIds:
     data-storage-units,
     data-compression,
   ]
+
+authoring:
+  conventions:
+    - >-
+      End goal: the loft west port, opened by `archive-packed` after the whole
+      chain of storey sign-offs; the duck handover has no bearing on the goal.
+    - >-
+      Dependency graph: bin, tally, the verify-glyphs and frame-mosaic
+      siblings, file-marks, the sample-wave and climb-ladder siblings,
+      sign-signals, bale-archive. Every edge points to a strictly higher
+      layer, so the graph is acyclic and every node is reachable from the
+      hall. Sibling prose never names its sibling; a sign-off may name both
+      ancestors because both are guaranteed to have happened (N7).
+    - >-
+      Seven cross-room quests send the player to an ancestor room for a
+      canonical action; every destination is an ancestor of the asker, so no
+      trip opens a gate needed to reach its own destination.
 
 puzzles:
   - id: puzzle-bin-the-values
@@ -57,7 +74,7 @@ puzzles:
         Teaching precedes application through the warden's five type glosses.
         Reasonable wrong filing gets the bin refusal text and the legend restated,
         and the sorted samples stay put, so recovery is cheap. The two pinned
-        strings below are byte identical to topic file section 6. No answer string
+        strings below are byte identical across the rooms, NPC and puzzle cards. No answer string
         is required. This root node names no other puzzle.
       clues:
         - >-
@@ -107,7 +124,7 @@ puzzles:
         tally rod. A carry left in the lamp produces the telegraphed leak and a
         fresh hint, and the lamp stays where you can reach it. Only the sorted
         bins of the ancestor storey are named. The two pinned strings below are
-        byte identical to topic file section 6. No answer string is required.
+        byte identical across the rooms, NPC and puzzle cards. No answer string is required.
       clues:
         - >-
           `item-tally-rod` text: "Marks run in threes. A carried one joins the next column."
@@ -156,8 +173,7 @@ puzzles:
         Lifting a tool early gets the glyph flake telegraph and sends you back to
         the tile with no progress lost. No character set membership is asserted,
         no key is fixed, and no Welsh character is named. Only the deck of the
-        ancestor storey is named. The two pinned strings below are byte identical
-        to topic file section 6. No answer string is required.
+        ancestor storey is named. The two pinned strings below are byte identical across the rooms, NPC and puzzle cards. No answer string is required.
       clues:
         - >-
           `item-glyph-tile` text: "A glyph corner missing and grey dust."
@@ -206,7 +222,7 @@ puzzles:
         beat. A chipped tile is refused at the frame with a plain reason and stays
         in your hand, so the retry is short. No bits per pixel figure is stated as
         the current convention. Only the deck of the ancestor storey is named.
-        The two pinned strings below are byte identical to topic file section 6.
+        The two pinned strings below are byte identical across the rooms, NPC and puzzle cards.
         No answer string is required.
       clues:
         - >-
@@ -251,8 +267,8 @@ puzzles:
         It names no later storey. This puzzle completes automatically when both
         sibling flags hold. A player who stalls is missing one of those siblings.
         The topic choice is flagged as an assumption in the writer report. The
-        two pinned strings below are byte identical to topic file section 6. No
-        answer string is required.
+        two pinned strings below are byte identical across the rooms, NPC and
+        puzzle cards. No answer string is required.
       clues:
         - >-
           `item-mark-file` text: "Two empty slots wait for two results."
@@ -302,7 +318,7 @@ puzzles:
         retry with the sample preserved. Bit rate is not equated with bit depth,
         and no higher rate is described as free. Only the signed mark storey of
         the ancestor chain is named. The two pinned strings below are byte
-        identical to topic file section 6. No answer string is required.
+        identical across the rooms, NPC and puzzle cards. No answer string is required.
       clues:
         - >-
           `item-sound-bench` text: "The wedges are loose. A sample taken without one drifts."
@@ -353,7 +369,7 @@ puzzles:
         with the ladder intact. Only the base two prose chain is used, with 1024
         at every joint from the byte upward, and no 1000 based figure is asserted.
         Only the signed mark storey of the ancestor chain is named. The two pinned
-        strings below are byte identical to topic file section 6. No answer string
+        strings below are byte identical across the rooms, NPC and puzzle cards. No answer string
         is required.
       clues:
         - >-
@@ -398,8 +414,8 @@ puzzles:
         It names no later storey. This puzzle completes automatically when both
         sibling flags hold. A player who stalls is missing one of those siblings.
         The topic choice is flagged as an assumption in the writer report. The two
-        pinned strings below are byte identical to topic file section 6. No answer
-        string is required.
+        pinned strings below are byte identical across the rooms, NPC and puzzle
+        cards. No answer string is required.
       clues:
         - >-
           `item-signal-ledger` text: "Two empty columns wait for two signatures."
@@ -449,8 +465,8 @@ puzzles:
         beat. A loose file is refused with a plain reason and stays in the tray,
         so the retry is short. The ratio is original divided by compressed, never
         the reverse. Only the signed vault of the ancestor chain is named. The two
-        pinned strings below are byte identical to topic file section 6. No answer
-        string is required.
+        pinned strings below are byte identical across the rooms, NPC and puzzle
+        cards. No answer string is required.
       clues:
         - >-
           `item-bale-press` text: "The press rejects loose files. Tie them first."

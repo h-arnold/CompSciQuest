@@ -28,7 +28,9 @@ build/test commands.
   `npm run sync:vibe` and stages the regenerated `.opencode/agents/` and
   `.vibe/config.toml` so committed configs stay in sync (see
   [agent-config-sync.md](docs/developer/agent-config-sync.md)). It then formats
-  staged files with Prettier and restages them, and lints staged Markdown with
+  staged regular files with Prettier and restages them, skipping staged
+  symlinks (Prettier refuses a symlink operand; a symlink's content is linted
+  when it is staged at its target path), and lints staged Markdown with
   markdownlint plus staged `.js` and `.ts` files from the staged blob content
   with ESLint, through `.husky/lint-staged.sh`. It blocks the commit when
   Prettier or either linter fails.
@@ -72,8 +74,9 @@ and code agents never write design cards or invent course facts. Course facts
 remain the authority of `docs/exam-specs/**`. The default agent remains
 `content-editor`; select `code-lead` for code work. Workers are subagents, not
 primaries: `code-lead` dispatches them for code slices; `content-editor`
-dispatches `play-tester` directly for W7 (see "Running a slice" step 3) and
-both dispatch `docs` when a slice changes documented behaviour. Leads may
+dispatches `writer` with the named skill for all content writing and dispatches
+`play-tester` directly for W7 (see "Running a slice" step 3); both dispatch
+`docs` when a slice changes documented behaviour. Leads may
 dispatch each other as subagents within the `subagent_depth: 2` limit; the
 boundary still binds either child, and a child `content-editor` reports its
 creative decisions to the parent for user approval rather than treating the
@@ -81,15 +84,15 @@ brief as approval. `content-editor` never operates the browser itself.
 
 ### Agents and ownership
 
-| Agent              | Owns                                                                                                                                           | Scratchpad output                                   |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `test-planner`     | `branch-matrix.md` only                                                                                                                        | `branch-matrix.md`                                  |
-| `test-writer`      | `tests/**` (deterministic-core slices)                                                                                                         | `slices/<id>/red-report.md`                         |
-| `code-implementer` | `src/**`, `index.html`, `package.json`, `vite.config.ts`                                                                                       | `slices/<id>/implementation.md`                     |
-| `code-reviewer`    | nothing — read-only                                                                                                                            | `slices/<id>/review.md`                             |
-| `browser-tester`   | `e2e/**`, `playwright.config.ts`                                                                                                               | `slices/<id>/qa-report.md` and screenshots          |
-| `play-tester`      | Root `PLAYTEST*.md` and `playtest-*.png`; W7 playtest report and screenshots named in the brief                                                | playtest findings and screenshots                   |
-| `docs`             | All documentation: `docs/developer/**`, `docs/content/**`, `docs/coverage/COVERAGE.md`, root `README.md`, `AGENTS.md`, agent instruction files | `docs-audit/` findings and reviews (reconcile only) |
+| Agent              | Owns                                                                                                              | Scratchpad output                                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `test-planner`     | `branch-matrix.md` only                                                                                           | `branch-matrix.md`                                  |
+| `test-writer`      | `tests/**` (deterministic-core slices)                                                                            | `slices/<id>/red-report.md`                         |
+| `code-implementer` | `src/**`, `index.html`, `package.json`, `vite.config.ts`                                                          | `slices/<id>/implementation.md`                     |
+| `code-reviewer`    | nothing — read-only                                                                                               | `slices/<id>/review.md`                             |
+| `browser-tester`   | `e2e/**`, `playwright.config.ts`                                                                                  | `slices/<id>/qa-report.md` and screenshots          |
+| `play-tester`      | Root `PLAYTEST*.md` and `playtest-*.png`; W7 playtest report and screenshots named in the brief                   | playtest findings and screenshots                   |
+| `docs`             | All documentation: `docs/developer/**`, `docs/content/**`, root `README.md`, `AGENTS.md`, agent instruction files | `docs-audit/` findings and reviews (reconcile only) |
 
 Agent instruction bodies live once in `agents/<name>.md`, and shared config
 lives once in `opencode.json`. Run `npm run sync:vibe` after changing either:
@@ -138,18 +141,22 @@ its exact output path; no agent invents one.
 4. Briefs must be self-contained: child agents have fresh context. Include the
    slice ID, exact matrix IDs, document sections, permitted file paths, output
    path and definition of done.
-5. Route every finding, however minor, back to the owning worker before the
+5. When a dispatched worker stops before completing its brief, resume the work
+   with a freshly dispatched worker carrying a self-contained brief of the
+   remaining work. Continue the same session only when the previous run failed
+   or the follow-up is too short to need a fresh spawn.
+6. Route every finding, however minor, back to the owning worker before the
    slice advances; acceptance requires zero open findings. If a finding is
    outside the slice, verify it, then hand it to the user to decide whether to
    fix it in this slice or defer it to a GitHub issue. Never accept a `FAIL` or
    `PASS WITH MINORS` verdict, change a test or expectation to make it pass, or
    create the issue without that decision. Escalate
    `BLOCKED: <reason> — needs <owner>` to the user after two revision rounds.
-6. Verify with `npm test`, `npm run typecheck`, `npm run lint` and
+7. Verify with `npm test`, `npm run typecheck`, `npm run lint` and
    `npx prettier --check` on the files the slice changed. The repo-wide
    `npm run format:check` may be red on user-owned docs and configuration and is
    not a gate. `code-lead`, not `test-writer`, owns the final green check.
-7. Mark a matrix row `COVERED` only with recorded verification evidence from an
+8. Mark a matrix row `COVERED` only with recorded verification evidence from an
    approved mechanism, with the mechanism and evidence path in the row. See
    [testing.md](docs/developer/testing.md) for the mechanisms and test-value
    filter.
@@ -211,8 +218,9 @@ requirement.
   `docs/exam-specs/**`.
 - **Content W6 exception.** `content-editor` may run the mechanical W6
   integration (`npm run content:validate`, `npm run content:generate`,
-  `npm run content:verify`) for accepted content. This is a deliberate boundary
-  exception because generation writes generated `src/content/authored/*.ts` and
+  `npm run content:graph`, `npm run content:verify`) for accepted content. This
+  is a deliberate boundary exception because generation and the graph build
+  write generated `src/content/authored/*.ts` and
   `graphify-out/interactions/graph.json`; `content-editor` must not author
   toolchain code or hand-edit generated files.
   Toolchain/generator/verification failures it cannot fix as content go to
@@ -231,8 +239,8 @@ requirement.
   user-approved zone design made before cards exist; once a card exists, the
   card wins for implemented content. Course facts stay with `docs/exam-specs/**`.
 - Coverage facts are authored in `docs/content/spec-topics.yaml` by
-  `content-editor`. `docs/coverage/COVERAGE.md` is the readable mirror owned by
-  the `docs` agent, which maintains its form and keeps it in step with the card.
+  `content-editor`; it is the coverage authority. The coverage graph built from
+  `docs/` is the derived evidence view, not a record.
 - `.opencode/agents/code-reviewer.md` keeps a "Key documentation references"
   section; the `docs` agent keeps it synchronised, along with
   `docs/developer/README.md`.
@@ -291,9 +299,9 @@ Rules:
 ### Three separate graphs
 
 - **Codebase graph** — `graphify-out/graph.json` at the repo root, exposed as MCP server `graphify-local`. AST-only; refresh with `graphify update .` (or git hooks). Use it for how the game code is structured and connected.
-- **Coverage graph** — `docs/graphify-out/graph.json`, exposed as MCP server `coverage-local`. Built from the `docs/` folder so it includes `docs/exam-specs/*.pdf` and `docs/coverage/COVERAGE.md`. Use it for specification topics and how they map to rooms/game content. It needs a semantic backend (the OpenCode session's model via the graphify skill, or Ollama); its `graph.json` does not exist until the first build, so `coverage-local` will appear unavailable until then.
+- **Coverage graph** — `docs/graphify-out/graph.json`, exposed as MCP server `coverage-local`. Built from the `docs/` folder so it includes `docs/exam-specs/*.pdf` and the content docs. Use it for specification topics and how they map to rooms/game content. It needs a semantic backend (the OpenCode session's model via the graphify skill, or Ollama); its `graph.json` does not exist until the first build, so `coverage-local` will appear unavailable until then.
 - **Interaction graph** — `graphify-out/interactions/graph.json`, exposed as MCP server `interactions-local`. A generated, derived map of authored entity chains, conversation flow and gameplay reachability, built from validated cards by the content toolchain. It is not an authority for course facts and its generated JSON is never hand edited; [content-toolchain.md §8](docs/developer/content-toolchain.md#8-interaction-graph) owns the regeneration commands.
-- `docs/content/spec-topics.yaml` is the authoritative record of coverage facts, mirrored in readable form by `docs/coverage/COVERAGE.md`. The coverage graph is evidence, not proof: check confidence-tagged edges and PDF citations before treating a topic as covered. An absent path is not proof of a gap.
+- `docs/content/spec-topics.yaml` is the authoritative record of coverage facts. The coverage graph is evidence, not proof: check confidence-tagged edges and PDF citations before treating a topic as covered. An absent path is not proof of a gap.
 - Root `.graphifyignore` keeps `docs/exam-specs/` and coverage graph outputs out of the codebase scan. Keep it — otherwise a full scan at the repo root would pull the specification into the code graph.
 - Choose the graph by MCP tool namespace: `graphify-local` for code structure, call paths and toolchain, `coverage-local` for specification topics and the coverage map, `interactions-local` for authored entity chains, conversation flow and gameplay reachability. CLI equivalents: from the repo root, `graphify query "..."` reads the code graph; from `docs/` it reads the coverage graph; pass `--graph <path>` explicitly to target a graph directly, for example `graphify query "item clock key" --graph graphify-out/interactions/graph.json`.
 - To build the coverage graph, change the working directory to `docs/` first — the graphify skill always writes `graphify-out/` relative to the current directory — then use the skill on that folder. Never run the coverage build from the repo root: it would overwrite `graphify-out/graph.json`, the codebase graph. For strictly offline extraction use `cd docs` then `graphify extract . --backend ollama --max-concurrency 1` (requires the `ollama` extra; CLI flags override `GRAPHIFY_BACKEND=none`). Rebuild the coverage graph only when the spec or coverage map changes.

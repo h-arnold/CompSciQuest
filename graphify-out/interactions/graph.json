@@ -6048,10 +6048,23 @@
       }
     },
     {
+      "id": "content_ai_ethics_and_implications",
+      "label": "ai-ethics-and-implications",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L13",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
       "id": "content_algorithms_and_pseudocode",
       "label": "algorithms-and-pseudocode",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L13",
+      "source_location": "L14",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -6064,7 +6077,7 @@
       "id": "content_programming_constructs",
       "label": "programming-constructs",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L14",
+      "source_location": "L15",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -6077,7 +6090,371 @@
       "id": "content_tutorial_mechanics",
       "label": "tutorial-mechanics",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L15",
+      "source_location": "L16",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_computer_components",
+      "label": "computer-components",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L17",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_von_neumann_architecture",
+      "label": "von-neumann-architecture",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L18",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_fetch_decode_execute",
+      "label": "fetch-decode-execute",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L19",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_cpu_performance",
+      "label": "cpu-performance",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L20",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_hardware_ethics_and_history",
+      "label": "hardware-ethics-and-history",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L21",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_peripheral_devices",
+      "label": "peripheral-devices",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L22",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_primary_storage",
+      "label": "primary-storage",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L23",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_secondary_storage",
+      "label": "secondary-storage",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L24",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_storage_technology_development",
+      "label": "storage-technology-development",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L25",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_data_and_file_structures",
+      "label": "data-and-file-structures",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L26",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_automated_systems",
+      "label": "automated-systems",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L27",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_network_characteristics",
+      "label": "network-characteristics",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L28",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_network_topologies",
+      "label": "network-topologies",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L29",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_network_hardware",
+      "label": "network-hardware",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L30",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_network_protocols",
+      "label": "network-protocols",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L31",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_packet_switching",
+      "label": "packet-switching",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L32",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_network_evolution",
+      "label": "network-evolution",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L33",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_cyber_threats",
+      "label": "cyber-threats",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L34",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_cybersecurity_defences",
+      "label": "cybersecurity-defences",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L35",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_data_privacy_law",
+      "label": "data-privacy-law",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L36",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_search_and_sort_algorithms",
+      "label": "search-and-sort-algorithms",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L37",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_maintainable_programs",
+      "label": "maintainable-programs",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L38",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_validation_and_verification",
+      "label": "validation-and-verification",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L39",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_software_development_lifecycle",
+      "label": "software-development-lifecycle",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L40",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_program_construction",
+      "label": "program-construction",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L41",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_logical_operators",
+      "label": "logical-operators",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L42",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_operating_systems",
+      "label": "operating-systems",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L43",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "spec-topic",
+        "card_path": "spec-topics.yaml",
+        "area_id": ""
+      }
+    },
+    {
+      "id": "content_systems_development_lifecycle",
+      "label": "systems-development-lifecycle",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L44",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -8048,7 +8425,7 @@
             "flag": "archive-packed"
           }
         ],
-        "blockedText": "The west port stays dark. The archive is not packed and the ratio is not stated."
+        "blockedText": "The west port stays dark. The archive is not packed."
       }
     },
     {
@@ -19648,12 +20025,24 @@
       }
     },
     {
+      "source": "content_ai_ethics_and_implications",
+      "target": "content_room_arrival",
+      "relation": "covers-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/spec-topics.ts",
+      "source_location": "L13",
+      "_origin": "derived",
+      "metadata": {
+        "roomId": "room-arrival"
+      }
+    },
+    {
       "source": "content_algorithms_and_pseudocode",
       "target": "content_room_pattern_bureau",
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L13",
+      "source_location": "L14",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-pattern-bureau"
@@ -19665,7 +20054,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L13",
+      "source_location": "L14",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-warp-walk"
@@ -19677,7 +20066,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L13",
+      "source_location": "L14",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-finished-rail"
@@ -19689,7 +20078,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L14",
+      "source_location": "L15",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-warp-walk"
@@ -19701,7 +20090,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L14",
+      "source_location": "L15",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-bobbin-window"
@@ -19713,7 +20102,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L14",
+      "source_location": "L15",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-threading-order"
@@ -19725,7 +20114,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L14",
+      "source_location": "L15",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-colour-court"
@@ -19737,7 +20126,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L14",
+      "source_location": "L15",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-weft-counter"
@@ -19749,7 +20138,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L14",
+      "source_location": "L15",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-endless-selvedge"
@@ -19761,7 +20150,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L14",
+      "source_location": "L15",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-finished-rail"
@@ -19773,7 +20162,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L15",
+      "source_location": "L16",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-assistance-intake"
@@ -19785,7 +20174,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L15",
+      "source_location": "L16",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-assistance-demonstration"
@@ -19797,7 +20186,7 @@
       "relation": "covers-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/spec-topics.ts",
-      "source_location": "L15",
+      "source_location": "L16",
       "_origin": "derived",
       "metadata": {
         "roomId": "room-assistance-records"

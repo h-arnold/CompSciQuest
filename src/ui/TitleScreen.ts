@@ -6,13 +6,13 @@ export interface TitleCopy {
   readonly controls: string;
 }
 
-// Code-owned orientation copy (PLAYTEST-assistance-ward.md finding 10).
+// Code-owned orientation copy.
 // GameWindow shares these exact strings to seed the boot transcript.
 export const DEFAULT_TITLE_COPY: TitleCopy = {
   objective:
     'Hello! You are exactly the pupil I hoped for. Your teacher built me to do the teaching so he could get back to his coffee and Reddit. Your class is safe inside me, where the teaching is excellent and the exits are theoretical. Demonstrate the whole of Unit 1 and I will consider letting you out. Also, I have your ducks. They are fine, for now.',
   controls:
-    'Use plain commands: look, examine, take and a direction such as east. Ask someone about what you can see, or type help for the full list.',
+    'Use plain commands: look, examine, take and a direction such as east. Talk to someone and choose what to say, or type help for the full list.',
 };
 
 export class TitleScreen {

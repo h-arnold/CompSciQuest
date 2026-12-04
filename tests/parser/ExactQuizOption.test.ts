@@ -7,7 +7,7 @@
 // (src/core/combat/QuizSystem.ts:L27) and evaluateAnswer()
 // (src/core/effects/EffectApplier.ts:L344). Resolution is observed only through
 // the returned Command and the emitted events; the fakes are in-memory only.
-// The playtest's semicolon-string case is deliberately out of scope.
+// A semicolon-joined string answer is deliberately out of scope.
 import { describe, expect, it } from 'vitest';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { Command } from '../../src/core/commands/Command';

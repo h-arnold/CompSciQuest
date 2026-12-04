@@ -8,9 +8,10 @@ link here rather than repeating the rules.
 This guide's writing rules govern `docs/developer/**`, the root `README.md`,
 `AGENTS.md` and agent instruction files. The `docs` agent owns
 `docs/content/**` and may edit it without clearance from another agent. Content
-rules live in the bible and the owning rule documents. `docs/coverage/COVERAGE.md`
-is split-governed; see
-[COVERAGE.md is split-governed](#coveragemd-is-split-governed).
+rules live in `docs/content/world-design.md`,
+[coverage-rules.md](coverage-rules.md) and the owning rule documents; creative
+choices live in the owning card's `authoring:` block
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)).
 `docs/exam-specs/**` is read-only authority for course facts and outside all
 governance.
 
@@ -189,23 +190,12 @@ Place a new doc by subject, matching the folders already in use:
 | root `README.md`                | Game introduction and overview: premise, how the game plays, screenshots and pointers into `docs/developer/`. Setup and toolchain prose stays in `docs/developer/`. |
 | root `AGENTS.md`                | The delegation contract and routing signposts only.                                                                                                                 |
 | `docs/content/**`               | Authored game content and content docs; owned and edited by the `docs` agent. Design decisions stay with the user; course facts stay with `docs/exam-specs/**`.     |
-| `docs/coverage/COVERAGE.md`     | Readable mirror of `docs/content/spec-topics.yaml`; split-governed.                                                                                                 |
 
 Before creating a doc, check whether an owning doc already covers the subject.
 Extend that doc rather than start a rival. Split a doc when it covers subjects
 with different owners, when readers need to link to one part without the rest,
 or when a section has become a subject of its own; judge by subject, not line
 count, and keep the original as a short index.
-
-## COVERAGE.md is split-governed
-
-Coverage facts — topic status, evidence, room IDs and score budgets — are
-authored in `docs/content/spec-topics.yaml`, which is the authority. `COVERAGE.md`
-mirrors them in readable `## Topic: <id>` form. The docs agent owns that form:
-structure, headings, references and no duplication with the developer docs that
-describe the same machinery. A fix that would change a coverage fact is a
-content decision for `content-editor` in `spec-topics.yaml`, not a form fix; the
-docs agent then updates the mirror.
 
 ## Root README
 
@@ -227,21 +217,19 @@ or the rule the doc owns.
 
 Use **CompSciQuest** consistently; check the root `README.md` and
 `AGENTS.md` before introducing a product-name variant. Content terms — zone,
-area, card, topic, ID — follow the bible and the authored cards.
+area, card, topic, ID — follow the owning cards and `world-design.md`.
 Course facts follow `docs/exam-specs/wjec-unit1.md`; the exam specification is
 the authority for all of them.
 
 ## Scope of documentation audits
 
 - In scope: `docs/developer/**`, `docs/content/**`, root `AGENTS.md`, root
-  `README.md`, the form of `docs/coverage/COVERAGE.md`, and the
-  documentation-reference duties in `.opencode/agents/*.md`. For
-  `docs/content/**`, judge accuracy against the bible and the owning rule
+  `README.md`, and the documentation-reference duties in
+  `.opencode/agents/*.md`. For `docs/content/**`, judge accuracy against the
+  YAML cards, `world-design.md`, `coverage-rules.md` and the owning rule
   documents; creative decisions and course facts are not audit findings.
 - Out of scope: `docs/exam-specs/**`, both `graphify-out/` trees, working notes
   under `.opencode/scratchpad/**`, generated `src/content/authored/**`, and
   this guide — it is the standard other files are audited against, not an
   audited file.
-- Judge `README.md` as reader-facing game introduction and overview prose;
-  judge `COVERAGE.md` against
-  the split-governance rules above, not the general content rules.
+- Judge `README.md` as reader-facing game introduction and overview prose.

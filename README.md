@@ -77,10 +77,11 @@ repository graphs.
 Game content is not written in TypeScript by hand. Topics are authored as YAML
 cards, validated with Zod, and generated into the committed TypeScript bundle
 the engine loads, with a derived interaction graph proving every gate stays
-reachable. Writing goes through an agent-assisted review flow — writer agents
-produce cards per subsystem contract (areas, puzzles, combat, hazards, hints,
-NPCs), and an editor accepts them ward by ward. The creative canon lives in
-the [content bible](docs/content/content-bible.md); the readable
+reachable. Writing goes through an agent-assisted review flow — a single
+writer agent loads one skill per content kind (areas, puzzles, quizzes,
+hazards, hints, NPCs) and produces cards per subsystem contract, and an editor
+accepts them area by area. The game-wide story frame lives in
+[world-design.md](docs/content/world-design.md); the readable
 [walkthrough trace](docs/content/walkthrough.md) proves the whole path from
 boot to `game-won` can be satisfied in-world.
 

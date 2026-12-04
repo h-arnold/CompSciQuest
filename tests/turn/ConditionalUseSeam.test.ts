@@ -218,6 +218,12 @@ describe('authored conditional use seam', () => {
 
   it('W6S-03: both ratified bell aliases ring harmlessly with no state change', () => {
     const bell = authoredItem(BELL_ID);
+    const ring = useTextOf(bell)?.success;
+    if (ring === undefined) {
+      throw new Error(
+        `Authored item '${BELL_ID}' must declare its useText success prose.`,
+      );
+    }
 
     for (const raw of BELL_COMMANDS) {
       const observed = observeUse(
@@ -225,7 +231,7 @@ describe('authored conditional use seam', () => {
         authoredState({ roomId: DEMONSTRATION_ROOM }),
       );
 
-      expect(messages(observed.batch)).toEqual([bell.description]);
+      expect(messages(observed.batch)).toEqual([ring]);
       expect(
         observed.batch.filter((event) => event.type !== 'message'),
       ).toEqual([]);
@@ -234,13 +240,41 @@ describe('authored conditional use seam', () => {
       );
       expect(observed.published).toEqual([observed.batch]);
     }
+
+    // §5.2: the authored ring repeats — the authored-use success branch has no
+    // once-guard, so a repeat speaks the same success prose with no state
+    // change (application-and-ui.md §5.2 bell sentence; W6S-03).
+    const firstAlias = BELL_COMMANDS[0];
+    if (firstAlias === undefined) {
+      throw new Error('The bell must declare at least one ratified alias.');
+    }
+    const firstRing = observeUse(
+      firstAlias,
+      authoredState({ roomId: DEMONSTRATION_ROOM }),
+    );
+    const secondRing = observeUse(
+      firstAlias,
+      authoredState({ ...firstRing.after, roomId: DEMONSTRATION_ROOM }),
+    );
+    expect(messages(secondRing.batch)).toEqual([ring]);
+    expect(
+      secondRing.batch.filter((event) => event.type !== 'message'),
+    ).toEqual([]);
+    expect(gameplaySnapshot(secondRing.after)).toBe(
+      gameplaySnapshot(secondRing.before),
+    );
+    expect(secondRing.published).toEqual([secondRing.batch]);
   });
 
   it('W6S-04: approved text comes from authored fields and the runtime message matches those fields', () => {
     const bell = authoredItem(BELL_ID);
+    const crank = authoredItem('item-assistance-practice-crank');
     const expected = authoredDialUseText();
 
-    expect(useTextOf(bell)).toBeUndefined();
+    // The negative control is a useText-less item: the crank carries refusalText
+    // but no useText (W6S-04 reconciled control; the bell's authored ring is the
+    // positive case in W6S-03).
+    expect(useTextOf(crank)).toBeUndefined();
 
     const success = observeUse(
       DIAL_COMMAND,
@@ -264,6 +298,12 @@ describe('authored conditional use seam', () => {
 
     expect(messages(success.batch)).toEqual([expected.success]);
     expect(messages(blocked.batch)).toEqual([expected.blocked]);
-    expect(messages(ringing.batch)).toEqual([bell.description]);
+    const bellRing = useTextOf(bell)?.success;
+    if (bellRing === undefined) {
+      throw new Error(
+        `Authored item '${BELL_ID}' must declare its useText success prose.`,
+      );
+    }
+    expect(messages(ringing.batch)).toEqual([bellRing]);
   });
 });

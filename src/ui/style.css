@@ -475,6 +475,13 @@ aside[hidden],
   cursor: pointer;
 }
 
+/* The pressed theme toggle mirrors the selected-tab treatment: an accent
+   border and accent label stay perceptible in both palettes. */
+.theme-toggle[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .slots-panel .slots-row {
   display: flex;
   flex-direction: column;

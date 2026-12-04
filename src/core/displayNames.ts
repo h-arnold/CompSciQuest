@@ -1,5 +1,5 @@
 // Shared display naming for engine-generated lines and conversation chrome
-// (application-and-ui.md §5.3, content-bible.md §6). Pure naming only: command
+// (application-and-ui.md §5.3). Pure naming only: command
 // resolution still uses lowercase aliases and IDs are never a display source.
 import type { ActorDefinition } from '../content/ActorDefinition';
 

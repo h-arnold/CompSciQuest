@@ -1,7 +1,7 @@
-// Red contract for engine issue 1 / Batch E1 onboarding. The title overlay is
-// UI chrome and the copy slots hold engine placeholders only; final wording
-// comes from the content session (ENGINE_ISSUES.md, Batch E1 decisions).
-// Canonical layout: application-and-ui.md §2 and §7.1.
+// Red contract for the onboarding title overlay. The title overlay is UI
+// chrome and the copy slots hold engine placeholders only; final wording comes
+// from the content session. Canonical layout: application-and-ui.md §2 and
+// §7.1.
 import { afterEach, describe, expect, it } from 'vitest';
 import { DEFAULT_TITLE_COPY, TitleScreen } from '../../src/ui/TitleScreen';
 import { makeEnvelope } from '../fixtures/persistence';
@@ -21,12 +21,12 @@ import { makeBootSetup } from '../fixtures/uiSetup';
 
 afterEach(restoreDocument);
 
-// PLAYTEST-assistance-ward.md finding 10: the scaffolding lines are replaced
-// by code-owned orientation copy. The wording is fixed by the W7 fix brief.
+// The scaffolding lines are replaced by code-owned orientation copy. The
+// wording is fixed by the W7 fix brief.
 const OBJECTIVE_PLACEHOLDER =
   'Hello! You are exactly the pupil I hoped for. Your teacher built me to do the teaching so he could get back to his coffee and Reddit. Your class is safe inside me, where the teaching is excellent and the exits are theoretical. Demonstrate the whole of Unit 1 and I will consider letting you out. Also, I have your ducks. They are fine, for now.';
 const CONTROLS_PLACEHOLDER =
-  'Use plain commands: look, examine, take and a direction such as east. Ask someone about what you can see, or type help for the full list.';
+  'Use plain commands: look, examine, take and a direction such as east. Talk to someone and choose what to say, or type help for the full list.';
 const OLD_OBJECTIVE = 'Objective copy to follow.';
 const OLD_CONTROLS = 'Controls copy to follow.';
 const HELP_PROMPT = /type\s+help/i;
@@ -39,7 +39,7 @@ function transcriptLines(log: FakeElement): readonly string[] {
   return log.children.map((child) => child.textContent);
 }
 
-describe('onboarding copy slots and first log batch (ENGINE_ISSUES.md Batch E1)', () => {
+describe('onboarding copy slots and first log batch', () => {
   it('W7F-11: DEFAULT_TITLE_COPY holds the approved objective and controls wording', () => {
     expect(DEFAULT_TITLE_COPY.objective).toBe(OBJECTIVE_PLACEHOLDER);
     expect(DEFAULT_TITLE_COPY.controls).toBe(CONTROLS_PLACEHOLDER);

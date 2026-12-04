@@ -1,1 +1,0 @@
-../../agents/area-writer.md

@@ -74,7 +74,7 @@ function transferItem(
 
 // First acquisition is recorded at this single hub, never by a verb handler
 // or a panel. A record follows real movement into the player's inventory, not
-// a transfer whose destination merely says 'player' (bible §12; §3.3(2)).
+// a transfer whose destination merely says 'player' (storage-schema.md §3.3(2)).
 function acquisitionEvents(
   state: GameState,
   bundle: ContentBundle | undefined,
@@ -201,9 +201,9 @@ function roomSummary(
       };
 }
 
-// application-and-ui.md §3.2 (canonical owner) with ENGINE_ISSUES.md Batch E2
-// issue 15: entering a new area resets lives to the destination's declared
-// value only when every quiz and puzzle of the DEPARTED area is solved;
+// application-and-ui.md §3.2 (canonical owner): entering a new area resets
+// lives to the destination's declared value only when every quiz and puzzle of
+// the DEPARTED area is solved;
 // otherwise lives carry across the boundary. Topics map to an area through the
 // existing specTopics relation. The value comes from the injected bundle,
 // never from a literal; the change-lives branch above remains the sole writer
@@ -366,7 +366,7 @@ function startQuiz(
   random: Random,
 ): readonly GameEvent[] {
   // A second start while an attempt is live is a no-op: no replacement
-  // question and no extra attempt (assistance-ward.md §9.1).
+  // question and no extra attempt (combat.md §3).
   if (state.quiz.activeQuizId !== undefined) return [];
   const quiz = bundle?.quizzes.getById(effect.quizId);
   const attempts = state.quizAttempts[effect.quizId] ?? 0;

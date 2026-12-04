@@ -312,7 +312,7 @@ describe('shared reaction pipeline (shared-rules.md §2, §5)', () => {
       false,
     );
     // The §9 event must survive observation; only its transcript rendering is
-    // suppressed at render time (application-and-ui.md §6.1, issue #22).
+    // suppressed at render time (application-and-ui.md §6.1).
     expect(
       observed.filter(
         (event) =>

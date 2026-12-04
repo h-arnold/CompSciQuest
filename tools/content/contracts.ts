@@ -33,7 +33,11 @@ export interface ParsedCardSet {
 
 export interface ValidationOptions {
   readonly coverageTopicIds?: readonly string[];
-  readonly coverageHeadings?: readonly string[];
+  // §3.7 Step B item 4: hard safeguard. Set by the CLI's coverageOptions() for
+  // the whole-card-set path; a missing or empty spec-topics registry then
+  // fails content-ids instead of silently disabling topic checks. Fragment
+  // callers leave it unset.
+  readonly requireSpecTopicRegistry?: boolean;
   readonly uncheckedClauses?: readonly string[];
   // C7 authoring-time topic-overlap check. Off for direct validateCards()
   // callers; content:validate and generation enable it.

@@ -174,7 +174,7 @@ it from the V4 trace in `docs/content/walkthrough.md`.
   re-dispatched for green verification after implementation and cannot edit
   `src`, so it does not own this check.
 - For W7, route every V5 finding: cards, IDs, flags or prose go to
-  `content-editor` for the owning writer or the bible; code findings go back to
+  `content-editor` for the owning writer or the owning record; code findings go back to
   the owning code slice. Never rewrite a card to make a playtest expectation
   pass.
 - Cross-artefact contradictions that the documents do not settle go to the user

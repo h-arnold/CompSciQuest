@@ -1,6 +1,6 @@
 // ENG9-BAREANSWER-01: the numbered options shown by QuizPanel are text, but a
-// player may type the bare number instead of the undocumented `answer N` form
-// (PLAYTEST_ISSUES.md §9). combat.md §3 step 4 owns the 1-based convention: the
+// player may type the bare number instead of the undocumented `answer N` form.
+// combat.md §3 step 4 owns the 1-based convention: the
 // resolver must carry that number to QuizSystem, which converts it to 0-based.
 // Letters stay unknown, no quiz means no answer, and an out-of-range number
 // still reaches the quiz's own friendly rejection. The resolver is observed
@@ -33,7 +33,7 @@ function loadResolver(): Promise<GameCommandResolver> {
   return loadSeam<GameCommandResolver>(
     '../../src/application/commandResolution',
     'resolveGameCommand',
-    'ENGINE_ISSUES.md Batch E1 quiz answers; combat.md §3 step 4 (1-based option)',
+    'combat.md §3 step 4 (1-based option)',
   );
 }
 
@@ -128,10 +128,7 @@ describe('ENG9-BAREANSWER-01 bare quiz answers', () => {
     // shortcut and is therefore deliberately out of this quiz-shortcut check.
     for (const letter of ['a', 'b', 'c']) {
       expect
-        .soft(
-          resolve(letter, quiz, bundle),
-          `${letter} is not an answer alias (ENGINE_ISSUES.md Batch E1 quiz answers)`,
-        )
+        .soft(resolve(letter, quiz, bundle), `${letter} is not an answer alias`)
         .toEqual({ kind: 'unknown', raw: letter });
     }
     for (const raw of ['1', '2', 'a']) {

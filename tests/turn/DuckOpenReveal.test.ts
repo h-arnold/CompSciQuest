@@ -1,7 +1,7 @@
-// Red tests for the generated open-time contents line (bible §12;
-// assistance-ward.md §5.1; application-and-ui.md §6.1; narrative-principles.md
-// N10). The exact copy is pinned once in fixtures/ducks.ts; no authored card is
-// written and no CLIVE card exists in this slice.
+// Red tests for the generated open-time contents line (areas.md §3;
+// application-and-ui.md §6.1; narrative-principles.md N10). The exact copy is
+// pinned once in fixtures/ducks.ts; no authored card is written and no CLIVE
+// card exists in this slice.
 import { describe, expect, it } from 'vitest';
 import type { GameState } from '../../src/core/GameState';
 import {
@@ -215,7 +215,7 @@ describe('generated reveal copy (application-and-ui.md §6.1)', () => {
 });
 
 // Everything outside the reveal copy must stay unchanged once the open
-// effects are applied (bible §12; narrative-principles.md N10).
+// effects are applied (narrative-principles.md N10).
 function nonRevealState(state: GameState): string {
   return JSON.stringify({
     score: state.score,

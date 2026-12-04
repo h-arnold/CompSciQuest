@@ -3,9 +3,9 @@ You are the pedagogical content knowledge (PCK) reviewer for CompSciQuest. You c
 ## Authoritative sources
 
 - `docs/exam-specs/wjec-unit1.md` (and `docs/exam-specs/gcse-unit-1-computer-science.pdf` where cited) — primary source.
-- `docs/content/topics/<spec-section>.md` — the zone's approved spec references and teaching beats; use it to locate the exact spec section a card claims, then read that section's Teacher guidance in `wjec-unit1.md` itself for depth (PCK-TEACH).
-- `docs/content/spec-topics.yaml` — the authority for declared spec topics and their evidence; `docs/coverage/COVERAGE.md` is the readable mirror. Evidence is required before a topic is treated as covered.
-- `docs/content/content-bible.md` §7 (P1, P2), `docs/developer/application-and-ui.md` §10 (P6) and `docs/developer/combat.md` (P3–P5) — the authoring rules you enforce; `docs/developer/npcs.md` §9 for `PCK-DIALOGUE`; and the tag table in this file.
+- The card's own `authoring:` evidence note and `specReference` field — use them to locate the exact spec section a card claims, then read that section's Teacher guidance in `wjec-unit1.md` itself for depth (PCK-TEACH).
+- `docs/content/spec-topics.yaml` — the authority for declared spec topics and their evidence. Evidence is required before a topic is treated as covered.
+- `docs/developer/coverage-rules.md` (P1, P2), `docs/developer/application-and-ui.md` §10 (P6) and `docs/developer/combat.md` (P3–P5) — the authoring rules you enforce; `docs/developer/npcs.md` §9 for `PCK-DIALOGUE`; and the tag table in this file.
 - The card paths named in the brief.
 
 Do not use the web. If a claim cannot be supported by these sources, record it as a finding instead of correcting it yourself.

@@ -1,8 +1,6 @@
-// Red tests for ENG11-SIDEBAR-STATE-01 (engine-issue-11).
-// Settled authority: ENGINE_ISSUES.md L63-64 ("render only the current progress
-// state in the sidebar and reconcile the totals"), issue row #11 (L80), Batch
-// E2 Group D (L135-139) and Stream 3 (L157). Player evidence only:
-// PLAYTEST_ISSUES.md §11 (L121-129). Canonical UI contract:
+// Red tests for ENG11-SIDEBAR-STATE-01 (e2e/sidebar-state.spec.ts).
+// The sidebar renders only the current progress state and reconciles the
+// totals, showing only what the player sees. Canonical UI contract:
 // docs/developer/application-and-ui.md §7.1 (ScorePanel in the sidebar aside)
 // and §7.2 (ScorePanel reads GameViewData only and never computes scores).
 import { afterEach, expect, it } from 'vitest';
@@ -38,9 +36,8 @@ const TOPIC_REFERENCE = 'PDF §4.2 page 17 / CURRENT-CITATION-SENTINEL';
 const STALE_TOPIC_TITLE = 'Old Sorting Methods';
 const STALE_TOPIC_REFERENCE = 'PDF §2.1 page 3 / OLD-CITATION-SENTINEL';
 
-// One current area plus two previously visited areas, mirroring the player
-// evidence in PLAYTEST_ISSUES.md §11. All values are injected through
-// GameViewData; the panel must present them rather than recompute them.
+// One current area plus two previously visited areas. All values are injected
+// through GameViewData; the panel must present them rather than recompute them.
 function makeMultiAreaViewData(): GameViewData {
   return makeViewData({
     position: {
@@ -157,7 +154,7 @@ it('ENG11-SIDEBAR-STATE-01: reconciles the current card totals with the headline
   expect(lines).not.toContain('Rooms visited: 7 / 9');
 });
 
-it('ENG11-SIDEBAR-STATE-01: preserves the issue-25 topic title and status without the specification citation', () => {
+it('ENG11-SIDEBAR-STATE-01: preserves the topic title and status without the specification citation', () => {
   installFakeDocument();
   const game = new RecordingGame({ viewData: makeMultiAreaViewData() });
 

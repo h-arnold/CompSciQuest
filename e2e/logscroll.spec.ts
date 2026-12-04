@@ -3,11 +3,7 @@
 // `role="log"` / `aria-live="polite"` seam, not private internals; no generated
 // copy is re-pinned. A turn starts at its echoed command: a response shorter
 // than the panel clamps to the newest line, and a longer one leaves that first
-// line at the top so the rest is read by scrolling down. Confirmed by browser
-// exploration QA and W7 playtest:
-// .opencode/scratchpad/slices/ui-log-scroll*/qa-report.md,
-// .opencode/scratchpad/slices/ui-log-scroll-resize/qa-report.md,
-// PLAYTEST-issue1-arrival-ai-final2.md §Steps 8–12. Matrix IDs in test names.
+// line at the top so the rest is read by scrolling down. Matrix IDs in test names.
 import { expect, test, type Page } from 'playwright/test';
 import {
   readStorage,

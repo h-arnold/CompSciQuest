@@ -1,6 +1,6 @@
-// Deterministic turn contracts for the Pattern Mill code fixes from
-// PLAYTEST-pattern-mill.md findings 1, 3, 4, 5 and 8. Every collaborator is
-// injected, so there is no real storage, clock, random source or browser.
+// Deterministic turn contracts for the Pattern Mill code fixes. Every
+// collaborator is injected, so there is no real storage, clock, random source
+// or browser.
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameStateDto } from '../../src/core/GameState';
@@ -121,7 +121,7 @@ function dresserFixture() {
   });
 }
 
-describe('Pattern Mill turn contracts (PLAYTEST-pattern-mill.md)', () => {
+describe('Pattern Mill turn contracts', () => {
   it('W7PM-01: seating the ratchet needs the extra tooth pried out first', () => {
     const { game, storage } = ratchetFixture();
     const start = readSave(game, storage).dto.state;

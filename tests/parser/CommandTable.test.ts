@@ -64,7 +64,7 @@ const CANONICAL_COMMANDS: readonly CommandSpec[] = [
   { verb: 'inventory', syntax: 'inventory', aliases: ['i', 'inv'] },
   { verb: 'score', syntax: 'score', aliases: [] },
   { verb: 'help', syntax: 'help', aliases: ['?'] },
-  // assistance-ward.md authorises natural spacing alongside the documented
+  // application-and-ui.md §5 authorises natural spacing alongside the documented
   // hyphenated form; both aliases come from this canonical table.
   {
     verb: 'talk-to',
@@ -253,26 +253,24 @@ describe('ENG2-HELP-01 canonical command table', () => {
   });
 });
 
-// Follow-up (issue 9): ENGINE_ISSUES.md "Decisions settled with the user" →
-// Batch E1 settles bare quiz numbers ("Quiz answers"). The "Help" row defines
-// help as one static list of every supported command, alias and required
-// syntax. Only helpText() output is observed.
-describe('issue 9 forms in the generated help text', () => {
+// Bare quiz numbers are accepted answer forms. The "Help" row defines help
+// as one static list of every supported command, alias and required syntax.
+// Only helpText() output is observed.
+describe('bare quiz-number forms in the generated help text', () => {
   it('ENG9-BAREANSWER-01: helpText() lists the bare quiz number forms 1, 2, …', async () => {
     const { helpText } = await loadCommandTable();
     const text = helpText();
 
-    expect(
-      text,
-      'help must list bare quiz numbers as required by ENGINE_ISSUES.md Batch E1',
-    ).toContain('1, 2, …');
+    expect(text, 'help must list the bare quiz number answer forms').toContain(
+      '1, 2, …',
+    );
   });
 });
 
 // Two aliases that the instruction card and the player already use are declared
 // in the canonical table above. These rows pin the player-visible result, not a
 // hidden parser constant.
-describe('W7 ward fixes — command aliases (assistance-ward.md)', () => {
+describe('W7 ward fixes — command aliases (application-and-ui.md §5)', () => {
   it('W7F-01: talk to <npc> is a declared alias and resolves like talk-to <npc>', async () => {
     const { COMMAND_TABLE, helpText } = await loadCommandTable();
     const parser = await loadParser();
@@ -280,7 +278,7 @@ describe('W7 ward fixes — command aliases (assistance-ward.md)', () => {
 
     expect(
       spec?.aliases,
-      'assistance-ward.md adds natural spacing alongside talk',
+      'application-and-ui.md §5 adds natural spacing alongside talk',
     ).toEqual(expect.arrayContaining(['talk', 'talk to']));
     expect(parser.parse('talk to nia')).toEqual({
       verb: 'talk-to',

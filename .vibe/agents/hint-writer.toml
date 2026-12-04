@@ -1,6 +1,0 @@
-description = "Designs escalating hint ladders tied to spec topics as YAML cards"
-agent_type = "subagent"
-system_prompt_id = "hint-writer"
-
-# Web access is denied in the OpenCode frontmatter; keep it denied here.
-disabled_tools = ["connector_web_search_*"]

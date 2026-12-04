@@ -34,19 +34,21 @@ and writing rules.
 | Doc                                                | Owns                                                                                                                                                             |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [content-toolchain.md](content-toolchain.md)       | YAML authoring format, review labels, D/V1 rules, scaffolds, Zod shapes, validator, generator, committed generated TypeScript and the derived interaction graph. |
+| [coverage-rules.md](coverage-rules.md)             | Coverage rules: topic registration (P1), the three-beat rule (P2), evidence before `covered`, and `spec-topics.yaml` as the coverage authority.                  |
 | [writer-agent-pattern.md](writer-agent-pattern.md) | The three layers of content writing — writer agent file, contract document, cross-cutting rules — and the templates for the first two.                           |
 
 The W1–W7 workflow and its gates live in `.opencode/agents/content-editor.md`.
-Content rules live in the bible, `narrative-principles.md`, the subsystem
+Content rules live in `docs/content/world-design.md`,
+[coverage-rules.md](coverage-rules.md), `narrative-principles.md`, the subsystem
 contract docs and the toolchain.
 
 ## Subsystems
 
 | Doc                      | Owns                                                                                                                  |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| [areas.md](areas.md)     | Area, room and item authoring (N4–N6, N8), card format, world ownership and exits.                                    |
+| [areas.md](areas.md)     | Area, room and item authoring (N4–N6, N8), card format, world ownership, exits and the duck collectible contract.     |
 | [combat.md](combat.md)   | Quiz authoring (P3–P5) and adversarial combat: questions, grading, pass/fail effects, retries, seeded question order. |
-| [hazards.md](hazards.md) | Hazard authoring (H1) and declarative, scheduled life-loss rules.                                                     |
+| [hazards.md](hazards.md) | Hazard authoring (H1), the game-wide hazard palette and declarative, scheduled life-loss rules.                       |
 | [hints.md](hints.md)     | Hint authoring (H2, H3): escalating ladders, cooldowns and score penalties.                                           |
 | [npcs.md](npcs.md)       | NPC authoring (A1–A6, T1–T6), actors, states, topics, `ConvNode`, knowledge gating and `TopicResolver`.               |
 | [puzzles.md](puzzles.md) | Puzzle authoring (N7) and action-flag completion, rewards and Puzzle Dependency Graph validation.                     |
@@ -56,16 +58,20 @@ contract docs and the toolchain.
 - `docs/content/` — authored game content and its canonical records; owned and
   edited by the `docs` agent without clearance from another agent. Design
   decisions stay with the user; course facts stay with `docs/exam-specs/**`.
+  [world-design.md](../content/world-design.md) owns the game-wide narrative
+  frame: premise, pillars, key-node spine and standing topology. Character
+  voice is recorded in the owning card's `authoring:` block
+  ([content-toolchain.md §2](content-toolchain.md#2-authoring-format)).
   [Difficulty and fairness](../content/difficulty-and-fairness.md) owns
   cross-content guidance on puzzle fairness, clue access, hints, combat
   readability, failure and playtest difficulty.
   [narrative-principles.md](../content/narrative-principles.md) owns
-  readability, register, the harm floor and the teachable-interaction doctrine.
-  [content-bible.md](../content/content-bible.md) owns character voice, its §6
-  cast index and §9 tone guide.
-- `docs/coverage/COVERAGE.md` — the readable spec → topic → room mapping mirrored
-  from `docs/content/spec-topics.yaml`; split-governed (see
-  [documentation-style-guide.md](documentation-style-guide.md#coveragemd-is-split-governed)).
+  readability, register, the tonal modes, the harm floor and the
+  teachable-interaction doctrine.
+- `docs/content/spec-topics.yaml` — the coverage authority: every topic's
+  status, evidence, room IDs and score budget
+  ([coverage-rules.md](coverage-rules.md)); the coverage graph built from
+  `docs/` is the derived evidence view.
 - `docs/exam-specs/` — read-only authority for course facts.
 - Root `README.md` — game introduction and overview: premise, how the game
   plays, screenshots and pointers into `docs/developer/`.

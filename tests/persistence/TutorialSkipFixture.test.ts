@@ -4,7 +4,7 @@
 // (createInitial, createFromDto, ensureProgressRow, SaveManager.buildDto); this
 // test proves the committed JSON still matches that derivation, so content
 // regeneration that changes IDs or initial placement turns this test red
-// instead of breaking playtests silently. Placement and evidence follow
+// instead of failing silently. Placement and evidence follow
 // docs/developer/testing.md.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

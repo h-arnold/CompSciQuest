@@ -39,8 +39,9 @@ function idAsTyped(id: string): string {
 }
 
 // A leading article is a display form, not part of an addressed actor alias.
-// Only the talk-to seam drops it before name resolution; every other verb keeps
-// the typed phrase verbatim (application-and-ui.md §5.2/§5.3, npcs.md §3).
+// Only the talk-to seam drops it there, and `use` drops one per noun phrase;
+// every other verb keeps the typed phrase verbatim (application-and-ui.md
+// §5.2/§5.3, npcs.md §3).
 function addressedActorTokens(
   verb: string,
   tokens: readonly string[],
@@ -49,6 +50,16 @@ function addressedActorTokens(
   return verb === 'talk-to' &&
     first !== undefined &&
     LEADING_ARTICLES.has(first)
+    ? tokens.slice(1)
+    : tokens;
+}
+
+// A leading article is a display form, not part of a content name. The `use`
+// verb drops one leading article per noun phrase before name resolution,
+// matching the talk-to seam (application-and-ui.md §5.2; npcs.md §3).
+function withoutLeadingArticle(tokens: readonly string[]): readonly string[] {
+  const first = tokens[0];
+  return first !== undefined && LEADING_ARTICLES.has(first)
     ? tokens.slice(1)
     : tokens;
 }
@@ -205,20 +216,21 @@ function useCommand(
   resolve: (phrase: string) => string | undefined,
   unknown: () => Command,
 ): Command {
-  const separated = splitAt(tokens, USE_PREPOSITIONS);
+  const stripped = withoutLeadingArticle(tokens);
+  const separated = splitAt(stripped, USE_PREPOSITIONS);
   if (separated !== undefined) {
     const [itemTokens, targetTokens] = separated;
     const itemId = resolve(itemTokens.join(' '));
-    const targetId = resolve(targetTokens.join(' '));
+    const targetId = resolve(withoutLeadingArticle(targetTokens).join(' '));
     return itemId === undefined || targetId === undefined
       ? unknown()
       : { kind: 'use', itemId, targetId };
   }
-  const pair = resolvePair(tokens, resolve);
+  const pair = resolvePair(stripped, resolve);
   if (pair !== undefined) {
     return { kind: 'use', itemId: pair[0], targetId: pair[1] };
   }
-  const itemId = resolve(tokens.join(' '));
+  const itemId = resolve(stripped.join(' '));
   return itemId === undefined ? unknown() : { kind: 'use', itemId };
 }
 

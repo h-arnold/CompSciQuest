@@ -1,5 +1,5 @@
-// Red tests for the duck view fields and the plain side-panel line (bible §12,
-// assistance-ward.md §5.1; application-and-ui.md §7.1/§7.2; architecture.md §6.3).
+// Red tests for the duck view fields and the plain side-panel line (areas.md §3;
+// application-and-ui.md §7.1/§7.2; architecture.md §6.3).
 // The fake DOM only inspects text lines; it is not a browser (testing.md).
 import { afterEach, describe, expect, it } from 'vitest';
 import { ScorePanel } from '../../src/ui/ScorePanel';

@@ -165,7 +165,7 @@ test.describe('meta actions and end states', () => {
     await expect(scorePanel(page)).toContainText('Score: 0');
     expect(await persistedTurn(page)).toBe(0);
 
-    // Issue 31 removes the quarantine download button; the stored recovery
+    // The quarantine download button is absent; the stored recovery
     // copy is still asserted in save-import.spec.ts (E2E-BOOT-07/UI-BOOT-10).
     await expect(page.getByRole('button', { name: /quarantine/i })).toHaveCount(
       0,

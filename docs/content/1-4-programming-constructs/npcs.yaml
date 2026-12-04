@@ -1,6 +1,6 @@
 # npcs card for 1-4-programming-constructs (Zone A: The Pattern Mill)
 # Reauthored 2026-11-30 under the changed authoring pipeline. The cast roster,
-# flag map and topic ids (topic file §10) are unchanged; the deepening is the
+# flag map and topic ids (the ratified scheme, recorded in this card's conventions) are unchanged; the deepening is the
 # profiles at the npcs.md §Profile depth floor, the Dierdre beat on the Weft
 # Tally, and every reply lifted to the single-reading test. Applicable rules:
 # A1–A6, T1–T6, N3–N5, D2–D4, PCK-TEACH, PCK-ACC.
@@ -13,8 +13,8 @@ authoring:
   conventions:
     - >-
       Every actor, state, node, quiz, item, room and flag ID below comes from
-      the approved topic file and cards (D2). Conversation topic IDs are
-      authored on the ratified §10 scheme (topic-<actor-stem>-<beat>) and are
+      the approved briefs and accepted cards (D2). Conversation topic IDs are
+      authored on the ratified scheme topic-<actor-stem>-<beat> and are
       listed in the writer's return for editor ratification (D2). The two
       Dierdre topic IDs (topic-weft-tally-dierdre,
       topic-weft-tally-dierdre-waiting) are new in this reauthor, follow the
@@ -24,10 +24,12 @@ authoring:
       topic's `grant-item` effect.
     - >-
       T2 scoping: each of the five room-bound residents' catch-alls carries
-      `in-room` on `isActive`; the first teaching beats and the give/stray
-      delivery topics stay unscoped and so remain globally reachable
-      (npcs.md T2), with the catch-all scoping being what T2 actually
-      requires. The two Dierdre topics carry `in-room` on the Weft Counter:
+      `in-room` on `isActive`; the four construct residents' first teaching
+      beats and the give/stray delivery topics stay unscoped and so remain
+      globally reachable, while the Bobbin Lad's trade, average and prediction
+      beats are in-room scoped to the Bobbin Window (npcs.md T2), with the
+      catch-all scoping being what T2 actually requires. The two Dierdre
+      topics carry `in-room` on the Weft Counter:
       she is room-bound, and the duck exists only where she can be asked.
     - >-
       Silent-ready rule (recorded decision, npcs.md §8): no `onEnter` effects
@@ -44,7 +46,7 @@ authoring:
       are unlimited (P5), and each is gated on `not quiz-passed` of its own
       quiz so a passed demonstration yields to the resident's next beat.
       Teaching is gated ahead of every demonstration (taught, then
-      demonstrated — the topic file's narrative order).
+      demonstrated — the narrative order recorded in this card's conventions).
     - >-
       Give flow (shared-rules.md §5): each delivery topic transfers the
       resident's pattern card from owner 'player' to the filing resident, sets
@@ -78,6 +80,28 @@ authoring:
       breaks inside paragraphs; where the transcript must join words, a space
       precedes the backslash, because the renderer flattens the break. A
       folded `>-` is reserved for single-paragraph strings.
+    - >-
+      Narrative order (the mill's pinned design): the resident teaches, the
+      room's quiz demonstrates, the Loomwright stamps the pattern card, the
+      player gives it back to the resident to file, and the room's slop is
+      mended. The shape is a Bureau root, four independent construct branches
+      in any order and the Finished Rail as sink; it is acyclic by
+      construction, no branch feeds another, and no visit order soft-locks.
+    - >-
+      Flag and topic allocation scheme (ratified in the accepted cards, D2):
+      one quiz-pass flag per quiz under `quiz-passed:<quizId>` (shared-rules.md
+      §5); delivery flags follow `card-<construct>-given`; construct fix flags
+      are one per room, with two actions for the selvedge
+      (condition-plate-set, rogue-thread-filed); conversation topic IDs stem
+      `topic-<actor-stem>-<beat>` and nodes mirror as
+      `node-<actor-stem>-<beat>`; each resident owns a teaching beat, a
+      give-matched delivery topic, stray-card redirects, a demonstration topic
+      (gated on its own quiz), a mended topic gated on the room's fix, an
+      in-room catch-all and characterful topics; the cousin carries one
+      in-room vandal topic per room he slops (none on the Finished Rail sink),
+      and `topic-ai-licence` is the AI's reserved Bureau cameo; teaching nouns (warp,
+      weft, shed, selvedge, ratchet, rota, pigeonholes) resolve through the
+      ratified aliases in the cards (T4).
 
 actors:
   - id: npc-the-loomwright
@@ -336,6 +360,11 @@ actors:
         The AI's cousin and its disappointment; every resident's open case;
         he adores the pupil and means it, which makes it worse. The other
         party wants him filed under miscellaneous; he wants the stamp.
+      characterNotes: >-
+        A cousin from the marketing side of the family, to the AI's disgust.
+      ownership: >-
+        Region-wide across the 1.4 zones, recurring later in Zones B–D;
+        artefacts split across the 1.4 area cards.
       voice: >-
         Gushing, run-on, breathlessly confident and reliably wrong. "Great
         question!" before each wrong answer. Second person, present tense.
@@ -1870,7 +1899,7 @@ conversationTopics:
     effects: []
     prompt: >-
       (You could ask about the licence.)
-  # --- Task confirmations (success feedback on record. Bible §9) -------------
+  # --- Task confirmations (success feedback on record; tonal modes, narrative-principles.md) -------------
   - id: topic-loomwright-bureau-quiz-complete
     actorId: npc-the-loomwright
     match: { kind: askTell, objectIds: [] }

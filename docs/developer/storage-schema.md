@@ -168,8 +168,12 @@ export interface AreaProgress {
    `door-open:<itemId>`, `container-open:<itemId>`, `door-unlocked:<itemId>`,
    `container-unlocked:<itemId>`, `item-used:<itemId>` and
    `collected:<itemId>`. `collected:<itemId>` is set on first acquisition of a
-   duck ([bible §10](../content/content-bible.md#10-the-duck-collection-game-wide-collectible))
-   and stays true through drops, gifts and transfers. It lives in the existing
+   duck ([areas.md §The duck collectible](areas.md#the-duck-collectible)) and
+   stays true through drops, gifts and transfers: dropping a duck, giving it to
+   an NPC, putting it in a container or leaving it behind never reduces the
+   tally, and no duck is expendable or permanently losable. A deliberate
+   `restart` or new game starts a fresh save and therefore a fresh tally. It
+   lives in the existing
    `flags` record, so the v1 DTO shape and `SCHEMA_VERSION` in §§1–3.1 cover it.
    A save without the flag is valid under §8.1 and shows a zero tally. There is
    no separate item-state record. Each item's starting room or fixture owner is

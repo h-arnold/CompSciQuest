@@ -1,4 +1,4 @@
-// Shared read-only helpers for the eight authoring gates (content-toolchain.md
+// Shared read-only helpers for the nine authoring gates (content-toolchain.md
 // §4). Nothing here mutates a parsed card.
 
 import type {
@@ -169,26 +169,11 @@ export function stringList(value: unknown): readonly string[] {
     .filter((text) => text.length > 0);
 }
 
-// The single owner of the coverage heading marker: the CLI extracts headings
-// from COVERAGE.md with this, and the gates resolve their IDs with coverageIds.
-const TOPIC_HEADING = '## Topic:';
-
-export function topicHeadings(text: string): readonly string[] {
-  return text.split('\n').filter((line) => line.startsWith(TOPIC_HEADING));
-}
-
 export function coverageIds(options: ValidationOptions): readonly string[] {
-  const fromHeadings = options.coverageHeadings?.flatMap((heading) =>
-    heading.startsWith(TOPIC_HEADING)
-      ? heading.slice(TOPIC_HEADING.length).trim()
-      : [],
-  );
-  return [...(options.coverageTopicIds ?? []), ...(fromHeadings ?? [])].filter(
-    (id) => id.length > 0,
-  );
+  return (options.coverageTopicIds ?? []).filter((id) => id.length > 0);
 }
 
-// Topic IDs become known only from the injected coverage source or from a
+// Topic IDs become known from the injected coverageTopicIds list or from a
 // declared spec-topics card. With neither source there is no registry to check
 // against, so reference checks are skipped rather than guessed.
 export function knownTopicIds(

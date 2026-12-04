@@ -7,7 +7,8 @@ authoring:
   conventions:
     - >-
       Every ID and alias comes from the brief and the approved cards (D2). The four pupil actors start in the existing global
-      actorstate-ready; that state and npc-the-ai remain declared in the arrival card.
+      actorstate-ready; that state is declared in the relay card
+      (1-2-1-data-representation/npcs.yaml) and npc-the-ai in the arrival card.
     - >-
       Each ward topic and node carries actorId. Locality appears only in isActive as
       in-room or in-area. The AI's ward catch-all is area-scoped; each pupil's
@@ -46,6 +47,82 @@ authoring:
       retried. The approved quiz's onPass and onFail effects restore
       actorstate-ai-reluctant-guide after quiz-ended; this card does not assume the
       AI's arrival initial state is restored.
+    - >-
+      Tutorial exception scope (the authorised topic list; the rule itself
+      stays in npcs.md): the ward is the game's controls tutorial. A4
+      normally limits a reply to one takeaway and A5 and A6 normally forbid
+      lists of lives, saves and parser commands in ordinary NPC dialogue; the
+      authorised lesson topics that may name the commands, their syntax and
+      the save and failure terms they teach are topic-ai-ward-intake,
+      topic-ai-ward-demonstration, topic-ai-ward-conversation,
+      topic-ai-ward-answers, topic-ai-ward-hints, topic-ai-ward-failure and
+      topic-ai-ward-save, plus the quiz handoff (topic-ai-ward-quiz) and the
+      calibration checklist (topic-ai-ward-calibration). topic-ai-ward-default
+      is not authorised: it keeps the catch-all voice, gives a clue and does
+      not list parser commands. Outside the ward, A4, A5 and A6 apply
+      unchanged.
+    - >-
+      Satire and spec boundary: satirical phrasings of that kind, such as
+      "cognitive fog" or "assistance dependency", are the AI's absurd
+      in-world claims where they appear — never medical findings, historical
+      facts, quiz keys or coverage evidence. The
+      pupils are capable people who let the AI do their work, never a
+      diagnosis. The game has no `search` verb: searching online may appear
+      only as dialogue satire; the playable inspection lesson uses `look` and
+      `examine`. WJEC 1.2.3 (wjec-unit1.md L760–816; discussion suggested at
+      L2052–2059) does not state that AI hand-holding causes cognitive
+      decline, so this area teaches, retrieves and completes no WJEC topic: it
+      carries only the non-assessed `tutorial-mechanics` (spec-topics.yaml,
+      maxScore 0, excluded from the win set).
+    - >-
+      Praise order: the faint or backhanded compliment lands once across
+      the four recoveries, on Nia's recovery, wherever that falls in the
+      route order; the other three records are passive and praise
+      free. The other implemented praise moments belong to named scenes: the
+      AI's backhanded compliment at the audit card in the Records Office room
+      prose, and the fulsome quiz pass line in the quiz card's onPass
+      message. The 2026-11-28 design allocation's final-calibration praise is
+      implemented in topic-ai-ward-calibration (user-directed, 2026-12-04).
+      The allocation's cabinet-unlock praise is implemented as the authored
+      unlockText on item-assistance-practice-cabinet in the rooms card
+      (user-directed, 2026-12-04): the engine prints it in place of its fixed
+      line on the successful unlock. The praise is
+      tied to named scenes rather than route positions, so the compliment
+      count is fixed by the scenes and does not depend on the order the
+      player solves in. The three neutral records share one short bureaucratic
+      shape and carry no evaluative word; the sting names the size of the
+      form, never the size of the pupil.
+    - >-
+      Menu order (pinned 2026-12-02): the room lesson topics are declared
+      before topic-ai-ward-default, so each ward room lists its own lesson
+      first and the area catch-all last. In the Intake the order is
+      topic-ai-ward-records, topic-ai-ward-intake,
+      topic-ai-ward-conversation, topic-ai-ward-answers,
+      topic-ai-ward-hints, topic-ai-ward-failure and topic-ai-ward-save; in
+      Records it is topic-ai-ward-quiz-gate, topic-ai-ward-quiz,
+      topic-ai-ward-calibration and topic-ai-ward-complete. Each pupil's
+      producing recovery topic is declared before their default, so the
+      numbered menu leads with the recovery line; a default response never
+      reads like the next step, it points at the producing line.
+      topic-ai-ward-quiz-gate and topic-ai-ward-quiz are complements on the
+      four recovery flags and are never active together; the gate declares no
+      start-quiz effect and no typed wording selects either topic (T5, T6).
+    - >-
+      Beat placement: the symptom and the AI's instruction sit in the room
+      prose, in the AI's voice, with the exact command in inline code; the
+      dependency beat and the recovery sit inside the existing recovery
+      topic, which remains the only producer of its flag. No new flag, topic
+      or node carries the instruction: a topic runs when the player asks, so
+      an instruction delivered from inside it would arrive after the act it
+      explains. Each pupil names the habit in their own closing line, after
+      the act, and the AI does not argue with it.
+    - >-
+      The /dev/null aside stays in the Intake room prose only. It is stated
+      once, is not repeated in any topic, is not a topic of its own and is
+      not a mechanic; no pupil in the ward can be lost. The dependency is the
+      cause and the recovery is the player demonstrating the skill and the
+      pupil doing it once with their own hands; there is no belief to
+      disprove and no diagnosis to deliver.
 
 actors:
   - id: npc-nia
@@ -604,7 +681,8 @@ conversationTopics:
     responses:
       - >-
         The AI turns to the dial. 'The dial carries the same five labels on its rim.
-        All five sockets are lit, because every record has reached them. One mark is
+        All five sockets are lit, because every record has reached them. You carried
+        the lot here yourself. I used to do that part for you. One mark is
         still missing, the calibration itself. Type `use calibration dial`, and the
         teaching ports open.'
       - |-

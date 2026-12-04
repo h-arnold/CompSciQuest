@@ -186,7 +186,7 @@ function unlockHandler(
   context: TurnContext,
 ): readonly Effect[] {
   if (command.kind !== 'unlock') return [];
-  // assistance-ward.md §6: a fixed fixture offered as the key-like item cannot
+  // application-and-ui.md §5.1: a fixed fixture offered as the key-like item cannot
   // be carried. Point at the portable tool instead of claiming it is missing,
   // and leave the whole state untouched.
   const itemDefinition = context.bundle.items.getById(command.itemId);
@@ -204,7 +204,7 @@ function unlockHandler(
     ];
   }
   if (!hasItem(context, command.itemId)) {
-    // assistance-ward.md §10: name the missing key and its lock rather than
+    // application-and-ui.md §5.1: name the missing key and its lock rather than
     // falsely claiming the carried object is absent.
     const item =
       context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
@@ -221,6 +221,11 @@ function unlockHandler(
   if (!isVisible(context, command.targetId)) {
     return [message('You cannot see that here.')];
   }
+  if (isUnlocked(context, command.targetId)) {
+    // application-and-ui.md §5.2: an unlock of an already-unlocked target is a
+    // no-op — one fixed already-unlocked line, no flag write, no state change.
+    return [message('It is already unlocked.')];
+  }
   const prefix = flagPrefix(context, command.targetId);
   return [
     {
@@ -228,7 +233,9 @@ function unlockHandler(
       flag: `${prefix}-unlocked:${command.targetId}`,
       value: true,
     },
-    message('You unlock it.'),
+    // application-and-ui.md §5.2: the success line is the unlock TARGET's
+    // authored `unlockText` when present, otherwise the fixed fallback line.
+    message(targetDefinition?.unlockText ?? 'You unlock it.'),
   ];
 }
 

@@ -1,7 +1,7 @@
-// Red tests for the permanent duck collection record (bible §12,
-// assistance-ward.md §5.1; shared-rules.md §5; storage-schema.md §3.1/§3.3;
-// architecture.md §6.3). Every acquisition path uses injected fakes; no real
-// storage, clock, randomness or card file is touched.
+// Red tests for the permanent duck collection record (areas.md §3;
+// shared-rules.md §5; storage-schema.md §3.1/§3.3; architecture.md §6.3).
+// Every acquisition path uses injected fakes; no real storage, clock,
+// randomness or card file is touched.
 import { describe, expect, it } from 'vitest';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { Effect } from '../../src/core/effects/Effect';
@@ -92,7 +92,7 @@ function collectionState(): GameState {
   );
 }
 
-describe('duck collection record (bible §12; shared-rules.md §5)', () => {
+describe('duck collection record (areas.md §3; shared-rules.md §5)', () => {
   it('DUCK-34: taking a marked item from a room writes the permanent record', async () => {
     const harness = await makeDuckGame(duckBundle([markedItem()]));
 

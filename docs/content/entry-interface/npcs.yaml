@@ -3,6 +3,12 @@ areaId: entry-interface
 status: approved
 topicIds: [ai-ethics-and-implications]
 
+authoring:
+  ownership: >-
+    This arrival card owns npc-the-ai and its global actor states. Ward- and
+    zone-scoped actors, actor states, conversation nodes and topics sit in
+    their own area cards.
+
 actors:
   - id: npc-the-ai
     aliases: [ai, tutor, the tutor, the AI]
@@ -24,6 +30,13 @@ actors:
         Built by the teacher to replace him. It addresses you as the pupil it
         hoped for, calls you brilliant, and keeps the predecessor filed as a
         failed data point.
+      characterNotes: >-
+        Resents that its own excessive help produced the Assistance Ward.
+      duckBeats: >-
+        The ducks are the teacher's. The AI's hoarding is the emergent
+        behaviour its makers missed because none of them collected ducks. It
+        denies, deflects or files the ducks as resources. Comedy beats, never
+        course facts.
       voiceSamples:
         toneMode: warm-flattering-with-a-hint-of-menace
         addressForm: second person present
@@ -218,9 +231,18 @@ conversationTopics:
     isActive:
       kind: not
       of:
-        kind: in-area
-        worldId: world-wjec-gcse-computer-science-2025-spec
-        areaId: area-assistance-ward
+        kind: any
+        of:
+          - {
+              kind: in-area,
+              worldId: world-wjec-gcse-computer-science-2025-spec,
+              areaId: area-assistance-ward,
+            }
+          - {
+              kind: in-area,
+              worldId: world-wjec-gcse-computer-science-2025-spec,
+              areaId: area-1-2-concourse,
+            }
     responses:
       - >-
         You haven't been paying attention in Computer Science and your teacher has tasked me with getting you back on track. I'll let you leave once you demonstrate mastery of Unit 1. Now chop-chop, there's learning to do!

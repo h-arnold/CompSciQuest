@@ -61,6 +61,15 @@ function permissiveState(): GameState {
   });
 }
 
+// Still locked: the unlock flag is explicitly false so an unlock of the door
+// can succeed. Everything else the success path needs (key carried, target
+// visible) comes from the makeParserState defaults, as in permissiveState().
+function lockedState(): GameState {
+  return makeParserState({
+    flags: { [`door-unlocked:${DOOR_ID}`]: false },
+  });
+}
+
 type FlagPrefix = 'door' | 'container';
 
 // Unlocked but already open: the only unmet precondition is "target already
@@ -102,6 +111,7 @@ describe('verb handlers', () => {
     const successCases: ReadonlyArray<{
       readonly command: Command;
       readonly expected: Effect;
+      readonly state?: GameState;
     }> = [
       {
         command: { kind: 'open', targetId: DOOR_ID },
@@ -125,6 +135,9 @@ describe('verb handlers', () => {
           itemId: KEY_A,
           targetId: DOOR_ID,
         },
+        // The unlock flag starts false: an already-unlocked target is a no-op
+        // with a fixed line and no flag write (application-and-ui.md §5.2).
+        state: lockedState(),
         expected: {
           kind: 'set-flag',
           flag: `door-unlocked:${DOOR_ID}`,
@@ -142,8 +155,11 @@ describe('verb handlers', () => {
       },
     ];
 
-    for (const { command, expected } of successCases) {
-      const state = permissiveState();
+    for (const {
+      command,
+      expected,
+      state = permissiveState(),
+    } of successCases) {
       const before = stateSnapshot(state);
       const handler = table.getCommandHandler(command);
       if (!handler) {

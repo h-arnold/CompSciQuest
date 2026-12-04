@@ -1,6 +1,5 @@
 // WR2-B1 / WR2-B2 — round-2 unlock refusal and the item-first preservation
-// contract (application-and-ui.md §5/§5.1;
-// topics/assistance-ward.md §6; PLAYTEST-assistance-ward-round2.md §3 finding B).
+// contract (application-and-ui.md §5/§5.1).
 // Every object comes from the deterministic in-memory ward fixture: no authored
 // YAML, real storage, wall clock, random source or network is used.
 import { describe, expect, it } from 'vitest';
@@ -22,7 +21,7 @@ import {
 } from '../fixtures/wardW7Infrastructure';
 
 // The bolted-down cabinet is offered as the key-like item and the portable key
-// as the lock: exactly the order the round-2 playtest found misleading.
+// as the lock: the plausible but wrong order the item-first rule must refuse.
 const WRONG_ORDER_COMMAND: Command = {
   kind: 'unlock',
   itemId: W7_CABINET_ID,
@@ -32,7 +31,7 @@ const WRONG_ORDER_COMMAND: Command = {
 const WRONG_ORDER_TEXT = `The ${W7_CABINET_NAME} stays in place; turn its lock with the ${W7_KEY_NAME} instead.`;
 const MISSING_KEY_TEXT = `You need the ${W7_KEY_NAME} in hand before it will turn in the ${W7_CABINET_NAME}.`;
 
-describe('WR2-B1 — wrong-order unlock refusal (assistance-ward.md §6)', () => {
+describe('WR2-B1 — wrong-order unlock refusal (application-and-ui.md §5.1)', () => {
   it('WR2-B1: the bolted-down cabinet gets one in-world refusal that points to the key and leaves the whole state unchanged', async () => {
     const table = await loadVerbTable();
     const state = w7UnlockState(true);

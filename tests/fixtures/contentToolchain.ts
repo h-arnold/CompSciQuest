@@ -38,7 +38,10 @@ export interface ParsedCardSet {
 
 export interface ValidationOptions {
   readonly coverageTopicIds?: readonly string[];
-  readonly coverageHeadings?: readonly string[];
+  // Plan §3.7 Step B item 4: when set, a missing or empty spec-topics card is
+  // a failing content-ids finding, not an unverified gap. Fragment fixtures
+  // that deliberately omit the spec-topics card leave the flag unset.
+  readonly requireSpecTopicRegistry?: boolean;
   // Clauses whose source is not available to the validator must be reported as
   // gaps instead of silently passing.
   readonly uncheckedClauses?: readonly string[];
@@ -205,6 +208,20 @@ export async function loadSchema(): Promise<SchemaModule> {
   };
 }
 
+export interface CliModule {
+  runCli(
+    argv: readonly string[],
+    io: MemoryContentIo,
+    options?: ValidationOptions,
+    sources?: unknown,
+  ): {
+    readonly stdout: readonly string[];
+    readonly stderr: readonly string[];
+    readonly exitCode: number;
+  };
+  coverageOptions(io: MemoryContentIo): ValidationOptions;
+}
+
 export async function loadValidation(): Promise<ValidationModule> {
   const module = await loadTool(
     '../../tools/content/validate',
@@ -217,6 +234,18 @@ export async function loadValidation(): Promise<ValidationModule> {
     validateCommand: module[
       'validateCommand'
     ] as ValidationModule['validateCommand'],
+  };
+}
+
+export async function loadCli(): Promise<CliModule> {
+  const module = await loadTool(
+    '../../tools/content/cli',
+    ['runCli', 'coverageOptions'],
+    'content-toolchain.md §3 (CLI seams)',
+  );
+  return {
+    runCli: module['runCli'] as CliModule['runCli'],
+    coverageOptions: module['coverageOptions'] as CliModule['coverageOptions'],
   };
 }
 

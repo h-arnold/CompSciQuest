@@ -7,9 +7,10 @@ so small data tables produce dialogue without a generative model or backend.
 This document owns NPC authoring rules, the runtime model, card shape, review
 checks, gates and acceptance. Rules are cited by ID from their owning documents;
 the W1–W7 workflow lives in
-[content-editor.md](../../.opencode/agents/content-editor.md). `npc-writer` MUST
-read this document in full before beginning work; its agent brief supplies
-workflow and a short operational checklist, never a substitute for these rules.
+[content-editor.md](../../.opencode/agents/content-editor.md). The `writer`
+(`npc-writing` skill) MUST read this document in full before beginning work; its
+brief supplies workflow and a short operational checklist, never a substitute
+for these rules.
 
 The cast is designed after the puzzle goals are pinned, so a character exists
 for a reason the game has already committed to, and each actor's profile is
@@ -64,9 +65,10 @@ controls tutorial, and its lesson topics are allowed to name the commands they
 teach and to list one command family across their replies. The commands are the
 subject of those topics, so A4, A5 and A6 are read with this exception inside
 that area. The ward default is not a lesson topic and keeps A4, A5 and A6
-unchanged. The authorised topic list and the scope are pinned in
-[assistance-ward.md](../content/topics/assistance-ward.md) §6.2 and §9.1. No
-other area inherits this exception.
+unchanged. The authorised topic list and the scope are pinned in the ward npcs
+card's `authoring.conventions`
+([npcs.yaml](../content/assistance-ward/npcs.yaml)). No other area inherits
+this exception.
 
 **Examples.** Two voices on the same topic:
 
@@ -105,11 +107,11 @@ harm floor in
 [narrative-principles.md §8](../content/narrative-principles.md#8-harm-floor).
 
 An approved area-specific variation, such as the **Assistance Ward guide** or
-the Lexicon Dome greeting, is a creative decision recorded in
-[content-bible.md §9](../content/content-bible.md#9-tone-guide) and the owning
-topic file. Carry it into the profile as written: never invent a register, add a
-catchphrase or rewrite an approved trait. This section owns how an approved
-voice becomes a profile, not what any character's voice says.
+the Lexicon Dome greeting, is a creative decision recorded in the owning card's
+`authoring:` block (or in [world-design.md](../content/world-design.md) when it
+is game-wide). Carry it into the profile as written: never invent a register,
+add a catchphrase or rewrite an approved trait. This section owns how an
+approved voice becomes a profile, not what any character's voice says.
 
 Each NPC has a distinct role, voice, motivation and relationship (A1) and may
 own at most one recurring phrase. There is no global catchphrase cap: variety
@@ -157,6 +159,15 @@ it. The actor profile is the single authoring scaffold for dialogue: topics,
 nodes and actor states carry no `authoring:` metadata of their own, except the
 `authoring.reserved` marker a node with no `enter-node` producer must carry
 ([§8](#8-npc-card-format)).
+
+### Offstage actors
+
+A character who never appears in play is part of the frame and gets no actor ID.
+The teacher who built the AI is the standing case: coffee and Reddit belong to
+the frame and the Resolution node, and no actor card is authored for him.
+Reference an offstage character through other actors' dialogue or through an
+expendable item — `item-comic-sans-cartridge` nods to the predecessor without
+requiring the teacher to appear — never by allocating an unused actor.
 
 ### Technical conversation rules (T)
 
@@ -612,15 +623,15 @@ strips them for this numbered list, and the transcript keeps the full
 parenthesised line. Both come from the one authored string
 ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)).
 
-| Concern             | MUST                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Topic vocabulary    | Record `objectIds` and `itemIds` from the brief and approved cards; never duplicate their aliases. `keywords` are legacy inert metadata on cards written before the migration and are reported by `content:validate`; do not author them on new cards. Resolve every topic ID to a `## Topic: <id>` heading in `COVERAGE.md` or a declared spec topic; `content-critic` checks conformance with the brief and cards ([§9](#9-reviewer-and-playtest-checks)). |
-| Actor binding       | Authored topics and nodes carry an `actorId`; a global topic is valid only when the brief asks for one. A topic's `actorId` is emitted and validated; a node's `actorId` is authoring-only and dropped by the generator. Runtime node membership comes from `enter-node` effects; do not work around topic binding with node membership alone ([§3](#3-commands-and-topic-resolution)).                                                                      |
-| Display name        | An actor may carry optional `displayName`, the exact form printed in transport lines and conversation chrome. Author it when the alias-derived fallback cannot produce the form (for example `AI`); aliases stay lowercase for command resolution ([application-and-ui.md §5.3](application-and-ui.md#53-display-names-in-generated-lines)).                                                                                                                 |
-| Silent greeting     | `actorstate-ready` declares no `onEnter` effects; greetings live in topic responses. The schema admits `onEnter` on other states, but `npc-content` rejects a ready-state greeting.                                                                                                                                                                                                                                                                          |
-| Reserved nodes      | A node with no `enter-node` producer carries `authoring.reserved: true` and a reason in `authoring.note` or `authoring.reason`. Every `defaultTopicId` belongs to the same actor; a catch-all is an `askTell` topic with empty `objectIds`, whatever its ID. A `defaultTopicId` naming any other shape is ignored at runtime.                                                                                                                                |
-| Admitted variants   | Use any schema-admitted `TopicMatch`, `Condition`, `Effect` or `ResponseStrategy` kind, including `sequence`; an unused variant is not a finding.                                                                                                                                                                                                                                                                                                            |
-| Generated node data | Authors write `topicIds`; the generator resolves them into runtime `ConversationNode.topics` in declared order. Each node topic stays a standing topic on its actor with the same id, so node membership gives resolution priority, not exclusivity ([§5](#5-conversation-nodes)).                                                                                                                                                                           |
+| Concern             | MUST                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Topic vocabulary    | Record `objectIds` and `itemIds` from the brief and approved cards; never duplicate their aliases. `keywords` are legacy inert metadata on cards written before the migration and are reported by `content:validate`; do not author them on new cards. Resolve every topic ID to a declared spec topic in `spec-topics.yaml`; `content-critic` checks conformance with the brief and cards ([§9](#9-reviewer-and-playtest-checks)). |
+| Actor binding       | Authored topics and nodes carry an `actorId`; a global topic is valid only when the brief asks for one. A topic's `actorId` is emitted and validated; a node's `actorId` is authoring-only and dropped by the generator. Runtime node membership comes from `enter-node` effects; do not work around topic binding with node membership alone ([§3](#3-commands-and-topic-resolution)).                                             |
+| Display name        | An actor may carry optional `displayName`, the exact form printed in transport lines and conversation chrome. Author it when the alias-derived fallback cannot produce the form (for example `AI`); aliases stay lowercase for command resolution ([application-and-ui.md §5.3](application-and-ui.md#53-display-names-in-generated-lines)).                                                                                        |
+| Silent greeting     | `actorstate-ready` declares no `onEnter` effects; greetings live in topic responses. The schema admits `onEnter` on other states, but `npc-content` rejects a ready-state greeting.                                                                                                                                                                                                                                                 |
+| Reserved nodes      | A node with no `enter-node` producer carries `authoring.reserved: true` and a reason in `authoring.note` or `authoring.reason`. Every `defaultTopicId` belongs to the same actor; a catch-all is an `askTell` topic with empty `objectIds`, whatever its ID. A `defaultTopicId` naming any other shape is ignored at runtime.                                                                                                       |
+| Admitted variants   | Use any schema-admitted `TopicMatch`, `Condition`, `Effect` or `ResponseStrategy` kind, including `sequence`; an unused variant is not a finding.                                                                                                                                                                                                                                                                                   |
+| Generated node data | Authors write `topicIds`; the generator resolves them into runtime `ConversationNode.topics` in declared order. Each node topic stays a standing topic on its actor with the same id, so node membership gives resolution priority, not exclusivity ([§5](#5-conversation-nodes)).                                                                                                                                                  |
 
 ## 9. Reviewer and playtest checks
 
@@ -715,12 +726,13 @@ is unreachable. Usefulness, tone and comprehension are A tests.
 ### 11.2 Hard constraints and escalation
 
 Return `BLOCKED: <reason> — needs <owner>` rather than guessing when a required
-actor ID, topic ID or alias is missing; the brief conflicts with the bible, the
-spec or either rule doc; an `actorId` names no declared actor; the silent ready
+actor ID, topic ID or alias is missing; the brief conflicts with the approved
+design, the spec or either rule doc; an `actorId` names no declared actor; the silent ready
 state gains a greeting; an unentered node has no reserved reason; same-input
 topics cannot be proved exclusive; a prompt promises unreachable wording; or a
 subject claim is unverifiable.
 
 After a review round, a writer revises only its own card, at most two rounds. A
-finding that needs another card, a bible change or an engine change returns
+finding that needs another card, a change to `world-design.md` or the owning
+design record, or an engine change returns
 `BLOCKED` to the editor with the owning agent named.

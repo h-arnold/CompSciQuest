@@ -282,7 +282,7 @@ hintSequences:
           { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 1 }
       - level: 3
         text: |-
-          The framer smooths a corner of the form and steps back. Forgive the frame. Return to the mark racks and check both results at their source. Was the glyph tile stamped with the pad you were given, and was a checked tile set into the frame you have seen? If one of those two actions has not happened, that is the result still missing. Do it there and the storey will settle itself.
+          The framer smooths a corner of the form and steps back. Forgive the frame. Return to the mark racks and check both results at their source. The form wants two results, and each one waits on its own action at the racks. Read the racks and both residents again and work out which two actions the form still waits on. Do them there and the storey will settle itself.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 2 }
     autoOfferAfter: 10
@@ -297,9 +297,11 @@ hintSequences:
       deliverer: npc-mosaic-framer
       fairness: >-
         The form notice and the framer line are the two N6 surfaces and neither is
-        quoted. The sign off names both real sibling actions because a player
-        stalls when one of them is still missing, and level 2 joins them without
-        assuming either is done. Level 1 uses turns-since alone and its
+        quoted. Level 3 points back to the two real clue surfaces at the mark
+        racks, the fixture notice and the residents' lines, and names neither
+        completing action. A stall there means the action behind one of the two
+        results is still missing. Level 2 joins the two results without assuming
+        either is done. Level 1 uses turns-since alone and its
         autoOfferAfter of 10 is genuine stuck evidence. The rungs add no paperwork
         step and give no course fact or solution.
         The raised autoOfferAfter threshold is genuine stuck evidence under
@@ -462,7 +464,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          The auditor folds his arms and steps back. Return to the vault and check both results at their source. Was the tone wedge seated on the sound bench, and was the capacity rule used on the ladder? If either action has not happened, that is the result still missing. Use the tools you already hold there and the lift door opens by itself.
+          The auditor folds his arms and steps back. Return to the vault and check both results at their source. The ledger wants two results, and each one waits on its own action at the vault. Read the bench and the ladder again and work out which two actions the ledger still waits on. Use the tools you already hold there and the lift door opens by itself.
         unlock:
           {
             kind: counter-at-least,
@@ -481,8 +483,10 @@ hintSequences:
       deliverer: npc-capacity-auditor
       fairness: >-
         The ledger notice and the auditor line are the two N6 surfaces and neither
-        is quoted. The sign off names both real sibling actions because a player
-        stalls when one of them is still missing, and level 2 joins them without
+        is quoted. Level 3 points back to the vault's two real clue surfaces, the
+        bench side with the sampler and the ladder side with the auditor, and
+        names neither completing action. A stall there means the action behind one
+        of the two results is still missing. Level 2 joins the two results without
         assuming either is done. Level 1 uses turns-since alone and autoOfferAfter
         10 is genuine stuck evidence. The rungs add no paperwork step and give no
         solution.

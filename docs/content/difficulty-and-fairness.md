@@ -2,7 +2,7 @@
 
 This document owns cross-content difficulty, fairness and playability guidance for
 CompSciQuest. It does not define data shapes or runtime behaviour: the owning
-documents remain authoritative — the [content bible](content-bible.md),
+documents remain authoritative —
 [narrative principles](narrative-principles.md), the kind contracts for
 [puzzles](../developer/puzzles.md), [hints](../developer/hints.md),
 [quiz combat](../developer/combat.md) and
@@ -316,6 +316,11 @@ conflict with the fixed contracts below, the contracts are the CompSciQuest rule
 - Make failure text identify the cause, the consequence and a useful next
   hypothesis. Quiz explanations and hazard messages should tell the player what
   to reconsider, not merely announce punishment (N5, P4).
+- Tell the player in voice and in world whether every task and meaningful
+  attempt succeeded or failed, so they know whether to retry or move on. After
+  a completed task, the confirmation mechanism in
+  [npcs.md §4](../developer/npcs.md#4-conversation-flow) delivers the
+  confirming beat.
 - Reduce repeated progress through compact loops, reconverging gates, clues
   placed before danger and essential resources that remain obtainable. Never
   permanently remove an essential resource after a routine defeat.
@@ -330,7 +335,10 @@ general game-difficulty guidance without creating a second set of runtime rules.
 ### Always provide on the baseline path
 
 - Clearly stated goals and visible obstacles.
-- Clear outcome feedback for every task and meaningful attempt, so the player knows whether to retry or move on ([content-bible.md](content-bible.md) §9, Task outcome feedback).
+- Clear outcome feedback for every task and meaningful attempt, so the player
+  knows whether to retry or move on
+  ([§2.7](#27-make-failure-informative-and-inexpensive); the confirmation
+  mechanism in [npcs.md §4](../developer/npcs.md#4-conversation-flow)).
 - All essential clues obtainable through ordinary exploration, with at least two
   discoverable clues for every gate or puzzle (N6).
 - A clue and objective recap through existing content surfaces, without assuming
@@ -404,8 +412,8 @@ A brief beginning `Purpose: content playability and effectiveness review`
 assesses runtime behaviour, difficulty and fairness using this document. The
 tester uses ordinary commands and treats the accepted trace as the expected
 outcome, not as a command script. Record transcripts, stuck points, hint use and
-failure explanations so findings can return to the owning writer, the bible or
-the code owner.
+failure explanations so findings can return to the owning writer, the owning
+record (the card's `authoring:` block or `world-design.md`) or the code owner.
 
 A brief marked `Purpose: functional verification only` verifies only the named
 functionality. It must not assess enjoyment, fairness, clue sufficiency or

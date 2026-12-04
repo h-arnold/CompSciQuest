@@ -20,7 +20,7 @@ import type {
   ValidationOptions,
 } from './contracts.ts';
 import { parseCardSet } from './schema.ts';
-import { topicHeadings } from './gates/common.ts';
+import { asObjectArray, asText } from './gates/common.ts';
 import { buildCatalogues } from './generate.ts';
 import { buildLineIndex, emitCatalogueIndexed } from './emit.ts';
 import { emitInteractionGraph, type InteractionGraphSources } from './graph.ts';
@@ -29,7 +29,8 @@ import { validateCommand } from './validate.ts';
 
 const ROOT = process.cwd();
 const CONTENT_ROOT = nodePath.join(ROOT, 'docs', 'content');
-const COVERAGE_PATH = nodePath.join(ROOT, 'docs', 'coverage', 'COVERAGE.md');
+// io-relative: the ContentIo seam resolves it against the content root.
+const SPEC_TOPICS_PATH = 'spec-topics.yaml';
 const TABLES_SOURCE_PATH = nodePath.join(
   ROOT,
   'src',
@@ -85,19 +86,29 @@ function diskIo(): ContentIo {
   };
 }
 
-// Spec-topic IDs come from the coverage headings at authoring time only.
-// Missing coverage is reported as an unchecked gap, never silently passed.
-function coverageOptions(): ValidationOptions {
-  if (!existsSync(COVERAGE_PATH)) {
-    return {
-      topicOverlap: true,
-      uncheckedClauses: ['coverage-topic-headings'],
-    };
+// Spec-topic IDs come from the declared spec-topics card (plan §3.7 Step B
+// item 1): coverageOptions reads that one card through the injected io and
+// returns the declared registry ids. The registry is mandatory on the
+// whole-card-set CLI path, so a missing or empty card keeps the flag set with
+// no ids and fails content-ids instead of disabling topic checks. This helper
+// ignores parseCardSet findings deliberately: a malformed card surfaces
+// through the full-set parse and the schema shape gate instead.
+export function coverageOptions(io: ContentIo): ValidationOptions {
+  const text = io.readFile(SPEC_TOPICS_PATH);
+  if (text === undefined) {
+    return { topicOverlap: true, requireSpecTopicRegistry: true };
   }
-  const headings = topicHeadings(readFileSync(COVERAGE_PATH, 'utf8'));
-  return headings.length === 0
-    ? { topicOverlap: true, uncheckedClauses: ['coverage-topic-headings'] }
-    : { topicOverlap: true, coverageHeadings: headings };
+  const parsed = parseCardSet({ files: [{ path: SPEC_TOPICS_PATH, text }] });
+  const ids = asObjectArray(parsed.parsed[SPEC_TOPICS_PATH]?.['topics'])
+    .map((topic) => asText(topic['id']))
+    .filter((id) => id.length > 0);
+  return ids.length === 0
+    ? { topicOverlap: true, requireSpecTopicRegistry: true }
+    : {
+        topicOverlap: true,
+        coverageTopicIds: ids,
+        requireSpecTopicRegistry: true,
+      };
 }
 
 function cardFilesOf(io: ContentIo): readonly CardFile[] {
@@ -218,7 +229,8 @@ function main(): void {
   const interactionTablesText = existsSync(TABLES_SOURCE_PATH)
     ? readFileSync(TABLES_SOURCE_PATH, 'utf8')
     : undefined;
-  const result = runCli(process.argv.slice(2), diskIo(), coverageOptions(), {
+  const io = diskIo();
+  const result = runCli(process.argv.slice(2), io, coverageOptions(io), {
     interactionTablesText,
   });
   for (const line of result.stdout) process.stdout.write(`${line}\n`);

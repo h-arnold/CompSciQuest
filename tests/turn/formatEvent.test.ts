@@ -1,6 +1,6 @@
-// Event formatting contract from application-and-ui.md §6.1 as settled for
-// issue #5: player-facing events yield lines, but internal bookkeeping and
-// non-gain scores are silent. Exits and numbered options are still shown.
+// Event formatting contract from application-and-ui.md §6.1: player-facing
+// events yield lines, but internal bookkeeping and non-gain scores are
+// silent. Exits and numbered options are still shown.
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import { makeBundle } from '../fixtures/persistence';
@@ -77,7 +77,7 @@ const EVENTS: readonly GameEvent[] = [
 ];
 
 // Canonical GameEvent internal-state group: these must stay in view data, not
-// in the player-facing transcript (ENGINE_ISSUES.md Batch E2, issue #8).
+// in the player-facing transcript.
 // The six non-bookkeeping kinds are owned by ENG8-LOGID-01.
 const INTERNAL_STATE_TYPES = new Set<GameEvent['type']>([
   'quiz-started',
@@ -95,8 +95,8 @@ const INTERNAL_STATE_TYPES = new Set<GameEvent['type']>([
   'scheduled',
 ]);
 
-// These have their own replacements in sibling issues 28 and 22 on later
-// branches; this slice asserts no wording for them.
+// These have their own replacements on later branches (Activation and
+// SuccessIds coverage); this slice asserts no wording for them.
 const SIBLING_OWNED_TYPES = new Set<GameEvent['type']>([
   'puzzle-activated',
   'puzzle-solved',

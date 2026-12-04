@@ -1,8 +1,8 @@
 // Declared, deterministic view of the accepted whole-game card set for C3/W6
 // red tests. The YAML text is inlined at build time by Vite's raw glob: no
 // runtime file system, clock, randomness, network or storage is touched. No
-// card is written. The declared paths, coverage headings and spec-topic IDs
-// come from the accepted cards and COVERAGE.md, not from the generated bundle.
+// card is written. The declared paths and spec-topic IDs come from the
+// accepted cards, not from the generated bundle.
 import { expect } from 'vitest';
 import {
   AREA_ID,
@@ -21,29 +21,30 @@ const CARD_PREFIX = '../../docs/content/';
 export const GENERATED_HEADER =
   '// GENERATED FILE — do not edit. Regenerate with npm run content:generate.';
 
-// Injected representation of all twelve `## Topic:` headings in COVERAGE.md
-// (content-toolchain.md §2). A fixed list keeps the tests independent of the
-// Markdown file while still supplying every heading the accepted cards declare.
-// `ai-ethics-and-implications` remains `in progress` but is still canonical;
-// `tutorial-mechanics` is the approved non-assessed onboarding heading; the
-// final two headings record the accepted W5 coverage flip for Zone A.
-export const ZONE1_COVERAGE_HEADINGS: readonly string[] = [
-  '## Topic: switch-to-bit',
-  '## Topic: data-types',
-  '## Topic: number-conversion',
-  '## Topic: character-representation',
-  '## Topic: graphics-representation',
-  '## Topic: sound-representation',
-  '## Topic: data-storage-units',
-  '## Topic: data-compression',
-  '## Topic: tutorial-mechanics',
-  '## Topic: ai-ethics-and-implications',
-  '## Topic: algorithms-and-pseudocode',
-  '## Topic: programming-constructs',
+// The twelve room-backed spec topics declared by docs/content/spec-topics.yaml,
+// in card declaration order. `ai-ethics-and-implications` is `in progress` but
+// room-backed (`room-arrival`) and canonical. `tutorial-mechanics` is the
+// approved non-assessed onboarding topic (`maxScore 0`, outside the win set).
+// The list stays room-backed: reserved entries with empty `roomIds` must never
+// be added here, and the list is a declared literal, not derived from the card
+// at runtime.
+export const ZONE1_SPEC_TOPIC_IDS: readonly string[] = [
+  'switch-to-bit',
+  'data-types',
+  'number-conversion',
+  'character-representation',
+  'graphics-representation',
+  'sound-representation',
+  'data-storage-units',
+  'data-compression',
+  'ai-ethics-and-implications',
+  'algorithms-and-pseudocode',
+  'programming-constructs',
+  'tutorial-mechanics',
 ];
 
 export const ZONE1_OPTIONS: ValidationOptions = {
-  coverageHeadings: ZONE1_COVERAGE_HEADINGS,
+  coverageTopicIds: ZONE1_SPEC_TOPIC_IDS,
 };
 
 // The declared generated module table from content-toolchain.md §5. Expected
@@ -76,26 +77,6 @@ export const ZONE1_CATALOGUES: readonly {
     path: 'src/content/authored/spec-topics.ts',
     name: 'specTopics',
   },
-];
-
-// The eleven spec topics declared by docs/content/spec-topics.yaml, in card
-// declaration order. `ai-ethics-and-implications` is a canonical heading but
-// `in progress`, so it has no spec topic and is deliberately absent here.
-// `tutorial-mechanics` is the approved non-assessed onboarding topic
-// (`maxScore 0`, outside the win set; see the topic record in
-// docs/coverage/COVERAGE.md).
-export const ZONE1_SPEC_TOPIC_IDS: readonly string[] = [
-  'switch-to-bit',
-  'data-types',
-  'number-conversion',
-  'character-representation',
-  'graphics-representation',
-  'sound-representation',
-  'data-storage-units',
-  'data-compression',
-  'algorithms-and-pseudocode',
-  'programming-constructs',
-  'tutorial-mechanics',
 ];
 
 export function zone1CardSet(): CardSet {

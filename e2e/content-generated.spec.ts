@@ -75,7 +75,7 @@ test.describe('generated zone-1 content', () => {
       }
     });
     page.on('console', (message) => {
-      // A missing favicon is a static-asset issue owned by the UI slice; it is
+      // A missing favicon is a static-asset concern owned by the UI slice; it is
       // reported separately and is not caused by the content toolchain.
       if (
         message.type() !== 'error' ||

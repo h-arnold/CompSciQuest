@@ -40,6 +40,30 @@ hintSequences:
             value: 2,
           }
     cooldownTurns: 2
+    authoring:
+      withheld: |-
+        No level names a correct audit option, Priya's choice, a flag, a dial
+        setting or the final `use` command, and no level names the chipped
+        corner or any other answer a pupil must supply. Level 1 names the
+        stalled step and the source; level 2 points at the clue or the
+        connection; level 3 gives the procedure that stops before the answer.
+        The final command stays in topic-ai-ward-calibration, which level 3
+        points at. Every level opens with the completion guard and then states
+        the stalled step, so a completed player is told to stop before any
+        finished branch (H2, H2a).
+      notes: |-
+        Levels 1 and 2 are state aware (W7 round 9): a first hint after the
+        quiz pass points to calibration rather than back to the finished
+        audit, and a first hint before it locates the open record. Level 1
+        names the recovery board, the ward's five records and the blank-record
+        job, and the calibration dial; it does not name the audit, which
+        levels 2 and 3 name. Residual risk: this ladder is one sequence over
+        four targets, so the runtime shows the lowest unshown level whatever
+        the player is stuck on; a player stuck inside the audit therefore
+        receives level 1 first, which locates the board and the next blank
+        record but not the audit. The ladder carries tutorial-mechanics
+        alongside its room, quiz and puzzle targets so every level satisfies
+        H2a and hints.md §8.1.
   - id: hint-assistance-intake
     targets: [room-assistance-intake, tutorial-mechanics]
     levels:
@@ -54,7 +78,7 @@ hintSequences:
           }
       - level: 2
         text: |-
-          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if the OBSERVE record is still blank, look again at the question printed on the observation card. It asks for the one feature that would let you pick this card out of a drawer of otherwise identical cards. Look at the card yourself and find that detail before you speak to Nia. The tally token in the tray is optional carrying practice, not part of the record.
+          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if the OBSERVE record is still blank, look again at the question printed on the observation card. It asks for the one feature that would let you pick this card out of a drawer of otherwise identical cards. Look at the card yourself and find that detail before you speak to Nia. The tally token in the tray is optional carrying practice, not part of the record. If the OBSERVE record is written, the east doorway leads to the Demonstration Ward when you are ready.
         unlock:
           {
             kind: counter-at-least,
@@ -63,7 +87,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if the OBSERVE record is still blank, use `examine observation card`, then `talk-to Nia` and choose the observation card line from her menu. She names the feature herself once you ask, so the record is hers to write.
+          If the teaching ports are open, the ward is complete and you can stop reading. Otherwise, if the OBSERVE record is still blank, use `examine observation card`, then `talk-to Nia` and choose the observation card line from her menu. She names the feature herself once you ask, so the record is hers to write. If the OBSERVE record is written, the east doorway leads to the Demonstration Ward when you are ready.
         unlock:
           {
             kind: counter-at-least,
@@ -71,6 +95,30 @@ hintSequences:
             value: 2,
           }
     cooldownTurns: 2
+    authoring:
+      withheld: |-
+        No level gives away a card answer, a flag or a command the player has
+        not been taught. Level 1 names the stalled step and the source; level
+        2 points at the clue; level 3 gives the procedure that stops before
+        the answer. Every level opens with the completion guard; levels 2
+        and 3 then state the stalled step or, once the OBSERVE record is
+        written, the east way on, so no level talks past the player's actual
+        position (H2, H2a).
+      notes: |-
+        State aware (W7 round 7 pin, implemented 2026-12-04): all three
+        levels scope their blank-record help inside 'if the OBSERVE record is
+        still blank', and levels 2 and 3 add the state-aware east branch once
+        Nia's record is written: the east doorway leads to the Demonstration
+        Ward when you are ready. That implements the 2026-11-28 round-7
+        design pin (user-directed; the W7 ward revision stays open). Level 1
+        keeps the completion guard and the stalled step only. Level 2's
+        tally-token aside is unconditional, as implemented. Residual risk:
+        the runtime shows the lowest unshown level whatever the player is
+        stuck on, so a player whose OBSERVE record is written but who calls
+        a first hint receives level 1, whose blank-record sentences then
+        describe a step that is finished; the east way on appears only at
+        levels 2 and 3. The ladder carries tutorial-mechanics alongside its
+        room target so every level satisfies H2a and hints.md §8.1.
   - id: hint-assistance-demonstration
     targets: [room-assistance-demonstration, tutorial-mechanics]
     levels:

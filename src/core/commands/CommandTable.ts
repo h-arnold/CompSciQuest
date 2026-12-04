@@ -97,7 +97,7 @@ export const COMMAND_TABLE: readonly CommandSpec[] = [
   },
   { verb: 'score', syntax: 'score', aliases: [], group: 'Progress' },
   { verb: 'help', syntax: 'help', aliases: ['?'], group: 'Progress' },
-  // assistance-ward.md: both the documented hyphenated form and natural
+  // application-and-ui.md §5: both the documented hyphenated form and natural
   // spacing are player-facing aliases for talk-to.
   {
     verb: 'talk-to',

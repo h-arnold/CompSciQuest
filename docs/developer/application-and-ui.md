@@ -143,19 +143,20 @@ export interface ItemDefinition {
   readonly name: string;
   readonly aliases: readonly string[];
   readonly portable: boolean;
+  readonly description: string;
+  readonly initialRoom: string; // a declared room or non-portable item fixture
   readonly refusalText?: string; // in-world take refusal for a non-portable item; omit when absent (§5.2)
   readonly useText?: {
     readonly success: string;
     readonly blocked?: string;
   }; // authored prose for a conditional `use` producer; omit when absent (§5.2)
+  readonly unlockText?: string; // authored success line for a successful unlock, read from the unlock's target item; omit when absent (§5.2)
   readonly targetedUses?: readonly {
     readonly targetId: string;
     readonly roomId: string;
     readonly requires?: readonly string[];
     readonly effects: readonly Effect[];
   }[]; // optional targeted `use <item> on <target>` rows; omit when absent (§5.2, areas.md §7)
-  readonly description: string;
-  readonly initialRoom: string; // a declared room or non-portable item fixture
   readonly collection?: 'duck'; // a collectible duck; omit otherwise
 }
 ```
@@ -424,12 +425,12 @@ forms name the actor first. The item first forms with `to` are also accepted
 Doors and containers have dedicated verbs in v1 rather than relying solely on
 `use`:
 
-| Command                                                  | Meaning                                                     | Flag effect                                                       |
-| -------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
-| `open <target>`                                          | Open an unlocked door or container                          | `door-open:<itemId>` / `container-open:<itemId>` = `true`         |
-| `close <target>`                                         | Close an open door or container                             | the same flag = `false`                                           |
-| `unlock <item> <target>` / `unlock <item> with <target>` | Use a key-like item; sets the action flag but does not open | `door-unlocked:<itemId>` / `container-unlocked:<itemId>` = `true` |
-| `put <item> <target>` / `place <item> <target>`          | Place a visible item or scenery on a visible target         | `transfer-item` to the target owner (the room for scenery)        |
+| Command                                                  | Meaning                                                     | Flag effect                                                           |
+| -------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------- |
+| `open <target>`                                          | Open an unlocked door or container                          | `door-open:<itemId>` / `container-open:<itemId>` = `true`             |
+| `close <target>`                                         | Close an open door or container                             | the same flag = `false`                                               |
+| `unlock <item> <target>` / `unlock <item> with <target>` | Use a key-like item; sets the action flag but does not open | `door-unlocked:<targetId>` / `container-unlocked:<targetId>` = `true` |
+| `put <item> <target>` / `place <item> <target>`          | Place a visible item or scenery on a visible target         | `transfer-item` to the target owner (the room for scenery)            |
 
 A bare `unlock <target>` with one resolvable visible target and no acting item
 gets a friendly in-voice reply pointing at the needed key and the item-first
@@ -555,8 +556,14 @@ only state mutator. `TurnContext` carries the read-only state, the injected
 `Random`, the content bundle, the turn number and the `Command` being handled
 (§8). Ambiguity is avoided by
 globally unique object/NPC aliases ([npcs.md §3](npcs.md#3-commands-and-topic-resolution));
-there is **no disambiguation prompt**. The verb and alias tables are engine
-constants (not content), but individual item/actor aliases come from content.
+there is **no disambiguation prompt**. Name resolution keeps the typed noun
+phrase verbatim, with two article exceptions. `use` drops one leading article
+(`the`, `a`, `an`) from each noun phrase it resolves: the item phrase in the
+bare form, and the item and target phrases in its prepositioned forms
+(`on`, `with`, `using`). `talk-to` drops one from an addressed actor phrase.
+The article rule in §5.3 governs generated display names, not resolution.
+The verb and alias tables are engine constants (not content), but individual
+item/actor aliases come from content.
 A room card may declare `aliases`, but they are authoring-only: the generator
 drops them and `NameResolver` never resolves a room name.
 
@@ -579,21 +586,45 @@ scenery target's transfer to that room. An unreachable source still emits
 trace, whose rows act on room items and scenery without an intervening `take`
 ([walkthrough.md §8.6](../content/walkthrough.md#86-trace-pinned-verb-action-rows-the-w6-contract)).
 
+A successful `unlock <item> <target>` sets the unlock flag on the target and
+emits one `message` effect: the target's authored `unlockText` when present,
+otherwise the exact fallback "You unlock it." The field is read from the item
+being unlocked, not from the key; the failure paths keep their fixed nudges.
+An `unlock` of a target whose unlock flag is already `true` emits exactly one
+fixed `message`, "It is already unlocked.", and writes no flag: the authored
+`unlockText` is not repeated and no state changes. An absent or `false` flag
+keeps the successful path above.
+
 A small authored-use table handles bare `use <item>` with no target: the
 calibration dial in `room-assistance-records` and the practice bell in
 `room-assistance-demonstration`. The approved prose is carried by the accepted item cards in
 [rooms.yaml](../content/assistance-ward/rooms.yaml)
-(`item-assistance-calibration-dial`, `item-assistance-practice-bell`) and is
-summarised in
-[assistance-ward.md §9.2](../content/topics/assistance-ward.md#92-puzzle-calibrate-assistance).
+(`item-assistance-calibration-dial`, `item-assistance-practice-bell`); the
+dial's `use` producer and its `assistance-dial-calibrated` flag are recorded in
+[puzzle-calibrate-assistance](../content/assistance-ward/puzzles.yaml)
+(`authoring.producedBy`).
 For these rows the table holds IDs, prerequisites and the flag to set; all
 player-facing text comes from the item (§3.2). With all five dial prerequisites
 set, the producer emits one `message` from `useText.success` and one
 `set-flag assistance-dial-calibrated: true`; with any missing, it emits only
 `useText.blocked` and leaves state unchanged. The bell has no prerequisites
-or flag and emits one `message` with its authored `description`. A producer
-without `useText` replies with its `description`; a blocked producer without
-`blocked` prose emits nothing.
+or flag and emits one `message` from its authored `useText.success`,
+changing no state, on the first ring and on every repeat. A producer
+without `useText` replies with its `description` when its prerequisites are
+met; a blocked producer without `blocked` prose emits no authored effect, and
+the handler's fixed refusal "That does not fit the mechanism here." answers
+instead.
+
+The bare form also has a general fallback: a `use <item>` with no target that
+matches no targeted row, no authored-use row and no fixed `USE_INTERACTIONS`
+row emits one `message` with the item's authored `useText.success` and changes
+no state. The condition is which rows match the command as given, not the
+item's shape: an item whose `targetedUses` rows address other targets still
+reaches the fallback when none of them matches. An item with no `useText`
+keeps that fixed refusal instead. A matched row owns the response even when it
+declines, so the fallback fires only when nothing matches. A compound-action
+half must not carry `useText`: its bare form matches no targeted row and would
+speak success while the requirement is unmet (§5.1).
 
 The targeted `use <item> on <target>` seam is authored on the item card rather
 than in an engine table. The item card author supplies the `targetedUses` entries
@@ -920,7 +951,11 @@ palettes are CSS custom properties on a `data-theme` attribute on the document
 element. Light mode uses a blue accent and dark mode a cyan accent on a dark
 blue background. The accent colours the active tab, inline code, headings,
 links, focus rings and selected text. Text, borders and focus rings stay
-readable in both palettes.
+readable in both palettes. The toggle keeps the stable accessible name
+`Dark mode` and conveys the state through `aria-pressed`: `true` when the dark
+palette is active. A pressed toggle takes the accent border and text colour,
+the same treatment as the selected tab, so the state is perceptible in both
+palettes.
 
 Dark mode uses a softened off-white for normal transcript text and keeps bold
 transcript text pure white at weight 700 with a subtle underline. The underline
@@ -966,8 +1001,10 @@ starts.
 
 `OutputLog`'s transcript element carries `role="log"` and `aria-live="polite"`,
 so assistive technology announces appended lines without interrupting the
-player. It appends formatted events through the Markdown renderers and keeps the
-command echo plain ([§6.1](#61-event-to-view-mapping)).
+player. The log is a scroll region and carries `tabindex="0"`, so keyboard
+users can focus and scroll the transcript in every browser. It appends
+formatted events through the Markdown renderers and keeps the command echo
+plain ([§6.1](#61-event-to-view-mapping)).
 
 A turn anchors the transcript on its echoed command. Content appended during
 the turn scrolls so that echo sits at the top of the panel, clear of the border
@@ -1127,7 +1164,12 @@ seam as typing the bare digit.
 views can omit them; `Game.getViewData()` always supplies both. `ducksTotal` is
 the number of authored ducks in the game and `ducksCollected` is the number
 acquired in this save. `ScorePanel` presents them as the plain-text line
-`Ducks collected: N / M` and derives no counts or rules itself.
+`Ducks collected: N / M` and derives no counts or rules itself. The line
+appears only when at least one duck is authored, and it is UI chrome, not game
+prose: characters never mention it
+([narrative-principles.md §9](../content/narrative-principles.md#9-fourth-wall)).
+The collectible contract itself is owned by
+[areas.md §The duck collectible](areas.md#the-duck-collectible).
 
 `slots` is optional on the interface so hand-built views can omit it;
 `Game.getViewData()` always supplies it. It lists manual slots 1 to 5 first and

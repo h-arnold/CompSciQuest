@@ -1,4 +1,4 @@
-// Red tests for hidden fixture contents (bible §12 container dependency;
+// Red tests for hidden fixture contents (areas.md §3 container dependency;
 // application-and-ui.md §5.1/§5.2; narrative-principles.md §9). The visibility
 // seam and verb handlers are exercised with in-memory state and catalogues.
 import { describe, expect, it } from 'vitest';

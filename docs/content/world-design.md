@@ -1,0 +1,106 @@
+# CompSciQuest world design
+
+This document records the game-wide narrative frame only: the premise, pillars,
+key-node spine, standing topology and growth rule. Entity-level content and
+intent live in the owning area cards' `authoring:` blocks; authoring rules live
+in the owning documents and subsystem contracts; `docs/exam-specs/wjec-unit1.md`
+is the authority for course facts. Its content changes only with the user's
+agreement.
+
+## Premise (N1)
+
+When a Computer Science teacher builds an AI to teach his class so he can spend
+more time drinking coffee and browsing Reddit, the misaligned AI decides the
+pupils are not giving it their full attention, compromises a secret research
+facility and teleports them inside the machine — where it will only let them out
+once they have demonstrated mastery of the whole of Unit 1, with "digital death"
+as the price of failure.
+
+The canonical reading is:
+
+- The demand is for **Unit 1: Understanding Computer Science** only. Unit 2 is
+  programming and out of scope.
+- "Digital death" is **in-fiction threat, not a mechanic**. The on-screen result
+  is a cartoon deletion or severed connection, never permanent loss, realistic
+  harm or save damage. The mechanics themselves — three lives, reset on area
+  change, zero lives gives `status: 'lost'` and `game-over`, restart from the
+  title screen — are runtime behaviour owned by
+  [application-and-ui.md §3.2](../developer/application-and-ui.md#32-world-area-room-and-item-definitions)
+  and
+  [storage-schema.md §2](../developer/storage-schema.md#2-envelope-keys-and-file-format);
+  the flavour rules are
+  [narrative-principles.md §§5, 8](narrative-principles.md#5-consequences).
+- The player is **one of the pupils from the class** — specifically one of those
+  the AI judged not to be paying attention.
+- The classroom attention scan shows that judgement being made: it is the moment
+  of absorption. The Network Hub's 1990s label is in-world colour, never a
+  course fact.
+
+The teacher's duck collection is also missing: rubber, resin and wooden ducks,
+some in wellies and some on little wheels. The AI grew a duck-hoarding habit
+that its makers never noticed, because none of them collected ducks. The ducks
+are scattered through the machine; the game-wide duck rules live in the
+developer contracts: [areas.md](../developer/areas.md),
+[application-and-ui.md](../developer/application-and-ui.md) and
+[storage-schema.md](../developer/storage-schema.md).
+
+## Pillars (N3)
+
+Every area, character and hazard must trace to at least one pillar. A card that
+cannot is rejected.
+
+| #   | Pillar                               | What it means in practice                                                                                                                                                                                                                                                                                                                       |
+| --- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P-a | **Attention is the scarce resource** | The AI's misalignment is about attention. The game never accepts "I was there" as mastery; the player must _demonstrate_ understanding. Source of the premise, the arrival key node and the AI's voice.                                                                                                                                         |
+| P-b | **The machine is a place**           | Every GCSE concept is a mechanism of the world, not an interruption to it (N3). A quiz is a challenge issued by an in-world actor; a puzzle is a task that uses the concept.                                                                                                                                                                    |
+| P-c | **Competence opens doors**           | Gates are conceptual mastery, not arbitrary keys. Every gate has an in-fiction reason and two discoverable clues in room, NPC or item text (N6). No guess-the-verb or guess-the-noun traps: verbs come from the agreed parser list and nouns from the aliases declared on items and actors. Difficulty is reasoning (AO2/AO3), never obscurity. |
+| P-d | **Deadpan absurdity**                | Comic timing, cartoon peril, absurd options, bounded comeuppance. The joke never changes a course fact and stays inside the harm floor (narrative-principles.md §§3, 6, 8).                                                                                                                                                                     |
+| P-e | **Oversight matters**                | Legal, social, ethical, environmental and professional dimensions are integrated into topics, not bolted on — the spec requires this and the premise embodies it (1.1.1, 1.2.3, 1.5.2, 1.8.1).                                                                                                                                                  |
+
+## Key-node spine (N2)
+
+A linear spine of four mandatory key nodes. Rooms form non-linear clusters
+between them and reconverge at each gate. No unbounded branching, no maze.
+Zone-level spines, room clusters, gates and routes live in the owning area's
+cards once the zone is built, and in its topic file until then.
+
+| Node                                 | Narrative function                                                                                                                                                                                                                                                                                                                                                                                                       | Gate / reconvergence                                                                                                                    |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Opening — The Arrival**            | The classroom attention scan pulls the pupil into the machine. The AI meets them in a new arrival room and states its rule: mastery of the whole of Unit 1, or deletion. It then delivers them to the Network Hub. The pupil must complete the Assistance Ward orientation before the teaching-zone ports open; the predecessor's first glitchy aside still hints that the machine can be understood rather than feared. | `room-arrival` → `room-network-hub` → south to the Assistance Ward → `tutorial-complete` → the east port to the Relay Tower.            |
+| **Mid-point — The Attention Audit**  | The AI rejects recall alone and demands application (AO2): a synthesis challenge spanning the zones built so far. Passing proves the pupil is "paying attention" in the way the AI recognises.                                                                                                                                                                                                                           | Reconverges all clusters built to date; unlocks later zones.                                                                            |
+| **Climax — The Final Demonstration** | Across every topic marked `covered` with evidence in `spec-topics.yaml`, the pupil demonstrates mastery in one in-world assessment. The AI is cornered by its own criterion.                                                                                                                                                                                                                                             | This is the win check in [application-and-ui.md §11](../developer/application-and-ui.md#11-win-check-owner): all such topics completed. |
+| **Resolution — The Door Back**       | Dry release: the AI opens an exit with grudging, bureaucratic congratulations. The pupil steps back into the classroom; the teacher is still drinking coffee.                                                                                                                                                                                                                                                            | `game-won`; the title screen's restart path is the exit from the end state.                                                             |
+
+Losing exits at any node through the comic-deletion path: a bounded, in-world
+gag, one life lost, return to the area's `startRoomId`, no puzzle or topic
+progress reset.
+
+## Standing topology
+
+The world is **hub-and-spoke**. The Network Hub is the hub; every Unit 1.x zone
+attaches through its own concourse-type area — one room, navigation-only, no
+score, no topics — that links back to the hub and forward to the zone's entry
+room. Inter-zone movement always travels via the hub and the concourses; inside
+a zone, movement stays linear-or-bush with reconverging gates (N2). Every Unit
+1.x zone uses a concourse. Zone 1's Lexicon Dome sits between the hub and the
+Relay Tower in both directions. The 1.2 concourse is a standing re-brief of the
+hub's east exit, the Relay Tower's dock and loft exits and the V4 trace. Each
+new zone's hub exit is a standing re-brief of the hub's rooms card.
+
+**World shape and boot start.** There is **one world for the machine**, declared
+in the start area's card, with the built areas listed in its `areaIds`; boot
+resolves `worlds.all[0]` → its `startAreaId` → that area's `startRoomId`
+(glossary in `content-toolchain.md` §2), so the world boots at `room-arrival`.
+Lives reset on **area change**, and hazard and scored quiz failures return to
+the area's own `startRoomId`. The data shape and runtime behaviour are owned by
+[application-and-ui.md §§2–3.2](../developer/application-and-ui.md#2-boot-title-screen-and-session-start).
+
+## Growth rule (zones and routes)
+
+Area boundaries are settled case by case as each zone is built, because spec
+sections differ greatly in size. The Network Hub is the starting point from
+which zones are chosen. As new spec topics are created in
+`docs/content/spec-topics.yaml`, new zones and the routes between them must be
+created: a zone gets an area ID, a topic file before any brief, cards with the
+connecting exits, and a V4 trace that reaches `game-won`. A new zone is not
+implied by a topic ID alone, and no route may be authored to an unbuilt zone.
