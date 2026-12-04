@@ -14,14 +14,14 @@ import {
   watchConsole,
 } from './helpers';
 
-const PROGRAMMING_LABEL = 'What about programming?';
 const DEFAULT_LABEL = 'What should I do next?';
 const ROUTE_LABEL = 'Which route is open?';
-const OPTION_LABELS = [PROGRAMMING_LABEL, DEFAULT_LABEL, ROUTE_LABEL];
+const OPTION_LABELS = [DEFAULT_LABEL, ROUTE_LABEL];
 
-// Verbatim transcript replies observed in the running app on port 5174.
-const PROGRAMMING_REPLY =
-  'A fresh sheet lists what comes next. Programming was timetabled after attendance, and I never got round to it. Honestly, I meant to.';
+// Verbatim transcript replies observed in the running app on port 5174. The
+// default topic rotates, so its first reply is the one pinned here.
+const DEFAULT_REPLY =
+  "You haven't been paying attention in Computer Science and your teacher has tasked me with getting you back on track. I'll let you leave once you demonstrate mastery of Unit 1. Now chop-chop, there's learning to do!";
 const ROUTE_REPLY =
   "The south route is always open. It leads into the Assistance Ward, a safe checkpoint where the pupil may leave and re-enter without losing a life. The east and north teaching ports wait for the ward's completion mark. Take south. Let the ward write the mark.";
 const UNKNOWN_REPLY =
@@ -53,7 +53,7 @@ async function openHubConversation(page: Page): Promise<void> {
   await waitForLine(page, 'The Network Hub');
   await submit(page, 'talk-to AI');
   await waitForLine(page, '> talk-to AI');
-  await expect(page.locator('.conversation-options > li')).toHaveCount(3);
+  await expect(page.locator('.conversation-options > li')).toHaveCount(2);
 }
 
 // The command textbox keeps focus after a submission; the confirmed order is
@@ -110,7 +110,7 @@ test.describe('numbered conversation menu interaction', () => {
     ).toBe('decimal');
 
     const items = list.locator('li');
-    await expect(items).toHaveCount(3);
+    await expect(items).toHaveCount(2);
     expect(await options(page)).toEqual(OPTION_LABELS);
     const itemElements = await items.all();
     for (const item of itemElements) {
@@ -137,14 +137,14 @@ test.describe('numbered conversation menu interaction', () => {
     await page.getByRole('button', { name: ROUTE_LABEL, exact: true }).click();
 
     expect(await linesSince(page, before)).toEqual([
-      '> 3',
+      '> 2',
       ROUTE_REPLY,
       `(${ROUTE_LABEL})`,
     ]);
     await expect(
       page.getByRole('button', { name: ROUTE_LABEL, exact: true }),
     ).toHaveCount(0);
-    await expect(page.locator('.conversation-options button')).toHaveCount(2);
+    await expect(page.locator('.conversation-options button')).toHaveCount(1);
   });
 
   test('W7F-CLICK-01 — click and bare digit use the same printed index and consume the same option', async ({
@@ -161,11 +161,11 @@ test.describe('numbered conversation menu interaction', () => {
     await submit(page, 'east');
     await submit(page, 'talk-to AI');
     const beforeTyped = await transcriptCount(page);
-    await submit(page, '3');
+    await submit(page, '2');
 
-    expect(clicked[0]).toBe('> 3');
+    expect(clicked[0]).toBe('> 2');
     expect(await linesSince(page, beforeTyped)).toEqual(clicked);
-    expect(await transcript(page)).not.toContain('> select-topic 3');
+    expect(await transcript(page)).not.toContain('> select-topic 2');
   });
 
   test('W7F-CLICK-03 — Tab then Enter activates the focused option', async ({
@@ -173,7 +173,7 @@ test.describe('numbered conversation menu interaction', () => {
   }) => {
     await openHubConversation(page);
     const option = page.getByRole('button', {
-      name: PROGRAMMING_LABEL,
+      name: ROUTE_LABEL,
       exact: true,
     });
     await expect(page.getByRole('textbox', { name: 'Command' })).toBeFocused();
@@ -193,9 +193,9 @@ test.describe('numbered conversation menu interaction', () => {
     await page.keyboard.press('Enter');
 
     expect(await linesSince(page, before)).toEqual([
-      '> 1',
-      PROGRAMMING_REPLY,
-      `(${PROGRAMMING_LABEL})`,
+      '> 2',
+      ROUTE_REPLY,
+      `(${ROUTE_LABEL})`,
     ]);
     await expect(option).toHaveCount(0);
   });
@@ -204,7 +204,10 @@ test.describe('numbered conversation menu interaction', () => {
     page,
   }) => {
     await openHubConversation(page);
-    const option = page.getByRole('button', { name: ROUTE_LABEL, exact: true });
+    const option = page.getByRole('button', {
+      name: DEFAULT_LABEL,
+      exact: true,
+    });
     await expect(page.getByRole('textbox', { name: 'Command' })).toBeFocused();
 
     await focusOptionByTab(page, option);
@@ -222,11 +225,12 @@ test.describe('numbered conversation menu interaction', () => {
     await page.keyboard.press('Space');
 
     expect(await linesSince(page, before)).toEqual([
-      '> 3',
-      ROUTE_REPLY,
-      `(${ROUTE_LABEL})`,
+      '> 1',
+      DEFAULT_REPLY,
+      `(${DEFAULT_LABEL})`,
     ]);
-    await expect(option).toHaveCount(0);
+    // The default topic rotates rather than being consumed, so it is listed again.
+    await expect(option).toHaveCount(1);
   });
 
   test('W7F-CLICK-05 — a bare digit selects the printed topic and an out-of-range digit is refused', async ({
@@ -234,9 +238,9 @@ test.describe('numbered conversation menu interaction', () => {
   }) => {
     await openHubConversation(page);
     const beforeValid = await transcriptCount(page);
-    await submit(page, '3');
+    await submit(page, '2');
     expect(await linesSince(page, beforeValid)).toEqual([
-      '> 3',
+      '> 2',
       ROUTE_REPLY,
       `(${ROUTE_LABEL})`,
     ]);
@@ -245,9 +249,9 @@ test.describe('numbered conversation menu interaction', () => {
     await submit(page, '3');
     expect(await linesSince(page, beforeInvalid)).toEqual([
       '> 3',
-      'Choose a number from 1 to 2.',
+      'Choose a number from 1 to 1.',
     ]);
-    expect(await options(page)).toEqual([PROGRAMMING_LABEL, DEFAULT_LABEL]);
+    expect(await options(page)).toEqual([DEFAULT_LABEL]);
   });
 
   test('W7F-CLICK-05 — typed topic text and ask-style forms stay unknown and leave the menu intact', async ({
@@ -271,7 +275,6 @@ test.describe('numbered conversation menu interaction', () => {
       expect(await options(page)).toEqual(OPTION_LABELS);
     }
     expect(await transcript(page)).not.toContain(ROUTE_REPLY);
-    expect(await transcript(page)).not.toContain(PROGRAMMING_REPLY);
     expect(await transcript(page)).not.toContain(`(${ROUTE_LABEL})`);
   });
 });

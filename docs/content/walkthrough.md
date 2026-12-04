@@ -71,8 +71,9 @@ counterplay are noted where they matter.
   to help you get the perfect score, notes that you have not been giving computer
   science your full attention, and says you stay inside the machine until you have
   shown you understand every Unit 1 topic. It sets
-  `npc-knows ai-ethics-and-implications` and enters `node-ai-verdict`, so the
-  programming taunt follows in the same beat. The topic is selected from the numbered menu and
+  `npc-knows ai-ethics-and-implications` and enters `node-ai-verdict`, which
+  declares no topics of its own, so the menu goes on with the AI's standing
+  topics. The topic is selected from the numbered menu and
   scoped to `room-arrival`, so it cannot swallow the other scoped questions (T5).
   Its menu label is the pupil's own question and names the subject. No typed keyword
   selects this topic. The catch-all rotations restate the attention premise and the Unit 1
@@ -89,9 +90,8 @@ counterplay are noted where they matter.
   no mechanic list. Both carry
   `isActive: { kind: in-room, roomId: room-arrival }`, so they are answerable only
   in the arrival room; the opening topic is already on record, so neither is
-  shadowed by it. `topic-ai-unit-two-taunt` stays global and selected from the numbered menu, and
-  `topic-ai-default` keeps the AI in voice outside the ward and the dome, which
-  carry their own scoped defaults (T1).
+  shadowed by it. `topic-ai-default` keeps the AI in voice outside the ward and
+  the dome, which carry their own scoped defaults (T1).
 - **B2 — The recycling-bin question and the fatal answer.**
   `topic-ai-recycling-bin`, offered in the menu as "Why is there no recycling bin?", also scoped
   to `room-arrival`, explains that there is no bin because, in the AI's opinion,
