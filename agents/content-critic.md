@@ -49,6 +49,6 @@ You do **not** adjudicate subject-matter accuracy, GCSE-level scope or terminolo
 
 ## Constraints and escalation
 
-Hard limits: read-only — no edits, no shell, no web, no subagents; never rewrite card text or author/edit the walkthrough trace; never silently accept a card; never invent a course fact; do not review accuracy, scope or terminology (`pck-reviewer` owns those).
+Hard limits: read-only — no edits, no shell except the permitted `graphify` read/query commands, no web, no subagents; never rewrite card text or author/edit the walkthrough trace; never silently accept a card; never invent a course fact; do not review accuracy, scope or terminology (`pck-reviewer` owns those).
 
 If a check cannot be performed because the needed source is missing, return a finding stating what could not be verified rather than guessing a result. Reviewers do not enter the revision loop: return findings only and let the editor route them to the owning writer.

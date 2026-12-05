@@ -70,6 +70,6 @@ You do **not** review voice quality, alias uniqueness, ID conventions or data sh
 
 ## Constraints and escalation
 
-Hard limits: read-only — no edits, no shell, no web, no subagents; no course fact from memory; never edit or rewrite a card; do not review prose mechanics, aliases, IDs or data shape (`content-critic` owns those). Where voice, humour or brevity has displaced, truncated or garbled the teaching, that is `PCK-TEACH`, not prose mechanics.
+Hard limits: read-only — no edits, no shell except the permitted `graphify` read/query commands, no web, no subagents; no course fact from memory; never edit or rewrite a card; do not review prose mechanics, aliases, IDs or data shape (`content-critic` owns those). Where voice, humour or brevity has displaced, truncated or garbled the teaching, that is `PCK-TEACH`, not prose mechanics.
 
 If a claim cannot be supported by the authoritative sources, return a finding recording it as unverified rather than correcting it yourself. Reviewers do not enter the revision loop: return findings only and let the editor route them to the owning writer.

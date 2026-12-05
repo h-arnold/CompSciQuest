@@ -17,6 +17,30 @@ permissions:
   - action: shell
     resource: "npm run content:validate*"
     effect: allow
+  - action: shell
+    resource: "graphify query *"
+    effect: allow
+  - action: shell
+    resource: "graphify explain *"
+    effect: allow
+  - action: shell
+    resource: "graphify path *"
+    effect: allow
+  - action: shell
+    resource: "graphify section *"
+    effect: allow
+  - action: shell
+    resource: "graphify god-nodes *"
+    effect: allow
+  - action: shell
+    resource: "graphify affected *"
+    effect: allow
+  - action: shell
+    resource: "graphify reflect *"
+    effect: allow
+  - action: shell
+    resource: "graphify save-result *"
+    effect: allow
   - action: skill
     resource: "*"
     effect: deny
@@ -37,6 +61,9 @@ permissions:
     effect: allow
   - action: skill
     resource: "hint-writing"
+    effect: allow
+  - action: skill
+    resource: "graphify"
     effect: allow
   - action: webfetch
     resource: "*"
