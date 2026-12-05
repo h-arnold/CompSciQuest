@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { Command } from '../../src/core/commands/Command';
 import type { Effect } from '../../src/core/effects/Effect';
 import { loadCommandTable } from '../fixtures/commandTable';
+import { CONVERSATION_TOPIC_NOTE_TEXT } from '../fixtures/help';
 import { loadVerbTable, makeTurnContext } from '../fixtures/parser';
 
 const SECTION_HEADINGS = [
@@ -193,5 +194,35 @@ describe('MD-HELP grouped generated help', () => {
         COMMAND_TABLE_PATH,
       ]);
     }
+  });
+
+  it('W7C-26: helpText() ends the People group with the conversation note', async () => {
+    const { helpText } = await loadCommandTable();
+    const text = helpText();
+
+    expect(
+      text.split(CONVERSATION_TOPIC_NOTE_TEXT).length - 1,
+      'the conversation note must appear exactly once',
+    ).toBe(1);
+    expect(text.indexOf(CONVERSATION_TOPIC_NOTE_TEXT)).toBeGreaterThan(
+      text.indexOf('**People**'),
+    );
+    expect(text.indexOf(CONVERSATION_TOPIC_NOTE_TEXT)).toBeLessThan(
+      text.indexOf('**Progress**'),
+    );
+
+    const lines = text.split('\n');
+    const noteIndex = lines.indexOf(CONVERSATION_TOPIC_NOTE_TEXT);
+    expect(
+      noteIndex,
+      'the conversation note must be its own line',
+    ).toBeGreaterThanOrEqual(0);
+    const nextNonEmpty = lines
+      .slice(noteIndex + 1)
+      .find((line) => line.trim() !== '');
+    expect(
+      nextNonEmpty,
+      'the conversation note must be the last line of the People group',
+    ).toBe('**Progress**');
   });
 });

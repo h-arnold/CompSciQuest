@@ -111,17 +111,17 @@ afterEach(() => {
   restoreDocument();
 });
 
-it('ENG11-SIDEBAR-STATE-01: renders exactly one area card — the one matching the current position', () => {
+it('W7C-17 (ENG11-SIDEBAR-STATE-01): renders exactly one area card — the one matching the current position', () => {
   installFakeDocument();
   const game = new RecordingGame({ viewData: makeMultiAreaViewData() });
 
   const panel = new ScorePanel(game);
   panel.refresh();
 
-  const currentHeading = `${CURRENT_WORLD} — ${CURRENT_AREA}`;
+  const currentHeading = `${CURRENT_WORLD}: ${CURRENT_AREA}`;
   const areaNames = new Set([
-    `${OLD_WORLD} — ${OLD_AREA}`,
-    `${EARLIER_WORLD} — ${EARLIER_AREA}`,
+    `${OLD_WORLD}: ${OLD_AREA}`,
+    `${EARLIER_WORLD}: ${EARLIER_AREA}`,
     currentHeading,
   ]);
   const areaHeadings = renderedLines(panel).filter((line) =>
@@ -165,6 +165,8 @@ it('ENG11-SIDEBAR-STATE-01: preserves the topic title and status without the spe
   expect(panelText).toContain(TOPIC_TITLE);
   expect(panelText).toContain(TOPIC_STATUS);
   expect(panelText).not.toContain(TOPIC_REFERENCE);
+  // W7C-16: the status fallback uses a colon, not an em dash.
+  expect(renderedLines(panel)).toContain(`${TOPIC_TITLE}: ${TOPIC_STATUS}`);
 
   // A stale card would also bring its own topic line into the panel.
   expect(panelText).not.toContain(STALE_TOPIC_TITLE);
@@ -175,7 +177,7 @@ it('ENG11-SIDEBAR-STATE-01: preserves the topic title and status without the spe
 // view supplies for a completed non-assessed topic.
 const WARD_LABEL_SENTINEL = 'WARD_LABEL_SENTINEL';
 
-it('W7-F4: renders the supplied ward label in place of the in progress status', () => {
+it('W7C-16 (W7-F4): renders the supplied ward label in place of the in progress status', () => {
   installFakeDocument();
   const baseTopic: SpecTopicView = {
     id: 'tutorial-mechanics',
@@ -206,8 +208,8 @@ it('W7-F4: renders the supplied ward label in place of the in progress status', 
   panel.refresh();
 
   const lines = renderedLines(panel);
-  expect(lines).toContain(`${TOPIC_TITLE} — ${WARD_LABEL_SENTINEL}`);
-  expect(lines).not.toContain(`${TOPIC_TITLE} — ${TOPIC_STATUS}`);
+  expect(lines).toContain(`${TOPIC_TITLE}: ${WARD_LABEL_SENTINEL}`);
+  expect(lines).not.toContain(`${TOPIC_TITLE}: ${TOPIC_STATUS}`);
   expect(topic.status).toBe(TOPIC_STATUS);
   expect(topic.label).toBe(WARD_LABEL_SENTINEL);
 });

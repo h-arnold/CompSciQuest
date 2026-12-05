@@ -47,7 +47,7 @@ export function formatEvent(
       return [`Lives: **${event.lives}**.`];
     }
     case 'game-over': {
-      return [`Game over — ${event.reason}. Final score: ${event.finalScore}.`];
+      return [`Game over: ${event.reason}. Final score: ${event.finalScore}.`];
     }
     case 'game-won': {
       return [`You have won! Final score: ${event.finalScore}.`];

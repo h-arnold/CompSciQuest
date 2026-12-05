@@ -54,8 +54,9 @@ function isGiveShowMatch(match: TopicMatch): match is GiveShowMatch {
 
 // A catch-all is an askTell topic with no object IDs. Its authored response is
 // spoken by the idle turn on the session actor or when the menu pick selects
-// the default topic (npcs.md §5). The typed ask and tell verbs are retired, so
-// the match kind is inert authoring metadata (npcs.md §8).
+// the default topic (npcs.md §5). The typed ask and tell verbs are accepted
+// conversation openers, but they still never select a topic by keyword; the
+// match kind remains inert authoring metadata (npcs.md §8).
 export function isDefaultTopic(topic: ConversationTopic): boolean {
   return topic.match.kind === 'askTell' && topic.match.objectIds.length === 0;
 }
@@ -74,9 +75,9 @@ function hasObjectMatch(
   return isAskTellMatch(match) && match.objectIds.includes(objectId);
 }
 
-// Free text no longer selects a concrete topic through retired ask and tell
-// matching. A give or show still carries a resolved item ID as its phrase, so
-// the declared object path stays available (plan §1 item 3).
+// Free text no longer selects a concrete topic through the inert ask and tell
+// match kinds. A give or show still carries a resolved item ID as its phrase,
+// so the declared object path stays available (plan §1 item 3).
 function hasResolvedMatch(
   topic: ConversationTopic,
   resolved: ResolvedTopic,

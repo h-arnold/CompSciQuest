@@ -199,7 +199,7 @@ function unlockHandler(
     const target = targetDefinition?.name ?? command.targetId;
     return [
       message(
-        `The ${item} stays in place; turn its lock with the ${target} instead.`,
+        `The ${item} stays in place. Turn its lock with the ${target} instead.`,
       ),
     ];
   }
@@ -367,7 +367,7 @@ function takeHandler(
       const name = item?.name ?? command.itemId;
       return [
         message(
-          `You already have ${withArticle(name)} with you; check your inventory or try using it.`,
+          `You already have ${withArticle(name)} with you. Check your inventory or try using it.`,
         ),
       ];
     }

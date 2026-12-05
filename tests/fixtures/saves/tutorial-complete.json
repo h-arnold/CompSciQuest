@@ -75,7 +75,16 @@
         ]
       },
       "room-1-4-concourse": {
-        "inventory": []
+        "inventory": [
+          "item-1-4-treatise",
+          "item-1-4-numeral-board",
+          "item-1-4-tile-panel",
+          "item-1-4-astrolabe",
+          "item-1-4-cipher-wheel",
+          "item-1-4-water-clock",
+          "item-1-4-mihrab",
+          "item-1-4-sealed-archways"
+        ]
       },
       "room-pattern-bureau": {
         "inventory": [

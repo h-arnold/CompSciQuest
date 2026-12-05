@@ -128,6 +128,17 @@ describe('formatEvent', () => {
     ]);
   });
 
+  it('W7C-18: the game-over line uses a colon and a full stop, not an em dash', async () => {
+    const formatEvent = await loadFormatEvent();
+
+    expect(
+      formatEvent(
+        { type: 'game-over', reason: 'lives exhausted', finalScore: 5 },
+        makeBundle(),
+      ),
+    ).toEqual(['Game over: lives exhausted. Final score: 5.']);
+  });
+
   it('P-TURN-11 (ENG5-SCOREGAIN-01): player-facing events yield lines; internal bookkeeping and non-gain scores stay silent', async () => {
     const formatEvent = await loadFormatEvent();
     const bundle = makeBundle();

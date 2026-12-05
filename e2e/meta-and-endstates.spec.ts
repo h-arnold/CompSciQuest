@@ -17,7 +17,7 @@ import {
   selectSavesTab,
 } from './helpers';
 
-const GATED = 'The adventure is over — start a new game.';
+const GATED = 'The adventure is over. Start a new game.';
 const noConsoleErrors: () => readonly string[] = () => [];
 
 async function persistedTurn(page: Page): Promise<number> {
@@ -189,7 +189,7 @@ test.describe('meta actions and end states', () => {
       // A reloaded end state does not replay its ending event.
       const bootLines = await transcript(page);
       expect(bootLines.join('\n')).not.toContain('You have won!');
-      expect(bootLines.join('\n')).not.toContain('Game over —');
+      expect(bootLines.join('\n')).not.toContain('Game over:');
 
       await submit(page, 'north');
       expect(await countLines(page, GATED)).toBe(1);

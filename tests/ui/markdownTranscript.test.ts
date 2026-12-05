@@ -237,10 +237,10 @@ it('MD-UI-03: sidebar score copy stays plain with Markdown-looking view data', a
     [
       'Score: 7',
       'Lives: 3',
-      '**Stub** World — `Area`',
+      '**Stub** World: `Area`',
       'Score: 7 / 10',
       'Rooms visited: 1 / 2',
-      '*Stub* Topic — covered',
+      '*Stub* Topic: covered',
     ].join(''),
   );
 
@@ -250,11 +250,8 @@ it('MD-UI-03: sidebar score copy stays plain with Markdown-looking view data', a
     'appendPlain',
     'OutputLog.appendPlain must exist for the plain sidebar channel',
   );
-  appendPlain(['**Stub** World — `Area`']);
-  assertPlain(
-    at(fake(plainLog.element).children, 0),
-    '**Stub** World — `Area`',
-  );
+  appendPlain(['**Stub** World: `Area`']);
+  assertPlain(at(fake(plainLog.element).children, 0), '**Stub** World: `Area`');
 });
 
 // ---------------------------------------------------------------------------

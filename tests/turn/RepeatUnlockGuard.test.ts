@@ -53,7 +53,7 @@ const PREPOSITION_PHRASE = 'unlock practice key with practice cabinet';
 
 // W7F-03 gate lines, derived from the fixture names exactly as the handler
 // interpolates them.
-const FIXTURE_NUDGE_TEXT = `The ${W7_CABINET_NAME} stays in place; turn its lock with the ${W7_KEY_NAME} instead.`;
+const FIXTURE_NUDGE_TEXT = `The ${W7_CABINET_NAME} stays in place. Turn its lock with the ${W7_KEY_NAME} instead.`;
 const KEY_NOT_IN_HAND_TEXT = `You need the ${W7_KEY_NAME} in hand before it will turn in the ${W7_CABINET_NAME}.`;
 const NOT_VISIBLE_TEXT = 'You cannot see that here.';
 
@@ -213,7 +213,7 @@ describe('repeat-unlock guard — first unlock and gates preserved (application-
     expect(stateSnapshot(state), 'handlers never mutate state').toBe(before);
   });
 
-  it('W7F-03: the fixture-nudge gate keeps its fixed line and changes nothing', async () => {
+  it('W7C-23 (W7F-03): the fixture-nudge gate keeps its fixed line and changes nothing', async () => {
     const table = await loadVerbTable();
     const state = w7UnlockState(true);
     const before = stateSnapshot(state);

@@ -254,7 +254,7 @@ test.describe('numbered conversation menu interaction', () => {
     expect(await options(page)).toEqual([DEFAULT_LABEL]);
   });
 
-  test('W7F-CLICK-05 — typed topic text and ask-style forms stay unknown and leave the menu intact', async ({
+  test('W7F-CLICK-05 — typed topic text stays unknown and leaves the menu intact', async ({
     page,
   }) => {
     await openHubConversation(page);
@@ -262,7 +262,6 @@ test.describe('numbered conversation menu interaction', () => {
       DEFAULT_LABEL,
       `(${DEFAULT_LABEL})`,
       ROUTE_LABEL,
-      'ask AI about which route is open',
       'route',
     ];
     for (const raw of typedForms) {
@@ -276,5 +275,22 @@ test.describe('numbered conversation menu interaction', () => {
     }
     expect(await transcript(page)).not.toContain(ROUTE_REPLY);
     expect(await transcript(page)).not.toContain(`(${ROUTE_LABEL})`);
+  });
+
+  test('W7F-CLICK-05 regression — ask with an about clause continues the conversation and leaves the options visible', async ({
+    page,
+  }) => {
+    // Regression: `ask AI about …` used to fall through to the unknown reply.
+    // It is a talk-to alias now, so the about clause is accepted and ignored.
+    await openHubConversation(page);
+    const before = await transcriptCount(page);
+    await submit(page, 'ask AI about which route is open');
+
+    const lines = await linesSince(page, before);
+    expect(lines[0]).toBe('> ask AI about which route is open');
+    expect(lines).not.toContain(UNKNOWN_REPLY);
+    expect(lines).toContain(`(${DEFAULT_LABEL})`);
+    await expect(page.locator('.conversation-panel')).toBeVisible();
+    expect(await options(page)).toEqual(OPTION_LABELS);
   });
 });
