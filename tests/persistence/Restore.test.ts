@@ -1,9 +1,13 @@
 // Restore-time derivation contracts (S-PERSIST-11, S-PERSIST-12).
 import { describe, expect, it } from 'vitest';
+import type { ContentBundle } from '../../src/content/ContentBundle';
+import type { Quiz } from '../../src/core/combat/Quiz';
+import type { QuizQuestion } from '../../src/core/combat/QuizQuestion';
 import {
   FixedClock,
   MemoryStorage,
   RecordingBus,
+  catalogueOf,
   loadGame,
   loadSaveManager,
   makeBundle,
@@ -12,6 +16,10 @@ import {
   makeStateDto,
   makeTopic,
 } from '../fixtures/persistence';
+
+const OPTIONAL_TOPIC_ID = 'topic-tutorial';
+const OPTIONAL_QUIZ_ID = 'quiz-assistance-orientation';
+const OPTIONAL_QUESTION_ID = 'question-orientation';
 
 function dependencies(bundle = makeBundle()) {
   return {
@@ -53,5 +61,76 @@ describe('restore-time derivation', () => {
         ),
       ).toBe(false);
     }
+  });
+
+  it('W7QW-06: restore derives won when win-set topics are complete and an optional quiz has questions but no recorded attempt', async () => {
+    const bundle: ContentBundle = {
+      ...makeBundle({
+        topics: [
+          makeTopic(),
+          makeTopic({
+            id: OPTIONAL_TOPIC_ID,
+            title: 'Tutorial mechanics',
+            status: 'in progress',
+            evidence: 'The ward is a non-assessed controls tutorial.',
+          }),
+        ],
+      }),
+      quizzes: catalogueOf<Quiz>([
+        {
+          id: OPTIONAL_QUIZ_ID,
+          actorId: 'npc-1',
+          topicId: OPTIONAL_TOPIC_ID,
+          score: 0,
+          questionIds: [OPTIONAL_QUESTION_ID],
+          passMark: 1,
+          onPass: [],
+          onFail: [],
+        },
+      ]),
+      questions: catalogueOf<QuizQuestion>([
+        {
+          id: OPTIONAL_QUESTION_ID,
+          prompt: 'Which control moves you?',
+          options: ['The arrow keys', 'Nothing'],
+          correctOptionIds: [0],
+          explanation: 'The arrow keys move you.',
+        },
+      ]),
+    };
+    const dto = makeStateDto({
+      status: 'playing',
+      quizAttempts: {},
+      progress: [
+        {
+          worldId: 'world-stub',
+          areaId: 'area-stub',
+          visitedRooms: [],
+          completedTopics: ['topic-1'],
+          earnedScore: 4,
+          maxScore: 10,
+        },
+      ],
+    });
+    const manager = await loadSaveManager(dependencies(bundle));
+
+    const restored = manager.restore(makeEnvelope(dto));
+
+    expect(restored.status).toBe('won');
+    expect(restored.flags[`quiz-passed:${OPTIONAL_QUIZ_ID}`]).toBeUndefined();
+    expect(restored.quizAttempts[OPTIONAL_QUIZ_ID]).toBeUndefined();
+
+    const bus = new RecordingBus();
+    const game = await loadGame(
+      makeGameDependencies({ saveManager: manager, bus, bundle }),
+    );
+    game.continueGame(manager.buildDto(restored));
+
+    expect(game.getViewData().status).toBe('won');
+    expect(
+      bus.events.some(
+        (event) => event.type === 'game-won' || event.type === 'game-over',
+      ),
+    ).toBe(false);
   });
 });

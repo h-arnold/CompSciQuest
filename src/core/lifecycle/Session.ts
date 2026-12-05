@@ -9,29 +9,33 @@ import {
   setConversation,
 } from '../npcs/conversation-flow/ConversationState';
 import type { SessionStatus } from '../SessionStatus';
+import type { SpecTopic } from '../scoring/SpecTopic';
 
 export interface Session {
   observe(events: readonly GameEvent[]): readonly GameEvent[];
   newGame(): void;
 }
 
+function winSetTopics(bundle: ContentBundle): readonly SpecTopic[] {
+  return bundle.areas.all
+    .flatMap((area) => bundle.specTopics.getByAreaId(area.worldId, area.id))
+    .filter(
+      (topic) => topic.status === 'covered' && topic.evidence.trim() !== '',
+    );
+}
+
 export function isWon(state: GameState, bundle: ContentBundle): boolean {
   const completed = new Set(
     state.progress.flatMap((entry) => entry.completedTopics),
   );
-  const topics = bundle.areas.all.flatMap((area) =>
-    bundle.specTopics.getByAreaId(area.worldId, area.id),
-  );
-  return topics
-    .filter(
-      (topic) => topic.status === 'covered' && topic.evidence.trim() !== '',
-    )
-    .every((topic) => completed.has(topic.id));
+  return winSetTopics(bundle).every((topic) => completed.has(topic.id));
 }
 
-// A quiz that asks questions is a completion source in its own right: the
-// authored win path passes all eight before the end state (walkthrough §2
-// step 18). Flags record passes across turns; an event covers the same batch.
+// Only a quiz whose topic is in the win set (covered with evidence) can hold
+// back the win: the authored path passes all eight before the end state
+// (walkthrough §2 step 18). The ward quiz maps to the in-progress
+// tutorial-mechanics topic, so it stays optional. Flags record passes across
+// turns; an event covers the same batch.
 function areQuizzesPassed(
   state: GameState,
   bundle: ContentBundle,
@@ -45,8 +49,9 @@ function areQuizzesPassed(
   for (const event of events) {
     if (event.type === 'quiz-ended' && event.passed) passed.add(event.quizId);
   }
+  const winSet = new Set(winSetTopics(bundle).map((topic) => topic.id));
   return bundle.quizzes.all
-    .filter((quiz) => quiz.questionIds.length > 0)
+    .filter((quiz) => quiz.questionIds.length > 0 && winSet.has(quiz.topicId))
     .every((quiz) => passed.has(quiz.id));
 }
 

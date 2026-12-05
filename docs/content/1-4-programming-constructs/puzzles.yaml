@@ -34,7 +34,7 @@ puzzles:
       note: >-
         Puzzle id approved for this area. Requirement flags bell-wire-seated
         and addressing-plate-re-lettered are approved with it (allocated
-        with the accepted cards, D2, with the action seam deferred); the onSolve flag
+        with the accepted cards, D2, with the action seam landed); the onSolve flag
         bell-mended is allocated with the accepted cards and read by the Bobbin Lad's prediction
         topics. hintSequenceId names hint-bobbin-window, whose ladder the wave-2 hint card
         authors for this puzzle.
@@ -59,22 +59,24 @@ puzzles:
         carried to room-bobbin-window for the seat. Owner: the bell wire's use
         action, recorded in its useNotes — "Taking it to the Bobbin Window and
         USING it on the intake bell is the bell puzzle's action; the puzzle's
-        onSolve sets bell-mended." Working the despatch address plate's letter
-        rack to restore each place-name sets addressing-plate-re-lettered
+        onSolve sets bell-mended." USE the addressing plate to work its letter
+        rack and restore each place-name sets addressing-plate-re-lettered
         (item-addressing-plate — the fixture, now in the rooms card). Owner:
         the plate fixture in room-bobbin-window — its useNotes, route settled:
-        "working the despatch plate's letter rack — re-lettering the slopped
+        "USE the addressing plate to work its letter rack — re-lettering the slopped
         addresses back — produces addressing-plate-re-lettered, and the zone
         flag bell-mended lands only via puzzle-mend-the-bell's onSolve (the
         puzzles card)." Neither route reads a conversation: both are the fixtures'
         own actions, and bell-mended lands only in this puzzle's onSolve.
       clues:
         - >-
-          room-bobbin-window description: "The intake bell hangs short: the
+          room-bobbin-window description: "The intake bell hangs short. The
           cousin silenced it, for focus, he said. The despatch printer
-          chatters at nothing and prints Average: — then nothing, an average
-          taken before anything went in." Output before anything is input —
-          the spec's own print example turned in-world (L1251).
+          chatters at nothing and prints Average: followed by nothing, an
+          average taken before anything went in. The bell rings true only when
+          its wire is seated and the addresses read as places again." Output
+          before anything is input — the spec's own print example turned
+          in-world (L1251).
         - >-
           room-bobbin-window, item-addressing-plate description: "DATA POND 4
           where a village stood, CWM DATA 9 where a valley did. Every llan —
@@ -121,7 +123,7 @@ puzzles:
       note: >-
         Puzzle id approved for this area. The requirement flag
         dressing-re-ordered is approved with it (allocated with the accepted
-        cards, D2, with the action seam deferred). card-sequence-given is
+        cards, D2, with the action seam landed). card-sequence-given is
         allocated with the accepted cards and read by the Threading Order
         puzzle guard. threading-ordered is allocated and feeds the Warp Walk's
         first light.
@@ -153,14 +155,15 @@ puzzles:
       clues:
         - >-
           room-threading-order description, the pattern paper and the wrong
-          hang: "Pattern paper pinned above the loom spells the five steps out
-          — ground, first stripe, cross-stripe, border, hem — the order a
-          player who reads the room can act on. Every step of the order is
-          present. The order itself is wrong: her shade cards hang on the step
-          hangers in somebody else's sequence, and she presses her hands to
-          her mouth at the cloth it would weave." The wrong order is in plain
-          sight, every step accounted for, and the right order is on the paper
-          for a player who reads only the room.
+          hang: "Pattern paper pinned above the loom spells out the five
+          steps: ground, first stripe, cross-stripe, border, hem. That is the
+          order you can act on. Every step is present. The order is wrong.
+          Her shade cards hang on the step hangers in somebody else's
+          sequence. The step hangers want the cards put back in the pattern's
+          order. She presses her hands to her mouth at the cloth it would
+          weave." The wrong order is in plain sight, every step accounted for,
+          and the right order is on the paper for a player who reads only the
+          room.
         - >-
           item-pattern-card-sequence description (filed after the give, per
           the NPC card's delivery flow): "Down its margin, in the Warp
@@ -196,8 +199,8 @@ puzzles:
       - kind: message
         text: >-
           The tray rolls under the plate and the shed opens across it. The
-          fifteen lifts. The twelve lifts: twelve or more means twelve as well,
-          the plate notes, in the small blameless way of plates. The nine stays
+          fifteen lifts. The twelve lifts too, because twelve or more includes
+          twelve, the plate notes, in the small blameless way of plates. The nine stays
           down and posts itself routine, first in a queue that has not moved in
           weeks. The Shed Opener straightens her apron, and the pick-pile holds
           still for the first time all season.
@@ -209,7 +212,7 @@ puzzles:
         Puzzle id approved for this area. Requirement flags
         shed-plate-returned, else-plate-restored and tray-routed-by-condition
         are approved with it (allocated with the accepted cards, D2,
-        with the action seam deferred); card-selection-given is allocated with the accepted cards and
+        with the action seam landed); card-selection-given is allocated with the accepted cards and
         read by this puzzle's guard, and colours-lifted is allocated, feeding
         the Warp Walk's second light and disarming hazard-pick-avalanche.
       pillar: >-
@@ -222,9 +225,9 @@ puzzles:
         shelving over at the Bobbin Window, the else plate's slot stands empty,
         and without an else every failed pick runs urgent, so her pick-pile has
         been growing towards the rafters. Return the diamond-cut plate, restore
-        the else branch so a failed pick has somewhere to go, then route one
-        tray by the plate's condition — naming your lifts before each pass,
-        because the condition compares counts (L1282–1291). The rail of cases
+        the else branch so a failed pick has somewhere to go, then use the
+        pick trolley to route one tray by the plate's condition — naming your
+        lifts before each pass, because the condition compares counts (L1282–1291). The rail of cases
         along the wall keeps case select to exact matches: one shade to a case,
         read against its own label.
       producedBy: >-
@@ -235,25 +238,29 @@ puzzles:
         item-shed-plate useNotes: "Carrying it back to the Colour Court and
         seating it in the shed loom's empty diamond slot is the selection
         puzzle's action"; item-else-plate's home is "a plain rectangular slot
-        beside the diamond slot" in that plate's own description). Routing
-        the tray under the restored plate with the lifts named before the
-        pass sets tray-routed-by-condition; owner: item-pick-trolley in
-        room-colour-court, its description: "On its tray three numbered picks
-        — 9, 12, 15 — wait to be routed by the plate's condition" — a
-        misprediction is answered by the pass itself, which lifts what the
-        condition says and prints the difference for the tray to be re-read
-        (N5). card-selection-given is set by the Shed Opener's give topic on
-        item-pattern-card-selection (the NPC card); the
+        beside the diamond slot" in that plate's own description). USE the
+        pick trolley to route the tray under the restored plate with the lifts
+        named before the pass sets tray-routed-by-condition; owner:
+        item-pick-trolley in room-colour-court, its description: "On its tray
+        three numbered picks — 9, 12, 15 — wait to be routed by the plate's
+        condition" — a misprediction is answered by the pass itself, which
+        lifts what the condition says and prints the difference for the tray
+        to be re-read (N5). card-selection-given is set by the Shed Opener's
+        give topic on item-pattern-card-selection (the NPC card); the
         loom takes the plates only once the licence is filed.
       clues:
         - >-
-          room-colour-court description: "the loom's selection, which colour
-          fills the gap, is decided by the plate in its diamond slot. The slot
-          is empty. The Shed Opener works the treadle — the pedal that lifts
-          the threads — while her pick-pile leans against sense behind her:
-          picks for every shed, all filed urgent. Every single one, urgent."
-          The missing plate and the symptom in one look; the plain slot for
-          the else plate waits in item-else-plate's own description.
+          room-colour-court description: "The diamond slot decides which
+          colour fills the gap. The plate that belongs there is missing. Look
+          closely at the empty frame and it will tell you what it holds now.
+          The tray's three picks, 9,
+          12 and 15, wait on the pick trolley to be routed by that condition.
+          Use the pick trolley to route them, one pick at a time. The Shed
+          Opener works the treadle, the pedal that lifts the threads. Behind
+          her, her pick-pile leans against sense. It holds picks for every
+          shed, and every one is filed urgent. Every single one, urgent." The
+          missing plate and the symptom in one look; the plain slot for the
+          else plate waits in item-else-plate's own description.
         - >-
           npc-the-shed-opener dialogue (the
           NPC card, stem topic-shed-opener-*): selection is the plate's condition
@@ -307,7 +314,7 @@ puzzles:
     authoring:
       note: >-
         Puzzle id approved for this area. The requirement flags
-        slip-tooth-pried and counting-ratchet-reseated are approved with it (allocated with the accepted cards, D2, with the action seam deferred);
+        slip-tooth-pried and counting-ratchet-reseated are approved with it (allocated with the accepted cards, D2, with the action seam landed);
         card-count-given is allocated with the accepted cards and read by this puzzle's guard,
         and weft-counted is allocated, feeding the Warp Walk's third light.
         pass-count-predicted is allocated with the accepted cards (ratified 2026-11-25,
@@ -323,22 +330,22 @@ puzzles:
         passes to a pattern, no more, no fewer" (room-weft-counter
         description), and the spec writes that bound as a count-controlled
         loop, for i = 1 to 10 ... next i (L1217), running the passes its bound
-        names. The cousin added a slip tooth to the counting ratchet ("more
+        names. The cousin added an extra tooth to the counting ratchet ("more
         teeth, more value"), and with it the count lands nine, or eleven, or
         never stops at all. Read the bound, predict the pass count to the Weft
-        Tally before the loom may run, then pry the slip tooth and re-seat the
-        ratchet so the count can only grow as the bound tells it to: one tooth
-        per pass — the chalk line on the wood reads count = count + 1
-        (L1259). Her ledger posts whole bundles only — 26 DIV 4 is 6 whole
+        Tally before the loom may run, then use the slip tooth on the counting
+        ratchet and use the counting ratchet to reseat it so the count can
+        only grow as the bound tells it to: one tooth per pass — the chalk
+        line on the wood reads count = count + 1 (L1259). Her ledger posts whole bundles only — 26 DIV 4 is 6 whole
         bundles, and 26 MOD 4 leaves 2 over (L1292–1293) — the bailing beat
         rides here, where it helps.
       producedBy: >-
-        TAKE the slip tooth out of the counting ratchet sets slip-tooth-pried;
-        PUT the counting ratchet back on the ratchet post sets
-        counting-ratchet-reseated; owner for both: item-slip-tooth and
-        item-counting-ratchet in room-weft-counter (the prying and re-seating
-        are the route the rooms card records — item-slip-tooth useNotes:
-        "Prying the slip tooth from the counting ratchet is the count puzzle's
+        USE the slip tooth on the counting ratchet sets slip-tooth-pried; USE
+        the counting ratchet reseats it and sets counting-ratchet-reseated;
+        owner for both: item-slip-tooth and item-counting-ratchet in
+        room-weft-counter (the prying and re-seating are the route the rooms
+        card records — item-slip-tooth useNotes:
+        "USE the slip tooth on the counting ratchet is the count puzzle's
         first act; with the ratchet re-seated, the puzzle's onSolve sets
         weft-counted"). Telling the Weft Tally the predicted count before the
         run sets pass-count-predicted — producer allocated with the accepted
@@ -351,22 +358,28 @@ puzzles:
       clues:
         - >-
           room-weft-counter description: "The counting ratchet clicks under
-          her hand, a slip tooth pried into its row — "more teeth, more
-          value," the cousin said — so the passes come nine, or eleven, or
+          her hand. The cousin's extra tooth is wedged into its row, and a slip
+          tooth waits beside the cradle. "More teeth, more
+          value," the cousin said. Now the passes come nine, or eleven, or
           will not stop. "Exactly ten," she says, in the voice of a promise.
-          Count-controlled is what the mill calls it: ten passes to a pattern,
-          no more, no fewer." The extra tooth and the loop's bound share the
-          one look (L1217).
+          The mill calls this count-controlled. Ten passes to a pattern, no
+          more, no fewer. The pad is past saving and cannot be re-inked. Do
+          not press it. The count is mended at the ratchet, and the chalk reads
+          count = count + 1." The extra
+          tooth and the loop's bound share the one look (L1217).
         - >-
-          item-slip-tooth description (initialRoom room-weft-counter): "A
-          tooth cut to slip into a counting ratchet unasked. Its back is
-          polished by somebody's thumb and stamped, in tiny letters, +1." The
-          cousin's tooth announces its own habits.
+          item-slip-tooth description (initialRoom room-weft-counter): "A thin
+          tooth-shaped pry, cut to slip under a counting ratchet's rim. Its
+          back is polished by somebody's thumb. Use
+          the slip tooth on the counting ratchet to pry out the cousin's extra
+          tooth." The cousin's tooth announces its own habits.
         - >-
           item-counting-ratchet description (initialRoom room-weft-counter):
           "The weft loom's counting gear, lifted half out of its cradle so
           somebody could add to it. Each tooth is numbered up the rim, and the
-          numbers run past ten to a tooth that bears no number at all." The
+          numbers run past ten to a tooth with no number on the rim. Use the
+          counting ratchet to set the ratchet back in its cradle once the extra
+          tooth is out." The
           incremental count's seat is one to a pass (L1259); the room's chalk
           line reads "count = count + 1" (room-weft-counter description).
         - >-
@@ -396,7 +409,7 @@ puzzles:
       - { kind: complete-topic, topicId: programming-constructs }
       - kind: message
         text: >-
-          The until plate goes up on the exit gate and the gate reads the
+          The until plate goes up on the exit frame and the frame reads the
           engraving: until the pick is done AND the edge is signed. Both halves
           must arrive before the loop will stop, and both halves can. The
           Selvedge Warden studies the engraving for a long moment, then turns
@@ -409,7 +422,7 @@ puzzles:
       note: >-
         Puzzle id approved for this area. The requirement flag
         until-clause-restored is approved with it (allocated with the accepted
-        cards, D2, with the action seam deferred); card-condition-given is
+        cards, D2, with the action seam landed); card-condition-given is
         allocated with the accepted cards and read by this puzzle's guard, and
         condition-plate-set is allocated, feeding the Warp Walk's fourth light
         together with rogue-thread-filed.
@@ -418,17 +431,18 @@ puzzles:
         stops when its condition arrives, and a selvedge is a line that ends
         because the work says so.
       task: >-
-        The corridor-loom weaves its edge on and on. On the exit gate hangs a
+        The corridor-loom weaves its edge on and on. On the exit frame hangs a
         plate in the cousin's hand — WHILE THE CLOTH IS NICE — and nobody can
         say what nice means, so nothing ever arrives to stop the edge. The
         proper condition plate, the until plate, wants its place back: its
-        engraving reads until the pick is done AND the edge is signed, both
+        engraving reads: the pick is done AND the edge is signed, both
         halves required before the loop stops (L1299). A repeat ... until loop
         stops when its condition arrives, and not before; a while ... repeat
         goes on only while its condition holds (L1218, L1221). Put the until
-        plate back on the gate and the loop has a stop that can actually fail.
+        plate back on the exit frame and the loop has a stop that can actually
+        fail.
       producedBy: >-
-        PUT the condition plate on the exit gate sets until-clause-restored;
+        PUT the condition plate on the exit frame sets until-clause-restored;
         owner: item-condition-plate in room-endless-selvedge (the fixture is
         recorded in the rooms card, initialRoom included; the cousin's re-cut
         story lives in his own selvedge dialogue, not in the room's
@@ -445,35 +459,39 @@ puzzles:
         stop signal is filed; either selvedge action may be done first (N7).
       clues:
         - >-
-          room-endless-selvedge description: "Down here the corridor-loom
-          weaves its edge on and on — the selvedge, the woven edge that
-          finishes itself as the cloth is made — and no ending has come. The
-          exit plate wants its until back: the plate in its frame reads WHILE
-          THE CLOTH IS NICE, in the cousin's hand." Nobody can say what nice
-          means, so nothing ever arrives to stop the edge; the proper
-          condition plate is dealt into the whist table's last hand in the
-          same description.
+          room-endless-selvedge description: "Every row is checked against a
+          condition that never fires, because the condition plate is not in its
+          seat. It lies on the whist table's felt instead. ... But the edge
+          never arrives, because the exit frame no longer holds the plate that
+          reads UNTIL." The condition plate is on the table, not in the frame,
+          so the loop has no stop that can arrive. The cousin's WHILE plate is
+          staged by this puzzle's task ("On the exit frame hangs a plate in the
+          cousin's hand — WHILE THE CLOTH IS NICE"), not by the room prose.
         - >-
-          room-endless-selvedge description, the Warden at the frame (her
-          teaching also rides npc-the-selvedge-warden dialogue, the NPC card,
-          stem topic-selvedge-warden-*): "Condition-controlled," she
-          adds. "Repeat the work until the pick is done AND the edge is signed
-          — a shape that ends." A repeat ... until loop stops when its
-          condition arrives, and not before; a while ... repeat goes on only
-          while its condition holds (L1218, L1221). Her verdict on the plate
-          stands: anything that cannot fail is not a condition, and nice
-          cannot fail — it can never arrive.
+          npc-the-selvedge-warden, topic-selvedge-warden-until (the NPC card,
+          stem topic-selvedge-warden-*): "Repeat the pick until the plate's
+          condition holds: the test comes after the body, so the body runs at
+          least once. While the condition holds, repeat: the test comes first,
+          so the body may not run at all." A repeat ... until loop stops when
+          its condition arrives, and not before; a while ... repeat goes on
+          only while its condition holds (L1218, L1221). The same topic names
+          the compound: "The engraving asks for both halves: the pick is done
+          AND the edge is signed." Her verdict stands in
+          topic-selvedge-warden-until-known: anything that cannot fail is not a
+          condition, and nice cannot fail, so it can never arrive.
         - >-
           item-condition-plate description (initialRoom room-endless-selvedge):
-          "A brass plate stamped UNTIL in letters cut to seat the selvedge's
-          exit frame. It was taken off the frame and never put back; the felt
-          of the whist table is worn where it has rested." The until plate,
-          cut clean and waiting to go back up.
+          "A brass plate stamped UNTIL in letters cut to fit the selvedge's
+          exit frame. Its engraving reads: the pick is done AND the edge is
+          signed. It was taken off the frame and never put back. The felt of
+          the whist table is worn where it has rested." The until plate, cut
+          clean and waiting to go back up.
         - >-
-          The compound's own lesson (the Warden's line in the room description
-          carries it in prose): AND means both halves before the stop — "the
-          pick is done AND the edge is signed" (L1299). One half alone keeps
-          the loom going.
+          The compound's own lesson (item-condition-plate and
+          topic-selvedge-warden-until carry it): AND means both halves before
+          the stop. The plate's engraving reads: "the pick is done AND the edge
+          is signed" (item text; L1299), and the Warden names the same two
+          halves in her until topic. One half alone keeps the loom going.
 
   - id: puzzle-file-the-rogue-thread
     requirements:
@@ -485,9 +503,9 @@ puzzles:
       - kind: message
         text: >-
           The counterfoil drawer slides shut on the rogue thread and the
-          Selvedge Warden initials the counterfoil: minus one, received. It is
-          a colour this pattern never asks for. "Filed," she says, and nothing
-          further, the record being exact. By the shelf, one skein has gone
+          Selvedge Warden initials the counterfoil: minus one, received. The
+          rogue thread is a colour this pattern never asks for. "Filed," she says, and nothing
+          further, the record being exact. By the door, one skein has gone
           where signals go, and the loom's reading of minus one has a drawer of
           its own.
     topicId: programming-constructs
@@ -497,7 +515,7 @@ puzzles:
       note: >-
         Puzzle id approved for this area. The requirement flag
         rogue-thread-in-drawer is approved with it (allocated with the accepted
-        cards, D2, with the action seam deferred); card-condition-given is
+        cards, D2, with the action seam landed); card-condition-given is
         allocated with the accepted cards and read by this puzzle's guard, and
         rogue-thread-filed is allocated, feeding the Warp Walk's fourth light
         together with condition-plate-set.
@@ -506,9 +524,9 @@ puzzles:
         would not normally arise, put into a loop to stop it. It is a signal,
         and signals are filed, not spent.
       task: >-
-        On the skein shelf by the door sits a thread dyed a colour that never
-        arises in this pattern; its bobbin reads -1. This is the rogue thread —
-        the rogue value, the mill's name for it — and a rogue value is a value
+        By the door hangs a thread dyed a colour that never
+        arises in this pattern; its bobbin reads -1. This is the rogue thread,
+        the mill's name for the rogue value, and a rogue value is a value
         which would not normally arise, entered into a loop to stop it (L1261;
         the spec's own example reads grade = -1). It is a signal, not a datum:
         it goes to the counterfoil drawer beside the warden's signing board,
@@ -518,11 +536,11 @@ puzzles:
       producedBy: >-
         PUT the rogue thread in the counterfoil drawer sets
         rogue-thread-in-drawer; owner: item-counterfoil-drawer in
-        room-endless-selvedge ("The rogue thread belongs here, filed — never
-        woven", its description; its useNotes: "Filing the rogue thread here
-        (PUT) is the selvedge's second action"). PUT the rogue thread in the
-        dye vat is the side route: item-dye-vat reads "a loose thread would be
-        spent as a colour and leave the loop waiting", and its useNotes: "it
+        room-endless-selvedge ("Put the rogue thread here and it is filed,
+        never woven", its description; its useNotes: "Filing the rogue thread
+        here (PUT) is the selvedge's second action"). PUT the rogue thread in
+        the dye vat is the side route: item-dye-vat reads "a loose thread would
+        be spent as a colour and leave the loop waiting", and its useNotes: "it
         sets no flag" (N5) — the loom reads on, waiting for a stop spent as a
         shade. card-condition-given is set by the Selvedge Warden's give topic
         on item-pattern-card-condition-iteration (the NPC card).
@@ -546,8 +564,8 @@ puzzles:
           approved teaching beat for it): a rogue value is one
           which would not normally arise, put into a loop to stop it; the
           spec's own example reads grade = -1 (L1261). A signal goes in
-          item-counterfoil-drawer, where it can be initialled — "The rogue
-          thread belongs here, filed — never woven" — beside item-signing-board
+          item-counterfoil-drawer, where it can be initialled — "Put the rogue
+          thread here and it is filed, never woven" — beside item-signing-board
           ("one initial per ended signal — and no line yet for a cloth that
           never ends"); colours go in the dye vat, item-dye-vat.
         - >-
@@ -560,8 +578,8 @@ puzzles:
           shade. The failure names the difference between a signal and a
           datum; no flag is set (useNotes: "it sets no flag").
         - >-
-          item-rogue-thread description (initialRoom room-endless-selvedge, the
-          skein shelf): "A skein dyed a colour that never arises in this
-          pattern, its end tagged -1. The rogue thread — the rogue value, the
-          mill's name for it — is a signal, and a signal is filed, never
-          woven."
+          item-rogue-thread description (initialRoom room-endless-selvedge, by
+          the door): "A skein dyed a colour that never arises in this
+          pattern, its end tagged -1. The rogue thread is the mill's name for
+          the rogue value. It is a signal. Put it in the counterfoil drawer
+          and it is filed, never woven."

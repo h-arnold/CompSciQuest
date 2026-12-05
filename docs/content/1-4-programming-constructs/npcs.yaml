@@ -103,6 +103,10 @@ authoring:
       and `topic-ai-licence` is the AI's reserved Bureau cameo; teaching nouns (warp,
       weft, shed, selvedge, ratchet, rota, pigeonholes) resolve through the
       ratified aliases in the cards (T4).
+    - >-
+      The dye pad is a hazard, not a puzzle. The pad cannot be re-inked. The
+      count puzzle is the slip tooth and the counting ratchet, and the
+      Tally's pad topic names that route.
 
 actors:
   - id: npc-the-loomwright
@@ -577,7 +581,7 @@ conversationTopics:
         miscellaneous, where it will stay.
       - >-
         The cousin believes enthusiasm is a licence. It is not. No
-        demonstration he never read is on record in this mill, and the book
+        demonstration goes on record unless I have read it, and the book
         has caught him four times improving past the truth.
     strategy: { kind: rotating }
     effects: []
@@ -631,18 +635,16 @@ conversationTopics:
       - >-
         The ledger is squared. Your question is not registered yet. The book
         holds two copies of a pattern, the pseudo-code and the five working
-        shapes stencilled in the wood. Neither copy leaves this desk as a
-        record until the demonstration is entered. The shapes come first,
-        then the pseudo-code, then the demonstration.
+        shapes stencilled in the wood. Neither copy leaves this desk. The
+        shapes come first, then the pseudo-code, then the demonstration.
       - >-
-        The book accepts what the book accepts. Ask about the patterns, or
-        the cousin's file. The carthen over there, a checked woollen blanket
-        folded at the rail for the long winter nights, is not on the record
-        and never will be.
+        The book accepts what the book accepts. Refusals go in the ledger with
+        the entries, in the same squared hand. A refused line is still a line,
+        and I rule it off cleanly.
       - >-
         Mill matters are recorded matters. The pattern, the shapes and the
-        licence paperwork are all on the record. Name one and you will have
-        one clean answer.
+        licence paperwork are all on the record. The rest is margin, and I do
+        not write in the margin.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -665,10 +667,11 @@ conversationTopics:
       - >-
         Sorry. Sorry. The loom first. The dressing order is what the spec
         calls sequence: a set of instructions processed one after another,
-        each in the order the pattern says, never a step before the step
-        before it. The warp is the cloth's long threads, dressed first and in
+        each in the order the pattern says, never a step before the one it
+        follows. The warp is the cloth's long threads, dressed first and in
         order, and the dressing order is the whole of the kindness I can show
-        the loom. Have the order by heart, then ask me for the demonstration.
+        the loom. The hangers have held their order all morning, and I am the
+        one who keeps apologising to them.
     strategy: { kind: once }
     effects:
       - {
@@ -695,9 +698,10 @@ conversationTopics:
       - >-
         Sequence, again, and I am glad of it, because this room is still
         lying. Every step of the cousin's shuffle is present. The order is
-        wrong. The step hangers want re-hanging in the order the pattern
-        says, one instruction after another. Give the loom its true order and
-        the cloth will believe you again.
+        wrong. Put the shade cards back on the step hangers in the order the
+        pattern says, ground first, then first stripe, cross-stripe, border,
+        hem. Give the loom its true order and the cloth will believe you
+        again.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -831,11 +835,12 @@ conversationTopics:
         The loom and I will both be glad of either.
       - >-
         The Shed Opener says I bow to the loom too much. The loom says
-        nothing, which is its own kind of guidance. Ask about the step
-        hangers, or the demonstration.
+        nothing, which is its own kind of guidance. I have apologised to the
+        hangers already, and they took it better than the loom did.
       - >-
-        Order is kindness here. Ask about the dressing, and I will answer
-        before the loom can apologise on my behalf.
+        Order is kindness here. The loom has been dressed out of turn for a
+        week, and I have not once raised my voice at it. That is the whole of
+        my method.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -860,8 +865,8 @@ conversationTopics:
         stay down, and which lift, which stay, is the spec's selection. The
         plate reads a condition: if the shade is critical, lift. Else keep it
         down. End if. One arm runs. Never both. For a many-way choice the
-        case rail takes over: case select, one lane per case. Have the plate's
-        logic straight, then ask me for the demonstration.
+        case rail takes over: case select, one lane per case. The plate knows
+        its mind. The pile is the only thing in this court that dithers.
     strategy: { kind: once }
     effects:
       - {
@@ -888,8 +893,11 @@ conversationTopics:
       - >-
         Selection is settled. The court is not. Every pick routes urgent on
         the cousin's plate, because the routine arm of the if is missing.
-        Bring me the shed plate and the else plate, and the trays will route
-        by condition again. I'll be here, dithering. Say nothing. I know.
+        Bring me the shed plate and the else plate. Put the shed plate in the
+        diamond slot and the else plate in the plain rectangular one. Then
+        use the pick trolley to route the tray by the condition. The trays
+        will route by condition again. I'll be here, dithering. Say nothing.
+        I know.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -1030,15 +1038,15 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-colour-court }
     responses:
       - >-
-        Ask about the shed, the gap, the lifting, the if and the else, or ask
-        for the demonstration. I don't dither, and you needn't either.
+        The shed is the gap, and the gap is the whole argument. I don't
+        dither, and you needn't either. The pile behind me has dithered enough
+        for both of us.
       - >-
-        The dresser says looms first. I say trays first. Ask about the
-        plates, the pile, or the conditions that route them.
+        The dresser says looms first. I say trays first. The pile has reached
+        the window ledge. It can wait there while the trays move.
       - >-
-        Fast, fair, no dithering: the whole of this court. Ask what lifts and
-        what stays down, or take the demonstration while the pile still lets
-        you.
+        Fast, fair, no dithering: the whole of this court. The tray is loaded
+        and the plate is waiting, and neither of them improves with a speech.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -1096,10 +1104,11 @@ conversationTopics:
         Count-controlled, again. Good, because the cousin pressed an extra
         tooth into the ratchet and stamped +1 on its back, so the count comes
         out nine, or eleven, or never stops at all. A count with a tooth too
-        many cannot promise anything. Pry that extra tooth out of the ratchet,
-        then seat the ratchet back in its cradle. It takes one tooth for every
-        pass, so the count grows by one each pass. Book your figure with me
-        before the shuttle runs, and I will hold you to it.
+        many cannot promise anything. Use the slip tooth on the counting
+        ratchet to pry that extra tooth out. Then use the counting ratchet to
+        set the ratchet back in its cradle. It takes one tooth for every pass, so the
+        count grows by one each pass. Book your figure with me before the
+        shuttle runs, and I will hold you to it.
     strategy: { kind: rotating }
     effects:
       - { kind: set-flag, flag: weft-ratchet-heard, value: true }
@@ -1182,19 +1191,19 @@ conversationTopics:
         - { kind: not, of: { kind: flag-set, flag: pad-checked } }
     responses:
       - >-
-        That pad has dried to the colour of weak tea, and its label has
-        flaked clean off. Watch me: one careful press, and listen. If the
-        impression crackles, stop pressing. A cracked impression miscounts,
-        and a miscount is a threat to everyone who queued.
+        Watch me: one careful press, and listen. If the impression
+        crackles, stop pressing. The pad is finished. The count is not. Use
+        the slip tooth on the counting ratchet to pry out the cousin's extra
+        tooth, then use the counting ratchet to reseat it. Book your ten
+        passes with me before the loom runs.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: pad-checked, value: true }
       - kind: message
         text: >-
           The Weft Tally presses the dried dye pad once. The impression
-          crackles like old paper. She sets the pad down. If the impression
-          crackles, stop pressing, and you will know the test before you ink
-          another count.
+          crackles like old paper. She sets the pad down. The pad is
+          finished. The count still needs the ratchet.
     prompt: >-
       (You could ask her about the dried dye pad.)
   - id: topic-weft-tally-tuesdays
@@ -1232,7 +1241,7 @@ conversationTopics:
         plainly, and I shall enter the figure in my ledger and hold you to
         it, pass for pass, when the shuttle starts. A figure booked before
         the run is the only forecast these books trust. Say it plain, and
-        mind the plate.
+        mind the ratchet.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: pass-count-predicted, value: true }
@@ -1318,8 +1327,8 @@ conversationTopics:
         and the wool ends where the cloth ends. "Cast off." The last stitch \
         takes its neighbour's loop, the work holds, and there in her hands, \
         counted stitch by stitch, is Dierdre: a duck made of wool, warm from \
-        the counting, with a woven memorandum sewn in under one wing in her \
-        short, final hand. She hands Dierdre over.
+        the counting, with a woven memorandum sewn under one wing in the \
+        Selvedge Warden's short, final hand. She hands Dierdre over.
 
         MADE OF WOOL. NOT FOR USE IN THE BATH. HAND WASH ONLY. DO NOT \
         TUMBLE DRY. DO NOT IRON. DO NOT DRY CLEAN.
@@ -1327,7 +1336,7 @@ conversationTopics:
     effects:
       - { kind: grant-item, itemId: item-dierdre }
     prompt: >-
-      (You could ask the Weft Tally about Dierdre.)
+      (You could ask the Weft Tally about the wool duck.)
   - id: topic-weft-tally-dierdre-waiting
     actorId: npc-the-weft-tally
     match: { kind: ask, objectIds: [item-dierdre] }
@@ -1360,23 +1369,22 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: >-
-      (You could ask the Weft Tally about Dierdre.)
+      (You could ask the Weft Tally about the wool duck.)
   - id: topic-weft-tally-default
     actorId: npc-the-weft-tally
     match: { kind: askTell, objectIds: [] }
     isActive: { kind: in-room, roomId: room-weft-counter }
     responses:
       - >-
-        The passes, the count, or the ratchet. Precise, prompt, exact. That
-        is how I keep the books, and how I answer.
+        Precise, prompt, exact. That is how I keep the books, and how I
+        answer. The books have not been out by one since the cousin last
+        touched them.
       - >-
-        You are question six since the bell. Ask about the counting ratchet
-        or the demonstration, and I shall count the answer out for you
-        properly.
+        You are question six since the bell. I have entered the first five in
+        the margin, in order, and none of them was a figure.
       - >-
         The warden waits and I count. Between us the cloth is held to its
-        word. Ask about the shuttle's passes, or the pad, and do not fear the
-        figure.
+        word. The figure is not a threat. It is a promise with a number on it.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -1402,10 +1410,11 @@ conversationTopics:
         condition-controlled iteration. Repeat the pick until the plate's
         condition holds: the test comes after the body, so the body runs at
         least once. While the condition holds, repeat: the test comes first,
-        so the body may not run at all. A count ends a for. A condition ends
-        this. My plate should read the ending. It reads the cousin's joke
-        instead. I have something to show you, if you will come to the back
-        of the weft.
+        so the body may not run at all. A count ends a for loop. A condition
+        ends this loop. The engraving asks for both halves: the pick is done
+        AND the edge is signed. My plate should read the ending. It reads the
+        cousin's joke instead. I have something to show you, if you will come
+        to the back of the weft.
     strategy: { kind: once }
     effects:
       - {
@@ -1552,7 +1561,7 @@ conversationTopics:
     responses:
       - >-
         The condition card. Stamped at the Bureau. Delivered to the edge that
-        ends because the work says so. It is filed under until, with the
+        ends when the pattern's condition is met. It is filed under until, with the
         plate, where the edge can read its own ending at last. The whist
         table approves of you. It approved the moment you came in.
     strategy: { kind: once }
@@ -1605,15 +1614,15 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-endless-selvedge }
     responses:
       - >-
-        Ask about the plate. Ask about the edge. Ask for the demonstration,
-        and we shall both learn whether the loom can outlast you. Short
-        answers. Complete ones.
+        The plate is off the frame. The edge keeps going. Short answers.
+        Complete ones. The loom has outlasted every argument I have brought to
+        it.
       - >-
-        The cloth makes another pass. Ask anyway. My patience is a mineral,
-        and minerals do not mind.
+        The cloth makes another pass. My patience is a mineral, and minerals
+        do not mind. The edge has not moved, and neither have I.
       - >-
         At the whist table, four chairs. At the loom, one job: end the cloth
-        properly. Ask about either.
+        properly. The fourth chair is yours if the hand runs long.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -1640,8 +1649,9 @@ conversationTopics:
         Trade, plain and quick: bobbins in, cloth out. The spec's input and
         output. The intake signs values in at the gate. The despatch posts
         the finished reading out at the end. And the order is the law of the
-        window: what goes out must have come in first. Ask me what the
-        printer has been printing while the order was being ignored.
+        window: what goes out must have come in first. While the order was
+        ignored, the printer printed Average: and then nothing, because
+        nothing had come in to average.
     strategy: { kind: once }
     effects:
       - {
@@ -1691,7 +1701,9 @@ conversationTopics:
         unrecorded. And his find-and-replace had a go at the addressing
         plate: turned every llan into data, so a perfectly good Welsh village
         down the valley is printed as Data Pond. The village had a name.
-        Mend the wire and the window can count what comes in again.
+        Use the bell wire on the intake bell, and use the addressing plate to
+        work its letter rack. The bell rings true only when its wire is
+        seated and the addresses read as places again.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -1706,12 +1718,10 @@ conversationTopics:
         - { kind: flag-set, flag: bell-mended }
     responses:
       - >-
-        The bell rings again, so the intake counts what comes in. Right.
-        This cloth goes out next. Read the plate with me: the loom takes the
-        weft of ten, doubles it for the twin pattern, and prints the figure
-        in the Addressing Plate's margin. Say the output before the printer
-        says it: a prediction, then the weave, in that order, like the plate
-        says.
+        The bell rings again, so the intake counts what comes in. Right. This
+        cloth goes out next. The pattern takes a weft of ten and doubles it.
+        Work out the figure the despatch printer will show, and say it before
+        the printer does. A prediction, then the weave, in that order.
       - >-
         Then say it plain: which figure does the despatch print for this
         cloth? Read the plate, weigh the intake, give the output. The window
@@ -1739,15 +1749,14 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-bobbin-window }
     responses:
       - >-
-        Ask about the trade, bobbins in, cloth out, or the bell, or the
-        despatch plate. Quick as you like. Nothing waits twice at this
-        window.
+        Bobbins in, cloth out, and the bell over both. Quick as you like.
+        Nothing waits twice at this window.
       - >-
-        The cousin never slopped this board, and I mind it daily. Ask about
-        the intake or the output, and the window keeps moving.
+        The cousin never slopped this board, and I mind it daily. The intake
+        is signed, the output is posted, and the window keeps moving.
       - >-
-        A fast wrong answer or a slow right one. Pick one and ask. The
-        mill's gates keep everything else.
+        A fast wrong answer or a slow right one. I have posted both kinds this
+        week. The mill's gates keep everything else.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
@@ -1836,7 +1845,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-weft-counter }
     responses:
       - >-
-        Great question! More teeth, more value. I added a slip-tooth to the
+        Great question! More teeth, more value. I added an extra tooth to the
         counting ratchet, one little tooth, and now the shuttle passes nine,
         or eleven, or never stops. Abundance! A ratchet that can surprise
         you is a ratchet that respects you. The Tally calls it a miscount.
@@ -1872,8 +1881,8 @@ conversationTopics:
         are the finest mind this mill has ever slopped at, and I mean that.
       - >-
         Great question! The answer involves more of my work, which is
-        everywhere, mostly wet ink and wonder. The tide of it! Ask about any
-        room. I worked on most rooms. The residents keep files on me, which
+        everywhere, mostly wet ink and wonder. The tide of it! I worked on
+        most rooms. The residents keep files on me, which
         is practically fame.
       - >-
         Great question, and adoring the question is my entire method. The
@@ -1988,11 +1997,11 @@ conversationTopics:
         - { kind: flag-set, flag: card-sequence-given }
     responses:
       - >-
-        She files the card and pats the box. "Sorry. Sorry. Your sequence
+        She pats the Order's box. "Sorry. Sorry. Your sequence
         card is in the Order's box. The loom can consult it now."
     strategy: { kind: once }
     effects: []
-    prompt: (Did I file your sequence card?)
+    prompt: (Did you file my sequence card?)
   - id: topic-shed-opener-card-given-complete
     actorId: npc-the-shed-opener
     match: { kind: askTell, objectIds: [] }
@@ -2007,7 +2016,7 @@ conversationTopics:
         if. One arm runs. Never both. The case rail can see it now."
     strategy: { kind: once }
     effects: []
-    prompt: (Did I file your selection card?)
+    prompt: (Did you file my selection card?)
   - id: topic-weft-tally-card-given-complete
     actorId: npc-the-weft-tally
     match: { kind: askTell, objectIds: [] }
@@ -2018,11 +2027,11 @@ conversationTopics:
         - { kind: flag-set, flag: card-count-given }
     responses:
       - >-
-        She files the card and counts one line. "Your count card is filed
+        She counts one line and taps the ledger. "Your count card is filed
         under the passes, beside the ratchet. Exactly ten."
     strategy: { kind: once }
     effects: []
-    prompt: (Did I file your count card?)
+    prompt: (Did you file my count card?)
   - id: topic-selvedge-warden-card-given-complete
     actorId: npc-the-selvedge-warden
     match: { kind: askTell, objectIds: [] }
@@ -2037,7 +2046,7 @@ conversationTopics:
         under until. One end at a time. The edge can read its ending."
     strategy: { kind: once }
     effects: []
-    prompt: (Did I file your condition card?)
+    prompt: (Did you file my condition card?)
   - id: topic-warp-dresser-dress-complete
     actorId: npc-the-warp-dresser
     match: { kind: askTell, objectIds: [] }
@@ -2141,7 +2150,7 @@ conversationTopics:
     responses:
       - >-
         She sets the pad down after one press. "It crackled, and I stopped.
-        The pad is tested, and the books can trust the count again."
+        The pad is tested. The count still needs the ratchet."
     strategy: { kind: once }
     effects: []
     prompt: (Did I test the dried dye pad?)

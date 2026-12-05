@@ -9664,7 +9664,7 @@
           },
           {
             "kind": "message",
-            "text": "You set the checked tile into the frame. It settles into the first slot and holds."
+            "text": "You set the glyph tile into the frame. It settles into the first slot and holds."
           }
         ]
       }
@@ -14875,6 +14875,123 @@
       }
     },
     {
+      "source": "content_topic_ai_1_4_concourse_khwarizmi",
+      "target": "content_room_1_4_concourse",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L69",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_numerals",
+      "target": "content_room_1_4_concourse",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L70",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_tiles",
+      "target": "content_room_1_4_concourse",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L71",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_astrolabe",
+      "target": "content_room_1_4_concourse",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L72",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_cipher",
+      "target": "content_room_1_4_concourse",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L73",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_water_clock",
+      "target": "content_room_1_4_concourse",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L74",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_mihrab",
+      "target": "content_room_1_4_concourse",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L75",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_archways",
+      "target": "content_room_1_4_concourse",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L76",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_doors",
+      "target": "content_room_1_4_concourse",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L77",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-1-4-concourse"
+      }
+    },
+    {
       "source": "content_topic_ai_1_4_concourse_default",
       "target": "content_room_1_4_concourse",
       "relation": "requires-room",
@@ -19925,6 +20042,32 @@
     },
     {
       "source": "content_hazard_pick_avalanche",
+      "target": "content_item_shed_plate",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hazards.ts",
+      "source_location": "L10",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-shed-plate"
+      }
+    },
+    {
+      "source": "content_hazard_pick_avalanche",
+      "target": "content_item_else_plate",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hazards.ts",
+      "source_location": "L10",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-else-plate"
+      }
+    },
+    {
+      "source": "content_hazard_pick_avalanche",
       "target": "content_hazard_pick_avalanche",
       "relation": "life-loss",
       "confidence": "EXTRACTED",
@@ -19953,15 +20096,15 @@
     },
     {
       "source": "content_hazard_dye_pad",
-      "target": "content_room_weft_counter",
-      "relation": "requires-room",
+      "target": "content_item_dye_pad",
+      "relation": "requires-item",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/hazards.ts",
       "source_location": "L11",
       "_origin": "derived",
       "metadata": {
-        "triggerKind": "on-room-enter",
-        "roomId": "room-weft-counter"
+        "triggerKind": "on-item-used",
+        "itemId": "item-dye-pad"
       }
     },
     {
@@ -21885,7 +22028,7 @@
       "metadata": {
         "effectKind": "move-player",
         "roomId": "room-pattern-bureau",
-        "reason": "The Warp Dresser walks you back to the Bureau to study the sequence beat again."
+        "reason": "The Warp Dresser walks you back to the Bureau to study the sequence again."
       }
     },
     {

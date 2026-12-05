@@ -254,9 +254,9 @@ puzzles:
         You need both mark storey results on record so the south arch opens. One
         result alone leaves the arch shut. The character result and the image
         result both count, and the form shows them once both exist. You have
-        already checked the tiles and set them in the frame, so you know what
-        each result records. You demonstrate that the storey is complete only
-        when both results are on record.
+        already checked the tile with the stamp pad and used the glyph tile on
+        the frame, so you know what each result records. You demonstrate that the
+        storey is complete only when both results are on record.
       producedBy: >-
         This card writes `marks-done` in its own onSolve. The two consumed flags
         are written by the rooms.yaml `targetedUses` rows on `item-glyph-tile` and
@@ -271,9 +271,9 @@ puzzles:
         puzzle cards. No answer string is required.
       clues:
         - >-
-          `item-mark-file` text: "Two empty slots wait for two results."
+          `item-mark-file` text: "Two empty slots wait for two results. The form records both results. Nothing is put into it."
         - >-
-          `npc-mosaic-framer` line: "Put both results in the two slots. The south arch opens on its own. There is no signing to do."
+          `npc-mosaic-framer` line: "Use the stamp pad on the tile first. Then use the glyph tile on the frame. The form records both. The south arch opens on its own. There is no signing to do."
 
   - id: puzzle-sample-the-wave
     requirements:
@@ -323,7 +323,7 @@ puzzles:
         - >-
           `item-sound-bench` text: "The wedges are loose. A sample taken without one drifts."
         - >-
-          `npc-wave-sampler` line: "Seat the wedge before you take a sample. The rate is the point."
+          `npc-wave-sampler` line: "Use the sampling wedge on the sound bench before you take a sample. Then name the rate you measured."
 
   - id: puzzle-climb-the-ladder
     requirements:
@@ -373,7 +373,7 @@ puzzles:
         is required.
       clues:
         - >-
-          `item-capacity-ladder` text: "Labels flake on the upper shelves. Bits and bytes climb in steps of 1024."
+          `item-capacity-ladder` text: "Labels flake on the upper shelves. Bytes climb in steps of 1024."
         - >-
           `npc-capacity-auditor` line: "Seal the shelves with the rule. Bit rot only gets in where a label is missing."
 

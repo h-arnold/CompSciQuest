@@ -1560,12 +1560,18 @@ injected `ContentBundle` and follows
 Two conditions must both hold:
 
 1. **Topics.** Every covered topic with evidence is complete, as above.
-2. **Quizzes.** Every quiz with at least one question has been passed. A pass is
-   recorded by the `quiz-passed:<quizId>` flag, or by a `quiz-ended` event with
-   `passed: true` in the same batch (the direct-achievement path for content that
-   supplies the event without the flag). The batch clause matters because the
-   flag is applied before phase 5 in the same turn; the flag alone cannot
-   distinguish the first pass from a replay.
+2. **Quizzes.** Only a quiz whose topic is in the win set gates the win. The win
+   set is the `SpecTopic` set with `covered` status and non-empty evidence, the
+   same set condition 1 uses. Every quiz in that set with at least one question
+   must have been passed. A quiz mapped to any other topic is optional, even
+   when it has questions: the Assistance Ward orientation quiz is non-assessed
+   and its `tutorial-mechanics` topic sits outside the win set, so it cannot
+   block `game-won`. A pass is recorded by the `quiz-passed:<quizId>` flag, or
+   by a `quiz-ended` event with `passed: true` in the same batch (the
+   direct-achievement path for content that supplies the event without the
+   flag). The batch clause matters because the flag is applied before phase 5 in
+   the same turn; the flag alone cannot distinguish the first pass from a
+   replay.
 
 `Quiz.score` itself is still awarded once per quiz by `ScoreTracker` (§10).
 

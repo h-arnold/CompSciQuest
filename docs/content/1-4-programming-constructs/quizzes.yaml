@@ -61,7 +61,7 @@ quizzes:
         roomId: room-pattern-bureau
         reason: >-
           The Warp Dresser walks you back to the Bureau to study the
-          sequence beat again.
+          sequence again.
 
   - id: quiz-colour-court
     actorId: npc-the-shed-opener
@@ -77,7 +77,7 @@ quizzes:
       - kind: message
         text: >-
           The demonstration is on record and the pattern card is in your
-          hands. File it back with me. And, said once and never again,
+          hands. Give it back to me. And, said once and never again,
           thank you.
     onFail:
       - kind: change-lives
@@ -133,8 +133,8 @@ quizzes:
       - { kind: grant-item, itemId: item-pattern-card-condition-iteration }
       - kind: message
         text: >-
-          The edge passed my inspection. File the pattern card back with
-          me, and the line ends where it should.
+          The edge passed my inspection. Give the pattern card back to me,
+          and the line ends where it should.
     onFail:
       - kind: change-lives
         delta: -1
@@ -568,7 +568,7 @@ questions:
 
   - id: q-pc-15
     prompt: >-
-      The bailing beat loads 26 sacks into bundles of 4. What does
+      The bailing bench loads 26 sacks into bundles of 4. What does
       26 MOD 4 tell the Weft Tally?
     options:
       - >-
@@ -980,7 +980,7 @@ questions:
 
   - id: q-pc-29
     prompt: >-
-      The bailing beat packs 23 cones into crates of 5. What does 23 MOD 5
+      The bailing bench packs 23 cones into crates of 5. What does 23 MOD 5
       tell the Weft Tally?
     options:
       - >-

@@ -78,14 +78,18 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-1-2-concourse }
     responses:
       - >-
-        I'll file that under later, if it's all the same to you. The way on is
-        east, to the Relay Tower, where the work is done one bit at a time.
+        The knot of synonyms above your head is worth a look. Three words reach
+        the same meaning there, and the threads thicken wherever the meanings
+        sit closest. Follow the strand from near to far and watch it double back on
+        itself.
       - >-
-        The threads are worth a look while you're here. Everything in this room
-        means something, and most of it means me.
+        Then read my desk. Four notes in my own flat hand explain how I take a
+        word apart and where its neighbours sit. Every note is accurate,
+        because I wrote them to be.
       - >-
-        The notes on my desk are four small portraits of me, and I can confirm
-        every one is accurate. The east arch hasn't moved, whenever you're done.
+        The slate by the east arch names the section ahead, and the two sockets
+        beneath it stay dark. I keep the unopened sections unopened. It is the
+        only tidy thing about this dome.
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask me what is worth a look.)

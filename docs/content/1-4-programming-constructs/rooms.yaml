@@ -33,6 +33,13 @@ definition:
       Machynlleth: a market town in mid Wales, read on the postmark pad's old
       frank from the days the mill posted its own cloth. Whist: the card game
       at the back of the weft, its rules argued with warmth.
+    notes: >-
+      N10: each room description marks present actors and declared items on
+      first mention, bolds the declared scenery entries of that room and
+      italicises every direction word. Offstage mentions stay plain: the Slop
+      Cousin is never a room marker, the Mill Board's figure is called into the
+      Finished Rail while the board itself hangs in the Warp Walk, and the Weft
+      Counter's mug is scene because the declared paned mug is in the Bureau.
     scoring: >-
       Scores are recorded, not budgeted (P6): each quiz declares score 2, each
       puzzle 1, rooms 0. The accepted per-topic totals are maxScore 5 for
@@ -56,13 +63,13 @@ rooms:
     title: The Pattern Bureau
     aliases: [pattern bureau, bureau]
     description: |-
-      The Loomwright rules a line in the Demonstration Book and stamps it,
+      ${npc:npc-the-loomwright} rules a line in the ${item:item-demonstration-book} and stamps it,
       one thump of brass on oak that you feel through the floor. Five
       flowchart shapes are stencilled into the counter wood: a rounded
       doorway where a pattern starts and stops, slanted hoppers for what
       goes in and what comes out, a diamond hatch for the decisions, plain
       boxes for the work, and painted arrows joining them all in the one
-      order that works. The east door is bolted, its legend reading UNTIL A
+      order that works. The *east* door is bolted, its legend reading UNTIL A
       DEMONSTRATION IS ON RECORD, and the bolt has the clean look of
       something oiled every morning. At the counter's far end the trade
       window stands open onto the mill floor, where intake bobbins wait
@@ -95,19 +102,21 @@ rooms:
     description: |-
       A corridor-loom runs the length of the junction, the mill's warp
       stretched overhead like a road for moths. Every door of the mill shows
-      from here: north to the Threading Order, south to the Weft Counter, the
-      in door to the Colour Court, the out door to the Bobbin Window, and down
-      the undercroft stair to the Endless Selvedge. West leads back to the
-      Bureau. East, the big door to the Finished Rail sits under four glass
-      section lights. Their caption reads RUNS WHEN PROVEN. Woven tags name
-      the lights ORDER, COLOURS, COUNTS and END. The last light carries a
-      second wick, lit only when both of that room's actions are done. Look
-      closely at the lights and each will tell you how it stands. The Mill
-      Board hangs where every loom can read it, with
-      the whole mill's shared figure chalked in one place. A mill clock stands
+      from here: *north* to the Threading Order, *south* to the Weft Counter, the
+      *in* door to the Colour Court, the *out* door to the Bobbin Window, and
+      *down* the undercroft stair to the Endless Selvedge. *West* leads back to
+      the Bureau. *East* leads to the Finished Rail under four
+      **glass section lights**. Their caption reads RUNS WHEN PROVEN. Woven tags name
+      the lights ORDER, COLOURS, COUNTS and END. Each light answers to a room.
+      ORDER is the Threading Order, COLOURS the Colour Court, COUNTS the Weft
+      Counter, END the Endless Selvedge. The last light carries a second wick,
+      lit only when both of that room's actions are done. Look closely at the
+      lights and each will tell you how it stands. The ${item:item-mill-board} hangs where
+      every loom can read it, with the whole mill's shared figure chalked in
+      one place. A ${item:item-mill-clock} stands
       at the junction, stopped at eleven minutes to something. The cousin has
       painted floor arrows that point both ways at once. They read THIS WAY
-      TO EVERYTHING. A woven label hangs from the big door's handle. It says
+      TO EVERYTHING. A ${item:item-woven-door-label} hangs beside the east way. It says
       FINISHED RAIL.
     topicIds: []
     exits:
@@ -154,18 +163,19 @@ rooms:
     aliases: [threading order]
     description: |-
       The warp runs this room's length, thread over thread, waiting to be
-      dressed. The Warp Dresser works along it, dressing the heddles one
+      dressed. ${npc:npc-the-warp-dresser} works along it, dressing the heddles one
       after another in the order the pattern says. The heddles are the cords
       that hold the threads that lift. Pattern paper pinned above the loom
       spells out the five steps: ground, first stripe, cross-stripe, border,
       hem. That is the order you can act on. Every step is present. The order
-      is wrong. Her shade cards hang on the step hangers in somebody else's
-      sequence, and she presses her hands to her mouth at the cloth it would
-      weave. "He read the order better," she says. "He said it louder." The
-      cousin's worksheet waits open on the lectern. Its cover reads PATTERN
+      is wrong. Her **shade cards** hang on the **step hangers** in somebody else's
+      sequence. The step hangers want the cards put back in the pattern's
+      order. She presses her hands to her mouth at the cloth it would weave.
+      "He read the order better," she says. "He said it louder." The
+      cousin's ${item:item-slop-worksheet} waits open on the lectern. Its cover reads PATTERN
       WORKBOOK, mandatory! fun!, with the word fun circled twice in green
-      ink. Among the shade cards an else plate hangs exactly where a colour
-      should be. South returns to the Warp Walk.
+      ink. Among the shade cards an ${item:item-else-plate} hangs exactly where a colour
+      should be. *South* returns to the Warp Walk.
     topicIds: [programming-constructs]
     exits:
       - { direction: south, to: room-warp-walk }
@@ -188,17 +198,21 @@ rooms:
     aliases: [colour court, court]
     description: |-
       A loom here opens its shed. That is the gap made when some threads lift
-      and others stay down. The plate in the diamond slot decides which
-      colour fills the gap. Look closely at the plate frame and it will tell you what it holds now. The Shed Opener works the
-      treadle, the pedal that lifts the threads. Behind her, her pick-pile
+      and others stay down. The **diamond slot** decides which colour fills the
+      gap. The plate that belongs there is missing. Look closely at the empty
+      frame and it will tell you what it holds now. The tray's three picks, 9,
+      12 and 15, wait on the ${item:item-pick-trolley} to be routed by that
+      condition. Use the pick trolley to
+      route them, one pick at a time. ${npc:npc-the-shed-opener} works the treadle, the
+      pedal that lifts the threads. Behind her, her pick-pile
       leans against sense. It holds picks for every shed, and every one is
       filed urgent. Every single one, urgent. A yellowed tally card is pinned
-      to the pick trolley. It reads ONE SHEET FROM GOING OVER. The quality
-      book lies open on her desk. Field 9 reads STACK: OVERFLOWED. Field 10
-      reads CAUSE: URGENT (ALL). Her case rail runs the loom's length with one
+      to the pick trolley. It reads ONE SHEET FROM GOING OVER. The ${item:item-quality-book}
+      lies open on her desk. Field 9 reads STACK: OVERFLOWED. Field 10
+      reads CAUSE: URGENT (ALL). Her **case rail** runs the loom's length with one
       labelled case after another. This is case select, for the patterns that
       say pick one from many. "Half the pattern went somewhere," she says.
-      "The half that says otherwise. Find it." Out returns to the Warp Walk.
+      "The half that says otherwise. Find it." *Out* returns to the Warp Walk.
     topicIds: [programming-constructs]
     exits:
       - { direction: out, to: room-warp-walk }
@@ -223,20 +237,23 @@ rooms:
     aliases: [weft counter, counter]
     description: |-
       The shuttle taps its way across the loom. Each pass lays one row of
-      weft, the thread that crosses the warp. The Weft Tally counts everything
-      aloud, her own passes included. The counting ratchet clicks under her
-      hand with a slip tooth pried into its row. "More teeth, more value,"
+      weft, the thread that crosses the warp. ${npc:npc-the-weft-tally} counts everything
+      aloud, her own passes included. The ${item:item-counting-ratchet} clicks under her
+      hand. The cousin's extra tooth is wedged into its row, and a
+      ${item:item-slip-tooth} waits beside the cradle. "More teeth, more value,"
       the cousin said. Now the passes come nine, or eleven, or will not stop.
       "Exactly ten," she says, in the voice of a promise. The mill calls this
       count-controlled. Ten passes to a pattern, no more, no fewer. A bank of
       numbered pigeonholes holds the weft yarns. The mill's array sits in one
       line of slots, the first one numbered zero. A chalk line on the wood
       reads count = count + 1. A paned mug sits on her desk, its tea gone
-      cold. Behind the pigeonholes a bell wire has fallen where wall meets
+      cold. Behind the pigeonholes a ${item:item-bell-wire} has fallen where wall meets
       shelf. On the bailing bench the chalk reads 26 DIV 4: 6 whole bundles,
-      2 over. Whole bundles only get posted. The dye pad beside the ratchet
-      has dried to weak tea, its label flaked to half a word. North returns
-      to the Warp Walk.
+      2 over. Whole bundles only get posted. The ${item:item-dye-pad} beside the ratchet
+      has dried to weak tea, its label flaked to half a word. The pad is past
+      saving and cannot be re-inked. Do not press it. The count is mended at
+      the ratchet, and the chalk reads count = count + 1. *North* returns to
+      the Warp Walk.
     topicIds: [programming-constructs]
     exits:
       - { direction: north, to: room-warp-walk }
@@ -260,22 +277,28 @@ rooms:
     aliases: [endless selvedge, selvedge, undercroft]
     description: |-
       The undercroft keeps its own weather. Mineral damp creeps up your
-      sleeves on the stair down. The first thing you hear is the whist
-      table's argument. The Selvedge Warden plays both hands against the
-      house, and the house is winning. Her loom is the oldest machine in the
+      sleeves on the stair down. The first thing you hear is the **whist table**'s
+      argument. ${npc:npc-the-selvedge-warden} plays both hands against the house,
+      and the house is winning. Her loom is the oldest machine in the
       mill. It has a blackened iron frame and a shuttle worn smooth by a
       century of thumbs. It weaves a cloth whose edge never arrives. Every
       pass of the shuttle lays another row of weft. Every row is checked
-      against a condition that never fires, because the plate that carries
-      the condition is not in its seat. It lies on the whist table's felt
-      instead. Thumbs have rubbed its brass bright, and the screw holes show
-      bare behind it. The Warden's counterfoil drawer stands open beside her,
-      its papers initialled W in a short, final hand. Nothing in this room is
+      against a condition that never fires, because the ${item:item-condition-plate} is
+      not in its seat. It lies on the whist table's felt
+      instead. Thumbs have rubbed the plate's brass bright. On the **exit frame**,
+      the empty seat is worn bright-rimmed where the plate should sit, and the
+      rest of the iron has tarnished. The Warden's ${item:item-counterfoil-drawer} stands open beside her,
+      its papers initialled W in a short, final hand. Her ${item:item-signing-board}
+      stands beside it, ruled for one initial per ended signal. A ${item:item-dye-vat}
+      waits in the corner with its colours kept ready. The ${item:item-whist-cards}
+      lie dealt and abandoned at the table's edge, and a ${item:item-weft-kettle}
+      hangs warm by the table. By the door, the
+      ${item:item-rogue-thread} hangs ready, its end tagged -1. Nothing in this room is
       broken, exactly. The loom runs. The cloth grows. But the edge never
-      arrives, because the exit plate has lost its until. A loop that never
-      tests its condition is a loop that never leaves. Seat the plate and the
-      loom will tie off its own edge, sign the cloth, and let the worker go
-      home.
+      arrives, because the exit frame no longer holds the plate that reads
+      UNTIL. A loop that never tests its condition is a loop that never leaves.
+      Put the plate in the exit frame and the loom will tie off its own edge,
+      sign the cloth, and let the worker go home. *Up* returns to the Warp Walk.
     topicIds: [programming-constructs]
     exits:
       - { direction: up, to: room-warp-walk }
@@ -293,12 +316,19 @@ rooms:
         gate can demand an action: the empty brass seat on the exit frame where
         the condition plate should rest, worn bright-rimmed while everything
         else tarnishes (room prose), and the rogue thread's route carried by
-        the Warden's own topics — her standing signal prompt (You could ask
-        about the rogue thread.) and her reply naming the rogue value -1 and
+        the room's own prose, which names the tagged rogue thread and its -1
+        end, and by the Warden's topics — her standing signal prompt (You could
+        ask about the rogue thread.) and her reply naming the rogue value -1 and
         the filing at the back of the weft (npcs card, stem
         topic-selvedge-warden-*; the counterfoil drawer stands open beside her
-        in the room's own prose, and item-rogue-thread's own description
-        carries the tagged skein once found).
+        in the room's own prose). The room also names its four fixtures in
+        physical clauses: the signing board, the dye vat, the whist cards and
+        the weft kettle.
+      notes: >-
+        The room prose names the tagged rogue thread, so neither gate relies on
+        a guess-the-noun step. The rogue thread remains the discoverable object,
+        with no extra scenery noun. It does not carry the cousin's WHILE plate;
+        that plate is staged by the puzzle task, not by the room description.
       telegraph: >-
         H1 — the mineral damp and the whist table's argument are the room's
         signature sounds, readable on first entry, before either gate can
@@ -309,20 +339,22 @@ rooms:
     aliases: [bobbin window, window]
     description: |-
       The mill's trade happens at this window, and the first thing you hear is
-      a bell that refuses to ring. Intake bobbins are signed in on one side and
+      the **intake bell**, which refuses to ring. Intake bobbins are signed in on one side and
       finished cloth is posted out on the other. A bobbin carries the weft.
       Input at the intake, output at despatch. That is the whole shape of it.
       The intake bell hangs short. The cousin silenced it, for focus, he said.
       The despatch printer chatters at nothing and prints Average: followed by
-      nothing, an average taken before anything went in. The Bobbin Lad signs
+      nothing, an average taken before anything went in. The ${npc:npc-the-bobbin-lad} signs
       cloth at speed and posts it the moment it is named. On the intake
-      shelving, filed among the bobbins of the wrong shape, a diamond plate
-      waits to be found. The addressing plate reads DATA POND 4 and CWM DATA 9,
-      where a village and a valley stood. Every llan, the word that begins so
-      many Welsh village names, has been replaced with data. The postmark album
-      and its pad sit on the despatch desk, the pad's rubber reading
-      MACHYNLLETH, worn shallow from the days the mill posted its own cloth. The
-      in door returns to the Warp Walk.
+      shelving, filed among the bobbins of the wrong shape, a ${item:item-shed-plate},
+      cut to a diamond, waits to be found. The ${item:item-addressing-plate} reads
+      DATA POND 4 and CWM DATA 9, where a village and a valley stood. Every
+      llan, the word that begins so many Welsh village names, has been replaced
+      with data. The bell rings true only when its wire is seated and the
+      addresses read as places again. The ${item:item-postmark-album} and its
+      ${item:item-postmark-pad} sit on the despatch desk, the pad's rubber
+      reading MACHYNLLETH, worn shallow from the days the mill posted its own
+      cloth. The *in* door returns to the Warp Walk.
     topicIds: [programming-constructs]
     exits:
       - { direction: in, to: room-warp-walk }
@@ -357,12 +389,12 @@ rooms:
       a different matter. It lives in the Weft Tally's drawer, visible from
       one desk only. That is a local variable, declared inside a subroutine
       and reachable only from within that subroutine. Its reach is called
-      local scope. The rota board hangs by the door with six weavers' names
+      local scope. The ${item:item-rota-board} hangs by the door with six weavers' names
       across five days' columns. In the spec's own terms it is a
       two-dimensional array of six rows and five columns, written rota[6, 5].
       Its first element sits at rota[0, 0], because both counts start at zero.
-      The Loomwright has come up from the Bureau, ledger squared, to audit
-      the despatch. West, back under the warp, every door of the junction
+      ${npc:npc-the-loomwright} has come up from the Bureau, ledger squared, to audit
+      the despatch. *West*, back under the warp, every door of the junction
       shows. The four mended rooms read as lit windows along the wall. The
       plate chatters through its steam, waiting on a word worth despatching.
     topicIds: [algorithms-and-pseudocode, programming-constructs]
@@ -416,23 +448,28 @@ items:
     aliases: [slip tooth]
     portable: true
     description: >-
-      A tooth cut to slip into a counting ratchet unasked. Its back is polished
-      by somebody's thumb and stamped, in tiny letters, +1.
+      A thin tooth-shaped pry, cut to slip under a counting ratchet's rim. Its
+      back is polished by somebody's thumb. Use the slip tooth
+      on the counting ratchet to pry out the cousin's extra tooth.
     initialRoom: room-weft-counter
     authoring:
       useNotes: >-
-        Prying the slip tooth from the counting ratchet is the count puzzle's
-        first act; with the ratchet re-seated, the puzzle's onSolve sets
-        weft-counted. Carrying the pried tooth sets no flag.
+        USE the slip tooth on the counting ratchet pries out the cousin's
+        extra tooth and sets slip-tooth-pried, the count puzzle's first act;
+        with the ratchet re-seated, the puzzle's onSolve sets weft-counted.
+        Carrying the pried tooth sets no flag. The slip tooth is the pry. The
+        cousin's extra tooth is the one stamped +1 on its back, with no number
+        on the rim.
 
   - id: item-condition-plate
     name: condition plate
     aliases: [condition plate, until plate]
     portable: true
     description: >-
-      A brass plate stamped UNTIL in letters cut to seat the selvedge's exit
-      frame. It was taken off the frame and never put back. The felt of the
-      whist table is worn where it has rested.
+      A brass plate stamped UNTIL in letters cut to fit the selvedge's exit
+      frame. Its engraving reads: the pick is done AND the edge is signed. It
+      was taken off the frame and never put back. The felt of the whist table
+      is worn where it has rested.
     initialRoom: room-endless-selvedge
     authoring:
       useNotes: >-
@@ -447,8 +484,8 @@ items:
     portable: true
     description: >-
       A skein dyed a colour that never arises in this pattern, its end tagged
-      -1. The rogue thread is the rogue value, the mill's name for it. It is
-      a signal, and a signal is filed, never woven.
+      -1. The rogue thread is the mill's name for the rogue value. It is
+      a signal. Put it in the counterfoil drawer and it is filed, never woven.
     initialRoom: room-endless-selvedge
     authoring:
       useNotes: >-
@@ -464,8 +501,8 @@ items:
     portable: false
     description: >-
       The Selvedge Warden's filing drawer for signals, shallow and square,
-      its counterfoils initialled W in her short, final hand. The rogue
-      thread belongs here, filed and never woven.
+      its counterfoils initialled W in her short, final hand. Put the rogue
+      thread here and it is filed, never woven.
     initialRoom: room-endless-selvedge
     authoring:
       note: >-
@@ -591,7 +628,7 @@ items:
     description: >-
       A pattern card whose foil shows a counting disc with ten notches, a
       shuttle between each pair, and the last notch stamped TEN. Nine passes
-      a promise unkept.
+      would be a promise unkept.
     initialRoom: room-pattern-bureau
     authoring:
       useNotes: >-
@@ -663,13 +700,15 @@ items:
     description: >-
       The weft loom's counting gear, lifted half out of its cradle so somebody
       could add to it. Each tooth is numbered up the rim, and the numbers run
-      past ten to a tooth that bears no number at all.
+      past ten to a tooth with no number on the rim. Use the counting ratchet
+      to set the ratchet back in its cradle once the extra tooth is out.
     initialRoom: room-weft-counter
     authoring:
       useNotes: >-
-        Prying the slip tooth out and re-seating the ratchet is the Weft
-        Counter's count puzzle; the puzzle's onSolve sets weft-counted.
-        Examining it sets no flag.
+        USE the slip tooth on the counting ratchet pries out the extra tooth,
+        then USE the counting ratchet reseats it in its cradle and sets
+        counting-ratchet-reseated, the Weft Counter's count puzzle; the
+        puzzle's onSolve sets weft-counted. Examining it sets no flag.
 
   - id: item-dye-pad
     name: dye pad
@@ -678,8 +717,13 @@ items:
     description: >-
       A dye pad seated in a wooden collar at the ratchet's side, its surface
       dried to the colour of weak tea. Its label has flaked to half a word:
-      PRESS FIRM... and then the label gives up.
+      PRESS FIRM... and then the label gives up. The pad is past saving. There
+      is no re-inking it. The count is mended at the ratchet.
     initialRoom: room-weft-counter
+    useText:
+      success: >-
+        You press the dried pad. The impression crackles under your thumb like
+        old paper. The Weft Tally looks up from her ledger.
     authoring:
       note: >-
         ratified 2026-11-25 (§9): added so the examine-first
@@ -687,10 +731,13 @@ items:
         guess-the-noun). The hazard card (hazard-dye-pad) owns the disarm
         flag's exact key and its wiring; this item sets no flag itself.
       useNotes: >-
-        The ratified route (the NPC card's crackle-test topic): asking the Weft Tally about the
-        dried pad runs her crackle-test and sets pad-checked; examining the
-        pad in-room is the in-fiction route to that ask. Examining or
-        pressing it sets no content flag beyond that hazard's own check.
+        Pressing the pad is the act the dye-pad hazard answers: hazard-dye-pad
+        triggers on USE of this item and costs a life unless pad-checked is
+        set. The pad sets no content flag itself. The ratified disarm is the
+        NPC card's crackle-test topic, topic-weft-tally-pad: asking the Weft
+        Tally about the dried pad runs her crackle-test and sets pad-checked,
+        which disarms the hazard. The player can also leave the pad unpressed
+        entirely, because the room and item text say the pad is past saving.
 
   - id: item-carthen
     name: carthen
@@ -774,7 +821,7 @@ items:
       The mug stays at the counter's end. "Hands are for stamps," the
       Loomwright says, and pours again.
     description: >-
-      A paned mug, paned being a cup of tea, obligingly poured, half full and
+      A paned mug, which is a cup of tea, obligingly poured, half full and
       still steaming at the counter's end, warm to the last sip.
     initialRoom: room-pattern-bureau
     authoring:
@@ -788,7 +835,7 @@ items:
     portable: false
     description: >-
       A label woven rather than printed: FINISHED RAIL in faced threads, hung
-      from its door's handle. Its edges are finished with a whip stitch, which
+      beside the east way. Its edges are finished with a whip stitch, which
       is how the Warden signs her cloth.
     initialRoom: room-warp-walk
     authoring:
@@ -914,8 +961,8 @@ items:
       The rota board hangs by the Finished Rail's door: six weavers' names
       across five days' columns, in ink. It is the mill's two-dimensional
       array, six rows by five columns, with the first cell at row zero,
-      column zero. Both counts begin at zero where the frame is ruled like a
-      slate. WEAVERS 0 to 5, DAYS 0 to 4.
+      column zero. Both counts begin at zero. The frame is ruled like a slate
+      to show it. WEAVERS 0 to 5, DAYS 0 to 4.
     initialRoom: room-finished-rail
     authoring:
       note: >-
