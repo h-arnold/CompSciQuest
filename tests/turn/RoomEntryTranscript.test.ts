@@ -28,6 +28,54 @@ function transcript(events: readonly GameEvent[]): string[] {
   return events.flatMap((event) => formatEvent(event, authoredBundle));
 }
 
+interface ResolvedRoomProse {
+  readonly prose: readonly string[];
+  readonly names: readonly string[];
+  readonly authoredIds: readonly string[];
+}
+
+// formatEvent() resolves room-description markers from the injected bundle
+// before the formatter runs (approved entity-markers plan). These fixtures pin
+// the resolved names, absent authored IDs and unchanged surrounding prose.
+const RESOLVED_ROOM_PROSE: Readonly<Record<string, ResolvedRoomProse>> = {
+  'room-network-hub': {
+    prose: [
+      'Around you, brass sockets crowd the hub',
+      "calls it 'on the record'",
+      'A fresh paper label on the north socket reads THE RULE MACHINE',
+    ],
+    names: ['The AI', 'port label', 'patch bay legend'],
+    authoredIds: ['npc-the-ai', 'item-port-label', 'item-patch-bay-legend'],
+  },
+  'room-1-2-concourse': {
+    prose: [
+      'Words crowd the inside of the dome',
+      'The mind map has no centre and no bottom',
+      'The AI waits at the thickest part of the web',
+    ],
+    names: ['The AI', 'token note', 'section slate', 'dark sockets'],
+    authoredIds: [
+      'npc-the-ai',
+      'item-token-note',
+      'item-section-slate',
+      'item-dark-sockets',
+    ],
+  },
+  'room-relay-dock': {
+    prose: [
+      'A goods lift stands open in a bay of warm dust',
+      'The clicks come from somewhere above',
+      'A taped tag on the key reads SET EVERY SWITCH',
+    ],
+    names: ['Paper tape', 'winding key', 'interface plaque'],
+    authoredIds: [
+      'item-paper-tape',
+      'item-clock-key',
+      'item-assistance-interface-plaque',
+    ],
+  },
+};
+
 describe('authored room-entry transcript', () => {
   it('ROOM-TEXT-04: east and west render catalogue titles, descriptions and exits rather than raw room IDs', () => {
     // The hub's east socket opens on the Lexicon Dome once the ward mark is
@@ -66,7 +114,32 @@ describe('authored room-entry transcript', () => {
         );
       }
       expect(lines).toContain(`## ${room.title}`);
-      expect(lines).toContain(room.description);
+      const expected = RESOLVED_ROOM_PROSE[roomId];
+      if (expected === undefined) {
+        throw new Error(`No resolved-description fixture for '${roomId}'.`);
+      }
+      const firstSnippet = expected.prose[0] ?? '';
+      const descriptionLine = lines.find((line) => line.includes(firstSnippet));
+      expect(
+        descriptionLine,
+        'the formatted description line must be present',
+      ).toBeDefined();
+      for (const snippet of expected.prose) {
+        expect(descriptionLine, `surrounding prose "${snippet}"`).toContain(
+          snippet,
+        );
+      }
+      for (const name of expected.names) {
+        expect(descriptionLine, `resolved visible name "${name}"`).toContain(
+          name,
+        );
+      }
+      for (const id of expected.authoredIds) {
+        expect(
+          descriptionLine,
+          `authored ID "${id}" must not survive`,
+        ).not.toContain(id);
+      }
       expect(lines).toContain(
         `Exits: ${room.exits.map((exit) => exit.direction).join(', ')}`,
       );
@@ -105,11 +178,18 @@ describe('authored room-entry transcript', () => {
     }
 
     const lines = formatEvent(entered, authoredBundle);
+    const resolvedDescription = entered.room.description
+      .replaceAll('${npc:npc-the-ai}', '${entity-npc:The AI}')
+      .replaceAll('${item:item-port-label}', '${entity-item:port label}')
+      .replaceAll(
+        '${item:item-patch-bay-legend}',
+        '${entity-item:patch bay legend}',
+      );
 
     expect(lines).toEqual([
       `## ${entered.room.title}`,
       '',
-      entered.room.description,
+      resolvedDescription,
       `Exits: ${entered.room.exits.join(', ')}`,
     ]);
     expect(lines).toHaveLength(4);

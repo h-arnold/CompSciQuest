@@ -521,12 +521,18 @@ test.describe('terminal theme shell', () => {
   }) => {
     await startNewGame(page);
     await submit(page, 'look');
+    // Scenery keeps Markdown bold after the entity-marker migration. It is the
+    // real remaining bold affordance in the arrival room, so the strong probes
+    // below still exercise authored bold content rather than an entity span.
     const bold = page
       .locator('.output-log strong')
-      .filter({ hasText: 'The AI' })
+      .filter({ hasText: 'register' })
       .first();
-    await expect(bold, 'authored bold content').toContainText('The AI');
-    await expect(bold.locator('em')).toHaveCount(1);
+    await expect(bold, 'authored bold scenery').toContainText('register');
+    await expect(
+      bold,
+      'scenery stays bold without an entity class',
+    ).not.toHaveClass(/entity-/u);
 
     // -03: light mode keeps normal and strong black, bold and un-underlined.
     const light = await readingStyles(page);

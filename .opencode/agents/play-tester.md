@@ -272,11 +272,33 @@ exact commands typed and the transcript observed in the report. Play without
 following a scripted walkthrough, so there is a real sequence to encode
 afterwards.
 
+### Severity
+
+Set severity as you capture each issue, using what the player can see and do.
+
+- `blocker`: the player cannot progress toward the quest, the remaining ducks
+  or the win condition after two or three natural command phrasings, or cannot
+  tell whether completion succeeded. This includes a final gate that stays shut
+  after every discoverable requirement is met, and a required area the game
+  says does not exist. Record the issue, stop play rather than invent a path,
+  and report it in the final summary. This is not `BLOCKED:`, which covers a
+  setup failure, a missing purpose or an unclear focus.
+- `major`: the player can continue, but progress depends on brute force or
+  inference beyond a basic GCSE-age level. This includes needing one exact verb
+  or a hidden dependency after reasonable alternatives fail, an undiscoverable
+  gated exit or essential clue, losing a life with no in-world prevention or
+  warning, or repeated attempts with no new information and no usable hint.
+  Record the content-finding fields below: goal, information available, hint
+  level and next attempt. Once two or three natural phrasings and a hint check
+  have failed, report it to the parent or user instead of probing further.
+- `minor`: everything else.
+
 For each issue record:
 
 ```
 ### N. Short title
 - Scope: <in focus | incidental, out of scope>
+- Severity: <blocker | major | minor>
 - Command or click: <exact input>
 - Observed: <verbatim game text or UI state>
 - Why it is a problem: <player-facing impact>
@@ -301,8 +323,8 @@ project's banned-word rule in `AGENTS.md`.
   from code, tests or design documents. The brief's `Focus:` was exercised, or a
   complete playthrough was made because no focus was supplied.
 - The durable findings file contains the findings in encounter order, with
-  verbatim evidence, a Scope field, and at least one screenshot for visual
-  claims.
+  verbatim evidence, a Scope field, a Severity field, and at least one screenshot
+  for visual claims.
 - Incidental findings outside the focus are recorded separately and were not
   investigated beyond minimal confirmation.
 - The durable report ends with a short priority list from the player's point of
@@ -314,5 +336,5 @@ project's banned-word rule in `AGENTS.md`.
   used. When no focus was supplied, the complete-playthrough fallback covered the
   reachable game.
 - For the Markdown formatting pilot, the report covers the two rooms' affordances, the legend table, the AI verdict fence and the help legend and footer link, and records a `##` versus `###` heading recommendation with evidence.
-- You report back the durable file path, the main blockers and the MCP tools
-  used.
+- You report back the durable file path, the findings rated `blocker` and the
+  MCP tools used.

@@ -18,8 +18,9 @@ const SECTION_HEADINGS = [
 ] as const;
 
 const LEGEND_BULLETS = [
-  '- **Bold** marks something you can examine or use.',
-  '- ***Bold italic*** marks someone you can talk to.',
+  '- In a room, names in colour mark things you can examine or use and people you can talk to.',
+  '- **Bold** marks scenery in a room, or something you can examine or use elsewhere.',
+  '- Elsewhere, ***bold italic*** marks someone you can talk to.',
   '- *Italic* marks a way out.',
 ] as const;
 
@@ -78,11 +79,11 @@ describe('MD-HELP grouped generated help', () => {
     }
   });
 
-  it('MD-HELP-01: helpText() leads with the exact three reading-the-room legend bullets', async () => {
+  it('MD-HELP-01: helpText() leads with the exact four reading-the-room legend bullets', async () => {
     const { helpText } = await loadCommandTable();
     const lines = helpText().split('\n');
 
-    expect(lines.slice(0, 4)).toEqual([SECTION_HEADINGS[0], ...LEGEND_BULLETS]);
+    expect(lines.slice(0, 5)).toEqual([SECTION_HEADINGS[0], ...LEGEND_BULLETS]);
   });
 
   it('MD-HELP-01: helpText() emits a Saves section with the five meta actions as inline code', async () => {

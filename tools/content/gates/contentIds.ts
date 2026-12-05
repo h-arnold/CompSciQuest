@@ -380,6 +380,134 @@ function referenceFindings(cards: ParsedCardSet): readonly Finding[] {
   ];
 }
 
+// Entity markers belong in room descriptions only. Other authored strings may
+// keep Markdown emphasis, but a `${npc:` / `${item:` marker there is a finding.
+const MARKER_START = /\$\{(npc|item):/gu;
+
+type MarkerScope = 'card' | 'room' | 'description';
+type MarkerIds = Readonly<Record<'npc' | 'item', ReadonlySet<string>>>;
+
+interface MarkerOccurrence {
+  readonly kind: 'npc' | 'item';
+  readonly literal: string;
+  readonly id: string;
+}
+
+function markerOccurrences(text: string): readonly MarkerOccurrence[] {
+  const found: MarkerOccurrence[] = [];
+  for (const match of text.matchAll(MARKER_START)) {
+    const prefix = match[0];
+    const start = match.index;
+    if (prefix === undefined || start === undefined) continue;
+    const kind = match[1] === 'npc' ? 'npc' : 'item';
+    const close = text.indexOf('}', start + prefix.length);
+    if (close === -1) {
+      found.push({ kind, literal: text.slice(start), id: '' });
+      continue;
+    }
+    found.push({
+      kind,
+      literal: text.slice(start, close + 1),
+      id: text.slice(start + prefix.length, close),
+    });
+  }
+  return found;
+}
+
+function roomMarkerFindings(
+  text: string,
+  path: string,
+  entry: string,
+  ids: MarkerIds,
+): readonly Finding[] {
+  return markerOccurrences(text).flatMap((marker) => {
+    if (marker.id === '') {
+      return [
+        finding(
+          path,
+          entry,
+          `Malformed entity marker '${marker.literal}'`,
+          'content-ids',
+        ),
+      ];
+    }
+    return ids[marker.kind].has(marker.id)
+      ? []
+      : [
+          finding(
+            path,
+            entry,
+            `Unresolved entity marker id '${marker.id}' in '${marker.literal}'`,
+            'content-ids',
+          ),
+        ];
+  });
+}
+
+function disallowedMarkerFindings(
+  text: string,
+  path: string,
+  entry: string,
+): readonly Finding[] {
+  return markerOccurrences(text).map((marker) =>
+    finding(
+      path,
+      entry,
+      `Entity marker '${marker.literal}' is only allowed in rooms[].description`,
+      'content-ids',
+    ),
+  );
+}
+
+function markerTextFindings(
+  value: unknown,
+  scope: MarkerScope,
+  path: string,
+  entry: string,
+  ids: MarkerIds,
+): readonly Finding[] {
+  if (typeof value === 'string') {
+    return scope === 'description'
+      ? roomMarkerFindings(value, path, entry, ids)
+      : disallowedMarkerFindings(value, path, entry);
+  }
+  if (Array.isArray(value)) {
+    return value.flatMap((item) =>
+      markerTextFindings(item, scope, path, entry, ids),
+    );
+  }
+  if (typeof value !== 'object' || value === null) return [];
+  const record = value as Record<string, unknown>;
+  const nextEntry = typeof record['id'] === 'string' ? record['id'] : entry;
+  return Object.entries(record).flatMap(([key, nested]) =>
+    markerTextFindings(
+      nested,
+      scope === 'room' && key === 'description' ? 'description' : scope,
+      path,
+      nextEntry,
+      ids,
+    ),
+  );
+}
+
+function entityMarkerFindings(cards: ParsedCardSet): readonly Finding[] {
+  const ids: MarkerIds = {
+    npc: idsOf(collection(cards, 'actors')),
+    item: idsOf(collection(cards, 'items')),
+  };
+  return cards.cards.flatMap((card) =>
+    Object.entries(card.data).flatMap(([key, value]) =>
+      markerTextFindings(
+        value,
+        key === 'rooms' ? 'room' : 'card',
+        card.path,
+        asText(card.data['id']) || key,
+        ids,
+      ),
+    ),
+  );
+}
+
 export function checkContentIds(
   cards: ParsedCardSet,
   options: ValidationOptions,
@@ -391,5 +519,6 @@ export function checkContentIds(
     ...topicFindings(cards, options),
     ...registryFindings(cards, options),
     ...referenceFindings(cards),
+    ...entityMarkerFindings(cards),
   ];
 }

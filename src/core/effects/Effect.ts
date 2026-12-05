@@ -7,7 +7,13 @@ export type Effect =
       readonly flag: string;
       readonly value: boolean;
     }
-  | { readonly kind: 'message'; readonly text: string }
+  | {
+      readonly kind: 'message';
+      readonly text: string;
+      // Set only by room-description re-reads (`look`); the formatter resolves
+      // entity markers only for these messages, never for ordinary prose.
+      readonly roomDescription?: true;
+    }
   | {
       readonly kind: 'change-lives';
       readonly delta: number;

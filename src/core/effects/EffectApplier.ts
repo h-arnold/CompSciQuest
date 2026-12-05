@@ -160,7 +160,11 @@ function applyStateEffect(
     return [{ type: 'flag-changed', flag: effect.flag, value: effect.value }];
   }
   if (effect.kind === 'message')
-    return [{ type: 'message', text: effect.text }];
+    return [
+      effect.roomDescription === true
+        ? { type: 'message', text: effect.text, roomDescription: true }
+        : { type: 'message', text: effect.text },
+    ];
   if (effect.kind === 'complete-topic') {
     const pair = areaPairForTopic(bundle, effect.topicId) ?? {
       worldId: state.player.position.worldId,

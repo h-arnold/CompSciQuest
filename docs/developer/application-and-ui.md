@@ -677,7 +677,11 @@ export interface RoomSummary {
 
 export type GameEvent =
   // baseline
-  | { readonly type: 'message'; readonly text: string }
+  | {
+      readonly type: 'message';
+      readonly text: string;
+      readonly roomDescription?: true; // room text from look; selects marker resolution
+    }
   | { readonly type: 'room-entered'; readonly room: RoomSummary }
   | {
       readonly type: 'score-changed';
@@ -848,6 +852,15 @@ height. `look` produces the same four-part shape through one shared helper in
 core, so the two paths cannot drift. Authored content headings start at `###`,
 because `##` belongs to the location.
 
+A `message` carrying `roomDescription: true` is room-description text from
+`look`. `formatEvent()` resolves its `${npc:...}` and `${item:...}` markers to
+visible bundle names per line before the Markdown lexer runs, with the existing
+sentence-initial capitalisation, and emits the same four-part shape as
+`room-entered`. An ordinary `message` stays byte-for-byte as given and gains no
+entity span. Markers are authored only in `rooms[].description`; item
+descriptions, dialogue, hints, quiz text and Help keep their Markdown rules. The
+DOM classes are owned by [§7.1](#71-dom-layout).
+
 Code owned scenery can answer `examine` with text derived from live flags. At
 the Warp Walk, `examine section lights` reports ORDER from `threading-ordered`,
 COLOURS from `colours-lifted`, COUNTS from `weft-counted` and END from both
@@ -856,7 +869,8 @@ on the room card.
 
 | Event(s)                                                                                                                                 | Transcript                                                                                                                               | Panel update                |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| `message`, `npc-spoke`, `topic-suggested`, `hint-shown`                                                                                  | Markdown block, text as given                                                                                                            | —                           |
+| `message` with `roomDescription: true`                                                                                                   | room-entry four-part shape with entity markers resolved to visible names                                                                 | —                           |
+| `message` (ordinary), `npc-spoke`, `topic-suggested`, `hint-shown`                                                                       | Markdown block, text as given                                                                                                            | —                           |
 | `answer-evaluated`                                                                                                                       | one Markdown block line: `Correct.` or `Incorrect.` followed by a space and the event's `explanation` unchanged                          | —                           |
 | `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits: north, west` — four entries, with the blank line occupying height                         | ScorePanel via view data    |
 | `question-asked`                                                                                                                         | prompt as Markdown block, then numbered options as Markdown inline                                                                       | QuizPanel                   |
@@ -964,12 +978,18 @@ the same treatment as the selected tab, so the state is perceptible in both
 palettes.
 
 Dark mode uses a softened off-white for normal transcript text and keeps bold
-transcript text pure white at weight 700 with a subtle underline. The underline
-is scoped to transcript bold, so Help panel section labels keep their bold
-weight without it. The dark-mode treatment keeps the
-[N10 bold affordance](../content/narrative-principles.md#markdown-affordance-formatting-n10)
-distinct without reusing the accent. Light mode renders bold in the foreground
-colour at bold weight.
+transcript text pure white at weight 700 with a near-white underline, offset
+`0.15em` and thickness `0.08em`. The underline is scoped to transcript bold, so
+Help panel section labels keep their weight without it. Light mode renders bold
+in the foreground colour at bold weight. This treatment stays for the remaining
+[N10 emphasis](../content/narrative-principles.md#markdown-affordance-formatting-n10)
+in other strings.
+
+Resolved entity spans use the accent in both themes: weight 600 in light mode,
+and weight 700 with an accent underline in dark mode at the same offset and
+thickness, coloured `rgb(79 240 255 / 65%)`. They carry the affordance that
+markers replace in room descriptions. No content-derived class or inline style
+is permitted for either treatment.
 
 The choice is written to browser storage under its own key and stays out of
 game saves and the JSON export. With no stored choice the app opens in light
@@ -1026,7 +1046,10 @@ Formatted events pass through a `marked`-based boundary. `renderBlock` uses
 `Lexer.lex` and `renderInline` uses `Lexer.lexInline`; both return DOM nodes built
 with `createElement`, `createTextNode`, `append` and `setAttribute`. Neither
 builds an HTML string, touches `innerHTML` or emits a `style` attribute from
-content; unknown token types become text nodes. Tables are wrapped in
+content; unknown token types become text nodes. A resolved entity marker becomes
+a `span` whose only class is `entity-npc` or `entity-item`, taken from a fixed
+allowlist and never from authored text. Malformed, unknown and unresolved markers
+become literal text, and the plain command echo gains no markup. Tables are wrapped in
 `div.table-scroll` and use real `table`, `thead`, `tbody` and `th scope="col"`
 elements. Lists use real `ol` and `ul`; code uses real `pre` and `code`.
 Alignment is a class rather than an inline style, and CSS owns layout, spacing
@@ -1462,6 +1485,10 @@ buffered event per effect. The complete mapping is:
 | `show-hint`                                  | `hint-shown`, `hint-penalty-applied`                                    |
 | `announce-hazard`                            | `hazard-triggered`                                                      |
 
+A `message` effect may carry `roomDescription: true`; the emitted `message`
+event preserves it, so the formatter can tell re-read room text from other
+messages. The `message` row emits one event per effect.
+
 `start-quiz` emits `quiz-started` and the first `question-asked` when it starts
 an attempt ([combat.md §3](combat.md#3-flow)); `end-quiz` emits `quiz-ended`,
 plus `actor-state-changed` when the quiz names a known
@@ -1562,6 +1589,9 @@ state cannot announce victory twice.
   `score-changed` without a positive `delta`; a real gain yields one friendly
   line with no room ID. Room and question formatting still include exits and
   numbered options.
+- `look` re-reads the room through the four-part shape with entity markers
+  resolved to visible names and no raw IDs; every other message string keeps its
+  Markdown as given.
 - `ScoreTracker` accumulates per-puzzle awards on one topic, scores each
   achievement once, scores nothing for uncovered topics and keeps `total` equal
   to the area sum.

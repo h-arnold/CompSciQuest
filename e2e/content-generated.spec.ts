@@ -4,7 +4,9 @@
 import { readFile } from 'node:fs/promises';
 import { selectSavesTab } from './helpers';
 import { expect, test, type Page } from 'playwright/test';
+import { actors } from '../src/content/authored/actors';
 import { areas } from '../src/content/authored/areas';
+import { items } from '../src/content/authored/items';
 import { rooms } from '../src/content/authored/rooms';
 import { worlds } from '../src/content/authored/worlds';
 
@@ -50,11 +52,47 @@ async function submitCommand(page: Page, raw: string): Promise<void> {
   await input.press('Enter');
 }
 
+const AUTHOR_MARKER = /\$\{(npc|item):([^}]*)\}/gu;
+const SENTENCE_END = /[.!?]\s+$/u;
+
+function capitaliseFirst(text: string): string {
+  const first = text[0];
+  return first === undefined ? text : `${first.toUpperCase()}${text.slice(1)}`;
+}
+
+// Mirror formatEvent()'s visibleName(): actor displayName then first alias,
+// item name. The catalogues are generated, so no visible name is invented here.
+function visibleName(kind: string, id: string): string | undefined {
+  if (kind === 'npc') {
+    const actor = actors.find((entry) => entry.id === id);
+    const name = actor?.displayName ?? actor?.aliases[0];
+    return name === undefined || name === '' ? undefined : name;
+  }
+  const name = items.find((entry) => entry.id === id)?.name;
+  return name === undefined || name === '' ? undefined : name;
+}
+
+// Entity markers resolve to canonical names before the Markdown lexer runs.
+// Capitalisation applies at offset zero or after sentence-ending punctuation
+// and whitespace, exactly as in formatEvent(). Unresolved markers stay literal.
+function resolveMarkers(description: string): string {
+  return description.replaceAll(
+    AUTHOR_MARKER,
+    (marker: string, kind: string, id: string, offset: number): string => {
+      const name = visibleName(kind, id);
+      if (name === undefined) return marker;
+      const isSentenceStart =
+        offset === 0 || SENTENCE_END.test(description.slice(0, offset));
+      return isSentenceStart ? capitaliseFirst(name) : name;
+    },
+  );
+}
+
 // The DOM-only renderer consumes Markdown emphasis markers and concatenates
 // paragraph nodes without a separator, so derive the expected transcript text
 // from the authored description in the same way before comparing.
 function renderedDescription(description: string): string {
-  return description
+  return resolveMarkers(description)
     .replaceAll(/\*{1,3}/gu, '')
     .split(/\n{2,}/u)
     .map((paragraph) => paragraph.replaceAll(/\n+/gu, ' ').trim())
@@ -201,5 +239,62 @@ test.describe('generated zone-1 content', () => {
     expect(restored).toContain(renderedDescription(startRoom.description));
     await expect(page.locator('.score-panel')).toContainText('Score: 0');
     await expect(page.locator('.score-panel')).toContainText('Lives: 3');
+  });
+
+  test('E2E-CONTENT-05 — entity spans stay in room descriptions, not echoes or ordinary output', async ({
+    page,
+  }) => {
+    await enterGeneratedGame(page);
+    await submitCommand(page, 'look');
+
+    const echo = await page.evaluate(() => {
+      const log = document.querySelector('.output-log');
+      if (!(log instanceof HTMLElement)) {
+        throw new TypeError('missing transcript log');
+      }
+      const node = [...log.children].find(
+        (child) => child.textContent === '> look',
+      );
+      if (!(node instanceof HTMLElement)) {
+        throw new TypeError('missing plain command echo');
+      }
+      return {
+        text: node.textContent,
+        childElements: node.childElementCount,
+        entitySpans: node.querySelectorAll('.entity-npc, .entity-item').length,
+      };
+    });
+    expect(echo).toEqual({
+      text: '> look',
+      childElements: 0,
+      entitySpans: 0,
+    });
+
+    await submitCommand(page, 'south');
+    await expect(page.locator('.output-log h2').last()).toHaveText(
+      'Intake Bay',
+    );
+    const entitySpans = '.output-log .entity-npc, .output-log .entity-item';
+    const inRoom = await page.locator(entitySpans).count();
+    expect(inRoom, 'the room description carries entity spans').toBeGreaterThan(
+      0,
+    );
+
+    await submitCommand(page, 'examine observation card');
+    await expect(page.locator('.output-log')).toContainText(
+      'The card is clipped flat',
+    );
+    await submitCommand(page, 'hint');
+    await expect(page.locator('.output-log')).toContainText(
+      'If the ward is complete',
+    );
+    expect(
+      await page.locator(entitySpans).count(),
+      'ordinary output adds no entity span',
+    ).toBe(inRoom);
+
+    const output = (await page.locator('.output-log').textContent()) ?? '';
+    expect(output).not.toContain('${npc:');
+    expect(output).not.toContain('${item:');
   });
 });

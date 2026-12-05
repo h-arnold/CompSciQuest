@@ -93,13 +93,15 @@ function describeRoom(context: TurnContext): Effect {
   if (room === undefined) {
     return message('You see nothing special.');
   }
-  return message(
-    roomEntryLines({
+  return {
+    kind: 'message',
+    text: roomEntryLines({
       title: room.title,
       description: room.description,
       exits: room.exits.map((exit) => exit.direction),
     }).join('\n'),
-  );
+    roomDescription: true,
+  };
 }
 
 function describeTarget(context: TurnContext, targetId: string): Effect {
