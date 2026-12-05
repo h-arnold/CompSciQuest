@@ -90,8 +90,9 @@ describe('ENG2-HELP-01 help handler output', () => {
 
     expect(text).toBe(helpText());
     for (const bullet of [
-      '- **Bold** marks something you can examine or use.',
-      '- ***Bold italic*** marks someone you can talk to.',
+      '- In a room, names in colour mark things you can examine or use and people you can talk to.',
+      '- **Bold** marks scenery in a room, or something you can examine or use elsewhere.',
+      '- Elsewhere, ***bold italic*** marks someone you can talk to.',
       '- *Italic* marks a way out.',
     ]) {
       expect(

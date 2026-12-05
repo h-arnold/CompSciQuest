@@ -1,0 +1,67 @@
+// Entity affordance markers in generated room descriptions. Names come from
+// the generated catalogues and styles are read from the running DOM, so no
+// palette value or content name is invented here.
+import { expect, test } from 'playwright/test';
+import { actors } from '../src/content/authored/actors';
+import { items } from '../src/content/authored/items';
+import { entityMarkerStyles } from './dark-emphasis-helpers';
+import { seedStorage, startNewGame, submit, watchConsole } from './helpers';
+
+test.describe('entity affordance markers', () => {
+  let errors: () => readonly string[];
+
+  test.beforeEach(async ({ page }) => {
+    errors = watchConsole(page);
+    await seedStorage(page, {});
+  });
+
+  test.afterEach(() => {
+    expect(errors(), 'no console errors during a marker flow').toEqual([]);
+  });
+
+  test('EM-02-01 — entity affordances use fixed classes and themed computed styles', async ({
+    page,
+  }) => {
+    await startNewGame(page);
+    await submit(page, 'south');
+    await expect(page.locator('.output-log h2').last()).toHaveText(
+      'Intake Bay',
+    );
+
+    const actorName =
+      actors.find((entry) => entry.id === 'npc-nia')?.displayName ?? '';
+    const itemName =
+      items.find((entry) => entry.id === 'item-assistance-tally-token')?.name ??
+      '';
+    expect(actorName, 'generated actor name').not.toBe('');
+    expect(itemName, 'generated item name').not.toBe('');
+
+    const light = await entityMarkerStyles(page);
+    expect(light.map((style) => style.kind)).toEqual(['npc', 'item']);
+    for (const style of light) {
+      expect(style.className).toBe(`entity-${style.kind}`);
+      expect(style.hasStyleAttribute, 'no content-derived style').toBe(false);
+      expect(style.childCount, 'the name is a text node').toBe(0);
+      expect(style.colour).toBe('rgb(26, 79, 138)');
+      expect(style.weight).toBe('600');
+      expect(style.line).toBe('none');
+      expect(style.background).toBe('rgba(0, 0, 0, 0)');
+    }
+    expect(light.find((style) => style.kind === 'npc')?.text).toBe(actorName);
+    expect(light.find((style) => style.kind === 'item')?.text).toBe(itemName);
+
+    await page.getByRole('button', { name: 'Dark mode' }).click();
+    const dark = await entityMarkerStyles(page);
+    expect(dark.map((style) => style.kind)).toEqual(['npc', 'item']);
+    for (const style of dark) {
+      expect(style.colour).toBe('rgb(79, 240, 255)');
+      expect(style.weight).toBe('700');
+      expect(style.line).toContain('underline');
+    }
+
+    const transcriptText =
+      (await page.locator('.output-log').textContent()) ?? '';
+    expect(transcriptText).not.toContain('${npc:');
+    expect(transcriptText).not.toContain('${item:');
+  });
+});

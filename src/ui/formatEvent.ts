@@ -1,12 +1,51 @@
 // Pure GameEvent → transcript lines (application-and-ui.md §6.1). Internal-state
 // events are suppressed; score-changed prints once only on a real gain, in
 // friendly wording without a room ID. Labels come from the injected bundle.
+// Room-description entity markers, on arrival and on a `look` re-read, are
+// resolved here before the Markdown lexer runs; other message strings keep
+// their authored text byte-for-byte.
 import type { ContentBundle } from '../content/ContentBundle';
 import { roomEntryLines } from '../core/RoomText';
 import type { GameEvent } from '../core/events/GameEvent';
 
+const AUTHOR_MARKER = /\$\{(npc|item):([^}]*)\}/gu;
+const SENTENCE_END = /[.!?]\s+$/u;
+
 function topicLabel(bundle: ContentBundle, topicId: string): string {
   return bundle.specTopics.getById(topicId)?.title ?? topicId;
+}
+
+function capitaliseFirst(text: string): string {
+  const first = text[0];
+  return first === undefined ? text : `${first.toUpperCase()}${text.slice(1)}`;
+}
+
+function visibleName(
+  bundle: ContentBundle,
+  kind: string,
+  id: string,
+): string | undefined {
+  if (kind === 'npc') {
+    const actor = bundle.actors.getById(id);
+    const name = actor?.displayName ?? actor?.aliases[0];
+    return name === undefined || name === '' ? undefined : name;
+  }
+  const name = bundle.items.getById(id)?.name;
+  return name === undefined || name === '' ? undefined : name;
+}
+
+function resolveEntityMarkers(text: string, bundle: ContentBundle): string {
+  return text.replaceAll(
+    AUTHOR_MARKER,
+    (marker: string, kind: string, id: string, offset: number): string => {
+      const name = visibleName(bundle, kind, id);
+      if (name === undefined) return marker;
+      const isSentenceStart =
+        offset === 0 || SENTENCE_END.test(text.slice(0, offset));
+      const visible = isSentenceStart ? capitaliseFirst(name) : name;
+      return `\${entity-${kind}:${visible}}`;
+    },
+  );
 }
 
 export function formatEvent(
@@ -14,7 +53,16 @@ export function formatEvent(
   bundle: ContentBundle,
 ): readonly string[] {
   switch (event.type) {
-    case 'message':
+    case 'message': {
+      // The re-read carries the shared room-entry lines already joined; resolve
+      // each line separately so the sentence-start rule applies to the
+      // description line exactly as it does on arrival (§6.1).
+      return event.roomDescription === true
+        ? event.text
+            .split('\n')
+            .map((line) => resolveEntityMarkers(line, bundle))
+        : [event.text];
+    }
     case 'npc-spoke':
     case 'topic-suggested':
     case 'hint-shown': {
@@ -26,7 +74,9 @@ export function formatEvent(
       ];
     }
     case 'room-entered': {
-      return roomEntryLines(event.room);
+      return roomEntryLines(event.room).map((line) =>
+        resolveEntityMarkers(line, bundle),
+      );
     }
     case 'question-asked': {
       return [

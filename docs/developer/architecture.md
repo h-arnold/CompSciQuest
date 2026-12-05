@@ -154,6 +154,10 @@ owns the façade contract.
    `GameViewData`, using `SpecTopicCatalogue` for labels; it never computes
    scores.
 
+`look` does not emit `room-entered`. It re-reads the room through a `message`
+effect carrying `roomDescription: true`, so the hazard, scoring and import
+consumers of `room-entered` do not fire.
+
 The `EffectApplier` owns effect application and is the sole writer of the state
 its effects govern, node membership (`activeNodeId`) included.
 

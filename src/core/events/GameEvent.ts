@@ -10,7 +10,13 @@ export interface RoomSummary {
 
 export type GameEvent =
   // baseline
-  | { readonly type: 'message'; readonly text: string }
+  | {
+      readonly type: 'message';
+      readonly text: string;
+      // Narrow discriminator for room-description re-reads (`look`). Ordinary
+      // messages omit it and are rendered byte-for-byte by the formatter.
+      readonly roomDescription?: true;
+    }
   | { readonly type: 'room-entered'; readonly room: RoomSummary }
   | {
       readonly type: 'score-changed';

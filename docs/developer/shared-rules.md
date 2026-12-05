@@ -161,7 +161,11 @@ export type Effect =
       readonly flag: string;
       readonly value: boolean;
     }
-  | { readonly kind: 'message'; readonly text: string }
+  | {
+      readonly kind: 'message';
+      readonly text: string;
+      readonly roomDescription?: true; // room text from look
+    }
   | {
       readonly kind: 'change-lives';
       readonly delta: number;
@@ -245,6 +249,8 @@ Conventions:
 
 - `EffectApplier.apply(effect): GameEvent[]` is the only mutator of these fields.
   Handlers and domain systems **return** effects; they do not write state directly.
+  A `message` effect's optional `roomDescription` discriminator is propagated
+  unchanged to the emitted `message` event.
 - `transfer-item` uses the reserved owner ID `'player'`; other owners are actor
   IDs or room IDs. It updates both inventories atomically — no separate
   remove/grant pair is needed for `give`. `show` has no built-in transfer, and

@@ -7,6 +7,14 @@ import { isAllowedLink } from './links';
 
 const ALIGNMENTS = new Set(['left', 'center', 'right']);
 const HEADING_LEVELS = 6;
+// Resolved markers carry a fixed class name only; no authored value can choose
+// one. The authoring form `${npc:id}` / `${item:id}` never appears here: the
+// event formatter has already replaced resolvable IDs with this form.
+const ENTITY_CLASSES: Readonly<Record<string, string>> = {
+  npc: 'entity-npc',
+  item: 'entity-item',
+};
+const RESOLVED_MARKER = /\$\{entity-(npc|item):([^}]+)\}/gu;
 
 function collapseNewlines(text: string): string {
   return text.replaceAll(/\n+/g, ' ');
@@ -202,11 +210,38 @@ function renderParagraph(token: Token): readonly Node[] {
     : [inlineElement('p', children)];
 }
 
+function renderEntityText(text: string): readonly Node[] {
+  const nodes: Node[] = [];
+  let cursor = 0;
+  for (const match of text.matchAll(RESOLVED_MARKER)) {
+    const whole = match[0];
+    const start = match.index;
+    if (whole === undefined || start === undefined) continue;
+    if (start > cursor) {
+      nodes.push(document.createTextNode(text.slice(cursor, start)));
+    }
+    const className = ENTITY_CLASSES[match[1] ?? ''];
+    if (className === undefined) {
+      nodes.push(document.createTextNode(whole));
+    } else {
+      const span = document.createElement('span');
+      span.className = className;
+      span.append(document.createTextNode(match[2] ?? ''));
+      nodes.push(span);
+    }
+    cursor = start + whole.length;
+  }
+  if (cursor < text.length) {
+    nodes.push(document.createTextNode(text.slice(cursor)));
+  }
+  return nodes;
+}
+
 function renderText(token: Token): readonly Node[] {
   const children = childTokens(token);
   return children.length > 0
     ? renderTokens(children)
-    : [document.createTextNode(collapseNewlines(literalText(token)))];
+    : renderEntityText(collapseNewlines(literalText(token)));
 }
 
 function renderLeaf(token: Token): readonly Node[] {
@@ -226,7 +261,7 @@ function renderLeaf(token: Token): readonly Node[] {
       return [document.createTextNode(literalText(token))];
     }
     default: {
-      return [document.createTextNode(collapseNewlines(literalText(token)))];
+      return renderEntityText(collapseNewlines(literalText(token)));
     }
   }
 }

@@ -15,7 +15,7 @@ rooms:
     title: Intake Bay
     aliases: [intake, intake bay]
     description: |-
-      Cold air moves down a school corridor wiped until the lino shines. Nine waiting chairs face the counter, and a radiator ticks under a bench. On the counter, a brass **tally token** sits in a shallow tray, three scratches across its face. A ticket tray beside it is labelled Nesaf, the school's word for next. The **observation card** lies clipped next to the token, one corner chipped, and a pencil question mark sits beside the chip. ***Nia*** holds the pencil. She keeps its point above the chip and watches ***the AI***. It rests one hand on a clipboard, a stamp already inked. The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT has been laminated until the last two words bulge.
+      Cold air moves down a school corridor wiped until the lino shines. Nine waiting chairs face the counter, and a radiator ticks under a bench. On the counter, a brass ${item:item-assistance-tally-token} sits in a shallow tray, three scratches across its face. A ticket tray beside it is labelled Nesaf, the school's word for next. The ${item:item-assistance-observation-card} lies clipped next to the token, one corner chipped, and a pencil question mark sits beside the chip. ${npc:npc-nia} holds the pencil. She keeps its point above the chip and watches ${npc:npc-the-ai}. It rests one hand on a clipboard, a stamp already inked. The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT has been laminated until the last two words bulge.
 
       It does not look up from the form. 'There you are. You will have noticed the chairs. Every pupil here asked me to do the work for them, and I did. I looked, I read, I chose, I turned. Now they cannot do any of it without me. The ones I could not save went to `/dev/null`, the machine's bin. It keeps the room tidy.' The pointer taps the counter. 'So the ward exists to find out whether that can be undone. My first menu line is "What is this place and why am I here?". `talk-to` the AI and choose it, and I will set out the four records, the audit and the dial. Then begin with `look` and `examine` the observation card, `talk-to Nia` and pick the line about the observation card from her menu. She will do the rest, and I will try not to.' *North* returns to the Network Hub. An *east* doorway leads to the Demonstration Ward.
     topicIds: [tutorial-mechanics]
@@ -52,15 +52,15 @@ rooms:
     description: |-
       The corridor opens into a former science bay. A rubber mat takes your weight at
       the door. A long bench runs under a window painted over with white emulsion, so
-      the light arrives grey and even. A **practice cabinet** sits at the bench end,
-      bolted down, with a chalk outline inside its door and a **practice key** hanging
-      from its handle on a red thread. A **practice block** lies on the bench beside a
-      **practice bell** screwed to the wood, and a **practice crank** is fixed to the
+      the light arrives grey and even. A ${item:item-assistance-practice-cabinet} sits at the bench end,
+      bolted down, with a chalk outline inside its door and a ${item:item-assistance-practice-key} hanging
+      from its handle on a red thread. A ${item:item-assistance-practice-block} lies on the bench beside a
+      ${item:item-assistance-practice-bell} screwed to the wood, and a ${item:item-assistance-practice-crank} is fixed to the
       wall, its handle worn smooth. A shallow drawer under the bench is labelled Offer,
       the school's word for tools. The dust inside keeps the shape of a missing
-      screwdriver. ***Mateo*** holds the **instruction card** at arm's length, his
-      thumb over the last two words. ***Kofi*** crouches beside the crank and looks
-      behind the housing. ***The AI*** waits at the bench with a lesson sheet, its
+      screwdriver. ${npc:npc-mateo} holds the ${item:item-assistance-instruction-card} at arm's length, his
+      thumb over the last two words. ${npc:npc-kofi} crouches beside the crank and looks
+      behind the housing. ${npc:npc-the-ai} waits at the bench with a lesson sheet, its
       pointer on the first line.
 
       'This is the practice bench,' says the AI. 'I have set out a lesson in five steps.
@@ -103,9 +103,9 @@ rooms:
     title: Records Office
     aliases: [records, records office]
     description: |-
-      The staff room has been turned into an office by the simple method of adding more paper. Pigeonholes cover one wall, each labelled with a pupil's name and none of them full. A filing drawer beneath them is labelled Cofnodion. The **recovery board** hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ***Priya*** sits at the desk with the **audit card** under a sheet of glass, a pencil in each hand, one for the choice and one for the reason. She has written a choice and crossed it out, and is already doubting the next. The **calibration dial** is set into a console at her elbow, five sockets around its rim and one small red power light that stays on while the sockets light as records arrive. The desk lamp has a green shade, a crack that has been taped, and a light that throws your shadow across the desk.
+      The staff room has been turned into an office by the simple method of adding more paper. Pigeonholes cover one wall, each labelled with a pupil's name and none of them full. A filing drawer beneath them is labelled Cofnodion. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits at the desk with the ${item:item-assistance-audit-card} under a sheet of glass, a pencil in each hand, one for the choice and one for the reason. She has written a choice and crossed it out, and is already doubting the next. The ${item:item-assistance-calibration-dial} is set into a console at her elbow, five sockets around its rim and one small red power light that stays on while the sockets light as records arrive. The desk lamp has a green shade, a crack that has been taped, and a light that throws your shadow across the desk.
 
-      Priya says, 'I can quote all of it. Does that count as choosing?' ***The AI*** lets the question sit, then turns to you. 'A reason is the part of a choice that can be checked. I could give you one myself, and that is the habit this room exists to correct.' The pointer settles on the audit card. '`talk-to Priya`, then choose the audit card line from her menu. You have a good ear for a reason. I shall note it in the margin, where the inspectors rarely look. The card has a claim and its evidence. She has to choose. You can help her say why.' *South* returns to the Demonstration Ward. *West*, through a door with a frosted panel, opens back into the Network Hub.
+      Priya says, 'I can quote all of it. Does that count as choosing?' ${npc:npc-the-ai} lets the question sit, then turns to you. 'A reason is the part of a choice that can be checked. I could give you one myself, and that is the habit this room exists to correct.' The pointer settles on the audit card. '`talk-to Priya`, then choose the audit card line from her menu. You have a good ear for a reason. I shall note it in the margin, where the inspectors rarely look. The card has a claim and its evidence. She has to choose. You can help her say why.' *South* returns to the Demonstration Ward. *West*, through a door with a frosted panel, opens back into the Network Hub.
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: south, to: room-assistance-demonstration }

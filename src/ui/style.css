@@ -269,6 +269,24 @@ aside[hidden],
   text-decoration-thickness: 0.08em;
 }
 
+/* Entity affordances add an accent and weight to resolved NPC and item names.
+   The name itself carries the meaning; the styling is an extra cue only. */
+.output-log .entity-npc,
+.output-log .entity-item {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+:root[data-theme='dark'] .output-log .entity-npc,
+:root[data-theme='dark'] .output-log .entity-item {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgb(79 240 255 / 65%);
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.08em;
+}
+
 /* Headings use the accent rather than colourless chrome, in both themes. */
 .output-log :is(h1, h2, h3, h4, h5, h6),
 .help-panel :is(h1, h2, h3, h4, h5, h6) {

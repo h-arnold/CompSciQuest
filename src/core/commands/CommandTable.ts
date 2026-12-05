@@ -143,8 +143,9 @@ export const DIRECTIONS: readonly DirectionSpec[] = [
 // Spec §6.3: the legend is prose, not commands, so it is pinned here beside
 // helpText() rather than derived from COMMAND_TABLE. Each bullet has one source.
 const READING_THE_ROOM: readonly string[] = [
-  '- **Bold** marks something you can examine or use.',
-  '- ***Bold italic*** marks someone you can talk to.',
+  '- In a room, names in colour mark things you can examine or use and people you can talk to.',
+  '- **Bold** marks scenery in a room, or something you can examine or use elsewhere.',
+  '- Elsewhere, ***bold italic*** marks someone you can talk to.',
   '- *Italic* marks a way out.',
 ];
 

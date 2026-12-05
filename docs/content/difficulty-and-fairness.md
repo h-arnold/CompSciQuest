@@ -149,7 +149,8 @@ the author expected.
   a direction the room accepts even when gated, and a bold noun resolves to
   something the player can examine or use. A gated exit may be styled italic but
   never presented as un-gated, and an unexaminable noun is never styled as
-  examinable.
+  examinable. Room interactables carry ID markers that resolve to a declared
+  actor or item, and the same rule binds them.
 
 ### 2.4 Treat hints as part of the game's design
 

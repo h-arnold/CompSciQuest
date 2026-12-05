@@ -24,12 +24,12 @@ rooms:
       Around you, brass sockets crowd the hub, each with a little label, all
       humming one low note. A yellowed card reads 'since the 1990s' in fading
       ink. The hub copies every packet to every port, so every route shows at
-      once. ***The AI*** calls it 'on the record'. Nobody unplugged it.
+      once. ${npc:npc-the-ai} calls it 'on the record'. Nobody unplugged it.
 
       *south* opens into the Assistance Ward tutorial, which is optional. The
-      east and north teaching sockets are LIVE. A **port label** clings to the
+      east and north teaching sockets are LIVE. A ${item:item-port-label} clings to the
       east socket. *east* leads to the Lexicon Dome, and on to the Relay
-      Tower. A **patch bay legend** is clipped to the frame above the sockets.
+      Tower. A ${item:item-patch-bay-legend} is clipped to the frame above the sockets.
       A fresh paper label on the north socket reads THE RULE MACHINE. *north*
       leads to the Rule Machine concourse. *west* leads to arrival.
     topicIds: []
