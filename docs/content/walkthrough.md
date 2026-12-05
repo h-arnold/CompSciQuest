@@ -47,11 +47,12 @@ still needs its completion source.
 | `programming-constructs` (Zone A, W5)    | the four construct quizzes' onPass and all six puzzles' onSolve (§8 steps 23–28)                                   |
 
 With the Zone A rows the authored win set is **ten `covered` topics**. The end
-state is §8 step 31, because `areQuizzesPassed` also requires every quiz with
-questions to have been passed and Zone A's six quizzes join that set. Step 17
-below is the Relay Tower milestone. `tutorial-mechanics` is non-assessed
-onboarding, remains `in progress` with `maxScore 0`, and supplies no WJEC
-evidence. The duck is a collectable comedy beat only and is not a completion
+state is §8 step 31, because the win check also requires every covered-topic
+quiz with questions to have been passed, and Zone A's six covered-topic quizzes
+join that set. Step 17 below is the Relay Tower milestone. `tutorial-mechanics`
+is non-assessed onboarding, remains `in progress` with `maxScore 0`, and supplies
+no WJEC evidence; its orientation quiz is outside the win set and does not gate
+the win. The duck is a collectable comedy beat only and is not a completion
 source.
 
 ## 2. Ordered path from the world start to `game-won`
@@ -300,8 +301,8 @@ labels, with the carry token in the hall and the capacity rule on the mark
 racks. A player who takes those countermeasures loses no life in this zone.
 The misuse hazards are avoidable and the prologue failure is harmless.
 **Whole-game end state:** §8 step 31, with the same live budget as before, since
-entering the concourse and then the mill resets lives to 3 and the dye pad's
-scripted loss remains the only Zone A loss (§8.2).
+entering the concourse and then the mill resets lives to 3 and no Zone A hazard
+costs a life on the canonical route (§8.2).
 
 1. **`room-relay-dock`.** Enter from the Lexicon Dome's ungated east port. The
    dome is reached from the hub east port (C2.12 and C2.13). The tape carries the heat-haze telegraph `Heat haze off the racks and
@@ -577,25 +578,27 @@ puzzles ARE the completion sources for their own requirement flags). The two
 onPass (L1169 in `wjec-unit1.md` is that topic's write, correct, test and
 interpret line; the rail quiz is the synthesis capstone).
 
-Because `areQuizzesPassed` (`Session.ts`) requires every quiz with questions to have
+Because the win check requires every covered-topic quiz with questions to have
 been passed, the winning run passes all six Zone A quizzes (the route does anyway —
 every demonstration's quiz is on the path); `game-won` fires at §8 step 31, when the
-rail quiz passes (the last quiz) — by then every `covered` topic of the ten is
-complete. Dierdre is collected at step 29, before that final quiz, because her ask
-is gated on the six mill fix flags rather than `master-demonstrated`: the latter is
-set in the same batch as `game-won`, after which the engine refuses `ask`.
+rail quiz passes (the last covered-topic quiz) — by then every `covered` topic of the
+ten is complete. The optional Assistance Ward orientation quiz is outside the win
+set and does not gate the win. Dierdre is collected at step 29, before that final
+quiz, because her ask is gated on the six mill fix flags rather than
+`master-demonstrated`: the latter is set in the same batch as `game-won`, after
+which the engine refuses `ask`.
 
 ### 8.2 Ordered path, continued from step 18 (steps 19–31)
 
 Life arithmetic for the extension: entering `area-1-4-concourse` and then
-`area-1-4-programming-constructs` each resets lives to 3 (area change, §8). One
-scripted loss is unavoidable on the route — `hazard-dye-pad` fires on the first entry
-to `room-weft-counter` (the disarm topic is `in-room` scoped to that room, so the
-armed first entry cannot be preceded; the room description on that same entry is the
-telegraph). Two hazards are avoidable and are avoided: the avalanche never arms on
-the canonical route (the puzzle completes in the demonstration's own visit, so no
-re-entry happens armed), and the slop worksheet is never used. **End state: 2 of 3
-lives.**
+`area-1-4-programming-constructs` each resets lives to 3 (area change, §8). No
+hazard costs a life on the canonical route. `hazard-dye-pad` triggers on use of
+`item-dye-pad`, not on entry, and the route never presses the pad: the Weft Tally's
+crackle test sets `pad-checked`, and the room and item text say the pad is past
+saving. The pick avalanche never arms on the canonical route (the puzzle completes in
+the demonstration's own visit, so no re-entry happens armed, and carrying either
+plate disarms that re-entry), and the slop worksheet is never used. **End state: 3 of
+3 lives.**
 
 - **19 — Hub hand-off.** The Relay Tower was left at step 16 through the loft's gated west
   port and the dome's ungated west port, so the player is already in
@@ -646,12 +649,10 @@ lives.**
   (portable; carried). **USE the addressing plate** — work the letter rack,
   re-lettering the slopped addresses back (interaction pin P2) →
   `addressing-plate-re-lettered`. `bell-mended` still waits on the wire.
-- **25 — In → `room-warp-walk`. South → `room-weft-counter` (first entry).**
-  **`hazard-dye-pad` fires**: `on-room-enter`, when `pad-checked` is not set,
-  `once: true` — the dried pad miscounts the weft, **−1 life (3 → 2)**, teleport to
-  `room-pattern-bureau`. This loss is scripted and unavoidable (the crackle-test topic
-  is `in-room` to this room); the room text read on the same entry is the telegraph.
-  Re-enter (bureau → warp walk → south). Talk to the Weft Tally:
+- **25 — In → `room-warp-walk`. South → `room-weft-counter`.** Entering is
+  safe: `hazard-dye-pad` triggers on use of `item-dye-pad`, not on entry, and the
+  route never presses the pad. Read the pad's dried face and flaked label as the
+  telegraph and leave it alone. Talk to the Weft Tally:
   `topic-weft-tally-count` (learn-topic) → `topic-weft-tally-pad` (**the crackle-test:
   sets `pad-checked`; the hazard is dead**) → `topic-weft-tally-count-known` (the
   ratchet guidance; sets `weft-ratchet-heard`) → `topic-weft-tally-prediction` (the
@@ -683,9 +684,8 @@ lives.**
   Walk light 2; the avalanche is disarmed by completion — no armed re-entry happens
   on this route).
 - **28 — Out → `room-warp-walk`. Down → `room-endless-selvedge`.** Read WHILE THE
-  CLOTH IS NICE, the plate frame, the whist table, the skein shelf (the rogue
-  thread — the rogue value — reading −1), the counterfoil drawer, the signing
-  board, the dye vat. Talk to the Selvedge Warden:
+  CLOTH IS NICE, the plate frame, the whist table, the rogue thread (the rogue
+  value — reading −1), the counterfoil drawer, the signing board, the dye vat. Talk to the Selvedge Warden:
   `topic-selvedge-warden-until` (learn-topic) →
   `topic-selvedge-warden-demonstration` → **`quiz-selvedge`** (6 questions, pass
   mark 4) →
@@ -721,9 +721,8 @@ lives.**
   capstone: choose the construct for a fresh problem) → pass:
   `complete-topic algorithms-and-pseudocode`, `quiz-passed:quiz-finished-rail`,
   `master-demonstrated` set. **All ten `covered` topics are complete and every
-  quiz in the bundle has been passed** → `Session.observe` emits **`game-won`**
-  with the final score. End state: won, 2 of 3 lives (the dye-pad's scripted loss
-  is the route's only loss).
+  covered-topic quiz has been passed** → `Session.observe` emits **`game-won`**
+  with the final score. End state: won, 3 of 3 lives (no hazard fires on the route).
 
 ### 8.3 Gate conditions and their in-world satisfaction
 
@@ -737,12 +736,15 @@ lives.**
 | Concourse east → Bureau  | none (area change; the area's `startRoomId`)                                                                                                                 | step 21                                                                                                            |
 | Rail quiz                | `topic-loomwright-audit` is `in-room: room-finished-rail`                                                                                                    | step 31 (presence, not a placement field: `docs/developer/areas.md`; the rail description carries the attendance)  |
 
-The three hazards against the route: `hazard-dye-pad` fires once, scripted, at step
-25's first entry (predicted −1); `hazard-pick-avalanche` arms on `quiz-passed:
-quiz-colour-court` AND NOT `colours-lifted` on re-entry — never armed-and-entered on
-this route (the puzzle completes in the demonstration's visit); `hazard-slop-worksheet`
-arms on `on-item-used` of `item-slop-worksheet` — never used on this route (the
-workbook is read as the trap it is and left shut).
+The three hazards against the route: `hazard-dye-pad` fires on `on-item-used` of
+`item-dye-pad`, and the route never presses the pad (step 25 asks the Tally's crackle
+test instead, and the text says the pad is past saving), so it costs nothing;
+`hazard-pick-avalanche` arms on `quiz-passed: quiz-colour-court` AND NOT
+`colours-lifted` on re-entry and is additionally disarmed while the player carries
+`item-shed-plate` or `item-else-plate` — never armed-and-entered on this route (the
+puzzle completes in the demonstration's visit); `hazard-slop-worksheet` arms on
+`on-item-used` of `item-slop-worksheet` — never used on this route (the workbook is
+read as the trap it is and left shut).
 
 ### 8.4 Reachability table (Zone A)
 
@@ -756,7 +758,7 @@ shown.
 | `room-warp-walk` (+ mill clock, woven label, mill board)                                                                                                                                                                                                                                                                                                                                                                                                                            | step 22                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `room-threading-order` (+ else plate, slop worksheet)                                                                                                                                                                                                                                                                                                                                                                                                                               | step 23                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `room-bobbin-window` (+ shed plate, addressing plate, postmark album + pad)                                                                                                                                                                                                                                                                                                                                                                                                         | step 24                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `room-weft-counter` (+ counting ratchet, slip tooth, bell wire, dye pad)                                                                                                                                                                                                                                                                                                                                                                                                            | step 25 (first entry fires the dye pad); the ratchet and slip tooth are used at 25–26, the bell wire is taken at 25, the dye pad is examined at 25, and the Tally grants `item-dierdre` at 29. The paned mug belongs to the Bureau (step 21)                                                                                                                                                                                                                                                                                                                                                |
+| `room-weft-counter` (+ counting ratchet, slip tooth, bell wire, dye pad)                                                                                                                                                                                                                                                                                                                                                                                                            | step 25 (entry is safe and the dye pad is never pressed); the ratchet and slip tooth are used at 25–26, the bell wire is taken at 25, the dye pad is examined at 25, and the Tally grants `item-dierdre` at 29. The paned mug belongs to the Bureau (step 21)                                                                                                                                                                                                                                                                                                                               |
 | `room-colour-court` (+ pick trolley, quality book)                                                                                                                                                                                                                                                                                                                                                                                                                                  | step 27                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `room-endless-selvedge` (+ condition plate, rogue thread, whist cards, weft kettle, counterfoil drawer, signing board, dye vat)                                                                                                                                                                                                                                                                                                                                                     | step 28                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `room-finished-rail` (+ rota board, Mill Board's shared figure and the private drawer)                                                                                                                                                                                                                                                                                                                                                                                              | steps 30–31                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -773,7 +775,7 @@ shown.
 | Three conversation nodes (`node-loomwright-demonstration`, `node-selvedge-signal`, `node-weft-tally-counting`)                                                                                                                                                                                                                                                                                                                                                                      | step 21 (`node-loomwright-demonstration` opens from `topic-loomwright-pseudocode`, lands the five flowchart shapes, then expires after one turn) and step 28 (`node-selvedge-signal` opens from `topic-selvedge-warden-until`, lands the rogue-value signal, then expires after one turn); both end on `bye`, leaving the room or `start-quiz`. `node-weft-tally-counting` is a reserved teaching-sequence grouping for the T5 overlap proof (npcs.md §10.1), has no `enter-node` producer, never activates and changes no selection order; its seven topics are covered at steps 25 and 29 |
 | Six quizzes (32 questions: 4, 4, 6, 8, 6, 4 with pass marks 3, 3, 5, 6, 4, 3)                                                                                                                                                                                                                                                                                                                                                                                                       | steps 21, 23, 25, 27, 28, 31                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Six puzzles                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | steps 23 (dress), 25 (ratchet), 26 (bell), 27 (shed), 28 (selvedge + rogue)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Three hazard triggers                                                                                                                                                                                                                                                                                                                                                                                                                                                               | step 25 (dye pad, fires); 27 (avalanche, never armed-and-entered); 23 (worksheet, never used)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Three hazard triggers                                                                                                                                                                                                                                                                                                                                                                                                                                                               | step 25 (dye pad, never pressed); 27 (avalanche, never armed-and-entered); 23 (worksheet, never used)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Seven hint ladders (`hintSequences`)                                                                                                                                                                                                                                                                                                                                                                                                                                                | every ladder's `targets` resolve to step-covered entities: bureau (21), threading (23), colour (27), tally (25), selvedge (28), rail (30–31), bobbin/bell (26)                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 The 17 confirmations are once-only, no-effect and in-room, each gated only by that
@@ -817,7 +819,7 @@ authored route the hints and useNotes teach — no card rewrite is needed either
 | P4  | PUT  | `item-shed-plate`                  | `scenery-plate-frame` (W6 scenery)  | `room-colour-court`     | `shed-plate-returned`          | The shed plate seats into the diamond slot it was cut for.                                                                                                                 |
 | P5  | PUT  | `item-else-plate`                  | `scenery-plate-frame`               | `room-colour-court`     | `else-plate-restored`          | The else plate finds its plain rectangular slot beside the diamond.                                                                                                        |
 | P6  | USE  | `item-pick-trolley`                | — (self)                            | `room-colour-court`     | `tray-routed-by-condition`     | The tray routes by the plate's condition. If the count is twelve or more, the pick lifts. If not, it posts routine. So nine posts routine, twelve lifts and fifteen lifts. |
-| P7  | USE  | `item-slip-tooth`                  | `item-counting-ratchet`             | `room-weft-counter`     | `slip-tooth-pried`             | The slip tooth comes out of the ratchet. The chalk line reads count = count + 1.                                                                                           |
+| P7  | USE  | `item-slip-tooth`                  | `item-counting-ratchet`             | `room-weft-counter`     | `slip-tooth-pried`             | You slip the pry under the ratchet's rim and lift the cousin's extra +1 tooth out. The chalk line reads count = count + 1.                                                 |
 | P8  | USE  | `item-counting-ratchet`            | — (self)                            | `room-weft-counter`     | `counting-ratchet-reseated`    | The ratchet seats true: one tooth, one pass.                                                                                                                               |
 | P9  | PUT  | `item-condition-plate`             | `scenery-exit-frame` (W6 scenery)   | `room-endless-selvedge` | `until-clause-restored`        | The until plate goes up on the exit frame and the selvedge can want an ending again.                                                                                       |
 | P10 | PUT  | `item-rogue-thread`                | `item-counterfoil-drawer`           | `room-endless-selvedge` | `rogue-thread-in-drawer`       | The rogue thread files in the counterfoil drawer, initialled W.                                                                                                            |
@@ -852,7 +854,44 @@ teaching sequence that never activates and changes no selection order.
 
 The extension keeps zone-1's steps intact, orders Zone A from the hub through the
 concourse into the mill, satisfies every gate in order, accounts for every hazard
-(one scripted loss; two avoided), names and reaches every room, exit, item, NPC
+(none costs a life on the route; all three are avoided), names and reaches every room, exit, item, NPC
 topic, quiz, puzzle, hazard trigger and hint target, and completes both Zone A
 topics with the quizzes as retrieval beats. The trace-pinned interaction rows are
 the W6 contract. Zone A is accepted for the W5 coverage flip and the W6/W7 hand-off.
+
+**Revision (2026-12-05).** The blind playtest found the Finished Rail hard to open
+because the room and dialogue prose named unsupported verbs, the dye pad forced a
+life loss on entry, and the pick avalanche could fire on a productive return. The
+cards now name the supported `put` and `use` actions throughout, the dye pad is an
+on-use hazard that the route never presses, and the avalanche is disarmed while the
+player carries either plate. This trace records the corrected life arithmetic
+(3 of 3 lives) and the revised hazard conditions. Unsupported `seat` and `file`
+cues were replaced with `put`, `exit gate` with the registered `exit frame`, and
+the stored-units label now reads `Bytes climb in steps of 1024`.
+
+The same round brought every Pattern Mill room description under N10: present
+actors and declared items carry markers on first mention, declared scenery is bold
+and every direction word is italic. The gate conditions, action rows and reachable
+set are unchanged.
+
+A separate prose-quality pass then removed the cryptic flourishes and unclear
+phrasing the review found across the Pattern Mill cards and the Signal Vault
+sampler line. Instructions name the supported actions throughout, `hint-file-marks`
+names its two actions without fixing their order, and the sampler now says `Then
+name the rate you measured` instead of `The rate is the point.` No gate, flag,
+score or reachability change follows.
+
+A final focused pass made the Endless Selvedge carry its rogue thread, signing
+board, dye vat, whist cards and weft kettle in prose, moved the compound `AND`
+condition onto the condition plate's engraving and the Selvedge Warden's until
+topic, replaced the remaining `Ask about ...` teaching and default nudges with
+in-world detail, and corrected the Weft Counter's `wedged into its row` wording.
+The trace's surfaces now match the cards, and no gate, flag, score or reachability
+change follows.
+
+The W7 closure round then fixed the win gate itself: the win check now counts only
+quizzes mapped to a `covered` topic with evidence, so the non-assessed Assistance
+Ward orientation quiz no longer withholds `game-won` at the Finished Rail. The
+Mark Racks cue now names the parser's `glyph tile`, and the Endless Selvedge and
+Warp Walk no longer name the unexaminable skein shelf or big door. The rail gate,
+the three hazards and the selvedge condition are unchanged.

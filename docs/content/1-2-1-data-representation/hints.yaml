@@ -282,7 +282,7 @@ hintSequences:
           { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 1 }
       - level: 3
         text: |-
-          The framer smooths a corner of the form and steps back. Forgive the frame. Return to the mark racks and check both results at their source. The form wants two results, and each one waits on its own action at the racks. Read the racks and both residents again and work out which two actions the form still waits on. Do them there and the storey will settle itself.
+          The framer smooths a corner of the form and steps back. Forgive the frame. Return to the mark racks and work both results at their source. Use the stamp pad on the glyph tile. Use the glyph tile on the mosaic frame. The form records both, and the storey will settle itself.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 2 }
     autoOfferAfter: 10
@@ -293,17 +293,19 @@ hintSequences:
         Obstacle: one of the two sibling actions is still missing, so the sign off
         never fires and the arch stays shut. Misconception: both results are
         already in place. The player must check that the stamp pad was used on the
-        glyph tile and that the glyph tile was set in the frame.
+        glyph tile and that the glyph tile was used on the frame.
       deliverer: npc-mosaic-framer
       fairness: >-
         The form notice and the framer line are the two N6 surfaces and neither is
-        quoted. Level 3 points back to the two real clue surfaces at the mark
-        racks, the fixture notice and the residents' lines, and names neither
-        completing action. A stall there means the action behind one of the two
-        results is still missing. Level 2 joins the two results without assuming
+        quoted. Level 3 names the supported use actions so the player does not
+        have to guess the verb, without naming an order: the player still works
+        out which result is missing and which action produces it. A stall there
+        means the action behind one of the two results is
+        still missing. Level 2 joins the two results without assuming
         either is done. Level 1 uses turns-since alone and its
         autoOfferAfter of 10 is genuine stuck evidence. The rungs add no paperwork
-        step and give no course fact or solution.
+        step and state no course fact; the top rung names the supported actions
+        and restates the framer's two-result clue without giving the order.
         The raised autoOfferAfter threshold is genuine stuck evidence under
         difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
         because it would shadow sibling ladders in a shared room.
@@ -337,7 +339,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          The sampler glances towards the mark racks, where each pixel carries a colour value stored in a fixed number of bits. Sound uses bits for each measurement in the same way. The card she handed you is for that comparison. Work out what it is for before you seat anything on the bench.
+          The sampler glances towards the mark racks, where each pixel carries a colour value stored in a fixed number of bits. Sound uses bits for each measurement in the same way. The card she handed you is for that comparison. Work out what it is for before you take a sample on the bench.
         unlock:
           {
             kind: counter-at-least,
@@ -346,7 +348,7 @@ hintSequences:
           }
       - level: 4
         text: |-
-          The sampler writes one line in her notebook. Seat the wedge firmly. Take one measurement at a chosen moment and note when you took it. Take a second measurement a little later and compare the two. Decide what the gap between them does to the quality of the result. Then name the rate that produced them. The figures are yours.
+          The sampler writes one line in her notebook. Use the sampling wedge on the sound bench. Take one measurement at a chosen moment and note when you took it. Take a second measurement a little later and compare the two. Decide what the gap between them does to the quality of the result. Then name the rate that produced them. The figures are yours.
         unlock:
           {
             kind: counter-at-least,

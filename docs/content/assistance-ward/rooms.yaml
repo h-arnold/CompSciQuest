@@ -180,12 +180,13 @@ items:
     refusalText: >-
       You can examine the instruction card, but Mateo's grip holds it fast.
     description: |-
-      PRACTICE BENCH\
-      1 `unlock practice key with practice cabinet`\
-      2 `open practice cabinet`. The key turns the lock but does not open the door.\
-      3 `put practice block in practice cabinet`\
-      4 `close practice cabinet`\
-      5 `show Mateo practice block`
+      PRACTICE BENCH
+
+      1. `unlock practice key with practice cabinet`
+      2. `open practice cabinet`. The key turns the lock but does not open the door.
+      3. `put practice block in practice cabinet`
+      4. `close practice cabinet`
+      5. `show Mateo practice block`
 
       The edge is worn smooth where a thumb has held it.
 

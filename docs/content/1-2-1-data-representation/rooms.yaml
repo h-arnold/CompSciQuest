@@ -160,7 +160,7 @@ rooms:
         - Marks run in threes. A carried one joins the next column.
         - Clear the lamp first. It keeps dripping spare ones until you do.
         - Two empty slots wait for two results.
-        - Put both results in the two slots. The south arch opens on its own. There is no signing to do.
+        - Use the stamp pad on the tile first. Then use the glyph tile on the frame. The form records both. The south arch opens on its own. There is no signing to do.
         - Two empty columns wait for two signatures.
         - Write both results in the two columns. The lift door opens on its own. There is no signing to do.
 
@@ -198,7 +198,7 @@ rooms:
     description: |-
       A glyph corner missing and grey dust. The racks here hold shallow trays, and a ${item:item-glyph-tile} sits in each one. A ${item:item-mosaic-frame} leans against the wall with two empty slots cut into its backing. At the type rack side, the ${npc:npc-character-registrar} sits lining tiles up with a neat little ruler, while the ${npc:npc-mosaic-framer} kneels at the frame side, apologising to it under their breath and wiping its glass with a sleeve. A ${item:item-stamp-pad} and a ${item:item-mark-file} lie between them. 'Lovely. Another mark to file. Every mark gets a number,' says the character registrar, then, softer, 'Verify a tile before you lift a tool. The dust gets into everything. Use the stamp pad on the tile first.' A spare tile bearing ŵ lies in the tray with no set name written on it, and an ASCII sheet is pinned flat beside it.
 
-      'The frame has two empty slots and refuses a chipped glyph,' says the framer. 'A vector outline scales. A raster grid holds its pixels.' A ${item:item-character-code-slip} and a ${item:item-colour-code-chip} wait on the rack ledge, each with a destination written on its back. A note under the tray reads A glyph corner missing and grey dust. The mark file lies open between the two residents, and the framer adds, 'Put both results in the two slots. The south arch opens on its own. There is no signing to do.' A ${item:item-capacity-rule} leans against the rack end beside the way out toward the hall and the vault, its brass notches marked in steps of 1024. *West* returns to the hall.
+      'The frame has two empty slots and refuses a chipped glyph,' says the framer. 'A vector outline scales. A raster grid holds its pixels.' A ${item:item-character-code-slip} and a ${item:item-colour-code-chip} wait on the rack ledge, each with a destination written on its back. A note under the tray reads A glyph corner missing and grey dust. The mark file lies open between the two residents, and the framer adds, 'Use the stamp pad on the tile first. Then use the glyph tile on the frame. The form records both. The south arch opens on its own. There is no signing to do.' A ${item:item-capacity-rule} leans against the rack end beside the way out toward the hall and the vault, its brass notches marked in steps of 1024. *West* returns to the hall.
     topicIds: [character-representation, graphics-representation]
     exits:
       - { direction: west, to: room-relay-hall }
@@ -224,15 +224,15 @@ rooms:
         - The frame has two empty slots and refuses a chipped glyph.
         - A vector outline scales. A raster grid holds its pixels.
         - Two empty slots wait for two results.
-        - Put both results in the two slots. The south arch opens on its own. There is no signing to do.
+        - Use the stamp pad on the tile first. Then use the glyph tile on the frame. The form records both. The south arch opens on its own. There is no signing to do.
 
   - id: room-signal-vault
     title: The Signal Vault
     aliases: [signal vault, vault]
     description: |-
-      Flaking labels and a dry smell. The vault is warmer than the storeys above, and the air over the benches moves in a faint haze. A ${item:item-sound-bench} sits on one side with a row of loose **tone wedges** beside it. A ${item:item-capacity-ladder} leans on the other with shelf labels peeling at the top. A ${item:item-signal-ledger} lies open on a stand between them, its two columns empty. The ${npc:npc-wave-sampler} sits at the bench, barely moving, and says, 'Noted. Seat the wedge before you take a sample. The rate is the point.' The ${npc:npc-capacity-auditor} checks the ladder with a pencil and says, 'I already checked. Seal the shelves with the rule. Bit rot only gets in where a label is missing.' A ${item:item-depth-comparison-card} and a ${item:item-capacity-comparison-slip} lie together on the bench.
+      Flaking labels and a dry smell. The vault is warmer than the storeys above, and the air over the benches moves in a faint haze. A ${item:item-sound-bench} sits on one side with a row of loose **tone wedges** beside it. A ${item:item-capacity-ladder} leans on the other with shelf labels peeling at the top. A ${item:item-signal-ledger} lies open on a stand between them, its two columns empty. The ${npc:npc-wave-sampler} sits at the bench, barely moving, and says, 'Noted. Use the sampling wedge on the sound bench before you take a sample. Then name the rate you measured.' The ${npc:npc-capacity-auditor} checks the ladder with a pencil and says, 'I already checked. Seal the shelves with the rule. Bit rot only gets in where a label is missing.' A ${item:item-depth-comparison-card} and a ${item:item-capacity-comparison-slip} lie together on the bench.
 
-      A label on the bench edge reads The wedges are loose. A sample taken without one drifts. A smaller card by the ladder reads Labels flake on the upper shelves. Bits and bytes climb in steps of 1024. The ledger waits with two empty columns for two results, and the auditor says, 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.' *North* returns to the hall.
+      A label on the bench edge reads The wedges are loose. A sample taken without one drifts. A smaller card by the ladder reads Labels flake on the upper shelves. Bytes climb in steps of 1024. The ledger waits with two empty columns for two results, and the auditor says, 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.' *North* returns to the hall.
     topicIds: [sound-representation, data-storage-units]
     exits:
       - { direction: north, to: room-relay-hall }
@@ -254,8 +254,8 @@ rooms:
       telegraph: Flaking labels and a dry smell.
       clues:
         - The wedges are loose. A sample taken without one drifts.
-        - Seat the wedge before you take a sample. The rate is the point.
-        - Labels flake on the upper shelves. Bits and bytes climb in steps of 1024.
+        - Use the sampling wedge on the sound bench before you take a sample. Then name the rate you measured.
+        - Labels flake on the upper shelves. Bytes climb in steps of 1024.
         - Seal the shelves with the rule. Bit rot only gets in where a label is missing.
         - Two empty columns wait for two signatures.
         - Write both results in the two columns. The lift door opens on its own. There is no signing to do.
@@ -473,7 +473,7 @@ items:
     aliases: [type legend, bin legend]
     portable: true
     description: >-
-      A folded card the bin warden holds against the bin labels. Printed across it are the words The legend names five kinds. Match each sample to its kind. The card is creased where a hand has pressed it against the rack many times.
+      A folded card the bin warden holds against the bin labels. Printed across it are the words The legend names five kinds. Match each sample to its kind. Below them, five lines. Boolean, a switch state. Character, one number, letter or symbol. Integer, a whole number. Real, a decimal. String, a run of characters. The card is creased where a hand has pressed it against the rack many times.
     initialRoom: room-relay-hall
     targetedUses:
       - targetId: item-bin-rack
@@ -491,6 +491,7 @@ items:
         sets no flag.
       clues:
         - The legend names five kinds. Match each sample to its kind.
+        - Below them, five lines. Boolean, a switch state. Character, one number, letter or symbol. Integer, a whole number. Real, a decimal. String, a run of characters.
 
   - id: item-integer-type-tag
     name: integer type tag
@@ -638,13 +639,13 @@ items:
           - { kind: set-flag, flag: mosaic-framed, value: true }
           - kind: message
             text: >-
-              You set the checked tile into the frame. It settles into the first
+              You set the glyph tile into the frame. It settles into the first
               slot and holds.
     authoring:
       useNotes: >-
         Taking the glyph tile sets no flag. It is the target of the stamp pad that
         sets `glyphs-verified` and of the depth comparison card that sets
-        `bit-depth-sound-image` (C5). USE the glyph tile on the mosaic frame on
+        `bit-depth-sound-image` (C5). Use the glyph tile on the mosaic frame on
         `room-mark-racks` sets `mosaic-framed`. The chipped corner and grey dust
         are the byte identical clue and telegraph for the racks.
       clues:
@@ -669,7 +670,7 @@ items:
               and the grey dust stays put.
     authoring:
       useNotes: >-
-        USE the stamp pad on the glyph tile on `room-mark-racks` sets
+        Use the stamp pad on the glyph tile on `room-mark-racks` sets
         `glyphs-verified`, which disarms `hazard-glyph-flake`. Taking the pad sets
         no flag. The pad's prose names the supported use stamp pad on glyph tile
         action so verify is read as a check rather than a typed command.
@@ -700,7 +701,7 @@ items:
     refusalText: >-
       The mark file is chained to the desk. Two empty slots wait for two results.
     description: >-
-      An open form chained to the rack desk, with two empty slots for two results. Its heading says Two empty slots wait for two results. The framer points at the second slot each time a result goes in.
+      Two empty slots wait for two results. The form records both results. Nothing is put into it.
     initialRoom: room-mark-racks
     authoring:
       fixtureNotes: >-
@@ -710,7 +711,7 @@ items:
         this item.
       clues:
         - Two empty slots wait for two results.
-        - Put both results in the two slots. The south arch opens on its own. There is no signing to do.
+        - Use the stamp pad on the tile first. Then use the glyph tile on the frame. The form records both. The south arch opens on its own. There is no signing to do.
 
   - id: item-capacity-comparison-slip
     name: capacity comparison slip
@@ -783,7 +784,7 @@ items:
         flag.
       clues:
         - The wedges are loose. A sample taken without one drifts.
-        - Seat the wedge before you take a sample. The rate is the point.
+        - Use the sampling wedge on the sound bench before you take a sample. Then name the rate you measured.
 
   - id: item-sound-bench
     name: sound bench
@@ -800,7 +801,7 @@ items:
         `wave-sampled` clue string and is the target of the tone wedge.
       clues:
         - The wedges are loose. A sample taken without one drifts.
-        - Seat the wedge before you take a sample. The rate is the point.
+        - Use the sampling wedge on the sound bench before you take a sample. Then name the rate you measured.
 
   - id: item-capacity-rule
     name: capacity rule
@@ -824,7 +825,7 @@ items:
         `capacity-sealed`, which feeds the vault sign off and disarms
         `hazard-bit-rot`. Taking the rule sets no flag.
       clues:
-        - Labels flake on the upper shelves. Bits and bytes climb in steps of 1024.
+        - Labels flake on the upper shelves. Bytes climb in steps of 1024.
         - Seal the shelves with the rule. Bit rot only gets in where a label is missing.
 
   - id: item-capacity-ladder
@@ -834,7 +835,7 @@ items:
     refusalText: >-
       The ladder is fixed to the racks. Its upper labels flake as you look at them.
     description: >-
-      A ladder fixed to the vault racks with a label at every rung. The upper labels are flaking away, and a card wired to the foot reads Labels flake on the upper shelves. Bits and bytes climb in steps of 1024. The auditor checks each label with a pencil.
+      A ladder fixed to the vault racks with a label at every rung. The upper labels are flaking away, and a card wired to the foot reads Labels flake on the upper shelves. Bytes climb in steps of 1024. The auditor checks each label with a pencil.
     initialRoom: room-signal-vault
     authoring:
       fixtureNotes: >-
@@ -843,7 +844,7 @@ items:
         destination for the ratio measure.
       telegraph: Flaking labels and a dry smell.
       clues:
-        - Labels flake on the upper shelves. Bits and bytes climb in steps of 1024.
+        - Labels flake on the upper shelves. Bytes climb in steps of 1024.
         - Seal the shelves with the rule. Bit rot only gets in where a label is missing.
 
   - id: item-signal-ledger

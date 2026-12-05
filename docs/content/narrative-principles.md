@@ -111,6 +111,36 @@ for examinable props, `portable`, in-world refusals and the confirmed
 [areas.md N8](../developer/areas.md#write-the-room-first): at most two paragraphs,
 usually 200–300 words unless extra detail is warranted.
 
+### Prose quality: the second reading
+
+This is the practical test for the [prime directive](#prime-directive) in any
+passage. A passage is ready when a 14 year old reader with only basic inference
+skills understands it after one reading and every sentence earns its place.
+Read the prose back and rewrite or remove:
+
+- a last clause that is a cryptic flourish and adds no information, such as
+  "The rate is the point.", where the reader cannot tell what the rate is for,
+  or a noun phrase used as a verdict without saying what it means;
+- a pronoun the reader has to resolve where two nouns compete;
+- a compressed clause, stacked metaphor or joke that hides the instruction;
+- dialogue that neither answers the question it was asked nor changes the
+  situation, or that merely restates the prompt or repeats a clue already
+  visible in the room (A3);
+- an epithet or catchphrase beyond the single recurring phrase A1 allows, or a
+  sentence rhythm repeated until it tires the reader;
+- a teaching line where too many clauses separate the formal term from its gloss
+  or example;
+- a hint or puzzle line that is clear about the verb but vague about the goal,
+  or the reverse;
+- a flat line where a concrete detail would cost the same words.
+
+Voice, dialect, dry humour and period pastiche are not awkwardness, and setup,
+texture and landing sentences still earn their place (§2). Do not remove a clue
+or a teaching fact to shorten a sentence. Clarity outranks brevity, and the
+prime directive outranks every rule except the harm floor (§8). A finding under
+this heading names the exact text, what the reader stumbles on, and a
+replacement that keeps the voice and any clue content.
+
 ### Tonal modes
 
 All text is second person, present tense, British English, in one deadpan

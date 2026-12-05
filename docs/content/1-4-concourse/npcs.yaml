@@ -21,8 +21,10 @@ authoring:
     - >-
       Sticky node reason: node-ai-1-4-concourse-tour is `isSticky: true` so the
       player can ask several of the nine short questions in one conversation
-      without the node closing after the first. The area default keeps the node
-      open, and `bye` ends it.
+      without the node closing after the first. Because the node is sticky, each
+      node topic is gated on both `in-node` and `in-room` for
+      room-1-4-concourse, so its menu line appears only inside the House of
+      Wisdom. The area default keeps the node open, and `bye` ends it.
     - >-
       Area variation: sincere admiration for the scholars and the geometric
       art, self-regarding about the reconstruction and its coordinate method,
@@ -84,7 +86,14 @@ conversationTopics:
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
     isActive:
-      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+      kind: all
+      of:
+        - {
+            kind: in-node,
+            actorId: npc-the-ai,
+            nodeId: node-ai-1-4-concourse-tour,
+          }
+        - { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
         A scholar of the Islamic Golden Age in Baghdad, in the 9th century. He
@@ -99,7 +108,14 @@ conversationTopics:
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
     isActive:
-      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+      kind: all
+      of:
+        - {
+            kind: in-node,
+            actorId: npc-the-ai,
+            nodeId: node-ai-1-4-concourse-tour,
+          }
+        - { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
         Those numerals came from India, and scholars in Baghdad carried them
@@ -113,7 +129,14 @@ conversationTopics:
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
     isActive:
-      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+      kind: all
+      of:
+        - {
+            kind: in-node,
+            actorId: npc-the-ai,
+            nodeId: node-ai-1-4-concourse-tour,
+          }
+        - { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
         The craftsmen set the patterns with a compass and a straightedge. I
@@ -128,7 +151,14 @@ conversationTopics:
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
     isActive:
-      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+      kind: all
+      of:
+        - {
+            kind: in-node,
+            actorId: npc-the-ai,
+            nodeId: node-ai-1-4-concourse-tour,
+          }
+        - { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
         An instrument older than Baghdad, refined by astronomers here. It finds
@@ -142,7 +172,14 @@ conversationTopics:
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
     isActive:
-      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+      kind: all
+      of:
+        - {
+            kind: in-node,
+            actorId: npc-the-ai,
+            nodeId: node-ai-1-4-concourse-tour,
+          }
+        - { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
         Al-Kindi, a scholar of Baghdad in the 9th century. He wrote down how to
@@ -157,7 +194,14 @@ conversationTopics:
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
     isActive:
-      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+      kind: all
+      of:
+        - {
+            kind: in-node,
+            actorId: npc-the-ai,
+            nodeId: node-ai-1-4-concourse-tour,
+          }
+        - { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
         Al-Jazari wrote down designs for water clocks and automata, the
@@ -171,7 +215,14 @@ conversationTopics:
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
     isActive:
-      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+      kind: all
+      of:
+        - {
+            kind: in-node,
+            actorId: npc-the-ai,
+            nodeId: node-ai-1-4-concourse-tour,
+          }
+        - { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
         The mihrab marks the direction of prayer. I left it plain. Some things
@@ -185,7 +236,14 @@ conversationTopics:
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
     isActive:
-      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+      kind: all
+      of:
+        - {
+            kind: in-node,
+            actorId: npc-the-ai,
+            nodeId: node-ai-1-4-concourse-tour,
+          }
+        - { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
         Three sections are not yet opened. They are searching and sorting,
@@ -200,7 +258,14 @@ conversationTopics:
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
     isActive:
-      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+      kind: all
+      of:
+        - {
+            kind: in-node,
+            actorId: npc-the-ai,
+            nodeId: node-ai-1-4-concourse-tour,
+          }
+        - { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
         South returns to the Network Hub. East goes to the Pattern Mill, where
@@ -216,16 +281,17 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
-        The treatise is the place to start. The rest of the room is arranged
-        around it. I arranged it. You may have noticed.
+        Start at the treatise on the lectern. It is open at a worked equation,
+        and the margin note is mine. I keep the book where I can see the
+        working.
       - >-
-        The tiles are worth a look, and the numeral board, and the astrolabe.
-        The mihrab is not mine. The archways are not finished. I am telling you
-        this so that you do not ask.
+        The numeral board is worth a look. The small circle holds an empty
+        column, and I have nothing to add to it. I did not invent it, and I am
+        not embarrassed about that.
       - >-
-        South goes back to the Network Hub. East goes to the Pattern Mill. The
-        archways go nowhere. I have labelled them anyway. Labelling is a kind of
-        progress.
+        The mihrab is the one thing here I left alone. The tiles, the astrolabe
+        and the clock I rebuilt to my own satisfaction. That plain stone I did
+        not touch.
     strategy: { kind: rotating }
     effects: []
     prompt: (What is worth looking at?)

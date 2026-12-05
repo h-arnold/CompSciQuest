@@ -48,7 +48,7 @@ export const USE_INTERACTIONS: readonly FlagInteraction[] = [
     targetId: 'item-counting-ratchet',
     roomId: 'room-weft-counter',
     flags: ['slip-tooth-pried'],
-    text: 'The slip tooth comes out of the ratchet. The chalk line reads count = count + 1.',
+    text: "You slip the pry under the ratchet's rim and lift the cousin's extra +1 tooth out. The chalk line reads count = count + 1.",
   },
   {
     itemId: 'item-shed-plate',

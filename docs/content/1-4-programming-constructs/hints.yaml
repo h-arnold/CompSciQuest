@@ -8,6 +8,10 @@ kind: hint
 areaId: 1-4-programming-constructs
 status: approved
 topicIds: [algorithms-and-pseudocode, programming-constructs]
+authoring:
+  notes: >-
+    The slip tooth is the player's pry tool. The cousin's extra tooth is the one
+    stamped +1 on its back, with no number on the rim.
 
 hintSequences:
   # ──────────────────────────────────────────────────────────────────────────
@@ -19,8 +23,8 @@ hintSequences:
     levels:
       - level: 1
         text: >-
-          The Loomwright's counter is where the demonstration runs. Its card
-          shows one mill pattern written two ways at once. Lines of pseudo code
+          The Loomwright's counter is where the demonstration runs. The
+          demonstration's card shows one mill pattern written two ways at once. Lines of pseudo code
           run down the page, and the same routine is drawn as a flowchart. Read
           the paper once to follow the run, then read it line by line before you
           commit to an answer. The shapes stencilled into the Bureau woodwork
@@ -53,8 +57,8 @@ hintSequences:
           and the other waits, and the cloth must not walk both. When the quiz
           asks what the pattern will produce, follow the arrows the loom would.
           Start at the rounded terminator and finish at the rounded terminator.
-          Let each shape say the one thing shapes say. Then say what sits on the
-          rail at the end, in your own words, one figure to a line.
+          Let each shape carry its one meaning. Then say what sits on the rail
+          at the end, in your own words, one output figure per line.
         unlock:
           {
             kind: counter-at-least,
@@ -73,9 +77,9 @@ hintSequences:
       - level: 1
         text: >-
           The Warp Dresser keeps a pattern paper pinned beside her rail. Read
-          the numbers on the paper before you move a shade card. The numbers say
-          which shade comes first, which comes next and which comes last. If the
-          figures are hard to follow, ask the Dresser to read the paper aloud
+          the order on the paper before you move a shade card. The paper names
+          the five steps in order: ground, first stripe, cross-stripe, border,
+          hem. If the order is hard to follow, ask the Dresser to read it aloud
           again.
         unlock:
           {
@@ -86,9 +90,9 @@ hintSequences:
       - level: 2
         text: >-
           Sequence is the formal name for one step after another. The mill calls
-          it the dressing order. Read the paper's numbers first, then hang each
-          shade card on the hanger that carries its number. Work from ground to
-          first stripe, then cross stripe, then border, then hem. A card hung
+          it the dressing order. Read the paper's five steps first, then hang the
+          shade cards on the step hangers in that order. Work from ground
+          to first stripe, then cross-stripe, then border, then hem. A card hung
           out of turn shows across the whole cloth, so let no later step jump
           the queue.
         unlock:
@@ -100,9 +104,10 @@ hintSequences:
       - level: 3
         text: >-
           The Warp Walk reads the hangers from ground to hem. It lights the
-          threading proof only when each card carries the number the paper gave
-          it and no step has jumped the queue. Work the order out from the paper
-          yourself, then let the Walk check it.
+          threading proof only when the cards hang in the paper's order and no
+          step has jumped the queue. Work the order out from the paper
+          yourself, put each shade card on its step hanger in that order, then
+          let the Walk check it.
         unlock:
           {
             kind: counter-at-least,
@@ -122,10 +127,11 @@ hintSequences:
       - level: 1
         text: >-
           The court sends every pick through as urgent, and not one of them says
-          routine on its face. Watch what the condition on the plate does.
-          The mill calls it which colours lift. Selection is the formal name. A condition lifts some threads
-          and drops the rest, and no pick runs both arms of a branch. Read the
-          condition before you decide where a pick goes.
+          routine on its face. Watch what the condition on the plate will do once
+          the plate is back. In the mill, the condition decides which colours
+          lift. Selection is the formal name for that decision. A condition lifts
+          some threads and drops the rest, and no pick runs both arms of a
+          branch. Read the condition before you decide where a pick goes.
         unlock:
           {
             kind: counter-at-least,
@@ -137,8 +143,8 @@ hintSequences:
           The plate's condition chooses and the pick obeys it. A pick that
           satisfies the condition takes the if arm. A pick that fails it takes
           the else arm. A pick offered where no arm waits is filed with no arm
-          at all. The shed plate belongs in the diamond slot and the else plate
-          in the plain rectangular one. Neither arm runs until both plates sit
+          at all. Put the shed plate in the diamond slot and the else plate in
+          the plain rectangular one. Neither arm runs until both plates sit
           home. Read the condition before you route the tray's picks 9, 12 and
           15. Those numbers are the court's rehearsals, not the cloth itself.
         unlock:
@@ -149,9 +155,10 @@ hintSequences:
           }
       - level: 3
         text: >-
-          Seat the shed plate in its diamond slot and the else plate in its
-          plain rectangular one. Then route the tray one pick at a time by the
-          plate's condition before you call the court done. The arm a pick takes
+          Put the shed plate in its diamond slot and the else plate in its
+          plain rectangular one. Then use the pick trolley to route the tray one
+          pick at a time by the plate's condition before you call the court done.
+          The arm a pick takes
           is the condition's decree, never the pick's wish. Watch the pick-pile
           as you route. With the else plate seated, a pick that fails the
           condition posts routine and the pile holds. A routine label among the
@@ -176,8 +183,8 @@ hintSequences:
           The Weft Tally counts everything, including her own passes and
           Tuesdays. A bound of ten means ten to the pattern, no more and no
           fewer. Ask her to count aloud again before you run the loom. Let the
-          chalk on the bailing bench show what the bound divides. The chalk
-          keeps whole bundles only, with the remainder posted over.
+          chalk on the bailing bench show the division. It keeps whole bundles
+          only, and the remainder is left over.
         unlock:
           {
             kind: counter-at-least,
@@ -188,20 +195,21 @@ hintSequences:
         text: >-
           Iteration with a set count keeps its promise through an incremental
           count. Each pass adds one, as in `count = count + 1`, and the bound
-          stops the asking. The slip tooth is the cousin's addition. It has been
+          stops the asking. The extra tooth is the cousin's addition. It has been
           telling the ratchet otherwise, so the loom cannot hold ten.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-weft-tally, value: 1 }
       - level: 3
         text: >-
-          Look again at the slip tooth and the counting ratchet. The tooth is
-          the cousin's addition, stamped +1 on its back. The ratchet sits half
-          lifted from its cradle. Pry the extra tooth out, then set the ratchet
-          back in its cradle so one tooth serves one pass. Setting it back
-          alone leaves that extra tooth in the count, still lying to it. Make
-          your prediction to the Weft Tally before the loom runs. Seat the
-          bound at ten and let the chalk say what the remainder does. A
-          pattern posts whole bundles only, never the drift a tooth slips in.
+          Look again at the extra tooth and the counting ratchet. The extra tooth
+          is the cousin's addition, stamped +1 on its back. The ratchet sits half
+          lifted from its cradle. Use the slip tooth on the counting ratchet to
+          pry the extra tooth out. Then use the counting ratchet to set the
+          ratchet back in its cradle, so one tooth serves one pass. Setting the
+          ratchet back alone leaves the extra tooth in the count, still lying to
+          it. Make your prediction to the Weft Tally before the loom runs. Set
+          the bound at ten and let the chalk say what the remainder does. A
+          pattern posts whole bundles only. The remainder is left over.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-weft-tally, value: 2 }
     autoOfferAfter: 1
@@ -216,11 +224,11 @@ hintSequences:
     levels:
       - level: 1
         text: >-
-          The corridor loom weaves its edge on and on because the exit plate
-          wants its until back. A run of repeats with no ending is a queue
-          without a desk. The counterfoil drawer at the Warden's end of the room
-          holds paperwork that ends a loop. The rogue thread is a signal, not a
-          datum, and filings go where filings go.
+          The corridor loom weaves its edge on and on because the condition
+          plate is not in the exit frame. A run of repeats with no ending is a
+          queue without a desk. The counterfoil drawer at the Warden's end of
+          the room is where the mill keeps its signals. The rogue thread is a
+          signal, not a datum, so it belongs in that drawer.
         unlock:
           {
             kind: counter-at-least,
@@ -232,18 +240,19 @@ hintSequences:
           Iteration that runs until a condition is met starts with the body and
           asks its question after. While the cloth is nice is how the cousin
           left it, and that is no condition at all. The until plate restores the
-          bound. The rogue thread is the mill's rogue value, the dyed colour that
-          never arises in this pattern. It reads minus one. It goes to the
+          bound. The rogue thread is the mill's name for the rogue value, the
+          dyed colour that never arises in this pattern. It reads minus one. It
+          goes to the
           counterfoil drawer, filed like any other signal the mill cannot weave.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-selvedge, value: 1 }
       - level: 3
         text: >-
-          The until plate goes on the exit gate so the loom asks its question
-          at the end of each pass. File the single rogue thread in the
+          Put the until plate on the exit frame so the loom asks its question
+          at the end of each pass. Put the single rogue thread in the
           counterfoil drawer where the mill keeps its signals, or the selvedge
           never ends and the whist evening at the back of the weft never closes
-          either. The edge stops because the work says so. The Warden's
+          either. The edge ends when the pattern's condition is met. The Warden's
           patience, budgeted as it is, thanks you.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-selvedge, value: 2 }
@@ -274,8 +283,8 @@ hintSequences:
           ground. Selection lifts by condition. The tally's bound holds at ten,
           and the until plate ends the edge. One algorithm is drawn twice, once
           in pseudo code and once in shapes, with input to output in a straight
-          run. The joining is synthesis. Each construct is the same algorithm
-          seen from a different room.
+          run. The joining is synthesis. Each construct is one part of the same
+          algorithm, seen from a different room.
         unlock:
           {
             kind: counter-at-least,
@@ -338,9 +347,10 @@ hintSequences:
           }
       - level: 3
         text: >-
-          Carry the wire to the window and seat it on the intake bell's hook so
-          the instrument can speak again. Then work the plate's rack one address
-          at a time. Where a word stands that no place answers to, read the
+          Use the bell wire on the intake bell to seat it on the hook so the
+          instrument can speak again. Then use the addressing plate to work its
+          letter rack one address at a time. Where a word stands that no place
+          answers to, read the
           letters around it and decide which word the pass replaced. Set that
           name back letter by letter until the line reads as a place again. Work
           the rack through every address before you call the trade open. The

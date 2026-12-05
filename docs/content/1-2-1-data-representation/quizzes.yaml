@@ -319,7 +319,7 @@ quizzes:
       - kind: message
         text: >-
           The sampler caps the pen and says nothing more. Noted. The bench is as
-          you left it. Seat the wedge before you take the sample.
+          you left it. Use the sampling wedge on the sound bench before you take the sample.
     authoring:
       teachingIntent: >-
         Digital storage of sound from §1.2.1 L657 to L672. Sample, channels,

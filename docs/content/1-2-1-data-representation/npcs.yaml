@@ -142,7 +142,7 @@ actors:
       voiceSamples:
         toneMode: comic and whimsical, deadpan minimal
         addressForm: second person present, the pupil as someone taking a reading
-        sampleLine: 'Noted. Seat the wedge before you take a sample. The rate is the point.'
+        sampleLine: 'Noted. Use the sampling wedge on the sound bench before you take a sample. Then name the rate you measured.'
         recurringPhrase: 'Noted.'
 
   - id: npc-capacity-auditor
@@ -354,7 +354,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-counting-deck }
     responses:
       - >-
-        He tosses you a small tag. 'Take the integer type tag down to the type bins in the hall. Whole numbers become binary addition once you have linked them. I want the integer crate confirmed before I call this sum finished.'
+        He taps the small tag clipped to his sleeve. 'Take the integer type tag down to the type bins in the hall. Whole numbers become binary addition once you have linked them. I want the integer crate confirmed before I call this sum finished.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the surveyor about the integer tag.)
@@ -467,7 +467,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
-        He points to the two empty slots on the form. 'Two empty slots wait for two results.' He sets the form beside the frame. 'Put both results in the two slots. The south arch opens on its own. There is no signing to do.'
+        He points to the two empty slots on the form. 'Two empty slots wait for two results.' He sets the form beside the frame. 'Use the stamp pad on the tile first. Then use the glyph tile on the frame. The form records both. The south arch opens on its own. There is no signing to do.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the framer about the mark file.)
@@ -487,7 +487,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
-        He dusts the frame's lower rail. 'Forgive the frame. It accepts a checked tile and nothing else, and I agree with it completely.'
+        He dusts the frame's lower rail. 'Forgive the frame. It accepts only a tile I have checked. I agree with it completely.'
       - >-
         He regards the registrar's row with respect and worry. 'Her tiles are neat. My frame is particular.'
       - >-
@@ -522,7 +522,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
-        She nudges a loose wedge. 'The wedges are loose. A sample taken without one drifts.' She seats it square. 'Seat the wedge before you take a sample. The rate is the point.'
+        She nudges a loose wedge. 'The wedges are loose. A sample taken without one drifts.' She seats it square. 'Use the sampling wedge on the sound bench before you take a sample. Then name the rate you measured.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the sampler about the bench.)
@@ -577,7 +577,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
-        He runs a finger along a flaking label. 'Labels flake on the upper shelves. Bits and bytes climb in steps of 1024.' He sets the rule against the ladder. 'Seal the shelves with the rule. Bit rot only gets in where a label is missing.'
+        He runs a finger along a flaking label. 'Labels flake on the upper shelves. Bytes climb in steps of 1024.' He sets the rule against the ladder. 'Seal the shelves with the rule. Bit rot only gets in where a label is missing.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the auditor about the ladder.)
