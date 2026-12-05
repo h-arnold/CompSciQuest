@@ -30,7 +30,7 @@ const UNLOCK_PREPOSITIONS: ReadonlySet<string> = new Set(['with', 'using']);
 // The natural `unlock <target>` attempt names only the lock. Teach the
 // documented item-first form in voice rather than ending on a parser refusal
 // (application-and-ui.md §5.1/§5.2; areas.md N5).
-const UNLOCK_NUDGE = 'That lock wants a key in hand; try the key first.';
+const UNLOCK_NUDGE = 'That lock wants a key in hand. Try the key first.';
 
 // Authored IDs use hyphens between words; the tokenizer spells them with
 // spaces. Compare a typed phrase against IDs under the same spelling.
@@ -124,9 +124,6 @@ function singleIdCommand(kind: string, id: string): Command | undefined {
     }
     case 'close': {
       return { kind: 'close', targetId: id };
-    }
-    case 'talk-to': {
-      return { kind: 'talk-to', actorId: id };
     }
     default: {
       return undefined;
@@ -295,6 +292,25 @@ function unlockCommand(
   return unknown();
 }
 
+// `talk-to`, `ask` and `tell` address an actor before an optional `about`
+// clause. The tokens have already had one leading article dropped. The subject
+// after `about` is ignored: topic selection stays on the numbered menu
+// (npcs.md §3). Only a resolved actor ID yields talk-to; an item or scenery ID
+// stays unknown rather than becoming a silent no-op.
+function talkToCommand(
+  tokens: readonly string[],
+  resolve: (phrase: string) => string | undefined,
+  bundle: ContentBundle,
+  unknown: () => Command,
+): Command {
+  const aboutIndex = tokens.indexOf('about');
+  const actorTokens = aboutIndex === -1 ? tokens : tokens.slice(0, aboutIndex);
+  const id = resolve(actorTokens.join(' '));
+  return id === undefined || bundle.actors.getById(id) === undefined
+    ? unknown()
+    : { kind: 'talk-to', actorId: id };
+}
+
 function targetedCommand(
   verb: string,
   tokens: readonly string[],
@@ -303,6 +319,9 @@ function targetedCommand(
   unknown: () => Command,
 ): Command {
   switch (verb) {
+    case 'talk-to': {
+      return talkToCommand(tokens, resolve, bundle, unknown);
+    }
     case 'give':
     case 'show': {
       return conversationCommand(verb, tokens, resolve, bundle, unknown);

@@ -22,7 +22,7 @@ import {
 } from '../fixtures/wardW7Infrastructure';
 
 // Pinned once: the accepted in-world nudge for the one-target unlock form.
-const NUDGE = 'That lock wants a key in hand; try the key first.';
+const NUDGE = 'That lock wants a key in hand. Try the key first.';
 const GENERIC_REFUSAL = "I don't understand that.";
 const UNLOCK_FLAG = `container-unlocked:${W7_CABINET_ID}`;
 
@@ -43,7 +43,7 @@ function handleRaw(
 }
 
 describe('W7 unlock nudge — one-target form (application-and-ui.md §5.1/§5.2; areas.md N5)', () => {
-  it('W7UN-01: unlock <target> with no acting item gives the in-voice nudge, never the bare generic refusal', async () => {
+  it('W7C-22 (W7UN-01): unlock <target> with no acting item gives the in-voice nudge, never the bare generic refusal', async () => {
     const table = await loadVerbTable();
 
     for (const hasKey of [false, true]) {

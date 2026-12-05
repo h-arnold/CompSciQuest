@@ -99,6 +99,13 @@ describe('parser verb table', () => {
     expect(long.nounPhrases).toEqual(['lamp']);
   });
 
+  it('W7C-13: read maps to the canonical examine verb', async () => {
+    const parsed = await parse('read lamp');
+
+    expect(parsed.verb).toBe(EXAMINE);
+    expect(parsed.nounPhrases).toEqual(['lamp']);
+  });
+
   it('P-PARSE-07: shut maps to the canonical close verb', async () => {
     const parsed = await parse('shut door');
 
@@ -125,6 +132,16 @@ describe('parser verb table', () => {
 
     expect(parsed.verb).toBe(TALK);
     expect(parsed.nounPhrases).toEqual(['guide']);
+  });
+
+  it.each([
+    ['W7C-01', 'ask guide'],
+    ['W7C-02', 'tell guide'],
+  ] as const)('%s: %s maps to the canonical talk-to verb', async (id, raw) => {
+    const parsed = await parse(raw);
+
+    expect(parsed.verb, id).toBe(TALK);
+    expect(parsed.nounPhrases, id).toEqual(['guide']);
   });
 
   it('P-PARSE-11: goodbye maps to the canonical bye verb', async () => {

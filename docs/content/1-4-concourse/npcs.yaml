@@ -1,0 +1,248 @@
+kind: npc
+areaId: 1-4-concourse
+status: approved
+topicIds: []
+
+authoring:
+  conventions:
+    - >-
+      npc-the-ai is a game-wide actor declared in entry-interface/npcs.yaml and
+      bound across cards (content-toolchain.md §2); it needs no new profile
+      here. Its role in the House of Wisdom is greeter only: it owns no quiz,
+      puzzle, flag, gate, teaching beat or coverage evidence in this area.
+      topicIds is empty, and no actor state is added.
+    - >-
+      Implemented greeting binding (D2): topic-ai-1-4-concourse-greeting is an
+      `ask` match with empty `objectIds`, `in-room` on room-1-4-concourse,
+      `strategy: once`, a single `enter-node` effect into
+      node-ai-1-4-concourse-tour, the prompt "(What is this room?)" and no
+      keywords. A bare `talk-to ai` starts the conversation silently and the
+      greeting's menu line carries that prompt.
+    - >-
+      Sticky node reason: node-ai-1-4-concourse-tour is `isSticky: true` so the
+      player can ask several of the nine short questions in one conversation
+      without the node closing after the first. The area default keeps the node
+      open, and `bye` ends it.
+    - >-
+      Area variation: sincere admiration for the scholars and the geometric
+      art, self-regarding about the reconstruction and its coordinate method,
+      warm and flattering to the pupil. The sting is aimed at the AI's own
+      cleverness or at the pupil's pace, never at the civilisation or the
+      religion.
+    - >-
+      Harm floor: never mock the civilisation, the religion or religious
+      practice, never claim to be part of the civilisation, never claim
+      personhood or that it thinks or feels as a person does, never present its
+      opinion as an assessed fact, and never explain its own joke.
+    - >-
+      Course-fact boundary: the history is enrichment, not Unit 1. No quiz,
+      hint, score, gate or coverage entry hangs on the room. The treatise does
+      not teach pseudocode or the five shapes (algorithms-and-pseudocode), the
+      numeral board does not teach denary, binary or hexadecimal conversion
+      (number-conversion), and the cipher wheel creates no cryptography topic.
+      The AI's lines follow the room card's `authoring.accuracy`.
+    - >-
+      Exclusion note: the global topic-ai-default is excluded here by the new
+      `in-area` entry for area-1-4-concourse in entry-interface/npcs.yaml, so
+      its stale east-to-hub-then-south line is unreachable. The area-scoped
+      topic-ai-1-4-concourse-default is the local fallback before and inside
+      the node.
+    - >-
+      Accuracy: al-Khwarizmi worked in Baghdad in the 9th century, not in
+      antiquity, and the word algorithm comes from his name. Zero and place
+      value came from India. The House of Wisdom was a royal library. The room
+      is the AI's madrassa, named for the library, and formal madrasas
+      developed later than al-Khwarizmi, so the room is a reconstruction and
+      not a historical claim.
+    - >-
+      D2: every topic ID and the node ID here are editor-approved, and this
+      card adds no new IDs or aliases.
+
+actors: []
+actorStates: []
+
+conversationTopics:
+  - id: topic-ai-1-4-concourse-greeting
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-1-4-concourse }
+    responses:
+      - |
+        This is the room that leads to the algorithms you will meet in the mill. They begin with al-Khwarizmi, a scholar of the Islamic Golden Age in the 9th century. The word algorithm comes from his name, and his written methods are the ancestors of the ones taught beyond the east door.
+
+        I built this room as a madrassa (a school beside a mosque, where scholars taught and students copied the books they studied) because I admire people who write their methods down. I named it for the House of Wisdom, the royal library in Baghdad where al-Khwarizmi worked. The rest of the room is yours to look at. I have more to say about this room.
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: enter-node,
+          actorId: npc-the-ai,
+          nodeId: node-ai-1-4-concourse-tour,
+        }
+    prompt: (What is this room?)
+
+  - id: topic-ai-1-4-concourse-khwarizmi
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+    responses:
+      - >-
+        A scholar of the Islamic Golden Age in Baghdad, in the 9th century. He
+        wrote down methods for solving equations, and his name became the word
+        algorithm. His treatise is on the lectern. He did the writing, and I did
+        the tidying.
+    strategy: { kind: once }
+    effects: []
+    prompt: (Who was al-Khwarizmi?)
+
+  - id: topic-ai-1-4-concourse-numerals
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+    responses:
+      - >-
+        Those numerals came from India, and scholars in Baghdad carried them
+        west. The small circle holds an empty column so the other marks keep
+        their places. I did not invent it. I recognised how good it was.
+    strategy: { kind: once }
+    effects: []
+    prompt: (What is the numeral board?)
+
+  - id: topic-ai-1-4-concourse-tiles
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+    responses:
+      - >-
+        The craftsmen set the patterns with a compass and a straightedge. I
+        rebuilt this panel from their pattern. I can hold every corner in
+        coordinates and draw the same wall again. We agree on the result. I am
+        faster. They were better company.
+    strategy: { kind: once }
+    effects: []
+    prompt: (Why the tiles?)
+
+  - id: topic-ai-1-4-concourse-astrolabe
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+    responses:
+      - >-
+        An instrument older than Baghdad, refined by astronomers here. It finds
+        the time, the height of a star and the direction of prayer. I can do all
+        three without a brass disc. I keep the disc because it is a good object.
+    strategy: { kind: once }
+    effects: []
+    prompt: (What is the astrolabe?)
+
+  - id: topic-ai-1-4-concourse-cipher
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+    responses:
+      - >-
+        Al-Kindi, a scholar of Baghdad in the 9th century. He wrote down how to
+        break a substitution cipher, a code where one letter stands for another,
+        by counting letters. His account is one of the first written records of
+        the method. I count faster. He explained it first.
+    strategy: { kind: once }
+    effects: []
+    prompt: (What is the cipher wheel?)
+
+  - id: topic-ai-1-4-concourse-water-clock
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+    responses:
+      - >-
+        Al-Jazari wrote down designs for water clocks and automata, the
+        self-moving devices, around 1206, so other people could build them. The
+        drip is the part I like. It happens in the room, not in a calculation.
+    strategy: { kind: once }
+    effects: []
+    prompt: (What is the water clock?)
+
+  - id: topic-ai-1-4-concourse-mihrab
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+    responses:
+      - >-
+        The mihrab marks the direction of prayer. I left it plain. Some things
+        are not mine to make. I have made a great deal in this room and I am
+        pleased with it. That is not the same as making everything.
+    strategy: { kind: once }
+    effects: []
+    prompt: (Why is the mihrab plain?)
+
+  - id: topic-ai-1-4-concourse-archways
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+    responses:
+      - >-
+        Three sections are not yet opened. They are searching and sorting,
+        maintainable programs, and validation and verification. I have the plans
+        but not the rooms. The paper says returned to sender. I have not sent
+        anything.
+    strategy: { kind: once }
+    effects: []
+    prompt: (What are the sealed archways?)
+
+  - id: topic-ai-1-4-concourse-doors
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      { kind: in-node, actorId: npc-the-ai, nodeId: node-ai-1-4-concourse-tour }
+    responses:
+      - >-
+        South returns to the Network Hub. East goes to the Pattern Mill, where
+        the algorithms are taught. The three archways go nowhere yet. I would
+        not stand there waiting.
+    strategy: { kind: once }
+    effects: []
+    prompt: (Where do the doors lead?)
+
+  - id: topic-ai-1-4-concourse-default
+    actorId: npc-the-ai
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-1-4-concourse }
+    responses:
+      - >-
+        The treatise is the place to start. The rest of the room is arranged
+        around it. I arranged it. You may have noticed.
+      - >-
+        The tiles are worth a look, and the numeral board, and the astrolabe.
+        The mihrab is not mine. The archways are not finished. I am telling you
+        this so that you do not ask.
+      - >-
+        South goes back to the Network Hub. East goes to the Pattern Mill. The
+        archways go nowhere. I have labelled them anyway. Labelling is a kind of
+        progress.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (What is worth looking at?)
+
+conversationNodes:
+  - id: node-ai-1-4-concourse-tour
+    actorId: npc-the-ai
+    isSticky: true
+    topicIds:
+      - topic-ai-1-4-concourse-khwarizmi
+      - topic-ai-1-4-concourse-numerals
+      - topic-ai-1-4-concourse-tiles
+      - topic-ai-1-4-concourse-astrolabe
+      - topic-ai-1-4-concourse-cipher
+      - topic-ai-1-4-concourse-water-clock
+      - topic-ai-1-4-concourse-mihrab
+      - topic-ai-1-4-concourse-archways
+      - topic-ai-1-4-concourse-doors
+      - topic-ai-1-4-concourse-default
+    defaultTopicId: topic-ai-1-4-concourse-default

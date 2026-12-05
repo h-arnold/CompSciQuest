@@ -1,0 +1,106 @@
+// W7C-12: out-of-room and absence behaviour is unchanged by the ask/tell
+// aliases. A resolvable out-of-room actor still yields a `talk-to` command, and
+// when no topic or default answers and the mandatory room evidence is unmet,
+// the single existing message `You cannot see that here.` is emitted with no
+// topic effects, no topic-use change and no state change (npcs.md §3, §4 step 3;
+// application-and-ui.md §5.2). Every collaborator is an injected in-memory fake.
+import { describe, expect, it } from 'vitest';
+import { resolveGameCommand } from '../../src/application/commandResolution';
+import type { ItemDefinition } from '../../src/content/ItemDefinition';
+import type { GameState } from '../../src/core/GameState';
+import {
+  conversationOf,
+  FIRST_ACTOR_ID,
+  FIRST_ALIAS,
+  messagesOf,
+  sessionBundle,
+  sessionGame,
+  sessionState,
+} from '../fixtures/conversationSession';
+import { topic } from '../fixtures/npcs';
+
+const ABSENCE = 'You cannot see that here.';
+const NON_MESSAGE_CHANGE_TYPES = new Set([
+  'flag-changed',
+  'item-moved',
+  'score-changed',
+]);
+const LAMP_ID = 'lamp';
+const LAMP: ItemDefinition = {
+  id: LAMP_ID,
+  name: 'lamp',
+  aliases: ['lamp'],
+  portable: true,
+  description: 'A small lamp.',
+  initialRoom: 'room-stub-start',
+};
+const ELSEWHERE_ROOM = 'room-elsewhere';
+const ELSEWHERE_TOPIC_ID = 'topic-elsewhere-room';
+
+function outOfRoomBundle() {
+  return sessionBundle({
+    items: [LAMP],
+    topics: [
+      topic({
+        id: ELSEWHERE_TOPIC_ID,
+        actorId: FIRST_ACTOR_ID,
+        // Not a default catch-all: the subject can only be a concrete topic and
+        // its mandatory positive room evidence is unmet in the player's room.
+        match: { kind: 'ask', objectIds: ['item-elsewhere'] },
+        isActive: {
+          kind: 'all',
+          of: [{ kind: 'in-room', roomId: ELSEWHERE_ROOM }],
+        },
+        responses: ['The fixture lesson reply must not be spoken.'],
+        strategy: { kind: 'sequence' },
+      }),
+    ],
+  });
+}
+
+function snapshot(state: GameState): string {
+  return JSON.stringify({
+    player: state.player,
+    rooms: state.rooms,
+    npcs: state.npcs,
+    flags: state.flags,
+  });
+}
+
+describe('talk-to presence and absence (npcs.md §3, §4 step 3)', () => {
+  it('W7C-12: a resolvable out-of-room actor still yields talk-to, and absence keeps one message with no state change', () => {
+    const bundle = outOfRoomBundle();
+    const state = sessionState();
+    const beforeResolution = snapshot(state);
+
+    expect(
+      resolveGameCommand(`talk-to ${FIRST_ALIAS}`, state, bundle),
+      'an out-of-room actor is still resolvable for talk-to',
+    ).toEqual({ kind: 'talk-to', actorId: FIRST_ACTOR_ID });
+    expect(
+      resolveGameCommand(`show ${FIRST_ALIAS} lamp`, state, bundle),
+      'the show command itself is not the unknown branch',
+    ).toEqual({ kind: 'show', actorId: FIRST_ACTOR_ID, itemId: LAMP_ID });
+    expect(snapshot(state)).toBe(beforeResolution);
+
+    const { game, state: live } = sessionGame({ bundle, state });
+    const beforeTurn = snapshot(live);
+    const usesBefore = JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses);
+
+    const events = game.submit(`show ${FIRST_ALIAS} lamp`);
+
+    expect(messagesOf(events)).toEqual([ABSENCE]);
+    expect(conversationOf(live)?.actorId).toBe(FIRST_ACTOR_ID);
+    expect(
+      events.filter((event) => NON_MESSAGE_CHANGE_TYPES.has(event.type)),
+      'the absence branch applies no topic effects',
+    ).toEqual([]);
+    expect(
+      JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses),
+      'the absence branch counts no topic use',
+    ).toBe(usesBefore);
+    expect(snapshot(live), 'the absence branch changes no gameplay state').toBe(
+      beforeTurn,
+    );
+  });
+});

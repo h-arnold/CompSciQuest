@@ -105,7 +105,7 @@ test('ENG25-CITATION-01: authored topic titles and status render without a spec 
   const panel = page.locator('.score-panel');
   const lines = await panel.locator('div').allTextContents();
   for (const topic of chosen) {
-    expect(lines).toContain(`${topic.title} — ${topic.status}`);
+    expect(lines).toContain(`${topic.title}: ${topic.status}`);
     expect(topic.specReference.length).toBeGreaterThan(0);
   }
   const panelText = lines.join('\n');

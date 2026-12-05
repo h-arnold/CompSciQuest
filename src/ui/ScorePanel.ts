@@ -9,11 +9,11 @@ import type {
 import { appendLine } from './appendLine';
 
 function renderTopic(parent: HTMLElement, topic: SpecTopicView): void {
-  appendLine(parent, `${topic.title} — ${topic.label ?? topic.status}`);
+  appendLine(parent, `${topic.title}: ${topic.label ?? topic.status}`);
 }
 
 function renderArea(parent: HTMLElement, area: AreaProgressView): void {
-  appendLine(parent, `${area.worldName} — ${area.areaName}`);
+  appendLine(parent, `${area.worldName}: ${area.areaName}`);
   appendLine(parent, `Score: ${area.earnedScore} / ${area.maxScore}`);
   appendLine(
     parent,

@@ -1,22 +1,18 @@
-// Red tests for retired command forms (plan §1 items 2 and 8; matrix P-03).
-// Typed ask/tell leave the canonical verb table and fall to the standard
-// unknown reply; a bare integer reads the session; quiz precedence survives.
+// Matrix P-03 conversation command seam. Typed ask/tell are talk-to aliases and
+// are covered by tests/parser/AskTellAliases.test.ts; this file keeps the
+// remaining P-03 rows: a bare integer reads the session, quiz precedence
+// survives, and the documented verbs stay canonical.
 import { describe, expect, it } from 'vitest';
 import { resolveGameCommand } from '../../src/application/commandResolution';
 import { COMMAND_TABLE } from '../../src/core/commands/CommandTable';
-import { UNKNOWN_COMMAND_MESSAGE } from '../../src/core/commands/verbs/index';
 import type { GameState } from '../../src/core/GameState';
 import { topic } from '../fixtures/npcs';
 import {
-  conversationOf,
   DEFAULT_TOPIC_ID,
   FIRST_ACTOR_ID,
-  messagesOf,
   seedConversation,
   sessionBundle,
-  sessionGame,
   sessionState,
-  spokenOf,
 } from '../fixtures/conversationSession';
 
 function commandBundle() {
@@ -37,32 +33,7 @@ function withQuiz(state: GameState): GameState {
   return state;
 }
 
-describe('retired conversation commands (application-and-ui.md §5, npcs.md §3)', () => {
-  it('P-03: typed ask falls to the standard unknown reply with no bespoke nudge', () => {
-    const bundle = commandBundle();
-    const state = sessionState();
-    const { game } = sessionGame({ bundle, state });
-    const before = JSON.stringify(state.npcs);
-
-    const events = game.submit('ask guide about lamp');
-
-    expect(messagesOf(events)).toEqual([UNKNOWN_COMMAND_MESSAGE]);
-    expect(spokenOf(events)).toEqual([]);
-    expect(JSON.stringify(state.npcs)).toBe(before);
-    expect(conversationOf(state)).toBeUndefined();
-  });
-
-  it('P-03: typed tell falls to the same standard unknown reply', () => {
-    const bundle = commandBundle();
-    const state = sessionState();
-    const { game } = sessionGame({ bundle, state });
-
-    const events = game.submit('tell guide lamp');
-
-    expect(messagesOf(events)).toEqual([UNKNOWN_COMMAND_MESSAGE]);
-    expect(spokenOf(events)).toEqual([]);
-  });
-
+describe('conversation command seam (application-and-ui.md §5, npcs.md §3)', () => {
   it('P-03: a bare integer needs an open session to mean select-topic', () => {
     const bundle = commandBundle();
     const withoutSession = sessionState();
@@ -86,13 +57,6 @@ describe('retired conversation commands (application-and-ui.md §5, npcs.md §3)
       kind: 'answer',
       option: 2,
     });
-  });
-
-  it('P-03: ask and tell are absent from the canonical verb table', () => {
-    const verbs = COMMAND_TABLE.map((entry) => entry.verb);
-
-    expect(verbs).not.toContain('ask');
-    expect(verbs).not.toContain('tell');
   });
 
   it('P-03: the remaining verb table keeps the documented commands', () => {

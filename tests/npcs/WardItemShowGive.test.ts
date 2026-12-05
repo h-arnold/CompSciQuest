@@ -38,7 +38,7 @@ const ROOM_ID = 'room-assistance-demonstration';
 const SHOW_LINE = 'You show the practice block to Mateo.';
 const GIVE_LINE = 'You hand the practice block to Mateo.';
 const ALREADY_HELD =
-  'You already have the practice block with you; check your inventory or try using it.';
+  'You already have the practice block with you. Check your inventory or try using it.';
 const UNKNOWN = "I don't understand that.";
 
 // Small in-memory topic fixture, independent of the generated ward bundle.
@@ -290,7 +290,7 @@ describe('W7 ward give/show contract (shared-rules.md §5, application-and-ui.md
     },
   );
 
-  it('W7F-SHOW-05: after show the ward block is examinable, take/get reply normally, and a second show displays again', () => {
+  it('W7C-24 (W7F-SHOW-05): after show the ward block is examinable, take/get reply normally, and a second show displays again', () => {
     const state = wardState(false);
     const { game } = authoredGame({ state });
     const flagsBefore = JSON.stringify(state.flags);

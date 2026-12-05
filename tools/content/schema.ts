@@ -149,6 +149,8 @@ const AUTHORING_KEYS: ReadonlySet<string> = new Set([
   'scoring',
   'depth',
   'withheld',
+  'accuracy',
+  'sources',
 ]);
 
 const COLLECTION_KEYS: readonly string[] = [

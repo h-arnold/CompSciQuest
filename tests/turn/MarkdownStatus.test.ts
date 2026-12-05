@@ -176,7 +176,7 @@ describe('MD-STATUS generated markdown status lines', () => {
         { type: 'game-over', reason: 'lives exhausted', finalScore: 5 },
         bundle,
       ),
-    ).toEqual(['Game over — lives exhausted. Final score: 5.']);
+    ).toEqual(['Game over: lives exhausted. Final score: 5.']);
     expect(formatEvent({ type: 'game-won', finalScore: 9 }, bundle)).toEqual([
       'You have won! Final score: 9.',
     ]);

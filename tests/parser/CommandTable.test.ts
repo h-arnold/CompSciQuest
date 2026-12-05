@@ -52,7 +52,7 @@ const CANONICAL_COMMANDS: readonly CommandSpec[] = [
   {
     verb: 'examine',
     syntax: 'examine <target>',
-    aliases: ['x', 'look at'],
+    aliases: ['x', 'look at', 'read'],
   },
   { verb: 'open', syntax: 'open <target>', aliases: [] },
   { verb: 'close', syntax: 'close <target>', aliases: ['shut'] },
@@ -69,7 +69,7 @@ const CANONICAL_COMMANDS: readonly CommandSpec[] = [
   {
     verb: 'talk-to',
     syntax: 'talk-to <npc>',
-    aliases: ['talk', 'talk to'],
+    aliases: ['talk', 'talk to', 'ask', 'tell'],
   },
   { verb: 'give', syntax: 'give <npc> <item>', aliases: [] },
   { verb: 'show', syntax: 'show <npc> <item>', aliases: [] },
@@ -221,6 +221,7 @@ describe('ENG2-HELP-01 canonical command table', () => {
       ['pick up key', 'take'],
       ['put down key', 'drop'],
       ['look at lamp', 'examine'],
+      ['read treatise', 'examine'],
       ['?', 'help'],
     ];
     for (const [input, verb] of multiwordAndPunctuation) {
@@ -278,8 +279,8 @@ describe('W7 ward fixes — command aliases (application-and-ui.md §5)', () => 
 
     expect(
       spec?.aliases,
-      'application-and-ui.md §5 adds natural spacing alongside talk',
-    ).toEqual(expect.arrayContaining(['talk', 'talk to']));
+      'application-and-ui.md §5 adds natural spacing and the ask/tell openers',
+    ).toEqual(expect.arrayContaining(['talk', 'talk to', 'ask', 'tell']));
     expect(parser.parse('talk to nia')).toEqual({
       verb: 'talk-to',
       nounPhrases: ['nia'],
@@ -289,6 +290,16 @@ describe('W7 ward fixes — command aliases (application-and-ui.md §5)', () => 
       verb: 'talk-to',
       nounPhrases: ['nia'],
       raw: 'talk-to nia',
+    });
+    expect(parser.parse('ask nia about the tiles')).toEqual({
+      verb: 'talk-to',
+      nounPhrases: ['nia', 'about', 'the', 'tiles'],
+      raw: 'ask nia about the tiles',
+    });
+    expect(parser.parse('tell nia the tiles')).toEqual({
+      verb: 'talk-to',
+      nounPhrases: ['nia', 'the', 'tiles'],
+      raw: 'tell nia the tiles',
     });
 
     const bundle = npcBundle();
@@ -302,6 +313,16 @@ describe('W7 ward fixes — command aliases (application-and-ui.md §5)', () => 
       actorId: 'npc-1',
     });
     expect(hasCommandToken(helpText(), 'talk to')).toBe(true);
+  });
+
+  it('W7C-13: read is a declared alias of examine', async () => {
+    const { COMMAND_TABLE } = await loadCommandTable();
+    const spec = COMMAND_TABLE.find((entry) => entry.verb === 'examine');
+
+    expect(
+      spec?.aliases,
+      'application-and-ui.md §5.2 adds read to the examine aliases',
+    ).toEqual(expect.arrayContaining(['x', 'look at', 'read']));
   });
 
   it('W7F-02: place <item> in <target> is a declared alias for put', async () => {

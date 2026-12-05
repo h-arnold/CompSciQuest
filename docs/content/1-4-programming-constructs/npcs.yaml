@@ -72,7 +72,11 @@ authoring:
       All prose is plain text rendered via textContent: no HTML, no markdown,
       no parser-error phrasing (A5). British English throughout. Welsh is
       never a joke target (harm floor); the cousin blames looms, thread
-      tension and the weather for his own work, never the pupil. Semicolons, dashes and em dashes are banned in prose (AGENTS.md). Hyphenated words are allowed. Prose inside quoted speech is still prose, and quoted plate text and printed labels keep their own capitals without punctuation of the banned set.
+      tension and the weather for his own work, never the pupil. Semicolons,
+      dashes and em dashes are banned in prose and hyphenated compound words
+      are allowed (narrative-principles.md, prime directive); prose
+      inside quoted speech is still prose, and quoted plate text and printed
+      labels keep their own capitals without punctuation of the banned set.
       Multi-paragraph prose uses a literal `|` block with backslash hard
       breaks inside paragraphs; where the transcript must join words, a space
       precedes the backslash, because the renderer flattens the break. A

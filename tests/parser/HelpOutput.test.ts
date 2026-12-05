@@ -6,6 +6,7 @@ import type { Command } from '../../src/core/commands/Command';
 import type { Effect } from '../../src/core/effects/Effect';
 import type { GameState } from '../../src/core/GameState';
 import { hasCommandToken, loadCommandTable } from '../fixtures/commandTable';
+import { CONVERSATION_TOPIC_NOTE_TEXT } from '../fixtures/help';
 import { loadVerbTable, makeTurnContext } from '../fixtures/parser';
 
 function stateSnapshot(state: GameState): string {
@@ -109,5 +110,49 @@ describe('bare quiz-number forms in the help reply', () => {
     const text = await helpMessage();
 
     expect(text, 'the reply must list bare quiz numbers').toContain('1, 2, …');
+  });
+});
+
+describe('W7C help punctuation and aliases (narrative-principles.md Prime Directive)', () => {
+  it('W7C-01/W7C-02/W7C-13: ask, tell and read appear in the help reply', async () => {
+    const text = await helpMessage();
+
+    for (const token of ['ask', 'tell', 'read']) {
+      expect(hasCommandToken(text, token), `${token} must appear in help`).toBe(
+        true,
+      );
+    }
+  });
+
+  it('W7C-14: the answer line joins its detail with a full stop', async () => {
+    const text = await helpMessage();
+
+    expect(text).toContain(
+      '- `answer N`. Bare quiz numbers 1, 2, … are also accepted.',
+    );
+    expect(text).not.toContain('\u{2014}');
+    expect(text).not.toContain('—');
+  });
+
+  it('W7C-15: the go line joins its direction hint with a full stop', async () => {
+    const text = await helpMessage();
+
+    expect(text).toContain('`go <direction>`. Or type a direction:');
+    expect(text).not.toContain('—');
+  });
+
+  it('W7C-26: the help reply carries the conversation note once between People and Progress', async () => {
+    const text = await helpMessage();
+
+    expect(
+      text.split(CONVERSATION_TOPIC_NOTE_TEXT).length - 1,
+      'the conversation note must appear exactly once',
+    ).toBe(1);
+    expect(text.indexOf(CONVERSATION_TOPIC_NOTE_TEXT)).toBeGreaterThan(
+      text.indexOf('**People**'),
+    );
+    expect(text.indexOf(CONVERSATION_TOPIC_NOTE_TEXT)).toBeLessThan(
+      text.indexOf('**Progress**'),
+    );
   });
 });

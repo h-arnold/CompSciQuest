@@ -327,7 +327,7 @@ test('ENG15-LIFEGATE-01 — the hub satisfies the gate vacuously when heading no
 
   const lines = await command(page, 'north');
   expect(lines).toContain('> north');
-  expect(lines).toContain('The Rule Machine Concourse');
+  expect(lines).toContain('The House of Wisdom');
   expect(lines).toContain('Lives: 3.');
   await expect(page.locator('.score-panel')).toContainText('Lives: 3');
 

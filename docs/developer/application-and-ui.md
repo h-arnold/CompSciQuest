@@ -298,7 +298,7 @@ not re-emit `game-won` or `game-over` ([storage-schema.md §7](storage-schema.md
 
 While `status !== 'playing'`, `submit` accepts only `look`, `examine`,
 `inventory`, `score` and `help` from the core commands; every other core command
-returns a friendly "the adventure is over — start a new game" message and does
+returns the friendly `The adventure is over. Start a new game.` message and does
 not advance the turn. Meta actions, including slot save and load, remain
 available.
 
@@ -489,7 +489,7 @@ v1 recognises the canonical verbs with these aliases:
 | `take`          | `get`, `pick up`                                                                   |
 | `drop`          | `put down` (distinct from `put … in …`)                                            |
 | `use`           | —                                                                                  |
-| `examine`       | `x`, `look at`                                                                     |
+| `examine`       | `x`, `look at`, `read`                                                             |
 | `open`          | —                                                                                  |
 | `close`         | `shut`                                                                             |
 | `unlock`        | both word orders (§5.1)                                                            |
@@ -498,14 +498,20 @@ v1 recognises the canonical verbs with these aliases:
 | `inventory`     | `i`, `inv`                                                                         |
 | `score`         | —                                                                                  |
 | `help`          | `?`                                                                                |
-| `talk-to`       | `talk`, `talk to`                                                                  |
+| `talk-to`       | `talk`, `talk to`, `ask`, `tell`                                                   |
 | `give` / `show` | —                                                                                  |
 | `bye`           | `goodbye`                                                                          |
 | `answer`        | —                                                                                  |
 | `hint`          | —                                                                                  |
 
-Typed `ask` and `tell` are not verbs. They take the standard `unknown` reply
-with no bespoke nudge. Only the numbered menu selects a topic
+Typed `ask` and `tell` are accepted conversation openers and aliases of
+`talk-to`. After one leading article is dropped, the resolver splits the tokens
+at the first `about`. The tokens before `about` are the actor phrase, and
+everything from `about` onwards is accepted and ignored, so `ask the archivist
+about the ring` opens a conversation with the archivist. With no `about`, the
+whole remainder is the actor phrase. The resolved name must be an actor: an item
+or scenery name keeps the standard `unknown` reply. The numbered menu selects
+the topic, and typed words never select a topic by keyword
 ([npcs.md §3](npcs.md#3-commands-and-topic-resolution)).
 
 `give` and `show` accept the canonical `give <npc> <item>` and
@@ -1108,7 +1114,7 @@ export interface GameViewData {
 
 When the `tutorial-complete` flag is set, the sidebar shows the label `ward
 complete` on the tutorial topic that is not assessed, for example `Game
-orientation — ward complete`. This is display only: `SpecTopicView.status` stays `in progress`,
+orientation: ward complete`. This is display only: `SpecTopicView.status` stays `in progress`,
 `SpecTopic.status` stays `in progress`, and the topic makes no coverage claim.
 `GameViewData` carries the label derived from the flag when the view is built,
 and `ScorePanel` presents it as supplied. The flag is already persisted, so the

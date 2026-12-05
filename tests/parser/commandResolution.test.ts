@@ -12,6 +12,7 @@ import {
   authoredGame,
   authoredState,
 } from '../fixtures/authored';
+import { npcBundle, npcState } from '../fixtures/npcs';
 
 const ENGINEER_ID = 'npc-relay-engineer';
 const SWITCH_GALLERY = 'room-switch-gallery';
@@ -52,5 +53,49 @@ describe('addressed actor resolution (RT-06)', () => {
     expect(
       resolveGameCommand('talk-to the engineer', state, authoredBundle),
     ).toEqual({ kind: 'talk-to', actorId: ENGINEER_ID });
+  });
+
+  it('RT-06: the about clause ends the actor phrase and an item is not an actor', () => {
+    const state = authoredState({ roomId: 'room-1-4-concourse' });
+    const before = JSON.stringify({
+      player: state.player,
+      rooms: state.rooms,
+      npcs: state.npcs,
+      flags: state.flags,
+    });
+
+    expect(
+      resolveGameCommand(
+        'talk to the ai about the tiles',
+        state,
+        authoredBundle,
+      ),
+      'the leading article and the about clause both reach the actor',
+    ).toEqual({ kind: 'talk-to', actorId: 'npc-the-ai' });
+    expect(
+      resolveGameCommand('talk-to treatise', state, authoredBundle),
+      'the treatise is an item, so it keeps the standard unknown reply',
+    ).toEqual({ kind: 'unknown', raw: 'talk-to treatise' });
+    expect(
+      JSON.stringify({
+        player: state.player,
+        rooms: state.rooms,
+        npcs: state.npcs,
+        flags: state.flags,
+      }),
+    ).toBe(before);
+  });
+
+  it('W7C-03/W7C-09: ask <actor> about <subject> ignores the subject, and an item before about is not an actor', () => {
+    const bundle = npcBundle();
+    const state = npcState();
+
+    expect(resolveGameCommand('ask guide about lamp', state, bundle)).toEqual({
+      kind: 'talk-to',
+      actorId: 'npc-1',
+    });
+    expect(
+      resolveGameCommand('ask lamp about the ring', state, bundle),
+    ).toEqual({ kind: 'unknown', raw: 'ask lamp about the ring' });
   });
 });

@@ -254,6 +254,11 @@ conversationTopics:
               worldId: world-wjec-gcse-computer-science-2025-spec,
               areaId: area-1-2-concourse,
             }
+          - {
+              kind: in-area,
+              worldId: world-wjec-gcse-computer-science-2025-spec,
+              areaId: area-1-4-concourse,
+            }
     responses:
       - >-
         You have a choice. Take the east route to the Network Hub to start

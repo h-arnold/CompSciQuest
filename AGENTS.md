@@ -259,6 +259,7 @@ requirement.
 ### Player facing prose rules
 
 - **ALWAYS** consult and follow [narrative-principles.md](docs/content/narrative-principles.md) when writing player facing prose.
+- Hyphenated compound words such as "9th-century" and "eight-pointed" are allowed in player facing prose. Do not use semicolons, dashes or em dashes ([narrative-principles.md](docs/content/narrative-principles.md#prime-directive)).
 
 ### Non-player facing prose (e.g. docs, comments, chat responses)
 
