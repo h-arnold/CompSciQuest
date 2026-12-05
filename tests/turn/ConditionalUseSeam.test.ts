@@ -271,10 +271,79 @@ describe('authored conditional use seam', () => {
     const crank = authoredItem('item-assistance-practice-crank');
     const expected = authoredDialUseText();
 
-    // The negative control is a useText-less item: the crank carries refusalText
-    // but no useText (W6S-04 reconciled control; the bell's authored ring is the
-    // positive case in W6S-03).
-    expect(useTextOf(crank)).toBeUndefined();
+    // The crank declares top-level useText.success with no blocked prose and no
+    // effects (W6S-04); the bell's authored ring is the positive case in W6S-03.
+    expect(useTextOf(crank)).toEqual({
+      success:
+        'You turn the practice crank harmlessly. Nothing records it. Talk to Kofi and choose the line about the crank.',
+    });
+
+    // Bare `use practice crank` in room-assistance-demonstration matches no
+    // targeted row, no authored-use row and no fixed USE_INTERACTIONS row, so
+    // application-and-ui.md §5.2 emits one message from useText.success and
+    // changes no state; kofi-operation-recovered stays a conversation-only flag.
+    const crankUse = observeUse(
+      'use practice crank',
+      authoredState({ roomId: DEMONSTRATION_ROOM }),
+    );
+    expect(messages(crankUse.batch)).toEqual([useTextOf(crank)?.success]);
+    expect(crankUse.batch).toEqual([
+      {
+        type: 'message',
+        text: 'You turn the practice crank harmlessly. Nothing records it. Talk to Kofi and choose the line about the crank.',
+      },
+    ]);
+    expect(crankUse.batch.filter((event) => event.type !== 'message')).toEqual(
+      [],
+    );
+    expect(gameplaySnapshot(crankUse.after)).toBe(
+      gameplaySnapshot(crankUse.before),
+    );
+    expect(crankUse.published).toEqual([crankUse.batch]);
+    expect(flagChanges(crankUse.batch)).toEqual([]);
+    expect(crankUse.after.flags['kofi-operation-recovered']).toBe(
+      crankUse.before.flags['kofi-operation-recovered'],
+    );
+    expect(crankUse.after.flags['kofi-operation-recovered']).not.toBe(true);
+    expect(
+      crankUse.batch.some(
+        (event) =>
+          event.type === 'flag-changed' &&
+          event.flag === 'kofi-operation-recovered',
+      ),
+    ).toBe(false);
+    expect(
+      crankUse.batch.some((event) => (event.type as string) === 'OPERATE'),
+    ).toBe(false);
+    expect(JSON.stringify(crankUse.batch).includes('OPERATE')).toBe(false);
+    expect(crankUse.batch.some((event) => event.type === 'flag-changed')).toBe(
+      false,
+    );
+    expect(crankUse.batch.some((event) => event.type === 'item-moved')).toBe(
+      false,
+    );
+    expect(crankUse.batch.some((event) => event.type === 'score-changed')).toBe(
+      false,
+    );
+    expect(crankUse.batch.some((event) => event.type === 'lives-changed')).toBe(
+      false,
+    );
+    expect(
+      crankUse.batch.some((event) => event.type === 'conversation-started'),
+    ).toBe(false);
+    expect(crankUse.batch.some((event) => event.type === 'npc-spoke')).toBe(
+      false,
+    );
+    expect(
+      crankUse.batch.some((event) => event.type === 'topic-completed'),
+    ).toBe(false);
+    expect(
+      crankUse.batch.some((event) => event.type === 'knowledge-gained'),
+    ).toBe(false);
+    expect(
+      crankUse.batch.some((event) => event.type === 'actor-state-changed'),
+    ).toBe(false);
+    expect(JSON.stringify(crankUse.batch).includes('set-flag')).toBe(false);
 
     const success = observeUse(
       DIAL_COMMAND,

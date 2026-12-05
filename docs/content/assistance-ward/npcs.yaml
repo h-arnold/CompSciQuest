@@ -360,15 +360,15 @@ conversationTopics:
       - >-
         The AI lays its pointer on the clipboard and looks up from the form. 'This
         is the Assistance Ward, a clinic for pupils who let me do their work. You
-        are here because I need one pupil to prove that independence can be taught
-        before the teaching ports carry traffic. The ward keeps four records. Nia
+        are here for optional ward orientation. The teaching ports are not
+        gated on this. The ward keeps four records. Nia
         provides OBSERVE at the observation card. Mateo provides READ at the
         instruction card. Priya provides REASON at the audit card. Kofi provides
         OPERATE at the crank.
         Then comes ORIENTATION PASS, the practice audit, and after that the
         calibration dial. The board in the Records Office lists the four records
-        and ORIENTATION PASS, five entries in all, and the ports stay dark until
-        the calibration mark is on record.'
+        and ORIENTATION PASS, five entries in all. Completing all five records
+        and the calibration completes the ward.'
       - >-
         The AI turns the form towards you. 'The order is simple enough. Start here
         with the card and Nia, so OBSERVE is signed. Then the bench, where Mateo
@@ -683,8 +683,8 @@ conversationTopics:
         The AI turns to the dial. 'The dial carries the same five labels on its rim.
         All five sockets are lit, because every record has reached them. You carried
         the lot here yourself. I used to do that part for you. One mark is
-        still missing, the calibration itself. Type `use calibration dial`, and the
-        teaching ports open.'
+        still missing, the calibration itself. Type `use calibration dial`, and
+        the calibration completes the ward record.'
       - |-
         The AI turns the recovery board so you can read it. 'The board is the checklist. Five records are on it.
 
@@ -716,7 +716,7 @@ conversationTopics:
         north teaching routes are live. You may leave by the usual exits.'
       - >-
         The AI stamps the ward record with a sigh that lasts slightly too long.
-        'Calibration recorded. The teaching ports are open.'
+        'Calibration recorded. The ward record is complete.'
     strategy: { kind: rotating }
     effects:
       - kind: set-actor-state
@@ -837,7 +837,7 @@ conversationTopics:
       - >-
         Mateo holds the instruction card at arm's length and turns to the AI. 'Read
         the four commands. You do the last two.' The AI stays where it is. 'No. I am
-        not the source.' The AI turns to you, the card held out with four lines
+        not the source.' The AI turns to you, the card held out with five lines
         printed on it. Mateo lowers the card, moves his thumb off the last two
         words and reads at his own pace. 'UNLOCK. OPEN. PUT. CLOSE.' The AI writes without
         looking up. 'Recorded. Four commands, read aloud.' Mateo keeps his thumb off

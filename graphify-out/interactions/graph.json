@@ -6800,20 +6800,6 @@
       }
     },
     {
-      "id": "content_tutorial_complete",
-      "label": "tutorial-complete",
-      "source_file": "src/content/authored/puzzles.ts",
-      "source_location": "L20",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "assistance-ward/puzzles.yaml",
-        "area_id": "assistance-ward",
-        "namedBy": "onSolve"
-      }
-    },
-    {
       "id": "content_master_demonstrated",
       "label": "master-demonstrated",
       "source_file": "src/content/authored/conversation-topics.ts",
@@ -7371,6 +7357,20 @@
         "card_path": "assistance-ward/puzzles.yaml",
         "area_id": "assistance-ward",
         "namedBy": "requirements"
+      }
+    },
+    {
+      "id": "content_tutorial_complete",
+      "label": "tutorial-complete",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L20",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "assistance-ward/puzzles.yaml",
+        "area_id": "assistance-ward",
+        "namedBy": "onSolve"
       }
     }
   ],
@@ -8819,6 +8819,20 @@
       }
     },
     {
+      "source": "content_room_arrival",
+      "target": "content_room_assistance_intake",
+      "relation": "exits-to",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L25",
+      "_origin": "derived",
+      "metadata": {
+        "direction": "south",
+        "targetRoomId": "room-assistance-intake",
+        "preconditions": []
+      }
+    },
+    {
       "source": "content_room_network_hub",
       "target": "content_room_arrival",
       "relation": "exits-to",
@@ -8843,13 +8857,7 @@
       "metadata": {
         "direction": "east",
         "targetRoomId": "room-1-2-concourse",
-        "preconditions": [
-          {
-            "kind": "flag-set",
-            "flag": "tutorial-complete"
-          }
-        ],
-        "blockedText": "The east socket gives no signal. Its label names the ward mark that must be recorded before this route carries traffic."
+        "preconditions": []
       }
     },
     {
@@ -8863,13 +8871,7 @@
       "metadata": {
         "direction": "north",
         "targetRoomId": "room-1-4-concourse",
-        "preconditions": [
-          {
-            "kind": "flag-set",
-            "flag": "tutorial-complete"
-          }
-        ],
-        "blockedText": "The north socket gives no signal. It carries traffic once the ward's calibration mark is on record."
+        "preconditions": []
       }
     },
     {

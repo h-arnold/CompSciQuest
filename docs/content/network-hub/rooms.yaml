@@ -26,31 +26,20 @@ rooms:
       ink. The hub copies every packet to every port, so every route shows at
       once. ***The AI*** calls it 'on the record'. Nobody unplugged it.
 
-      South opens into the Assistance Ward. The east and north teaching sockets
-      are dark until the ward's calibration mark is on record, and carry traffic
-      once it is. Their labels carry the same notice. A **port label** clings to
-      the east socket. *east* leads to the Lexicon Dome, and on to the Relay Tower. A **patch-bay legend** is
-      clipped to the frame above the sockets. A fresh paper label on the north
-      socket reads THE RULE MACHINE. *north* leads to the rule quarters and the
-      mill beyond them. *west* leads to arrival.
+      *south* opens into the Assistance Ward tutorial, which is optional. The
+      east and north teaching sockets are LIVE. A **port label** clings to the
+      east socket. *east* leads to the Lexicon Dome, and on to the Relay
+      Tower. A **patch bay legend** is clipped to the frame above the sockets.
+      A fresh paper label on the north socket reads THE RULE MACHINE. *north*
+      leads to the Rule Machine concourse. *west* leads to arrival.
     topicIds: []
     exits:
       - direction: west
         to: room-arrival
       - direction: east
         to: room-1-2-concourse
-        conditions:
-          - { kind: flag-set, flag: tutorial-complete }
-        blockedText: >-
-          The east socket gives no signal. Its label names the ward mark that
-          must be recorded before this route carries traffic.
       - direction: north
         to: room-1-4-concourse
-        conditions:
-          - { kind: flag-set, flag: tutorial-complete }
-        blockedText: >-
-          The north socket gives no signal. It carries traffic once the ward's
-          calibration mark is on record.
       - direction: south
         to: room-assistance-intake
     score: 0
@@ -58,8 +47,10 @@ rooms:
       interesting: >-
         A worn bank of labelled sockets hums beneath the AI's 'on the record'
         boast. The north label points to the Rule Machine, the south route
-        stands open, and the east and north teaching sockets wait for the
-        Assistance Ward's calibration mark.
+        stands open into the optional Assistance Ward tutorial, and the east
+        and north teaching sockets are always live. East and north are
+        ungated, tutorial-complete gates nothing here, and the pupil reaches
+        this hub from room-arrival, with or without the tutorial.
       note: Navigation-only zone-choice starting point; no teaching topic is scoped here (P1).
 
 # items: id, name, aliases, portable, description, initialRoom (D2, D3)
@@ -71,18 +62,18 @@ items:
     description: >-
       A small port label fixed to the east socket, its paper yellowed at the
       corners. LIVE is stamped across it in block capitals, the ink rubbed pale
-      by old fingers. Below it, a newer line reads TEACHING PORTS: LIVE AFTER
-      ASSISTANCE WARD CALIBRATION. The AI has initialled one corner in blue pen,
+      by old fingers. Below it, a newer line reads TEACHING PORTS: ALWAYS
+      LIVE. The AI has initialled one corner in blue pen,
       the way it signs a verdict. It will not come away.
     initialRoom: room-network-hub
     authoring:
       useNotes: >-
         Purely decorative and examinable only. EXAMINING the port label sets no
         flag and opens no gate. It simply lets you read the worn LIVE stamp and
-        the Assistance Ward calibration notice. The label is fixed to its
-        socket, so it is never a required item.
+        the always-live teaching notice. The label is fixed to its socket, so
+        it is never a required item. No unlockText is set, it has no unlock.
   - id: item-patch-bay-legend
-    name: patch-bay legend
+    name: patch bay legend
     aliases: [legend, port legend, patch legend, patch bay legend]
     portable: false
     description: |

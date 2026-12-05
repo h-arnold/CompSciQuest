@@ -21,19 +21,20 @@ puzzles:
       - { kind: set-flag, flag: tutorial-complete, value: true }
       - kind: message
         text: >-
-          The teaching-zone ports brighten. Your mandatory Assistance Ward
-          orientation checkpoint is complete.
+          Calibration recorded. Ward orientation complete. Orientation is
+          optional.
     topicId: tutorial-mechanics
     score: 0
     hintSequenceId: hint-assistance-orientation
     dependsOn: []
     authoring:
       task: >-
-        You complete the mandatory Assistance Ward orientation by recovering the
-        four pupil records, passing the AI's practice audit and using the
-        assistance dial. The teaching-zone ports stay dark until all five records
-        are present and the dial is calibrated. You work from the recovery board,
-        the dial labels, the pupils' fixed practice fixtures and the AI's audit.
+        Optional Assistance Ward orientation. Recover the four pupil records,
+        pass the AI's practice audit and use the assistance dial. Solving
+        `puzzle-calibrate-assistance` needs all five records and calibration.
+        It does not gate teaching ports. `tutorial-complete` is set on solve.
+        You work from the recovery board, the dial labels, the pupils' fixed
+        practice fixtures and the AI's audit.
       producedBy: >-
         Examining `item-assistance-observation-card` is the guided route; the
         topic does not gate on it. Asking Nia about the observation card
