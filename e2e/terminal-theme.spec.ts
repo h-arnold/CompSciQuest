@@ -521,7 +521,10 @@ test.describe('terminal theme shell', () => {
   }) => {
     await startNewGame(page);
     await submit(page, 'look');
-    const bold = page.locator('.output-log strong').first();
+    const bold = page
+      .locator('.output-log strong')
+      .filter({ hasText: 'The AI' })
+      .first();
     await expect(bold, 'authored bold content').toContainText('The AI');
     await expect(bold.locator('em')).toHaveCount(1);
 

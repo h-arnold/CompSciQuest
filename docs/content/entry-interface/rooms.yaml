@@ -35,7 +35,7 @@ rooms:
     title: The Arrival Bay
     aliases: [arrival, landing, scan]
     description: |
-      The register lies open, a mark beside your name. ***The AI*** reads the
+      The **register** lies open, a **mark** beside your name. ***The AI*** reads the
       mark aloud in a flat voice. It has read that mark many times before. The
       verdict is attention not satisfied. The classroom folds along its grid
       lines. The ceiling becomes a row of tiny switches. You stand among humming
@@ -43,14 +43,31 @@ rooms:
 
       The AI waits. It is made from the attendance record. Your name is written
       at the top of the record, and the verdict sits underneath. One paper finger
-      taps the mark beside your name. An *east route* glows.
+      taps the mark beside your name. An *east* route glows. A *south* route
+      opens to the optional tutorial.
     topicIds: [ai-ethics-and-implications]
     exits:
       - direction: east
         to: room-network-hub
+      - { direction: south, to: room-assistance-intake }
     score: 0
     authoring:
-      interesting: A verdict delivered by the very attendance record that made it.
+      interesting: >-
+        A verdict delivered by the very attendance record that made it. The
+        opening offers a clear choice of two routes: east to room-network-hub or
+        south to room-assistance-intake, the tutorial.
+      note: >-
+        Pinned design source world-design.md. Opening choice from room-arrival:
+        east to room-network-hub, the hub, which is not the tutorial, or south
+        to room-assistance-intake in area-assistance-ward, a route labelled in
+        world as the tutorial. The south tutorial route is optional. The
+        Assistance Ward orientation (puzzle-calibrate-assistance, flag
+        tutorial-complete) is optional and nothing is gated on
+        tutorial-complete. Heading east lets the pupil start the teaching areas
+        without attempting the tutorial; hub east and north are ungated; the
+        ward reconverges at room-network-hub. Keep P-c; no Unit 1 gate is
+        opened here; no teaching evidence; room-arrival topic
+        ai-ethics-and-implications framing unchanged.
 
 # items: id, name, aliases, portable, description, initialRoom (D2, D3)
 items: []

@@ -10,7 +10,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-network-hub }
     responses:
       - >-
-        The south route is always open. It leads into the Assistance Ward, a safe checkpoint where the pupil may leave and re-enter without losing a life. The east and north teaching ports wait for the ward's completion mark. Take south. Let the ward write the mark.
+        The south route is always open to the optional Assistance Ward tutorial. It is a safe checkpoint you can leave and return to without losing a life. East and north reach teaching areas. You can start without attempting the tutorial. The west route returns you to arrival. North from the ward brings you back here.
     strategy: { kind: once }
     effects: []
     prompt: >-

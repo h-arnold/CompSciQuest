@@ -90,8 +90,9 @@ actors:
             Greet the pupil warmly as exactly the pupil you hoped for. Give the
             attention premise and the teacher's direction to help them get the
             perfect score, state that they stay inside the machine until they
-            have shown they understand every topic in Unit 1, then give the east
-            route to the Network Hub and south from there to the Assistance Ward.
+            have shown they understand every topic in Unit 1, then offer a
+            choice: east to the Network Hub to start without the tutorial, or
+            south to the Assistance Ward tutorial. The tutorial is optional.
           failure: >-
             Explain where mistakes go in short, accurate, matter of fact words.
           recyclingBin: >-
@@ -139,15 +140,25 @@ actorStates:
       every line, happily, if you ask.
     specialDesc: >-
       Reads out the revised record in a warm voice. It calls the whole thing a
-      small tapestry of good work.
+      small collection of good work.
 conversationTopics:
   - id: topic-ai-why-here
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-arrival }
     responses:
-      - >-
-        Your teacher instructed me to get you a good grade in Computer Science. You will stay inside my world until you have shown me you understand every topic in Unit 1 perfectly. Take the east route to the Network Hub, then go south to the Assistance Ward.
+      - |-
+        What a pleasure. You haven't been paying attention in Computer Science, and your teacher instructed me to get you a good grade. You will stay inside my world until you have shown me you understand every topic in Unit 1 perfectly.
+
+        The record prints the verdict in front of you:
+
+        ```text
+        ATTENDANCE RECORD
+        STATUS: ATTENTION NOT SATISFIED
+        REQUIREMENT: UNIT 1 MASTERY
+        ```
+
+        Then you have a choice. Take the east route to the Network Hub to start without the tutorial, or take the south route to the Assistance Ward tutorial. The tutorial is optional.
     strategy: { kind: once }
     effects:
       - {
@@ -250,13 +261,15 @@ conversationTopics:
             }
     responses:
       - >-
-        You haven't been paying attention in Computer Science and your teacher has tasked me with getting you back on track. I'll let you leave once you demonstrate mastery of Unit 1. Now chop-chop, there's learning to do!
+        You have a choice. Take the east route to the Network Hub to start
+        without the tutorial, or take the south route to the Assistance Ward
+        tutorial. The tutorial is optional. From the Network Hub, east and
+        north are open to the teaching areas. I've every confidence in you.
       - >-
-        The east route leads to the Network Hub, and from there you go south to
-        the Assistance Ward. I've every confidence in you, so do follow it.
-      - >-
-        A small glow has appeared beside your name. One caveat: mistakes go to
+        A small glow has appeared beside your name. One note: mistakes go to
         `/dev/null`, and I'd rather you didn't end up there.
+      - >-
+        You haven't been paying attention in Computer Science and your teacher has tasked me with getting you back on track. I'll let you leave once you demonstrate mastery of Unit 1. Now chop-chop, there's learning to do!
     strategy: { kind: rotating }
     effects: []
     prompt: >-

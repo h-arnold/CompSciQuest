@@ -185,9 +185,9 @@ items:
       2 `open practice cabinet`. The key turns the lock but does not open the door.\
       3 `put practice block in practice cabinet`\
       4 `close practice cabinet`\
-      5 `show practice ______`
+      5 `show Mateo practice block`
 
-      The edge is worn smooth where a thumb has held it, and Mateo's thumb covers the last two words of the fifth line, so the line ends in a gap.
+      The edge is worn smooth where a thumb has held it.
 
       Mateo is waiting to read it aloud. `talk-to Mateo` and choose the line about the card.
     initialRoom: room-assistance-demonstration
@@ -196,8 +196,7 @@ items:
         EXAMINE instruction card, then talk to Mateo and select the instruction card
         topic from his numbered menu: topic-mateo-instruction sets
         mateo-reading-recovered. The card stays fixed and possession is irrelevant.
-        W7: the card prints a fifth line for the presentation step, and Mateo's
-        thumb covers the last two words, so the missing step reads as a gap. The
+        W7: the card prints a fifth line for the presentation step. The
         AI's five-step lesson supplies `show Mateo practice block`.
 
   - id: item-assistance-practice-key
@@ -207,9 +206,9 @@ items:
     description: >-
       You turn the practice key over. A red thread hangs from its bow, and its only
       stamped label reads PRACTICE CABINET. `unlock practice key with practice
-      cabinet` turns the lock, and the key is not used up. `show` is safe and
-      leaves the key in your hand. `give` is permanent, so keep the key until the
-      cabinet is open.
+      cabinet` turns the lock, and the key is not used up. `show <npc> <item>`
+      is safe and leaves the key in your hand. `give` is permanent, so keep the
+      key until the cabinet is open.
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
@@ -316,6 +315,10 @@ items:
       them together. Kofi is waiting to turn it. `talk-to Kofi` and choose the
       line about the crank.
     initialRoom: room-assistance-demonstration
+    useText:
+      success: >-
+        You turn the practice crank harmlessly. Nothing records it. Talk to
+        Kofi and choose the line about the crank.
     authoring:
       useNotes: >-
         EXAMINE practice crank, then talk to Kofi and select the practice crank
@@ -361,7 +364,7 @@ items:
     description: >-
       Five slots on the recovery board carry printed labels. Four name a classmate:
       OBSERVE is Nia, READ is Mateo, REASON is Priya, OPERATE is Kofi. The fifth
-      slot is marked ORIENTATION PASS for the audit. All five records are required before the ports open.
+      slot is marked ORIENTATION PASS for the audit. All five records are required before the dial calibrates.
     initialRoom: room-assistance-records
     authoring:
       useNotes: >-
@@ -384,7 +387,7 @@ items:
       records arrive.
     initialRoom: room-assistance-records
     useText:
-      success: 'The dial gives a small, reluctant click. All five sockets are lit. The teaching ports have stopped pretending to be decoration.'
+      success: 'The dial gives a small, reluctant click. All five sockets are lit. The ward records are complete.'
       blocked: "The dial does not move. Lit sockets show records already entered, and dark ones still need attention. Each label names its source: OBSERVE comes from Nia's observation card, READ from Mateo's instruction card, REASON from Priya's reason, OPERATE from Kofi's practice cycle, and ORIENTATION PASS from the practice quiz. Fill any remaining sockets, then try again."
     authoring:
       useNotes: >-
