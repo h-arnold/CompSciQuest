@@ -208,11 +208,12 @@ When the brief names the Markdown formatting pilot for `room-arrival` and
 `room-network-hub`, check these in the running app only, using ordinary player
 commands:
 
-- In `room-arrival`, the formatted affordances: bold things the player can
-  handle, `***The AI***` on first mention with later mentions plain, and the
-  italic exit.
-- In `room-network-hub`, the styled `**port label**`, `***The AI***`, the italic
-  exits and the physical clause that introduces the `patch-bay legend`.
+- In `room-arrival`, `${npc:npc-the-ai}` renders the canonical name with the
+  `entity-npc` class on first mention and plain later mentions, `**register**` and
+  `**mark**` stay bold with no entity class, and the exit stays italic.
+- In `room-network-hub`, `${npc:npc-the-ai}`, `${item:item-port-label}` and
+  `${item:item-patch-bay-legend}` render canonical names with the fixed classes,
+  the exits stay italic, and the physical clause introduces the patch-bay legend.
 - `examine patch-bay legend` shows the port table with readable, aligned columns.
 - The AI verdict shows the fenced machine readout after the prose.
 - `help` shows the reading legend, grouped sections and the GitHub Pages footer

@@ -44,7 +44,7 @@ Check, in order:
 
 **MUST (batch-wide, first order) — 14 year old understandability.** Apply this gate before the checks below. Do not accept a passage that fails it merely because it is structurally valid. Read each player-facing passage as a 14 year old with only basic inference skills would. Use one idea per sentence, and keep every sentence fluent and unambiguous. Do not pack several facts into one sentence. Do not use semicolons, dashes or em dashes in player facing prose. Hyphenated compound words such as "9th-century" and "eight-pointed" are allowed. Reject clumsy or awkward phrasing. Use plain vocabulary before formal terms, and pair and gloss a technical term on its first use. Never put internal IDs or flag names in player-facing text. A failure is at least a major finding, and a blocker where the passage cannot be followed on a first read. This is a readability and comprehension test, not a subject accuracy, scope or terminology test. `pck-reviewer` owns those. Sources: the [prime directive](../../docs/content/narrative-principles.md#prime-directive), which sets the readability test and outranks length or brevity rules, subject to the harm floor in §8, and its ban on those marks. N9, N10, "Flair before the fact" and "Presence, not labels" in the same document. A4, A5 and `PCK-DIALOGUE` in `docs/developer/npcs.md`. N8 in `docs/developer/areas.md` and N4 in `docs/developer/hints.md` where relevant.
 
-**MUST (batch-wide, N10) — Markdown affordance formatting.** Every bold span resolves to a parser noun, alias or scenery entry; every italic span names a direction the room accepts even when gated; in a room description every interactable is styled on first mention and nothing else is; no rhetorical emphasis; no emphasis in hints, quiz prompts, options or explanations; no links unless explicitly requested, and then only inside the Pages allowlist. Screen readers flatten emphasis, so the prose must still work without it.
+**MUST (batch-wide, N10) — affordance formatting.** In `rooms[].description`, every NPC and interactable item is marked with `${npc:<actor-id>}` or `${item:<item-id>}` on first mention only, each ID resolves to a declared actor or item, and no marker appears in another field. Exits keep `*italic*` naming a direction the room accepts even when gated, and scenery keeps `**bold**` resolving to a parser noun or scenery entry. Outside room descriptions, bold marks a thing the player can handle and bold italic a person they can address; every styled span resolves and appears on first mention only. No rhetorical emphasis; no emphasis in hints, quiz prompts, options or explanations; no links unless explicitly requested, and then only inside the Pages allowlist. Screen readers flatten styling, so the prose must still work without it.
 
 End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. FAIL means at least one blocker or major finding.
 
@@ -55,9 +55,11 @@ You do **not** adjudicate subject-matter accuracy, GCSE-level scope or terminolo
 - Every card path named in the brief was reviewed, and all seven check categories above were covered (category 7 only when the brief supplies the whole card set and the walkthrough trace).
 - The first-order 14 year old understandability gate was applied to every batch before the detailed checks, and recorded for each passage reviewed. A passage that failed it was raised as at least a major finding, and as a blocker where it could not be followed on a first read.
 - The separate N10 affordance check was applied to every batch:
+  - Room-description markers name declared actors or items and appear on first
+    mention only; no marker appears in another field.
   - Bold and italic spans resolve to their affordances.
-  - In a room description, every interactable is styled on first mention and
-    nothing else is.
+  - Scenery and exits keep their Markdown form; no entity marker is used for
+    them.
   - No rhetorical emphasis appears.
   - No links appear unless explicitly requested inside the Pages allowlist.
 - Every finding uses exactly `[blocker|major|minor] RULE-ID card-path — issue — why — suggested fix`.
