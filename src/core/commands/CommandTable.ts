@@ -147,6 +147,8 @@ const READING_THE_ROOM: readonly string[] = [
   '- **Bold** marks scenery in a room, or something you can examine or use elsewhere.',
   '- Elsewhere, ***bold italic*** marks someone you can talk to.',
   '- *Italic* marks a way out.',
+  '- **Bold** marks a direction in the exits list.',
+  '- 🔓 marks a way that is open now, and 🔒 marks a way that is shut.',
 ];
 
 // The five meta actions are UI commands, not parser verbs; COMMAND_TABLE keeps

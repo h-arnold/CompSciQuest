@@ -113,10 +113,13 @@ order and is never authored.
 Exits use the direction vocabulary in
 [application-and-ui.md §5](application-and-ui.md#5-canonical-command-union-and-verbs)
 and targets from the brief and authored cards. Conditions use only the shared `Condition` union
-([shared-rules.md §3](shared-rules.md#3-condition)). An item's `initialRoom` names
-a declared room or a declared non-portable item fixture as its starting owner;
-afterwards ownership lives on Player, NPC or Room state. A portable item or an
-undeclared ID fails `content-ids`
+([shared-rules.md §3](shared-rules.md#3-condition)). An exit may carry optional
+`stateText`, a map keyed by location state (`open` or `shut`) with a short note
+for the generated location line; omit it when no note is needed. `blockedText`
+remains the in-world denial shown when the player tries a shut exit. An item's
+`initialRoom` names a declared room or a declared non-portable item fixture as
+its starting owner; afterwards ownership lives on Player, NPC or Room state. A
+portable item or an undeclared ID fails `content-ids`
 ([content-toolchain.md §4](content-toolchain.md#4-validation)). `refusalText` is
 optional and omitted when the default refusal is enough.
 

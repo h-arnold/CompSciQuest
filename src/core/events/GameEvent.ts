@@ -1,11 +1,11 @@
 // Single canonical event union from application-and-ui.md §6.
-import type { Direction } from '../../types/domain';
+import type { LocationOption } from '../locations/index';
 
 export interface RoomSummary {
   readonly id: string;
   readonly title: string;
   readonly description: string;
-  readonly exits: readonly Direction[];
+  readonly locations: readonly LocationOption[];
 }
 
 export type GameEvent =
@@ -16,6 +16,10 @@ export type GameEvent =
       // Narrow discriminator for room-description re-reads (`look`). Ordinary
       // messages omit it and are rendered byte-for-byte by the formatter.
       readonly roomDescription?: true;
+      // Structured room-entry lines for room descriptions. When present, the
+      // formatter uses these instead of splitting `text`, so internal newlines
+      // inside a description line are preserved.
+      readonly lines?: readonly string[];
     }
   | { readonly type: 'room-entered'; readonly room: RoomSummary }
   | {

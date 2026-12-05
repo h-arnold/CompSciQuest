@@ -3,6 +3,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEffectApplier } from '../../src/core/effects/EffectApplier';
 import type { RoomSummary } from '../../src/core/events/GameEvent';
+import { buildRoomSummary } from '../../src/core/locations/index';
+import { createConditionEvaluator } from '../../src/core/rules/ConditionEvaluator';
+import { createWorld } from '../../src/core/World';
 import { FakeRandom } from '../fixtures/persistence';
 import {
   authoredBundle,
@@ -10,25 +13,28 @@ import {
   authoredState,
 } from '../fixtures/authored';
 
-function summaryOf(roomId: string): RoomSummary {
-  const room = authoredBundle.rooms.getById(roomId);
-  if (room === undefined) {
-    throw new Error(`Authored room '${roomId}' is missing from the catalogue.`);
-  }
-  return {
-    id: room.id,
-    title: room.title,
-    description: room.description,
-    exits: room.exits.map((exit) => exit.direction),
-  };
+function summaryOf(roomId: string, state = authoredState()): RoomSummary {
+  const world = createWorld({
+    bundle: authoredBundle,
+    evaluator: createConditionEvaluator(),
+    random: new FakeRandom([0]),
+  });
+  return buildRoomSummary({ roomId, state, bundle: authoredBundle, world });
 }
 
 describe('authored room-entry summaries', () => {
   it('ROOM-TEXT-01: move-player emits the catalogue title, description and exits and updates the player position', () => {
     const state = authoredState({ roomId: 'room-arrival' });
-    const dependencies = {
-      random: new FakeRandom([0]),
+    const random = new FakeRandom([0]);
+    const world = createWorld({
       bundle: authoredBundle,
+      evaluator: createConditionEvaluator(),
+      random,
+    });
+    const dependencies = {
+      random,
+      bundle: authoredBundle,
+      world,
     };
     const applier = createEffectApplier(state, dependencies);
 
@@ -39,7 +45,7 @@ describe('authored room-entry summaries', () => {
     });
 
     expect(events).toEqual([
-      { type: 'room-entered', room: summaryOf('room-network-hub') },
+      { type: 'room-entered', room: summaryOf('room-network-hub', state) },
     ]);
     expect(state.player.position.roomId).toBe('room-network-hub');
   });

@@ -74,7 +74,14 @@ function roomEvent(description: string): GameEvent {
       id: ROOM_ID,
       title: 'Marker Room',
       description,
-      exits: ['north'],
+      locations: [
+        {
+          direction: 'north',
+          state: 'open',
+          name: 'North Room',
+          emoji: '🔓',
+        },
+      ],
     },
   };
 }

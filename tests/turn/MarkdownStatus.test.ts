@@ -4,6 +4,10 @@
 // missing module reports the contract, not an opaque import error.
 import { describe, expect, it } from 'vitest';
 import type { GameEvent, RoomSummary } from '../../src/core/events/GameEvent';
+import { buildRoomSummary } from '../../src/core/locations/index';
+import { createConditionEvaluator } from '../../src/core/rules/ConditionEvaluator';
+import { createWorld } from '../../src/core/World';
+import { FakeRandom } from '../fixtures/persistence';
 import {
   authoredBundle,
   authoredGame,
@@ -20,7 +24,11 @@ const ROOM_TEXT_REASON =
 
 interface RoomTextModule {
   readonly ROOM_HEADING: string;
-  readonly roomEntryLines: (room: RoomSummary) => readonly string[];
+  readonly roomEntryLines: (room: {
+    readonly title: string;
+    readonly description: string;
+    readonly locations: RoomSummary['locations'];
+  }) => readonly string[];
 }
 
 async function loadRoomText(): Promise<RoomTextModule> {
@@ -49,27 +57,45 @@ async function loadRoomText(): Promise<RoomTextModule> {
   };
 }
 
-function authoredRoomSummary(roomId: string): RoomSummary {
-  const room = authoredBundle.rooms.getById(roomId);
-  if (room === undefined) {
-    throw new Error(`Authored room '${roomId}' is missing from the catalogue.`);
-  }
-  return {
-    id: room.id,
-    title: room.title,
-    description: room.description,
-    exits: room.exits.map((exit) => exit.direction),
-  };
+function authoredRoomSummary(
+  roomId: string,
+  state = authoredState(),
+): RoomSummary {
+  const world = createWorld({
+    bundle: authoredBundle,
+    evaluator: createConditionEvaluator(),
+    random: new FakeRandom([0]),
+  });
+  return buildRoomSummary({ roomId, state, bundle: authoredBundle, world });
 }
 
 describe('MD-STATUS generated markdown status lines', () => {
-  it('MD-STATUS-02: RoomText.ts exports the shared level-two heading and the four room entry lines', async () => {
+  it('MD-STATUS-02: RoomText.ts exports the shared level-two heading and the room entry lines', async () => {
     const { ROOM_HEADING, roomEntryLines } = await loadRoomText();
-    const room: RoomSummary = {
-      id: 'room-stub-start',
+    const room = {
       title: 'Stub Hall',
       description: 'A small hall.',
-      exits: ['north', 'west'],
+      locations: [
+        {
+          direction: 'north' as const,
+          state: 'open' as const,
+          name: 'Side Room',
+          emoji: '🔓',
+        },
+        {
+          direction: 'south' as const,
+          state: 'open' as const,
+          name: 'Network Hub',
+          note: 'Tutorial level',
+          emoji: '🔓',
+        },
+        {
+          direction: 'east' as const,
+          state: 'shut' as const,
+          name: 'Network Hub',
+          emoji: '🔒',
+        },
+      ],
     };
 
     expect(ROOM_HEADING).toBe('##');
@@ -77,8 +103,23 @@ describe('MD-STATUS generated markdown status lines', () => {
       `${ROOM_HEADING} Stub Hall`,
       '',
       'A small hall.',
-      'Exits: north, west',
+      'Exits:',
+      '🔓**North:** Side Room',
+      '🔓**South:** Network Hub - *Tutorial level*',
+      '🔒**East:** Network Hub',
     ]);
+  });
+
+  it('UI-GLO-81: zero locations renders heading, description and Exits header only', async () => {
+    const { roomEntryLines } = await loadRoomText();
+
+    expect(
+      roomEntryLines({
+        title: 'Dead End',
+        description: 'A bare room.',
+        locations: [],
+      }),
+    ).toEqual(['## Dead End', '', 'A bare room.', 'Exits:']);
   });
 
   it('MD-STATUS-02: look in an authored room emits the same four lines joined with newlines', async () => {
@@ -91,16 +132,16 @@ describe('MD-STATUS generated markdown status lines', () => {
 
     const messages = messageTexts(game.submit('look'));
 
-    // application-and-ui.md §6.1 / spec §6.1: the room entry is four
-    // transcript entries. The authored description is one entry even though it
-    // holds a paragraph break and N10 markers — only the emitted message joins
-    // the entries with newlines.
-    expect(roomEntryLines(room)).toEqual([
-      `## ${room.title}`,
-      '',
-      room.description,
-      `Exits: ${room.exits.join(', ')}`,
-    ]);
+    // application-and-ui.md §6.1 / spec §6.1: the room entry is heading, blank
+    // line, description, the `Exits:` header and one location line per exit.
+    // The authored description is one entry even though it holds a paragraph
+    // break and N10 markers — only the emitted message joins the entries with
+    // newlines.
+    expect(roomEntryLines(room)[0]).toBe(`## ${room.title}`);
+    expect(roomEntryLines(room)[1]).toBe('');
+    expect(roomEntryLines(room)[2]).toBe(room.description);
+    expect(roomEntryLines(room)[3]).toBe('Exits:');
+    expect(roomEntryLines(room)).toHaveLength(4 + room.locations.length);
     expect(messages.filter((message) => message === expected)).toHaveLength(1);
     expect(game.getViewData().position.roomId).toBe('room-network-hub');
   });

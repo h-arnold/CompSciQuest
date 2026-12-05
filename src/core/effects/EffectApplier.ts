@@ -12,17 +12,22 @@ import type { GameState, RoomStateDto } from '../GameState';
 import type { QuizQuestion } from '../combat/QuizQuestion';
 import type { PuzzleStateDto } from '../PuzzleStateDto';
 import type { QuizStateDto } from '../QuizStateDto';
-import type { GameEvent, RoomSummary } from '../events/GameEvent';
+import type { GameEvent } from '../events/GameEvent';
+import { buildRoomSummary } from '../locations/index';
 import type { Random } from '../Random';
 import {
   conversationOf,
   setConversation,
 } from '../npcs/conversation-flow/ConversationState';
+import { createConditionEvaluator } from '../rules/ConditionEvaluator';
+import { createWorld } from '../World';
+import type { World } from '../World';
 import type { Effect } from './Effect';
 
 export interface EffectApplierDependencies {
   readonly random: Random;
   readonly bundle?: ContentBundle;
+  readonly world?: World;
 }
 
 export interface EffectApplier {
@@ -159,12 +164,14 @@ function applyStateEffect(
     (state.flags as Record<string, boolean>)[effect.flag] = effect.value;
     return [{ type: 'flag-changed', flag: effect.flag, value: effect.value }];
   }
-  if (effect.kind === 'message')
-    return [
-      effect.roomDescription === true
-        ? { type: 'message', text: effect.text, roomDescription: true }
-        : { type: 'message', text: effect.text },
-    ];
+  if (effect.kind === 'message') {
+    if (effect.roomDescription !== true)
+      return [{ type: 'message', text: effect.text }];
+    if (effect.lines === undefined)
+      return [{ type: 'message', text: effect.text, roomDescription: true }];
+    // prettier-ignore
+    return [{ type: 'message', text: effect.text, roomDescription: true, lines: effect.lines }];
+  }
   if (effect.kind === 'complete-topic') {
     const pair = areaPairForTopic(bundle, effect.topicId) ?? {
       worldId: state.player.position.worldId,
@@ -189,22 +196,6 @@ function applyStateEffect(
   }
   return undefined;
 }
-
-function roomSummary(
-  bundle: ContentBundle | undefined,
-  roomId: string,
-): RoomSummary {
-  const room = bundle?.rooms.getById(roomId);
-  return room === undefined
-    ? { id: roomId, title: roomId, description: '', exits: [] }
-    : {
-        id: room.id,
-        title: room.title,
-        description: room.description,
-        exits: room.exits.map((exit) => exit.direction),
-      };
-}
-
 // application-and-ui.md §3.2 (canonical owner): entering a new area resets
 // lives to the destination's declared value only when every quiz and puzzle of
 // the DEPARTED area is solved;
@@ -255,6 +246,7 @@ function applyEntityEffect(
   state: GameState,
   effect: Effect,
   bundle: ContentBundle | undefined,
+  world: World | undefined,
 ): readonly GameEvent[] | undefined {
   if (effect.kind === 'move-player') {
     const player = state.player as {
@@ -266,7 +258,12 @@ function applyEntityEffect(
     const events: GameEvent[] = [
       {
         type: 'room-entered',
-        room: roomSummary(bundle, effect.roomId),
+        room: buildRoomSummary({
+          roomId: effect.roomId,
+          state,
+          bundle,
+          world,
+        }),
       },
       ...areaChangeEvents(state, bundle, previous, pair),
     ];
@@ -559,29 +556,30 @@ function applyEffect(
   effect: Effect,
   bundle: ContentBundle | undefined,
   random: Random,
+  world: World | undefined,
 ): readonly GameEvent[] {
-  const handlers = [
-    (current: GameState, candidate: Effect) =>
-      applyItemEffect(current, candidate, bundle),
-    (current: GameState, candidate: Effect) =>
-      applyStateEffect(current, candidate, bundle),
-    (current: GameState, candidate: Effect) =>
-      applyEntityEffect(current, candidate, bundle),
-    (current: GameState, candidate: Effect) =>
-      applySystemEffect(current, candidate, bundle, random),
-    applyBookkeepingEffect,
-  ];
-  for (const handler of handlers) {
-    const events = handler(state, effect);
-    if (events) return events;
-  }
-  return [{ type: 'message', text: '' }];
+  return (
+    applyItemEffect(state, effect, bundle) ??
+    applyStateEffect(state, effect, bundle) ??
+    applyEntityEffect(state, effect, bundle, world) ??
+    applySystemEffect(state, effect, bundle, random) ??
+    applyBookkeepingEffect(state, effect) ?? [{ type: 'message', text: '' }]
+  );
 }
 
 export function createEffectApplier(
   state: GameState,
   dependencies: EffectApplierDependencies,
 ): EffectApplier {
+  const world =
+    dependencies.world ??
+    (dependencies.bundle === undefined
+      ? undefined
+      : createWorld({
+          bundle: dependencies.bundle,
+          evaluator: createConditionEvaluator(),
+          random: dependencies.random,
+        }));
   // The injected source of randomness is retained for mechanic slices.
   const applier = {
     apply(effect: Effect): readonly GameEvent[] {
@@ -590,6 +588,7 @@ export function createEffectApplier(
         effect,
         dependencies.bundle,
         dependencies.random,
+        world,
       );
     },
     random: dependencies.random,

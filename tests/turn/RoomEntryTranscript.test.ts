@@ -3,6 +3,11 @@
 import { describe, expect, it } from 'vitest';
 import { formatEvent } from '../../src/ui/formatEvent';
 import type { GameEvent, RoomSummary } from '../../src/core/events/GameEvent';
+import { buildRoomSummary } from '../../src/core/locations/index';
+import { roomEntryLines } from '../../src/core/RoomText';
+import { createConditionEvaluator } from '../../src/core/rules/ConditionEvaluator';
+import { createWorld } from '../../src/core/World';
+import { FakeRandom } from '../fixtures/persistence';
 import {
   authoredBundle,
   authoredGame,
@@ -11,17 +16,13 @@ import {
   readSave,
 } from '../fixtures/authored';
 
-function summaryOf(roomId: string): RoomSummary {
-  const room = authoredBundle.rooms.getById(roomId);
-  if (room === undefined) {
-    throw new Error(`Authored room '${roomId}' is missing from the catalogue.`);
-  }
-  return {
-    id: room.id,
-    title: room.title,
-    description: room.description,
-    exits: room.exits.map((exit) => exit.direction),
-  };
+function summaryOf(roomId: string, state = authoredState()): RoomSummary {
+  const world = createWorld({
+    bundle: authoredBundle,
+    evaluator: createConditionEvaluator(),
+    random: new FakeRandom([0]),
+  });
+  return buildRoomSummary({ roomId, state, bundle: authoredBundle, world });
 }
 
 function transcript(events: readonly GameEvent[]): string[] {
@@ -140,9 +141,16 @@ describe('authored room-entry transcript', () => {
           `authored ID "${id}" must not survive`,
         ).not.toContain(id);
       }
-      expect(lines).toContain(
-        `Exits: ${room.exits.map((exit) => exit.direction).join(', ')}`,
+      const summary = summaryOf(
+        roomId,
+        authoredState({
+          roomId: 'room-arrival',
+          flags: { 'tutorial-complete': true },
+        }),
       );
+      for (const line of roomEntryLines(summary).slice(3)) {
+        expect(lines).toContain(line);
+      }
       expect(lines).not.toContain(roomId);
     }
     const hallFixture = authoredGame({
@@ -186,13 +194,15 @@ describe('authored room-entry transcript', () => {
         '${entity-item:patch bay legend}',
       );
 
-    expect(lines).toEqual([
-      `## ${entered.room.title}`,
-      '',
-      resolvedDescription,
-      `Exits: ${entered.room.exits.join(', ')}`,
-    ]);
-    expect(lines).toHaveLength(4);
+    const expected = roomEntryLines(entered.room).map((line) =>
+      line === entered.room.description ? resolvedDescription : line,
+    );
+    expect(lines).toEqual(expected);
+    expect(lines[0]).toBe(`## ${entered.room.title}`);
+    expect(lines[1]).toBe('');
+    expect(lines[2]).toBe(resolvedDescription);
+    expect(lines[3]).toBe('Exits:');
+    expect(lines).toHaveLength(4 + entered.room.locations.length);
     expect(lines.every((line) => typeof line === 'string')).toBe(true);
     expect(game.getViewData().position.roomId).toBe('room-network-hub');
   });
@@ -202,14 +212,11 @@ describe('authored room-entry transcript', () => {
     // Fixture precondition: the Assistance Ward checkpoint is complete, so the
     // hub's gated east exit is open (walkthrough §3 gate table). No ward
     // commands are added to this room-entry transcript.
-    game.continueGame(
-      dependencies.saveManager.buildDto(
-        authoredState({ flags: { 'tutorial-complete': true } }),
-      ),
-    );
+    const baseState = authoredState({ flags: { 'tutorial-complete': true } });
+    game.continueGame(dependencies.saveManager.buildDto(baseState));
     const boot = bus.batches.at(-1) ?? [];
     expect(boot.filter((event) => event.type === 'room-entered')).toEqual([
-      { type: 'room-entered', room: summaryOf('room-arrival') },
+      { type: 'room-entered', room: summaryOf('room-arrival', baseState) },
     ]);
     bus.batches.length = 0;
 
@@ -224,15 +231,15 @@ describe('authored room-entry transcript', () => {
     const backToHub = game.submit('west');
     expect(hub).toContainEqual({
       type: 'room-entered',
-      room: summaryOf('room-network-hub'),
+      room: summaryOf('room-network-hub', baseState),
     });
     expect(dockRoom).toContainEqual({
       type: 'room-entered',
-      room: summaryOf('room-relay-dock'),
+      room: summaryOf('room-relay-dock', baseState),
     });
     expect(backToHub).toContainEqual({
       type: 'room-entered',
-      room: summaryOf('room-network-hub'),
+      room: summaryOf('room-network-hub', baseState),
     });
     // Reach the Relay Dock first (through the dome), then take `up`; the dome
     // has no `up`.
@@ -269,7 +276,7 @@ describe('authored room-entry transcript', () => {
     expect(hazardIndex).toBeGreaterThan(enteredIndex);
     expect(hazardBatch[enteredIndex]).toEqual({
       type: 'room-entered',
-      room: summaryOf('room-switch-gallery'),
+      room: summaryOf('room-switch-gallery', baseState),
     });
     const hazardLines = transcript(hazardBatch);
     expect(hazardLines.indexOf('## The Switch Gallery')).toBeLessThan(
@@ -298,6 +305,10 @@ describe('authored room-entry transcript', () => {
     game.continueGame(disarmed);
     bus.batches.length = 0;
 
+    const disarmedState = authoredState({
+      roomId: hall.id,
+      flags: disarmed.state.flags,
+    });
     const gatedExits = hall.exits.filter(
       (exit) => exit.preconditions.length > 0,
     );
@@ -306,7 +317,7 @@ describe('authored room-entry transcript', () => {
       const batch = game.submit(exit.direction);
       expect(batch).toContainEqual({
         type: 'room-entered',
-        room: summaryOf(exit.targetRoomId),
+        room: summaryOf(exit.targetRoomId, disarmedState),
       });
       const spoke = authoredBundle.rooms.getById(exit.targetRoomId);
       const returnExit = spoke?.exits[0];

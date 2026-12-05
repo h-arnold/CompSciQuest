@@ -7,10 +7,12 @@ import type { Command } from '../Command';
 import type { CommandHandler } from '../CommandHandler';
 import { helpText } from '../CommandTable';
 import { itemVisibility } from '../ItemVisibility';
+import { buildRoomSummary } from '../../locations/index';
 import { isActorOutOfRoom } from '../../npcs/TopicSelection';
 import { createConditionEvaluator } from '../../rules/ConditionEvaluator';
 import { withArticle } from '../../displayNames';
 import { npcHandler } from './npcHandlers';
+import { createWorld } from '../../World';
 import {
   describeScenery,
   isSceneryVisible,
@@ -93,13 +95,24 @@ function describeRoom(context: TurnContext): Effect {
   if (room === undefined) {
     return message('You see nothing special.');
   }
+  const world =
+    context.world ??
+    createWorld({
+      bundle: context.bundle,
+      evaluator: createConditionEvaluator(),
+      random: context.random,
+    });
+  const summary = buildRoomSummary({
+    roomId,
+    state: context.state,
+    bundle: context.bundle,
+    world,
+  });
+  const lines = roomEntryLines(summary);
   return {
     kind: 'message',
-    text: roomEntryLines({
-      title: room.title,
-      description: room.description,
-      exits: room.exits.map((exit) => exit.direction),
-    }).join('\n'),
+    text: lines.join('\n'),
+    lines,
     roomDescription: true,
   };
 }

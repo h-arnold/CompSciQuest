@@ -174,7 +174,7 @@ function entered(bundle: ContentBundle, roomId: string): GameEvent {
       id: definition.id,
       title: definition.title,
       description: definition.description,
-      exits: definition.exits.map((exit) => exit.direction),
+      locations: [],
     },
   };
 }

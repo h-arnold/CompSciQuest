@@ -275,16 +275,20 @@ so authoring metadata belongs in an `authoring:` block on the artefact or entry
 it describes. When the coverage headings are unavailable, the CLI reports that
 clause as an unverified gap rather than passing it.
 
-Room interaction and scenery shape is shared rather than authoring-only.
-`interactionShapeProblems()` in `src/content/validateContent.ts` is the single
-owner: `validateContent()` runs it against the generated bundle at boot and in
-tests, and the authoring adapter runs it against raw card rooms. It reports a
-present non-array `interactions` container, a present `itemId` that is not a
-non-empty string (including on EXAMINE), any acting item on EXAMINE, and
-malformed scenery names, descriptions and aliases. Authoring findings carry
-gate `shape` and the path of the room card that owns the problem. Target
-existence stays with `content-ids`, so a shape finding never substitutes for a
-missing target.
+Room interaction, scenery and exit shape checks are shared rather than
+authoring-only. `interactionShapeProblems()` in `src/content/validateContent.ts`
+is the single owner: `validateContent()` runs it against the generated bundle at
+boot and in tests, and the authoring adapter runs it against raw card rooms.
+It reports malformed interaction and scenery shape (a present non-array
+`interactions` container, a present `itemId` that is not a non-empty string,
+including on EXAMINE, any acting item on EXAMINE, and malformed scenery names,
+descriptions and aliases). It also runs `roomExitProblems()` for room exits: a
+`stateText` key that is not a known location state, a `stateText` value that is
+not a non-empty string, and an italic direction token in a room description that
+names a direction the room does not declare. Authoring findings carry gate
+`shape` and the path of the room card that owns the problem. Target existence
+stays with `content-ids`, so a shape finding never substitutes for a missing
+target.
 
 | Gate             | Checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
