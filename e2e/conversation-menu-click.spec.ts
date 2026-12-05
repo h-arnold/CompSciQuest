@@ -21,9 +21,9 @@ const OPTION_LABELS = [DEFAULT_LABEL, ROUTE_LABEL];
 // Verbatim transcript replies observed in the running app on port 5174. The
 // default topic rotates, so its first reply is the one pinned here.
 const DEFAULT_REPLY =
-  "You haven't been paying attention in Computer Science and your teacher has tasked me with getting you back on track. I'll let you leave once you demonstrate mastery of Unit 1. Now chop-chop, there's learning to do!";
+  "You have a choice. Take the east route to the Network Hub to start without the tutorial, or take the south route to the Assistance Ward tutorial. The tutorial is optional. From the Network Hub, east and north are open to the teaching areas. I've every confidence in you.";
 const ROUTE_REPLY =
-  "The south route is always open. It leads into the Assistance Ward, a safe checkpoint where the pupil may leave and re-enter without losing a life. The east and north teaching ports wait for the ward's completion mark. Take south. Let the ward write the mark.";
+  'The south route is always open to the optional Assistance Ward tutorial. It is a safe checkpoint you can leave and return to without losing a life. East and north reach teaching areas. You can start without attempting the tutorial. The west route returns you to arrival. North from the ward brings you back here.';
 const UNKNOWN_REPLY =
   'Nothing here answers to that. Have a look around, or type help for the controls.';
 const FOCUS_OUTLINE = {
