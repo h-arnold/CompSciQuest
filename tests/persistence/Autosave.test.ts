@@ -330,14 +330,14 @@ describe('ENG24-AUTOSAVE-01 — autosave after a successful command (storage-sch
     ).toHaveLength(1);
   });
 
-  it('ENG24-AUTOSAVE-01: a command rejected in an end state neither autosaves nor advances the turn', async () => {
+  it('W7C-19 (ENG24-AUTOSAVE-01): a command rejected in an end state neither autosaves nor advances the turn', async () => {
     const state = makeState({ turn: 4, status: 'won' });
     const setup = await makeSetup({ state });
 
     const batch = setup.game.submit('take lamp');
 
     expect(batch).toEqual([
-      { type: 'message', text: 'The adventure is over — start a new game.' },
+      { type: 'message', text: 'The adventure is over. Start a new game.' },
     ]);
     expect(setup.recorder.snapshots).toHaveLength(0);
     expect(setup.storage.writes).toEqual([]);

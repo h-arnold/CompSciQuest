@@ -19,6 +19,8 @@ const ELSE_PLATE_ID = 'item-else-plate';
 const SEQUENCE_CARD_ID = 'item-pattern-card-sequence';
 const SELECTION_CARD_ID = 'item-pattern-card-selection';
 const RATCHET_PUZZLE_ID = 'puzzle-seat-the-ratchet';
+const TRAY_LINE =
+  "The tray routes by the plate's condition. If the count is twelve or more, the pick lifts. If not, it posts routine. So nine posts routine, twelve lifts and fifteen lifts.";
 
 function patternMillProgress() {
   return {
@@ -319,5 +321,24 @@ describe('Pattern Mill turn contracts', () => {
         raw,
       ).not.toContain(SEQUENCE_CARD_ID);
     }
+  });
+
+  it('W7C-20: the pick trolley use line carries no dash or semicolon', () => {
+    const { game } = authoredGame({
+      state: authoredState({
+        roomId: 'room-colour-court',
+        progress: [patternMillProgress()],
+      }),
+    });
+
+    const batch = game.submit('use pick trolley');
+    const emitted = messageTexts(batch);
+
+    expect(emitted).toEqual([TRAY_LINE]);
+    expect(changedFlags(batch)).toContain('tray-routed-by-condition');
+    expect(
+      emitted.join(' '),
+      'the emitted pick trolley line must carry no dash or semicolon',
+    ).not.toMatch(/[;\u{2013}\u{2014}]/u);
   });
 });

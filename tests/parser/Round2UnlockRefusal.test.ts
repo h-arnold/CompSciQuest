@@ -28,11 +28,11 @@ const WRONG_ORDER_COMMAND: Command = {
   targetId: W7_KEY_ID,
 };
 
-const WRONG_ORDER_TEXT = `The ${W7_CABINET_NAME} stays in place; turn its lock with the ${W7_KEY_NAME} instead.`;
+const WRONG_ORDER_TEXT = `The ${W7_CABINET_NAME} stays in place. Turn its lock with the ${W7_KEY_NAME} instead.`;
 const MISSING_KEY_TEXT = `You need the ${W7_KEY_NAME} in hand before it will turn in the ${W7_CABINET_NAME}.`;
 
 describe('WR2-B1 — wrong-order unlock refusal (application-and-ui.md §5.1)', () => {
-  it('WR2-B1: the bolted-down cabinet gets one in-world refusal that points to the key and leaves the whole state unchanged', async () => {
+  it('W7C-23 (WR2-B1): the bolted-down cabinet gets one in-world refusal that points to the key and leaves the whole state unchanged', async () => {
     const table = await loadVerbTable();
     const state = w7UnlockState(true);
     const context = { ...w7UnlockContext(state), command: WRONG_ORDER_COMMAND };

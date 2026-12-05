@@ -208,7 +208,7 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
         { type: 'game-over', reason: 'lives exhausted', finalScore: 5 },
         BUNDLE,
       ),
-    ).toEqual(['Game over — lives exhausted. Final score: 5.']);
+    ).toEqual(['Game over: lives exhausted. Final score: 5.']);
     expect(formatEvent({ type: 'game-won', finalScore: 9 }, BUNDLE)).toEqual([
       'You have won! Final score: 9.',
     ]);

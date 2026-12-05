@@ -28,12 +28,12 @@ function authoredArea(areaId: string) {
 }
 
 function areaHeaders(): string[] {
-  return areas.map((area) => `${worldName} — ${area.name}`);
+  return areas.map((area) => `${worldName}: ${area.name}`);
 }
 
 function headerFor(areaId: string): string {
   const area = authoredArea(areaId);
-  return `${worldName} — ${area.name}`;
+  return `${worldName}: ${area.name}`;
 }
 
 function consoleErrors(page: Page): string[] {
@@ -80,7 +80,7 @@ async function expectCurrentCard(
   ]);
   for (const other of areas) {
     if (other.id === areaId) continue;
-    expect(lines.some((line) => line.endsWith(` — ${other.name}`))).toBe(false);
+    expect(lines.some((line) => line.endsWith(`: ${other.name}`))).toBe(false);
   }
 }
 
@@ -223,7 +223,7 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
   );
   expect(topic).toBeDefined();
   const lines = await panelLines(page);
-  expect(lines).toContain(`${topic?.title} — ${topic?.status}`);
+  expect(lines).toContain(`${topic?.title}: ${topic?.status}`);
   expect(topic?.specReference.length).toBeGreaterThan(0);
   const text = lines.join('\n');
   expect(text).not.toContain(topic?.specReference ?? 'impossible-citation');

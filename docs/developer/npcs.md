@@ -177,7 +177,7 @@ does not receive the intended line.
 
 | ID  | Concern                    | MUST                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Checked by                                                 | Related IDs                                                                            |
 | --- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| T1  | Input resolution           | Every conversational input is a numbered menu pick or a `give`/`show` object named by the command. Other text reaches the actor's catch all. Typed `ask` and `tell` take the standard unknown reply ([§3](#3-commands-and-topic-resolution)); prompts surface reachable vocabulary. Parser-error wording is an A5 failure.                                                                                                                                                                                                                                                     | `content-critic`, runtime topic selection                  | A5, A6                                                                                 |
+| T1  | Input resolution           | Every conversational input is a numbered menu pick or a `give`/`show` object named by the command. Other text reaches the actor's catch all. Typed `ask` and `tell` are accepted conversation openers and do not select a topic ([§3](#3-commands-and-topic-resolution)); prompts surface reachable vocabulary. Parser-error wording is an A5 failure.                                                                                                                                                                                                                         | `content-critic`, runtime topic selection                  | A5, A6                                                                                 |
 | T2  | Knowledge gating and scope | Gate knowledge with `isActive` and `npc-knows`; add a negated second topic when the fact can be found independently ([§4](#4-conversation-flow)). For a lesson ladder, gate the later topic on the earlier beat's evidence and add that evidence as a negated condition on the earlier topic; do not rely on declaration order. Author locality with `in-room`/`in-area`; an unscoped topic is global, and a room-bound actor's catch-all carries the same scope.                                                                                                              | `content-critic` for scope; `npc-content` for card shape   | A2                                                                                     |
 | T3  | Node flow                  | Use a `ConvNode` only for a deliberate teaching beat. A node whose `isSticky` is false closes on the first selected topic that is not its default. An idle `talk-to` leaves it open ([§5](#5-conversation-nodes)). An authored `exit-node` ends only the node and the session survives. Engine expiry from a consumed non sticky pick closes the session. `isSticky: true` needs an explicit reason. Conversation ends on `bye`, leaving the room, addressing another actor, the end of a quiz whose actor is the session actor, or terminal status. There is no turn timeout. | `content-critic`, `npc-content`                            | A4                                                                                     |
 | T4  | Bindings and data shape    | Use the shared `Effect` union and IDs and aliases from the brief and approved cards; never duplicate their vocabulary. Bind every authored topic and node with `actorId`; a global topic is valid only when the brief explicitly asks for one, and the runtime admits an unbound topic as globally reachable. Give every actor an in character default catch all topic the menu can select, keep the ready state silent, mark an unproduced node reserved with a reason, and use only schema-admitted variants. Authoring metadata stays under `authoring:`.                   | `npc-content`, `content-critic`                            | [shared-rules.md §9](shared-rules.md#9-content-registration), [§8](#8-npc-card-format) |
@@ -332,7 +332,7 @@ conversation. Load, import, restart and new game therefore never carry a
 speaker over. There is no engine `talking` role in the authored vocabulary.
 
 When an actor has no authored `examine` interaction, `examine <actor>` (aliases
-`x`, `look at`) emits a single `message` whose text is that actor's current-state
+`x`, `look at`, `read`) emits a single `message` whose text is that actor's current-state
 `ActorState.stateDesc` verbatim. No base or fallback string is appended, and
 `ActorDefinition` supplies no `description` on this path. Item and scenery
 examine paths are unchanged.
@@ -342,8 +342,14 @@ examine paths are unchanged.
 The NPC commands are `talk-to`, `give`, `show` and `bye`. Their exact shapes are
 part of the canonical union in
 [application-and-ui.md §5](application-and-ui.md#5-canonical-command-union-and-verbs);
-do not redeclare them here. Typed `ask` and `tell` are no longer verbs. They
-take the standard unknown reply with no bespoke nudge.
+do not redeclare them here. Typed `ask` and `tell` are accepted conversation
+openers and aliases of `talk-to`
+([application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)).
+The actor phrase before an optional `about <subject>` clause names the actor, and
+the clause is accepted and ignored. The resolved name must be an actor, so an
+item or scenery name keeps the standard `unknown` reply. The numbered menu
+remains the only topic selection surface, and typed words never select a topic by
+keyword.
 
 `NameResolver` resolves object IDs. Topic resolution for `give` and `show` uses
 the object the command already names: a visible object alias, or a phrase

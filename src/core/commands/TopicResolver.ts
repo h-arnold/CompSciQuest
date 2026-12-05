@@ -1,6 +1,7 @@
-// Canonical signature from application-and-ui.md §8. With typed ask and tell
-// retired, the resolver only reads state to resolve a give or show object:
-// a visible name first, then a declared object phrase, then free text.
+// Canonical signature from application-and-ui.md §8. Typed ask and tell are
+// accepted conversation openers but do not select a topic by keyword, so the
+// resolver only reads state to resolve a give or show object: a visible name
+// first, then a declared object phrase, then free text.
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { GameState } from '../GameState';
 import type { ConversationNode } from '../npcs/ConversationNode';

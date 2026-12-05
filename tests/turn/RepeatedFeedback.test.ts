@@ -108,4 +108,23 @@ describe('repeated interaction feedback (RT-07)', () => {
       gameplaySnapshot(readSave(fixture.game, fixture.storage).dto.state),
     ).toBe(settled);
   });
+
+  it('W7C-21: a repeated targeted use joins its clauses with full stops, not semicolons', () => {
+    const fixture = authoredGame({
+      state: producerState(DECK, [TOKEN], {
+        targetPuzzleId: 'puzzle-tally-the-carries',
+        extraFlags: { 'integer-binary-linked': true },
+      }),
+    });
+
+    // Fixture guard: the first use completes and speaks the authored line.
+    const first = fixture.game.submit('use carry token on carry lamp');
+    expect(changedFlags(first)).toContain(COUNTING_DONE);
+
+    const repeat = fixture.game.submit('use carry token on carry lamp');
+
+    expect(messageTexts(repeat)).toEqual([
+      'the carry token has already been used on the carry lamp. Nothing changes. Try another action or look around.',
+    ]);
+  });
 });

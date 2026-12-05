@@ -61,7 +61,7 @@ export const COMMAND_TABLE: readonly CommandSpec[] = [
   {
     verb: 'examine',
     syntax: 'examine <target>',
-    aliases: ['x', 'look at'],
+    aliases: ['x', 'look at', 'read'],
     group: 'Looking and handling',
   },
   {
@@ -97,12 +97,13 @@ export const COMMAND_TABLE: readonly CommandSpec[] = [
   },
   { verb: 'score', syntax: 'score', aliases: [], group: 'Progress' },
   { verb: 'help', syntax: 'help', aliases: ['?'], group: 'Progress' },
-  // application-and-ui.md §5: both the documented hyphenated form and natural
-  // spacing are player-facing aliases for talk-to.
+  // application-and-ui.md §5: both the documented hyphenated form, natural
+  // spacing and the ask/tell conversation openers are player-facing aliases for
+  // talk-to.
   {
     verb: 'talk-to',
     syntax: 'talk-to <npc>',
-    aliases: ['talk', 'talk to'],
+    aliases: ['talk', 'talk to', 'ask', 'tell'],
     group: 'People',
   },
   {
@@ -157,6 +158,11 @@ const SAVE_ACTIONS: readonly string[] = [
   'restart',
 ];
 
+// The conversation note is prose guidance, not a verb, so it stays beside the
+// other help copy and closes the People group without a COMMAND_TABLE entry.
+const CONVERSATION_TOPIC_NOTE =
+  '- During a conversation, choose a numbered topic or type its number.';
+
 const GROUP_ORDER: readonly HelpGroup[] = [
   'Movement',
   'Looking and handling',
@@ -173,12 +179,12 @@ function aliasSuffix(aliases: readonly string[]): string {
 }
 
 function detailSuffix(detail: string | undefined): string {
-  return detail === undefined ? '' : `  — ${detail}`;
+  return detail === undefined ? '' : `. ${detail}`;
 }
 
 function commandLine(spec: CommandSpec, directions: string): string {
   const value =
-    spec.verb === 'go' ? ` — or type a direction: ${directions}` : '';
+    spec.verb === 'go' ? `. Or type a direction: ${directions}` : '';
   return `- \`${spec.syntax}\`${value}${aliasSuffix(spec.aliases)}${detailSuffix(spec.detail)}`;
 }
 
@@ -192,7 +198,8 @@ function groupLines(group: HelpGroup): readonly string[] {
   const commands = COMMAND_TABLE.filter((spec) => spec.group === group).map(
     (spec) => commandLine(spec, directions),
   );
-  return [`**${group}**`, ...commands];
+  const notes = group === 'People' ? [CONVERSATION_TOPIC_NOTE] : [];
+  return [`**${group}**`, ...commands, ...notes];
 }
 
 export function helpText(): string {

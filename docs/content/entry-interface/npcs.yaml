@@ -243,6 +243,11 @@ conversationTopics:
               worldId: world-wjec-gcse-computer-science-2025-spec,
               areaId: area-1-2-concourse,
             }
+          - {
+              kind: in-area,
+              worldId: world-wjec-gcse-computer-science-2025-spec,
+              areaId: area-1-4-concourse,
+            }
     responses:
       - >-
         You haven't been paying attention in Computer Science and your teacher has tasked me with getting you back on track. I'll let you leave once you demonstrate mastery of Unit 1. Now chop-chop, there's learning to do!

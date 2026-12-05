@@ -269,7 +269,7 @@ function repeatedUseReply(
   return [
     {
       kind: 'message',
-      text: `${withArticle(itemName)} has already been used on ${withArticle(targetName)}; nothing changes. Try another action or look around.`,
+      text: `${withArticle(itemName)} has already been used on ${withArticle(targetName)}. Nothing changes. Try another action or look around.`,
     },
   ];
 }

@@ -451,7 +451,7 @@ export function createGame(dependencies: GameDependencies): Game {
         return publish([
           {
             type: 'message',
-            text: 'The adventure is over — start a new game.',
+            text: 'The adventure is over. Start a new game.',
           },
         ]);
       }

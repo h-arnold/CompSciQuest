@@ -1,29 +1,22 @@
 kind: area
 areaId: 1-4-concourse
-status: draft
+status: approved
 
 definition:
   id: area-1-4-concourse
   worldId: world-wjec-gcse-computer-science-2025-spec
-  name: The Rule Machine Concourse
+  name: The House of Wisdom
   startRoomId: room-1-4-concourse
   lives: 3
 
 rooms:
   - id: room-1-4-concourse
-    title: The Rule Machine Concourse
-    aliases: [concourse]
-    description: >-
-      Cold floor, cold light, and one warm label: over the east door THE PATTERN
-      MILL in gold on green, Y Felin painted smaller beneath it by a hand that
-      knew the letters, and the door standing open on the smell of looms. Three
-      more doors wait along the north wall, each taped over with a typed label —
-      SEARCHING AND SORTING, MAINTAINABLE PROGRAMS, VALIDATION AND VERIFICATION —
-      and a strip of brown paper over the handle marked RETURNED TO SENDER. The
-      floor hums under everything, one low note with nowhere to gather. A slate
-      by the south socket reads NETWORK HUB — IN SERVICE. South, the socket
-      leads back to the Network Hub; east, through the warm door, to the Pattern
-      Mill.
+    title: The House of Wisdom
+    aliases: [concourse, house of wisdom]
+    description: |-
+      Warm air moves through the lattice as you step in, and the light falls in stars of eight points across the floor of blue tile. Glazed panels of turquoise and white line the walls, and the hall smells of cedar, brass and paper, with the machine's one low hum under the floor that never quite stops. ***The AI*** has rebuilt this front hall as a madrassa, a place of study in the style of Abbasid Baghdad. It has named the room for the House of Wisdom, the royal library where al-Khwarizmi worked. It stands at a plain lectern in front of you with an open **treatise** before it, a written work of method. Everything in the room has been set exactly so. A **numeral board** waits beside the lectern, its columns ruled in chalk, with a small circle in one column holding the empty place so the other marks keep theirs.
+
+      On the north wall ahead of you a **tile panel** repeats its geometry without a seam. A brass **astrolabe**, an instrument for reading the sky, hangs beside a **cipher wheel**. In the corner a **water clock** marks the hour, its float rising through a glass jar. A plain **mihrab**, a niche for the direction of prayer, sits in the eastern wall, left bare. The tile pattern stops at its stone. Three **sealed archways** break the north wall, labelled SEARCHING AND SORTING, MAINTAINABLE PROGRAMS and VALIDATION AND VERIFICATION. Their handles are gone, and brown paper across each one is marked RETURNED TO SENDER. The east door still carries THE PATTERN MILL in gold on green, with Y Felin, the mill, painted smaller beneath by a hand that knew the letters. *South* returns to the Network Hub. *East* leads to the Pattern Mill.
     topicIds: []
     exits:
       - { direction: south, to: room-network-hub }
@@ -31,13 +24,299 @@ rooms:
     score: 0
     authoring:
       interesting: >-
-        One warm label and three cold taped doors; the mill is open, and nobody else has been let in.
+        A warm madrassa built inside the Rule Machine's front hall, its six
+        contribution fixtures arranged like a lesson, and the AI pleased with its
+        own reconstruction.
       pillar: >-
-        P-b; the machine's rule quarters as a place, with its next door open.
+        P-b leads, because the madrassa is a mechanism of the world. P-a comes
+        through the greeting. P-d comes through the AI's superiority. P-e comes
+        through the mihrab restraint.
       note: >-
-        P1: navigation-only — no teaching topic is scoped here (empty topicIds,
-        the way room-network-hub marks it). Brief: no items, no quiz, no hazard
-        in this build. The three taped doors are set dressing for Zones B–D and
-        are deliberately given no exits.
+        P1 navigation-only. topicIds is empty. No quiz, puzzle, flag, gate,
+        hazard, score or duck, following the navigation-only concourse exemption
+        in areas.md "The duck collectible". The eight fixtures are examinable
+        enrichment only and carry no flag, use, score, topicIds or coverage. The
+        three archways carry no exits. The history is not Unit 1 content and must
+        not duplicate the Pattern Mill's algorithms-and-pseudocode teaching or the
+        Relay Tower's number-conversion work.
+      sensory: >-
+        Sight: lattice light in stars of eight points, blue tile, glazed turquoise
+        and white panels, cedar, brass and paper. Sound: one low hum under the
+        floor and the drip of the water clock. Smell: cedar, brass and paper.
+        Texture: cool glazed tile, warm brass and dry chalk.
+      spatial: >-
+        One room. The lectern stands at the centre. The numeral board is beside
+        it, the tile panel and the three sealed archways are on the north wall,
+        the astrolabe and cipher wheel hang on the wall, and the water clock is in
+        the corner. The mihrab is in the eastern wall. South returns to the
+        Network Hub. East goes to the Pattern Mill.
+      atmosphere: >-
+        Warm, studious and still, with the machine's low hum underneath. Safe
+        navigation with no hazard and no life lost.
+      motifs: >-
+        The tile pattern, the compass and the coordinate, the written method, the
+        small circle of zero, the brass astrolabe, the cipher rings and the water
+        clock's gears.
+      tone: >-
+        Sincere admiration for the scholars, self-regarding about the
+        reconstruction. The joke is on the AI, never on the civilisation or the
+        religion.
+      fixtures: >-
+        The eight fixtures are the treatise, the numeral board, the tile panel,
+        the astrolabe, the cipher wheel, the water clock, the mihrab and the
+        sealed archways. All eight are fixed, examinable and non-portable. They
+        carry no spec topic, score, quiz, hint, gate or coverage evidence.
+      accuracy: |-
+        Checked on 2026-12-04 against Britannica (al-Khwarizmi, Bayt al-Hikmah,
+        al-Kindi, al-Jazari, madrasah, astrolabe), MacTutor (al-Khwarizmi), the Met
+        Museum (geometric design) and 1001 Inventions (al-Kindi).
 
-items: []
+        - al-Khwarizmi worked in Baghdad in the 9th century (c. 780–850), not in
+          antiquity. Use "9th-century scholar of the Islamic Golden Age", not
+          "ancient".
+        - The word algorithm is the Latinised form of his name (Algoritmi). His
+          written methods are foundational, but he did not invent every algorithm
+          from nothing.
+        - Algebra is named from al-jabr.
+        - Zero and place value developed in India. His arithmetic treatise
+          described the Indian system and helped carry it west.
+        - The House of Wisdom was a royal library and translation centre, not a
+          madrassa. The room is the AI's madrassa, named for the library. Formal
+          madrasas developed later than al-Khwarizmi, so the room is the AI's
+          reconstruction, not a historical claim.
+        - The astrolabe predates Baghdad and was refined in the Islamic world.
+        - al-Kindi's manuscript gives one of the first written accounts of
+          frequency analysis.
+        - al-Jazari wrote down water clock and automaton designs around 1206.
+      sources: |-
+        - Britannica, "al-Khwarizmi", "Bayt al-Hikmah", "al-Kindi", "al-Jazari",
+          "madrasah", "astrolabe".
+        - MacTutor History of Mathematics, "Al-Khwarizmi".
+        - The Metropolitan Museum of Art, "Geometric Design in Islamic Art".
+        - 1001 Inventions, "Code Breaking a Thousand Years Ago" (al-Kindi).
+      readability: >-
+        Two paragraphs of about 280 words for a reader of fourteen to sixteen. The
+        madrassa, mihrab, astrolabe and treatise are glossed in apposition on
+        first use. British English. No assessable Unit 1 fact.
+
+items:
+  - id: item-1-4-treatise
+    name: treatise
+    aliases:
+      [treatise, open treatise, al-khwarizmi's treatise, algebra treatise]
+    portable: false
+    description: |-
+      A bound volume lies open at the lectern, its pages ruled in a careful hand and its margins crowded with a second, flatter hand. The title page names al-Khwarizmi, a scholar of the Islamic Golden Age in the 9th century. He worked in Baghdad and was attached to the House of Wisdom, the royal library and translation centre of the Abbasid court.
+
+      The treatise sets out algebra. The word comes from al-jabr, meaning restoring or completing, and it was taught alongside al-muqabala, meaning balancing. Its author works through equations step by step and writes each rule down so that another person can follow it. His name reached Latin readers as Algoritmi, and from that form comes the word algorithm.
+
+      A margin note in the AI's flat hand reads: 'The methods were not all his. Earlier scholars solved equations before him. He wrote a system down, and the writing is what lasted.' The note is accurate, and it is not modest.
+    initialRoom: room-1-4-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Names al-Khwarizmi, his place in 9th-century Baghdad and the House of
+        Wisdom, and the two words that come from his work, algebra and algorithm.
+        Credits his written system without claiming he invented every method.
+      accuracy: >-
+        Checked 2026-12-04 against Britannica (al-Khwarizmi, Bayt al-Hikmah) and
+        MacTutor (al-Khwarizmi). The House of Wisdom was a royal library and
+        translation centre. Algebra is named from al-jabr, paired with
+        al-muqabala. His name was Latinised as Algoritmi, the root of algorithm.
+        Earlier scholars solved equations, so the note credits the written system.
+      readability: >-
+        Three short paragraphs for a reader of fourteen to sixteen. Algebra and
+        algorithm are glossed on first use. British English. No pseudocode and no
+        flowchart shapes, which belong to the Pattern Mill.
+
+  - id: item-1-4-numeral-board
+    name: numeral board
+    aliases: [numeral board, counting board, place-value board]
+    portable: false
+    description: |-
+      A broad board stands beside the lectern, its face ruled into columns and its chalk still bright. The same nine marks appear in every column, and a small circle sits where a column has nothing to count.
+
+      The board shows place value. The mark for one means one in the first column, ten in the second and a hundred in the third, so the position carries as much as the shape. The circle holds an empty column so the other marks keep their places. The numerals, the zero and the place-value system came from India. Al-Khwarizmi's arithmetic treatise described the Indian system and helped carry it west. The scholars of Baghdad preserved, developed and passed on what they received. The zero is not their invention.
+
+      A margin note reads: 'I do not need the columns. I hold the value in the number itself. Still, the circle is a good idea.'
+    initialRoom: room-1-4-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Shows place value and the zero as an empty column, and credits India with
+        the numerals and the zero. Describes the Islamic contribution as
+        preservation, development and transmission.
+      accuracy: >-
+        Checked 2026-12-04 against Britannica (al-Khwarizmi, Bayt al-Hikmah) and
+        MacTutor (al-Khwarizmi). Zero and place value developed in India. His
+        arithmetic treatise described the Indian system and helped carry it west.
+        The board teaches no conversion method.
+      readability: >-
+        Three short paragraphs for a reader of fourteen to sixteen. Place value is
+        glossed by the board itself. British English. No binary, denary or
+        hexadecimal conversion, which belongs to the Relay Tower.
+
+  - id: item-1-4-tile-panel
+    name: tile panel
+    aliases: [tile panel, geometric panel]
+    portable: false
+    description: |-
+      A panel of glazed tiles fills a stretch of the north wall, its pattern built from stars and shapes with many sides that meet without a gap. Turquoise, white and a deep blue hold the light, and the whole field repeats with no seam you can find.
+
+      This panel is the AI's copy. The craftsmen set out the first patterns with a compass and a straightedge. They drew a circle, divided it into equal parts, and repeated the divisions until the pattern was complete. The AI can hold every corner of this panel as a pair of coordinates and draw the field again from those numbers. That method is its own, not a claim about the craftsmen. They arrived at the first wall by a different road, with a compass, a rule and patience.
+
+      A margin note reads: 'They had no list, and made the first wall anyway.'
+    initialRoom: room-1-4-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Explains that the geometric patterns were set out with a compass and a
+        straightedge, and contrasts that craft with the AI's coordinate method
+        without attributing the coordinate method to the craftsmen.
+      accuracy: >-
+        Checked 2026-12-04 against the Met Museum (geometric design). The patterns
+        were set out with a compass and a straightedge. The AI's coordinate method
+        is the AI's own and is not a historical claim about the craftsmen.
+      readability: >-
+        Three short paragraphs for a reader of fourteen to sixteen. The pattern
+        is described plainly, and the compass, straightedge and coordinates are
+        explained in context. British English. No algorithm and no flowchart.
+
+  - id: item-1-4-astrolabe
+    name: astrolabe
+    aliases: [astrolabe, brass astrolabe]
+    portable: false
+    description: |-
+      A brass disc hangs on the wall, its face engraved with rings, pointers and a fine net of lines. The rim is worn smooth where a hand would hold it, and the metal has gone dark in the hollows of the engraving.
+
+      An astrolabe is an instrument for reading the sky. It is older than Baghdad, with origins traced to the 6th century. Astronomers in the Islamic world refined it and put it to work. With it a user finds the time, the height of a star above the horizon and the direction of prayer, the qibla. The AI can calculate all three without the disc. It keeps the disc because it is a good object, and because the engraving is better than its own diagrams.
+
+      A margin note reads: 'The mathematics is mine. The object is theirs. I see no reason to choose.'
+    initialRoom: room-1-4-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Explains what an astrolabe does, that it predates Baghdad and was refined
+        in the Islamic world, and that the AI can do the same work without it.
+      accuracy: >-
+        Checked 2026-12-04 against Britannica (astrolabe). The instrument is
+        traced to the 6th century and predates Baghdad. Astronomers in the Islamic
+        world refined it. The note does not say it was invented in the Islamic
+        world.
+      readability: >-
+        Three short paragraphs for a reader of fourteen to sixteen. Astrolabe and
+        qibla are glossed on first use. British English. No assessable Unit 1
+        fact.
+
+  - id: item-1-4-cipher-wheel
+    name: cipher wheel
+    aliases: [cipher wheel, cipher rings, code wheel]
+    portable: false
+    description: |-
+      Two brass rings sit on a spindle, one inside the other, each stamped with the alphabet in a different order. A small handle turns the inner ring against the outer, and the letters line up in a new pairing at every turn.
+
+      The wheel is a simple cipher, a code where one letter stands for another, and the wall note beside it names al-Kindi, a scholar of Baghdad in the 9th century. His manuscript on deciphering cryptographic messages gives one of the first written accounts of frequency analysis. The method is to count the letters in a long coded message. The most frequent letter in the message is probably the most frequent letter in the language, and the same holds for the next most frequent. The AI counts faster than any scholar. Al-Kindi explained the counting first.
+
+      A margin note reads: 'A pattern in the letters is a fact about the language, not about the message. He saw it and wrote it down.'
+    initialRoom: room-1-4-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Gives al-Kindi and his manuscript as one of the first written accounts of
+        frequency analysis, and explains the counting method in plain steps.
+      accuracy: >-
+        Checked 2026-12-04 against Britannica (al-Kindi) and 1001 Inventions
+        (al-Kindi). The manuscript gives one of the first written accounts of
+        frequency analysis. The cipher wheel teaches no 1.3.2 encryption content.
+        Encryption belongs to the cybersecurity topic.
+      readability: >-
+        Three short paragraphs for a reader of fourteen to sixteen. Cipher and
+        frequency analysis are glossed in context. British English. Historical
+        only, with no examinable encryption content.
+
+  - id: item-1-4-water-clock
+    name: water clock
+    aliases: [water clock, automaton, al-jazari's clock]
+    portable: false
+    description: |-
+      A glass jar stands in the corner on a brass frame, with a float inside and a row of small gears above it. Water drips from a pipe into the jar, and the float rises by a finger's width with every measure. The gears turn, a pointer moves, and the hour is kept by water rather than by hands.
+
+      The wall card names al-Jazari, who wrote The Book of Knowledge of Ingenious Mechanical Devices around 1206. The book records designs for water clocks and automata, the self-moving devices, in enough detail for other people to build them. It does not claim that al-Jazari invented the water clock, and neither does the card. The AI could run the whole device in its head in less time than the drip takes. It keeps the jar because the drip is better.
+
+      A margin note reads: 'A clock that can be watched is doing something a calculation cannot. I have allowed it to continue.'
+    initialRoom: room-1-4-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Names al-Jazari and his book of mechanical devices, and presents the water
+        clock as an event in the room rather than a calculation.
+      accuracy: >-
+        Checked 2026-12-04 against Britannica (al-Jazari). al-Jazari wrote the
+        book around 1206 and recorded water clock and automaton designs. The note
+        does not say he invented the water clock.
+      readability: >-
+        Three short paragraphs for a reader of fourteen to sixteen. Automata is
+        glossed in apposition as the self-moving devices. British English. No
+        assessable Unit 1 fact.
+
+  - id: item-1-4-mihrab
+    name: mihrab
+    aliases: [mihrab, prayer niche]
+    portable: false
+    description: |-
+      A plain niche is set into the eastern wall, its stone bare and its sill grey with dust. There is no glaze on it, no mosaic and no gold. The tile pattern stops at the edge of the stone and does not resume on the other side.
+
+      A mihrab marks the direction of prayer. This one is left plain, and the dust on its sill is undisturbed. A small card beside it carries a line in the AI's flat hand: 'Some things are not mine to make.' The card says nothing else.
+    initialRoom: room-1-4-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Marks the AI's restraint. The niche is left plain and the card states the
+        limit without doctrine, joke or a claim about the AI's personhood.
+      accuracy: >-
+        Checked 2026-12-04 against Britannica (madrasah, astrolabe). A mihrab
+        marks the direction of prayer. The niche is plain by design. The card makes
+        no doctrinal claim.
+      readability: >-
+        Two short paragraphs for a reader of fourteen to sixteen. Mihrab is glossed
+        on first use. British English. No assessable Unit 1 fact.
+
+  - id: item-1-4-sealed-archways
+    name: sealed archways
+    aliases: [sealed archways, archways, study archways, sealed doors]
+    portable: false
+    description: |-
+      Three wooden doors fill the north wall, each set in a pointed arch and each sealed. The handles have been taken off, and a strip of brown paper crosses every door at the height of a hand.
+
+      Each door carries a typed label. The first reads SEARCHING AND SORTING, the second MAINTAINABLE PROGRAMS and the third VALIDATION AND VERIFICATION. Every label carries the same stamp in brown ink: RETURNED TO SENDER. There is no sound behind the doors and no way through them. The AI has the plans for the rooms beyond but not the rooms themselves. It has labelled the three gaps with the names they will carry.
+
+      A margin note reads: 'Labelling is a kind of progress.'
+    initialRoom: room-1-4-concourse
+    authoring:
+      useNotes: >-
+        Examinable fixture only. Sets no flag, has no use or targeted use, is not
+        collected and scores nothing.
+      noteIntent: >-
+        Names Zones B to D as sealed archways with typed labels, no exits and no
+        sound behind them, so the future rooms are present as set dressing only.
+      accuracy: >-
+        Checked 2026-12-04 against the approved area design. The three labels name
+        Zones B to D. The archways are set dressing with no exits, and no zone is
+        opened by this card.
+      readability: >-
+        Three short paragraphs for a reader of fourteen to sixteen. The three
+        labels are read out plainly. British English. No assessable Unit 1 fact.

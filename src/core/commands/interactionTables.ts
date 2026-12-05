@@ -41,7 +41,7 @@ export const USE_INTERACTIONS: readonly FlagInteraction[] = [
     itemId: 'item-pick-trolley',
     roomId: 'room-colour-court',
     flags: ['tray-routed-by-condition'],
-    text: "The tray routes by the plate's condition: if the count is twelve or more, the pick lifts; else it posts routine — nine posts, twelve itself lifts, fifteen lifts.",
+    text: "The tray routes by the plate's condition. If the count is twelve or more, the pick lifts. If not, it posts routine. So nine posts routine, twelve lifts and fifteen lifts.",
   },
   {
     itemId: 'item-slip-tooth',
