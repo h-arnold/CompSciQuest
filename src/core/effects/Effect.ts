@@ -13,6 +13,10 @@ export type Effect =
       // Set only by room-description re-reads (`look`); the formatter resolves
       // entity markers only for these messages, never for ordinary prose.
       readonly roomDescription?: true;
+      // Structured room-entry lines for room descriptions. When present, the
+      // formatter uses these instead of splitting `text`, so internal newlines
+      // inside a description line are preserved.
+      readonly lines?: readonly string[];
     }
   | {
       readonly kind: 'change-lives';

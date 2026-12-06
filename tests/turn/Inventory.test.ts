@@ -47,6 +47,28 @@ const LAMP: ItemDefinition = {
   initialRoom: BINARY_HALL,
 };
 
+// application-and-ui.md §5.3 uses CLIVE as its example of a block-capital item
+// name, which is a proper name and takes no `the`.
+const CLIVE: ItemDefinition = {
+  id: 'item-stub-clive',
+  name: 'CLIVE',
+  aliases: [],
+  portable: true,
+  description: 'A labelled practice module.',
+  initialRoom: BINARY_HALL,
+};
+
+// `patch-bay legend` is the §5.3 dash example; the leading `the` probes the
+// helper on a name that already carries its article.
+const LEGEND: ItemDefinition = {
+  id: 'item-stub-legend',
+  name: 'the patch-bay legend',
+  aliases: [],
+  portable: true,
+  description: 'A laminated legend for the patch bay.',
+  initialRoom: BINARY_HALL,
+};
+
 function bundleWithItems(items: readonly ItemDefinition[]): ContentBundle {
   return { ...makeBundle(), items: catalogueOf(items) };
 }
@@ -117,7 +139,7 @@ describe('inventory reply — ENG13-INVENTORY-01', () => {
   it('ENG13-INVENTORY-01: carried items are named, not shown as internal IDs', () => {
     const reply = inventoryReply([CARTRIDGE_ID], bundleWithItems([CARTRIDGE]));
 
-    expect(reply).toEqual(['You are carrying comic sans cartridge.']);
+    expect(reply).toEqual(['You are carrying the comic sans cartridge.']);
     expect(reply.join('\n')).not.toContain(CARTRIDGE_ID);
   });
 
@@ -127,7 +149,9 @@ describe('inventory reply — ENG13-INVENTORY-01', () => {
       bundleWithItems([CARTRIDGE, LAMP]),
     );
 
-    expect(reply).toEqual(['You are carrying comic sans cartridge, Lamp.']);
+    expect(reply).toEqual([
+      'You are carrying the comic sans cartridge, the Lamp.',
+    ]);
     for (const rawId of [CARTRIDGE_ID, LAMP_ID]) {
       expect(
         reply.join('\n'),
@@ -143,7 +167,7 @@ describe('inventory reply — ENG13-INVENTORY-01', () => {
 
     expect(render).not.toThrow();
     expect(render()).toEqual([
-      `You are carrying ${CARTRIDGE_NAME}, ${MISSING_ID}.`,
+      `You are carrying the ${CARTRIDGE_NAME}, ${MISSING_ID}.`,
     ]);
   });
 
@@ -192,5 +216,35 @@ describe('inventory reply — ENG13-INVENTORY-01', () => {
     const lines = formatEvent(itemMoved, bundleWithItems([CARTRIDGE]));
     expect(lines).toEqual([]);
     expect(lines.join('\n')).not.toContain(DEBUG_LINE);
+  });
+});
+
+// glo-s5-direction-retirement QA minor: the inventory list must apply the same
+// display-article rule as the take, put and show lines (application-and-ui.md
+// §5.3, withArticle in displayNames.ts). A name in block capitals is a proper
+// name and takes no `the`; every other name keeps `the`, including a name that
+// already carries one, because the helper never strips.
+describe('inventory reply — display article rule (glo-s5-direction-retirement)', () => {
+  it('glo-s5-direction-retirement: carried items are listed with their display article, as take and put lines are', () => {
+    const reply = inventoryReply(
+      [CARTRIDGE_ID, LAMP_ID],
+      bundleWithItems([CARTRIDGE, LAMP]),
+    );
+
+    expect(reply).toEqual([
+      'You are carrying the comic sans cartridge, the Lamp.',
+    ]);
+  });
+
+  it('glo-s5-direction-retirement: a block-capital proper name is listed verbatim and takes no article', () => {
+    const reply = inventoryReply([CLIVE.id], bundleWithItems([CLIVE]));
+
+    expect(reply).toEqual(['You are carrying CLIVE.']);
+  });
+
+  it('glo-s5-direction-retirement: a name already carrying its article keeps the helper rule and is never stripped', () => {
+    const reply = inventoryReply([LEGEND.id], bundleWithItems([LEGEND]));
+
+    expect(reply).toEqual(['You are carrying the the patch-bay legend.']);
   });
 });

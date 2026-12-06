@@ -3,6 +3,11 @@
 import { describe, expect, it } from 'vitest';
 import { formatEvent } from '../../src/ui/formatEvent';
 import type { GameEvent, RoomSummary } from '../../src/core/events/GameEvent';
+import { buildRoomSummary } from '../../src/core/locations/index';
+import { roomEntryLines } from '../../src/core/RoomText';
+import { createConditionEvaluator } from '../../src/core/rules/ConditionEvaluator';
+import { createWorld } from '../../src/core/World';
+import { FakeRandom } from '../fixtures/persistence';
 import {
   authoredBundle,
   authoredGame,
@@ -11,17 +16,13 @@ import {
   readSave,
 } from '../fixtures/authored';
 
-function summaryOf(roomId: string): RoomSummary {
-  const room = authoredBundle.rooms.getById(roomId);
-  if (room === undefined) {
-    throw new Error(`Authored room '${roomId}' is missing from the catalogue.`);
-  }
-  return {
-    id: room.id,
-    title: room.title,
-    description: room.description,
-    exits: room.exits.map((exit) => exit.direction),
-  };
+function summaryOf(roomId: string, state = authoredState()): RoomSummary {
+  const world = createWorld({
+    bundle: authoredBundle,
+    evaluator: createConditionEvaluator(),
+    random: new FakeRandom([0]),
+  });
+  return buildRoomSummary({ roomId, state, bundle: authoredBundle, world });
 }
 
 function transcript(events: readonly GameEvent[]): string[] {
@@ -140,9 +141,16 @@ describe('authored room-entry transcript', () => {
           `authored ID "${id}" must not survive`,
         ).not.toContain(id);
       }
-      expect(lines).toContain(
-        `Exits: ${room.exits.map((exit) => exit.direction).join(', ')}`,
+      const summary = summaryOf(
+        roomId,
+        authoredState({
+          roomId: 'room-arrival',
+          flags: { 'tutorial-complete': true },
+        }),
       );
+      for (const line of roomEntryLines(summary).slice(3)) {
+        expect(lines).toContain(line);
+      }
       expect(lines).not.toContain(roomId);
     }
     const hallFixture = authoredGame({
@@ -152,13 +160,16 @@ describe('authored room-entry transcript', () => {
       }),
     });
     const hallLines = transcript(hallFixture.game.submit('up'));
+    // The retired direction sentence is gone from the description: the
+    // generated location line carries wayfinding and the gated exits' shut
+    // stateText notes carry the gate facts.
     for (const clue of [
       'SET EVERY SWITCH, THEN TAKE THE UP STAIR',
       'A route diagram painted on the floor shows five arches',
-      'the carries are counted',
-      'the marks are filed',
-      'the vault is signed off',
-      'The way down returns to the gallery',
+      'Shut until the carries are counted',
+      'Shut until the marks are filed',
+      'Shut until the vault is signed off',
+      '**Down:** The Switch Gallery',
       'The paper tape says every arch is earned.',
     ]) {
       expect(hallLines.join('\n')).toContain(clue);
@@ -186,13 +197,15 @@ describe('authored room-entry transcript', () => {
         '${entity-item:patch bay legend}',
       );
 
-    expect(lines).toEqual([
-      `## ${entered.room.title}`,
-      '',
-      resolvedDescription,
-      `Exits: ${entered.room.exits.join(', ')}`,
-    ]);
-    expect(lines).toHaveLength(4);
+    const expected = roomEntryLines(entered.room).map((line) =>
+      line === entered.room.description ? resolvedDescription : line,
+    );
+    expect(lines).toEqual(expected);
+    expect(lines[0]).toBe(`## ${entered.room.title}`);
+    expect(lines[1]).toBe('');
+    expect(lines[2]).toBe(resolvedDescription);
+    expect(lines[3]).toBe('Exits:');
+    expect(lines).toHaveLength(4 + entered.room.locations.length);
     expect(lines.every((line) => typeof line === 'string')).toBe(true);
     expect(game.getViewData().position.roomId).toBe('room-network-hub');
   });
@@ -202,14 +215,11 @@ describe('authored room-entry transcript', () => {
     // Fixture precondition: the Assistance Ward checkpoint is complete, so the
     // hub's gated east exit is open (walkthrough §3 gate table). No ward
     // commands are added to this room-entry transcript.
-    game.continueGame(
-      dependencies.saveManager.buildDto(
-        authoredState({ flags: { 'tutorial-complete': true } }),
-      ),
-    );
+    const baseState = authoredState({ flags: { 'tutorial-complete': true } });
+    game.continueGame(dependencies.saveManager.buildDto(baseState));
     const boot = bus.batches.at(-1) ?? [];
     expect(boot.filter((event) => event.type === 'room-entered')).toEqual([
-      { type: 'room-entered', room: summaryOf('room-arrival') },
+      { type: 'room-entered', room: summaryOf('room-arrival', baseState) },
     ]);
     bus.batches.length = 0;
 
@@ -224,15 +234,15 @@ describe('authored room-entry transcript', () => {
     const backToHub = game.submit('west');
     expect(hub).toContainEqual({
       type: 'room-entered',
-      room: summaryOf('room-network-hub'),
+      room: summaryOf('room-network-hub', baseState),
     });
     expect(dockRoom).toContainEqual({
       type: 'room-entered',
-      room: summaryOf('room-relay-dock'),
+      room: summaryOf('room-relay-dock', baseState),
     });
     expect(backToHub).toContainEqual({
       type: 'room-entered',
-      room: summaryOf('room-network-hub'),
+      room: summaryOf('room-network-hub', baseState),
     });
     // Reach the Relay Dock first (through the dome), then take `up`; the dome
     // has no `up`.
@@ -241,9 +251,11 @@ describe('authored room-entry transcript', () => {
     // The accepted overheat fires on entering the Switch Gallery without the
     // cooling flag or the winding key, and returns the player to the hall.
     const hazardBatch = game.submit('up');
-    // The five Relay Tower gates are described in the Relay Hall's painted
-    // route diagram, not in the Switch Gallery entry text. Assert every clue
-    // against the catalogue description of that room.
+    // The five Relay Tower gates are no longer described in the Relay Hall's
+    // painted route diagram. The description keeps the route clues, each gated
+    // exit's shut stateText carries its gate fact, and the exits carry the
+    // wayfinding that the generated location line renders. Assert every clue
+    // against the catalogue record of that room.
     const hall = authoredBundle.rooms.getById('room-relay-hall');
     if (hall === undefined) {
       throw new Error('The authored Relay Hall is missing from the catalogue.');
@@ -251,14 +263,21 @@ describe('authored room-entry transcript', () => {
     for (const clue of [
       'SET EVERY SWITCH, THEN TAKE THE UP STAIR',
       'A route diagram painted on the floor shows five arches',
-      'the carries are counted',
-      'the marks are filed',
-      'the vault is signed off',
-      'The way down returns to the gallery',
       'The paper tape says every arch is earned.',
     ]) {
       expect(hall.description).toContain(clue);
     }
+    const shutNotes = hall.exits.map((exit) => exit.stateText?.shut ?? '');
+    for (const note of [
+      'Shut until the carries are counted',
+      'Shut until the marks are filed',
+      'Shut until the vault is signed off',
+    ]) {
+      expect(shutNotes).toContain(note);
+    }
+    expect(
+      hall.exits.find((exit) => exit.direction === 'down')?.targetRoomId,
+    ).toBe('room-switch-gallery');
     const enteredIndex = hazardBatch.findIndex(
       (event) => event.type === 'room-entered',
     );
@@ -269,7 +288,7 @@ describe('authored room-entry transcript', () => {
     expect(hazardIndex).toBeGreaterThan(enteredIndex);
     expect(hazardBatch[enteredIndex]).toEqual({
       type: 'room-entered',
-      room: summaryOf('room-switch-gallery'),
+      room: summaryOf('room-switch-gallery', baseState),
     });
     const hazardLines = transcript(hazardBatch);
     expect(hazardLines.indexOf('## The Switch Gallery')).toBeLessThan(
@@ -298,6 +317,10 @@ describe('authored room-entry transcript', () => {
     game.continueGame(disarmed);
     bus.batches.length = 0;
 
+    const disarmedState = authoredState({
+      roomId: hall.id,
+      flags: disarmed.state.flags,
+    });
     const gatedExits = hall.exits.filter(
       (exit) => exit.preconditions.length > 0,
     );
@@ -306,7 +329,7 @@ describe('authored room-entry transcript', () => {
       const batch = game.submit(exit.direction);
       expect(batch).toContainEqual({
         type: 'room-entered',
-        room: summaryOf(exit.targetRoomId),
+        room: summaryOf(exit.targetRoomId, disarmedState),
       });
       const spoke = authoredBundle.rooms.getById(exit.targetRoomId);
       const returnExit = spoke?.exits[0];

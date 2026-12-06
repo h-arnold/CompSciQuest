@@ -3,9 +3,10 @@
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { GameState } from '../GameState';
 import type { Random } from '../Random';
-import type { TurnContext } from '../TurnContext';
 import type { Command } from '../commands/Command';
 import type { ConditionEvaluator } from './ConditionEvaluator';
+import type { World } from '../World';
+import { createWorld } from '../World';
 
 export interface RuleEngine {
   check(command: Command, state: GameState): readonly string[];
@@ -15,12 +16,21 @@ export interface RuleEngineDependencies {
   readonly bundle: ContentBundle;
   readonly evaluator: ConditionEvaluator;
   readonly random: Random;
+  // TEMPORARY COMPAT: optional only for unaligned test fixtures. Production must
+  // pass the shared World instance; RuleEngine delegates traversal to World and
+  // must not evaluate exit preconditions itself (single traversal owner).
+  readonly world?: World;
 }
 
 export function createRuleEngine(
   dependencies: RuleEngineDependencies,
 ): RuleEngine {
   const { bundle, evaluator, random } = dependencies;
+  // Default is temporary compat for tests that do not wire a World yet. The
+  // resulting World is equivalent when built from the same bundle/evaluator/random,
+  // but callers should pass the shared instance to avoid API drift.
+  const world =
+    dependencies.world ?? createWorld({ bundle, evaluator, random });
   return {
     check(command, state): readonly string[] {
       if (command.kind !== 'go') return [];
@@ -30,20 +40,9 @@ export function createRuleEngine(
       const exit = room?.exits.find(
         (candidate) => candidate.direction === command.direction,
       );
-      if (exit === undefined) return [];
-      const context: TurnContext = {
-        turn: state.turn,
-        state,
-        bundle,
-        random,
-        command,
-      };
+      if (exit === undefined || world.canTraverse(exit, state)) return [];
       // application-and-ui.md §3.2/§8: a denial is one in-world line, authored
       // verbatim when supplied, never the failing precondition's technical name.
-      const blocked = exit.preconditions.some(
-        (precondition) => !evaluator.evaluate(precondition, state, context),
-      );
-      if (!blocked) return [];
       return [
         exit.blockedText !== undefined && exit.blockedText.trim().length > 0
           ? exit.blockedText

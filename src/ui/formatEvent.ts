@@ -56,12 +56,14 @@ export function formatEvent(
     case 'message': {
       // The re-read carries the shared room-entry lines already joined; resolve
       // each line separately so the sentence-start rule applies to the
-      // description line exactly as it does on arrival (§6.1).
-      return event.roomDescription === true
-        ? event.text
-            .split('\n')
-            .map((line) => resolveEntityMarkers(line, bundle))
-        : [event.text];
+      // description line exactly as it does on arrival (§6.1). Prefer the
+      // structured lines when present so internal newlines inside a description
+      // line are preserved (look must match room-entered rendering).
+      if (event.roomDescription === true) {
+        const lines = event.lines ?? event.text.split('\n');
+        return lines.map((line) => resolveEntityMarkers(line, bundle));
+      }
+      return [event.text];
     }
     case 'npc-spoke':
     case 'topic-suggested':

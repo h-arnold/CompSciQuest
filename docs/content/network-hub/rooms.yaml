@@ -26,12 +26,9 @@ rooms:
       ink. The hub copies every packet to every port, so every route shows at
       once. ${npc:npc-the-ai} calls it 'on the record'. Nobody unplugged it.
 
-      *south* opens into the Assistance Ward tutorial, which is optional. The
-      east and north teaching sockets are LIVE. A ${item:item-port-label} clings to the
-      east socket. *east* leads to the Lexicon Dome, and on to the Relay
-      Tower. A ${item:item-patch-bay-legend} is clipped to the frame above the sockets.
-      A fresh paper label on the north socket reads THE RULE MACHINE. *north*
-      leads to the Rule Machine concourse. *west* leads to arrival.
+      The teaching sockets are LIVE. A ${item:item-port-label} clings to the
+      east socket. A ${item:item-patch-bay-legend} is clipped to the frame above the
+      sockets. A fresh paper label on the north socket reads THE RULE MACHINE.
     topicIds: []
     exits:
       - direction: west
@@ -42,6 +39,7 @@ rooms:
         to: room-1-4-concourse
       - direction: south
         to: room-assistance-intake
+        stateText: { open: Optional tutorial }
     score: 0
     authoring:
       interesting: >-

@@ -93,7 +93,7 @@ describe('ENG2-HELP-01 help handler output', () => {
       '- In a room, names in colour mark things you can examine or use and people you can talk to.',
       '- **Bold** marks scenery in a room, or something you can examine or use elsewhere.',
       '- Elsewhere, ***bold italic*** marks someone you can talk to.',
-      '- *Italic* marks a way out.',
+      '- On a location line, *italic* is a note about that way.',
     ]) {
       expect(
         text.split(bullet),

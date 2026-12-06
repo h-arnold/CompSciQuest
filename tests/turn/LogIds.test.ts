@@ -70,7 +70,14 @@ const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
       id: 'room-pattern-bureau',
       title: 'Pattern Bureau',
       description: 'A room of ticking switches.',
-      exits: ['north'],
+      locations: [
+        {
+          direction: 'north',
+          state: 'open',
+          name: 'North Room',
+          emoji: '🔓',
+        },
+      ],
     },
   },
   {

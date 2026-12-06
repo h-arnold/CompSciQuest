@@ -1,14 +1,11 @@
 # Generated location options
 
-Room entry currently carries two versions of the same information: the italic
-direction sentences authored at the end of each description, and a generated
-`Exits:` line that names every declared direction. The generated line cannot
-tell an open route from a shut one and never names where a route leads. This
-design replaces it with a state-aware list built from the content and state the
-parser already uses.
-
-The handwritten sentences stay as they are. Removing them is a separate content
-task.
+Room descriptions carry no direction instructions: no italic direction span and
+no pointer sentence. The generated location line is the single wayfinding index,
+with per-state notes authored in `stateText`. It replaces the handwritten
+direction sentences and the flat exits line, which named every declared
+direction but could not tell an open route from a shut one or say where a route
+led.
 
 ## Player-facing line
 
@@ -109,7 +106,8 @@ markers or blank lines between them.
 
 `narrative-principles.md` gains a row for the generated location line. The
 bold-must-not-promise-an-examine guardrail binds authored prose, not this
-generated index. Everywhere else, italic continues to mean a way through.
+generated index. The note on a location line is the only italic in player-facing
+output.
 
 ## Content validation
 
@@ -134,8 +132,8 @@ contract.
 3. Add the shared content validation checks.
 4. Update `help` and the narrative rules, and reconcile the developer docs that
    describe the transcript and the shared gate.
-5. As a later content task, author per-state notes across the areas and decide
-   whether the handwritten direction sentences should be retired.
+5. As a content task, author per-state notes across the areas and retire the
+   handwritten direction sentences.
 
 ## Assumptions to confirm
 

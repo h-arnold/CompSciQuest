@@ -43,13 +43,16 @@ rooms:
 
       The AI waits. It is made from the attendance record. Your name is written
       at the top of the record, and the verdict sits underneath. One paper finger
-      taps the mark beside your name. An *east* route glows. A *south* route
-      opens to the optional tutorial.
+      taps the mark beside your name.
     topicIds: [ai-ethics-and-implications]
     exits:
       - direction: east
         to: room-network-hub
-      - { direction: south, to: room-assistance-intake }
+      - {
+          direction: south,
+          to: room-assistance-intake,
+          stateText: { open: Optional tutorial },
+        }
     score: 0
     authoring:
       interesting: >-

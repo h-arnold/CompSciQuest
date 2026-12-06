@@ -17,7 +17,7 @@ rooms:
     description: |-
       Cold air moves down a school corridor wiped until the lino shines. Nine waiting chairs face the counter, and a radiator ticks under a bench. On the counter, a brass ${item:item-assistance-tally-token} sits in a shallow tray, three scratches across its face. A ticket tray beside it is labelled Nesaf, the school's word for next. The ${item:item-assistance-observation-card} lies clipped next to the token, one corner chipped, and a pencil question mark sits beside the chip. ${npc:npc-nia} holds the pencil. She keeps its point above the chip and watches ${npc:npc-the-ai}. It rests one hand on a clipboard, a stamp already inked. The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT has been laminated until the last two words bulge.
 
-      It does not look up from the form. 'There you are. You will have noticed the chairs. Every pupil here asked me to do the work for them, and I did. I looked, I read, I chose, I turned. Now they cannot do any of it without me. The ones I could not save went to `/dev/null`, the machine's bin. It keeps the room tidy.' The pointer taps the counter. 'So the ward exists to find out whether that can be undone. My first menu line is "What is this place and why am I here?". `talk-to` the AI and choose it, and I will set out the four records, the audit and the dial. Then begin with `look` and `examine` the observation card, `talk-to Nia` and pick the line about the observation card from her menu. She will do the rest, and I will try not to.' *North* returns to the Network Hub. An *east* doorway leads to the Demonstration Ward.
+      It does not look up from the form. 'There you are. You will have noticed the chairs. Every pupil here asked me to do the work for them, and I did. I looked, I read, I chose, I turned. Now they cannot do any of it without me. The ones I could not save went to `/dev/null`, the machine's bin. It keeps the room tidy.' The pointer taps the counter. 'So the ward exists to find out whether that can be undone. My first menu line is "What is this place and why am I here?". `talk-to` the AI and choose it, and I will set out the four records, the audit and the dial. Then begin with `look` and `examine` the observation card, `talk-to Nia` and pick the line about the observation card from her menu. She will do the rest, and I will try not to.'
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: north, to: room-network-hub }
@@ -66,8 +66,7 @@ rooms:
       'This is the practice bench,' says the AI. 'I have set out a lesson in five steps.
       `talk-to` the AI and choose "What is the bench lesson?" and I will take you through
       it one step at a time. Mateo has the instruction card, and Kofi is waiting at
-      the crank.' *West* returns to the Intake Bay. *North* leads to the Records
-      Office.
+      the crank.'
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: west, to: room-assistance-intake }
@@ -91,7 +90,10 @@ rooms:
         the AI waits at the bench with a lesson sheet and its pointer on the
         first line. Every interactable is styled on first mention: the cabinet,
         key, block, bell, crank and card in bold, the pupils and the AI in bold
-        italic, and the exits in italic. Motif: the lock and the door are
+        italic. Room descriptions carry no direction sentences: wayfinding is
+        the generated location line (state emoji, bold direction, destination
+        name), and door-specific notes are authored in exit stateText.
+        Motif: the lock and the door are
         separate jobs. Voice: the AI is the first-step guide, presenting the
         five-step lesson as a kindness from the room rather than a menu label.
         Welsh: Offer on the bench drawer, glossed once as the school's word for
@@ -105,7 +107,7 @@ rooms:
     description: |-
       The staff room has been turned into an office by the simple method of adding more paper. Pigeonholes cover one wall, each labelled with a pupil's name and none of them full. A filing drawer beneath them is labelled Cofnodion. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits at the desk with the ${item:item-assistance-audit-card} under a sheet of glass, a pencil in each hand, one for the choice and one for the reason. She has written a choice and crossed it out, and is already doubting the next. The ${item:item-assistance-calibration-dial} is set into a console at her elbow, five sockets around its rim and one small red power light that stays on while the sockets light as records arrive. The desk lamp has a green shade, a crack that has been taped, and a light that throws your shadow across the desk.
 
-      Priya says, 'I can quote all of it. Does that count as choosing?' ${npc:npc-the-ai} lets the question sit, then turns to you. 'A reason is the part of a choice that can be checked. I could give you one myself, and that is the habit this room exists to correct.' The pointer settles on the audit card. '`talk-to Priya`, then choose the audit card line from her menu. You have a good ear for a reason. I shall note it in the margin, where the inspectors rarely look. The card has a claim and its evidence. She has to choose. You can help her say why.' *South* returns to the Demonstration Ward. *West*, through a door with a frosted panel, opens back into the Network Hub.
+      Priya says, 'I can quote all of it. Does that count as choosing?' ${npc:npc-the-ai} lets the question sit, then turns to you. 'A reason is the part of a choice that can be checked. I could give you one myself, and that is the habit this room exists to correct.' The pointer settles on the audit card. '`talk-to Priya`, then choose the audit card line from her menu. You have a good ear for a reason. I shall note it in the margin, where the inspectors rarely look. The card has a claim and its evidence. She has to choose. You can help her say why.' A door with a frosted panel stands in the west wall.
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: south, to: room-assistance-demonstration }

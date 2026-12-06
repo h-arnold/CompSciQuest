@@ -3,6 +3,7 @@
 // Mirrors the canonical Exit contract in §8: direction, target and preconditions.
 import type { Direction } from '../types/domain';
 import type { Condition } from '../core/rules/Condition';
+import type { LocationState } from '../core/locations/LocationState';
 
 export interface ExitDefinition {
   readonly direction: Direction;
@@ -13,4 +14,7 @@ export interface ExitDefinition {
   // Optional authored in-world denial shown by RuleEngine when a gate is shut.
   // Omitted when the author supplies no feedback; never an explicit undefined.
   readonly blockedText?: string;
+  // Optional per-state note for the generated location line. Keyed by the
+  // resolved location state; omitted when the author supplies no note.
+  readonly stateText?: Readonly<Partial<Record<LocationState, string>>>;
 }

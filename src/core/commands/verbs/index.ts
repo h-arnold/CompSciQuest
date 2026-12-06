@@ -7,10 +7,12 @@ import type { Command } from '../Command';
 import type { CommandHandler } from '../CommandHandler';
 import { helpText } from '../CommandTable';
 import { itemVisibility } from '../ItemVisibility';
+import { buildRoomSummary } from '../../locations/index';
 import { isActorOutOfRoom } from '../../npcs/TopicSelection';
 import { createConditionEvaluator } from '../../rules/ConditionEvaluator';
-import { withArticle } from '../../displayNames';
+import { withArticle, withArticleSentence } from '../../displayNames';
 import { npcHandler } from './npcHandlers';
+import { createWorld } from '../../World';
 import {
   describeScenery,
   isSceneryVisible,
@@ -93,13 +95,24 @@ function describeRoom(context: TurnContext): Effect {
   if (room === undefined) {
     return message('You see nothing special.');
   }
+  const world =
+    context.world ??
+    createWorld({
+      bundle: context.bundle,
+      evaluator: createConditionEvaluator(),
+      random: context.random,
+    });
+  const summary = buildRoomSummary({
+    roomId,
+    state: context.state,
+    bundle: context.bundle,
+    world,
+  });
+  const lines = roomEntryLines(summary);
   return {
     kind: 'message',
-    text: roomEntryLines({
-      title: room.title,
-      description: room.description,
-      exits: room.exits.map((exit) => exit.direction),
-    }).join('\n'),
+    text: lines.join('\n'),
+    lines,
     roomDescription: true,
   };
 }
@@ -122,7 +135,9 @@ function describeTarget(context: TurnContext, targetId: string): Effect {
   const text = description ?? 'You see nothing special.';
   const container = visibleContainerOwner(context, targetId);
   return message(
-    container === undefined ? text : `${text} It is in the ${container.name}.`,
+    container === undefined
+      ? text
+      : `${text} It is in ${withArticle(container.name)}.`,
   );
 }
 
@@ -201,7 +216,7 @@ function unlockHandler(
     const target = targetDefinition?.name ?? command.targetId;
     return [
       message(
-        `The ${item} stays in place. Turn its lock with the ${target} instead.`,
+        `${withArticleSentence(item)} stays in place. Turn its lock with ${withArticle(target)} instead.`,
       ),
     ];
   }
@@ -216,7 +231,7 @@ function unlockHandler(
       command.targetId;
     return [
       message(
-        `You need the ${item} in hand before it will turn in the ${target}.`,
+        `You need ${withArticle(item)} in hand before it will turn in ${withArticle(target)}.`,
       ),
     ];
   }
@@ -247,7 +262,7 @@ function putResultText(
 ): string {
   return itemName === undefined || containerName === undefined
     ? 'You put it down.'
-    : `You put ${withArticle(itemName)} in the ${containerName}.`;
+    : `You put ${withArticle(itemName)} in ${withArticle(containerName)}.`;
 }
 
 function putHandler(command: Command, context: TurnContext): readonly Effect[] {
@@ -395,7 +410,9 @@ function takeHandler(
         fromOwnerId: container.ownerId,
         toOwnerId: 'player',
       },
-      message(`You take ${withArticle(name)} from the ${container.name}.`),
+      message(
+        `You take ${withArticle(name)} from ${withArticle(container.name)}.`,
+      ),
     ];
   }
   // A closed fixture's contents are still owned by that fixture in state;
@@ -448,10 +465,12 @@ function inventoryHandler(
   if (command.kind !== 'inventory') {
     return [];
   }
-  // Catalogue names are authoritative; unresolved IDs fall back to the raw ID.
-  const names: readonly string[] = context.state.player.inventory.map(
-    (id) => context.bundle.items.getById(id)?.name ?? id,
-  );
+  // Catalogue names are authoritative and take their display article (§5.3);
+  // unresolved IDs fall back to the raw ID, which is never given an article.
+  const names: readonly string[] = context.state.player.inventory.map((id) => {
+    const name = context.bundle.items.getById(id)?.name;
+    return name === undefined ? id : withArticle(name);
+  });
   return [message(`You are carrying ${names.join(', ') || 'nothing'}.`)];
 }
 

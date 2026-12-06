@@ -135,6 +135,7 @@ export interface ExitDefinition {
   readonly targetRoomId: string;
   readonly preconditions: readonly Condition[];
   readonly blockedText?: string; // in-world response when preconditions fail; omit when absent (§8)
+  readonly stateText?: Readonly<Partial<Record<LocationState, string>>>; // optional note per location state (`open`/`shut`) for the generated location line; omit when absent
 }
 
 // src/content/ItemDefinition.ts
@@ -168,10 +169,14 @@ fixture as its starting owner. Ownership lives in state from then on;
 `collection: duck` marks an item as one of the game's optional ducks; the authoring
 shape is owned by [content-toolchain.md §2](content-toolchain.md#2-authoring-format).
 
-An exit in a rooms card carries `blockedText` as a plain string beside its other
-keys, omitted when absent. The card keys `direction`, `to` and `conditions`
-become `direction`, `targetRoomId` and `preconditions` in the generated
-definition ([content-toolchain.md §5](content-toolchain.md#5-generation)):
+An exit in a rooms card carries `blockedText` and optional `stateText` beside
+its other keys, omitted when absent. `stateText` is a map keyed by location
+state (`open` or `shut`) whose values are short notes for the generated location
+line; the state itself is derived from the exit conditions at runtime, not
+authored. `blockedText` stays the in-world denial shown when the player tries a
+shut exit. The card keys `direction`, `to` and `conditions` become `direction`,
+`targetRoomId` and `preconditions` in the generated definition
+([content-toolchain.md §5](content-toolchain.md#5-generation)):
 
 ```yaml
 exits:
@@ -179,6 +184,9 @@ exits:
     to: <room-id>
     conditions: [<condition>]
     blockedText: <in-world message when the conditions fail>
+    stateText:
+      open: <note shown when the exit is open>
+      shut: <note shown when the exit is shut>
 ```
 
 `startRoomId` is the runtime level start for hazards and quiz-failure teleports;
@@ -223,8 +231,8 @@ the interaction and scenery shape checks shared with authoring:
 - hazard authoring rules hold (telegraph present, no `set-puzzle-*`, positive
   schedule);
 - per-topic score budgets hold (§10 of this document);
-- room interaction and scenery shape holds, through the owner shared with the
-  authoring gate ([content-toolchain.md §4](content-toolchain.md#4-validation)).
+- room interaction, scenery and exit shape holds, through the owner shared with
+  the authoring gate ([content-toolchain.md §4](content-toolchain.md#4-validation)).
   Target-reference checks stay with `content-ids`.
 
 NPC actor binding is checked at authoring time: every authored topic and node
@@ -643,10 +651,14 @@ name, target item and room, so the engine hard codes none of them.
 
 ### 5.3 Display names in generated lines
 
-Take-from-container, `put`, the `give` handover, the `show` display line and the
-`Talking with ...` conversation chrome name actors and items through one shared
-display helper. The helper governs naming only: command resolution uses the
-lowercase aliases, and IDs are never a display source.
+Take-from-container, `put`, `take`, the `give` handover, the `show` display line,
+the `Talking with ...` conversation chrome, the inventory listing, the examine
+container-owner line, the repeated-use refusal and the two unlock refusals name
+actors and items through one shared display helper. A container name follows the same article rule as
+the item it holds, and a name that opens a sentence takes the capitalised
+articled form. The helper governs naming only: command resolution uses the
+lowercase aliases; when a display lookup fails the engine falls back to the raw
+ID rather than inventing a name.
 
 An actor card may carry `displayName`, the exact form to print in a transport
 line (`You hand X to <displayName>.`) and in conversation chrome
@@ -668,11 +680,13 @@ This is the single canonical `GameEvent` union. Every other document links here.
 
 ```ts
 // src/core/events/GameEvent.ts
+import type { LocationOption } from '../locations/index';
+
 export interface RoomSummary {
   readonly id: string;
   readonly title: string;
   readonly description: string;
-  readonly exits: readonly Direction[];
+  readonly locations: readonly LocationOption[];
 }
 
 export type GameEvent =
@@ -680,7 +694,12 @@ export type GameEvent =
   | {
       readonly type: 'message';
       readonly text: string;
-      readonly roomDescription?: true; // room text from look; selects marker resolution
+      // Narrow discriminator for room-description re-reads (`look`).
+      readonly roomDescription?: true;
+      // Structured room-entry lines for room descriptions. When present, the
+      // formatter uses these instead of splitting `text`, so internal newlines
+      // inside a description line are preserved.
+      readonly lines?: readonly string[];
     }
   | { readonly type: 'room-entered'; readonly room: RoomSummary }
   | {
@@ -846,20 +865,21 @@ are bold. The authored `blockedText` exit fallback, item `useText` replies and
 `unseen-actor` replies are Markdown block text through the same `message`
 channel; no new channel is needed.
 
-Room entry is four transcript entries: a `##` heading, a blank line, the
-description and the exits line. The blank line is a real entry and must occupy
-height. `look` produces the same four-part shape through one shared helper in
-core, so the two paths cannot drift. Authored content headings start at `###`,
-because `##` belongs to the location.
+Room entry is transcript entries in this order: a `##` heading, a blank line, the
+description, an `Exits:` line, then one line per location. The blank line is a
+real entry and must occupy height. `look` produces the same shape through one
+shared helper in core (`roomEntryLines()`), so the two paths cannot drift.
+Authored content headings start at `###`, because `##` belongs to the location.
 
 A `message` carrying `roomDescription: true` is room-description text from
 `look`. `formatEvent()` resolves its `${npc:...}` and `${item:...}` markers to
 visible bundle names per line before the Markdown lexer runs, with the existing
-sentence-initial capitalisation, and emits the same four-part shape as
-`room-entered`. An ordinary `message` stays byte-for-byte as given and gains no
-entity span. Markers are authored only in `rooms[].description`; item
-descriptions, dialogue, hints, quiz text and Help keep their Markdown rules. The
-DOM classes are owned by [§7.1](#71-dom-layout).
+sentence-initial capitalisation, and emits the same room-entry shape as
+`room-entered`. It uses the structured `lines` field when present, and falls
+back to splitting `text` on newlines. An ordinary `message` stays byte-for-byte
+as given and gains no entity span. Markers are authored only in
+`rooms[].description`; item descriptions, dialogue, hints, quiz text and Help
+keep their Markdown rules. The DOM classes are owned by [§7.1](#71-dom-layout).
 
 Code owned scenery can answer `examine` with text derived from live flags. At
 the Warp Walk, `examine section lights` reports ORDER from `threading-ordered`,
@@ -869,10 +889,10 @@ on the room card.
 
 | Event(s)                                                                                                                                 | Transcript                                                                                                                               | Panel update                |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| `message` with `roomDescription: true`                                                                                                   | room-entry four-part shape with entity markers resolved to visible names                                                                 | —                           |
+| `message` with `roomDescription: true`                                                                                                   | room-entry shape with entity markers resolved to visible names                                                                           | —                           |
 | `message` (ordinary), `npc-spoke`, `topic-suggested`, `hint-shown`                                                                       | Markdown block, text as given                                                                                                            | —                           |
 | `answer-evaluated`                                                                                                                       | one Markdown block line: `Correct.` or `Incorrect.` followed by a space and the event's `explanation` unchanged                          | —                           |
-| `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits: north, west` — four entries, with the blank line occupying height                         | ScorePanel via view data    |
+| `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits:`, then one location line per exit (`🔓**South:** Area name - *note*`)                     | ScorePanel via view data    |
 | `question-asked`                                                                                                                         | prompt as Markdown block, then numbered options as Markdown inline                                                                       | QuizPanel                   |
 | `score-changed`                                                                                                                          | no line without a real gain; on a real gain, the score gain line below, with no internal `reason` string and no room ID                  | ScorePanel via view data    |
 | `topic-completed`                                                                                                                        | topic line below, with the title derived from `topicId` via the bundle                                                                   | ScorePanel via view data    |
@@ -1593,9 +1613,9 @@ state cannot announce victory twice.
   state unchanged.
 - `formatEvent` emits no line for suppressed internal-state events and for
   `score-changed` without a positive `delta`; a real gain yields one friendly
-  line with no room ID. Room and question formatting still include exits and
-  numbered options.
-- `look` re-reads the room through the four-part shape with entity markers
+  line with no room ID. Room formatting includes the location list and question
+  formatting includes numbered options.
+- `look` re-reads the room through the room-entry shape with entity markers
   resolved to visible names and no raw IDs; every other message string keeps its
   Markdown as given.
 - `ScoreTracker` accumulates per-puzzle awards on one topic, scores each

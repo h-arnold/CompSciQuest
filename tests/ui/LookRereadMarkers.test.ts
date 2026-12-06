@@ -6,6 +6,10 @@
 // browser, storage, wall clock, random source or network is used.
 import { describe, expect, it } from 'vitest';
 import { formatEvent } from '../../src/ui/formatEvent';
+import { buildRoomSummary } from '../../src/core/locations/index';
+import { roomEntryLines } from '../../src/core/RoomText';
+import { createConditionEvaluator } from '../../src/core/rules/ConditionEvaluator';
+import { createWorld } from '../../src/core/World';
 import { authoredGame } from '../fixtures/authored';
 import {
   makeActor,
@@ -16,7 +20,11 @@ import {
   withItems,
   withRooms,
 } from '../fixtures/content';
-import { makeRuntimeState, makeStateDto } from '../fixtures/persistence';
+import {
+  FakeRandom,
+  makeRuntimeState,
+  makeStateDto,
+} from '../fixtures/persistence';
 
 const ROOM_ID = 'room-stub-start';
 const RETURN_ROOM_ID = 'room-stub-north';
@@ -35,13 +43,6 @@ const DESCRIPTION =
 // mid-sentence names stay verbatim and the surrounding prose is untouched.
 const RESOLVED_DESCRIPTION =
   '${entity-npc:The AI} watches a bench. ${entity-item:Paper tape} unwinds nearby, and a strip of ${entity-item:paper tape} is filed away.';
-
-const EXPECTED_TRANSCRIPT = [
-  `## ${ROOM_TITLE}`,
-  '',
-  RESOLVED_DESCRIPTION,
-  'Exits: north',
-].join('\n');
 
 function lookBundle() {
   const room = makeRoom({
@@ -101,11 +102,22 @@ describe('EM-11 look re-read', () => {
       .submit('look')
       .flatMap((event) => formatEvent(event, bundle));
     const transcript = lines.join('\n');
+    const state = lookState();
+    const world = createWorld({
+      bundle,
+      evaluator: createConditionEvaluator(),
+      random: new FakeRandom([0]),
+    });
+    const expectedTranscript = roomEntryLines(
+      buildRoomSummary({ roomId: ROOM_ID, state, bundle, world }),
+    )
+      .map((line) => (line === DESCRIPTION ? RESOLVED_DESCRIPTION : line))
+      .join('\n');
 
     expect(
       transcript,
       'look reproduces the resolved four-part room-entry transcript',
-    ).toBe(EXPECTED_TRANSCRIPT);
+    ).toBe(expectedTranscript);
     expect(
       transcript,
       'a sentence-initial actor name capitalises its first character only',

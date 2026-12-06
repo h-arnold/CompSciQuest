@@ -35,8 +35,11 @@ definition:
       at the back of the weft, its rules argued with warmth.
     notes: >-
       N10: each room description marks present actors and declared items on
-      first mention, bolds the declared scenery entries of that room and
-      italicises every direction word. Offstage mentions stay plain: the Slop
+      first mention and bolds the declared scenery entries of that room. Room
+      descriptions carry no direction sentences: wayfinding is the generated
+      location line (state emoji, bold direction, destination name), and
+      door-specific notes are authored in exit stateText. Offstage mentions
+      stay plain: the Slop
       Cousin is never a room marker, the Mill Board's figure is called into the
       Finished Rail while the board itself hangs in the Warp Walk, and the Weft
       Counter's mug is scene because the declared paned mug is in the Bureau.
@@ -69,7 +72,7 @@ rooms:
       doorway where a pattern starts and stops, slanted hoppers for what
       goes in and what comes out, a diamond hatch for the decisions, plain
       boxes for the work, and painted arrows joining them all in the one
-      order that works. The *east* door is bolted, its legend reading UNTIL A
+      order that works. The east door is bolted, its legend reading UNTIL A
       DEMONSTRATION IS ON RECORD, and the bolt has the clean look of
       something oiled every morning. At the counter's far end the trade
       window stands open onto the mill floor, where intake bobbins wait
@@ -102,11 +105,9 @@ rooms:
     description: |-
       A corridor-loom runs the length of the junction, the mill's warp
       stretched overhead like a road for moths. Every door of the mill shows
-      from here: *north* to the Threading Order, *south* to the Weft Counter, the
-      *in* door to the Colour Court, the *out* door to the Bobbin Window, and
-      *down* the undercroft stair to the Endless Selvedge. *West* leads back to
-      the Bureau. *East* leads to the Finished Rail under four
-      **glass section lights**. Their caption reads RUNS WHEN PROVEN. Woven tags name
+      from here. Four **glass section lights** hang above the door to the
+      Finished Rail.
+      Their caption reads RUNS WHEN PROVEN. Woven tags name
       the lights ORDER, COLOURS, COUNTS and END. Each light answers to a room.
       ORDER is the Threading Order, COLOURS the Colour Court, COUNTS the Weft
       Counter, END the Endless Selvedge. The last light carries a second wick,
@@ -116,7 +117,7 @@ rooms:
       one place. A ${item:item-mill-clock} stands
       at the junction, stopped at eleven minutes to something. The cousin has
       painted floor arrows that point both ways at once. They read THIS WAY
-      TO EVERYTHING. A ${item:item-woven-door-label} hangs beside the east way. It says
+      TO EVERYTHING. A ${item:item-woven-door-label} hangs beside the east door. It says
       FINISHED RAIL.
     topicIds: []
     exits:
@@ -175,7 +176,7 @@ rooms:
       cousin's ${item:item-slop-worksheet} waits open on the lectern. Its cover reads PATTERN
       WORKBOOK, mandatory! fun!, with the word fun circled twice in green
       ink. Among the shade cards an ${item:item-else-plate} hangs exactly where a colour
-      should be. *South* returns to the Warp Walk.
+      should be.
     topicIds: [programming-constructs]
     exits:
       - { direction: south, to: room-warp-walk }
@@ -212,7 +213,7 @@ rooms:
       reads CAUSE: URGENT (ALL). Her **case rail** runs the loom's length with one
       labelled case after another. This is case select, for the patterns that
       say pick one from many. "Half the pattern went somewhere," she says.
-      "The half that says otherwise. Find it." *Out* returns to the Warp Walk.
+      "The half that says otherwise. Find it."
     topicIds: [programming-constructs]
     exits:
       - { direction: out, to: room-warp-walk }
@@ -252,8 +253,7 @@ rooms:
       2 over. Whole bundles only get posted. The ${item:item-dye-pad} beside the ratchet
       has dried to weak tea, its label flaked to half a word. The pad is past
       saving and cannot be re-inked. Do not press it. The count is mended at
-      the ratchet, and the chalk reads count = count + 1. *North* returns to
-      the Warp Walk.
+      the ratchet, and the chalk reads count = count + 1.
     topicIds: [programming-constructs]
     exits:
       - { direction: north, to: room-warp-walk }
@@ -298,7 +298,7 @@ rooms:
       arrives, because the exit frame no longer holds the plate that reads
       UNTIL. A loop that never tests its condition is a loop that never leaves.
       Put the plate in the exit frame and the loom will tie off its own edge,
-      sign the cloth, and let the worker go home. *Up* returns to the Warp Walk.
+      sign the cloth, and let the worker go home.
     topicIds: [programming-constructs]
     exits:
       - { direction: up, to: room-warp-walk }
@@ -354,7 +354,7 @@ rooms:
       addresses read as places again. The ${item:item-postmark-album} and its
       ${item:item-postmark-pad} sit on the despatch desk, the pad's rubber
       reading MACHYNLLETH, worn shallow from the days the mill posted its own
-      cloth. The *in* door returns to the Warp Walk.
+      cloth.
     topicIds: [programming-constructs]
     exits:
       - { direction: in, to: room-warp-walk }
@@ -394,8 +394,8 @@ rooms:
       two-dimensional array of six rows and five columns, written rota[6, 5].
       Its first element sits at rota[0, 0], because both counts start at zero.
       ${npc:npc-the-loomwright} has come up from the Bureau, ledger squared, to audit
-      the despatch. *West*, back under the warp, every door of the junction
-      shows. The four mended rooms read as lit windows along the wall. The
+      the despatch. Under the warp, every door of the junction shows, and
+      the four mended rooms read as lit windows along the wall. The
       plate chatters through its steam, waiting on a word worth despatching.
     topicIds: [algorithms-and-pseudocode, programming-constructs]
     exits:
@@ -835,7 +835,7 @@ items:
     portable: false
     description: >-
       A label woven rather than printed: FINISHED RAIL in faced threads, hung
-      beside the east way. Its edges are finished with a whip stitch, which
+      beside the east door. Its edges are finished with a whip stitch, which
       is how the Warden signs her cloth.
     initialRoom: room-warp-walk
     authoring:

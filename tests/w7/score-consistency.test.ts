@@ -93,7 +93,7 @@ function roomEntered(bundle: ContentBundle): GameEvent {
       id: room.id,
       title: room.title,
       description: room.description,
-      exits: room.exits.map((exit) => exit.direction),
+      locations: [],
     },
   };
 }
