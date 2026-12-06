@@ -64,6 +64,7 @@ export interface EntityMarkerStyle {
   readonly text: string;
   readonly colour: string;
   readonly weight: string;
+  readonly fontStyle: string;
   readonly line: string;
   readonly background: string;
   readonly className: string;
@@ -105,6 +106,7 @@ export async function entityMarkerStyles(
         text: element.textContent ?? '',
         colour: style.color,
         weight: style.fontWeight,
+        fontStyle: style.fontStyle,
         line: style.textDecorationLine,
         background: style.backgroundColor,
         className: element.className,
