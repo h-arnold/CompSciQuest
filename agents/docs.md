@@ -215,7 +215,7 @@ Provide a concise handoff summary including:
 │   │   ├── architecture.md                              # Layer boundaries and dependency direction, module layout, module responsibilities and code conventions.
 │   │   ├── agent-config-sync.md                         # OpenCode/Vibe single-sourcing: canonical agents/ + opencode.json, generated .opencode/ and .vibe/ files, npm run sync:vibe
 │   │   ├── testing.md                                   # Testing strategy: verification evidence, red-first scope, test-value filter, generated-copy pinning, committed save fixtures
-│   │   ├── ci.md                                        # Push-to-main CI pipeline: trigger set, gate order, generated-content drift check and Pages deployment gating
+│   │   ├── ci.md                                        # CI pipeline and Pages deployment: trigger set, gate order, generated-content drift check, published areas and deployment gating
 │   │   ├── shared-rules.md                              # Conditions, triggers, effects, scheduler, seeded `Random`; owns the turn-pipeline contract
 │   │   ├── content-toolchain.md                         # YAML authoring format, review labels, D/V1 rules, scaffolds, validator, generator and the authoring-to-bundle handoff
 │   │   ├── application-and-ui.md                        # Application shell: boot, Game facade, Command/GameEvent unions, canonical content bundle, behavioural signatures, UI, view model, win check

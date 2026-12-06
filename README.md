@@ -88,7 +88,8 @@ boot to `game-won` can be satisfied in-world.
 Correctness is checked at several levels: strict TypeScript, Vitest unit tests
 for the engine, a content validator and generator whose drift CI rejects, and
 Playwright E2E specs that drive the real UI — the screenshots above were
-captured with them. Every push runs the full gate set in CI before the site is
-deployed to GitHub Pages. Start with the
+captured with them. Every push to `main` and every pull request runs the full
+gate set in CI; the published site serves the newest release at the root and
+the current build under `/dev/`. Start with the
 [developer documentation index](docs/developer/README.md); `AGENTS.md` records
 the repository's working rules for humans and agents alike.

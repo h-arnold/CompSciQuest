@@ -358,7 +358,7 @@ embedded newlines as `\n` escapes, so a literal block becomes one escaped line
 and each generated entry stays on one line; the 600-line cap is unaffected.
 
 The generated files are committed, so the site remains fully static; Vite never
-parses YAML at build or runtime. Push-to-main CI enforces this contract by
+parses YAML at build or runtime. CI enforces this contract by
 regenerating the bundle and failing the job when regeneration changes anything
 under `src/content/authored/` (see [ci.md](ci.md)). `src/content/index.ts`
 exports `loadContent()`,
