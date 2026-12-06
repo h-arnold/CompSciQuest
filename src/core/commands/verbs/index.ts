@@ -10,7 +10,7 @@ import { itemVisibility } from '../ItemVisibility';
 import { buildRoomSummary } from '../../locations/index';
 import { isActorOutOfRoom } from '../../npcs/TopicSelection';
 import { createConditionEvaluator } from '../../rules/ConditionEvaluator';
-import { withArticle } from '../../displayNames';
+import { withArticle, withArticleSentence } from '../../displayNames';
 import { npcHandler } from './npcHandlers';
 import { createWorld } from '../../World';
 import {
@@ -135,7 +135,9 @@ function describeTarget(context: TurnContext, targetId: string): Effect {
   const text = description ?? 'You see nothing special.';
   const container = visibleContainerOwner(context, targetId);
   return message(
-    container === undefined ? text : `${text} It is in the ${container.name}.`,
+    container === undefined
+      ? text
+      : `${text} It is in ${withArticle(container.name)}.`,
   );
 }
 
@@ -214,7 +216,7 @@ function unlockHandler(
     const target = targetDefinition?.name ?? command.targetId;
     return [
       message(
-        `The ${item} stays in place. Turn its lock with the ${target} instead.`,
+        `${withArticleSentence(item)} stays in place. Turn its lock with ${withArticle(target)} instead.`,
       ),
     ];
   }
@@ -229,7 +231,7 @@ function unlockHandler(
       command.targetId;
     return [
       message(
-        `You need the ${item} in hand before it will turn in the ${target}.`,
+        `You need ${withArticle(item)} in hand before it will turn in ${withArticle(target)}.`,
       ),
     ];
   }
@@ -260,7 +262,7 @@ function putResultText(
 ): string {
   return itemName === undefined || containerName === undefined
     ? 'You put it down.'
-    : `You put ${withArticle(itemName)} in the ${containerName}.`;
+    : `You put ${withArticle(itemName)} in ${withArticle(containerName)}.`;
 }
 
 function putHandler(command: Command, context: TurnContext): readonly Effect[] {
@@ -408,7 +410,9 @@ function takeHandler(
         fromOwnerId: container.ownerId,
         toOwnerId: 'player',
       },
-      message(`You take ${withArticle(name)} from the ${container.name}.`),
+      message(
+        `You take ${withArticle(name)} from ${withArticle(container.name)}.`,
+      ),
     ];
   }
   // A closed fixture's contents are still owned by that fixture in state;

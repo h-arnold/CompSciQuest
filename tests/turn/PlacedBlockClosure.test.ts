@@ -39,6 +39,9 @@ const BLOCK_DESCRIPTION = 'A small practice block with a chalk cross.';
 const PUT_MESSAGE = 'You put the Practice block in the Practice cabinet.';
 const EXAMINE_MESSAGE = `${BLOCK_DESCRIPTION} It is in the Practice cabinet.`;
 const TAKE_MESSAGE = 'You take the Practice block from the Practice cabinet.';
+// GLO-S5: a block-capital display name is a proper name and takes no article
+// (src/core/displayNames.ts withArticle, application-and-ui.md §5.3).
+const BLOCK_CAPITAL_NAME = 'PARTICLE CABINET';
 
 interface Fixture {
   readonly bundle: ContentBundle;
@@ -420,6 +423,61 @@ describe('WR4-B1: a placed practice block stays findable and retrievable', () =>
     });
     expect(fixture.state.player.inventory).toContain(BLOCK_ID);
     expect(fixture.state.rooms[CABINET_ID]?.inventory).not.toContain(BLOCK_ID);
+  });
+});
+
+describe('GLO-S5 — proper names take no article in the examine container line', () => {
+  it('GLO-S5: a block-capital cabinet name prints verbatim on the examine line', async () => {
+    const table = await loadVerbTable();
+    // All practice items stay in the catalogue so `examine practice block`
+    // still resolves the block and its description; only the cabinet's name
+    // is replaced, and by id, so getById's first match stays unique.
+    const base = practiceBundle();
+    const bundle: ContentBundle = {
+      ...base,
+      items: catalogueOf(
+        base.items.all.map((item) =>
+          item.id === CABINET_ID ? { ...item, name: BLOCK_CAPITAL_NAME } : item,
+        ),
+      ),
+    };
+    const dto = makeStateDto({
+      player: {
+        position: {
+          worldId: 'world-stub',
+          areaId: 'area-stub',
+          roomId: DEMONSTRATION_ROOM,
+        },
+        inventory: [],
+        lives: 3,
+      },
+      rooms: {
+        [DEMONSTRATION_ROOM]: { inventory: [CABINET_ID] },
+        [CABINET_ID]: { inventory: [BLOCK_ID] },
+      },
+      flags: { [`container-open:${CABINET_ID}`]: true },
+      progress: [
+        {
+          worldId: 'world-stub',
+          areaId: 'area-stub',
+          visitedRooms: [DEMONSTRATION_ROOM],
+          completedTopics: [],
+          earnedScore: 0,
+          maxScore: 10,
+        },
+      ],
+    });
+    const fixture: Fixture = { bundle, state: makeRuntimeState(dto) };
+
+    const before = snapshot(fixture.state);
+    const result = resolveAndHandle('examine practice block', fixture, table);
+
+    expect(result.command).toEqual({ kind: 'examine', targetId: BLOCK_ID });
+    expect(messageTexts(result.effects)).toEqual([
+      `${BLOCK_DESCRIPTION} It is in ${BLOCK_CAPITAL_NAME}.`,
+    ]);
+    expectNoSideEffects(result.effects);
+    expect(snapshot(fixture.state)).toBe(before);
   });
 });
 

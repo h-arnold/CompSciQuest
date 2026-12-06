@@ -651,10 +651,14 @@ name, target item and room, so the engine hard codes none of them.
 
 ### 5.3 Display names in generated lines
 
-Take-from-container, `put`, the `give` handover, the `show` display line and the
-`Talking with ...` conversation chrome name actors and items through one shared
-display helper. The helper governs naming only: command resolution uses the
-lowercase aliases, and IDs are never a display source.
+Take-from-container, `put`, `take`, the `give` handover, the `show` display line,
+the `Talking with ...` conversation chrome, the inventory listing, the examine
+container-owner line, the repeated-use refusal and the two unlock refusals name
+actors and items through one shared display helper. A container name follows the same article rule as
+the item it holds, and a name that opens a sentence takes the capitalised
+articled form. The helper governs naming only: command resolution uses the
+lowercase aliases; when a display lookup fails the engine falls back to the raw
+ID rather than inventing a name.
 
 An actor card may carry `displayName`, the exact form to print in a transport
 line (`You hand X to <displayName>.`) and in conversation chrome

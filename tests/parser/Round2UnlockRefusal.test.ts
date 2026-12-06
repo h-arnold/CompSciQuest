@@ -7,6 +7,8 @@ import { resolveGameCommand } from '../../src/application/commandResolution';
 import type { Command } from '../../src/core/commands/Command';
 import type { Effect } from '../../src/core/effects/Effect';
 import { loadVerbTable } from '../fixtures/parser';
+import { catalogueOf } from '../fixtures/persistence';
+import type { ContentBundle } from '../../src/content/ContentBundle';
 import {
   messageTexts,
   stateSnapshot,
@@ -76,6 +78,90 @@ describe('WR2-B1 — wrong-order unlock refusal (application-and-ui.md §5.1)', 
 
     expect(messageTexts(effects)).toEqual([MISSING_KEY_TEXT]);
     expect(effects).toHaveLength(1);
+    expect(stateSnapshot(state)).toBe(before);
+  });
+});
+
+// GLO-S5 — the three name-bearing templates in
+// src/core/commands/verbs/index.ts resolve every interpolated name through
+// withArticle (application-and-ui.md §5.3): a name in block capitals is a
+// proper name and prints verbatim with no article, never `The CLIVE`.
+const BLOCK_CAPITAL_NAME = 'CLIVE';
+
+// A bundle clone with the cabinet item renamed to a block-capital proper
+// name, so each refusal template's article handling is observable.
+function bundleWithBlockCapitalCabinet(): ContentBundle {
+  const base = w7UnlockBundle();
+  const cabinet = base.items.getById(W7_CABINET_ID);
+  if (cabinet === undefined) {
+    throw new Error('the ward fixture must contain the cabinet');
+  }
+  return {
+    ...base,
+    items: catalogueOf(
+      base.items.all.map((item) =>
+        item.id === W7_CABINET_ID
+          ? { ...item, name: BLOCK_CAPITAL_NAME }
+          : item,
+      ),
+    ),
+  };
+}
+
+function bundleWithBlockCapitalKey(): ContentBundle {
+  const base = w7UnlockBundle();
+  const key = base.items.getById(W7_KEY_ID);
+  if (key === undefined) {
+    throw new Error('the ward fixture must contain the key');
+  }
+  return {
+    ...base,
+    items: catalogueOf(
+      base.items.all.map((item) =>
+        item.id === W7_KEY_ID ? { ...item, name: BLOCK_CAPITAL_NAME } : item,
+      ),
+    ),
+  };
+}
+
+describe('GLO-S5 — proper names print verbatim in the unlock refusals', () => {
+  it('GLO-S5: the fixed-fixture nudge prints a block-capital fixture name verbatim', async () => {
+    const table = await loadVerbTable();
+    const state = w7UnlockState(false);
+    const context = {
+      ...w7UnlockContext(state),
+      bundle: bundleWithBlockCapitalCabinet(),
+    };
+    const before = stateSnapshot(state);
+    const handler = table.getCommandHandler(WRONG_ORDER_COMMAND);
+    expect(handler, 'unlock must have a verb handler').toBeTypeOf('function');
+
+    const effects: readonly Effect[] =
+      handler?.(WRONG_ORDER_COMMAND, context) ?? [];
+
+    expect(messageTexts(effects)).toEqual([
+      `${BLOCK_CAPITAL_NAME} stays in place. Turn its lock with the ${W7_KEY_NAME} instead.`,
+    ]);
+    expect(stateSnapshot(state)).toBe(before);
+  });
+
+  it('GLO-S5: the missing-key nudge prints a block-capital key name verbatim', async () => {
+    const table = await loadVerbTable();
+    const state = w7UnlockState(false);
+    const context = {
+      ...w7UnlockContext(state),
+      bundle: bundleWithBlockCapitalKey(),
+    };
+    const before = stateSnapshot(state);
+    const handler = table.getCommandHandler(W7_UNLOCK_COMMAND);
+    expect(handler, 'unlock must have a verb handler').toBeTypeOf('function');
+
+    const effects: readonly Effect[] =
+      handler?.(W7_UNLOCK_COMMAND, context) ?? [];
+
+    expect(messageTexts(effects)).toEqual([
+      `You need ${BLOCK_CAPITAL_NAME} in hand before it will turn in the ${W7_CABINET_NAME}.`,
+    ]);
     expect(stateSnapshot(state)).toBe(before);
   });
 });

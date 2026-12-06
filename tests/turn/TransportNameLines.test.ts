@@ -97,6 +97,12 @@ function movesTo(
   ).length;
 }
 
+// GLO-S5: the put and take lines route the item name through withArticle but
+// hard-code `the` before the container name (src/core/commands/verbs/index.ts
+// putResultText and the take-from-container line). A block-capital container
+// name is a proper name and prints verbatim (application-and-ui.md §5.3).
+const PARTICLE_CABINET_NAME = 'PARTICLE CABINET';
+
 describe('transport line display names (application-and-ui.md §5.3)', () => {
   it('TN-04: block-capital names take no article, other names keep the and dashed names stay verbatim', () => {
     const state = transportState({
@@ -197,6 +203,62 @@ describe('transport line display names (application-and-ui.md §5.3)', () => {
     expect(messagesOf(fallbackGame.submit('put clive in lamp'))).toContain(
       PUT_FALLBACK_LINE,
     );
+  });
+
+  it('GLO-S5: a block-capital container name prints verbatim on the put line', () => {
+    // Replace by id over the full transport catalogue: every entry stays, so
+    // `put practice block in practice cabinet` still resolves the cabinet
+    // through its alias while its display name is the block-capital one.
+    const base = transportBundle();
+    const bundle = transportBundle({
+      items: base.items.all.map((item) =>
+        item.id === CABINET_ID
+          ? { ...item, name: PARTICLE_CABINET_NAME }
+          : item,
+      ),
+    });
+    const state = transportState({ open: true, heldItems: [BLOCK_ID] });
+    const { game } = authoredGame({ bundle, state });
+
+    const messages = messagesOf(
+      game.submit('put practice block in practice cabinet'),
+    );
+
+    expect(messages).toEqual([
+      `You put the practice block in ${PARTICLE_CABINET_NAME}.`,
+    ]);
+    expect(messages.some((text) => text.includes('the PARTICLE'))).toBe(false);
+    expect(state.rooms[CABINET_ID]?.inventory).toContain(BLOCK_ID);
+    expect(state.player.inventory).not.toContain(BLOCK_ID);
+  });
+
+  it('GLO-S5: a block-capital container name prints verbatim on the take line', () => {
+    const base = transportBundle();
+    const bundle = transportBundle({
+      items: base.items.all.map((item) =>
+        item.id === CABINET_ID
+          ? { ...item, name: PARTICLE_CABINET_NAME }
+          : item,
+      ),
+    });
+    const state = transportState({ open: true, cabinetItems: [BLOCK_ID] });
+    const { game } = authoredGame({ bundle, state });
+
+    const events = game.submit('take practice block');
+
+    expect(messagesOf(events)).toEqual([
+      `You take the practice block from ${PARTICLE_CABINET_NAME}.`,
+    ]);
+    expect(
+      events.some(
+        (event) =>
+          event.type === 'item-moved' &&
+          event.itemId === BLOCK_ID &&
+          event.fromOwnerId === CABINET_ID &&
+          event.toOwnerId === 'player',
+      ),
+    ).toBe(true);
+    expect(state.player.inventory).toEqual([BLOCK_ID]);
   });
 
   it.each(HANDOVER_CASES)(
