@@ -75,14 +75,12 @@ jobs:
 
   deploy:
     needs: ci
-    # Fork pull requests hold no Pages token; their gates still ran in ci.
+    # Pull requests run the ci gates only; Pages deployments need protected
+    # branch, manual or release events.
     if: >-
       ${{
         !cancelled() && needs.ci.result == 'success' &&
-        (
-          github.event_name != 'pull_request' ||
-          github.event.pull_request.head.repo.full_name == github.repository
-        )
+        github.event_name != 'pull_request'
       }}
     runs-on: ubuntu-latest
     environment:
@@ -101,15 +99,14 @@ jobs:
           node-version: 24
           cache: npm
 
-      # Every gate run publishes one merged Pages deployment: the current build
-      # lives under /dev/ and the root carries the production site. Push and
-      # pull request runs rebuild the root from the newest release tag, which is
-      # reproducible because the build is deterministic (content-toolchain.md
-      # §5). Manual runs and published releases build the root from their own
-      # ref instead.
+      # Every deployment publishes one merged Pages site: the current build
+      # lives under /dev/ and the root carries the production site. Push runs
+      # rebuild the root from the newest release tag, which is reproducible
+      # because the build is deterministic (content-toolchain.md §5). Manual
+      # runs and published releases build the root from their own ref instead.
       - name: Find latest version tag
         id: version
-        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        if: github.event_name == 'push'
         run: |
           tag="$(git tag --list 'v*' --sort=-v:refname | head -n 1)"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"

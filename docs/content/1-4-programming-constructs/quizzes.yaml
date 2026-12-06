@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Hamish Arnold
+# SPDX-License-Identifier: CC-BY-NC-4.0
 # quizzes card for 1-4-programming-constructs (Zone A: The Pattern Mill)
 # All course facts from docs/exam-specs/wjec-unit1.md §1.4.1 (L1161-1516).
 # Mill colour sits in prompts only; every option key uses the formal spec term.

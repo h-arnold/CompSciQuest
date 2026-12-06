@@ -959,13 +959,22 @@ The app uses plain DOM and one stylesheet (`src/ui/style.css`). No UI framework.
    │     └─ #saves-panel         role="tabpanel", hidden by default
    │        ├─ .save-controls    five buttons
    │        └─ .slots-panel
-   └─ .title-overlay             TitleScreen, covers the window until the first published batch
+   ├─ .title-overlay             TitleScreen, covers the window until the first published batch
+   └─ .window-footer             Licences and Source code external links
 ```
 
 `.workspace` is revealed after the first published batch. `#game-panel` holds
 `OutputLog`, `ConversationPanel`, `QuizPanel`, `HintPanel` and `Terminal`. The
 `aside` holds `ScorePanel` and `#saves-panel`. `.title-overlay` offers Continue
 and New Game.
+
+`.window-footer` holds two external links, "Licences" to the repository NOTICE
+and "Source code" to the repository, both with `target="_blank"` and
+`rel="noopener noreferrer"`. It is in the DOM from boot under the title overlay
+and appears with the rest of the chrome once the overlay dismisses. CSS gives it
+a top border, `font-size: 0.8rem` (smaller than the 16px body text), wrapping
+links with a gap, the accent link colour and focus treatment used elsewhere in
+both themes, and less padding at narrow viewports.
 
 The tab bar is present from boot under the title overlay. Game is the default
 tab. Each tab carries `aria-controls` for its panel and each panel carries
