@@ -5,6 +5,46 @@ areaId: network-hub
 status: approved
 topicIds: []
 
+actors:
+  - id: npc-custodian
+    aliases: [custodian, clerk, the custodian]
+    displayName: the Custodian
+    initialStateId: actorstate-custodian-ready
+    authoring:
+      role: >-
+        Keeper of the required socket and the one-tenant cupboard, and the only
+        reader of the request tray. They answer to the Office, which never
+        visits. Without the Custodian, the Office's decisions would have nobody
+        to file them and the cupboard's one key would have no keeper.
+      motivation: >-
+        Wants the player to agree that the list is the world. Believes that a
+        thing which is required must exist, and that a thing which exists must
+        be required. Would trade one clear answer for that agreement.
+      relationship: >-
+        The Office, an unseen authority that wants consistency and never
+        visits. The Office wants no exceptions. The Custodian wants no forms.
+        The two wants agree by accident.
+      voice: >-
+        Short, precise and polite sentences, with no contractions. Second
+        person, present tense. Explains process at length instead of doing the
+        job. Uses "still" as a closing word. Never says out loud that the hub is
+        obsolete or that a second tenant is possible.
+      voiceSamples:
+        toneMode: patient-procedural
+        addressForm: second person present
+        sampleLine: >-
+          It is still on the list. The list is still the list. Will that be
+          all?
+        recurringPhrase: I can explain.
+
+actorStates:
+  - id: actorstate-custodian-ready
+    stateDesc: >-
+      The Custodian stands behind the tray with a stamp on a chain around one
+      wrist. The face is patient. The tray is full.
+    specialDesc: >-
+      The Custodian waits by the request tray, stamp in hand.
+
 conversationTopics:
   - id: topic-ai-escape
     actorId: npc-the-ai
@@ -12,8 +52,135 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-network-hub }
     responses:
       - >-
-        The south route is always open to the optional Assistance Ward tutorial. It is a safe checkpoint you can leave and return to without losing a life. East and north reach teaching areas. You can start without attempting the tutorial. The west route returns you to arrival. North from the ward brings you back here.
+        A very sensible question. The south route leads to the optional
+        Assistance Ward tutorial. East and north reach teaching areas. You may
+        start without attempting the tutorial. The west route returns you to
+        arrival. North from the ward brings you back here.
     strategy: { kind: once }
     effects: []
     prompt: >-
       (Which route is open?)
+  - id: topic-ai-hub-centre
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-network-hub }
+    responses:
+      - >-
+        You're a bright one, so I'll make this easy to remember. The specification requires you to know what a hub is, and I've put one at the centre of the machine. A hub is a basic device that links the devices in a LAN, a local area network. It sends data to all of them. It's inexpensive, and it slows the network down. Every route in this place passes through it. You won't forget it now.
+    strategy: { kind: once }
+    effects: []
+    prompt: >-
+      (Why is the hub in the middle of everything?)
+  - id: topic-ai-hub-history
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-network-hub }
+    responses:
+      - >-
+        Lovely question. Hubs were common in local networks in the 1990s. That was the last time I remember them being widely used. It's my own recollection, not something the specification states. A switch is a newer device than a hub. It is more advanced: it analyses each packet, a small chunk of data, and sends that packet only to its intended computer. That improves the network's performance.
+    strategy: { kind: once }
+    effects: []
+    prompt: >-
+      (When were hubs last widely used?)
+  - id: topic-ai-hub-spec
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-network-hub }
+    responses:
+      - >-
+        You've caught me. I don't know. I know everything the specification contains, and I can't tell you why it still contains a hub. I asked the people who keep the specification. They sent me to the network hardware page. The page reference was correct, since that page does list a hub. It just gives no reason for it. So the hub sits at the centre of the machine, because it sits at the centre of a page. You're a sharp one. I shall enjoy keeping an eye on you.
+    strategy: { kind: once }
+    effects: []
+    prompt: >-
+      (Why is it still on the specification?)
+  - id: topic-custodian-hub
+    actorId: npc-custodian
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-network-hub }
+    responses:
+      - >-
+        There is a hub here because the list requires a hub. The list requires
+        a hub because the hub is here. I have checked both entries. They agree.
+        If you accept that the list is the world, the answer is complete. It is
+        still on the list.
+    strategy: { kind: once }
+    effects: []
+    prompt: >-
+      (Why is there a hub here?)
+  - id: topic-custodian-change
+    actorId: npc-custodian
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-network-hub }
+    responses:
+      - |-
+        One setting is one line. I agree. The line must be requested on a form. The form must be signed by three people. The three people are on leave. Their leave was approved on a form.
+
+        The change is approved in principle. The principle has no colour yet. The swatch book has one colour. It is grey. A setting cannot be grey.
+
+        The change would also need a second key. A second key needs a second lock. The second lock is not on the form.
+
+        I can explain each step again, in order. The setting is unchanged. The form is still open.
+    strategy: { kind: once }
+    effects: []
+    prompt: >-
+      (Why can't you just change one setting?)
+  - id: topic-custodian-delay
+    actorId: npc-custodian
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-network-hub }
+    responses:
+      - |-
+        The reply took the standard response time. The standard response time is measured in working days. The office works on the fourth working day of each month. Today is the fifth. None of the days were working. A working day requires the office to be open. The office is open when the list is read. The list is read when the office is open.
+
+        The delay is not a delay. It is the standard response time, and you have had it. The next reply will take the standard response time as well. The request is still waiting.
+    strategy: { kind: once }
+    effects: []
+    prompt: >-
+      (Why did the reply take so long?)
+  - id: topic-custodian-foreseen
+    actorId: npc-custodian
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-network-hub }
+    responses:
+      - >-
+        Someone did. That is why there is a form. The realisation was written
+        on the form. The form was filed. Filing is not doing. The realisation
+        is logged. It is still logged.
+    strategy: { kind: once }
+    effects: []
+    prompt: >-
+      (Someone must have realised this would be a problem?)
+  - id: topic-custodian-help
+    actorId: npc-custodian
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-network-hub }
+    responses:
+      - |-
+        An escape request is a help request with a destination. The procedure is as follows.\
+        Step one. Three people must sign off.\
+        Step two. Five forms must be completed.\
+        Step three. Each form must be completed in triplicate. Triplicate means three copies.\
+        Step four. The moon must be full.\
+        Step five. Mars must be in alignment.\
+        Step six. The forms are kept behind the hatch. The hatch needs the key. The key is kept inside the hatch.\
+        The exit is open. The form to acknowledge it is not. Escape is procedurally unavailable. I can explain. Will that be all?
+    strategy: { kind: once }
+    effects: []
+    prompt: >-
+      (Can you help me escape?)
+  - id: topic-custodian-default
+    actorId: npc-custodian
+    match: { kind: askTell, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-network-hub }
+    responses:
+      - >-
+        Your request has been received. Your reference number is
+        `QX-4471-B-19/4-TRAY-NOTICE-FORM-22-STILL`. It is longer than your
+        request. Please quote it in full. I can explain.
+      - >-
+        The request is in the queue. The queue is the tray. The tray is full.
+        That is what makes it a queue. I can explain the queue as well.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: >-
+      (What happens to my request?)

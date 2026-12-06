@@ -25,12 +25,22 @@ rooms:
     description: |
       Around you, brass sockets crowd the hub, each with a little label, all
       humming one low note. A yellowed card reads 'since the 1990s' in fading
-      ink. The hub copies every packet to every port, so every route shows at
-      once. ${npc:npc-the-ai} calls it 'on the record'. Nobody unplugged it.
+      ink. A newer card beneath it reads: STILL. The hub copies every packet to
+      every port, so every route shows at once. ${npc:npc-the-ai} calls it 'on
+      the record'. Nobody unplugged it.
 
       The teaching sockets are LIVE. A ${item:item-port-label} clings to the
       east socket. A ${item:item-patch-bay-legend} is clipped to the frame above the
       sockets. A fresh paper label on the north socket reads THE RULE MACHINE.
+      At the back of the bay, a cupboard carries a ${item:item-tenancy-agreement}
+      nailed to its door and one lock with a ${item:item-master-key} in it. A note
+      reads: if the key is lost, use the spare. It is the same key. Beside the
+      cupboard, a hatch marked CUSTOMISATION has been bricked up with very small
+      bricks. A ${item:item-change-form} waits in the tray beneath it, under a
+      stamp on a chain. ${npc:npc-custodian} stands behind the tray, with the
+      chain looped around one wrist. A ${item:item-swatch-book} lies open on top
+      of the cupboard, all its pages glued together except one. A brass sign above the
+      sockets reads HWB. A strip of paper beneath it reads HUB.
     topicIds: []
     exits:
       - direction: west
@@ -52,6 +62,14 @@ rooms:
         ungated, tutorial-complete gates nothing here, and the pupil reaches
         this hub from room-arrival, with or without the tutorial.
       note: Navigation-only zone-choice starting point; no teaching topic is scoped here (P1).
+      notes: >-
+        The relic socket, the one-tenant cupboard, the STILL card and the HWB sign
+        are non-assessed in-world colour: they set no flag, open no gate, carry no
+        topic and award no score. The Custodian is present as the hub's resident
+        clerk and is non-assessed: their conversation topics carry no spec topic and
+        award no score. The 1990s label is in-world colour, never a course
+        fact. The cupboard satirises generic single-tenant provision in the fictional
+        office and names nobody.
 
 # items: id, name, aliases, portable, description, initialRoom (D2, D3)
 items:
@@ -77,13 +95,14 @@ items:
     aliases: [legend, port legend, patch legend, patch bay legend]
     portable: false
     description: |
-      A card pinned beside the sockets sets out each port, its label and its light.
+      A card pinned beside the sockets sets out each port, its label, whether its route is open and whether the socket teaches.
 
-      | Port | Label | State |
-      | --- | --- | --- |
-      | west | ARRIVAL | dark |
-      | east | LIVE | bright |
-      | north | THE RULE MACHINE | bright |
+      | Port | Label | Route | Teaching |
+      | --- | --- | --- | --- |
+      | west | ARRIVAL | open | no |
+      | east | LIVE | open | yes |
+      | north | THE RULE MACHINE | open | yes |
+      | south | OPTIONAL TUTORIAL | open | no |
     initialRoom: room-network-hub
     authoring:
       useNotes: >-
@@ -91,3 +110,78 @@ items:
         and lights already visible in the room. It sets no flag, opens no gate and
         carries no score or course fact. It exists to exercise table rendering in
         the pilot.
+  - id: item-master-key
+    name: master key
+    aliases: [master key, one key, all schools key, spare key]
+    portable: false
+    refusalText: >-
+      The key turns an inch and stops. The lock has grown fond of it.
+    description: >-
+      A brass key on a saucer-sized ring. The tag reads ALL SCHOOLS. A smaller
+      tag reads SPARE. The teeth are worn smooth, as if the same key has been
+      used for everything, every day, for years. On the back of the tag, in
+      biro: IF FOUND, PLEASE CONTINUE AS BEFORE.
+    initialRoom: room-network-hub
+    authoring:
+      useNotes: >-
+        Purely decorative and examinable only. EXAMINING the master key sets no
+        flag and opens no gate. It sits in the cupboard lock, so it is never a
+        required item. No unlockText is set, it has no unlock.
+  - id: item-change-form
+    name: change request form
+    aliases: [change form, request form]
+    portable: false
+    refusalText: >-
+      The form flaps once in the tray and lies down again. Forms wait here.
+    description: >-
+      Every field is stamped NO in advance. The box marked other has been
+      filled in with no. Could this have been foreseen? Yes is ticked. The box
+      beside it, Was it?, has no tick. In the margin: Approved regardless. Risk
+      rating: AMBER. Amber is the highest rating available on this form. At the
+      bottom: Signed for Everyone, by Someone. A suggestion slip is clipped to
+      the corner. Suggestion: have you considered a second tenant? Reply:
+      Considered. Declined. Considered again. Declined again.
+    initialRoom: room-network-hub
+    authoring:
+      useNotes: >-
+        Purely decorative and examinable only. EXAMINING the change request form
+        sets no flag and opens no gate. It waits in the tray under the stamp and
+        is never a required item. No unlockText is set, it has no unlock.
+  - id: item-swatch-book
+    name: swatch book
+    aliases: [swatch book, swatches]
+    portable: false
+    refusalText: >-
+      A corner of the book lifts, then glues itself back down. The cupboard is
+      staying put as well.
+    description: >-
+      The approved themes, in a ring binder. The first page is a grey square.
+      The label under it reads Standard. The remaining pages are glued
+      together. A label on the cover reads: MORE COLOURS COMING. The label is
+      older than the glue.
+    initialRoom: room-network-hub
+    authoring:
+      useNotes: >-
+        Purely decorative and examinable only. EXAMINING the swatch book sets no
+        flag and opens no gate. It lies open on the cupboard and is never a
+        required item. No unlockText is set, it has no unlock.
+  - id: item-tenancy-agreement
+    name: tenancy agreement
+    aliases: [tenancy agreement, tenancy]
+    portable: false
+    refusalText: >-
+      You pull, and the nail holds. The door is not going anywhere.
+    description: >-
+      One page. The tenant is all schools, collectively. The landlord is the one
+      cloud office. Clause one forbids sub-letting. Clause two forbids
+      decorating. Clause three says to see clause one. On the reverse, in
+      pencil: Foreseen: yes. Logged: yes. Actioned: see tray. A second sheet is
+      clipped behind it, headed INCIDENT LOG. Incident one: the key was lost.
+      The spare was used. Incident two: the key was lost again. The spare is the
+      key. See incident one.
+    initialRoom: room-network-hub
+    authoring:
+      useNotes: >-
+        Purely decorative and examinable only. EXAMINING the tenancy agreement
+        sets no flag and opens no gate. It is nailed to the cupboard door and is
+        never a required item. No unlockText is set, it has no unlock.
