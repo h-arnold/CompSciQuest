@@ -461,10 +461,12 @@ function inventoryHandler(
   if (command.kind !== 'inventory') {
     return [];
   }
-  // Catalogue names are authoritative; unresolved IDs fall back to the raw ID.
-  const names: readonly string[] = context.state.player.inventory.map(
-    (id) => context.bundle.items.getById(id)?.name ?? id,
-  );
+  // Catalogue names are authoritative and take their display article (§5.3);
+  // unresolved IDs fall back to the raw ID, which is never given an article.
+  const names: readonly string[] = context.state.player.inventory.map((id) => {
+    const name = context.bundle.items.getById(id)?.name;
+    return name === undefined ? id : withArticle(name);
+  });
   return [message(`You are carrying ${names.join(', ') || 'nothing'}.`)];
 }
 

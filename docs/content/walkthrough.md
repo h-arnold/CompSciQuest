@@ -870,9 +870,8 @@ cues were replaced with `put`, `exit gate` with the registered `exit frame`, and
 the stored-units label now reads `Bytes climb in steps of 1024`.
 
 The same round brought every Pattern Mill room description under N10: present
-actors and declared items carry markers on first mention, declared scenery is bold
-and every direction word is italic. The gate conditions, action rows and reachable
-set are unchanged.
+actors and declared items carry markers on first mention and declared scenery is
+bold. The gate conditions, action rows and reachable set are unchanged.
 
 A separate prose-quality pass then removed the cryptic flourishes and unclear
 phrasing the review found across the Pattern Mill cards and the Signal Vault

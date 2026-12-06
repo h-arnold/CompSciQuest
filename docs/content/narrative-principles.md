@@ -170,32 +170,34 @@ A room description marks a person with `${npc:<actor-id>}` and a thing with
 `${item:<item-id>}`. The marker replaces the noun alone, leaving its article and
 adjectives as ordinary prose. Only `rooms[].description` takes markers. Item
 descriptions, dialogue, hints, quizzes and Help keep the Markdown rules below.
-Exits keep `*italic*` and scenery keeps `**bold**`; no exit or scenery marker exists.
+Scenery keeps `**bold**`; exits carry no styling, because wayfinding is the
+generated location line. No exit or scenery marker exists.
 
 The resolved name prints as authored. Only at the start of a description or
 after a full stop, exclamation mark or question mark followed by whitespace does
 its first letter become a capital. A marker in the middle of a sentence keeps its
 authored case.
 
-Outside room descriptions, and for exits and scenery inside them, the styles are:
+Outside room descriptions, and for scenery inside them, the styles are:
 
-| Style               | Meaning                           | Commands it advertises                               |
-| ------------------- | --------------------------------- | ---------------------------------------------------- |
-| `**bold**`          | A thing the player can handle     | `examine`, `take`, `use`, `open`, `put`              |
-| `***bold italic***` | A person the player can address   | `talk-to`, numbered menu pick, `bye`, `give`, `show` |
-| `*italic*`          | A way through                     | `go` or a direction                                  |
-| Plain               | Scene, atmosphere, abstract nouns | None                                                 |
+| Style               | Meaning                                    | Commands it advertises                               |
+| ------------------- | ------------------------------------------ | ---------------------------------------------------- |
+| `**bold**`          | A thing the player can handle              | `examine`, `take`, `use`, `open`, `put`              |
+| `***bold italic***` | A person the player can address            | `talk-to`, numbered menu pick, `bye`, `give`, `show` |
+| `*italic*`          | Only the note on a generated location line | None                                                 |
+| Plain               | Scene, atmosphere, abstract nouns          | None                                                 |
 
-If one noun offers two affordances in one sentence, split the sentence and style
-each affordance once:
+A room description carries no italic direction span: a way through is never
+styled inside a sentence, and the generated location line carries the
+wayfinding. A noun that is both a thing and a way through is styled once, as
+the thing:
 
 ```text
-The **east door** is bolted; *east* leads to the Switchyard.
-A **port label** on the east socket reads LIVE; *east* leads to the Switchyard.
+The **east door** is bolted.
+A **port label** on the east socket reads LIVE.
 ```
 
-Do not stack `***` on a door, or use both bold and italic on one mention unless
-the noun is a person.
+Do not stack `***` on a door or scenery; bold italic marks a person alone.
 
 In a room description, every interactable is styled on its first mention,
 non-interactables are not styled, and the number of spans is set by the room
@@ -205,9 +207,10 @@ Guardrails:
 
 1. **Resolvable spans only.** A marker ID must name a declared actor or item. In
    authored prose, a bold span must resolve through an item name or alias, an
-   actor name or alias, or a scenery entry, and an italic span must name a
-   direction the room accepts, even if the exit is currently gated. Bold must
-   never promise an `EXAMINE` that fails. The generated location line is an
+   actor name or alias, or a scenery entry, and any italic span must name a
+   direction the room accepts, even if the exit is currently gated. Descriptions
+   normally carry no italic: wayfinding is the generated location line. Bold
+   must never promise an `EXAMINE` that fails. The generated location line is an
    index, not authored prose, so this guardrail does not bind its direction
    labels.
 2. **First mention only.** Mark or style a noun on its first mention in a room
@@ -232,7 +235,7 @@ Where each format belongs:
 
 | Context                   | Paragraphs                                  | Emphasis / markers                                                                                                                                               | Inline code              | Lists                                         | Tables                                      | Fences                                                     | Links                             |
 | ------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------- | --------------------------------- |
-| Room description          | Yes                                         | ID markers for interactables; `*italic*` exits, `**bold**` scenery                                                                                               | Sparingly                | No                                            | No                                          | No                                                         | No                                |
+| Room description          | Yes                                         | ID markers for interactables; `**bold**` scenery                                                                                                                 | Sparingly                | No                                            | No                                          | No                                                         | No                                |
 | Generated location line   | No                                          | `**Direction:**` labels the direction; destination name is plain; optional `*note*` is italic. This is an index, not prose, so italic here is not a way through. | No                       | No                                            | No                                          | No                                                         | No                                |
 | Item or actor description | Yes                                         | Yes                                                                                                                                                              | Yes                      | Yes when it teaches, otherwise sparingly      | Reference objects, or a teaching comparison | ASCII diagram when it teaches                              | No                                |
 | NPC dialogue or node text | Yes                                         | No                                                                                                                                                               | Yes, for code and values | Yes in a teachable reply, otherwise sparingly | Yes in a teachable reply                    | Machine readouts, or an ASCII diagram in a teachable reply | No                                |
@@ -514,7 +517,9 @@ worth promoting.
   gives the reader a reason to stay; the term still carries the marks and the gloss
   still carries the meaning (§2). It also stops the "not X, but Y" frame becoming
   the world's default rhythm.
-- Example: "One paper finger taps the mark beside your name. An east route glows." This is the shape for `room-arrival`.
+- Example: "One paper finger taps the mark beside your name." The beat closes
+  the `room-arrival` description, ahead of the generated location line that
+  carries the wayfinding.
 - Non-example: "It offers an east route, not a door." / "The machine offers routes
   through the work, not around it." The contrast does all the work and the scene
   stays flat.

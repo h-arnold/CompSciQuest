@@ -75,9 +75,11 @@ describe('authored room-entry summaries', () => {
     expect(bus.batches).toEqual([movementBatch]);
   });
 
-  it('ROOM-TEXT-03: the authored gate description carries every Relay Tower route clue and the navigation-only hub uses its own summary', () => {
+  it('ROOM-TEXT-03: the authored gate description and exit notes carry every Relay Tower route clue and the navigation-only hub uses its own summary', () => {
     // The accepted Relay Hall is the hub of five arches. Each clue below is
-    // copied verbatim from room-relay-hall in the generated bundle, so the
+    // copied verbatim from room-relay-hall in the generated bundle: the
+    // description keeps the route clues, each gated exit's shut stateText
+    // carries its gate fact, and the down exit carries the wayfinding, so the
     // completeness assertion still checks every route, not a retired subset.
     const hall = authoredBundle.rooms.getById('room-relay-hall');
     if (hall === undefined) {
@@ -87,17 +89,26 @@ describe('authored room-entry summaries', () => {
     for (const clue of [
       'SET EVERY SWITCH, THEN TAKE THE UP STAIR',
       'A route diagram painted on the floor shows five arches',
-      'the carries are counted',
-      'the marks are filed',
-      'the vault is signed off',
-      'The way down returns to the gallery',
       'The paper tape says every arch is earned.',
     ]) {
       expect(
         description,
-        `the Relay Hall route diagram must carry: ${clue}`,
+        `the Relay Hall description must carry: ${clue}`,
       ).toContain(clue);
     }
+    const shutNotes = hall.exits.map((exit) => exit.stateText?.shut ?? '');
+    for (const note of [
+      'Shut until the carries are counted',
+      'Shut until the marks are filed',
+      'Shut until the vault is signed off',
+    ]) {
+      expect(shutNotes, `a Relay Hall exit note must carry: ${note}`).toContain(
+        note,
+      );
+    }
+    expect(
+      hall.exits.find((exit) => exit.direction === 'down')?.targetRoomId,
+    ).toBe('room-switch-gallery');
 
     const { game } = authoredGame({
       state: authoredState({ roomId: 'room-arrival' }),

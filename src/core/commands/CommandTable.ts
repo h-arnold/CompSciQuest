@@ -146,7 +146,7 @@ const READING_THE_ROOM: readonly string[] = [
   '- In a room, names in colour mark things you can examine or use and people you can talk to.',
   '- **Bold** marks scenery in a room, or something you can examine or use elsewhere.',
   '- Elsewhere, ***bold italic*** marks someone you can talk to.',
-  '- *Italic* marks a way out.',
+  '- On a location line, *italic* is a note about that way.',
   '- **Bold** marks a direction in the exits list.',
   '- 🔓 marks a way that is open now, and 🔒 marks a way that is shut.',
 ];

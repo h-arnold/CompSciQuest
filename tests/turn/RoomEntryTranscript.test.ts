@@ -160,13 +160,16 @@ describe('authored room-entry transcript', () => {
       }),
     });
     const hallLines = transcript(hallFixture.game.submit('up'));
+    // The retired direction sentence is gone from the description: the
+    // generated location line carries wayfinding and the gated exits' shut
+    // stateText notes carry the gate facts.
     for (const clue of [
       'SET EVERY SWITCH, THEN TAKE THE UP STAIR',
       'A route diagram painted on the floor shows five arches',
-      'the carries are counted',
-      'the marks are filed',
-      'the vault is signed off',
-      'The way down returns to the gallery',
+      'Shut until the carries are counted',
+      'Shut until the marks are filed',
+      'Shut until the vault is signed off',
+      '**Down:** The Switch Gallery',
       'The paper tape says every arch is earned.',
     ]) {
       expect(hallLines.join('\n')).toContain(clue);
@@ -248,9 +251,11 @@ describe('authored room-entry transcript', () => {
     // The accepted overheat fires on entering the Switch Gallery without the
     // cooling flag or the winding key, and returns the player to the hall.
     const hazardBatch = game.submit('up');
-    // The five Relay Tower gates are described in the Relay Hall's painted
-    // route diagram, not in the Switch Gallery entry text. Assert every clue
-    // against the catalogue description of that room.
+    // The five Relay Tower gates are no longer described in the Relay Hall's
+    // painted route diagram. The description keeps the route clues, each gated
+    // exit's shut stateText carries its gate fact, and the exits carry the
+    // wayfinding that the generated location line renders. Assert every clue
+    // against the catalogue record of that room.
     const hall = authoredBundle.rooms.getById('room-relay-hall');
     if (hall === undefined) {
       throw new Error('The authored Relay Hall is missing from the catalogue.');
@@ -258,14 +263,21 @@ describe('authored room-entry transcript', () => {
     for (const clue of [
       'SET EVERY SWITCH, THEN TAKE THE UP STAIR',
       'A route diagram painted on the floor shows five arches',
-      'the carries are counted',
-      'the marks are filed',
-      'the vault is signed off',
-      'The way down returns to the gallery',
       'The paper tape says every arch is earned.',
     ]) {
       expect(hall.description).toContain(clue);
     }
+    const shutNotes = hall.exits.map((exit) => exit.stateText?.shut ?? '');
+    for (const note of [
+      'Shut until the carries are counted',
+      'Shut until the marks are filed',
+      'Shut until the vault is signed off',
+    ]) {
+      expect(shutNotes).toContain(note);
+    }
+    expect(
+      hall.exits.find((exit) => exit.direction === 'down')?.targetRoomId,
+    ).toBe('room-switch-gallery');
     const enteredIndex = hazardBatch.findIndex(
       (event) => event.type === 'room-entered',
     );

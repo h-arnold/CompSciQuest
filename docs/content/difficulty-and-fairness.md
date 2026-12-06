@@ -145,12 +145,12 @@ the author expected.
   intended action discoverable through registered vocabulary and feedback rather
   than through trial-and-error punishment.
 - Formatting must not cue an answer or promise an action the game will not honour.
-  Under the N10 affordance rule in [narrative-principles.md](narrative-principles.md#markdown-affordance-formatting-n10), emphasis marks a real affordance: an italic span names
-  a direction the room accepts even when gated, and a bold noun resolves to
-  something the player can examine or use. A gated exit may be styled italic but
-  never presented as un-gated, and an unexaminable noun is never styled as
-  examinable. Room interactables carry ID markers that resolve to a declared
-  actor or item, and the same rule binds them.
+  Under the N10 affordance rule in [narrative-principles.md](narrative-principles.md#markdown-affordance-formatting-n10), emphasis marks a real affordance: a bold noun
+  resolves to something the player can examine or use, and an unexaminable noun
+  is never styled as examinable. A shut way is never presented as open: gating
+  is communicated by the generated location line's state emoji and its
+  per-state note (`stateText`). Room interactables carry ID markers that resolve
+  to a declared actor or item, and the same rule binds them.
 
 ### 2.4 Treat hints as part of the game's design
 
