@@ -43,10 +43,12 @@ test.describe('entity affordance markers', () => {
       expect(style.hasStyleAttribute, 'no content-derived style').toBe(false);
       expect(style.childCount, 'the name is a text node').toBe(0);
       expect(style.colour).toBe('rgb(26, 79, 138)');
-      expect(style.weight).toBe('600');
+      expect(style.fontStyle).toBe('italic');
       expect(style.line).toBe('none');
       expect(style.background).toBe('rgba(0, 0, 0, 0)');
     }
+    expect(light.find((style) => style.kind === 'npc')?.weight).toBe('700');
+    expect(light.find((style) => style.kind === 'item')?.weight).toBe('400');
     expect(light.find((style) => style.kind === 'npc')?.text).toBe(actorName);
     expect(light.find((style) => style.kind === 'item')?.text).toBe(itemName);
 
@@ -55,9 +57,14 @@ test.describe('entity affordance markers', () => {
     expect(dark.map((style) => style.kind)).toEqual(['npc', 'item']);
     for (const style of dark) {
       expect(style.colour).toBe('rgb(79, 240, 255)');
-      expect(style.weight).toBe('700');
-      expect(style.line).toContain('underline');
+      expect(style.fontStyle).toBe('italic');
     }
+    const darkNpc = dark.find((style) => style.kind === 'npc');
+    const darkItem = dark.find((style) => style.kind === 'item');
+    expect(darkNpc?.weight).toBe('700');
+    expect(darkNpc?.line).toContain('underline');
+    expect(darkItem?.weight).toBe('400');
+    expect(darkItem?.line).toBe('none');
 
     const transcriptText =
       (await page.locator('.output-log').textContent()) ?? '';
