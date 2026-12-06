@@ -93,3 +93,20 @@ gate set in CI; the published site serves the newest release at the root and
 the current build under `/dev/`. Start with the
 [developer documentation index](docs/developer/README.md); `AGENTS.md` records
 the repository's working rules for humans and agents alike.
+
+## Licensing
+
+The program code is licensed under the [GNU Affero General Public License
+version 3 only](LICENSE) (AGPL-3.0-only).
+
+The game's narrative and player-facing prose is licensed under [Creative
+Commons Attribution-NonCommercial 4.0 International](LICENSE-PROSE)
+(CC BY-NC 4.0). This covers the [authored content cards](docs/content/), the
+generated game text derived from them, and the copy shown by the game. To reuse
+that prose, credit Hamish Arnold and CompSciQuest, link to
+<https://creativecommons.org/licenses/by-nc/4.0/>, and say if you changed it.
+Commercial use is not permitted under this licence.
+
+Documentation, configuration and tests remain under AGPL-3.0-only. The WJEC
+specification in `docs/exam-specs/` and third-party npm dependencies keep their
+own licences. The [NOTICE](NOTICE) file records the full licensing split.

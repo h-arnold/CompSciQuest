@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Hamish Arnold
+# SPDX-License-Identifier: CC-BY-NC-4.0
 kind: npc
 areaId: network-hub
 status: approved

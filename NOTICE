@@ -1,0 +1,41 @@
+CompSciQuest
+Copyright (C) 2026 Hamish Arnold
+
+Licensing
+
+1. Program code
+   All program code in this repository, including the Vite, TypeScript and
+   toolchain sources, is licensed under the GNU Affero General Public License,
+   version 3 only (AGPL-3.0-only). The full licence text is in LICENSE.
+
+2. Game prose
+   The narrative and player-facing prose of CompSciQuest is licensed under the
+   Creative Commons Attribution-NonCommercial 4.0 International licence
+   (CC BY-NC 4.0). The full licence text is in LICENSE-PROSE. A human-readable
+   summary is at https://creativecommons.org/licenses/by-nc/4.0/.
+
+   Game prose includes:
+   - the YAML content cards under docs/content/, which are the source of the
+     game's rooms, items, characters, dialogue, quizzes, puzzles, hazards,
+     hints and story text;
+   - the same text as emitted into src/content/authored/ by the content
+     generator (the generator code itself remains AGPL-3.0-only);
+   - player-facing copy in the source and the UI, such as the title screen,
+     help text and command feedback.
+
+   Attribution must name Hamish Arnold and CompSciQuest, link to
+   https://creativecommons.org/licenses/by-nc/4.0/, and state that changes
+   were made if the prose is modified. Commercial use is not permitted under
+   this licence.
+
+3. Other repository material
+   README.md, AGENTS.md, all documentation under docs/ (including design
+   notes and the walkthrough), configuration, tests and other non-game text
+   are licensed with the program code under AGPL-3.0-only.
+
+   The following third-party material is not relicensed here:
+   - docs/exam-specs/ (WJEC specification material), supplied as a reference
+     for coverage and subject to its own terms;
+   - dependencies installed from npm, which keep their own licences as listed
+     in their packages and in package-lock.json;
+   - the verbatim licence texts in LICENSE and LICENSE-PROSE.

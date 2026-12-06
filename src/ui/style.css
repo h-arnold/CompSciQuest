@@ -113,6 +113,15 @@ a:focus-visible {
   font-weight: bold;
 }
 
+.window-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding: 0.5rem 1rem 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
 #help-panel,
 #saves-panel {
   min-height: 20rem;
@@ -172,6 +181,10 @@ aside[hidden],
 
   .tab-bar button {
     flex: 1 1 6rem;
+  }
+
+  .window-footer {
+    padding: 0.5rem;
   }
 
   .save-controls {
@@ -427,7 +440,8 @@ aside[hidden],
 }
 
 .output-log a,
-.help-panel a {
+.help-panel a,
+.window-footer a {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -436,7 +450,9 @@ aside[hidden],
 .output-log a:hover,
 .output-log a:focus-visible,
 .help-panel a:hover,
-.help-panel a:focus-visible {
+.help-panel a:focus-visible,
+.window-footer a:hover,
+.window-footer a:focus-visible {
   text-decoration-thickness: 2px;
 }
 

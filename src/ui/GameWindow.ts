@@ -56,6 +56,7 @@ export class GameWindow {
   private readonly aside: HTMLElement;
   private readonly savesPanel: HTMLElement;
   private readonly tabBar: TabBar;
+  private readonly footer: HTMLElement;
   private readonly statusElement: HTMLElement;
   private readonly titleScreen: TitleScreen;
   private overlayDismissed = false;
@@ -126,6 +127,19 @@ export class GameWindow {
       },
     );
 
+    this.footer = document.createElement('footer');
+    this.footer.className = 'window-footer';
+    this.footer.append(
+      this.footerLink(
+        'Licences',
+        'https://github.com/h-arnold/CompSciQuest/blob/main/NOTICE',
+      ),
+      this.footerLink(
+        'Source code',
+        'https://github.com/h-arnold/CompSciQuest',
+      ),
+    );
+
     this.titleScreen = new TitleScreen(
       this.loadResult.ok,
       () => {
@@ -141,6 +155,7 @@ export class GameWindow {
       this.helpPanel.element,
       this.workspace,
       this.titleScreen.element,
+      this.footer,
     );
 
     dependencies.bus.subscribe((event) => {
@@ -156,6 +171,15 @@ export class GameWindow {
       this.dismissOverlayAfterFirstBatch();
     });
     this.refreshPanels();
+  }
+
+  private footerLink(label: string, href: string): HTMLAnchorElement {
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = label;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
   }
 
   private mountWorkspace(): void {
