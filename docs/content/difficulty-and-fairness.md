@@ -399,7 +399,11 @@ For CompSciQuest, also record:
 - whether every essential action remained available through the fixed command
   set and registered aliases;
 - whether the accepted V4 path and its reachability claims matched the observed
-  play.
+  play;
+- whether, after the start room or first cluster and any key NPC met there,
+  the player could state the area's problem and why it matters (the N11 hook
+  test, [world-design.md](world-design.md#area-narrative-arcs-n11)), and whether
+  that problem sparked curiosity rather than only a gate.
 
 Structural validation does not measure balance. `content:validate` must pass
 before independent review, but a clean validator result cannot prove that a
@@ -415,6 +419,15 @@ tester uses ordinary commands and treats the accepted trace as the expected
 outcome, not as a command script. Record transcripts, stuck points, hint use and
 failure explanations so findings can return to the owning writer, the owning
 record (the card's `authoring:` block or `world-design.md`) or the code owner.
+Every such report ends with the three-question verdict defined in
+`play-tester.md`: whether the game works as the player sees it, whether the
+content played is fair for a 14-year-old with only basic inference skills
+against this document and the prime directive in
+[narrative-principles.md](narrative-principles.md), and whether the player
+would want to play on, judged for arc clarity and puzzle satisfaction against
+[world-design.md](world-design.md). A focused run answers the third question
+for the traversed segment only; the whole-game verdict comes from a
+full-playthrough brief with no `Focus:` line.
 
 A brief marked `Purpose: functional verification only` verifies only the named
 functionality. It must not assess enjoyment, fairness, clue sufficiency or

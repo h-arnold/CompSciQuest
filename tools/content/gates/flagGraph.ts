@@ -7,6 +7,7 @@ import type { Finding, ParsedCardSet } from '../contracts.ts';
 import {
   AUTHORED_USES,
   PUT_INTERACTIONS,
+  TAKE_INTERACTIONS,
   USE_INTERACTIONS,
 } from '../../../src/core/commands/interactionTables.ts';
 import { asRecord, asText, finding } from './common.ts';
@@ -29,6 +30,7 @@ function tableProducers(): Set<string> {
   for (const row of AUTHORED_USES) {
     if (row.setsFlag !== undefined) flags.add(row.setsFlag);
   }
+  for (const row of TAKE_INTERACTIONS) flags.add(row.groupFlag);
   return flags;
 }
 

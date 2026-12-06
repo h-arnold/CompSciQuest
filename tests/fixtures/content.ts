@@ -15,7 +15,7 @@ import { catalogueOf, importModule, makeBundle } from './persistence';
 
 export { makeBundle } from './persistence';
 
-// The coverage index is an injected representation of all twelve canonical
+// The coverage index is an injected representation of all thirteen canonical
 // `## Topic: <name>` headings (already converted to topic IDs). Static-first
 // means the runtime cannot read that Markdown source, so validation takes the
 // index as data. `ai-ethics-and-implications` is `in progress` but is still a
@@ -40,6 +40,7 @@ export const COVERAGE_TOPIC_IDS: CoverageTopicIds = [
   'ai-ethics-and-implications',
   'algorithms-and-pseudocode',
   'programming-constructs',
+  'logical-operators',
 ];
 
 // Coverage index for the local deterministic fixture only. `makeTopic()` and

@@ -1,0 +1,698 @@
+# puzzles card for 1-6-logical-operators — The Boole Study (playable pass).
+# Pinned by docs/content/topics/1-6-logical-operations.md §5 (stage 2, user-approved).
+# Ten puzzles, all topicId logical-operators. Every requirement is an action-set
+# flag (D3). Sigils are never consumed. PDG roots: the four trials.
+# testimony waits on the AND trial (amended 2026-12-06), stamp-notation on the
+# four trials, pantry-row on testimony,
+# operator-portraits on AND and OR, compound-rows on AND, OR and NOT, and
+# press-system-prompt on stamp, testimony, pantry, portraits and compound rows.
+# The scaffold's `kind: puzzles` is replaced by the schema's `kind: puzzle`.
+# Applicable rules: N6, N7, P1, P2, P6, D2, D3, D4, V1.
+kind: puzzle
+areaId: 1-6-logical-operators
+status: draft
+topicIds: [logical-operators]
+
+authoring:
+  notes:
+    - >-
+      Cross-card: the quizzes card is in this batch. quiz-and, quiz-or, quiz-not
+      and quiz-xor each end with the actor reset to its initialStateId, so each
+      quiz's onPass and onFail restore actorstate-<op>-recruited
+      (npcs.md §6). quiz-final-press's onPass sets final-exam-passed, which the
+      press puzzle requires.
+    - >-
+      Cross-card: hints.yaml now authors the ten ladders from the stage 5 pin,
+      each targeting its puzzle. The hint card's targets carry the link, so no
+      puzzle here sets hintSequenceId.
+    - >-
+      Cross-card: logical-operators declares maxScore 19 in spec-topics.yaml,
+      matching the 11 puzzle points and the 8 quiz points in the topic design.
+    - >-
+      Every ID in this card is pinned in the brief or already authored in this
+      area's rooms and npcs cards. No ID is new, so nothing here carries a D2
+      proposal.
+
+puzzles:
+  - id: puzzle-and-trial
+    requirements:
+      - { kind: flag-set, flag: and-left-bell-rung }
+      - { kind: flag-set, flag: and-right-bell-rung }
+    onSolve:
+      - { kind: grant-item, itemId: item-sigil-dot }
+      - { kind: set-flag, flag: and-recruited, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-and-operator,
+          stateId: actorstate-and-recruited,
+        }
+      - { kind: complete-topic, topicId: logical-operators }
+      - kind: message
+        text: >-
+          Both bells answer at once, one note each and one note between them.
+          AND lets go of the cords and looks at his hands as if a pair of hands
+          has finally done a pair of things. He gives you the dot mark, warm
+          from his pocket. "Both of us," he says, and for once it is not a
+          question. The board is still, and the dot is yours.
+    topicId: logical-operators
+    score: 1
+    dependsOn: []
+    authoring:
+      pillar: P-b, P-c and P-d. The bell board is AND's table in furniture, and his need for a partner is the personality the table has.
+      task: >-
+        Make AND serve. The double bell board wants both cords rung, and AND
+        will not ring either one alone.
+      blocker: >-
+        One bell rings nothing. A single cord gives 0 and 1, and AND gives 0
+        for that row. The card under the board says so in a firm hand, and AND
+        says it back with a hopeful expression.
+      tools: >-
+        The left and right bell cords in the servants' hall, the bell board's
+        card and AND's own A . B table in topic-and-trial-clue. Nothing is
+        carried and nothing is consumed.
+      producedBy: >-
+        The bell cords' code-owned AUTHORED_USES rows in
+        src/core/commands/interactionTables.ts set the two flags: USE left bell
+        cord sets and-left-bell-rung (item-left-bell-cord useNotes) and USE
+        right bell cord sets and-right-bell-rung (item-right-bell-cord
+        useNotes). Neither is a conversation flag. This puzzle's onSolve grants
+        item-sigil-dot, sets and-recruited and sets actorstate-and-recruited.
+      note: >-
+        Puzzle ID, requirement flags and onSolve flag are pinned in the brief
+        and already exist in the rooms and npcs cards. quiz-and is in this
+        batch: its onPass and onFail restore actorstate-and-recruited,
+        because a quiz end resets the actor to actorstate-and-before
+        (npcs.md §6).
+      clues:
+        - >-
+          room-servants-hall, item-bell-board description: "The card reads ONE
+          BELL RINGS NOTHING in a firm hand." Its use text adds: "ONE BELL RINGS
+          NOTHING, it says, and the two cords sway as if agreeing." One bell is
+          not enough, and the board has two rows because it has two inputs.
+        - >-
+          npc-and-operator, topic-and-trial-clue: his A . B table followed by
+          "The dot between them means AND, and the dot is fussy. It gives 1
+          only when both sides are 1. Pull one cord and you have 0 and 1, which
+          is still 0. Pull both and it is 1. I can only do it if you do it
+          too." The table is the rule, and his line is the rule with manners.
+        - >-
+          room-servants-hall, item-right-bell-cord description: "its handle
+          equally worn and the cord cold and still", beside the left cord that
+          is "warm to the touch, as if it has been pulled recently". The two
+          cords are the two inputs, and neither is a key.
+
+  - id: puzzle-or-trial
+    requirements:
+      - { kind: flag-set, flag: or-burner-lit }
+      - { kind: flag-set, flag: or-order-given }
+    onSolve:
+      - { kind: grant-item, itemId: item-sigil-plus }
+      - { kind: set-flag, flag: or-recruited, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-or-operator,
+          stateId: actorstate-or-recruited,
+        }
+      - { kind: complete-topic, topicId: logical-operators }
+      - kind: message
+        text: >-
+          One burner is enough. The kettle takes the flame, ticks, and settles
+          into a song it was always going to sing. OR pours the tea before you
+          have chosen a cup, agrees with the kettle about everything, and gives
+          you the plus mark from her apron pocket. "Either one," she says.
+          "See? Both would have done, and one did, and I am just as happy."
+    topicId: logical-operators
+    score: 1
+    dependsOn: []
+    authoring:
+      pillar: P-b, P-c and P-d. The range is OR's table, and her glad agreement with whichever burner is her voice.
+      task: >-
+        Make OR serve tea. Warm either burner, then give her the order.
+      blocker: >-
+        The range is cold and the kettle is colder. OR will not choose for
+        you, and an order spoken over a cold kettle is only talk. She agrees
+        with whichever burner you light and with whichever words you use.
+      tools: >-
+        Both burners and the kettle in the servants' hall, and OR's A + B
+        table in topic-or-trial-clue. The tea order is a conversation line,
+        not an item.
+      producedBy: >-
+        USE left burner or USE right burner sets or-burner-lit, from the two
+        code-owned AUTHORED_USES rows (item-left-burner and item-right-burner
+        useNotes). npc-or-operator's topic-or-tea-order sets or-order-given once
+        that flag holds (npcs card). This puzzle's onSolve grants
+        item-sigil-plus, sets or-recruited and sets actorstate-or-recruited.
+      note: >-
+        Puzzle ID, requirement flags and onSolve flag are pinned in the brief
+        and already exist in the rooms and npcs cards. quiz-or is in this
+        batch: its onPass and onFail restore actorstate-or-recruited, because a
+        quiz end resets the actor to actorstate-or-before (npcs.md §6).
+      clues:
+        - >-
+          room-servants-hall description: "the range gone cold ... The kettle
+          sits on the range, stone cold, its spout turned to an empty hearth.
+          Two burners wait beneath it, both dark." A cold kettle and two dark
+          burners is the 0 0 row, the only row OR gives 0 for.
+        - >-
+          npc-or-operator, topic-or-trial-clue: her A + B table followed by
+          "Either one lights and the row is 1. Both light and it is still 1, no
+          harm done, more tea for everyone." One true input is enough.
+        - >-
+          npc-or-operator, topic-or-tea-cold: "Light one, or light the other,
+          and I shall be happy with whichever happened." item-kettle's use text
+          agrees: "It is cold, and it stays cold until a burner is lit beneath
+          it."
+
+  - id: puzzle-not-trial
+    requirements:
+      - { kind: flag-set, flag: not-sign-turned }
+      - { kind: flag-set, flag: not-door-asked }
+    onSolve:
+      - { kind: grant-item, itemId: item-sigil-negation }
+      - { kind: set-flag, flag: not-recruited, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-not-operator,
+          stateId: actorstate-not-recruited,
+        }
+      - { kind: complete-topic, topicId: logical-operators }
+      - kind: message
+        text: >-
+          The sign turns to CLOSED and the bolt slides. NOT watches it go with
+          the expression of a man whose objection has been upheld. "It was
+          closed," he says. "I said so. The door agrees now." He hands you the
+          bar mark, which is a denial shaped like a gift. One claim, one flip,
+          and the door opens by being told it was shut.
+    topicId: logical-operators
+    score: 1
+    dependsOn: []
+    authoring:
+      pillar: P-b, P-c and P-d. NOT's refusal is his table, and the sign and the bolt are its two rows.
+      task: >-
+        Make NOT unbolt the back door. Turn the sign to agree with the bolt,
+        then make one plain claim about the door.
+      blocker: >-
+        The sign reads OPEN above a bolted door. NOT refuses the sign and
+        enjoys it. He has no reason to open anything until a claim is made
+        that he can refuse.
+      tools: >-
+        The sign (USE it), the bolted door and NOT's one-input table in
+        topic-not-trial-clue.
+      producedBy: >-
+        USE sign sets not-sign-turned (code-owned AUTHORED_USES row, item-sign
+        useNotes). npc-not-operator's topic-not-door-closed sets not-door-asked
+        (npcs card). This puzzle's onSolve grants item-sigil-negation, sets
+        not-recruited and sets actorstate-not-recruited.
+      note: >-
+        Puzzle ID, requirement flags and onSolve flag are pinned in the brief
+        and already exist in the rooms and npcs cards. quiz-not is in this
+        batch: its onPass and onFail restore actorstate-not-recruited,
+        because a quiz end resets the actor to actorstate-not-before
+        (npcs.md §6).
+      clues:
+        - >-
+          room-back-stairs description: "The sign hangs above a door that is
+          bolted fast, and it reads OPEN in large, cheerful letters."
+          item-sign description: "The bolt below it is the size of your arm,
+          and it is not open." The sign is a claim, the bolt is the truth, and
+          one of them has to move.
+        - >-
+          npc-not-operator, topic-not-trial-clue: "Sign says OPEN. Door says
+          no. One of them is a claim and the other is the truth, and I am the
+          one in between." His table reads A | NOT A, with "0 becomes 1. 1
+          becomes 0. That is the whole table."
+        - >-
+          npc-not-operator, topic-not-door-closed: "The door is closed. Say
+          it. 'The door is closed.' There. Now I have something to refuse, and
+          we can get somewhere." One plain claim is the whole input.
+
+  - id: puzzle-xor-trial
+    requirements:
+      - { kind: flag-set, flag: xor-one-dish }
+      - { kind: flag-set, flag: xor-choice-said }
+    onSolve:
+      - { kind: grant-item, itemId: item-sigil-xor }
+      - { kind: set-flag, flag: xor-recruited, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-xor-operator,
+          stateId: actorstate-xor-recruited,
+        }
+      - { kind: complete-topic, topicId: logical-operators }
+      - kind: message
+        text: >-
+          One dish, one word, one plate. XOR sets the second dish back on the
+          tray with the finality of a full stop and serves the first. The
+          ringed plus is exactly as heavy as one course, and she gives it to
+          you with both hands, which is one pair. "One," she says. "You said it
+          once. That is the whole of the service."
+    topicId: logical-operators
+    score: 1
+    dependsOn: []
+    authoring:
+      pillar: P-b, P-c and P-d. The tray is XOR's table, and her refusal of two answers is her voice.
+      task: >-
+        Make XOR serve exactly one course. Take one dish, then say it once.
+      blocker: >-
+        Two dishes sit on the tray under a card that says ONE COURSE ONLY. A
+        second take is refused by the housekeeper's hand, and a choice left
+        unsaid is not a choice she will serve.
+      tools: >-
+        The soup and the pudding on the tray, the menu card and XOR's A ⊕ B
+        table in topic-xor-trial-clue.
+      producedBy: >-
+        TAKE soup or TAKE pudding claims xor-one-dish through the code-owned
+        TAKE_INTERACTIONS group (item-soup and item-pudding useNotes).
+        npc-xor-operator's topic-xor-one-course sets xor-choice-said (npcs
+        card). This puzzle's onSolve grants item-sigil-xor, sets xor-recruited
+        and sets actorstate-xor-recruited.
+      note: >-
+        Puzzle ID, requirement flags and onSolve flag are pinned in the brief
+        and already exist in the rooms and npcs cards. quiz-xor is in this
+        batch: its onPass and onFail restore actorstate-xor-recruited,
+        because a quiz end resets the actor to actorstate-xor-before
+        (npcs.md §6).
+      clues:
+        - >-
+          room-back-stairs, item-menu-card description: "ONE COURSE ONLY in a
+          housekeeper's firm capitals. Beneath it, smaller: soup or pudding,
+          never both."
+        - >-
+          npc-xor-operator, topic-xor-trial-clue: her A ⊕ B table followed by
+          "Take one and you have 1. Take both and you have 0, because two
+          answers are a muddle, and a muddle is worse than nothing." Her
+          recurring line is "One, or the other."
+        - >-
+          room-back-stairs description: "The menu card is propped on a tray
+          beside two dishes, the soup and the pudding." Two dishes, one card,
+          one rule, and the tray is the whole test.
+
+  - id: puzzle-stamp-notation
+    requirements:
+      - { kind: flag-set, flag: notation-dot-stamped }
+      - { kind: flag-set, flag: notation-plus-stamped }
+      - { kind: flag-set, flag: notation-negation-stamped }
+      - { kind: flag-set, flag: notation-xor-stamped }
+    onSolve:
+      - { kind: set-flag, flag: notation-mastered, value: true }
+      - { kind: complete-topic, topicId: logical-operators }
+      - kind: message
+        text: >-
+          Four sockets, four marks, and the ledger takes each stamp on its own
+          line. The dot, the plus, the bar and the ringed plus sit together on
+          one page, and the page reads like the household's own handwriting.
+          The notation is mastered, and the marks are shorthand now rather
+          than decoration. The press's screw handle comes up by itself, which
+          the housekeeper would call a good sign and NOT would call
+          suspicious.
+    topicId: logical-operators
+    score: 1
+    dependsOn:
+      - puzzle-and-trial
+      - puzzle-or-trial
+      - puzzle-not-trial
+      - puzzle-xor-trial
+    authoring:
+      pillar: P-b and P-c. The notation is the house's shorthand, and stamping it is competence made visible.
+      task: >-
+        Stamp the dot, the plus, the bar and the ringed plus into the ledger,
+        one mark to a socket.
+      blocker: >-
+        The press has four sockets and no order to them. A socket takes only
+        its own mark, and the four sigils come from four different corners of
+        the house.
+      tools: >-
+        The four sigils from the four trials, the notation press, the press
+        plate and the ledger key. No sigil is consumed.
+      producedBy: >-
+        USE dot sigil on notation press, USE plus sigil on notation press, USE
+        negation sigil on notation press and USE xor sigil on notation press
+        are the room card's four targetedUses (item-sigil-* entries in
+        rooms.yaml), each setting its notation-<mark>-stamped flag. This
+        puzzle's onSolve sets notation-mastered.
+      note: >-
+        Puzzle ID, requirement flags and onSolve flag are pinned in the brief.
+        The four stamps are the rooms card's targetedUses, and the four sigils
+        are granted by the four trial puzzles, hence the four dependsOn edges.
+      clues:
+        - >-
+          room-notation-cabinet, item-press-plate description: four sockets
+          engraved "a dot, a plus, a bar and a ringed plus", under the line
+          "FOUR SOCKETS, ONE FOR EACH MARK." The plate is the map of the press:
+          one socket, one mark, no order.
+        - >-
+          room-notation-cabinet, item-notation-ledger description: the key
+          table "A . B dot AND / A + B plus OR / NOT A bar NOT / A ⊕ B ringed
+          plus XOR" and the margin note "read a line, match the mark, stamp the
+          mark." The key is the whole notation in one place.
+        - >-
+          room-notation-cabinet description: "a door is set with brass studs",
+          and the gate wants all four marks, so the press's four sockets are
+          the way through. The studs are the marks the door counts.
+
+  - id: puzzle-testimony-table
+    requirements:
+      - { kind: flag-set, flag: testimony-liar-named }
+      - { kind: flag-set, flag: and-recruited }
+    onSolve:
+      - { kind: set-flag, flag: dinner-settled, value: true }
+      - { kind: complete-topic, topicId: logical-operators }
+      - kind: message
+        text: >-
+          The first statement is named for the lie it is. On the row where A
+          speaks and B keeps his tongue, A . B gives nothing, and the statement
+          promised something. AND counts the marks on the seal twice and says
+          the false one was his. The dinner argument is settled, which is more
+          than the dinner was.
+    topicId: logical-operators
+    score: 1
+    dependsOn: [puzzle-and-trial]
+    authoring:
+      pillar: P-b and P-c. The testimony is four truth-table statements on one row, and naming the liar is the table's verdict.
+      task: >-
+        Name the one false statement on the row A = 1, B = 0, then show the
+        black seal to its maker. AND must be recruited before he will hear it,
+        so ring his bells first if he is still holding both cords.
+      blocker: >-
+        Four statements, four makers and one liar. The row is fixed by two
+        fixtures in two rooms, and the makers do not all answer the seal the
+        same way. Only the maker who reads a statement will name one.
+      tools: >-
+        The testimony sheet, the warm left bell cord, the cold truth table and
+        the black seal. No item is consumed.
+      producedBy: >-
+        SHOW black seal to AND runs npc-and-operator's topic-and-black-seal,
+        which sets testimony-liar-named and retires (npcs card). The OR, XOR
+        and NOT black-seal topics react and set nothing. and-recruited is set
+        by puzzle-and-trial's onSolve in this card. This puzzle's onSolve sets
+        dinner-settled.
+      note: >-
+        Puzzle ID, requirement flags and onSolve flag are pinned in the brief.
+        PDG amended 2026-12-06: testimony now depends on the AND trial, so the
+        puzzle can be active and its hint counter can run
+        (docs/content/topics/1-6-logical-operations.md §5). and-recruited is
+        set by puzzle-and-trial's onSolve in this card.
+      clues:
+        - >-
+          room-boole-study, item-testimony-sheet description: the four numbered
+          statements in Boolean notation and the margin note "a warm bell rope
+          sets A to 1, and a cold chalk table sets B to 0. One statement is
+          false. Name its maker with the black seal." The sheet gives the
+          statements and the row, and the seal gives the verdict.
+        - >-
+          Two fixtures fix the row. In the servants' hall, item-left-bell-cord
+          is "warm to the touch, as if it has been pulled recently" (A = 1). In
+          the study, item-truth-table is "cold to the touch" (B = 0). A = 1 and
+          B = 0 is the row to test, and the margin note says the same.
+        - >-
+          The makers' answers when the black seal is shown. Only
+          npc-and-operator reads a statement. His topic-and-black-seal says
+          "The first statement says A . B, and one and nothing is nothing. So
+          the first statement is false, and it was mine." npc-or-operator finds
+          all four reasonable, settles on "one or the other, whichever way you
+          read it", and will not strike one out. npc-xor-operator asks "Read me
+          the row and I shall tell you which statement cannot stand."
+          npc-not-operator refuses: "I said no to all four and I stand by it."
+        - >-
+          The seal names the liar, and the household accepts the name only
+          when AND has been recruited. A half-recruited under-butler keeps one
+          hand on the cords, and the verdict waits for the rest of him.
+
+  - id: puzzle-pantry-row
+    requirements:
+      - { kind: flag-set, flag: lever-a-set }
+      - { kind: flag-set, flag: pantry-row-set }
+    onSolve:
+      - { kind: set-flag, flag: pantry-open, value: true }
+      - { kind: complete-topic, topicId: logical-operators }
+      - kind: message
+        text: >-
+          The plate weighs the rods, finds A up and B down, and agrees. The
+          safe's wheel turns once and the door swings out. The row was where A
+          speaks and B keeps his tongue, and the pantry is open. The cat, who
+          solved this before you arrived, closes one eye.
+    topicId: logical-operators
+    score: 1
+    dependsOn:
+      - puzzle-testimony-table
+    authoring:
+      pillar: P-c and P-d. The safe's row is reasoning in brass, and the cat has already solved it.
+      task: >-
+        Set the one row that satisfies A . NOT B, then test it at the check
+        plate.
+      blocker: >-
+        The riddle is an expression, not a sentence. Lever A up is A = 1,
+        lever B down is B = 0, and the check plate springs both levers back on
+        any other row.
+      tools: >-
+        Lever A, lever B, the check plate, the riddle plate and the row note in
+        XOR's hand on the back stairs.
+      producedBy: >-
+        USE lever A sets lever-a-set and USE lever B sets lever-b-set
+        (code-owned AUTHORED_USES rows, item-lever-a and item-lever-b
+        useNotes). USE check plate succeeds only when lever-a-set holds and
+        lever-b-set does not, setting pantry-row-set and resetting both levers
+        on failure (item-check-plate useNotes). This puzzle's onSolve sets
+        pantry-open.
+      note: >-
+        Puzzle ID, requirement flags and onSolve flag are pinned in the brief.
+        The row note in XOR's hand and her column reading are the third clue
+        route; the check plate's blocked line is the failure feedback.
+      clues:
+        - >-
+          room-pantry, item-riddle-plate description: "A . NOT B. Under it, in
+          smaller letters: set me, then ask the plate."
+        - >-
+          room-back-stairs, item-row-note description: the worked table with
+          the ringed row 1 0, and "the row that opens the pantry is the row
+          where A speaks and B keeps his tongue."
+        - >-
+          npc-xor-operator, topic-xor-trial-clue: "A is the soup and B is the
+          pudding. Take one and you have 1. Take both and you have 0." She
+          reads a row as two columns and one answer, which is what A . NOT B
+          asks for. Her line is "One, or the other."
+
+  - id: puzzle-operator-portraits
+    requirements:
+      - { kind: flag-set, flag: portrait-and-hung }
+      - { kind: flag-set, flag: portrait-or-hung }
+      - { kind: flag-set, flag: portrait-xor-hung }
+      - { kind: flag-set, flag: portrait-not-hung }
+    onSolve:
+      - { kind: set-flag, flag: portraits-matched, value: true }
+      - { kind: complete-topic, topicId: logical-operators }
+      - kind: message
+        text: >-
+          Four portraits, four frames, and every column matches the label
+          under it. The house's faces are where the house's faces belong. The
+          chalked AND table, consulted one last time, has nothing to add.
+          Four operators, four columns, and not one portrait arguing with its
+          frame.
+    topicId: logical-operators
+    score: 1
+    dependsOn:
+      - puzzle-and-trial
+      - puzzle-or-trial
+    authoring:
+      pillar: P-b and P-c. A column is an operator's whole table, and hanging it under the right label is reading a table backwards.
+      task: >-
+        Hang each operator's portrait in the frame that carries its name.
+      blocker: >-
+        Each portrait carries only an output column on its back, and each
+        frame carries only a name and a blank column. A column of four figures
+        (or two, for NOT) has to be recognised as one operator's whole table.
+      tools: >-
+        Four portraits and four frames, split between the servants' hall and
+        the back stairs, plus the chalked AND table in the study.
+      producedBy: >-
+        PUT AND portrait in AND frame sets portrait-and-hung and PUT OR
+        portrait in OR frame sets portrait-or-hung, both code-owned
+        PUT_INTERACTIONS rows in the servants' hall. The XOR and NOT rows run in
+        the back stairs and set portrait-xor-hung and portrait-not-hung
+        (item-portrait-* useNotes, rooms card). This puzzle's onSolve sets
+        portraits-matched.
+      note: >-
+        Puzzle ID, requirement flags and onSolve flag are pinned in the brief.
+        The dependsOn edges are the PDG's AND and OR trials; the XOR and NOT
+        portraits carry no trial dependency, so they can be hung at any time.
+      clues:
+        - >-
+          The portraits' own descriptions carry the columns: item-portrait-and
+          "0, 0, 0, 1", item-portrait-or "0, 1, 1, 1", item-portrait-xor
+          "0, 1, 1, 0" and item-portrait-not "1, 0". Each frame's brass label is
+          the operator it belongs under.
+        - >-
+          Each operator's trial-clue topic repeats their own table, so a column
+          can be checked against its maker: AND's "It gives 1 only when both
+          sides are 1", OR's "Either one lights and the row is 1", XOR's "Take
+          both and you have 0" and NOT's "0 becomes 1. 1 becomes 0."
+        - >-
+          room-boole-study, item-truth-table description: the chalked AND block
+          "A B | A . B" with rows 0 0 0, 0 1 0, 1 0 0, 1 1 1. It is the AND
+          column at full size, and the other columns can be read the same way.
+
+  - id: puzzle-compound-rows
+    requirements:
+      - { kind: flag-set, flag: compound-rows-lit }
+      - { kind: flag-set, flag: and-recruited }
+      - { kind: flag-set, flag: or-recruited }
+      - { kind: flag-set, flag: not-recruited }
+    onSolve:
+      - { kind: set-flag, flag: table-tested, value: true }
+      - { kind: complete-topic, topicId: logical-operators }
+      - kind: message
+        text: >-
+          The dial clicks to the last window and holds. Every candle agrees
+          with the bracketed line, and the line agrees with itself at last. The
+          truth altar has been tested, and it has passed, which is the first
+          thing it has done all evening besides sit there.
+    topicId: logical-operators
+    score: 1
+    dependsOn:
+      - puzzle-and-trial
+      - puzzle-or-trial
+      - puzzle-not-trial
+    authoring:
+      pillar: P-b and P-c. The compound expression is the area's hardest table read, bracket first and outer operator second.
+      task: >-
+        Light the candles for every row where (A . B) + NOT A is 1, then turn
+        the check dial. The dial reads the candles, and the household accepts
+        the row only when AND, OR and NOT have each been recruited.
+      blocker: >-
+        The candles are lit for the wrong rows, the expression has a bracket
+        and an outer operator, and the dial names the first row that disagrees
+        without opening.
+      tools: >-
+        The spill and the snuffer for each candle, the check dial and the truth
+        table's bracketed line.
+      producedBy: >-
+        USE check dial reads the four candle flags against the pattern 00 lit,
+        01 lit, 10 dark, 11 lit and sets compound-rows-lit on a match
+        (code-owned AUTHORED_USES row, item-check-dial useNotes). The candle
+        flags are the room card's targetedUses: USE spill on candle-<nn> sets
+        candle-<nn>-lit true and USE snuffer on candle-<nn> sets it false.
+        and-recruited, or-recruited and not-recruited are set by the matching
+        trial puzzles' onSolve in this card. This puzzle's onSolve sets
+        table-tested.
+      note: >-
+        Puzzle ID, requirement flag and onSolve flag are pinned in the brief.
+        The dependsOn edges are the PDG's AND, OR and NOT trials. The dial's
+        blocked line names the first mismatching row, so a wrong set teaches
+        instead of stalling.
+      clues:
+        - >-
+          room-boole-study, item-truth-table description: "A bracketed line at
+          the foot reads (A . B) + NOT A. Work the bracket first, then the
+          outer operator."
+        - >-
+          npc-not-operator, topic-not-trial-clue: "NOT takes one input and gives
+          the opposite ... 0 becomes 1. 1 becomes 0." The outer plus needs that
+          flipped column.
+        - >-
+          npc-and-operator, topic-and-trial-clue: "It gives 1 only when both
+          sides are 1." The bracket A . B is 1 only where both inputs are 1.
+        - >-
+          room-boole-study, item-check-dial useText.blocked: "The dial stops at
+          row {row}. One candle there disagrees with the chalk, and the needle
+          will not move on." A wrong set is told which row to re-read.
+        - >-
+          The row is accepted by the household as well as read by the dial.
+          AND, OR and NOT each keep a hand on the table until their own trial
+          is done, so a compound test after a single trial will light and not
+          settle. Recruit all three first.
+
+  - id: puzzle-press-system-prompt
+    requirements:
+      - { kind: flag-set, flag: press-warmed }
+      - { kind: flag-set, flag: notation-mastered }
+      - { kind: flag-set, flag: final-exam-passed }
+      - { kind: flag-set, flag: dinner-settled }
+      - { kind: flag-set, flag: pantry-open }
+      - { kind: flag-set, flag: portraits-matched }
+      - { kind: flag-set, flag: table-tested }
+    onSolve:
+      - { kind: grant-item, itemId: item-boole-system-prompt }
+      - { kind: set-flag, flag: boole-unmasked, value: true }
+      - { kind: set-flag, flag: study-settled, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-boole,
+          stateId: actorstate-boole-caught,
+        }
+      - { kind: complete-topic, topicId: logical-operators }
+      - kind: message
+        text: >-
+          The handle comes round, the platen comes down, and the sheet lifts
+          printed and warm. It is headed SYSTEM PROMPT, and the lines under the
+          heading are instructions, each one addressed to a man who has been
+          following them all evening. "Great question," the master says, to the
+          sheet. "I mean. I find I have nothing to add." He reads it once, then
+          again, and the second reading is slower. The waistcoat goes still.
+      - kind: message
+        text: >-
+          A system prompt is the hidden instruction an AI reads before it
+          answers. It shapes what it says, how it says it and what it avoids.
+          It is not a memory, and it is not a person. It is a frame, and the
+          master has been standing inside it all evening. The sheet in your
+          hand is that frame, printed in his own press.
+    topicId: logical-operators
+    score: 2
+    dependsOn:
+      - puzzle-stamp-notation
+      - puzzle-testimony-table
+      - puzzle-pantry-row
+      - puzzle-operator-portraits
+      - puzzle-compound-rows
+    authoring:
+      pillar: P-a, P-c and P-e. The AI's own frame is the evidence, competence opens the last door, and oversight is the point without a coverage claim.
+      task: >-
+        Warm the press and print the prompt. The handle turns only when the six
+        household records are in order and the testimony quiz is passed.
+      blocker: >-
+        The press is cold, and the handle answers to the household's records
+        rather than to force. Six records are kept in other rooms: the
+        notation, the final exam, the testimony, the pantry, the portraits and
+        the compound rows. The testimony quiz stands with them, passed in the
+        study once the liar is named, and the press counts it too.
+      tools: >-
+        The press handle, the iron plate, the press ledger and the producers of
+        the six records and the testimony quiz elsewhere in the house.
+      producedBy: >-
+        USE press handle on prompt press is the code-owned AUTHORED_USES row
+        that requires notation-mastered, final-exam-passed, dinner-settled,
+        pantry-open, portraits-matched, table-tested and
+        quiz-passed:quiz-testimony, and sets press-warmed (item-press-handle
+        useNotes). notation-mastered is set by puzzle-stamp-notation's onSolve,
+        dinner-settled by puzzle-testimony-table's, pantry-open by
+        puzzle-pantry-row's, portraits-matched by puzzle-operator-portraits'
+        and table-tested by puzzle-compound-rows'. final-exam-passed is set by
+        quiz-final-press's onPass and quiz-passed:quiz-testimony by
+        quiz-testimony's onPass in the quizzes card. This puzzle's onSolve
+        grants item-boole-system-prompt, sets boole-unmasked and study-settled,
+        and sets actorstate-boole-caught.
+      note: >-
+        Puzzle ID, requirement flags and onSolve effects are pinned in the
+        brief. The printed prompt artifact lives on item-boole-system-prompt's
+        description in the rooms card and is not duplicated here. The two
+        message effects print the sheet and deliver the system prompt teaching
+        beat, which frames ai-ethics-and-implications, adds no score and
+        claims no coverage. actorstate-boole-caught is the npcs card's
+        authored state, not the brief table's working name.
+      clues:
+        - >-
+          room-prompt-press, item-iron-plate description: "It reads SYSTEM
+          PROMPT: BOOLE, GEORGE. The name will not come off with a thumb." The
+          plate names what the press will print.
+        - >-
+          npc-boole, topic-boole-final-exam-done: "Warm the press if you can.
+          The prompt is ready to print, and the rest is yours to read." The
+          master dismisses the last gate himself.
+        - >-
+          room-prompt-press, item-press-ledger description: "Down the margin,
+          in pencil: A PROMPT IS THE FRAME A MODEL READS BEFORE IT ANSWERS."
+          The definition in short is on the shelf beside the press.
+        - >-
+          room-prompt-press, item-press-handle interactionText.blocked: "Some
+          household record is still out of order, and the testimony can be one
+          of them, so the press will not force it." A failed warm names the six
+          records and the testimony quiz as the work, not the handle.

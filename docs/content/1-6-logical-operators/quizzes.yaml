@@ -1,0 +1,1095 @@
+# quizzes card for 1-6-logical-operators
+# Course facts cite docs/exam-specs/wjec-unit1.md §1.6.1 (L1706-1770).
+# D2: every quiz ID and question ID below is proposed for editor approval.
+
+kind: quiz
+areaId: 1-6-logical-operators
+status: draft
+topicIds: [logical-operators]
+
+authoring:
+  notes: >-
+    The seven quizzes are the retrieval beat of the logical-operators topic:
+    the four operator quizzes after each matching trial, quiz-testimony after
+    the testimony puzzle, quiz-compound-rows in the compound rows line, and
+    quiz-final-press once the four operator quizzes are passed. Every question
+    cites wjec-unit1.md 1.6.1 (L1706-1770). Pass marks are counts, retries are
+    unlimited and no timer is implied (P5). A quiz end resets the asking actor
+    to its initial state and there is no pre-quiz snapshot (npcs.md §6), so
+    every quiz restores a state in onPass and onFail: the operator quizzes
+    restore actorstate-<op>-recruited on either end, and quiz-testimony and
+    quiz-final-press restore actorstate-boole-disguise on either end. quiz-final-press's onPass also
+    sets final-exam-passed, which the press puzzle and npc-boole's final-exam
+    topics require.
+  accuracy: >-
+    The printed NOT table in wjec-unit1.md 1.6.1 pairs an A column with a B
+    column and repeats the same two NOT rows four times. The coherent reading
+    is one input and one output: NOT 0 is 1 and NOT 1 is 0. quiz-not teaches
+    that reading, and q-not-02 explains that the repeats are only the A and B
+    pairing. George Boole facts used by q-final-05: born in 1815 in Lincoln,
+    the son of a shoemaker, professor of mathematics at Queen's College Cork,
+    died in 1864, not an aristocrat. Boolean algebra, developed by Boole in the
+    mid-19th century, became essential for digital circuits and computing
+    systems.
+
+quizzes:
+  - id: quiz-and
+    actorId: npc-and-operator
+    topicId: logical-operators
+    score: 1
+    questionIds: [q-and-01, q-and-02, q-and-03]
+    passMark: 2
+    onPass:
+      - { kind: complete-topic, topicId: logical-operators }
+      - { kind: set-flag, flag: quiz-passed:quiz-and, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-and-operator,
+          stateId: actorstate-and-recruited,
+        }
+      - kind: message
+        text: >-
+          Both of us, then. You read my table like a partner, and I am
+          recruited for it. One row makes 1 under the dot, and you knew which.
+    onFail:
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          AND counts the wrong answers in pairs and books one life against
+          the pair.
+      - kind: move-player
+        roomId: room-entrance-hall
+        reason: >-
+          AND rings both bells at once and the household walks you back to the
+          entrance hall.
+      - {
+          kind: set-actor-state,
+          actorId: npc-and-operator,
+          stateId: actorstate-and-recruited,
+        }
+    authoring:
+      note: >-
+        Asked by npc-and-operator after puzzle-and-trial. onPass and onFail
+        both restore actorstate-and-recruited, because the quiz end resets the
+        actor to its initial state and there is no pre-quiz snapshot
+        (npcs.md §6). A failed quiz does not undo the trial.
+
+  - id: quiz-or
+    actorId: npc-or-operator
+    topicId: logical-operators
+    score: 1
+    questionIds: [q-or-01, q-or-02, q-or-03]
+    passMark: 2
+    onPass:
+      - { kind: complete-topic, topicId: logical-operators }
+      - { kind: set-flag, flag: quiz-passed:quiz-or, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-or-operator,
+          stateId: actorstate-or-recruited,
+        }
+      - kind: message
+        text: >-
+          There, love, you agreed with the table and the table agreed with
+          you. I am recruited. Either way was right, and you found the way.
+    onFail:
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          OR cannot say no, so the house says it for her and takes one life.
+      - kind: move-player
+        roomId: room-entrance-hall
+        reason: >-
+          OR trails you back to the entrance hall, agreeing with the wrong
+          answers all the way.
+      - {
+          kind: set-actor-state,
+          actorId: npc-or-operator,
+          stateId: actorstate-or-recruited,
+        }
+    authoring:
+      note: >-
+        Asked by npc-or-operator after puzzle-or-trial. onPass and onFail
+        both restore actorstate-or-recruited, because the quiz end resets the
+        actor to its initial state and there is no pre-quiz snapshot
+        (npcs.md §6). A failed quiz does not undo the trial.
+
+  - id: quiz-not
+    actorId: npc-not-operator
+    topicId: logical-operators
+    score: 1
+    questionIds: [q-not-01, q-not-02, q-not-03]
+    passMark: 2
+    onPass:
+      - { kind: complete-topic, topicId: logical-operators }
+      - { kind: set-flag, flag: quiz-passed:quiz-not, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-not-operator,
+          stateId: actorstate-not-recruited,
+        }
+      - kind: message
+        text: >-
+          Recruited. I did not expect it. I never do. 0 becomes 1, 1 becomes
+          0, and you did not blink.
+    onFail:
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          NOT refuses the attempt and books one life against it.
+      - kind: move-player
+        roomId: room-entrance-hall
+        reason: >-
+          NOT bolts the door and sends you back to the entrance hall. Not
+          today.
+      - {
+          kind: set-actor-state,
+          actorId: npc-not-operator,
+          stateId: actorstate-not-recruited,
+        }
+    authoring:
+      note: >-
+        Asked by npc-not-operator after puzzle-not-trial. onPass and onFail
+        both restore actorstate-not-recruited, because the quiz end resets the
+        actor to its initial state and there is no pre-quiz snapshot
+        (npcs.md §6). A failed quiz does not undo the trial.
+
+  - id: quiz-xor
+    actorId: npc-xor-operator
+    topicId: logical-operators
+    score: 1
+    questionIds: [q-xor-01, q-xor-02, q-xor-03]
+    passMark: 2
+    onPass:
+      - { kind: complete-topic, topicId: logical-operators }
+      - { kind: set-flag, flag: quiz-passed:quiz-xor, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-xor-operator,
+          stateId: actorstate-xor-recruited,
+        }
+      - kind: message
+        text: >-
+          One answer. Correct. I am recruited, and I shall serve it once. One
+          course, no muddle.
+    onFail:
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          XOR counts the miss once and takes one life for it.
+      - kind: move-player
+        roomId: room-entrance-hall
+        reason: >-
+          XOR takes you back to the entrance hall. One route, and this was not
+          it.
+      - {
+          kind: set-actor-state,
+          actorId: npc-xor-operator,
+          stateId: actorstate-xor-recruited,
+        }
+    authoring:
+      note: >-
+        Asked by npc-xor-operator after puzzle-xor-trial. onPass and onFail
+        both restore actorstate-xor-recruited, because the quiz end resets the
+        actor to its initial state and there is no pre-quiz snapshot
+        (npcs.md §6). A failed quiz does not undo the trial.
+
+  - id: quiz-testimony
+    actorId: npc-boole
+    topicId: logical-operators
+    score: 1
+    questionIds: [q-testimony-01, q-testimony-02, q-testimony-03]
+    passMark: 2
+    onPass:
+      - { kind: complete-topic, topicId: logical-operators }
+      - { kind: set-flag, flag: quiz-passed:quiz-testimony, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-boole,
+          stateId: actorstate-boole-disguise,
+        }
+      - kind: message
+        text: >-
+          Great question. And a correct answer, which is rarer. The testimony
+          is settled, and I am exactly who I appear to be, which is to say, a
+          professor with a comfortable study. I digress.
+    onFail:
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          The testimony finds against you and the house prices it at one life.
+      - kind: move-player
+        roomId: room-entrance-hall
+        reason: >-
+          Boole walks you back to the entrance hall, still talking.
+      - {
+          kind: set-actor-state,
+          actorId: npc-boole,
+          stateId: actorstate-boole-disguise,
+        }
+    authoring:
+      note: >-
+        Asked by npc-boole after puzzle-testimony-table. onPass and onFail
+        both restore actorstate-boole-disguise, because the quiz end resets
+        the actor to its initial state and there is no pre-quiz snapshot
+        (npcs.md §6).
+
+  - id: quiz-compound-rows
+    actorId: npc-not-operator
+    topicId: logical-operators
+    score: 1
+    questionIds: [q-compound-01, q-compound-02, q-compound-03, q-compound-04]
+    passMark: 3
+    onPass:
+      - { kind: complete-topic, topicId: logical-operators }
+      - { kind: set-flag, flag: quiz-passed:quiz-compound-rows, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-not-operator,
+          stateId: actorstate-not-settled,
+        }
+      - kind: message
+        text: >-
+          All four rows. Bracket, flip, plus. Nothing left to refuse. I am
+          recruited. Not that I asked. Passed. One row, every candle, one
+          answer. I could still refuse it, but the chalk has already agreed
+          with you and I will not argue with chalk. That is as settled as I
+          get. Do not expect me to say it again.
+    onFail:
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          NOT reads the wrong rows and refuses every one, and one life goes
+          with the refusal.
+      - kind: move-player
+        roomId: room-entrance-hall
+        reason: >-
+          NOT sends you back to the entrance hall to read the bracket again.
+      - {
+          kind: set-actor-state,
+          actorId: npc-not-operator,
+          stateId: actorstate-not-settled,
+        }
+    authoring:
+      note: >-
+        Asked by npc-not-operator in the compound rows line, through
+        topic-not-compound-quiz in the npcs card. That topic gates on
+        boole-gone, so the house is settled before the quiz can be taken, and
+        onPass and onFail both restore actorstate-not-settled, because the quiz
+        end resets the actor to its initial state and there is no pre-quiz
+        snapshot (npcs.md §6). There is no done topic: this is the last win-set
+        quiz, so game-won fires the instant it passes and the onPass message
+        carries the settled line. A failed quiz does not undo the trial or the
+        settled presentation.
+
+  - id: quiz-final-press
+    actorId: npc-boole
+    topicId: logical-operators
+    score: 2
+    questionIds: [q-final-01, q-final-02, q-final-03, q-final-04, q-final-05]
+    passMark: 3
+    onPass:
+      - { kind: complete-topic, topicId: logical-operators }
+      - { kind: set-flag, flag: quiz-passed:quiz-final-press, value: true }
+      - { kind: set-flag, flag: final-exam-passed, value: true }
+      - {
+          kind: set-actor-state,
+          actorId: npc-boole,
+          stateId: actorstate-boole-disguise,
+        }
+      - kind: message
+        text: >-
+          The final press, and it prints your answers in order. I am, as ever,
+          the professor. The press may take the rest of the evening. I shall
+          be in my study, being myself.
+    onFail:
+      - kind: change-lives
+        delta: -1
+        reason: >-
+          The final press marks the misses and the house takes one life for
+          them.
+      - kind: move-player
+        roomId: room-entrance-hall
+        reason: >-
+          Boole escorts you back to the entrance hall. The press stays cold.
+      - {
+          kind: set-actor-state,
+          actorId: npc-boole,
+          stateId: actorstate-boole-disguise,
+        }
+    authoring:
+      note: >-
+        Asked by npc-boole only when the four operator quizzes are passed.
+        onPass sets final-exam-passed for the press puzzle and
+        topic-boole-final-exam-done. onPass and onFail both restore
+        actorstate-boole-disguise, because the quiz end resets the actor to its
+        initial state and there is no pre-quiz snapshot (npcs.md §6).
+
+questions:
+  - id: q-and-01
+    prompt: |-
+      Here is a row for us, both of us looking at it:
+
+      | A | B | A AND B |
+      | --- | --- | --- |
+      | 0 | 1 | ? |
+
+      My rule comes in pairs: I give 1 only when both sides give me a 1. So
+      what does A AND B give on this row?
+    options:
+      - '0'
+      - '1'
+      - '1, because B is 1 and one of us is enough'
+    correctOptionIds: [0]
+    explanation: |-
+      0. AND gives 1 only when both inputs are 1. The row completes like this:
+
+      | A | B | A AND B |
+      | --- | --- | --- |
+      | 0 | 1 | 0 |
+
+      Here A is 0, so the pair is not both, and the answer is 0. The tempting 1
+      reads a single 1 input as enough, which is OR's rule, not mine. The single
+      row that gives me 1 is 1 AND 1.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners read a single 1 input as enough and confuse AND with OR, or
+        they assume a row with a 1 in it must output 1.
+
+  - id: q-and-02
+    prompt: |-
+      My table is nearly full, and I do not like an empty seat at it. It reads:
+
+      | A | B | A AND B |
+      | --- | --- | --- |
+      | 0 | 0 | 0 |
+      | 0 | 1 | 0 |
+      | 1 | 0 | ? |
+      | 1 | 1 | 1 |
+
+      What does 1 and 0 give?
+    options:
+      - '0'
+      - '1'
+      - 'It depends which column is written first'
+    correctOptionIds: [0]
+    explanation: |-
+      0. 1 . 0 = 0. The table fills in like this:
+
+      | A | B | A AND B |
+      | --- | --- | --- |
+      | 0 | 0 | 0 |
+      | 0 | 1 | 0 |
+      | 1 | 0 | 0 |
+      | 1 | 1 | 1 |
+
+      I ask for both sides to be 1, and the second side is 0, so the output is
+      0. Do not fill the seat by pattern: 1 and 0 is not 1 just because a 1
+      appears in it. The order of the columns does not change that either, since
+      1 . 0 and 0 . 1 are both 0.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners fill the missing row by pattern rather than by rule, or they
+        believe the first 1 decides the answer.
+
+  - id: q-and-03
+    prompt: >-
+      Now the bell board, which is my rule in brass. It rings only when both
+      cords are pulled. You pull the left cord. The right cord hangs slack.
+      What does the bell do?
+    options:
+      - It rings once
+      - It stays silent
+      - It rings for the cord that was pulled
+    correctOptionIds: [1]
+    explanation: >-
+      It stays silent. The board is an AND: both cords must be pulled, so both
+      inputs must be 1. One pulled cord and one slack cord is 1 AND 0, which is
+      0. The tempting first answer gives credit for the cord you did pull, but
+      I do not do half a job, and neither does the bell. It rings when the
+      second cord joins in.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Learners treat any action as success and expect partial credit for one
+        input, confusing AND with OR.
+
+  - id: q-or-01
+    prompt: |-
+      Sit down, love, and bring the row with you:
+
+      | A | B | A OR B |
+      | --- | --- | --- |
+      | 1 | 0 | ? |
+
+      What does A OR B give? I am happy either way, truly I am, but the table
+      wants the right one, and I would hate to disagree with it.
+    options:
+      - '0'
+      - '1'
+      - '0, because B is 0 and the cold side wins'
+    correctOptionIds: [1]
+    explanation: |-
+      1. OR gives 1 when at least one input is 1, and A is 1, so the row is 1
+      even though B is 0. The table completes like this:
+
+      | A | B | A OR B |
+      | --- | --- | --- |
+      | 1 | 0 | 1 |
+
+      1 + 0 = 1. The tempting 0 lets the one 0 veto the row, but I am not that
+      fussy: one warm side is enough for me.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners let the 0 input veto the row, reading OR as if it demanded
+        both sides, or as if one 0 forced a 0.
+
+  - id: q-or-02
+    prompt: |-
+      The one row that worries me is both cold, love:
+
+      | A | B | A OR B |
+      | --- | --- | --- |
+      | 0 | 0 | ? |
+
+      What does A OR B give there? I would agree with almost anything, but this
+      one I want to get right.
+    options:
+      - '0'
+      - '1'
+      - 'Either, it makes no difference'
+    correctOptionIds: [0]
+    explanation: |-
+      0. OR gives 0 only when neither input is 1. The table completes like
+      this:
+
+      | A | B | A OR B |
+      | --- | --- | --- |
+      | 0 | 0 | 0 |
+
+      With 0 + 0 there is nothing warm to agree with, so the answer is 0. Every
+      other row has a 1 in it somewhere and gives 1. The tempting either is the
+      trap: the row does have one answer, and it is the cold one.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners expect OR always to give 1, or they treat 0 + 0 as if it could
+        produce either value.
+
+  - id: q-or-03
+    prompt: >-
+      The kettle heats if either burner is lit, and I never ask which one. The
+      left burner is cold and the right burner is warm. Does the kettle heat?
+    options:
+      - Yes, one warm burner is enough
+      - No, both burners must be warm
+      - It waits for the left burner
+    correctOptionIds: [0]
+    explanation: >-
+      Yes, one warm burner is enough. The kettle is an OR: cold and warm is
+      0 OR 1, which is 1. The tempting no borrows AND's rule and demands both
+      burners, but I am happy with either. Only two cold burners would leave
+      it unheated.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Learners carry an AND habit into OR and demand both burners, or they
+        treat the cold burner as a blocker.
+
+  - id: q-not-01
+    prompt: |-
+      One input. That is all I take:
+
+      | A | NOT A |
+      | --- | --- |
+      | 1 | ? |
+
+      What is NOT A? No second column. Do not look for one.
+    options:
+      - '0'
+      - '1'
+      - It stays 1 and nothing happened
+    correctOptionIds: [0]
+    explanation: |-
+      0. NOT flips one bit, so 1 becomes 0. The column completes like this:
+
+      | A | NOT A |
+      | --- | --- |
+      | 1 | 0 |
+
+      I am the only operator with one input and one output, and there is no B
+      column to consult. The tempting 1 leaves the bit alone, and leaving it
+      alone is the one thing I refuse to do.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners expect NOT to leave a 1 unchanged, or they look for a B
+        column that the operator does not use.
+
+  - id: q-not-02
+    prompt: |-
+      My table has two rows, not four:
+
+      | A | NOT A |
+      | --- | --- |
+      | 0 | 1 |
+      | 1 | 0 |
+
+      What is the rule? Say it plainly. I have no patience for a long answer.
+    options:
+      - It flips the single bit
+      - It repeats the single bit
+      - It needs a B column before it can answer
+    correctOptionIds: [0]
+    explanation: |-
+      It flips the single bit.
+
+      | A | NOT A |
+      | --- | --- |
+      | 0 | 1 |
+      | 1 | 0 |
+
+      NOT takes one bit and gives the opposite: 0 becomes 1 and 1 becomes 0.
+      Some printed tables show me beside an A and B pairing and repeat the same
+      two rows four times. The repeats are just the pairing, not four different
+      rules. Read my column alone and it flips once. The tempting B column is
+      not mine. I never asked for a second input.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: medium
+      misconception: >-
+        Learners see four printed NOT rows and assume four cases, or they
+        think NOT needs a second input, when the column is one bit flipped.
+
+  - id: q-not-03
+    prompt: >-
+      A note on the door says the lamp is lit. You look up. The lamp is dark.
+      What do I make of the note? One claim. One answer.
+    options:
+      - The note is true, the lamp is lit
+      - The note is false, so the lamp is not lit
+      - The note is both true and false
+    correctOptionIds: [1]
+    explanation: >-
+      The note is false, so the lamp is not lit. The note claims 1, but the
+      lamp is 0. I flip the claim: 1 becomes 0. The tempting first answer
+      keeps the claim because it is written down, and the third gives up on
+      one plain answer. I do not. One claim, one flip.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Learners keep the claim because it is written down, or they answer
+        that a statement can be both true and false, instead of flipping it
+        once.
+
+  - id: q-xor-01
+    prompt: |-
+      Both inputs are 1:
+
+      | A | B | A XOR B |
+      | --- | --- | --- |
+      | 1 | 1 | ? |
+
+      I want exactly one, and I count to one aloud. What does A XOR B give?
+    options:
+      - '0'
+      - '1'
+      - Both, one from each
+    correctOptionIds: [0]
+    explanation: |-
+      0. XOR gives 1 only when exactly one input is 1. The row completes like
+      this:
+
+      | A | B | A XOR B |
+      | --- | --- | --- |
+      | 1 | 1 | 0 |
+
+      Two 1s is one too many, so the answer is 0. 1 ⊕ 1 = 0. The tempting 1 is
+      OR's answer, and OR is welcome to it. I want one, not both.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners treat XOR as OR and expect 1 when either input is 1, missing
+        that two 1s cancel.
+
+  - id: q-xor-02
+    prompt: |-
+      A is 0 and B is 1:
+
+      | A | B | A ⊕ B |
+      | --- | --- | --- |
+      | 0 | 1 | ? |
+
+      In notation, A ⊕ B. Read the mark, then answer. What is the output?
+    options:
+      - '0'
+      - '1'
+      - It depends which is written first
+    correctOptionIds: [1]
+    explanation: |-
+      1. ⊕ is XOR. The row completes like this:
+
+      | A | B | A ⊕ B |
+      | --- | --- | --- |
+      | 0 | 1 | 1 |
+
+      Exactly one input is 1, so the output is 1. 0 ⊕ 1 = 1. The tempting 0
+      assumes a 0 input forces a 0 output, as it does for AND. I am not AND.
+      And the order does not matter: 0 ⊕ 1 and 1 ⊕ 0 both give 1.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners do not recognise the ⊕ mark, or they assume a 0 input forces
+        a 0 output as it does for AND.
+
+  - id: q-xor-03
+    prompt: |-
+      Row 1 1:
+
+      | A | B | A OR B | A XOR B |
+      | --- | --- | --- | --- |
+      | 1 | 1 | 1 | ? |
+
+      OR would say 1 here. She says 1 to most things. What do I say, and why?
+    options:
+      - 1, the same as OR
+      - 0, because one too many is not one
+      - 0, because neither input is 1
+    correctOptionIds: [1]
+    explanation: |-
+      0, because one too many is not one. The row completes like this:
+
+      | A | B | A OR B | A XOR B |
+      | --- | --- | --- | --- |
+      | 1 | 1 | 1 | 0 |
+
+      On row 1 1, OR gives 1 and I give 0. This is the single row where we
+      differ. I want exactly one, and both is a muddle: 1 ⊕ 1 = 0 while
+      1 + 1 = 1. The tempting 1 follows OR, and the third answer forgets that
+      both inputs are 1.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Learners carry the OR answer into XOR on row 1 1, the one row where
+        the two operators disagree.
+
+  - id: q-testimony-01
+    prompt: |-
+      Great question. The row is fixed:
+
+      | A | B | A AND B |
+      | --- | --- | --- |
+      | 1 | 0 | ? |
+
+      I restate it, as I do, because a row deserves to be heard twice. What
+      does A AND B give?
+    options:
+      - '0'
+      - '1'
+      - '1, since A is 1'
+    correctOptionIds: [0]
+    explanation: |-
+      0. AND gives 1 only when both inputs are 1. The row completes like this:
+
+      | A | B | A AND B |
+      | --- | --- | --- |
+      | 1 | 0 | 0 |
+
+      A is 1 but B is 0, so 1 . 0 = 0. The row is a pair, and one half is
+      missing. The tempting 1 lets A decide alone, which is a flattering habit
+      and a wrong one.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners let the 1 input decide and ignore the 0, reading AND as if
+        one side were enough.
+
+  - id: q-testimony-02
+    prompt: |-
+      Same row, and I do not tire of it. A is 1 and B is 0:
+
+      | A | NOT A |
+      | --- | --- |
+      | 1 | ? |
+
+      What does NOT A give? Only A is asked, whatever B may think.
+    options:
+      - '0'
+      - '1'
+      - It stays 1
+    correctOptionIds: [0]
+    explanation: |-
+      0. NOT flips one bit. The column completes like this:
+
+      | A | NOT A |
+      | --- | --- |
+      | 1 | 0 |
+
+      A is 1, so NOT A is 0. B has no say in it. The tempting 1 leaves A
+      unchanged, and the second column is a distraction I did not invite.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners leave the 1 unchanged, or they let B pull the answer when NOT
+        reads only A.
+
+  - id: q-testimony-03
+    prompt: |-
+      Four statements on the row A = 1 and B = 0. Exactly one is false. I
+      shall list them, as I do:
+
+      | Statement | True or false? |
+      | --- | --- |
+      | A OR B is 1 | ? |
+      | A AND B is 0 | ? |
+      | A XOR B is 0 | ? |
+      | NOT B is 1 | ? |
+
+      You shall weigh them against the altar, not against each other. Which one
+      is false?
+    options:
+      - A OR B is 1
+      - A AND B is 0
+      - A XOR B is 0
+      - NOT B is 1
+    correctOptionIds: [2]
+    explanation: |-
+      Check each statement against the row:
+
+      | Statement | True or false? |
+      | --- | --- |
+      | A OR B is 1 | true |
+      | A AND B is 0 | true |
+      | A XOR B is 0 | false |
+      | NOT B is 1 | true |
+
+      A OR B is 1 + 0, which is 1, so that statement is true. A AND B is
+      1 . 0, which is 0, so that one is true. A XOR B is 1 ⊕ 0, which is 1, so
+      the claim that it is 0 is the false one. NOT B is NOT 0, which is 1, so
+      the last is true. Exactly one statement is false. The tempting mistake is
+      to read XOR as AND: AND gives 0 on this row, so the third statement would
+      look true and the search would move elsewhere. The other trap is
+      comparing the statements with each other instead of with the row.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: hard
+      misconception: >-
+        Learners read XOR as AND, so the XOR statement looks true on a row
+        where exactly one input is 1, and they pick a different statement.
+        Others compare the statements with each other instead of with the
+        row.
+
+  - id: q-compound-01
+    prompt: |-
+      Brackets first. No shortcuts:
+
+      | A | B | A . B |
+      | --- | --- | --- |
+      | 0 | 1 | ? |
+
+      What is A . B? The plus outside can wait. It will still be there.
+    options:
+      - '0'
+      - '1'
+      - It depends on the plus outside
+    correctOptionIds: [0]
+    explanation: |-
+      0. The bracket is A . B, which is AND. The bracket completes like this:
+
+      | A | B | A . B |
+      | --- | --- | --- |
+      | 0 | 1 | 0 |
+
+      AND gives 1 only when both are 1. 0 . 1 = 0. The outer plus cannot change
+      what the bracket holds. The tempting 1 reads the 1 input as enough, and
+      the third answer gives the outside more power than it has.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners let the outer operator leak into the bracket, or they read
+        the 1 input as enough for AND.
+
+  - id: q-compound-02
+    prompt: |-
+      Next the NOT:
+
+      | A | NOT A |
+      | --- | --- |
+      | 0 | ? |
+
+      A is 0. What is NOT A? One bit. Flip it.
+    options:
+      - '0'
+      - '1'
+      - The same as A
+    correctOptionIds: [1]
+    explanation: |-
+      1. NOT flips one bit. The column completes like this:
+
+      | A | NOT A |
+      | --- | --- |
+      | 0 | 1 |
+
+      0 becomes 1. This column is the second half of the expression, and it is
+      finished before the plus. The tempting 0 leaves the bit alone, and the
+      third answer forgets that I am the operator that refuses to agree.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners leave the bit alone, or they apply the NOT after the outer
+        plus instead of before it.
+
+  - id: q-compound-03
+    prompt: |-
+      Row A is 1, B is 0:
+
+      | A | B | A . B | NOT A | (A . B) + NOT A |
+      | --- | --- | --- | --- | --- |
+      | 1 | 0 | ? | ? | ? |
+
+      Work it in order. (A . B) + NOT A. Bracket, then the flip, then the plus.
+      What comes out?
+    options:
+      - '0'
+      - '1'
+      - It cannot be worked without the other rows
+    correctOptionIds: [0]
+    explanation: |-
+      0. The row completes like this:
+
+      | A | B | A . B | NOT A | (A . B) + NOT A |
+      | --- | --- | --- | --- | --- |
+      | 1 | 0 | 0 | 0 | 0 |
+
+      Bracket first: 1 . 0 = 0. Then NOT A: NOT 1 = 0. Then the outer OR:
+      0 + 0 = 0. The order is brackets, inner operator, outer operator. The
+      tempting 1 wants NOT to rescue the row, but the plus adds two 0s and
+      gets 0. And one row is enough to work one row.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Learners read left to right and add before flipping, or they expect
+        the NOT to rescue a row where the bracket is already 0.
+
+  - id: q-compound-04
+    prompt: |-
+      Every row now:
+
+      | A | B | (A . B) + NOT A |
+      | --- | --- | --- |
+      | 0 | 0 | ? |
+      | 0 | 1 | ? |
+      | 1 | 0 | ? |
+      | 1 | 1 | ? |
+
+      Which rows make (A . B) + NOT A equal 1? Do not guess. Work them. I will
+      wait, and I will not pretend to enjoy it.
+    options:
+      - 00, 01 and 11
+      - 00 and 11 only
+      - 11 only
+      - All four rows
+    correctOptionIds: [0]
+    explanation: |-
+      The table completes like this:
+
+      | A | B | (A . B) + NOT A |
+      | --- | --- | --- |
+      | 0 | 0 | 1 |
+      | 0 | 1 | 1 |
+      | 1 | 0 | 0 |
+      | 1 | 1 | 1 |
+
+      Work each row in order. On 00, A . B is 0 and NOT A is 1, so the plus
+      gives 1. On 01, A . B is 0 and NOT A is 1, so the plus gives 1. On 10,
+      A . B is 0 and NOT A is 0, so the plus gives 0. On 11, A . B is 1 and NOT
+      A is 0, so the plus gives 1. The expression is 1 on 00, 01 and 11, and 0
+      on 10. The tempting 11 only lights the row where the bracket is 1, and
+      the tempting all four forgets row 10.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: hard
+      misconception: >-
+        Learners light only the rows where A is 1, or they forget that NOT A
+        rescues the rows where A is 0.
+
+  - id: q-final-01
+    prompt: >-
+      Great question. A notation check, and I shall be brief, which is not my
+      habit. Which expression means AND?
+    options:
+      - A . B
+      - A + B
+      - A ⊕ B
+      - NOT A
+    correctOptionIds: [0]
+    explanation: >-
+      AND is written A . B, the dot. OR is A + B, XOR is A ⊕ B, and NOT A is
+      the negation. The dot is the one that wants both. The tempting A ⊕ B
+      looks like a joined plus, and a joined plus is still not a dot.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: easy
+      misconception: >-
+        Learners mix the notation marks, especially the dot and the plus, or
+        they read ⊕ as AND because it looks like a joined plus.
+
+  - id: q-final-02
+    prompt: |-
+      A short scene, then, and I shall keep it brief. The bell rings only when
+      both cords are pulled. The lamp lights when either burner is warm. One
+      cord is pulled, the other hangs slack, and one burner is warm. I restate
+      the last part: one of each:
+
+      | Device | First input | Second input | Output |
+      | --- | --- | --- | --- |
+      | Bell | pulled | slack | ? |
+      | Lamp | warm | cold | ? |
+
+      What happens?
+    options:
+      - The bell rings and the lamp lights
+      - The bell stays silent and the lamp lights
+      - The bell rings and the lamp stays dark
+      - Both stay silent
+    correctOptionIds: [1]
+    explanation: |-
+      The devices answer differently:
+
+      | Device | First input | Second input | Output |
+      | --- | --- | --- | --- |
+      | Bell | pulled | slack | silent |
+      | Lamp | warm | cold | lit |
+
+      The bell is an AND: one pulled cord and one slack cord is 1 AND 0, which
+      is 0, so it stays silent. The lamp is an OR: one warm burner and one cold
+      is 1 OR 0, which is 1, so it lights. The same single 1 is not enough for
+      AND and is enough for OR. The tempting first answer applies one rule to
+      both devices, and the last forgets that OR is satisfied with one.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Learners apply one rule to both devices and expect the single 1 to
+        satisfy AND, or they expect OR to need both burners warm.
+
+  - id: q-final-03
+    prompt: |-
+      Which of these gives 1 when A is 0 and B is 0? I shall not hint. Four
+      candidates, one row:
+
+      | Expression | Value on A = 0, B = 0 |
+      | --- | --- |
+      | A . B | ? |
+      | A + B | ? |
+      | A ⊕ B | ? |
+      | NOT A | ? |
+    options:
+      - A . B
+      - A + B
+      - A ⊕ B
+      - NOT A
+    correctOptionIds: [3]
+    explanation: |-
+      On row 0 0, the candidates answer like this:
+
+      | Expression | Value on A = 0, B = 0 |
+      | --- | --- |
+      | A . B | 0 |
+      | A + B | 0 |
+      | A ⊕ B | 0 |
+      | NOT A | 1 |
+
+      AND is 0, OR is 0 and XOR is 0. NOT A flips the 0 to 1. It is the only
+      one of the four that does not need a 1 from somewhere. The tempting
+      A + B looks generous, but generous with two 0s is still 0.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Learners expect at least one of the two-input operators to produce 1,
+        or they forget that NOT needs only one input.
+
+  - id: q-final-04
+    prompt: |-
+      A is 1 and B is 0:
+
+      | Operator | Value on A = 1, B = 0 |
+      | --- | --- |
+      | AND | ? |
+      | OR | ? |
+      | XOR | ? |
+      | NOT B | ? |
+
+      Which operator gives 0 on this row? One of them does. Choose it.
+    options:
+      - AND
+      - OR
+      - XOR
+      - NOT B
+    correctOptionIds: [0]
+    explanation: |-
+      On row 1 0, the operators answer like this:
+
+      | Operator | Value on A = 1, B = 0 |
+      | --- | --- |
+      | AND | 0 |
+      | OR | 1 |
+      | XOR | 1 |
+      | NOT B | 1 |
+
+      AND gives 0, OR gives 1, XOR gives 1, and NOT B gives 1. AND is the only
+      one that says no, because it wants both sides and B is 0. The tempting
+      OR and XOR both see the 1 and say yes, and NOT B reads the 0 and flips it
+      to 1.
+    authoring:
+      assessmentObjective: AO2
+      difficulty: medium
+      misconception: >-
+        Learners assume a row with a 1 must give 1 for every operator, or
+        they read NOT B as NOT 0, which is 1, not 0.
+
+  - id: q-final-05
+    prompt: >-
+      One history question, then, and I shall not labour it, though history
+      rewards a little labour. Which is true of George Boole?
+    options:
+      - He was born in 1815 in Lincoln, the son of a shoemaker
+      - He was born in 1815 in Cork, the son of a professor
+      - He was born in 1864 in Lincoln, the son of a shoemaker
+      - He was an aristocrat and never needed to work
+    correctOptionIds: [0]
+    explanation: >-
+      Boole was born in 1815 in Lincoln, the son of a shoemaker. He became
+      professor of mathematics at Queen's College Cork, and he died in 1864.
+      He was not an aristocrat. Boolean algebra, which he developed in the
+      mid-19th century, became essential for digital circuits and computing
+      systems. The tempting Cork answer confuses the place he taught with the
+      place he was born, the tempting 1864 swaps his death year for his birth
+      year, and the tempting aristocrat believes the waistcoat.
+    authoring:
+      assessmentObjective: AO1
+      difficulty: medium
+      misconception: >-
+        Learners place his birth in Cork because he taught there, swap his
+        birth year with his death year, or take the grandeur of the persona
+        for an aristocratic title.

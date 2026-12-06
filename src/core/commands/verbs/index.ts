@@ -13,9 +13,11 @@ import { withArticle } from '../../displayNames';
 import { npcHandler } from './npcHandlers';
 import {
   describeScenery,
+  GENERIC_TAKE_REFUSAL,
   isSceneryVisible,
   putInteraction,
   sceneryDisplayName,
+  takeInteraction,
   useInteraction,
 } from '../InteractionRules';
 import {
@@ -85,6 +87,27 @@ function flagPrefix(context: TurnContext, targetId: string): string {
 function isUnlocked(context: TurnContext, targetId: string): boolean {
   const prefix = flagPrefix(context, targetId);
   return context.state.flags[`${prefix}-unlocked:${targetId}`] === true;
+}
+
+// §5.1: only a door or container answers to open/close. A door is named as
+// one; a container is known by its documented flags or by the items it owns
+// (a non-portable fixture holding contents, or another item's declared start).
+// A plain fixture is not openable, so it answers with its ordinary description
+// instead of a false lock. No content ID is hard-coded here.
+function isOpenable(context: TurnContext, targetId: string): boolean {
+  if (flagPrefix(context, targetId) === 'door') return true;
+  const flags = context.state.flags;
+  if (
+    flags[`container-open:${targetId}`] !== undefined ||
+    flags[`container-unlocked:${targetId}`] !== undefined
+  ) {
+    return true;
+  }
+  if (context.bundle.items.getById(targetId)?.portable !== false) return false;
+  if ((context.state.rooms[targetId]?.inventory.length ?? 0) > 0) return true;
+  return context.bundle.items.all.some(
+    (candidate) => candidate.initialRoom === targetId,
+  );
 }
 
 function describeRoom(context: TurnContext): Effect {
@@ -160,6 +183,9 @@ function openOrClose(
   const targetId = command.targetId;
   if (!isVisible(context, targetId)) {
     return [message('You cannot see that here.')];
+  }
+  if (!isOpenable(context, targetId)) {
+    return [describeTarget(context, targetId)];
   }
   if (!isUnlocked(context, targetId)) {
     return [message('It is locked.')];
@@ -348,36 +374,61 @@ function goHandler(command: Command, context: TurnContext): readonly Effect[] {
   ];
 }
 
+type TakeGate =
+  | { readonly refusal: readonly Effect[] }
+  | { readonly claim: readonly Effect[] };
+
+// The take-only preconditions and the one-course claim, in documented order:
+// portability, already carried, visibility, then the group flag. A refusal is
+// in-voice feedback and changes no state.
+function takeGate(
+  command: Extract<Command, { kind: 'take' }>,
+  context: TurnContext,
+): TakeGate {
+  const item = context.bundle.items.getById(command.itemId);
+  if (item?.portable === false) {
+    return { refusal: [message(item.refusalText || GENERIC_TAKE_REFUSAL)] };
+  }
+  // A second take of a held item must give new information (areas.md N5)
+  // without another transfer.
+  if (hasItem(context, command.itemId)) {
+    const name = item?.name ?? command.itemId;
+    return {
+      refusal: [
+        message(
+          `You already have ${withArticle(name)} with you. Check your inventory or try using it.`,
+        ),
+      ],
+    };
+  }
+  // §5.2: hidden fixture contents are not a visible source for take.
+  if (!isVisible(context, command.itemId)) {
+    return { refusal: [message('You cannot see that here.')] };
+  }
+  // The one-course group refuses before any transfer, so a blocked dish keeps
+  // its owner and the group flag.
+  const take = takeInteraction(command, context);
+  if (take?.blocked !== undefined) return { refusal: [message(take.blocked)] };
+  return {
+    claim:
+      take?.groupFlag === undefined
+        ? []
+        : [{ kind: 'set-flag', flag: take.groupFlag, value: true }],
+  };
+}
+
 function takeHandler(
   command: Command,
   context: TurnContext,
 ): readonly Effect[] {
   if (command.kind !== 'take' && command.kind !== 'drop') return [];
   // Only `take` is gated by portability; `drop` shares this handler but must
-  // always hand the item back to the room. A refusal is in-voice feedback and
-  // changes no state.
+  // always hand the item back to the room.
+  let claim: readonly Effect[] = [];
   if (command.kind === 'take') {
-    const item = context.bundle.items.getById(command.itemId);
-    if (item?.portable === false) {
-      return [
-        message(item.refusalText || 'You cannot take that item with you.'),
-      ];
-    }
-    // A second take of a held item must give new information (areas.md N5)
-    // without another transfer. `drop` keeps its player -> room transfer.
-    if (hasItem(context, command.itemId)) {
-      const name = item?.name ?? command.itemId;
-      return [
-        message(
-          `You already have ${withArticle(name)} with you. Check your inventory or try using it.`,
-        ),
-      ];
-    }
-    // §5.2: hidden fixture contents are not a visible source for take. A
-    // refusal is in-voice and leaves every owner and flag untouched.
-    if (!isVisible(context, command.itemId)) {
-      return [message('You cannot see that here.')];
-    }
+    const gate = takeGate(command, context);
+    if ('refusal' in gate) return gate.refusal;
+    claim = gate.claim;
   }
   // A block placed in a fixture is owned by that fixture, not by the room.
   // Name the real source so the transfer removes it from the one owner it has.
@@ -395,6 +446,7 @@ function takeHandler(
         fromOwnerId: container.ownerId,
         toOwnerId: 'player',
       },
+      ...claim,
       message(`You take ${withArticle(name)} from the ${container.name}.`),
     ];
   }
@@ -415,6 +467,7 @@ function takeHandler(
       fromOwnerId: from,
       toOwnerId: to,
     },
+    ...claim,
     message(command.kind === 'take' ? 'Taken.' : 'Dropped.'),
   ];
 }

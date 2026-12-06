@@ -202,6 +202,7 @@ export interface TableInteractionRow {
   readonly targetId?: string;
   readonly roomId: string;
   readonly flags?: readonly string[];
+  readonly groupFlag?: string;
   readonly text?: string;
   readonly requires?: readonly string[];
   readonly setsFlag?: string;
@@ -210,6 +211,7 @@ export interface TableInteractionRow {
 export interface GraphSources {
   readonly useInteractions?: readonly TableInteractionRow[];
   readonly putInteractions?: readonly TableInteractionRow[];
+  readonly takeInteractions?: readonly TableInteractionRow[];
   readonly authoredUses?: readonly TableInteractionRow[];
   readonly interactionTablesText?: string;
 }
@@ -363,6 +365,7 @@ const TABLES_TEXT = [
 
 export function tableSources(): GraphSources {
   return {
+    takeInteractions: [],
     useInteractions: [
       {
         itemId: 'item-sort-plate',

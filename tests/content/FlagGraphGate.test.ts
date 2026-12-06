@@ -17,6 +17,7 @@ import {
   type CardSet,
   type Finding,
 } from '../fixtures/contentToolchain';
+import { XOR_ONE_DISH } from '../fixtures/booleProducers';
 
 const ORPHAN = 'flag-orphan';
 const ENGINE_LOCK = 'door-unlocked:item-register-cache';
@@ -86,5 +87,15 @@ describe('flag-graph gate (content-toolchain.md §4)', () => {
   it('FG-05: the conforming card set raises no flag-graph finding', async () => {
     const findings = await findingsOf(conformingCardSet());
     expect(flagFindings(findings)).toBe('');
+  });
+
+  it('BSP-GATE-01: the one-course take flag is a live producer for a puzzle requirement', async () => {
+    const cards = conformingCardSet();
+    const puzzles = cardText(cards, PUZZLES_PATH).replace(
+      'flag: bins-labelled',
+      () => `flag: ${XOR_ONE_DISH}`,
+    );
+    const findings = await findingsOf(withCard(cards, PUZZLES_PATH, puzzles));
+    expect(flagFindings(findings)).not.toContain(XOR_ONE_DISH);
   });
 });

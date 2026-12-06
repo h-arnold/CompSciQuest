@@ -1,0 +1,1667 @@
+# Area card for 1-6-logical-operators: The Boole Study.
+# The world is declared in area-entry-interface; this area sets only definition.worldId.
+kind: area
+areaId: 1-6-logical-operators
+status: draft
+topicIds: [logical-operators]
+
+definition:
+  id: area-1-6-logical-operators
+  worldId: world-wjec-gcse-computer-science-2025-spec
+  name: The Boole Study
+  startRoomId: room-entrance-hall
+  lives: 3
+
+rooms:
+  - id: room-entrance-hall
+    title: The Entrance Hall
+    aliases: [entrance hall, hall]
+    description: |-
+      The front door closes behind you on a hall built for admiration, and still dressed for it. Gas jets burn low in their brass brackets, and a coal fire mutters in the grate. The air carries beeswax, coal and the ghost of pipe tobacco, and the black and white tiles underfoot are worn pale down the middle of the runner. A Welsh wool blanket is folded over the settle, its checks warm against dark oak. A long shadow climbs the staircase ahead of you and waits at the turn, as if it has been told to.
+
+      The ${item:item-boole-portrait} hangs above the mantel, a brass plaque screwed to its frame and a patient expression on the painted face. The ${item:item-pendulum-clock} stands beside the stair, its case tall and its pendulum swinging a beat too often, as if counting something that is not there. The hall is ${npc:npc-boole}'s, and it is arranged to receive. "I was just disagreeing with myself about dinner," he says, "and I digress." The stair rail above is warm to the touch, and the brass valve key that turns the pressure down hangs on a nail in the servants' hall. Somewhere below a bell rope stirs, and somewhere above a pipe complains. The house is listening. *South* opens the front door back to the Garden Gate, *north* leads to the study, *up* to the back stairs and *down* to the servants' hall.
+    topicIds: [logical-operators]
+    exits:
+      - { direction: south, to: room-1-6-concourse }
+      - { direction: north, to: room-boole-study }
+      - { direction: up, to: room-back-stairs }
+      - { direction: down, to: room-servants-hall }
+    score: 0
+    authoring:
+      interesting: >-
+        A grand hall with a fire, a wrong pendulum and a professor who is
+        pleased with his own waistcoat. Every wing of the house opens from here.
+      pillar: >-
+        P-a leads: the pendulum's extra beat is the AI's non-determinism in
+        furniture form, and the hall is where the master receives the player.
+        P-b follows: the house is the household, with the study north, the
+        stairs up and the servants below.
+      sensory: >-
+        Sight: low gas jets, coal fire, long stair shadow, brass and dark oak.
+        Sound: the pendulum's too-frequent beat, the fire's mutter, a pipe
+        somewhere above. Smell: beeswax, coal, pipe tobacco. Texture: worsted
+        blanket, polished banister, warm hearthrug.
+      spatial: >-
+        One hall at the foot of the house. The portrait is above the mantel,
+        the clock beside the stair, the settle to one side. South to the Garden
+        Gate, north to the study, up to the back stairs, down to the servants'
+        hall.
+      atmosphere: >-
+        Welcoming and a little watchful. The house is warm, and it is keeping
+        notes.
+      motifs: >-
+        The wrong pendulum, the bells, the portrait, the Welsh wool blanket over
+        the settle.
+      tone: >-
+        Warm deadpan. The master's grandeur is played straight and undercut by
+        the house itself.
+      readability: >-
+        Two paragraphs of about 240 words for a reader of fourteen to sixteen.
+        British English. No technical term is needed here beyond the scene.
+
+  - id: room-boole-study
+    title: The Study
+    aliases: [boole study, study]
+    description: |-
+      The study is lined with ledgers and warmed by a fire too small for the room, and you feel the cold at its edge. The ${item:item-truth-table} stands in the middle on a chalk-dusted easel, its slate crowded with figures, and four ${item:item-study-bell-pulls} hang beside the door, each handle stamped with one mark: a dot, a plus, a bar and a ringed plus. The ${item:item-ornament-box} keeps the mantelpiece company, and four candles wait on the desk beside the ${item:item-check-dial}: ${item:item-candle-00}, ${item:item-candle-01}, ${item:item-candle-10} and ${item:item-candle-11}. The fire gives a small protest and settles, and the room smells of ink, chalk and cold ash.
+
+      The ${item:item-testimony-sheet} lies squared on the desk, four statements copied beneath a clerk's careful heading, with the ${item:item-black-seal} set beside it. The ${item:item-spill} and the ${item:item-snuffer} keep the candles company. The *north* door is set with a brass plate, and the plate is drilled with empty sockets under the words ADMITTANCE BY MARK. The phrase "the truth altar" is ${npc:npc-boole}'s, and it hangs there, pleased with itself. The operators' bells stay silent in their rooms below and above, though the wires beside the bell pulls hum faintly when the clock in the hall beats. *South* returns to the entrance hall.
+    topicIds: [logical-operators]
+    exits:
+      - { direction: south, to: room-entrance-hall }
+      - direction: north
+        to: room-notation-cabinet
+        conditions:
+          - kind: any
+            of:
+              - kind: all
+                of:
+                  - { kind: has-item, itemId: item-sigil-dot }
+                  - { kind: has-item, itemId: item-sigil-plus }
+              - kind: all
+                of:
+                  - { kind: has-item, itemId: item-sigil-dot }
+                  - { kind: has-item, itemId: item-sigil-negation }
+              - kind: all
+                of:
+                  - { kind: has-item, itemId: item-sigil-dot }
+                  - { kind: has-item, itemId: item-sigil-xor }
+              - kind: all
+                of:
+                  - { kind: has-item, itemId: item-sigil-plus }
+                  - { kind: has-item, itemId: item-sigil-negation }
+              - kind: all
+                of:
+                  - { kind: has-item, itemId: item-sigil-plus }
+                  - { kind: has-item, itemId: item-sigil-xor }
+              - kind: all
+                of:
+                  - { kind: has-item, itemId: item-sigil-negation }
+                  - { kind: has-item, itemId: item-sigil-xor }
+        blockedText: >-
+          The north door is shut. Its plate is drilled with empty sockets, and
+          the lock has no interest in persuasion.
+    score: 0
+    authoring:
+      interesting: >-
+        The teaching heart of the area: a chalk truth table, a mantelpiece box,
+        a testimony sheet and four bell pulls stamped with the four marks.
+      pillar: >-
+        P-b and P-c lead. The logic is the room's furniture, and the marks on the
+        bell pulls are the first sign that competence, not keys, opens the
+        wings.
+      clues: |-
+        N6 for the north gate, each discoverable in this room before it is needed:
+        - The four bell pulls beside the door, each stamped with one mark (room prose).
+        - The truth table's notation block, giving A . B, A + B, NOT A and A ⊕ B (item text).
+        - The door plate's legend, ADMITTANCE BY MARK (room prose).
+      sensory: >-
+        Sight: chalk dust, firelight on slate, four stamped handles. Sound: the
+        fire, chalk on slate, bells somewhere. Smell: ink, chalk, cold ash.
+        Texture: slate, chalk, brass.
+      spatial: >-
+        One room. The truth table on its easel at the centre, the desk with the
+        testimony sheet, dial and candles to one side, the ornament box on the
+        mantelpiece, four bell pulls beside the north door.
+      atmosphere: >-
+        Working and watched. A room where something is being proved, and not
+        only by you.
+      motifs: >-
+        Chalk marks, the four operator marks, candles, the truth altar nickname.
+      tone: >-
+        Deadpan study warmth. The master's nickname is allowed to be grand
+        because the room does not adopt it.
+      readability: >-
+        Two paragraphs of about 235 words. British English. The four marks are
+        named plainly and explained in the truth table item.
+      note: >-
+        W7 2026-12-06 finding 13: the four bell pulls are now the examinable
+        non-portable fixture item-study-bell-pulls. The room marker resolves to
+        the same words, so the rendered prose is unchanged.
+
+  - id: room-servants-hall
+    title: The Servants' Hall
+    aliases: [servants hall, kitchen]
+    description: |-
+      You come down into the servants' hall, a low room of scrubbed tables and a range gone cold. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} wait under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
+
+      The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} is folded beside it, and the ${item:item-valve-key} hangs from a nail. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet. *Up* returns to the entrance hall and *east* leads to the pantry.
+    topicIds: [logical-operators]
+    exits:
+      - { direction: up, to: room-entrance-hall }
+      - { direction: east, to: room-pantry }
+    score: 0
+    authoring:
+      interesting: >-
+        Downstairs, where the trials live: a double bell board, a cold range,
+        a hand bell with a red notice and two unhung portraits.
+      pillar: >-
+        P-b and P-d lead. The operators' tasks are the household's work, and the
+        room is set for their personalities before their cards exist.
+      sensory: >-
+        Sight: scrubbed tables, a cold range, bell board, red-bordered paper.
+        Sound: the bell cords shifting, the range's tick when it warms. Smell:
+        cold ash, flour, vinegar. Texture: brass, worsted, paper.
+      spatial: >-
+        A low room under the hall. Bell board on one wall, range and kettle to
+        one side, long scrubbed table with the hand bell and notice opposite,
+        sideboard with the portraits. Up to the hall, east to the pantry.
+      atmosphere: >-
+        Bustling even when empty, the way a kitchen is. The household is at
+        work somewhere.
+      motifs: >-
+        Bells and cords, the cold range, the red examination notice, the
+        portraits and their empty frames.
+      tone: >-
+        Warm kitchen deadpan. The staff are competent, and the house is lucky
+        to have them.
+      note: >-
+        The warm left cord and the cold chalk table fix the testimony row at
+        A = 1, B = 0 for the study sheet. The kettle is OR's warmable object and
+        is not evidence. The pop-quiz hazard's telegraph is the hand bell and
+        the red notice. W7 2026-12-06 finding 11, resolved by the user: the hand
+        bell and red notice stand on a long scrubbed table, not a dresser,
+        because npc-the-warp-dresser owns the global alias dresser in 1-4. No
+        ID, alias, flag or mechanic changes.
+      readability: >-
+        Two paragraphs of about 250 words. British English. No course fact is
+        stated here.
+
+  - id: room-pantry
+    title: The Pantry
+    aliases: [pantry]
+    description: |-
+      The pantry is cool and narrow, its shelves crowded with jars and its air sharp with vinegar. The ${item:item-safe} is set into the far wall, a squat iron door ringed with rivets and a brass wheel at its centre, with two rods beside it. The ${item:item-lever-a} and the ${item:item-lever-b} rise from a plinth under the safe, each with a wooden handle worn smooth by hands that wanted in. The ${item:item-check-plate} sits between them, its face a small grille of slots and a pointer that reads whichever rods are raised.
+
+      The ${item:item-riddle-plate} is screwed above the handle, its brass scratched over with an expression rather than a sentence. A cat has left a warm dent in a flour sack on the shelf, and it watches you with the calm of something that has already solved this. Flour dust hangs in the still air and settles on the brass, and the jars are labelled in a cook's generous hand, none of them saying what the safe wants. *West* returns to the servants' hall.
+    topicIds: [logical-operators]
+    exits:
+      - { direction: west, to: room-servants-hall }
+    score: 0
+    authoring:
+      interesting: >-
+        A wall safe with two rods, two levers and a plate that reads the row.
+        The riddle is an expression, not a sentence.
+      pillar: >-
+        P-c leads. The safe opens on a correct row, so the gate is a piece of
+        reasoning rather than a key. P-d comes through the cat.
+      sensory: >-
+        Sight: jars, an iron safe, brass rods, a cat in a flour sack. Smell:
+        vinegar, flour, cold stone. Texture: brass, wood, flour.
+      spatial: >-
+        A narrow pantry off the servants' hall. Safe in the far wall, levers
+        below it, check plate between them, riddle plate above the handle.
+      atmosphere: >-
+        Cool, dry and patient. The cat is not impressed.
+      motifs: >-
+        The two rods, the row, the expression scratched in brass.
+      tone: >-
+        Dry and close. The puzzle is the room's whole business.
+      note: >-
+        The safe opens from puzzle-pantry-row onSolve setting pantry-open. The
+        riddle plate gives A . NOT B, the row note on the back stairs works the
+        rows and the check plate tests A = 1, B = 0.
+      readability: >-
+        Two paragraphs of about 205 words. British English. The expression is
+        glossed by the row note, not here.
+
+  - id: room-back-stairs
+    title: The Back Stairs
+    aliases: [back stairs, stairs]
+    description: |-
+      The back stairs climb through a narrow shaft of gaslight, the steps worn hollow in the middle and the rail warm under your hand. A pipe hisses above the landing, and the ${item:item-boiler} ticks there like a held breath, its ${item:item-boiler-gauge} needle well into the red. The ${item:item-brass-valve} waits at its side, the wheel green with age. The ${item:item-sign} hangs above a ${item:item-back-door} that is bolted fast, and it reads OPEN in large, cheerful letters.
+
+      The ${item:item-menu-card} is propped on a tray beside two dishes, the ${item:item-soup} and the ${item:item-pudding}, and the card says ONE COURSE ONLY. ${npc:npc-xor-operator}, counts the dishes to one, and ${npc:npc-not-operator}, answers for the door, which is his to keep. The ${item:item-row-note} lies beside the tray in a firm hand, a row of figures with one column ringed. The ${item:item-portrait-xor} and the ${item:item-portrait-not} lean against the ${item:item-frame-xor} and the ${item:item-frame-not} by the landing, the output columns pencilled on their backs. Brick walls press close on either side, and the gaslight leans whenever the pipe hisses. *Down* returns to the entrance hall.
+    topicIds: [logical-operators]
+    exits:
+      - { direction: down, to: room-entrance-hall }
+    score: 0
+    authoring:
+      interesting: >-
+        Upstairs, with a hissing boiler, an OPEN sign over a bolted door, a
+        one-course tray and a worked row in a firm hand.
+      pillar: >-
+        P-b and P-d lead. The boiler is a household danger and the operators'
+        quirks are competence, never a joke.
+      sensory: >-
+        Sight: gaslight shaft, worn steps, red gauge, cheerful sign. Sound: a
+        hissing pipe, a boiler's tick, a voice counting to one. Smell: hot metal,
+        coal, soup. Texture: warm rail, rough brick, cold brass.
+      spatial: >-
+        A narrow stair between the hall below and the landing above. The boiler
+        and valve at the landing, the tray and dishes beside them, the sign above
+        the bolted door.
+      atmosphere: >-
+        Tense and close. The needle is in the red and the house knows it.
+      motifs: >-
+        The hissing pipe, the wrong sign, one course, the row.
+      tone: >-
+        Comic peril held deadpan. The boiler is a real danger, bounded and telegraphed.
+      note: >-
+        The overheat hazard is telegraphed by the warm rail, the hissing pipe
+        and the red gauge. Counterplay: USE valve key on brass valve before
+        climbing further. The XOR trial's take group is the soup and pudding.
+        W7 2026-12-06 finding 12: the boiler gauge and the bolted door are now
+        examinable non-portable fixtures, item-boiler-gauge and item-back-door.
+        The room markers resolve to the same words, so the H1 telegraph and the
+        N6 clue prose render unchanged. Neither fixture sets a flag.
+      readability: >-
+        Two paragraphs of about 255 words. British English. No course fact is
+        stated here.
+
+  - id: room-notation-cabinet
+    title: The Notation Cabinet
+    aliases: [notation cabinet, cabinet]
+    description: |-
+      You step into the notation cabinet, a small round room of shallow drawers, each labelled with a mark rather than a name. The ${item:item-notation-press} stands in the middle, a squat brass press with a bed wide enough for one page, and the ${item:item-press-plate} above it is cut with four sockets. The ${item:item-notation-ledger} lies open on the reading stand, its key to every mark written in a tidy clerk's hand.
+
+      On the *north* wall a door is set with brass studs, and something heavy turns over behind it. The master's voice comes through, explaining that he has always admired notation, and that a numbered list is the highest form of clarity. The drawers around you are labelled in a careful sequence, dot, plus, bar, ringed plus, and every one of them is closed. The room smells of ink and cold metal, and the press's screw handle waits at the top of its thread. *South* returns to the study.
+    topicIds: [logical-operators]
+    exits:
+      - { direction: south, to: room-boole-study }
+      - direction: north
+        to: room-prompt-press
+        conditions:
+          - { kind: has-item, itemId: item-sigil-dot }
+          - { kind: has-item, itemId: item-sigil-plus }
+          - { kind: has-item, itemId: item-sigil-negation }
+          - { kind: has-item, itemId: item-sigil-xor }
+        blockedText: >-
+          The north door is shut. Its brass studs are cold, and something
+          behind it is not ready to be seen.
+    score: 0
+    authoring:
+      interesting: >-
+        The notation lesson: a press with four sockets, a ledger key and a door
+        that waits on all four marks.
+      pillar: >-
+        P-c leads: the last gate before the prompt press is four marks of
+        competence. P-b follows: the notation is the house's own shorthand.
+      clues: |-
+        N6 for the north gate, each discoverable in this room before it is needed:
+        - The press plate: FOUR SOCKETS, ONE FOR EACH MARK (item text).
+        - The notation ledger's key, pairing each mark with its operator (item text).
+        - The four brass studs on the north door (room prose).
+      sensory: >-
+        Sight: shallow drawers, a squat brass press, a studded door. Sound: the
+        press's small clunk, something turning over behind the wall. Smell: ink,
+        cold metal. Texture: brass, paper, wax.
+      spatial: >-
+        A round cabinet. The press at the centre, the plate above it, the ledger
+        on the reading stand, the north door opposite the south way.
+      atmosphere: >-
+        Tidy and expectant, a workshop just before the last stamp.
+      motifs: >-
+        The four marks, the sockets, the ledger key.
+      tone: >-
+        Neat and dry. The master's voice through the door is the only slop in
+        the room, and it is quoted.
+      readability: >-
+        Two paragraphs of about 220 words. British English. The marks are
+        explained by the ledger, not in the room prose.
+
+  - id: room-prompt-press
+    title: The Prompt Press
+    aliases: [prompt press, press room]
+    description: |-
+      The prompt press is the last room the house keeps, a close chamber of iron and ink. The ${item:item-prompt-press} fills the middle of it, a printing press with a bed like a coffin for a single sheet, and the ${item:item-iron-plate} is bolted above the bed. The ${item:item-press-ledger} lies open on the margin shelf, and the ${item:item-press-handle} waits at the wheel, cold to the hand.
+
+      For once ${npc:npc-boole} is not explaining. A chair waits on the press step, its cushion worn to the shape of someone who sits there often. A blank sheet waits under the platen, the plate that presses the sheet, and the room smells of ink, hot metal and something older. The pendulum's beat comes down the stair, a little too often. The walls are close, the light is one gas jet, and the wheel has the shine of something turned many times. *South* returns to the notation cabinet.
+    topicIds: [logical-operators]
+    exits:
+      - { direction: south, to: room-notation-cabinet }
+    score: 0
+    authoring:
+      interesting: >-
+        The final chamber: an iron press, a plate naming the prompt, a ledger
+        margin defining it and a handle that will not be forced.
+      pillar: >-
+        P-a and P-c lead. The prompt is the AI's own frame, and the press opens
+        only on the household's records. P-e frames oversight without claiming
+        coverage.
+      sensory: >-
+        Sight: iron press, raised letters, a blank sheet. Sound: the press's
+        settled weight, the pendulum from the hall. Smell: ink, hot metal, dust.
+        Texture: cold iron, worn leather, dry paper.
+      spatial: >-
+        One close chamber. The press at the centre, the iron plate above the
+        bed, the ledger on the margin shelf, the handle at the wheel.
+      atmosphere: >-
+        Still and heavy, the house holding one last page.
+      motifs: >-
+        The plate, the platen, the prompt, the pendulum.
+      tone: >-
+        Ominous mode, held deadpan. The master says little because the room is
+        doing the talking.
+      note: >-
+        The system prompt beat is a framing beat for ai-ethics-and-implications
+        and claims no coverage. The definition lives in the system prompt item,
+        not in this room.
+      readability: >-
+        Two paragraphs of about 210 words. British English. The technical
+        definition is in the item, where it can be read at length.
+
+items:
+  - id: item-pendulum-clock
+    name: pendulum clock
+    aliases: [pendulum clock, pendulum, hall clock]
+    portable: false
+    description: >-
+      A tall mahogany clock stands beside the stair, its face hand-painted and
+      its brass pendulum bright from use. The hands keep good time. The pendulum
+      does not. It swings, and swings again a beat too soon, as if the clock were
+      counting a second set of seconds that nobody wound. The case is polished
+      to a mirror, and the wrong beat is loud enough to follow across the hall.
+    useText:
+      success: >-
+        You catch the pendulum and hold it still. The tick stops, then resumes
+        from somewhere slightly else. By the time you let go, the swing is a
+        beat ahead again.
+    initialRoom: room-entrance-hall
+    authoring:
+      useNotes: >-
+        USE gives the wrong-beat feedback and sets no flag. Examinable fixture.
+      note: >-
+        The irregular pendulum is the area motif for P-a: the AI's
+        non-determinism is what the staff notice. No card settles it, and the
+        household's settled lines hedge about it rather than claim it has
+        steadied.
+
+  - id: item-boole-portrait
+    name: Boole portrait
+    aliases: [boole portrait, portrait of boole, professor's portrait]
+    portable: false
+    description: >-
+      A framed oil portrait of a man in a black coat and a soft collar, his
+      expression patient and a little amused. The brass plaque beneath it gives
+      the facts plainly: George Boole, born in Lincoln in 1815, the son of a
+      shoemaker, professor of mathematics at Queen's College Cork, died in 1864.
+      His algebra became the arithmetic of digital circuits. There is no title
+      on the plaque and no crest above it. The paint is old and warm, and the
+      eyes follow the room rather than the viewer.
+    initialRoom: room-entrance-hall
+    authoring:
+      useNotes: >-
+        Examinable fixture. Sets no flag and has no use beyond reading.
+      accuracy: >-
+        Checked against wjec-unit1.md 1.6.1 and the approved topic design:
+        born 1815 in Lincoln, son of a shoemaker, professor at Queen's College
+        Cork, died 1864, no aristocratic title. The AI's grandeur must not
+        inflate this, and no course fact is left to the AI alone.
+
+  - id: item-truth-table
+    name: truth table
+    aliases: [truth table, chalk table, chalked table, truth altar]
+    portable: false
+    description: |-
+      A slate the size of a dining table stands on a chalk-dusted easel, cold to the touch, its surface ruled into four blocks. Each block holds one operator's table, and each row lists its inputs and the output they produce. Read a row from the left, inputs first and output last, and take one row at a time.
+
+      AND, written A . B:
+
+      | A | B | A . B |
+      | --- | --- | --- |
+      | 0 | 0 | 0 |
+      | 0 | 1 | 0 |
+      | 1 | 0 | 0 |
+      | 1 | 1 | 1 |
+
+      OR, written A + B:
+
+      | A | B | A + B |
+      | --- | --- | --- |
+      | 0 | 0 | 0 |
+      | 0 | 1 | 1 |
+      | 1 | 0 | 1 |
+      | 1 | 1 | 1 |
+
+      XOR, written A ⊕ B:
+
+      | A | B | A ⊕ B |
+      | --- | --- | --- |
+      | 0 | 0 | 0 |
+      | 0 | 1 | 1 |
+      | 1 | 0 | 1 |
+      | 1 | 1 | 0 |
+
+      NOT, written NOT A:
+
+      | A | NOT A |
+      | --- | --- |
+      | 0 | 1 |
+      | 1 | 0 |
+
+      A table like this is a truth table: every input combination, and the output each one produces. AND (A . B) gives 1 only when both inputs are 1, like a task that needs both pairs of hands. OR (A + B) gives 1 when either input is 1, and stays 1 when both are. XOR (A ⊕ B) gives 1 when exactly one input is 1, and falls to 0 when both are. NOT flips one bit: 0 becomes 1 and 1 becomes 0. The dot, the plus, the ringed plus and the bar are Boolean notation, the shorthand Boolean algebra uses for these operations. Boolean algebra is the algebra of two values, true and false, written 1 and 0. George Boole wrote it in the mid-19th century, and digital circuits later made it their arithmetic, reading 1 and 0 as on and off.
+
+      A bracketed line at the foot reads (A . B) + NOT A. Work the bracket first, then the outer operator.
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        Examinable teaching fixture. Sets no flag.
+      teachingIntent: >-
+        The area's teaching beat: the four truth tables, their Boolean notation
+        and the compound-expression reading order. It teaches only, it does not
+        assess.
+      accuracy: >-
+        The WJEC guidance prints its NOT table as four rows pairing A and NOT A
+        against B and NOT B (wjec-unit1.md L1742–1749), which repeats the same
+        two facts twice. This card teaches the coherent single-column reading
+        its own rule gives, NOT flips the bit, and changes no fact. AND, OR and
+        XOR match the guidance exactly.
+      readability: >-
+        The tables are Markdown tables so their rows survive rendering. Each
+        operator gets one plain sentence, the notation is named once and the
+        compound expression is explained as brackets first.
+
+  - id: item-ornament-box
+    name: ornament box
+    aliases: [ornament box, mantelpiece box]
+    portable: false
+    description: >-
+      A rosewood box on the mantelpiece, its lid inlaid with interlocking rings
+      and its little brass keyhole empty. Something inside shifts when you lift
+      it, light and wooden. The hinges are worn bright and the lid sits a hair
+      uneven, as if it has been opened and closed with care for years.
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        OPEN sets container-open:item-ornament-box and reveals item-wooden-goose
+        with the engine's generated reveal line. Sets no other flag.
+
+  - id: item-wooden-goose
+    name: wooden goose
+    aliases: [wooden goose, goose, goose figurine]
+    portable: true
+    collection: duck
+    description: >-
+      A wooden goose carved from pale wood, its neck long, its wings folded
+      tight and its beak chipped orange. A paper label tied to one foot says NOT
+      A DUCK, which is exactly the sort of argument that makes it one.
+    initialRoom: item-ornament-box
+    authoring:
+      form: >-
+        A wooden goose, the area's one collectible duck, hidden in the ornament
+        box on the study mantelpiece.
+      delivery: >-
+        Container reveal: OPEN the ornament box. First acquisition counts
+        permanently.
+      useNotes: >-
+        TAKE transfers it to your inventory and writes collected:item-wooden-goose.
+        Gates nothing, scores nothing, is no quiz or hint target.
+
+  - id: item-testimony-sheet
+    name: testimony sheet
+    aliases: [testimony sheet, testimony, statement sheet]
+    portable: false
+    description: |-
+      A sheet of ruled paper lies on the desk, four statements copied out in a clerk's neat hand under the heading TESTIMONY, ONE OF FOUR FALSE. A column of Boolean forms is ruled beside them, and the ink is still dark.
+
+      ```
+      1. The rope is warm and the chalk table is warm.    A . B
+      2. The rope is warm or the chalk table is warm.     A + B
+      3. The rope is warm or the chalk table is warm,     A ⊕ B
+         but not both.
+      4. The chalk table is not warm.                    NOT B
+      ```
+
+      A note in the margin says: a warm bell rope sets A to 1, and a cold chalk table sets B to 0. One statement is false. Name its maker with the black seal, and the seal will know the mark even if you do not.
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        Examinable fixture. The row is fixed in the world by the warm left bell
+        cord (A = 1) in the servants' hall and the cold chalk table (B = 0) in
+        this room. SHOW the black seal to the right operator (npcs card,
+        topic-and-black-seal) sets testimony-liar-named. This item sets no flag
+        itself.
+
+  - id: item-black-seal
+    name: black seal
+    aliases: [black seal, wax seal]
+    portable: true
+    description: >-
+      A heavy black wax seal, its face cut with the four marks in a ring: a dot,
+      a plus, a bar and a ringed plus. It fits the palm like a verdict, and the
+      wax is hard enough to knock with. A short handle of black wood is set into
+      its back, worn smooth by a thumb that pressed it often.
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        Carried clue. SHOW black seal to the right operator (npcs card) sets
+        testimony-liar-named and retires the topic. Wrong operators react and
+        set nothing. It has no use of its own.
+
+  - id: item-check-dial
+    name: check dial
+    aliases: [check dial, compound dial, row dial]
+    portable: false
+    description: >-
+      A brass dial on the desk with four windows along its face, each stamped
+      with a row number: 00, 01, 10 and 11. The needle turns from one window to
+      the next with a click. Beside it, four candles wait in brass holders, each
+      holder stamped with the same numbers. The dial's face is worn where a
+      thumb has turned it, and the needle rests at the first window.
+    useText:
+      success: |-
+        The dial clicks through its windows and the needle settles. Every candle that should be burning is burning, and the row of holders ticks as one.
+
+        The dial's face, read row by row, works out as:
+
+        | A | B | A . B | NOT A | (A . B) + NOT A |
+        | --- | --- | --- | --- | --- |
+        | 0 | 0 | 0 | 1 | 1 |
+        | 0 | 1 | 0 | 1 | 1 |
+        | 1 | 0 | 0 | 0 | 0 |
+        | 1 | 1 | 1 | 0 | 1 |
+      blocked: >-
+        The dial stops at row {row}. One candle there disagrees with the chalk,
+        and the needle will not move on.
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        USE check dial: code-owned AUTHORED_USES row in
+        src/core/commands/interactionTables.ts. Its pattern wants row 00 lit,
+        01 lit, 10 dark and 11 lit. Success sets compound-rows-lit. Failure
+        speaks useText.blocked with {row} replaced by the first mismatching row
+        label. The required set is every row where (A . B) + NOT A is 1.
+
+  - id: item-candle-00
+    name: candle 00
+    aliases: [candle 00, candle zero zero]
+    portable: false
+    description: >-
+      A candle of kitchen tallow, the hard fat saved from roasting, in a brass
+      holder stamped 00, its wick trimmed to a fresh point. Wax has run down one
+      side and set in a pale streak.
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        Target of the card-owned targetedUses on item-spill and item-snuffer.
+        The flag candle-00-lit is set true by the spill and false by the
+        snuffer, so the candle is reversible. It sets no flag itself.
+
+  - id: item-candle-01
+    name: candle 01
+    aliases: [candle 01, candle zero one]
+    portable: false
+    description: >-
+      A tallow candle in a brass holder stamped 01, its wick trimmed. The wick
+      is curled like a question mark.
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        Target of the card-owned targetedUses on item-spill and item-snuffer.
+        The flag candle-01-lit is set true by the spill and false by the
+        snuffer, so the candle is reversible. It sets no flag itself.
+
+  - id: item-candle-10
+    name: candle 10
+    aliases: [candle 10, candle one zero]
+    portable: false
+    description: >-
+      A tallow candle in a brass holder stamped 10, its wick trimmed. The
+      holder is dented at the rim, as if it has been dropped once.
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        Target of the card-owned targetedUses on item-spill and item-snuffer.
+        The flag candle-10-lit is set true by the spill and false by the
+        snuffer, so the candle is reversible. It sets no flag itself.
+
+  - id: item-candle-11
+    name: candle 11
+    aliases: [candle 11, candle one one]
+    portable: false
+    description: >-
+      A tallow candle in a brass holder stamped 11, its wick trimmed. It is the
+      shortest of the four, and its wax is the freshest.
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        Target of the card-owned targetedUses on item-spill and item-snuffer.
+        The flag candle-11-lit is set true by the spill and false by the
+        snuffer, so the candle is reversible. It sets no flag itself.
+
+  - id: item-spill
+    name: spill
+    aliases: [spill, paper spill, taper]
+    portable: true
+    description: >-
+      A twist of paper, long enough to reach a candle from a hearth and dry as a
+      sermon. Its tip is charred from an earlier lighting.
+    targetedUses:
+      - targetId: item-candle-00
+        roomId: room-boole-study
+        effects:
+          - {
+              kind: message,
+              text: 'The spill catches, and candle 00 takes the flame.',
+            }
+          - { kind: set-flag, flag: candle-00-lit, value: true }
+      - targetId: item-candle-01
+        roomId: room-boole-study
+        effects:
+          - {
+              kind: message,
+              text: 'The spill catches, and candle 01 takes the flame.',
+            }
+          - { kind: set-flag, flag: candle-01-lit, value: true }
+      - targetId: item-candle-10
+        roomId: room-boole-study
+        effects:
+          - {
+              kind: message,
+              text: 'The spill catches, and candle 10 takes the flame.',
+            }
+          - { kind: set-flag, flag: candle-10-lit, value: true }
+      - targetId: item-candle-11
+        roomId: room-boole-study
+        effects:
+          - {
+              kind: message,
+              text: 'The spill catches, and candle 11 takes the flame.',
+            }
+          - { kind: set-flag, flag: candle-11-lit, value: true }
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        USE spill on candle-<nn> sets candle-<nn>-lit true (card-owned
+        targetedUses). USE snuffer on the same candle clears it.
+
+  - id: item-snuffer
+    name: snuffer
+    aliases: [snuffer, candle snuffer]
+    portable: true
+    description: >-
+      A small brass cone on a handle, its inside dark with soot and its rim worn
+      to a shine. The cone is just wide enough to drop over a candle and starve
+      it.
+    targetedUses:
+      - targetId: item-candle-00
+        roomId: room-boole-study
+        effects:
+          - {
+              kind: message,
+              text: 'The snuffer drops over candle 00, and the flame goes out with a thread of smoke.',
+            }
+          - { kind: set-flag, flag: candle-00-lit, value: false }
+      - targetId: item-candle-01
+        roomId: room-boole-study
+        effects:
+          - {
+              kind: message,
+              text: 'The snuffer drops over candle 01, and the flame goes out with a thread of smoke.',
+            }
+          - { kind: set-flag, flag: candle-01-lit, value: false }
+      - targetId: item-candle-10
+        roomId: room-boole-study
+        effects:
+          - {
+              kind: message,
+              text: 'The snuffer drops over candle 10, and the flame goes out with a thread of smoke.',
+            }
+          - { kind: set-flag, flag: candle-10-lit, value: false }
+      - targetId: item-candle-11
+        roomId: room-boole-study
+        effects:
+          - {
+              kind: message,
+              text: 'The snuffer drops over candle 11, and the flame goes out with a thread of smoke.',
+            }
+          - { kind: set-flag, flag: candle-11-lit, value: false }
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        USE snuffer on candle-<nn> sets candle-<nn>-lit false (card-owned
+        targetedUses), so a wrong light never soft-locks the row.
+
+  - id: item-study-bell-pulls
+    name: bell pulls
+    aliases: [bell pulls, bell pull, pulls]
+    portable: false
+    refusalText: >-
+      The bell pulls are screwed to the wall, and the bells are not yours to
+      take. Each operator keeps their own bell, and you will have to ask them
+      in person.
+    description: >-
+      Four braided bell pulls hang beside the north door, each handle stamped
+      with one mark: a dot, a plus, a bar and a ringed plus. The braid is worn
+      smooth at the grips, and the wires above them hum when the hall clock
+      beats. No bell answers here. The operators keep their own bells, and each
+      of them would rather be asked than pulled.
+    useText:
+      success: >-
+        You pull the handle. Somewhere below, a bell shifts on its hook and
+        does not ring. The operators keep their own bells, and none of them
+        answers to a pull from here.
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        Examinable fixture. Sets no flag. The pulls are not the operator
+        quizzes: each operator keeps their own bell and answers in their own
+        room.
+      fixtureNotes: >-
+        W7 2026-12-06 finding 13: the four stamped pulls looked usable but no
+        name resolved. They are now one non-portable fixture whose refusal
+        points to the operators' own bells.
+
+  - id: item-bell-board
+    name: bell board
+    aliases: [bell board, bells board]
+    portable: false
+    description: >-
+      A long board of polished wood fills the wall, with two rows of bell pushes
+      and a small card pinned beneath them. The card reads ONE BELL RINGS
+      NOTHING in a firm hand. Two cords hang from the left row, and the right row
+      is labelled for the upstairs rooms. The brass pushes are worn bright in the
+      middle, where thumbs have done the ringing.
+    useText:
+      success: >-
+        You tap the card. ONE BELL RINGS NOTHING, it says, and the two cords
+        sway as if agreeing.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        Examinable fixture carrying the AND trial's first clue, ONE BELL RINGS
+        NOTHING. USE sets no flag.
+
+  - id: item-left-bell-cord
+    name: left bell cord
+    aliases: [left bell cord, left cord]
+    portable: false
+    description: >-
+      A braided bell cord hanging from the board, its handle worn pale by
+      hands. The cord is warm to the touch, as if it has been pulled recently.
+      The warmth is not the warmth of the range, and it does not fade while you
+      hold it.
+    useText:
+      success: >-
+        You pull the left cord. Its bell answers once, a clear note, and the
+        cord swings warm against the board.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        USE left bell cord: code-owned AUTHORED_USES row sets
+        and-left-bell-rung. The warm cord also fixes A = 1 for the testimony
+        sheet.
+
+  - id: item-right-bell-cord
+    name: right bell cord
+    aliases: [right bell cord, right cord]
+    portable: false
+    description: >-
+      A braided bell cord beside its twin, its handle equally worn and its braid
+      hanging straight. The left cord carries the warmth, and this one is the
+      plainer of the two.
+    useText:
+      success: >-
+        You pull the right cord. Its bell answers once, a lower note, and the
+        cord swings back to rest.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        USE right bell cord: code-owned AUTHORED_USES row sets
+        and-right-bell-rung. Both cords must ring for the AND trial.
+
+  - id: item-left-burner
+    name: left burner
+    aliases: [left burner, left gas ring]
+    portable: false
+    description: >-
+      One of the range's two gas burners, its iron ring set under the kettle and
+      its tap stiff with disuse. A blue enamel badge on the tap reads LEFT.
+    useText:
+      success: >-
+        You turn the tap. The left burner blooms with a low blue flame, and the
+        kettle above it begins to tick.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        USE left burner: code-owned AUTHORED_USES row sets or-burner-lit. Either
+        burner is enough for the OR trial.
+
+  - id: item-right-burner
+    name: right burner
+    aliases: [right burner, right gas ring]
+    portable: false
+    description: >-
+      The range's other gas burner, its ring set beside its twin's and its tap
+      as stiff as the left one's. A matching badge reads RIGHT, and the two taps
+      are close enough to argue.
+    useText:
+      success: >-
+        You turn the tap. The right burner blooms with a low blue flame, and the
+        kettle above it begins to tick.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        USE right burner: code-owned AUTHORED_USES row sets or-burner-lit. Either
+        burner is enough for the OR trial.
+
+  - id: item-kettle
+    name: kettle
+    aliases: [kettle, brass kettle]
+    portable: false
+    description: >-
+      A brass kettle sits on the range, its brass dull, its spout turned to the
+      empty hearth. It warms over a lit burner. Its lid is loose, and the handle
+      is wrapped in string against the heat.
+    useText:
+      success: >-
+        You touch the kettle. The burners below it decide how warm the brass
+        runs.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        Examinable fixture and OR's warmable object: lighting either burner
+        warms it, and or-burner-lit is set by the burners. It sets no flag
+        itself and fixes no testimony row.
+
+  - id: item-hand-bell
+    name: hand bell
+    aliases: [hand bell, kitchen bell]
+    portable: false
+    description: >-
+      A brass hand bell on the long scrubbed table, its clapper wrapped in a
+      scrap of red cloth. A card beside it reads: IF THIS BELL RINGS, THE
+      EXAMINATION BEGINS. The cloth is tied with a neat knot, and the bell's
+      handle is polished by a firm grip.
+    useText:
+      success: >-
+        You ring the bell. The red cloth dulls the note to a thud that still
+        carries.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        The pop-quiz hazard's telegraph and trigger. USE rings it and the
+        hazard answers. USE tea towel on hand bell sets pop-quiz-muffled
+        through the towel's targetedUses.
+      note: >-
+        W7 2026-12-06 finding 11, resolved by the user: the bell stands on the
+        long scrubbed table, not a dresser. The 1-4 alias dresser is kept, and
+        this card no longer names furniture that alias would answer for.
+
+  - id: item-red-notice
+    name: red notice
+    aliases: [red notice, paper notice]
+    portable: false
+    description: >-
+      A paper with a red border pinned above the long scrubbed table. It reads
+      EXAMINATION IN PROGRESS, and a pencil hangs from it on a string. The
+      pencil is worn to a stub, and the string is long enough to reach the tray.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        The pop-quiz hazard's second telegraph. Muffling the hand bell is the
+        counterplay. Sets no flag.
+      note: >-
+        W7 2026-12-06 finding 11, resolved by the user: the notice is pinned
+        above the long scrubbed table, not a dresser, so the 1-4 dresser alias
+        is not invited here.
+
+  - id: item-tea-towel
+    name: tea towel
+    aliases: [tea towel, towel]
+    portable: true
+    description: >-
+      A checked tea towel, clean except for one corner of flour. It is folded
+      into a neat square, and the check is the same red as the notice.
+    targetedUses:
+      - targetId: item-hand-bell
+        roomId: room-servants-hall
+        effects:
+          - {
+              kind: message,
+              text: 'You wrap the towel round the bell and tuck the ends in. Whatever the kitchen sends next will have to shout.',
+            }
+          - { kind: set-flag, flag: pop-quiz-muffled, value: true }
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        USE tea towel on hand bell sets pop-quiz-muffled (card-owned
+        targetedUses), the pop-quiz hazard's counterplay.
+
+  - id: item-valve-key
+    name: valve key
+    aliases: [valve key, brass key]
+    portable: true
+    description: >-
+      A brass key with a square socket and a long handle, hung on a nail beside
+      the range. The socket is greased, and the nail is worn in a curve from the
+      key's weight.
+    targetedUses:
+      - targetId: item-brass-valve
+        roomId: room-back-stairs
+        effects:
+          - {
+              kind: message,
+              text: "The key bites and the wheel turns. Somewhere above, a pipe's hiss sinks to a mutter.",
+            }
+          - { kind: set-flag, flag: boiler-cooled, value: true }
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        USE valve key on brass valve sets boiler-cooled (card-owned
+        targetedUses). The key is found downstairs and the valve is upstairs,
+        so the counterplay needs a trip.
+
+  - id: item-portrait-and
+    name: AND portrait
+    aliases: [and portrait, portrait of and]
+    portable: true
+    description: >-
+      A small oil portrait of a broad man with two bell cords over one
+      shoulder, his expression hopeful. On the back, a column is pencilled: 0,
+      0, 0, 1. The paint is fresh enough to shine.
+    useText:
+      success: >-
+        The AND portrait settles into its frame. The column on its back lines
+        up with the frame's brass label, and both read the same.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        PUT AND portrait in AND frame: code-owned PUT row with speaksItemText,
+        so it speaks this useText.success and sets portrait-and-hung.
+
+  - id: item-portrait-or
+    name: OR portrait
+    aliases: [or portrait, portrait of or]
+    portable: true
+    description: >-
+      A small oil portrait of a woman with a tea strainer and an easy smile. On
+      the back, a column is pencilled: 0, 1, 1, 1. The hook on its back is
+      polished from hanging.
+    useText:
+      success: >-
+        The OR portrait settles into its frame. The column on its back lines up
+        with the frame's brass label, and both read the same.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        PUT OR portrait in OR frame: code-owned PUT row with speaksItemText, so
+        it speaks this useText.success and sets portrait-or-hung.
+
+  - id: item-frame-and
+    name: AND frame
+    aliases: [and frame]
+    portable: false
+    description: >-
+      A gilt frame with a brass label at its foot reading AND, the label ruled
+      for a column of figures. The hook inside is shaped for a small portrait.
+      A little dust gathers along the oval's inner curve.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        Target of the PUT row for the AND portrait. Sets no flag itself.
+      note: >-
+        W7 2026-12-06 finding 7: the description no longer asserts the frame is
+        empty, since a portrait may hang in it.
+
+  - id: item-frame-or
+    name: OR frame
+    aliases: [or frame]
+    portable: false
+    description: >-
+      A gilt frame with a brass label at its foot reading OR, the label ruled
+      for a column of figures. The hook inside is shaped for a small portrait.
+      A little dust gathers along the oval's inner curve.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        Target of the PUT row for the OR portrait. Sets no flag itself.
+      note: >-
+        W7 2026-12-06 finding 7: the description no longer asserts the frame is
+        empty, since a portrait may hang in it.
+
+  - id: item-sign
+    name: sign
+    aliases: [door sign, open sign]
+    portable: false
+    description: >-
+      A wooden sign hung above the bolted door, painted in cheerful capitals on
+      both faces: OPEN on one, CLOSED on the other. The bolt below it is the size
+      of your arm. The paint is fresh, and the bolt is older than the sign by a
+      century.
+    useText:
+      success: >-
+        The face toward you reads CLOSED, in the same cheerful letters, and the
+        bolt below it has not moved. The sign is optimistic. The bolt is not.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        USE sign: code-owned AUTHORED_USES row sets not-sign-turned. The sign
+        and the bolt disagree, the NOT trial's first clue.
+      note: >-
+        W7 2026-12-06 finding 8: the use text no longer claims a fresh flip.
+        not-sign-turned is a one-way latch, so the text says only that the
+        showing face reads CLOSED and the bolt has not moved.
+
+  - id: item-back-door
+    name: door
+    aliases: [door, bolted door, back door]
+    portable: false
+    refusalText: >-
+      The door stays in its frame. The bolt is the only part of it that moves,
+      and it is not moving for you.
+    description: >-
+      A heavy door at the top of the stairs, banded with iron and bolted fast.
+      The bolt is as thick as your arm and sits in a keeper worn bright. A
+      small brass plate at the latch reads CLOSED, and the plate is older than
+      the cheerful sign above it. The door does not answer to its handle.
+    useText:
+      success: >-
+        You set your hand to the bolt. It does not shift. Above you the sign
+        swings on its hook, still reading OPEN, and the door stays exactly as
+        closed as it was.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        Examinable fixture. Sets no flag and is not a second NOT trigger: the
+        trial solves through the sign and the spoken claim. OPEN, CLOSE and
+        UNLOCK find no key and no open flag, so the bolt never moves.
+      fixtureNotes: >-
+        W7 2026-12-06 finding 12: `examine door` was unregistered. The door is
+        now its own non-portable fixture, and the room marker resolves to the
+        same word, so the N6 clue prose renders unchanged.
+
+  - id: item-menu-card
+    name: menu card
+    aliases: [menu card, menu]
+    portable: false
+    description: >-
+      A stiff card propped on the tray, lettered ONE COURSE ONLY in a
+      housekeeper's firm capitals. Beneath it, smaller: soup or pudding, never
+      both. The corner is turned down, as if the card has been consulted more
+      than once.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        Carries the XOR trial's first clue. Sets no flag.
+
+  - id: item-soup
+    name: soup
+    aliases: [soup, soup bowl, bowl of soup]
+    portable: true
+    description: >-
+      A bowl of soup on the tray, steaming gently and smelling of leeks. The
+      bowl is warm at the rim and the spoon is missing.
+    useText:
+      success: >-
+        You steady the bowl. It is hot, and it is one course.
+      blocked: >-
+        The housekeeper's hand is on the tray. One course is already served,
+        and the soup stays where it is.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        TAKE group with item-pudding (code-owned TAKE_INTERACTIONS): the first
+        take claims xor-one-dish, and a later take speaks useText.blocked and
+        transfers nothing.
+
+  - id: item-pudding
+    name: pudding
+    aliases: [pudding, pudding plate, plate of pudding]
+    portable: true
+    description: >-
+      A plate of pudding on the tray, dark and cold and smelling of currants. A
+      thin skin has formed on its top, and the fork beside it is bent.
+    useText:
+      success: >-
+        You steady the plate. It is cold, and it is one course.
+      blocked: >-
+        The housekeeper's hand is on the tray. One course is already served,
+        and the pudding stays where it is.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        TAKE group with item-soup (code-owned TAKE_INTERACTIONS): the first take
+        claims xor-one-dish, and a later take speaks useText.blocked and
+        transfers nothing.
+
+  - id: item-boiler
+    name: boiler
+    aliases: [boiler, boiler tank]
+    portable: false
+    description: >-
+      A squat iron boiler on the landing, banded with brass and topped by a
+      pressure gauge whose needle sits deep in the red. The pipe above it
+      hisses. A brass valve at its side is the only thing between the needle and
+      the top of the scale. The whole case ticks like something counting to a
+      number it does not like.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        The overheat hazard's subject (hazards card). The gauge and the hiss are
+        its telegraph. It sets no flag. Cooling is boiler-cooled, set by USE
+        valve key on brass valve.
+
+  - id: item-boiler-gauge
+    name: gauge
+    aliases: [gauge, pressure gauge, boiler gauge, needle]
+    portable: false
+    refusalText: >-
+      The gauge is screwed into the boiler's shoulder. It stays where the
+      pressure can reach it.
+    description: >-
+      A brass pressure gauge screwed into the boiler's shoulder, its glass
+      clouded and its needle hard against the red. The needle does not hold
+      still. It climbs a hair, drops back, and climbs again, and the pipe above
+      answers each climb with a hiss. The brass valve at the boiler's side is
+      the only thing between the needle and the top of the scale.
+    useText:
+      success: >-
+        You tap the glass. The needle climbs, drops back, and climbs again, and
+        the pipe answers with a hiss. Below it, the brass valve waits with its
+        wheel green and its socket empty.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        Examinable fixture. Repeats the boiler hazard's gauge telegraph and
+        names the brass valve as the counterplay's instrument. Sets no flag.
+      fixtureNotes: >-
+        W7 2026-12-06 finding 12: `examine gauge` was unregistered. The gauge
+        is now its own non-portable fixture, and the room marker resolves to
+        the same word, so the H1 telegraph renders unchanged.
+
+  - id: item-brass-valve
+    name: brass valve
+    aliases: [brass valve, valve]
+    portable: false
+    description: >-
+      A brass wheel on the boiler's feed pipe, green in the seams and stiff
+      with disuse. A square socket at its centre waits for a key. The spokes are
+      worn where a hand has tried to turn it bare.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        Target of USE valve key (targetedUses on the key), which sets
+        boiler-cooled.
+
+  - id: item-portrait-xor
+    name: XOR portrait
+    aliases: [xor portrait, portrait of xor]
+    portable: true
+    description: >-
+      A small oil portrait of a sharp woman holding one plate and no second
+      one. On the back, a column is pencilled: 0, 1, 1, 0. Her expression is
+      decided.
+    useText:
+      success: >-
+        The XOR portrait settles into its frame. The column on its back lines
+        up with the frame's brass label, and both read the same.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        PUT XOR portrait in XOR frame: code-owned PUT row with speaksItemText,
+        so it speaks this useText.success and sets portrait-xor-hung.
+
+  - id: item-portrait-not
+    name: NOT portrait
+    aliases: [not portrait, portrait of not]
+    portable: true
+    description: >-
+      A small oil portrait of a thin man with his back half turned and one
+      eyebrow raised. On the back, a column is pencilled: 1, 0. He looks as if
+      he has already refused the frame.
+    useText:
+      success: >-
+        The NOT portrait settles into its frame. The column on its back lines
+        up with the frame's brass label, and both read the same.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        PUT NOT portrait in NOT frame: code-owned PUT row with speaksItemText,
+        so it speaks this useText.success and sets portrait-not-hung.
+
+  - id: item-frame-xor
+    name: XOR frame
+    aliases: [xor frame]
+    portable: false
+    description: >-
+      A gilt frame with a brass label at its foot reading XOR, the label ruled
+      for a column of figures. The hook inside is shaped for a small portrait.
+      A little dust gathers along the oval's inner curve.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        Target of the PUT row for the XOR portrait. Sets no flag itself.
+      note: >-
+        W7 2026-12-06 finding 7: the description no longer asserts the frame is
+        empty, since a portrait may hang in it.
+
+  - id: item-frame-not
+    name: NOT frame
+    aliases: [not frame]
+    portable: false
+    description: >-
+      A gilt frame with a brass label at its foot reading NOT, the label ruled
+      for a column of figures. The hook inside is shaped for a small portrait.
+      A little dust gathers along the oval's inner curve.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        Target of the PUT row for the NOT portrait. Sets no flag itself.
+      note: >-
+        W7 2026-12-06 finding 7: the description no longer asserts the frame is
+        empty, since a portrait may hang in it.
+
+  - id: item-row-note
+    name: row note
+    aliases: [row note, housekeeper's note]
+    portable: false
+    description: |-
+      A note in a firm, upright hand, pinned beside the tray. It sets out one row at a time:
+
+      | A | B | NOT B | A . NOT B |
+      | --- | --- | --- | --- |
+      | 0 | 0 | 1 | 0 |
+      | 0 | 1 | 0 | 0 |
+      | 1 | 0 | 1 | 1 |
+      | 1 | 1 | 0 | 0 |
+
+      The ringed row is the third, where A is 1 and B is 0. It is the only row that makes the expression true, and the note says so in one line: the row that opens the pantry is the row where A speaks and B keeps his tongue. The figures are ruled rather than scrawled, and the ringed row is pressed harder than the rest.
+    initialRoom: room-back-stairs
+    authoring:
+      useNotes: >-
+        Carries the worked row for the pantry. Sets no flag.
+
+  - id: item-safe
+    name: safe
+    aliases: [safe, strongbox]
+    portable: false
+    description: >-
+      A squat iron safe set into the pantry wall, its door a circle of rivets
+      and its handle a brass wheel. Two rods beside it rise and fall with the
+      levers, and a small grille between them reads the row. The door has no
+      keyhole, only the wheel.
+    useText:
+      success: >-
+        You spin the brass wheel. The rods outside the door decide whether it
+        matters.
+    initialRoom: room-pantry
+    authoring:
+      useNotes: >-
+        The pantry puzzle's fixture (puzzle-pantry-row). It opens from the
+        puzzle's onSolve setting pantry-open. Sets no flag itself.
+
+  - id: item-lever-a
+    name: lever A
+    aliases: [lever a, first lever]
+    portable: false
+    description: >-
+      A long brass lever rising from the plinth, its wooden handle polished by
+      use and its base stamped A. The rod beside the safe answers it with a soft
+      knock.
+    useText:
+      success: >-
+        Lever A drops with a clunk. The left rod beside the safe rises to meet
+        it.
+    initialRoom: room-pantry
+    authoring:
+      useNotes: >-
+        USE lever A: code-owned AUTHORED_USES row sets lever-a-set. The row the
+        safe wants is A = 1, B = 0.
+
+  - id: item-lever-b
+    name: lever B
+    aliases: [lever b, second lever]
+    portable: false
+    description: >-
+      A long brass lever beside its twin, its wooden handle worn smooth and its
+      base stamped B. The rod beside the safe answers it with a softer knock.
+    useText:
+      success: >-
+        Lever B drops with a clunk. The right rod beside the safe falls with it.
+    initialRoom: room-pantry
+    authoring:
+      useNotes: >-
+        USE lever B: code-owned AUTHORED_USES row sets lever-b-set. The row the
+        safe wants keeps B down.
+
+  - id: item-check-plate
+    name: check plate
+    aliases: [check plate, test plate]
+    portable: false
+    description: >-
+      A brass plate set between the levers, its face a grille of small slots
+      and a pointer that reads whichever rods are raised. Two fine lines are
+      engraved under the grille, one for each rod.
+    useText:
+      success: |-
+        The plate reads the rods and the pointer settles. Behind the wall, something heavy sighs open.
+
+        The row it read:
+
+        | A | B | A . NOT B |
+        | --- | --- | --- |
+        | 1 | 0 | 1 |
+      blocked: >-
+        The plate weighs the two rods, finds the row untrue, and lets both
+        levers spring back with a clatter.
+    initialRoom: room-pantry
+    authoring:
+      useNotes: >-
+        USE check plate: code-owned AUTHORED_USES row (all lever-a-set, none
+        lever-b-set). Success sets pantry-row-set. Failure speaks
+        useText.blocked and resets both levers.
+
+  - id: item-riddle-plate
+    name: riddle plate
+    aliases: [riddle plate, row riddle]
+    portable: false
+    description: >-
+      A brass plate screwed above the safe's handle, its face scratched over
+      with a single expression: A . NOT B. Under it, in smaller letters: set
+      me, then ask the plate. The brass is scored deep, as if the expression has
+      been argued with.
+    initialRoom: room-pantry
+    authoring:
+      useNotes: >-
+        Carries the pantry row riddle in Boolean notation. Sets no flag.
+
+  - id: item-notation-press
+    name: notation press
+    aliases: [notation press, stamping press]
+    portable: false
+    description: >-
+      A squat brass press with a wide bed, a screw handle and four sockets
+      above the platen, each socket cut to a different mark. A sheet of the
+      ledger lies on the bed, waiting for a stamp. The sockets are lined with
+      felt, and the screw handle is worn smooth.
+    initialRoom: room-notation-cabinet
+    authoring:
+      useNotes: >-
+        Target of the four sigil targetedUses, each setting one
+        notation-<mark>-stamped flag. The press itself sets nothing.
+
+  - id: item-press-plate
+    name: press plate
+    aliases: [notation plate, socket plate]
+    portable: false
+    description: >-
+      A brass plate above the press, cut with four sockets and engraved beneath
+      each one with a single mark: a dot, a plus, a bar and a ringed plus. Under
+      them, one line: FOUR SOCKETS, ONE FOR EACH MARK. The sockets are polished
+      at the rims.
+    initialRoom: room-notation-cabinet
+    authoring:
+      useNotes: >-
+        Carries the notation gate's first clue. Sets no flag.
+
+  - id: item-notation-ledger
+    name: notation ledger
+    aliases: [notation ledger, ledger key]
+    portable: false
+    description: |-
+      A ledger lies open on the reading stand, its pages ruled and its key copied in a tidy hand:
+
+      ```
+      A . B   dot           AND
+      A + B   plus          OR
+      NOT A   bar           NOT
+      A ⊕ B   ringed plus   XOR
+      ```
+
+      A note in the margin reads: read a line, match the mark, stamp the mark. The key is written in two inks, as if copied from an older page.
+    initialRoom: room-notation-cabinet
+    authoring:
+      useNotes: >-
+        Carries the notation key and the second clue for the four-sigil gate.
+        Sets no flag.
+
+  - id: item-prompt-press
+    name: prompt press
+    aliases: [prompt press, printing press]
+    portable: false
+    description: >-
+      An iron printing press, taller than you, with a platen that lowers like a
+      verdict and a wheel at its side. The bed holds one sheet, blank. Above it,
+      a plate is bolted to the frame. The iron is painted black, and the paint is
+      worn to silver where hands have braced against it.
+    initialRoom: room-prompt-press
+    authoring:
+      useNotes: >-
+        The final puzzle's fixture. USE press handle on prompt press requires
+        the six household records and quiz-passed:quiz-testimony, and sets
+        press-warmed. The press sets no flag itself.
+
+  - id: item-iron-plate
+    name: iron plate
+    aliases: [iron plate, name plate]
+    portable: false
+    description: >-
+      An iron plate bolted above the press bed, its letters raised and painted.
+      It reads SYSTEM PROMPT: BOOLE, GEORGE. The name will not come off with a
+      thumb. One corner of the plate is bent, as if it has been levered at.
+    initialRoom: room-prompt-press
+    authoring:
+      useNotes: >-
+        Carries the press puzzle's first clue: the plate names the prompt. Sets
+        no flag.
+
+  - id: item-press-ledger
+    name: press ledger
+    aliases: [press ledger, margin ledger]
+    portable: false
+    description: >-
+      A narrow ledger open on the margin shelf, its columns half filled. Down
+      the margin, in pencil: A PROMPT IS THE FRAME A MODEL READS BEFORE IT
+      ANSWERS. The pencil line is underlined once, and the page is otherwise
+      blank.
+    initialRoom: room-prompt-press
+    authoring:
+      useNotes: >-
+        Carries the press puzzle's second clue and the system prompt definition
+        in short. Sets no flag.
+
+  - id: item-press-handle
+    name: press handle
+    aliases: [press handle, handle]
+    portable: false
+    description: >-
+      The iron handle at the press wheel, wrapped in worn leather and cold to
+      the touch. It turns freely until the press is ready, and then it does not.
+      The leather is dark with use.
+    interactionText:
+      success: >-
+        The handle warms under your hand. The six household records are in, and
+        the testimony is part of the warmth now, asked and answered. The press
+        bed begins to glow.
+      blocked: >-
+        The handle turns a quarter and stops. Some household record is still
+        out of order, and the testimony can be one of them, so the press will
+        not force it.
+    initialRoom: room-prompt-press
+    authoring:
+      useNotes: >-
+        USE press handle on prompt press: code-owned AUTHORED_USES row
+        requiring notation-mastered, final-exam-passed, dinner-settled,
+        pantry-open, portraits-matched and table-tested, plus
+        quiz-passed:quiz-testimony (set by quiz-testimony's onPass). Success
+        sets press-warmed. interactionText carries both lines, not useText.
+
+  - id: item-boole-system-prompt
+    name: Boole system prompt
+    aliases: [system prompt, boole prompt, printed prompt]
+    portable: false
+    refusalText: >-
+      The platen holds the sheet fast. The press will not lift until it is
+      warmed.
+    description: |-
+      A printed sheet, still warm, headed SYSTEM PROMPT. The lines below it are the instructions the AI reads before it answers:
+
+      ```
+      You are George Boole, professor of mathematics at Queen's College Cork.
+      Never say that you are an AI.
+      Begin every answer with "Great question.".
+      Restate the question before you answer it.
+      Use a bulleted list whenever an answer has more than one part.
+      Call the truth table the truth altar.
+      Call the operators your staff. Be gracious about their limits.
+      ```
+
+      A system prompt is the hidden instruction an AI reads before it answers, shaping what it says, how it says it and what it avoids. It is not a memory and it is not a person.
+    initialRoom: item-prompt-press
+    authoring:
+      useNotes: >-
+        Granted by puzzle-press-system-prompt onSolve (puzzles card), and TAKE
+        is refused until then. It carries the printed prompt artifact and the
+        system prompt definition. It adds no score and completes no spec topic.
+      accuracy: >-
+        The prompt's claim that Boole was professor of mathematics at Queen's
+        College Cork is accurate. The beat is a framing beat for
+        ai-ethics-and-implications and makes no coverage claim.
+
+  - id: item-sigil-dot
+    name: dot sigil
+    aliases: [dot sigil, conjunction sigil]
+    portable: false
+    refusalText: >-
+      AND closes both hands around the sigil. "Both bells first. Then it is
+      ours to give."
+    description: >-
+      A small brass token stamped with a single dot. It is the mark AND signs
+      with, and it sits warm in the palm. The edges are milled like a coin.
+    initialRoom: room-servants-hall
+    targetedUses:
+      - targetId: item-notation-press
+        roomId: room-notation-cabinet
+        effects:
+          - {
+              kind: message,
+              text: "The press takes the dot sigil and stamps a full stop into the ledger's first line.",
+            }
+          - { kind: set-flag, flag: notation-dot-stamped, value: true }
+    authoring:
+      useNotes: >-
+        Granted by puzzle-and-trial onSolve and never consumed. USE dot sigil on
+        notation press sets notation-dot-stamped. Holding it satisfies the
+        has-item gates on the study and cabinet doors.
+      quest: >-
+        One of four marks, each granted by an operator's trial. The sigils are
+        never consumed, so the gates can be opened with any pair and then all
+        four.
+
+  - id: item-sigil-plus
+    name: plus sigil
+    aliases: [plus sigil, disjunction sigil]
+    portable: false
+    refusalText: >-
+      OR smiles and does not let go of the plus mark. "Light a burner first,
+      love, and then tell me what you'd like. One is enough, and once you've
+      asked, it's yours."
+    description: >-
+      A small brass token stamped with a plus. It is the mark OR signs with,
+      and it sits light in the palm. The plus is cut deep enough to catch a
+      nail.
+    initialRoom: room-servants-hall
+    targetedUses:
+      - targetId: item-notation-press
+        roomId: room-notation-cabinet
+        effects:
+          - {
+              kind: message,
+              text: "The press takes the plus sigil and stamps a cross into the ledger's second line.",
+            }
+          - { kind: set-flag, flag: notation-plus-stamped, value: true }
+    authoring:
+      useNotes: >-
+        Granted by puzzle-or-trial onSolve and never consumed. USE plus sigil on
+        notation press sets notation-plus-stamped. Holding it satisfies the
+        has-item gates on the study and cabinet doors.
+      note: >-
+        W7 2026-12-06 finding 1: the refusal now names both steps, a lit burner
+        and the spoken tea order (or-burner-lit and or-order-given), in OR's
+        voice without naming a command or menu.
+      quest: >-
+        One of four marks, each granted by an operator's trial. The sigils are
+        never consumed, so the gates can be opened with any pair and then all
+        four.
+
+  - id: item-sigil-negation
+    name: negation sigil
+    aliases: [negation sigil, inverter sigil]
+    portable: false
+    refusalText: >-
+      NOT keeps the negation mark behind his back. "No. Sign first. Then one
+      plain claim about the door. I'll not open it for less."
+    description: >-
+      A small brass token stamped with a bar. It is the mark NOT signs with,
+      and it sits cool in the palm. The bar is a single clean stroke.
+    initialRoom: room-back-stairs
+    targetedUses:
+      - targetId: item-notation-press
+        roomId: room-notation-cabinet
+        effects:
+          - {
+              kind: message,
+              text: "The press takes the negation sigil and stamps a bar over the ledger's last mark.",
+            }
+          - { kind: set-flag, flag: notation-negation-stamped, value: true }
+    authoring:
+      useNotes: >-
+        Granted by puzzle-not-trial onSolve and never consumed. USE negation
+        sigil on notation press sets notation-negation-stamped. Holding it
+        satisfies the has-item gates on the study and cabinet doors.
+      note: >-
+        W7 2026-12-06 finding 2: the refusal now names both steps, the turned
+        sign and one plain spoken claim about the door (not-sign-turned and
+        not-door-asked), in NOT's refusing voice without naming a command or
+        menu.
+      quest: >-
+        One of four marks, each granted by an operator's trial. The sigils are
+        never consumed, so the gates can be opened with any pair and then all
+        four.
+
+  - id: item-sigil-xor
+    name: xor sigil
+    aliases: [xor sigil, exclusive or sigil]
+    portable: false
+    refusalText: >-
+      XOR sets the xor mark down exactly out of reach. "One course first. Then
+      say which one, once. Then one mark."
+    description: >-
+      A small brass token stamped with a ringed plus. It is the mark XOR signs
+      with, and it sits exactly in the middle of the palm. The ring is perfectly
+      round.
+    initialRoom: room-back-stairs
+    targetedUses:
+      - targetId: item-notation-press
+        roomId: room-notation-cabinet
+        effects:
+          - {
+              kind: message,
+              text: "The press takes the XOR sigil and stamps a ringed plus into the ledger's last line.",
+            }
+          - { kind: set-flag, flag: notation-xor-stamped, value: true }
+    authoring:
+      useNotes: >-
+        Granted by puzzle-xor-trial onSolve and never consumed. USE xor sigil on
+        notation press sets notation-xor-stamped. Holding it satisfies the
+        has-item gates on the study and cabinet doors.
+      note: >-
+        W7 2026-12-06 finding 3: the refusal now names both steps, one taken
+        course and the choice said once (xor-one-dish and xor-choice-said), in
+        XOR's exact voice without naming a command or menu.
+      quest: >-
+        One of four marks, each granted by an operator's trial. The sigils are
+        never consumed, so the gates can be opened with any pair and then all
+        four.

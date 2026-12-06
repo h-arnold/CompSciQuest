@@ -37,9 +37,14 @@ unresolved `todo` placeholder. Field names come from the subsystem documents
 (D3); the schema follows them. Cross-artefact meaning belongs to the gates in
 §4, not the schema. An item may declare a top-level `useText` with required
 `success` and optional `blocked` prose; the Zod item shape enforces that. An
-item may also declare an optional top-level `unlockText` string; the Zod item
-shape enforces that. The field belongs on the item being unlocked, not on the
-key used to unlock it.
+item may also declare a top-level `interactionText` with the same shape:
+`success` required and `blocked` optional. It is the authored prose for a
+code-owned `AUTHORED_USES` row, so a compound-action half never carries
+`useText`; the plain-use fallback reads only `useText`
+([application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)).
+An item may also declare an optional top-level `unlockText` string; the Zod
+item shape enforces that. The field belongs on the item being unlocked, not on
+the key used to unlock it.
 
 An item may also declare an optional top-level `targetedUses` array. The schema
 fixes its explicit shape. Each entry has a required string `targetId` naming an
@@ -296,7 +301,7 @@ missing target.
 | `hazard-content` | `authoring.telegraph` present; effects from the shared union and no `set-puzzle-*`; a declared `schedule` has positive `remainingTurns`; the area's `startRoomId` names a declared room.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `npc-content`    | Defined in [npcs.md §10](npcs.md#10-structural-validation-gates), including the T5 overlap proof and the clause that reports an authored topic with a missing or blank `prompt`. Fix by adding a non blank `prompt` to the topic. `content:validate` also reports every remaining `special` keyword as a finding. Generation runs the gate with that retired keyword clause unchecked and `topicOverlap` enabled, and emits no keyword matching. It runs at authoring time and again before generation; it does not run against the runtime bundle.                                                                                                                       |
 | `score-content`  | Every room, puzzle and quiz declares a non-negative integer `score`; every `spec-topics.yaml` entry carries the `SpecTopic` fields declared in [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures) and a non-empty evidence note; the mapped room, puzzle and quiz scores total at most `maxScore` ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)); every area's `startRoomId` names a declared room.                                                                                                                                                                                                  |
-| `flag-graph`     | Every `flag-set` condition and every `targetedUses` `requires` entry names a flag that a card `set-flag` effect, a code-owned interaction table row (`USE_INTERACTIONS`, `PUT_INTERACTIONS`, `AUTHORED_USES` in `src/core/commands/interactionTables.ts`) or an engine lock verb (`door-unlocked:`, `container-unlocked:`) actually sets; a producer no card consumes is not a finding. This is the machine check behind the Stage 3 flag map ([content-editor.md](../../.opencode/agents/content-editor.md#design-stages-w1w2)).                                                                                                                                         |
+| `flag-graph`     | Every `flag-set` condition and every `targetedUses` `requires` entry names a flag that a card `set-flag` effect, a code-owned interaction table row (`USE_INTERACTIONS`, `PUT_INTERACTIONS`, `AUTHORED_USES`, `TAKE_INTERACTIONS` in `src/core/commands/interactionTables.ts`) or an engine lock verb (`door-unlocked:`, `container-unlocked:`) actually sets; a producer no card consumes is not a finding. This is the machine check behind the Stage 3 flag map ([content-editor.md](../../.opencode/agents/content-editor.md#design-stages-w1w2)).                                                                                                                    |
 
 ### Free-text topic-overlap proof
 
@@ -372,7 +377,9 @@ runtime types declare. For exits that declare it, `bundleOf()` copies the option
 `src/content/authored/rooms.ts` and omitted when the card has no value. For items
 that includes `useText`: `bundleOf()` maps the
 card's `success` and any `blocked` prose into `ItemDefinition.useText`, omitting
-the field when the card has none. An authored `unlockText` string is copied into
+the field when the card has none. An authored `interactionText` is copied into
+`ItemDefinition.interactionText` by the same mapping, with the same
+omit-when-absent rule. An authored `unlockText` string is copied into
 `ItemDefinition.unlockText` the same way, emitted in
 `src/content/authored/items.ts` and omitted when the card has none. An authored
 `targetedUses` array is copied

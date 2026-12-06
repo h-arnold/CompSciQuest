@@ -31,7 +31,9 @@ rooms:
       east socket. *east* leads to the Lexicon Dome, and on to the Relay
       Tower. A ${item:item-patch-bay-legend} is clipped to the frame above the sockets.
       A fresh paper label on the north socket reads THE RULE MACHINE. *north*
-      leads to the Rule Machine concourse. *west* leads to arrival.
+      leads to the Rule Machine concourse. A polished brass plate beside the
+      inner door reads THE GARDEN GATE. *in* leads through it to the garden
+      gate of the Boole Study. *west* leads to arrival.
     topicIds: []
     exits:
       - direction: west
@@ -42,6 +44,8 @@ rooms:
         to: room-1-4-concourse
       - direction: south
         to: room-assistance-intake
+      - direction: in
+        to: room-1-6-concourse
     score: 0
     authoring:
       interesting: >-
@@ -84,6 +88,9 @@ items:
       | west | ARRIVAL | dark |
       | east | LIVE | bright |
       | north | THE RULE MACHINE | bright |
+
+      A pencilled line at the foot of the card reads: PARTIAL LIST. NOT EVERY
+      ROUTE IS LISTED.
     initialRoom: room-network-hub
     authoring:
       useNotes: >-

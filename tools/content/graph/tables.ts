@@ -6,10 +6,12 @@
 import type {
   AuthoredUseInteraction,
   FlagInteraction,
+  TakeInteraction,
 } from '../../../src/core/commands/interactionTables.ts';
 import {
   AUTHORED_USES,
   PUT_INTERACTIONS,
+  TAKE_INTERACTIONS,
   USE_INTERACTIONS,
 } from '../../../src/core/commands/interactionTables.ts';
 import { addLink } from './edges.ts';
@@ -24,6 +26,7 @@ import {
 export interface InteractionGraphSources {
   readonly useInteractions?: readonly FlagInteraction[];
   readonly putInteractions?: readonly FlagInteraction[];
+  readonly takeInteractions?: readonly TakeInteraction[];
   readonly authoredUses?: readonly AuthoredUseInteraction[];
   readonly interactionTablesText?: string;
 }
@@ -31,7 +34,11 @@ export interface InteractionGraphSources {
 const ENGINE_PRODUCED_PREFIXES = ['door-unlocked:', 'container-unlocked:'];
 const TABLES_FILE = 'src/core/commands/interactionTables.ts';
 
-type TableName = 'USE_INTERACTIONS' | 'AUTHORED_USES' | 'PUT_INTERACTIONS';
+type TableName =
+  | 'USE_INTERACTIONS'
+  | 'AUTHORED_USES'
+  | 'PUT_INTERACTIONS'
+  | 'TAKE_INTERACTIONS';
 
 interface TableRow {
   readonly table: TableName;
@@ -83,9 +90,15 @@ function rowsOf(sources: InteractionGraphSources): readonly TableRow[] {
       table: 'AUTHORED_USES',
       itemId: row.itemId,
       roomId: row.roomId,
-      targetId: undefined,
+      targetId: row.targetId,
       sets: row.setsFlag === undefined ? [] : [row.setsFlag],
-      requires: row.requires ?? [],
+      // A rule reads its pattern flags as well as the plain `requires` list.
+      requires: [
+        ...(row.requires ?? []),
+        ...(row.rule?.all ?? []),
+        ...(row.rule?.none ?? []),
+        ...(row.rule?.rows ?? []).map((entry) => entry.flag),
+      ],
     });
   }
   const putRows = sources.putInteractions ?? PUT_INTERACTIONS;
@@ -97,6 +110,17 @@ function rowsOf(sources: InteractionGraphSources): readonly TableRow[] {
       targetId: row.targetId,
       sets: row.flags,
       requires: row.requires ?? [],
+    });
+  }
+  const takeRows = sources.takeInteractions ?? TAKE_INTERACTIONS;
+  for (const row of takeRows) {
+    rows.push({
+      table: 'TAKE_INTERACTIONS',
+      itemId: row.itemId,
+      roomId: row.roomId,
+      targetId: undefined,
+      sets: [row.groupFlag],
+      requires: [],
     });
   }
   return rows;

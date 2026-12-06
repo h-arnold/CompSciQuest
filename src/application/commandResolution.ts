@@ -211,6 +211,7 @@ function conversationCommand(
 function useCommand(
   tokens: readonly string[],
   resolve: (phrase: string) => string | undefined,
+  bundle: ContentBundle,
   unknown: () => Command,
 ): Command {
   const stripped = withoutLeadingArticle(tokens);
@@ -223,12 +224,18 @@ function useCommand(
       ? unknown()
       : { kind: 'use', itemId, targetId };
   }
+  const whole = resolve(stripped.join(' '));
+  // §5.2: a whole noun phrase naming one visible item is the used item, before
+  // the pair split. An actor or scenery name does not win, so `use dot` keeps
+  // its actor reading and the item-on-target pair below keeps working.
+  if (whole !== undefined && bundle.items.getById(whole) !== undefined) {
+    return { kind: 'use', itemId: whole };
+  }
   const pair = resolvePair(stripped, resolve);
   if (pair !== undefined) {
     return { kind: 'use', itemId: pair[0], targetId: pair[1] };
   }
-  const itemId = resolve(stripped.join(' '));
-  return itemId === undefined ? unknown() : { kind: 'use', itemId };
+  return whole === undefined ? unknown() : { kind: 'use', itemId: whole };
 }
 
 function putCommand(
@@ -236,20 +243,17 @@ function putCommand(
   resolve: (phrase: string) => string | undefined,
   unknown: () => Command,
 ): Command {
-  const separated = splitAt(tokens, PUT_PREPOSITIONS) ?? fallbackPair(tokens);
-  if (separated === undefined) return unknown();
-  const itemId = resolve(separated[0].join(' '));
-  const targetId = resolve(separated[1].join(' '));
-  return itemId === undefined || targetId === undefined
+  const separated = splitAt(tokens, PUT_PREPOSITIONS);
+  // With a preposition the item comes first; in the bare form both names may
+  // be multi-word, so split on resolvable halves instead of the last token
+  // (application-and-ui.md §5.1).
+  const pair =
+    separated === undefined
+      ? resolvePair(tokens, resolve)
+      : resolveTokenPair(separated, resolve);
+  return pair === undefined
     ? unknown()
-    : { kind: 'put', itemId, targetId };
-}
-
-function fallbackPair(
-  tokens: readonly string[],
-): readonly [readonly string[], readonly string[]] | undefined {
-  const split = tokens.length - 1;
-  return split > 0 ? [tokens.slice(0, split), tokens.slice(split)] : undefined;
+    : { kind: 'put', itemId: pair[0], targetId: pair[1] };
 }
 
 function resolveTokenPair(
@@ -327,7 +331,7 @@ function targetedCommand(
       return conversationCommand(verb, tokens, resolve, bundle, unknown);
     }
     case 'use': {
-      return useCommand(tokens, resolve, unknown);
+      return useCommand(tokens, resolve, bundle, unknown);
     }
     case 'put': {
       return putCommand(tokens, resolve, unknown);

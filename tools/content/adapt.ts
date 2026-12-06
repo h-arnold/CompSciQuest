@@ -183,6 +183,7 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
     items: catalogueOf(
       of('items').map((item) => {
         const useText = useTextOf(item['useText']);
+        const interactionText = useTextOf(item['interactionText']);
         return {
           id: text(item['id']),
           name: text(item['name']),
@@ -196,6 +197,7 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
             refusalText: item['refusalText'],
           }),
           ...(useText && { useText }),
+          ...(interactionText && { interactionText }),
           // Preserve the optional §5.2 unlock success prose only when the card
           // supplies a string; never materialise an explicit `undefined` under
           // exactOptionalPropertyTypes.

@@ -145,11 +145,15 @@ export interface ItemDefinition {
   readonly portable: boolean;
   readonly description: string;
   readonly initialRoom: string; // a declared room or non-portable item fixture
-  readonly refusalText?: string; // in-world take refusal for a non-portable item; omit when absent (§5.2)
+  readonly refusalText?: string; // in-world take refusal for a non-portable item or a later take in a take group; omit when absent (§5.2)
   readonly useText?: {
     readonly success: string;
     readonly blocked?: string;
   }; // authored prose for a conditional `use` producer; omit when absent (§5.2)
+  readonly interactionText?: {
+    readonly success: string;
+    readonly blocked?: string;
+  }; // authored prose for a code-owned AUTHORED_USES row; omit when absent (§5.2)
   readonly unlockText?: string; // authored success line for a successful unlock, read from the unlock's target item; omit when absent (§5.2)
   readonly targetedUses?: readonly {
     readonly targetId: string;
@@ -573,6 +577,12 @@ item/actor aliases come from content.
 A room card may declare `aliases`, but they are authoring-only: the generator
 drops them and `NameResolver` never resolves a room name.
 
+`use` resolves the whole noun phrase before splitting an item/target pair:
+`use dot sigil` resolves the `dot sigil` item, not the pair `dot` and `sigil`,
+even when `dot` alone names an actor. A prepositioned
+`use <item> on <target>` is split at `on`, `with` or `using` first; the pair
+reading applies only when the whole phrase names no item.
+
 `take` transfers a visible portable item to the player and emits "Taken.". A
 visible item whose `portable` is `false` is never transferred: it stays in the
 room and remains examinable, and the handler emits exactly one `message` effect
@@ -582,6 +592,12 @@ as absent. This is in-world feedback under
 [narrative-principles.md §2](../content/narrative-principles.md#2-register-and-technical-language), not a parser-style
 denial. `drop` shares `takeHandler()` and is unaffected
 by `portable`: it transfers from the player to the room and emits "Dropped.".
+
+The soup and pudding form one take group for the XOR trial. The first take of
+either dish claims `xor-one-dish`. A later take of either dish is refused with
+that item's `useText.blocked`, then `refusalText`, then the generic take
+refusal, and transfers nothing: the dish keeps its owner and the claimed flag
+stays set.
 
 `use` and `put` accept a **visible source**: a carried item, a visible room item
 or a visible scenery ID. `use` has an optional target and `put` requires one;
@@ -602,35 +618,59 @@ fixed `message`, "It is already unlocked.", and writes no flag: the authored
 keeps the successful path above.
 
 A small authored-use table handles bare `use <item>` with no target: the
-calibration dial in `room-assistance-records` and the practice bell in
-`room-assistance-demonstration`. The approved prose is carried by the accepted item cards in
+calibration dial in `room-assistance-records`, the practice bell in
+`room-assistance-demonstration`, and the Boole Study rows for the left and
+right bell cords, the left and right burners, the sign, levers A and B, the
+check plate, the check dial and the targeted press handle. The Boole rows
+follow the design in
+[1-6-logical-operations.md](../content/topics/1-6-logical-operations.md). The
+approved prose for the dial and bell is carried by the accepted item cards in
 [rooms.yaml](../content/assistance-ward/rooms.yaml)
 (`item-assistance-calibration-dial`, `item-assistance-practice-bell`); the
 dial's `use` producer and its `assistance-dial-calibrated` flag are recorded in
 [puzzle-calibrate-assistance](../content/assistance-ward/puzzles.yaml)
 (`authoring.producedBy`).
 For these rows the table holds IDs, prerequisites and the flag to set; all
-player-facing text comes from the item (§3.2). With all five dial prerequisites
-set, the producer emits one `message` from `useText.success` and one
-`set-flag assistance-dial-calibrated: true`; with any missing, it emits only
+player-facing text comes from the item (§3.2), preferring `interactionText`
+and falling back to `useText`. With all five dial prerequisites set, the
+producer emits one `message` from `useText.success` and one `set-flag
+assistance-dial-calibrated: true`; with any missing, it emits only
 `useText.blocked` and leaves state unchanged. The bell has no prerequisites
 or flag and emits one `message` from its authored `useText.success`,
 changing no state, on the first ring and on every repeat. A producer
-without `useText` replies with its `description` when its prerequisites are
-met; a blocked producer without `blocked` prose emits no authored effect, and
-the handler's fixed refusal "That does not fit the mechanism here." answers
+with neither text field replies with its `description` when its prerequisites
+are met; a blocked producer without `blocked` prose emits no authored effect,
+and the handler's fixed refusal "That does not fit the mechanism here." answers
 instead.
+
+A conditional authored-use row may declare a pattern instead of a flat
+prerequisite list. `all` names flags that must be set, `none` flags that must be
+clear, `rows` the expected row states (each a flag, a label and its expected
+`lit` value) and `reset` flags cleared when the pattern fails. The engine runs
+the pattern generically; no content flag name appears in engine logic. Success
+sets the row's flag, when it declares one, and speaks the success line. Failure
+clears every `reset` flag and speaks the blocked line, with `{row}` replaced by
+the first mismatching row's label in declared order. The compound-row dial
+labels its rows `00`, `01`, `10` and `11`. A blocked line without the token, or
+one whose failure comes from `all` or `none` alone, is spoken unchanged.
 
 The bare form also has a general fallback: a `use <item>` with no target that
 matches no targeted row, no authored-use row and no fixed `USE_INTERACTIONS`
 row emits one `message` with the item's authored `useText.success` and changes
-no state. The condition is which rows match the command as given, not the
+no state. The fallback reads only `useText`, never `interactionText`. The
+condition is which rows match the command as given, not the
 item's shape: an item whose `targetedUses` rows address other targets still
 reaches the fallback when none of them matches. An item with no `useText`
 keeps that fixed refusal instead. A matched row owns the response even when it
 declines, so the fallback fires only when nothing matches. A compound-action
 half must not carry `useText`: its bare form matches no targeted row and would
-speak success while the requirement is unmet (§5.1).
+speak success while the requirement is unmet (§5.1). Its authored prose belongs
+in `interactionText`.
+
+A `put` interaction row replies with fixed table prose, or with the used item's
+own text when the row is authored to speak it: `useText.success` first, then
+the item's `description`. The four operator portrait rows use the item text, so
+hanging a portrait speaks its own card's success line.
 
 The targeted `use <item> on <target>` seam is authored on the item card rather
 than in an engine table. The item card author supplies the `targetedUses` entries
