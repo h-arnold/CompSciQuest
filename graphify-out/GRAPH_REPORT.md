@@ -1,7 +1,7 @@
 # Graph Report - mighty-nebula  (2026-12-06)
 
 ## Corpus Check
-- 910 files · ~424,081 words
+- 910 files · ~424,070 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: .toml 13, (none) 9, .jsonc 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4a3bc93c`
+- Built from commit: `521225c5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -637,14 +637,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `12. Invariants the implementation must keep` --references--> `LoadFailureReason`  [INFERRED]
   docs/developer/storage-schema.md → src/application/SaveDto.ts
-- `Definition of done` --references--> `SpecTopic`  [INFERRED]
-  agents/content-editor.md → src/core/scoring/SpecTopic.ts
+- `5. Hints` --references--> `ScoreTracker`  [INFERRED]
+  docs/developer/combat.md → src/core/scoring/ScoreTracker.ts
 - `4. Failure consequences` --references--> `AreaDefinition`  [INFERRED]
   docs/developer/hazards.md → src/content/AreaDefinition.ts
-- `4. Reading and scoring` --references--> `RoomDefinition`  [INFERRED]
-  docs/developer/areas.md → src/content/RoomDefinition.ts
-- `P1: topic registration` --references--> `RoomDefinition`  [INFERRED]
-  docs/developer/coverage-rules.md → src/content/RoomDefinition.ts
+- `11. Flow` --references--> `Game`  [INFERRED]
+  docs/developer/storage-schema.md → src/application/Game.ts
+- `1. Purpose` --references--> `ContentBundle`  [INFERRED]
+  docs/developer/content-toolchain.md → src/content/ContentBundle.ts
 
 ## Import Cycles
 - 2-file cycle: `tests/fixtures/persistence.ts -> tests/fixtures/slots.ts -> tests/fixtures/persistence.ts`
@@ -3076,16 +3076,16 @@ Nodes (4): Answer, Outcome, Q: Where are the .entity-npc/.entity-item CSS rules?
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vitest` connect `vitest` to `readStorage`, `ui.ts`, `GameState.ts`, `FakeElement`, `parser.ts`, `markdownTranscript.test.ts`, `MemoryStorage`, `CommandTable.test.ts`, `asText`, `QuizRevision.test.ts`, `PlainUseSeam.test.ts`, `AuthoringKeyCoverage.test.ts`, `conversationSession.ts`, `ducks.ts`, `transportNames.ts`, `parsedCard`, `ContentGates.test.ts`, `AreaChangeLifeGate.test.ts`, `eslint.config.js`, `zone1.ts`, `ConditionalUseSeam.test.ts`, `content.ts`, `markdownRendering.test.ts`, `contentToolchain.ts`, `devDependencies`, `vitest`, `slotGame.ts`, `PlayerFacingPunctuation.test.ts`, `content/schema.ts`, `SuccessSignalling.test.ts`, `markdown.spec.ts`, `TransportNamesAuthoring.test.ts`, `ShowDisplayContract.test.ts`, `Command`, `wardW7Infrastructure.ts`, `Favicon.test.ts`, `InteractionGraphProducers.test.ts`, `mechanics.ts`, `npcs.ts`, `interactionGraph.ts`, `InteractionGraph.test.ts`, `WardItemShowGive.test.ts`, `GameWindow.ts`, `GameViewData`, `CommandTable.test.ts`, `makeStateDto`, `prompts/test-planner.md`, `PuzzleItemProtection.ts`, `makeBundle`, `ToolchainEsmImport.test.ts`, `GameStateDto`, `PlacedBlockClosure.test.ts`, `NpcGates.test.ts`, `Inventory.test.ts`, `ContentBundle`, `Autosave.test.ts`?**
-  _High betweenness centrality (0.105) - this node is a cross-community bridge._
+  _High betweenness centrality (0.128) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `ContentBundle` (e.g. with `11. Win check owner` and `2. Boot, title screen and session start`) actually correct?**
   _`ContentBundle` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **Should `readStorage` be split into smaller, more focused modules?**
   _Cohesion score 0.08246225319396051 - nodes in this community are weakly interconnected._
 - **Why does `ContentBundle` connect `ContentBundle` to `ui.ts`, `ScoreTracker`, `generate.ts`, `GameState.ts`, `parser.ts`, `adapt.ts`, `validateContent.ts`, `asText`, `MemoryStorage`, `vitest`, `PlainUseSeam.test.ts`, `GameEvent`, `conversationSession.ts`, `ducks.ts`, `transportNames.ts`, `SpecTopic`, `parsedCard`, `AreaChangeLifeGate.test.ts`, `commandResolution.ts`, `content/index.ts`, `content.ts`, `graph.ts`, `ContentBundle`, `HintSystem.ts`, `isActive`, `vitest`, `SuccessSignalling.test.ts`, `Condition`, `formatEvent`, `TransportNamesAuthoring.test.ts`, `ShowDisplayContract.test.ts`, `Command`, `SaveManager.ts`, `PuzzleGraph.ts`, `wardW7Infrastructure.ts`, `mechanics.ts`, `LoadConfirmation.test.ts`, `npcs.ts`, `HazardSystem.ts`, `GameViewData`, `GameWindow.ts`, `GameState`, `CommandTable.test.ts`, `makeStateDto`, `Game.ts`, `ContentBundle.ts`, `PuzzleSystem.ts`, `makeBundle`, `PlacedBlockClosure.test.ts`, `Inventory.test.ts`, `ContentBundle`, `SpecTopic`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Are the 13 inferred relationships involving `GameEvent` (e.g. with `Graphify as the map` and `Authority`) actually correct?**
   _`GameEvent` has 13 INFERRED edges - model-reasoned connections that need verification._
 - **Should `ui.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.11180992313067785 - nodes in this community are weakly interconnected._
-- **Why does `SpecTopic` connect `SpecTopic` to `The content pipeline (W3–W7)`, `ScoreTracker`, `HazardSystem.ts`, `GameState.ts`, `vitest`, `adapt.ts`, `validateContent.ts`, `Condition`, `SpecTopic`, `The content pipeline (W3–W7)`, `AreaChangeLifeGate.test.ts`, `ContentBundle.ts`, `makeBundle`, `The content pipeline (W3–W7)`, `content/index.ts`, `ContentBundle`, `content.ts`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `GameEvent` connect `vitest` to `ui.ts`, `ScoreTracker`, `GameState.ts`, `markdownTranscript.test.ts`, `vitest`, `GameEvent`, `conversationSession.ts`, `ducks.ts`, `transportNames.ts`, `AreaChangeLifeGate.test.ts`, `ConditionalUseSeam.test.ts`, `ContentBundle`, `content.ts`, `HintSystem.ts`, `slotGame.ts`, `markdown.spec.ts`, `SuccessSignalling.test.ts`, `ItemUseTurns.test.ts`, `formatEvent`, `Condition`, `authoredGame`, `ShowDisplayContract.test.ts`, `mechanics.ts`, `npcs.ts`, `HazardSystem.ts`, `GameViewData`, `GameWindow.ts`, `GameState`, `WardItemShowGive.test.ts`, `agents/code-implementer.md`, `makeStateDto`, `Game.ts`, `prompts/test-planner.md`, `PuzzleSystem.ts`, `makeBundle`, `PlacedBlockClosure.test.ts`, `Inventory.test.ts`, `ContentBundle`, `Autosave.test.ts`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._

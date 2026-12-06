@@ -10,7 +10,8 @@ states the contract the workflow enforces and where each gate's rules live.
 The workflow is named **CI and GitHub Pages deploy**. It runs on:
 
 - every push to `main`;
-- every pull request, from the same repository or a fork;
+- every pull request, from the same repository or a fork (gates only, no
+  deployment);
 - manual `workflow_dispatch`;
 - a release being published. A tag push on its own does not run the workflow.
 
@@ -53,14 +54,13 @@ The `deploy` job stages one merged GitHub Pages deployment from two areas:
 
 - `/dev/`, at `https://h-arnold.github.io/CompSciQuest/dev/`, carries the
   current build. It is built from the triggering ref with base
-  `/CompSciQuest/dev/` on every deploy run, including pull request runs.
+  `/CompSciQuest/dev/` on every deploy run (push, manual and release).
 - The root, `https://h-arnold.github.io/CompSciQuest/`, carries the production
   site. Its source depends on the trigger:
-  - `workflow_dispatch` and published releases build it from the triggering
-    ref.
-  - Push and pull request runs rebuild it from the newest `v*` version tag,
-    checked out with full history so the tag resolves. The rebuild is
-    reproducible because generation and the build are deterministic
+  - `workflow_dispatch` and published releases build it from their own ref.
+  - Push runs rebuild it from the newest `v*` version tag, checked out with full
+    history so the tag resolves. The rebuild is reproducible because generation
+    and the build are deterministic
     ([content-toolchain.md §5](content-toolchain.md#5-generation)).
   - Before the first release exists, the root serves a small pointer page
     linking to `/dev/`.
@@ -71,9 +71,8 @@ build in `ci` is the gate, not the published artefact.
 ## Deployment gating
 
 The `deploy` job runs only when every gate step in `ci` passed (`needs: ci` with
-`needs.ci.result == 'success'`). A pull request from a fork skips the deploy job
-entirely because it holds no Pages token; its gates still ran in `ci`. A pull
-request from the same repository deploys to `/dev/` like any other run.
-`actions/configure-pages`, `actions/upload-pages-artifact` and
+`needs.ci.result == 'success'`) and the event is not a pull request. All pull
+requests, from forks and the same repository alike, run the gates but never
+deploy. `actions/configure-pages`, `actions/upload-pages-artifact` and
 `actions/deploy-pages` publish the staged tree, and the `github-pages`
 environment records the published URL.
