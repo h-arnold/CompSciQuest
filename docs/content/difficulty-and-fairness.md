@@ -415,6 +415,15 @@ tester uses ordinary commands and treats the accepted trace as the expected
 outcome, not as a command script. Record transcripts, stuck points, hint use and
 failure explanations so findings can return to the owning writer, the owning
 record (the card's `authoring:` block or `world-design.md`) or the code owner.
+Every such report ends with the three-question verdict defined in
+`play-tester.md`: whether the game works as the player sees it, whether the
+content played is fair for a 14-year-old with only basic inference skills
+against this document and the prime directive in
+[narrative-principles.md](narrative-principles.md), and whether the player
+would want to play on, judged for arc clarity and puzzle satisfaction against
+[world-design.md](world-design.md). A focused run answers the third question
+for the traversed segment only; the whole-game verdict comes from a
+full-playthrough brief with no `Focus:` line.
 
 A brief marked `Purpose: functional verification only` verifies only the named
 functionality. It must not assess enjoyment, fairness, clue sufficiency or

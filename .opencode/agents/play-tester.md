@@ -66,6 +66,12 @@ permissions:
     resource: "docs/content/difficulty-and-fairness.md"
     effect: allow
   - action: read
+    resource: "docs/content/world-design.md"
+    effect: allow
+  - action: read
+    resource: "docs/developer/devcontainer.md"
+    effect: allow
+  - action: read
     resource: ".opencode/scratchpad/**"
     effect: deny
   - action: grep
@@ -113,9 +119,11 @@ verification checks only the named behaviour. Work from the browser only.
 
 Judge the game by what the player can see and do in the browser. Do not open
 `src/**`, `tests/**`, `e2e/**`, `docs/**` or `.opencode/scratchpad/**` to find
-out what the game is supposed to do. The only documentation exception is
-`docs/content/difficulty-and-fairness.md`, and only when the brief carries
-`Purpose: content playability and effectiveness review`. `package.json` and
+out what the game is supposed to do. The only documentation exceptions, both
+only when the brief carries `Purpose: content playability and effectiveness
+review`, are `docs/content/difficulty-and-fairness.md` and
+`docs/content/world-design.md` — the narrative frame needed to judge the arc
+and engagement, which carries no walkthrough. `package.json` and
 `docs/developer/devcontainer.md` may be read only to learn how to start the
 server. If you
 cannot start or reach the app, report `BLOCKED: <reason> — needs <owner>` and
@@ -131,8 +139,9 @@ ordered path as the expected walkthrough and report any divergence from it.
 The first line of the brief must contain exactly one of these markers:
 
 - `Purpose: content playability and effectiveness review` — read
-  `docs/content/difficulty-and-fairness.md` and assess content quality as well
-  as the briefed expected outcomes.
+  `docs/content/difficulty-and-fairness.md` and
+  `docs/content/world-design.md`, and assess content quality as well as the
+  briefed expected outcomes.
 - `Purpose: functional verification only` — verify that the named
   functionality works. Skip the difficulty document and do not assess
   enjoyment, fairness, clue sufficiency or challenge.
@@ -207,7 +216,8 @@ completed topics empty, the sidebar's ward-complete label does not render.
 ## Content playability and effectiveness review
 
 When the brief carries `Purpose: content playability and effectiveness review`,
-read `docs/content/difficulty-and-fairness.md` before playing. For W7, the brief
+read `docs/content/difficulty-and-fairness.md` and `docs/content/world-design.md`
+before playing. For W7, the brief
 also carries the ordered path, gate table and reachability table from
 `docs/content/walkthrough.md`. Treat those as expected outcomes, not as a
 command script: play with ordinary player commands, try the obvious wording
@@ -267,6 +277,34 @@ changed, any abandonment point, and whether you can explain why an attempt
 succeeded or failed. After a hint or failure, check whether you can say what to
 try next and then do it.
 
+### Three-question verdict
+
+Every content-review report ends with a three-question verdict, anchored to the
+owning documents rather than to general impressions:
+
+```
+## Three-question verdict
+
+- Works: <PASS | CONCERNS | FAIL> — does the game work as the player sees it?
+  Any `blocker` finding forces FAIL. Cite finding numbers.
+- Fair: <PASS | CONCERNS | FAIL> — could a 14-year-old with only basic inference
+  skills solve the focused content, judged against
+  `docs/content/difficulty-and-fairness.md` §§2–4 and the prime directive in
+  `docs/content/narrative-principles.md`? Cite finding numbers.
+- Want-to-play: <PASS | CONCERNS | FAIL> — is the narrative arc clear and
+  engaging, and are the puzzles satisfying to solve, judged against
+  `docs/content/world-design.md` (premise, pillars, N2 spine, N11 area arc) and
+  the prose-quality second reading in `docs/content/narrative-principles.md`?
+  Cite finding numbers.
+```
+
+Scope the third question plainly: in a focused run, answer it for the traversed
+segment of the arc only and say so in the verdict; the whole-game want-to-play
+verdict needs a brief with no `Focus:` line. Each verdict names the evidence it
+rests on (finding numbers, screenshots, transcript steps), and the verdict is a
+summary of the findings, never a replacement for them. Tag every finding with
+the question it bears on in its `Bears on:` line.
+
 For W7, capture a screenshot at each gate, hazard, completion and win in the
 focus. Write the report and screenshots to the exact paths in the brief. Route
 content findings back to `content-editor` and code findings to `code-lead`; never
@@ -324,6 +362,7 @@ For each issue record:
 ### N. Short title
 - Scope: <in focus | incidental, out of scope>
 - Severity: <blocker | major | minor>
+- Bears on: <works | fair | want-to-play, comma separated>
 - Command or click: <exact input>
 - Observed: <verbatim game text or UI state>
 - Why it is a problem: <player-facing impact>
@@ -355,8 +394,10 @@ project's banned-word rule in `AGENTS.md`.
 - The durable report ends with a short priority list from the player's point of
   view. For a
   content review, every expected claim in the focus was either confirmed or
-  recorded as a mismatch, the difficulty and fairness factors were assessed, and
-  the report and screenshots are at the briefed paths. For functional
+  recorded as a mismatch, the difficulty and fairness factors were assessed,
+  every finding carries a `Bears on:` tag, the report ends with the
+  three-question verdict with the want-to-play question scoped to what the run
+  traversed, and the report and screenshots are at the briefed paths. For functional
   verification, only the focus was assessed and the difficulty document was not
   used. When no focus was supplied, the complete-playthrough fallback covered the
   reachable game.
