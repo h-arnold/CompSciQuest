@@ -22,5 +22,6 @@ export const actors: readonly ActorDefinition[] = [
   {"id":"npc-mateo","aliases":["mateo"],"displayName":"Mateo","initialStateId":"actorstate-ready"},
   {"id":"npc-priya","aliases":["priya"],"displayName":"Priya","initialStateId":"actorstate-ready"},
   {"id":"npc-kofi","aliases":["kofi"],"displayName":"Kofi","initialStateId":"actorstate-ready"},
-  {"id":"npc-the-ai","aliases":["ai","tutor","the tutor","the AI"],"displayName":"the AI","initialStateId":"actorstate-ai-cold"}
+  {"id":"npc-the-ai","aliases":["ai","tutor","the tutor","the AI"],"displayName":"the AI","initialStateId":"actorstate-ai-cold"},
+  {"id":"npc-custodian","aliases":["custodian","clerk","the custodian"],"displayName":"the Custodian","initialStateId":"actorstate-custodian-ready"}
 ];

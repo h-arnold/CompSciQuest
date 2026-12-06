@@ -1472,6 +1472,58 @@
       }
     },
     {
+      "id": "content_item_master_key",
+      "label": "item-master-key",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L96",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "item",
+        "card_path": "network-hub/rooms.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_item_change_form",
+      "label": "item-change-form",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L97",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "item",
+        "card_path": "network-hub/rooms.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_item_swatch_book",
+      "label": "item-swatch-book",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L98",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "item",
+        "card_path": "network-hub/rooms.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_item_tenancy_agreement",
+      "label": "item-tenancy-agreement",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L99",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "item",
+        "card_path": "network-hub/rooms.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
       "id": "content_area_1_2_1_data_representation",
       "label": "area-1-2-1-data-representation",
       "source_file": "src/content/authored/areas.ts",
@@ -1849,6 +1901,19 @@
       }
     },
     {
+      "id": "content_npc_custodian",
+      "label": "npc-custodian",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L26",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "actor",
+        "card_path": "network-hub/npcs.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
       "id": "content_actorstate_ready",
       "label": "actorstate-ready",
       "source_file": "src/content/authored/actor-states.ts",
@@ -2093,6 +2158,19 @@
         "node_type": "actor-state",
         "card_path": "entry-interface/npcs.yaml",
         "area_id": "entry-interface"
+      }
+    },
+    {
+      "id": "content_actorstate_custodian_ready",
+      "label": "actorstate-custodian-ready",
+      "source_file": "src/content/authored/actor-states.ts",
+      "source_location": "L24",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "actor-state",
+        "card_path": "network-hub/npcs.yaml",
+        "area_id": "network-hub"
       }
     },
     {
@@ -4479,6 +4557,123 @@
       "label": "topic-ai-escape",
       "source_file": "src/content/authored/conversation-topics.ts",
       "source_location": "L188",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "network-hub/npcs.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_topic_ai_hub_centre",
+      "label": "topic-ai-hub-centre",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L189",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "network-hub/npcs.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_topic_ai_hub_history",
+      "label": "topic-ai-hub-history",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L190",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "network-hub/npcs.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_topic_ai_hub_spec",
+      "label": "topic-ai-hub-spec",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L191",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "network-hub/npcs.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_topic_custodian_hub",
+      "label": "topic-custodian-hub",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L192",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "network-hub/npcs.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_topic_custodian_change",
+      "label": "topic-custodian-change",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L193",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "network-hub/npcs.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_topic_custodian_delay",
+      "label": "topic-custodian-delay",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L194",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "network-hub/npcs.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_topic_custodian_foreseen",
+      "label": "topic-custodian-foreseen",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L195",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "network-hub/npcs.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_topic_custodian_help",
+      "label": "topic-custodian-help",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L196",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "network-hub/npcs.yaml",
+        "area_id": "network-hub"
+      }
+    },
+    {
+      "id": "content_topic_custodian_default",
+      "label": "topic-custodian-default",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L197",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -10845,6 +11040,54 @@
       }
     },
     {
+      "source": "content_room_network_hub",
+      "target": "content_item_master_key",
+      "relation": "holds",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L26",
+      "_origin": "derived",
+      "metadata": {
+        "initialRoom": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_room_network_hub",
+      "target": "content_item_change_form",
+      "relation": "holds",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L26",
+      "_origin": "derived",
+      "metadata": {
+        "initialRoom": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_room_network_hub",
+      "target": "content_item_swatch_book",
+      "relation": "holds",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L26",
+      "_origin": "derived",
+      "metadata": {
+        "initialRoom": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_room_network_hub",
+      "target": "content_item_tenancy_agreement",
+      "relation": "holds",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L26",
+      "_origin": "derived",
+      "metadata": {
+        "initialRoom": "room-network-hub"
+      }
+    },
+    {
       "source": "content_npc_relay_engineer",
       "target": "content_topic_engineer_switch_lesson",
       "relation": "speaks",
@@ -13050,6 +13293,114 @@
       "_origin": "derived",
       "metadata": {
         "actorId": "npc-the-ai"
+      }
+    },
+    {
+      "source": "content_npc_the_ai",
+      "target": "content_topic_ai_hub_centre",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L25",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-the-ai"
+      }
+    },
+    {
+      "source": "content_npc_the_ai",
+      "target": "content_topic_ai_hub_history",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L25",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-the-ai"
+      }
+    },
+    {
+      "source": "content_npc_the_ai",
+      "target": "content_topic_ai_hub_spec",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L25",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-the-ai"
+      }
+    },
+    {
+      "source": "content_npc_custodian",
+      "target": "content_topic_custodian_hub",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L26",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-custodian"
+      }
+    },
+    {
+      "source": "content_npc_custodian",
+      "target": "content_topic_custodian_change",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L26",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-custodian"
+      }
+    },
+    {
+      "source": "content_npc_custodian",
+      "target": "content_topic_custodian_delay",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L26",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-custodian"
+      }
+    },
+    {
+      "source": "content_npc_custodian",
+      "target": "content_topic_custodian_foreseen",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L26",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-custodian"
+      }
+    },
+    {
+      "source": "content_npc_custodian",
+      "target": "content_topic_custodian_help",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L26",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-custodian"
+      }
+    },
+    {
+      "source": "content_npc_custodian",
+      "target": "content_topic_custodian_default",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L26",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-custodian"
       }
     },
     {
@@ -18557,6 +18908,123 @@
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
       "source_location": "L188",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_topic_ai_hub_centre",
+      "target": "content_room_network_hub",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L189",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_topic_ai_hub_history",
+      "target": "content_room_network_hub",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L190",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_topic_ai_hub_spec",
+      "target": "content_room_network_hub",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L191",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_topic_custodian_hub",
+      "target": "content_room_network_hub",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L192",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_topic_custodian_change",
+      "target": "content_room_network_hub",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L193",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_topic_custodian_delay",
+      "target": "content_room_network_hub",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L194",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_topic_custodian_foreseen",
+      "target": "content_room_network_hub",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L195",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_topic_custodian_help",
+      "target": "content_room_network_hub",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L196",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-network-hub"
+      }
+    },
+    {
+      "source": "content_topic_custodian_default",
+      "target": "content_room_network_hub",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L197",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",

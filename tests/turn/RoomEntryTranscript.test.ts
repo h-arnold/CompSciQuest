@@ -42,11 +42,29 @@ const RESOLVED_ROOM_PROSE: Readonly<Record<string, ResolvedRoomProse>> = {
   'room-network-hub': {
     prose: [
       'Around you, brass sockets crowd the hub',
-      "calls it 'on the record'",
+      'Nobody unplugged it',
       'A fresh paper label on the north socket reads THE RULE MACHINE',
     ],
-    names: ['The AI', 'port label', 'patch bay legend'],
-    authoredIds: ['npc-the-ai', 'item-port-label', 'item-patch-bay-legend'],
+    names: [
+      'The AI',
+      'port label',
+      'patch bay legend',
+      'The Custodian',
+      'master key',
+      'change request form',
+      'swatch book',
+      'tenancy agreement',
+    ],
+    authoredIds: [
+      'npc-the-ai',
+      'item-port-label',
+      'item-patch-bay-legend',
+      'npc-custodian',
+      'item-master-key',
+      'item-change-form',
+      'item-swatch-book',
+      'item-tenancy-agreement',
+    ],
   },
   'room-1-2-concourse': {
     prose: [
@@ -195,6 +213,17 @@ describe('authored room-entry transcript', () => {
       .replaceAll(
         '${item:item-patch-bay-legend}',
         '${entity-item:patch bay legend}',
+      )
+      .replaceAll('${npc:npc-custodian}', '${entity-npc:The Custodian}')
+      .replaceAll('${item:item-master-key}', '${entity-item:master key}')
+      .replaceAll(
+        '${item:item-change-form}',
+        '${entity-item:change request form}',
+      )
+      .replaceAll('${item:item-swatch-book}', '${entity-item:swatch book}')
+      .replaceAll(
+        '${item:item-tenancy-agreement}',
+        '${entity-item:tenancy agreement}',
       );
 
     const expected = roomEntryLines(entered.room).map((line) =>

@@ -169,7 +169,14 @@
         "inventory": []
       },
       "room-network-hub": {
-        "inventory": ["item-port-label", "item-patch-bay-legend"]
+        "inventory": [
+          "item-port-label",
+          "item-patch-bay-legend",
+          "item-master-key",
+          "item-change-form",
+          "item-swatch-book",
+          "item-tenancy-agreement"
+        ]
       },
       "item-assistance-practice-cabinet": {
         "inventory": ["item-duck-clive"]
@@ -196,6 +203,12 @@
       },
       "npc-character-registrar": {
         "stateId": "actorstate-ready",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-custodian": {
+        "stateId": "actorstate-custodian-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}
