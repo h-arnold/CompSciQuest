@@ -17,7 +17,7 @@ rooms:
     title: The Entrance Hall
     aliases: [entrance hall, hall]
     description: |-
-      The front door closes behind you on a hall built for admiration, and still dressed for it. Gas jets burn low in their brass brackets, and a coal fire mutters in the grate. The air carries beeswax, coal and the ghost of pipe tobacco, and the black and white tiles underfoot are worn pale down the middle of the runner. A Welsh wool blanket is folded over the settle, its checks warm against dark oak. A long shadow climbs the staircase ahead of you and waits at the turn, as if it has been told to.
+      The front door closes behind you on a hall built for admiration, and still dressed for it. Gas jets burn low in their brass brackets, and a ${item:item-coal-fire} mutters in the grate. The air carries beeswax, coal and the ghost of pipe tobacco, and the black and white tiles underfoot are worn pale down the middle of the runner. A Welsh wool blanket is folded over the settle, its checks warm against dark oak. A long shadow climbs the staircase ahead of you and waits at the turn, as if it has been told to.
 
       The ${item:item-boole-portrait} hangs above the mantel, a brass plaque screwed to its frame and a patient expression on the painted face. The ${item:item-pendulum-clock} stands beside the stair, its case tall and its pendulum swinging a beat too often, as if counting something that is not there. The hall is ${npc:npc-boole}'s, and it is arranged to receive. "I was just disagreeing with myself about dinner," he says, "and I digress." The stair rail above is warm to the touch, and the brass valve key that turns the pressure down hangs on a nail in the servants' hall. Somewhere below a bell rope stirs, and somewhere above a pipe complains. The house is listening. *South* opens the front door back to the Garden Gate, *north* leads to the study, *up* to the back stairs and *down* to the servants' hall.
     topicIds: [logical-operators]
@@ -39,19 +39,20 @@ rooms:
       sensory: >-
         Sight: low gas jets, coal fire, long stair shadow, brass and dark oak.
         Sound: the pendulum's too-frequent beat, the fire's mutter, a pipe
-        somewhere above. Smell: beeswax, coal, pipe tobacco. Texture: worsted
-        blanket, polished banister, warm hearthrug.
+        somewhere above, the coal shifting. Smell: beeswax, coal, pipe tobacco.
+        Texture: worsted blanket, polished banister, warm hearthrug, the fire's
+        warmth at knee height.
       spatial: >-
         One hall at the foot of the house. The portrait is above the mantel,
         the clock beside the stair, the settle to one side. South to the Garden
         Gate, north to the study, up to the back stairs, down to the servants'
-        hall.
+        hall. The fire is in the grate at the centre.
       atmosphere: >-
         Welcoming and a little watchful. The house is warm, and it is keeping
-        notes.
+        notes. The fire is tended, and the house is not saying by whom.
       motifs: >-
         The wrong pendulum, the bells, the portrait, the Welsh wool blanket over
-        the settle.
+        the settle, the coal fire's mutter.
       tone: >-
         Warm deadpan. The master's grandeur is played straight and undercut by
         the house itself.
@@ -63,7 +64,7 @@ rooms:
     title: The Study
     aliases: [boole study, study]
     description: |-
-      The study is lined with ledgers and warmed by a fire too small for the room, and you feel the cold at its edge. The ${item:item-truth-table} stands in the middle on a chalk-dusted easel, its slate crowded with figures, and four ${item:item-study-bell-pulls} hang beside the door, each handle stamped with one mark: a dot, a plus, a bar and a ringed plus. The ${item:item-ornament-box} keeps the mantelpiece company, and four candles wait on the desk beside the ${item:item-check-dial}: ${item:item-candle-00}, ${item:item-candle-01}, ${item:item-candle-10} and ${item:item-candle-11}. The fire gives a small protest and settles, and the room smells of ink, chalk and cold ash.
+      The study is lined with ledgers and warmed by a fire too small for the room, and you feel the cold at its edge. The ${item:item-truth-table} stands in the middle on a chalk-dusted easel, its slate crowded with figures, and four ${item:item-study-bell-pulls} hang beside the door, each handle stamped with one mark: a dot, a plus, a bar and a ringed plus. The ${item:item-ornament-box} keeps the mantelpiece company, and four candles wait on the desk beside the ${item:item-check-dial}: ${item:item-candle-00}, ${item:item-candle-01}, ${item:item-candle-10} and ${item:item-candle-11}. The fire gives a small protest and settles, and the room smells of ink, chalk and cold ash. A ${item:item-waste-paper-basket} waits by the desk, heaped with crumpled sheets, the top one smoothed flat again as if its sum had been given a second chance.
 
       The ${item:item-testimony-sheet} lies squared on the desk, four statements copied beneath a clerk's careful heading, with the ${item:item-black-seal} set beside it. The ${item:item-spill} and the ${item:item-snuffer} keep the candles company. The *north* door is set with a brass plate, and the plate is drilled with empty sockets under the words ADMITTANCE BY MARK. The phrase "the truth altar" is ${npc:npc-boole}'s, and it hangs there, pleased with itself. The operators' bells stay silent in their rooms below and above, though the wires beside the bell pulls hum faintly when the clock in the hall beats. *South* returns to the entrance hall.
     topicIds: [logical-operators]
@@ -116,18 +117,21 @@ rooms:
         - The truth table's notation block, giving A . B, A + B, NOT A and A ⊕ B (item text).
         - The door plate's legend, ADMITTANCE BY MARK (room prose).
       sensory: >-
-        Sight: chalk dust, firelight on slate, four stamped handles. Sound: the
-        fire, chalk on slate, bells somewhere. Smell: ink, chalk, cold ash.
-        Texture: slate, chalk, brass.
+        Sight: chalk dust, firelight on slate, four stamped handles, a wicker
+        basket of crossed-out sums. Sound: the fire, chalk on slate, bells
+        somewhere. Smell: ink, chalk, cold ash, paper dust. Texture: slate,
+        chalk, brass.
       spatial: >-
         One room. The truth table on its easel at the centre, the desk with the
         testimony sheet, dial and candles to one side, the ornament box on the
-        mantelpiece, four bell pulls beside the north door.
+        mantelpiece, four bell pulls beside the north door. The waste-paper
+        basket beside the desk.
       atmosphere: >-
         Working and watched. A room where something is being proved, and not
-        only by you.
+        only by you. The room keeps its false starts.
       motifs: >-
-        Chalk marks, the four operator marks, candles, the truth altar nickname.
+        Chalk marks, the four operator marks, candles, the truth altar nickname,
+        crossed-out sums.
       tone: >-
         Deadpan study warmth. The master's nickname is allowed to be grand
         because the room does not adopt it.
@@ -408,6 +412,24 @@ items:
         born 1815 in Lincoln, son of a shoemaker, professor at Queen's College
         Cork, died 1864, no aristocratic title. The AI's grandeur must not
         inflate this, and no course fact is left to the AI alone.
+
+  - id: item-coal-fire
+    name: coal fire
+    aliases: [coal fire, fire, grate, hall fire]
+    portable: false
+    refusalText: >-
+      The fire stays in its grate. It is burning for the room and not for
+      carrying, and the grate has the better claim on it.
+    description: >-
+      A coal fire banked low in the grate, its coals red at the heart and grey
+      at the edges. The warmth reaches no higher than your knees, and the brass
+      fender is polished where a brush has worked around it. It mutters to
+      itself, settles, and mutters again, the way a fire does when it has been
+      left to its own company.
+    initialRoom: room-entrance-hall
+    authoring:
+      useNotes: >-
+        Examinable fixture. Sets no flag and has no use beyond reading.
 
   - id: item-truth-table
     name: truth table
@@ -762,6 +784,24 @@ items:
         W7 2026-12-06 finding 13: the four stamped pulls looked usable but no
         name resolved. They are now one non-portable fixture whose refusal
         points to the operators' own bells.
+
+  - id: item-waste-paper-basket
+    name: waste-paper basket
+    aliases: [waste-paper basket, waste basket, paper basket, basket]
+    portable: false
+    refusalText: >-
+      The basket stays by the desk. Whatever is in it has been given up on once
+      already, and it is not yours to carry off.
+    description: >-
+      A wicker basket by the desk, heaped with crumpled sheets and the top one
+      smoothed flat again. The weave is worn at the rim where a hand has rested,
+      and one sheet shows a row of figures crossed out twice and a third attempt
+      begun beneath.
+    initialRoom: room-boole-study
+    authoring:
+      useNotes: >-
+        Examinable fixture. Sets no flag, carries no clue and has no use beyond
+        reading.
 
   - id: item-bell-board
     name: bell board

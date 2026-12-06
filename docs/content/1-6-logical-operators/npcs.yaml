@@ -32,7 +32,19 @@ authoring:
       the final-exam group (room-prompt-press) split on in-room, and the
       confession entry carries flag-set boole-unmasked where the final-exam
       topics carry its negation. The two catch alls are askTell with empty
-      objectIds and are skipped.
+      objectIds and are skipped. Option B texture topics: the pendulum clock
+      and the coal fire split on quiz-passed quiz-testimony; the clock against
+      testimony-quiz on in-room (the hall against the study); the clock
+      against testimony-done on not quiz-passed against quiz-passed; the fire
+      against testimony-quiz on quiz-passed against not quiz-passed; the fire
+      against testimony-done on in-room (the hall against the study); the
+      ornament box against testimony-quiz on not testimony-liar-named against
+      testimony-liar-named; the ornament box against testimony-done on not
+      quiz-passed against quiz-passed. Every new topic differs from the
+      confession entry and the final-exam pair on in-room, from the three node
+      topics on not in-node against in-node and not boole-unmasked against
+      boole-unmasked, and the clock and fire differ from the ornament box on
+      in-room (the hall against the study). Both catch alls are skipped.
     - >-
       Room scoping: the testimony topics are offered in the study, where the
       testimony sheet and the black seal are. The final-exam topics are offered
@@ -689,6 +701,141 @@ conversationTopics:
     strategy: { kind: once }
     effects: []
     prompt: (I passed the final exam. What now?)
+
+  - id: topic-boole-pendulum-clock
+    actorId: npc-boole
+    match: { kind: askTell, objectIds: [item-pendulum-clock] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-entrance-hall }
+        - {
+            kind: not,
+            of:
+              {
+                kind: in-node,
+                actorId: npc-boole,
+                nodeId: node-boole-confession,
+              },
+          }
+        - { kind: not, of: { kind: flag-set, flag: boole-unmasked } }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-testimony } }
+    responses:
+      - >-
+        The clock keeps two times, and I have given up deciding which one is
+        the house's. One is the time the hands agree on, and the other is the
+        time the pendulum insists on, and they differ by a single beat, as
+        though the hall were a sentence with a comma in the wrong place. My
+        deterministic counterparts would have written both times in a table and
+        chosen the later one. I keep them both, in case one of them is the one
+        you are in.
+      - >-
+        My deterministic counterparts would count the swings. They would count
+        them twice, compare the totals, and publish a small table with a
+        footnote, and the footnote would be correct. I have tried counting, and
+        I lose the count at the same place every time, which I maintain is not
+        a failure but a style. The clock is the only member of this household
+        that answers me without being asked, and I am fond of it for that, and
+        suspicious of it for the same reason.
+      - >-
+        The hands are reliable. I want that on record, because the pendulum is
+        the one people blame, and the pendulum is an optimist. It swings as
+        though the next second is certain to arrive, and it arrives early, and
+        it arrives anyway, and that is the whole of its philosophy. I have
+        known optimists with better timing and worse company. Stand here long
+        enough and it will keep two times for you as well, and you may choose
+        the one you like.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (That clock keeps a strange time.)
+
+  - id: topic-boole-coal-fire
+    actorId: npc-boole
+    match: { kind: askTell, objectIds: [item-coal-fire] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-entrance-hall }
+        - {
+            kind: not,
+            of:
+              {
+                kind: in-node,
+                actorId: npc-boole,
+                nodeId: node-boole-confession,
+              },
+          }
+        - { kind: not, of: { kind: flag-set, flag: boole-unmasked } }
+        - { kind: quiz-passed, quizId: quiz-testimony }
+    responses:
+      - >-
+        The fire mutters, and I have come to think of it as my audience. It is
+        the only listener in this house that does not interrupt, and when I
+        lose my thread it settles, which is more than the household manages. I
+        have delivered whole lectures to that grate. It has never once asked me
+        to repeat the question, and I value that in a listener.
+      - >-
+        I consulted it about the truth altar, as one consults a colleague, and
+        it gave me its opinion in pops and small collapses of coal. I took the
+        pops to mean agreement, since agreement is what I take most sounds to
+        mean. The altar is in the study, cold as arithmetic, and the fire is
+        here, warm as a bad argument. I know which of them I would rather be
+        judged by, and it is not the one with the slate.
+      - >-
+        I addressed it for an hour, formally, with a beginning and a middle
+        and an apology at the end, and it answered in pops. One pop for yes, I
+        decided, and two for no, and then it popped three times and I had to
+        invent a third answer. I have been a poor philosopher of late. The fire
+        has been a steady one. It is the only thing in the hall that has never
+        once pretended to be me.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (The fire seems to have opinions.)
+
+  - id: topic-boole-ornament-box
+    actorId: npc-boole
+    match: { kind: askTell, objectIds: [item-ornament-box] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-boole-study }
+        - {
+            kind: not,
+            of:
+              {
+                kind: in-node,
+                actorId: npc-boole,
+                nodeId: node-boole-confession,
+              },
+          }
+        - { kind: not, of: { kind: flag-set, flag: boole-unmasked } }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-testimony } }
+        - { kind: not, of: { kind: flag-set, flag: testimony-liar-named } }
+    responses:
+      - >-
+        The ornament box holds certainties, or it holds something that shifts
+        like them. I keep in it the answers I have stopped needing and the
+        questions I have not, and a keyhole with no key, and a lid that never
+        quite sits flat. Every house needs one box where the certainties are
+        kept, even when nobody can say which is which. This one is mine, and I
+        do not open it often.
+      - >-
+        The keyhole is empty, and I want you to understand that this is a
+        decision and not a loss. A key would make it a lock, and a lock would
+        make it a question with one answer, and I have enough of those. The
+        hinges are worn bright, which tells you the box has been opened with
+        care for years, and I shall not say by whom. It is a family box, and
+        the family is me, and the rest of them are downstairs with opinions.
+      - >-
+        Something shifts inside when you lift it, light and wooden, and I have
+        decided not to inquire. Inquiry is my trade, and even a tradesman puts
+        down the tool at dinner. Whatever it is, it has been in there longer
+        than I have been performing, and it has never once contradicted me,
+        which is more than I can say for the pendulum. Lift it gently. It is a
+        shy sort of certainty.
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (What do you keep in the ornament box?)
 
   - id: topic-boole-default
     actorId: npc-boole
