@@ -1,11 +1,12 @@
 // WR2-E1 — arrival nouns resolve to the accepted room scenery prose
-// (application-and-ui.md §5; the assistance-ward room card).
+// (application-and-ui.md §5; entry-interface/rooms.yaml room-arrival).
 // The state and bundle are in-memory fixtures only: no YAML, authored prose,
 // real storage, wall clock, random source or network is read by this test.
 import { describe, expect, it } from 'vitest';
 import { resolveGameCommand } from '../../src/application/commandResolution';
 import type { Effect } from '../../src/core/effects/Effect';
 import type { GameState } from '../../src/core/GameState';
+import { resolveScenery } from '../../src/core/commands/InteractionRules';
 import { loadVerbTable, makeTurnContext } from '../fixtures/parser';
 import {
   makeBundle,
@@ -16,16 +17,28 @@ import { messageTexts, stateSnapshot } from '../fixtures/wardW7Infrastructure';
 
 const ARRIVAL_ROOM_ID = 'room-arrival';
 
-// Verbatim from the accepted docs/content/entry-interface/rooms.yaml
-// `room-arrival` description; the code-owned scenery entry must reuse it.
+// Accepted code-owned arrival scenery text for the attendance record and mark
+// aliases (application-and-ui.md §5). The room card carries its own arrival
+// prose; this sentence is owned by InteractionRules.ts.
 const ARRIVAL_SCENERY_TEXT =
-  'The register lies open, a mark beside your name. The AI reads the mark aloud in a flat voice. The verdict is attention not satisfied.';
+  'The attendance record lies open, a mark beside your name. The AI reads the mark aloud in a flat voice.';
 
 const UNKNOWN_TEXT = "I don't understand that.";
+
+// Every alias the arrival scenery declares (InteractionRules.ts SCENERY).
+const ARRIVAL_ALIASES: readonly string[] = [
+  'register',
+  'attendance record',
+  'record',
+  'mark',
+  'the record',
+  'the mark',
+];
 
 const ARRIVAL_PHRASES: readonly string[] = [
   'examine register',
   'examine attendance record',
+  'examine the record',
   'look at the record',
   'examine the mark',
 ];
@@ -48,27 +61,31 @@ function arrivalState(): GameState {
   );
 }
 
+async function expectArrivalScenery(raw: string): Promise<void> {
+  const table = await loadVerbTable();
+  const state = arrivalState();
+  const bundle = makeBundle({ emptyContent: true });
+  const before = stateSnapshot(state);
+  const command = resolveGameCommand(raw, state, bundle);
+  const handler = table.getCommandHandler(command);
+  expect(handler, 'the resolved verb must have a handler').toBeTypeOf(
+    'function',
+  );
+
+  const effects: readonly Effect[] =
+    handler?.(command, makeTurnContext({ state, bundle, command })) ?? [];
+
+  expect(messageTexts(effects)).toEqual([ARRIVAL_SCENERY_TEXT]);
+  expect(effects).toHaveLength(1);
+  expect(messageTexts(effects).includes(UNKNOWN_TEXT)).toBe(false);
+  expect(command.kind).toBe('examine');
+  expect(stateSnapshot(state)).toBe(before);
+}
+
 describe('WR2-E1 — arrival nouns resolve to scenery (application-and-ui.md §5)', () => {
   for (const raw of ARRIVAL_PHRASES) {
     it(`WR2-E1: '${raw}' returns one in-world scenery message and changes no state`, async () => {
-      const table = await loadVerbTable();
-      const state = arrivalState();
-      const bundle = makeBundle({ emptyContent: true });
-      const before = stateSnapshot(state);
-      const command = resolveGameCommand(raw, state, bundle);
-      const handler = table.getCommandHandler(command);
-      expect(handler, 'the resolved verb must have a handler').toBeTypeOf(
-        'function',
-      );
-
-      const effects: readonly Effect[] =
-        handler?.(command, makeTurnContext({ state, bundle, command })) ?? [];
-
-      expect(messageTexts(effects)).toEqual([ARRIVAL_SCENERY_TEXT]);
-      expect(effects).toHaveLength(1);
-      expect(messageTexts(effects).includes(UNKNOWN_TEXT)).toBe(false);
-      expect(command.kind).toBe('examine');
-      expect(stateSnapshot(state)).toBe(before);
+      await expectArrivalScenery(raw);
     });
   }
 });
@@ -78,47 +95,22 @@ describe('WR2-E1 — arrival nouns resolve to scenery (application-and-ui.md §5
 // into one boolean per entry via names.some(...), and resolveScenery() counts
 // matching entries, so several matching aliases still resolve unambiguously.
 describe('VERIFICATION — bare record and mark aliases resolve to the same arrival scenery', () => {
-  it("VERIFICATION: 'examine record' returns one in-world scenery message and changes no state", async () => {
-    const table = await loadVerbTable();
+  for (const raw of ['examine record', 'examine mark']) {
+    it(`VERIFICATION: '${raw}' returns one in-world scenery message and changes no state`, async () => {
+      await expectArrivalScenery(raw);
+    });
+  }
+});
+
+// P-10: all six aliases name the one arrival scenery entry, so none is
+// ambiguous between rows and none falls through to an item or actor name.
+describe('P-10 — every arrival alias resolves to the single scenery entry', () => {
+  it('P-10: the six aliases all resolve to scenery-arrival-register', () => {
     const state = arrivalState();
-    const bundle = makeBundle({ emptyContent: true });
-    const before = stateSnapshot(state);
-    const raw = 'examine record';
-    const command = resolveGameCommand(raw, state, bundle);
-    const handler = table.getCommandHandler(command);
-    expect(handler, 'the resolved verb must have a handler').toBeTypeOf(
-      'function',
-    );
-
-    const effects: readonly Effect[] =
-      handler?.(command, makeTurnContext({ state, bundle, command })) ?? [];
-
-    expect(messageTexts(effects)).toEqual([ARRIVAL_SCENERY_TEXT]);
-    expect(effects).toHaveLength(1);
-    expect(messageTexts(effects).includes(UNKNOWN_TEXT)).toBe(false);
-    expect(command.kind).toBe('examine');
-    expect(stateSnapshot(state)).toBe(before);
-  });
-
-  it("VERIFICATION: 'examine mark' returns one in-world scenery message and changes no state", async () => {
-    const table = await loadVerbTable();
-    const state = arrivalState();
-    const bundle = makeBundle({ emptyContent: true });
-    const before = stateSnapshot(state);
-    const raw = 'examine mark';
-    const command = resolveGameCommand(raw, state, bundle);
-    const handler = table.getCommandHandler(command);
-    expect(handler, 'the resolved verb must have a handler').toBeTypeOf(
-      'function',
-    );
-
-    const effects: readonly Effect[] =
-      handler?.(command, makeTurnContext({ state, bundle, command })) ?? [];
-
-    expect(messageTexts(effects)).toEqual([ARRIVAL_SCENERY_TEXT]);
-    expect(effects).toHaveLength(1);
-    expect(messageTexts(effects).includes(UNKNOWN_TEXT)).toBe(false);
-    expect(command.kind).toBe('examine');
-    expect(stateSnapshot(state)).toBe(before);
+    for (const alias of ARRIVAL_ALIASES) {
+      expect(resolveScenery(alias, state), alias).toBe(
+        'scenery-arrival-register',
+      );
+    }
   });
 });

@@ -42,8 +42,10 @@ Boot sequence (`src/main.ts`):
    - New Game calls `Game.newGame()`.
 7. The chosen action starts the session and emits the initial room description
    as a buffered `GameEvent[]` batch, which the views render. The title overlay
-   is removed only after that first batch has been published, so the player
-   never sees an empty terminal.
+   is modal: it covers an empty log at boot, and the chrome behind it is inert
+   for pointer and keyboard until it is removed. It is removed only after that
+   first batch has been published, so the first thing revealed is the initial
+   room description, not an empty terminal.
 8. Restart from a won/lost state uses the `restart` meta action (§4.1), which
    replaces the session like New Game and clears the `output-log` transcript.
 
@@ -301,10 +303,9 @@ save keeps its previous contents.
 emitted, so the fresh or restored room is the only location left in the log and
 any earlier end message or pre-import room description is gone. A failed import
 keeps the live game and its existing transcript (§4.1). `newGame` and
-`continueGame` leave the boot objective and controls at the top of the
-transcript and append the initial or restored batch beneath them. `newGame` and
-`restart` write the freshly created state through the same seam, so Continue
-after a reload starts the new game. An import writes no storage key
+`continueGame` start the transcript with the initial or restored batch.
+`newGame` and `restart` write the freshly created state through the same seam,
+so Continue after a reload starts the new game. An import writes no storage key
 ([storage-schema.md §11](storage-schema.md#11-flow)). A reloaded end state does
 not re-emit `game-won` or `game-over` ([storage-schema.md §7](storage-schema.md#7-restore-time-derivation)).
 
@@ -1039,6 +1040,14 @@ The app uses plain DOM and one stylesheet (`src/ui/style.css`). No UI framework.
 `aside` holds `ScorePanel` and `#saves-panel`. `.title-overlay` offers Continue
 and New Game.
 
+While `.title-overlay` is visible, every chrome element behind it is inert for
+pointer and keyboard: the titlebar (including the theme toggle), the tab bar,
+the help panel, the workspace and the footer links. Inertness is removed when
+the overlay is dismissed after the first published batch. The theme toggle is
+therefore deliberately not usable before then, which is intended behaviour, not
+a bug. The overlay carries modal dialog semantics: `role="dialog"`,
+`aria-modal="true"` and `aria-labelledby` pointing at its heading.
+
 `.window-footer` holds two external links, "Licences" to the repository NOTICE
 and "Source code" to the repository, both with `target="_blank"` and
 `rel="noopener noreferrer"`. It is in the DOM from boot under the title overlay
@@ -1053,8 +1062,8 @@ tab. Each tab carries `aria-controls` for its panel and each panel carries
 and `tabIndex=0`, and the other two carry `aria-selected="false"` and
 `tabIndex=-1`. Arrow keys, Home and End move focus between tabs in DOM order.
 Switching a tab toggles `hidden` on the three ARIA panels and updates
-`aria-selected` and `tabIndex`. The overlay stays above the tabs until the
-first batch has been published, then dismisses.
+`aria-selected` and `tabIndex`. The overlay stays above the tabs until it
+dismisses.
 
 The Game tab keeps the score visible. The Help tab hides the `aside`. The Saves
 tab hides `ScorePanel` while revealing the save controls and slot list.

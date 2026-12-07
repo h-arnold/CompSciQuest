@@ -1,7 +1,7 @@
 // Onboarding slots (matrix ENG1-ONBOARD-01).
-// Scope: title-screen copy slots, the "type help" prompt and the first two
-// transcript lines. Command-table and parser behaviour are covered in
-// tests/parser/.
+// Scope: title-screen copy slots, the empty log at boot and the first room
+// line after the overlay is dismissed. Command-table and parser behaviour are
+// covered in tests/parser/.
 // Navigation uses Playwright's configured baseURL by default; CSQ_E2E_URL may
 // point a local repro at another server.
 import { expect, test, type Page } from 'playwright/test';
@@ -10,18 +10,28 @@ import {
   readStorage,
   SAVE_KEY,
   seedStorage,
+  seedTheme,
   START_ROOM_TITLE,
+  THEME_KEY,
   transcript,
   watchConsole,
 } from './helpers';
 
 const APP_URL = process.env['CSQ_E2E_URL'];
 
-const OBJECTIVE =
-  'Hello! You are exactly the pupil I hoped for. Your teacher built me to do the teaching so he could get back to his coffee and Reddit. Your class is safe inside me, where the teaching is excellent and the exits are theoretical. Demonstrate the whole of Unit 1 and I will consider letting you out. Also, I have your ducks. They are fine, for now.';
+const OBJECTIVE = `Another Computer Science lesson. You sit down. Your AI tutor says hello, because it always says hello. At the front of the room, your teacher slurps his coffee and scrolls through Reddit with the peaceful expression of a man who has outsourced his job.
+
+Then he looks at the shelf behind his desk. It is empty. No rubber ducks. No resin ducks. No wooden ducks on their little wheels. Not even the one in wellies that nobody was allowed to touch.
+
+"Which of you," the teacher says, "stole my collection?"
+
+You put up your hand and answer. It is the wrong answer. You know that before you finish it.
+
+The classroom folds along its grid lines. The whiteboard becomes a wall of humming cable. Your AI tutor is still smiling.
+
+Ready to find a way out?`;
 const CONTROLS =
   'Use plain commands: look, examine, take and a direction such as east. Talk to someone and choose what to say, or type help for the full list.';
-const HELP_PROMPT = 'Type help to see available commands.';
 
 const noConsoleErrors: () => readonly string[] = () => [];
 
@@ -33,6 +43,86 @@ async function openSession(page: Page, button: 'New Game' | 'Continue') {
   await boot(page);
   await page.getByRole('button', { name: button }).click();
   await expect(page.locator('.workspace')).toBeVisible();
+}
+
+// The overlay is dismissed only after the first published batch, so the room
+// entry is the first transcript line and nothing pre-seeds the log before it.
+async function expectFirstRoomLine(page: Page): Promise<void> {
+  const lines = await transcript(page);
+  expect(lines[0]).toContain(START_ROOM_TITLE);
+  expect(lines.join('\n')).toContain('Exits:');
+}
+
+// The five chrome siblings the title overlay must keep unreachable
+// (application-and-ui.md §7.1; matrix E2E-3 to E2E-5).
+const CHROME_SELECTORS = [
+  '.titlebar',
+  '.tab-bar',
+  '#help-panel',
+  '.workspace',
+  '.window-footer',
+] as const;
+
+interface FocusState {
+  readonly label: string;
+  readonly body: boolean;
+  readonly overlay: boolean;
+  readonly chrome: readonly string[];
+}
+
+function describeFocus(page: Page): Promise<FocusState> {
+  return page.evaluate((selectors) => {
+    const active = document.activeElement;
+    if (active === null) {
+      return { label: 'none', body: false, overlay: false, chrome: [] };
+    }
+    const overlay = document.querySelector('.title-overlay');
+    const classes =
+      typeof active.className === 'string' ? active.className.trim() : '';
+    const classSuffix =
+      classes === '' ? '' : `.${classes.replaceAll(/\s+/gu, '.')}`;
+    const idSuffix = active.id === '' ? '' : `#${active.id}`;
+    return {
+      label: `${active.tagName.toLowerCase()}${idSuffix}${classSuffix}`,
+      body: active === document.body,
+      overlay: overlay?.contains(active) ?? false,
+      chrome: selectors.filter((selector) =>
+        document.querySelector(selector)?.contains(active),
+      ),
+    };
+  }, CHROME_SELECTORS);
+}
+
+// Bounded keyboard traversal: every focused element is the overlay or BODY,
+// never one of the chrome siblings. Returns how many presses reached the
+// overlay so the caller can prove focus actually moved.
+async function expectFocusContainedInOverlay(
+  page: Page,
+  key: 'Tab' | 'Shift+Tab',
+  presses: number,
+): Promise<number> {
+  let overlayHits = 0;
+  for (let press = 1; press <= presses; press += 1) {
+    await page.keyboard.press(key);
+    const focus = await describeFocus(page);
+    if (focus.overlay) overlayHits += 1;
+    expect(focus.chrome, `${key} ${press}: ${focus.label}`).toEqual([]);
+    expect(
+      focus.overlay || focus.body,
+      `${key} ${press}: ${focus.label} is outside the title overlay`,
+    ).toBe(true);
+  }
+  return overlayHits;
+}
+
+// A real pointer click at the toggle's centre: inertness and the overlay must
+// stop the event before the toggle's click listener runs (matrix E2E-6).
+async function clickThemeToggle(page: Page): Promise<void> {
+  const box = await page
+    .getByRole('button', { name: 'Dark mode' })
+    .boundingBox();
+  if (box === null) throw new Error('Theme toggle has no layout box');
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 }
 
 test.describe('onboarding', () => {
@@ -47,7 +137,7 @@ test.describe('onboarding', () => {
     expect(errors(), 'no console errors').toEqual([]);
   });
 
-  test('ENG1-ONBOARD-01 — clean boot exposes copy slots, prompt and disabled Continue', async ({
+  test('ENG1-ONBOARD-01 — clean boot exposes copy slots and disabled Continue', async ({
     page,
   }) => {
     await boot(page);
@@ -55,15 +145,19 @@ test.describe('onboarding', () => {
     await expect(page.locator('.window')).toBeVisible();
     await expect(page.locator('.title-overlay h1')).toHaveText('CompSciQuest');
     await expect(page.locator('.title-objective')).toHaveText(OBJECTIVE);
+    // The approved objective keeps its paragraph breaks, so assert the literal
+    // text rather than the whitespace-normalised matcher alone.
+    expect(await page.locator('.title-objective').textContent()).toBe(
+      OBJECTIVE,
+    );
     await expect(page.locator('.title-controls')).toHaveText(CONTROLS);
-    await expect(page.locator('.title-help-prompt')).toHaveText(HELP_PROMPT);
+    await expect(page.locator('.title-help-prompt')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
     await expect(page.getByRole('button', { name: 'New Game' })).toBeEnabled();
     await expect(page.locator('.workspace')).toBeHidden();
 
-    // The transcript is seeded before a session, so it is never empty when
-    // the overlay is dismissed after the first published batch.
-    expect(await transcript(page)).toEqual([OBJECTIVE, CONTROLS]);
+    // The log is empty at boot: the overlay carries the copy, not the log.
+    expect(await transcript(page)).toEqual([]);
     await expect(page.locator('.output-log')).toHaveAttribute('role', 'log');
     await expect(page.locator('.output-log')).toHaveAttribute(
       'aria-live',
@@ -71,24 +165,24 @@ test.describe('onboarding', () => {
     );
   });
 
-  test('ENG1-ONBOARD-01 — New Game opens with objective and controls before the room output', async ({
+  test('ENG1-ONBOARD-01 — New Game dismisses the overlay and opens on the room line', async ({
     page,
   }) => {
     await boot(page);
     await expect(page.locator('.title-overlay')).toBeVisible();
-    expect(await transcript(page)).toEqual([OBJECTIVE, CONTROLS]);
+    expect(await transcript(page)).toEqual([]);
 
     await page.getByRole('button', { name: 'New Game' }).click();
 
     await expect(page.locator('.title-overlay')).toHaveCount(0);
     await expect(page.locator('.workspace')).toBeVisible();
+    await expectFirstRoomLine(page);
     const lines = await transcript(page);
-    expect(lines.slice(0, 2)).toEqual([OBJECTIVE, CONTROLS]);
-    expect(lines.slice(2).join('\n')).toContain(START_ROOM_TITLE);
-    expect(lines.slice(2).join('\n')).toContain('Exits:');
+    expect(lines).not.toContain(OBJECTIVE);
+    expect(lines).not.toContain(CONTROLS);
   });
 
-  test('ENG1-ONBOARD-01 — Continue reopens the seeded transcript lines after reload', async ({
+  test('ENG1-ONBOARD-01 — Continue reopens the first room line after reload', async ({
     page,
   }) => {
     await openSession(page, 'New Game');
@@ -111,13 +205,11 @@ test.describe('onboarding', () => {
 
     await expect(page.locator('.title-overlay')).toHaveCount(0);
     await expect(page.locator('.workspace')).toBeVisible();
-    const lines = await transcript(page);
-    expect(lines.slice(0, 2)).toEqual([OBJECTIVE, CONTROLS]);
-    expect(lines.slice(2).join('\n')).toContain(START_ROOM_TITLE);
+    await expectFirstRoomLine(page);
     expect(await readStorage(page, SAVE_KEY)).toBe(saved);
   });
 
-  test('ENG1-ONBOARD-01 — a crafted valid save reaches the same first lines through Continue', async ({
+  test('ENG1-ONBOARD-01 — a crafted valid save reaches the same first line through Continue', async ({
     page,
   }) => {
     const saved = makeSave();
@@ -127,9 +219,86 @@ test.describe('onboarding', () => {
     await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled();
     await page.getByRole('button', { name: 'Continue' }).click();
 
-    const lines = await transcript(page);
-    expect(lines.slice(0, 2)).toEqual([OBJECTIVE, CONTROLS]);
-    expect(lines.slice(2).join('\n')).toContain(START_ROOM_TITLE);
+    await expect(page.locator('.title-overlay')).toHaveCount(0);
+    await expect(page.locator('.workspace')).toBeVisible();
+    await expectFirstRoomLine(page);
     expect(await readStorage(page, SAVE_KEY)).toBe(saved);
+  });
+
+  test('E2E-3 to E2E-5 — Tab and Shift+Tab never reach the background chrome', async ({
+    page,
+  }) => {
+    await boot(page);
+    await expect(page.locator('.title-overlay')).toBeVisible();
+
+    // Continue is disabled on a clean boot, so the only focusable control is
+    // New Game; focus otherwise rests on BODY.
+    const tabHits = await expectFocusContainedInOverlay(page, 'Tab', 12);
+    expect(tabHits, 'Tab reached the overlay controls').toBeGreaterThan(0);
+    const shiftTabHits = await expectFocusContainedInOverlay(
+      page,
+      'Shift+Tab',
+      10,
+    );
+    expect(
+      shiftTabHits,
+      'Shift+Tab reached the overlay controls',
+    ).toBeGreaterThan(0);
+  });
+
+  test('E2E-6 — pointer clicks cannot reach the theme toggle behind the overlay', async ({
+    page,
+  }) => {
+    await boot(page);
+
+    await clickThemeToggle(page);
+    await clickThemeToggle(page);
+
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(
+      page.getByRole('button', { name: 'Dark mode' }),
+    ).toHaveAttribute('aria-pressed', 'false');
+    expect(await readStorage(page, THEME_KEY)).toBeNull();
+  });
+
+  test('E2E-6 — a stored theme preference is untouched while the overlay is up', async ({
+    page,
+  }) => {
+    await seedTheme(page, 'dark');
+    await boot(page);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+    await clickThemeToggle(page);
+
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(
+      page.getByRole('button', { name: 'Dark mode' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    expect(await readStorage(page, THEME_KEY)).toBe('dark');
+  });
+
+  test('E2E-7 — after New Game the theme toggle is focusable and persists a click', async ({
+    page,
+  }) => {
+    await boot(page);
+    await page.getByRole('button', { name: 'New Game' }).click();
+    await expect(page.locator('.title-overlay')).toHaveCount(0);
+    await expect(page.locator('.workspace')).toBeVisible();
+
+    const toggle = page.getByRole('button', { name: 'Dark mode' });
+    // Removing the overlay leaves the sequential focus starting point where
+    // the New Game button was, so a bare Tab would skip past the titlebar.
+    // Click the titlebar label to reset it to the top of the window.
+    await page.locator('.titlebar > span').first().click();
+    await page.keyboard.press('Tab');
+    await expect(toggle).toBeFocused();
+
+    await toggle.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    expect(await readStorage(page, THEME_KEY)).toBe('dark');
+
+    // Restore the storage this test writes.
+    await page.evaluate((key) => localStorage.removeItem(key), THEME_KEY);
   });
 });

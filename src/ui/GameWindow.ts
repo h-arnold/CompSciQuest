@@ -22,7 +22,7 @@ import { ScorePanel } from './ScorePanel';
 import { SlotsPanel } from './SlotsPanel';
 import { TabBar } from './TabBar';
 import { Terminal } from './Terminal';
-import { DEFAULT_TITLE_COPY, TitleScreen } from './TitleScreen';
+import { TitleScreen } from './TitleScreen';
 
 export interface GameWindowDependencies {
   readonly game: Game;
@@ -59,6 +59,8 @@ export class GameWindow {
   private readonly footer: HTMLElement;
   private readonly statusElement: HTMLElement;
   private readonly titleScreen: TitleScreen;
+  // Chrome that sits behind the modal title overlay (application-and-ui.md §7.1).
+  private readonly chrome: readonly HTMLElement[];
   private overlayDismissed = false;
   private publishCount = 0;
   // First line of the turn in progress. Batches published during the turn keep
@@ -73,13 +75,6 @@ export class GameWindow {
     this.game = dependencies.game;
     this.bundle = dependencies.bundle;
     this.loadResult = dependencies.loadResult;
-
-    // Batch E1: objective and controls open the transcript before any published
-    // batch, so the player never sees an empty log (application-and-ui.md §2).
-    this.outputLog.appendPlain([
-      DEFAULT_TITLE_COPY.objective,
-      DEFAULT_TITLE_COPY.controls,
-    ]);
 
     this.element = document.createElement('div');
     this.element.className = 'window';
@@ -157,6 +152,16 @@ export class GameWindow {
       this.titleScreen.element,
       this.footer,
     );
+    this.chrome = [
+      titlebar,
+      this.tabBar.element,
+      this.helpPanel.element,
+      this.workspace,
+      this.footer,
+    ];
+    // The title overlay is modal from boot: nothing behind it is reachable by
+    // pointer or keyboard until the first published batch dismisses it.
+    this.setChromeInert(true);
 
     dependencies.bus.subscribe((event) => {
       this.publishCount += 1;
@@ -336,12 +341,21 @@ export class GameWindow {
     this.hintPanel.refresh(data);
   }
 
+  // `inert` is the reflected boolean property; the real DOM maps it to the
+  // inert attribute, which blocks both pointer and keyboard interaction.
+  private setChromeInert(isInert: boolean): void {
+    for (const element of this.chrome) {
+      element.inert = isInert;
+    }
+  }
+
   private dismissOverlayAfterFirstBatch(): void {
     if (this.overlayDismissed) {
       return;
     }
     this.overlayDismissed = true;
     this.titleScreen.element.remove();
+    this.setChromeInert(false);
     this.workspace.hidden = false;
     this.outputLog.scrollToLatest();
   }

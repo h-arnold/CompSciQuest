@@ -46,7 +46,7 @@ const SCENERY: readonly SceneryDefinition[] = [
       'the mark',
     ],
     description:
-      'The register lies open, a mark beside your name. The AI reads the mark aloud in a flat voice. The verdict is attention not satisfied.',
+      'The attendance record lies open, a mark beside your name. The AI reads the mark aloud in a flat voice.',
   },
   {
     id: 'scenery-shade-cards',
