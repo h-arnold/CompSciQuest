@@ -37,11 +37,24 @@ const targetedUseShape = z.object({
   requires: z.array(z.string()).optional(),
   effects: z.array(targetedUseEffectShape),
 });
+// The put row mirrors the use row: the effect shape stays shared so an
+// out-of-union kind is kept verbatim for the authoring gate. Unsupported row
+// keys are a validator rule, so no `.strict()` here (targeted-puts plan §2.7).
+const targetedPutShape = z.object({
+  itemId: z.string().optional(),
+  roomId: z.string(),
+  effects: z.array(targetedUseEffectShape).optional(),
+  text: z.string().optional(),
+  speaksItemText: z.boolean().optional(),
+  speaksTargetText: z.boolean().optional(),
+  destroysItem: z.boolean().optional(),
+});
 const itemShape = entryShape.extend({
   useText: useTextShape.optional(),
   interactionText: useTextShape.optional(),
   unlockText: z.string().optional(),
   targetedUses: z.array(targetedUseShape).optional(),
+  targetedPuts: z.array(targetedPutShape).optional(),
   // D3: only the literal `duck` marks an optional collectible; any other
   // value fails this shape (content-toolchain.md §2).
   collection: z.literal('duck').optional(),

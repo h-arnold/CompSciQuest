@@ -136,6 +136,16 @@ describe('indirect chute protection (real generated cards)', () => {
     expect(effects.filter((effect) => effect.kind === 'transfer-item')).toEqual(
       [],
     );
+    // TP-MIG-03: the real cartridge card's success line is what is spoken.
+    const cartridgeLine =
+      bundle.items.getById(CARTRIDGE_ID)?.interactionText?.success;
+    expect(
+      cartridgeLine,
+      'the real cartridge card must carry interactionText.success',
+    ).toBeTypeOf('string');
+    expect(effects.filter(isMessage)).toEqual([
+      { kind: 'message', text: cartridgeLine },
+    ]);
     applyEffects(state, bundle, effects);
     expect(state.player.lives).toBe(4);
     expect(state.player.inventory).not.toContain(CARTRIDGE_ID);

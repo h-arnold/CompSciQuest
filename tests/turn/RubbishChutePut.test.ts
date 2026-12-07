@@ -1,17 +1,19 @@
 // Red-first tests for the put seam extension (application-and-ui.md §5.1/§5.2;
 // matrix rows RC-PUT-01 to RC-PUT-11, with RC-PUT-11 covered by RC-PUT-02/03):
 // wildcard rows, row effects, the expanded `destroysItem` removal and the
-// destructive-row refusals. Rows are driven through the real PUT_INTERACTIONS
-// table and the real put handler; no row is injected and no production file is
-// edited here. The real-card protection rows (RC-PUT-12..19) live in
+// destructive-row refusals. The chute rows come from the fixture mirror of the
+// migrated card (targeted-puts plan §4 Slice 4) and run through the real put
+// handler; only the non-migrating shed-plate row still reads PUT_INTERACTIONS.
+// No row is injected into the runtime and no production file is edited here.
+// The real-card protection rows (RC-PUT-12..19) live in
 // RubbishChuteProtection.test.ts. Every collaborator is injected: no authored
 // YAML, storage, clock, Math.random or network is used.
 import { describe, expect, it } from 'vitest';
 import { PUT_INTERACTIONS } from '../../src/core/commands/interactionTables';
-import type { PutInteraction } from '../../src/core/commands/interactionTables';
 import { PROTECTED_ITEM_REFUSAL } from '../../src/core/commands/PuzzleItemProtection';
 import { CARRYING_PUT_REFUSAL } from '../../src/core/commands/verbs/index';
 import type { ContentBundle } from '../../src/content/ContentBundle';
+import type { TargetedPut } from '../../src/content/ItemDefinition';
 import { LOCAL_AREA_ID } from '../fixtures/localBundle';
 import {
   applyEffects,
@@ -42,31 +44,35 @@ import {
   shedPlateItem,
 } from '../fixtures/rubbishChute';
 
-function chuteRows(): readonly PutInteraction[] {
-  return PUT_INTERACTIONS.filter(
-    (row) => row.roomId === SERVANTS_HALL_ID && row.targetId === CHUTE_ID,
+// The chute's put rows live on the migrated card, mirrored by the fixture
+// (targeted-puts plan §4 Slice 4); the shed-plate row is still table-owned.
+type ChuteRow = Pick<
+  TargetedPut,
+  'itemId' | 'roomId' | 'text' | 'speaksTargetText' | 'speaksItemText'
+>;
+
+function chuteRows(): readonly ChuteRow[] {
+  return (chuteItem().targetedPuts ?? []).filter(
+    (row) => row.roomId === SERVANTS_HALL_ID,
   );
 }
 
-function wildcardChuteRow(): PutInteraction | undefined {
+function wildcardChuteRow(): ChuteRow | undefined {
   const rows = chuteRows().filter((row) => row.itemId === undefined);
   expect(
     rows,
-    'PUT_INTERACTIONS must hold exactly one wildcard chute row',
+    'the chute card must hold exactly one wildcard put row',
   ).toHaveLength(1);
   return rows[0];
 }
 
-function cartridgeChuteRow(): PutInteraction | undefined {
+function cartridgeChuteRow(): ChuteRow | undefined {
   return chuteRows().find((row) => row.itemId === CARTRIDGE_ID);
 }
 
-function requireRow(
-  row: PutInteraction | undefined,
-  label: string,
-): PutInteraction {
+function requireRow<T>(row: T | undefined, label: string): T {
   if (row === undefined) {
-    throw new Error(`PUT_INTERACTIONS must hold the ${label} chute row`);
+    throw new Error(`the ${label} row must be present`);
   }
   return row;
 }
@@ -74,8 +80,14 @@ function requireRow(
 // The reply a row speaks: its literal text, else the card line of the item the
 // row speaks for (`speaksTargetText` for a put target, `speaksItemText` for the
 // put item), in the amended contract's preference order.
+interface ReplyRow {
+  readonly text?: string;
+  readonly speaksTargetText?: boolean;
+  readonly speaksItemText?: boolean;
+}
+
 function rowText(
-  row: PutInteraction,
+  row: ReplyRow,
   command: { readonly itemId: string; readonly targetId: string },
   bundle: ContentBundle,
 ): string {
@@ -174,7 +186,7 @@ describe('put seam extension (application-and-ui.md §5.1/§5.2)', () => {
     );
   });
 
-  it('RC-PUT-04: the cartridge-specific row wins over the wildcard row in the real table', () => {
+  it('RC-PUT-04: the cartridge-specific card row wins over the card wildcard row', () => {
     const cartridge = cartridgeItem();
     const chute = chuteItem();
     const state = chuteState({ inventory: [CARTRIDGE_ID] });

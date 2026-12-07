@@ -986,19 +986,31 @@ items:
         You lean in over the lip of the hatch, one hand on the frame. The shaft
         below is cold and patient, and the dark does not hurry.
     initialRoom: room-servants-hall
+    targetedPuts:
+      - roomId: room-servants-hall
+        destroysItem: true
+        speaksTargetText: true
+      - itemId: item-comic-sans-cartridge
+        roomId: room-servants-hall
+        destroysItem: true
+        speaksItemText: true
+        effects:
+          - { kind: change-lives, delta: 1, reason: cartridge reward }
     authoring:
       useNotes: >-
-        PUT any carried item in the chute: the code-owned PUT row speaks
-        interactionText.success and destroys the item. The
-        item-comic-sans-cartridge row speaks that card's interactionText.success
-        and grants one life. USE chute, including LOOK IN chute, speaks
-        useText.success and then fires hazard-rubbish-chute. USE tea towel on
-        chute sets chute-lashed (tea towel targetedUses), the hazard's
-        counterplay. The chute sets no flag itself. PUT refuses any carried
-        item that can still contribute a flag to an unsolved puzzle, an
-        unpassed win-gating quiz, or an exit whose target room still needs a
-        producer, directly or through another rule or conversation topic, and
-        each of those stops protecting its items once it is done.
+        PUT any carried item in the chute matches the card-owned wildcard
+        targetedPuts row (no itemId), which speaks this chute's
+        interactionText.success and destroys the item. The specific
+        item-comic-sans-cartridge row speaks that card's interactionText.success,
+        destroys the cartridge and grants one life (change-lives +1). USE chute,
+        including LOOK IN chute, speaks useText.success and then fires
+        hazard-rubbish-chute. USE tea towel on chute sets chute-lashed (tea
+        towel targetedUses), the hazard's counterplay. The chute sets no flag
+        itself. PUT refuses any carried item that can still contribute a flag
+        to an unsolved puzzle, an unpassed win-gating quiz, or an exit whose
+        target room still needs a producer, directly or through another rule or
+        conversation topic, and each of those stops protecting its items once
+        it is done.
       telegraph: >-
         The shaft drops further than the house is tall, the slack cord lets the
         hatch swing, and the air smells of iron and nothing at all.

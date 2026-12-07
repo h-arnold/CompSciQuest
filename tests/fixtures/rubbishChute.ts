@@ -70,6 +70,22 @@ export function chuteItem(
     description: 'A narrow chute opens in the wall.',
     initialRoom: SERVANTS_HALL_ID,
     interactionText: { success: CHUTE_CARD_LINE },
+    // The migrated card owns both chute put rows and the runtime reads them
+    // from the target item, so they outrank the remaining table rows
+    // (targeted-puts plan §2.2, §4 Slice 4). The cartridge is the put item,
+    // not the target, so cartridgeItem() carries none of these rows.
+    targetedPuts: [
+      { roomId: SERVANTS_HALL_ID, destroysItem: true, speaksTargetText: true },
+      {
+        itemId: CARTRIDGE_ID,
+        roomId: SERVANTS_HALL_ID,
+        destroysItem: true,
+        speaksItemText: true,
+        effects: [
+          { kind: 'change-lives', delta: 1, reason: 'cartridge reward' },
+        ],
+      },
+    ],
     ...overrides,
   };
 }

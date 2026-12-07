@@ -141,6 +141,16 @@ export interface ExitDefinition {
 }
 
 // src/content/ItemDefinition.ts
+export interface TargetedPut {
+  readonly itemId?: string; // the put item; omit to match any item
+  readonly roomId: string;
+  readonly effects?: readonly Effect[];
+  readonly text?: string;
+  readonly speaksItemText?: boolean;
+  readonly speaksTargetText?: boolean;
+  readonly destroysItem?: boolean;
+}
+
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
@@ -164,6 +174,7 @@ export interface ItemDefinition {
     readonly requires?: readonly string[];
     readonly effects: readonly Effect[];
   }[]; // optional targeted `use <item> on <target>` rows; omit when absent (§5.2, areas.md §7)
+  readonly targetedPuts?: readonly TargetedPut[]; // optional `put <item> into <target>` rows declared on the target item; omit when absent (§5.2, areas.md §7)
   readonly collection?: 'duck'; // a collectible duck; omit otherwise
 }
 ```
@@ -491,10 +502,14 @@ flags and item transfers as described above.
 An item still required by an unsolved puzzle is protected from the generic
 transfer paths. The same protection covers gate items for exits the player
 still needs, including exits into rooms not yet visited
-([puzzles.md §2](puzzles.md#2-model)). An unmatched
-`put`, a destructive `put` row and a `give` without an authored `transfer-item`
-effect refuse in world and leave state unchanged, so the actor and the item
-stay where they were. `show` has no built-in transfer. A matched
+([puzzles.md §2](puzzles.md#2-model)). For a `put`, the guard covers every item
+the row removes or transfers away from the player, not only the put item. A
+specific `targetedPuts` row's produced flags protect its `itemId`; a wildcard
+row's protect no item. Put rows protect items through those flags but are not
+exit-gate producers; [puzzles.md §2](puzzles.md#2-model) owns both sets. An
+unmatched `put`, a destructive `put` row and a `give` without an authored
+`transfer-item` effect refuse in world and leave state unchanged, so the actor
+and the item stay where they were. `show` has no built-in transfer. A matched
 non-destructive `put` interaction and an authored `transfer-item` effect still
 apply, so a `give` or `show` topic must not carry a `transfer-item` effect for
 an item that is still required ([puzzles.md §2](puzzles.md#2-model)).
@@ -694,20 +709,35 @@ speak success while the requirement is unmet (§5.1). Its authored prose belongs
 in `interactionText`.
 
 A `put` interaction row may omit `itemId` to match any item put into its
-target; an item-specific row wins over a wildcard row regardless of table order.
+target. Rows come from the code table and from `targetedPuts` on the target
+item's card, whose row shape is the `TargetedPut` definition in
+[§3.2](#32-world-area-room-and-item-definitions); a card row applies only when
+the player's room equals its `roomId`. The candidates rank in a fixed order: a card row specific to the put
+item, a table row specific to it, a card wildcard row, then a table wildcard
+row. A specific row therefore wins over a wildcard row regardless of source or
+declaration order, and a card row shadows a table row of equal specificity.
+
 A matched row transfers the item first; a destructive row consumes it instead.
-The row's other effects emit in order: its `flags`, then its `effects` in
-declared order, then the expanded `remove-item` for a `destroysItem` row, then
-its reply. A destructive row refuses an uncarried item with `You can only put
-in what you are carrying.`; the protected-item refusal is in
+A row is destructive when it sets `destroysItem`, removes the put item with an
+explicit `remove-item`, or transfers the put item from the player to another
+owner. The row's other effects emit in order: its `flags`, then its `effects` in
+declared order, then one expanded `remove-item` when the row is destructive and
+no effect already takes the put item from the player, then its reply. So one
+destruction emits one `item-moved` event. A destructive row refuses an uncarried item with
+`You can only put in what you are carrying.`; the protected-item refusal is in
 [§5.1](#51-door-and-container-verbs).
 
 A row replies with its literal `text`, or with card text when it is authored to
 speak it. A row that speaks the target reads the target's
 `interactionText.success`, then `useText.success`, then `description`; a row
-that speaks the item reads the same chain from the put item. The four operator
-portrait rows use the item text, so hanging a portrait speaks its own card's
-success line.
+that speaks the item reads the same chain from the put item. A wildcard card row
+may speak the item, and then speaks the actual item put. A row carries at most
+one reply source: one of `text`, `speaksItemText`, `speaksTargetText` or
+message effects, which count as one source however many there are. The four
+operator portrait rows use the item text, so hanging a portrait speaks its own
+card's success line.
+
+A put row repeats on every match; there is no spoken-row guard.
 
 The targeted `use <item> on <target>` seam is authored on the item card rather
 than in an engine table. The item card author supplies the `targetedUses` entries

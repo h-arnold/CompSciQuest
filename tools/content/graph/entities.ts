@@ -63,26 +63,61 @@ function emitOwnership(context: Context, entry: Data, id: string): void {
   addLink(context, owner, id, 'holds', { initialRoom: owner });
 }
 
+function emitUseEdges(
+  context: Context,
+  id: string,
+  uses: readonly unknown[],
+): void {
+  for (const use of uses) {
+    if (!isRecord(use)) continue;
+    const targetId = asText(use['targetId']);
+    addLink(context, id, targetId, 'acts-on', {
+      targetId,
+      roomId: asText(use['roomId']),
+      requires: list(use['requires']),
+      effects: list(use['effects']),
+    });
+    const effects = list(use['effects']);
+    for (const effect of effects) {
+      if (isRecord(effect)) linksForEffect(context, id, effect);
+    }
+  }
+}
+
+// A put row is declared on its target. Only a specific row has an acting item;
+// a wildcard row emits no `acts-on` (so never a target self-loop) and anchors
+// its effect edges on the target (targeted-puts.md §4 Slice 3).
+function emitPutEdges(
+  context: Context,
+  id: string,
+  puts: readonly unknown[],
+): void {
+  for (const put of puts) {
+    if (!isRecord(put)) continue;
+    const putItemId = asText(put['itemId']);
+    if (putItemId.length > 0) {
+      addLink(context, putItemId, id, 'acts-on', {
+        targetId: id,
+        roomId: asText(put['roomId']),
+        requires: list(put['requires']),
+        effects: list(put['effects']),
+      });
+    }
+    const anchor = putItemId.length > 0 ? putItemId : id;
+    const effects = list(put['effects']);
+    for (const effect of effects) {
+      if (isRecord(effect)) linksForEffect(context, anchor, effect);
+    }
+  }
+}
+
 export function emitItemEdges(context: Context): void {
   const items = context.build.catalogues.items;
   for (const entry of items) {
     const id = asText(entry['id']);
     emitOwnership(context, entry, id);
-    const uses = list(entry['targetedUses']);
-    for (const use of uses) {
-      if (!isRecord(use)) continue;
-      const targetId = asText(use['targetId']);
-      addLink(context, id, targetId, 'acts-on', {
-        targetId,
-        roomId: asText(use['roomId']),
-        requires: list(use['requires']),
-        effects: list(use['effects']),
-      });
-      const effects = list(use['effects']);
-      for (const effect of effects) {
-        if (isRecord(effect)) linksForEffect(context, id, effect);
-      }
-    }
+    emitUseEdges(context, id, list(entry['targetedUses']));
+    emitPutEdges(context, id, list(entry['targetedPuts']));
   }
 }
 
