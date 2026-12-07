@@ -148,6 +148,10 @@ The `answer` variant is defined in the canonical `Command` union in
 [application-and-ui.md §5](application-and-ui.md#5-canonical-command-union-and-verbs).
 The accepted forms are `answer N`, a bare `N`, and exact option text, where `N`
 is the 1-based number shown beside each option (the answer step in [§3](#3-flow)).
+While a quiz is active, a token of ASCII digits that is a safe integer is
+matched as the 1-based option number before option text, so an option whose
+text is the same digits is not selectable by text. Otherwise exact option text
+still applies.
 Only these forms are accepted: there are no letter shortcuts. A bare number
 outside a quiz takes the `unknown` path.
 

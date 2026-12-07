@@ -64,7 +64,8 @@ contract docs and the toolchain.
   ([content-toolchain.md §2](content-toolchain.md#2-authoring-format)).
   [Difficulty and fairness](../content/difficulty-and-fairness.md) owns
   cross-content guidance on puzzle fairness, clue access, hints, combat
-  readability, failure and playtest difficulty.
+  readability, failure, playtest difficulty and the W7 three-question verdict
+  (works, fair, want-to-play) every content-review playtest ends with.
   [narrative-principles.md](../content/narrative-principles.md) owns
   readability, register, the tonal modes, the harm floor and the
   teachable-interaction doctrine.

@@ -1,8 +1,9 @@
 # CompSciQuest world design
 
 This document records the game-wide narrative frame only: the premise, pillars,
-key-node spine, standing topology and growth rule. Entity-level content and
-intent live in the owning area cards' `authoring:` blocks; authoring rules live
+key-node spine, area narrative arcs, standing topology and growth rule.
+Entity-level content and intent live in the owning area cards' `authoring:`
+blocks; authoring rules live
 in the owning documents and subsystem contracts; `docs/exam-specs/wjec-unit1.md`
 is the authority for course facts. Its content changes only with the user's
 agreement.
@@ -74,6 +75,54 @@ cards once the zone is built, and in its topic file until then.
 Losing exits at any node through the comic-deletion path: a bounded, in-world
 gag, one life lost, return to the area's `startRoomId`, no puzzle or topic
 progress reset.
+
+## Area narrative arcs (N11)
+
+Every teaching area — an area that declares `topicIds` — carries one narrative
+arc: a single concrete problem in the world that the player must solve to
+complete the area. Navigation-only areas (the concourses, the hub) and the N2
+spine nodes carry no arc of their own.
+
+An area arc must:
+
+- **Name the problem in-world.** Something in the area is broken, missing,
+  wrong or threatened, and at least one resident cares about it. The problem is
+  a mechanism of the world gone wrong (P-b, N3), never an announced objective,
+  a restated instruction or a design constraint (N9).
+- **Signpost it before any gate demands attention.** The start room or first
+  cluster shows the problem through the room description (a visibly wrong thing
+  in the scene), a key NPC's arrival line or first topic, or an item's text.
+  The signpost rides existing surfaces only
+  ([difficulty-and-fairness.md §2.5](difficulty-and-fairness.md#25-pace-information-and-reward-partial-progress)),
+  and room prose stays within N8.
+- **Give a reason to care beyond the gate.** One or two plain sentences say why
+  the problem matters to the world or to a resident, at the
+  [narrative-principles.md §2](narrative-principles.md#2-register-and-technical-language)
+  reading level: a 14-year-old grasps it in one reading.
+- **Stay diegetic and in-fiction.** Stakes are in-world; mechanical harm stays
+  with hazards and quizzes (P5, H1). The arc never threatens progress, the save
+  or the reader ([narrative-principles.md §§5, 8, 9](narrative-principles.md#5-consequences)).
+- **Nest inside the N2 spine.** An area arc adds no new key nodes and no
+  unbounded branching; it resolves at the area's reconvergence point.
+- **Trace to a pillar, primarily P-a.** The arc is the area-level carrier of
+  "attention is the scarce resource": it makes the player pay attention before
+  any gate is met.
+
+The **key NPC** is the resident the arc belongs to; an area with no resident
+signposts its problem through room prose or an item alone.
+
+The arc and the gates are different surfaces: the arc says what is wrong and
+why it matters; the N6 clues say how a gate is passed. Arc text must not become
+a de facto gate clue, and gate clues must not carry the arc.
+
+**The hook test.** After the start room or first cluster and any key NPC met
+there, a player can say what is wrong with this place and why they should care,
+without being told what the first gate wants.
+
+An unbuilt area records its arc in its topic file at the design stage, before
+any card is briefed. A built area records it in the area card's
+`definition.authoring` (an `arc:` note beside `pillar:`); the generator drops
+`authoring:` wholesale (D4), so no runtime shape changes.
 
 ## Standing topology
 

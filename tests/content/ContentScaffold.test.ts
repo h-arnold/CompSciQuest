@@ -13,6 +13,7 @@ import {
   ROOMS_PATH,
   SPEC_TOPICS_PATH,
   loadScaffolder,
+  loadSchema,
 } from '../fixtures/contentToolchain';
 
 const PER_AREA_PATHS = [
@@ -23,6 +24,28 @@ const PER_AREA_PATHS = [
   HAZARDS_PATH,
   HINTS_PATH,
 ] as const;
+
+async function expectScaffoldKind(path: string, kind: string): Promise<void> {
+  const { scaffoldArea } = await loadScaffolder();
+  const { parseCardSet } = await loadSchema();
+  const io = new MemoryContentIo();
+
+  scaffoldArea(AREA_ID, {}, io);
+
+  const result = parseCardSet({ files: io.writes });
+  expect(
+    result.parsed[path]?.['kind'],
+    `${path} must declare the singular kind ${kind}`,
+  ).toBe(kind);
+  expect(
+    result.findings.filter(
+      (finding) =>
+        finding.path === path &&
+        finding.message.includes('Invalid card shape at kind'),
+    ),
+    `${path} must not emit a kind shape finding; todo findings are expected`,
+  ).toEqual([]);
+}
 
 describe('content:scaffold (content-toolchain.md §3)', () => {
   it('CT-SCAFFOLD-01: a new area gets every kind file with todo entries and rule comments', async () => {
@@ -125,5 +148,29 @@ describe('content:scaffold (content-toolchain.md §3)', () => {
     expect(ownerRooms).toContain(`    startAreaId: ${world.startAreaId}`);
     expect(otherRooms).not.toContain('worlds:');
     expect(otherRooms).toContain(`worldId: ${world.id}`);
+  });
+
+  it('CT-SCAFFOLD-KIND-01: rooms scaffold emits the area kind and no kind shape finding', async () => {
+    await expectScaffoldKind(ROOMS_PATH, 'area');
+  });
+
+  it('CT-SCAFFOLD-KIND-02: npcs scaffold emits the npc kind and no kind shape finding', async () => {
+    await expectScaffoldKind(NPCS_PATH, 'npc');
+  });
+
+  it('CT-SCAFFOLD-KIND-03: quizzes scaffold emits the quiz kind and no kind shape finding', async () => {
+    await expectScaffoldKind(QUIZZES_PATH, 'quiz');
+  });
+
+  it('CT-SCAFFOLD-KIND-04: puzzles scaffold emits the puzzle kind and no kind shape finding', async () => {
+    await expectScaffoldKind(PUZZLES_PATH, 'puzzle');
+  });
+
+  it('CT-SCAFFOLD-KIND-05: hazards scaffold emits the hazard kind and no kind shape finding', async () => {
+    await expectScaffoldKind(HAZARDS_PATH, 'hazard');
+  });
+
+  it('CT-SCAFFOLD-KIND-06: hints scaffold emits the hint kind and no kind shape finding', async () => {
+    await expectScaffoldKind(HINTS_PATH, 'hint');
   });
 });

@@ -48,15 +48,23 @@ with no entering edge is a dead card.
    it and never redesign the character.
 2. Draft responses before `match`, `isActive` and `effects`; test each reply
    against A1–A5 and the fallback against A6.
-3. Gate lesson ladders with evidence and its negation, never declaration order
+3. Let spoken replies sound like speech: contractions and the character's own
+   vernacular wherever the pinned profile's register allows (a Victorian
+   servant says "I shan't" and "don't you fret"), while narration, formal
+   notes and rule text stay uncontracted
+   ([npcs.md §Profile depth](../../../docs/developer/npcs.md#profile-depth)).
+   Vernacular must serve the character, stay in British English, avoid parody
+   or dialect mockery, and stay under the harm floor
+   ([narrative-principles.md §8](../../../docs/content/narrative-principles.md#8-harm-floor)).
+4. Gate lesson ladders with evidence and its negation, never declaration order
    (T2); keep one live target per input (T5).
-4. For a teachable topic, draft the explanation from the topic's Teacher
+5. For a teachable topic, draft the explanation from the topic's Teacher
    guidance and record any correction in the topic's `authoring:` evidence
    note.
-5. Write the card in [npcs.md §8](../../../docs/developer/npcs.md#8-npc-card-format)
+6. Write the card in [npcs.md §8](../../../docs/developer/npcs.md#8-npc-card-format)
    format; resolve every referenced actor, item, node, topic and quiz ID
    against the brief and the authored cards.
-6. Run `npm run content:validate`; fix findings in your card or return them as
+7. Run `npm run content:validate`; fix findings in your card or return them as
    blockers.
 
 ## Definition of done

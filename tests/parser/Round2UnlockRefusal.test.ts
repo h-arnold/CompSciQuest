@@ -83,9 +83,9 @@ describe('WR2-B1 — wrong-order unlock refusal (application-and-ui.md §5.1)', 
 });
 
 // GLO-S5 — the three name-bearing templates in
-// src/core/commands/verbs/index.ts resolve every interpolated name through
-// withArticle (application-and-ui.md §5.3): a name in block capitals is a
-// proper name and prints verbatim with no article, never `The CLIVE`.
+// src/core/commands/verbs/fixtureHandlers.ts resolve every interpolated name
+// through withArticle (application-and-ui.md §5.3): a name in block capitals is
+// a proper name and prints verbatim with no article, never `The CLIVE`.
 const BLOCK_CAPITAL_NAME = 'CLIVE';
 
 // A bundle clone with the cabinet item renamed to a block-capital proper

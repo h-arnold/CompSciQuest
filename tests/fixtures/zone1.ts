@@ -21,8 +21,9 @@ const CARD_PREFIX = '../../docs/content/';
 export const GENERATED_HEADER =
   '// GENERATED FILE — do not edit. Regenerate with npm run content:generate.';
 
-// The twelve room-backed spec topics declared by docs/content/spec-topics.yaml,
-// in card declaration order. `ai-ethics-and-implications` is `in progress` but
+// The thirteen room-backed spec topics declared by
+// docs/content/spec-topics.yaml, in card declaration order.
+// `ai-ethics-and-implications` is `in progress` but
 // room-backed (`room-arrival`) and canonical. `tutorial-mechanics` is the
 // approved non-assessed onboarding topic (`maxScore 0`, outside the win set).
 // The list stays room-backed: reserved entries with empty `roomIds` must never
@@ -41,6 +42,7 @@ export const ZONE1_SPEC_TOPIC_IDS: readonly string[] = [
   'algorithms-and-pseudocode',
   'programming-constructs',
   'tutorial-mechanics',
+  'logical-operators',
 ];
 
 export const ZONE1_OPTIONS: ValidationOptions = {
@@ -107,6 +109,13 @@ export function zone1CardSet(): CardSet {
     '1-4-programming-constructs/puzzles.yaml',
     '1-4-programming-constructs/quizzes.yaml',
     '1-4-programming-constructs/rooms.yaml',
+    '1-6-concourse/rooms.yaml',
+    '1-6-logical-operators/hazards.yaml',
+    '1-6-logical-operators/hints.yaml',
+    '1-6-logical-operators/npcs.yaml',
+    '1-6-logical-operators/puzzles.yaml',
+    '1-6-logical-operators/quizzes.yaml',
+    '1-6-logical-operators/rooms.yaml',
     'assistance-ward/hazards.yaml',
     'assistance-ward/hints.yaml',
     'assistance-ward/npcs.yaml',

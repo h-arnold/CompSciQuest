@@ -6,10 +6,13 @@
 import type {
   AuthoredUseInteraction,
   FlagInteraction,
+  PutInteraction,
+  TakeInteraction,
 } from '../../../src/core/commands/interactionTables.ts';
 import {
   AUTHORED_USES,
   PUT_INTERACTIONS,
+  TAKE_INTERACTIONS,
   USE_INTERACTIONS,
 } from '../../../src/core/commands/interactionTables.ts';
 import { addLink } from './edges.ts';
@@ -23,7 +26,8 @@ import {
 
 export interface InteractionGraphSources {
   readonly useInteractions?: readonly FlagInteraction[];
-  readonly putInteractions?: readonly FlagInteraction[];
+  readonly putInteractions?: readonly PutInteraction[];
+  readonly takeInteractions?: readonly TakeInteraction[];
   readonly authoredUses?: readonly AuthoredUseInteraction[];
   readonly interactionTablesText?: string;
 }
@@ -31,22 +35,27 @@ export interface InteractionGraphSources {
 const ENGINE_PRODUCED_PREFIXES = ['door-unlocked:', 'container-unlocked:'];
 const TABLES_FILE = 'src/core/commands/interactionTables.ts';
 
-type TableName = 'USE_INTERACTIONS' | 'AUTHORED_USES' | 'PUT_INTERACTIONS';
+type TableName =
+  | 'USE_INTERACTIONS'
+  | 'AUTHORED_USES'
+  | 'PUT_INTERACTIONS'
+  | 'TAKE_INTERACTIONS';
 
 interface TableRow {
   readonly table: TableName;
-  readonly itemId: string;
+  readonly itemId: string | undefined;
   readonly roomId: string;
   readonly targetId: string | undefined;
   readonly sets: readonly string[];
   readonly requires: readonly string[];
 }
 
-// A row is anchored on its item; a scenery instrument has no item node, so the
-// row anchors on the room where the interaction happens. A row with neither
-// anchor resolves nowhere and invents nothing.
+// A row is anchored on its item; a wildcard row or a scenery instrument has no
+// item node, so the row anchors on the room where the interaction happens. A
+// row with neither anchor resolves nowhere and invents nothing.
 function anchorOf(context: Context, row: TableRow): string | undefined {
-  if (context.nodesById.has(row.itemId)) return row.itemId;
+  const itemId = row.itemId;
+  if (itemId !== undefined && context.nodesById.has(itemId)) return itemId;
   return context.nodesById.has(row.roomId) ? row.roomId : undefined;
 }
 
@@ -55,10 +64,11 @@ function anchorMetadata(row: TableRow, anchor: string): Data {
     producer: 'interaction-table',
     table: row.table,
     roomId: row.roomId,
-    instrumentId: row.itemId,
     targetId: row.targetId,
   };
-  if (anchor === row.itemId) delete metadata['instrumentId'];
+  if (row.itemId !== undefined && anchor !== row.itemId) {
+    metadata['instrumentId'] = row.itemId;
+  }
   return metadata;
 }
 
@@ -83,9 +93,15 @@ function rowsOf(sources: InteractionGraphSources): readonly TableRow[] {
       table: 'AUTHORED_USES',
       itemId: row.itemId,
       roomId: row.roomId,
-      targetId: undefined,
+      targetId: row.targetId,
       sets: row.setsFlag === undefined ? [] : [row.setsFlag],
-      requires: row.requires ?? [],
+      // A rule reads its pattern flags as well as the plain `requires` list.
+      requires: [
+        ...(row.requires ?? []),
+        ...(row.rule?.all ?? []),
+        ...(row.rule?.none ?? []),
+        ...(row.rule?.rows ?? []).map((entry) => entry.flag),
+      ],
     });
   }
   const putRows = sources.putInteractions ?? PUT_INTERACTIONS;
@@ -96,18 +112,30 @@ function rowsOf(sources: InteractionGraphSources): readonly TableRow[] {
       roomId: row.roomId,
       targetId: row.targetId,
       sets: row.flags,
-      requires: row.requires ?? [],
+      requires: [],
+    });
+  }
+  const takeRows = sources.takeInteractions ?? TAKE_INTERACTIONS;
+  for (const row of takeRows) {
+    rows.push({
+      table: 'TAKE_INTERACTIONS',
+      itemId: row.itemId,
+      roomId: row.roomId,
+      targetId: undefined,
+      sets: [row.groupFlag],
+      requires: [],
     });
   }
   return rows;
 }
 
-// Line of each row's itemId declaration, in file order. Any count mismatch
-// leaves citations on the shared L1 fallback rather than guessing a line.
+// Line of each row's itemId declaration, aligned per row in file order. A row
+// without an itemId (a wildcard row) gets no line; any count mismatch leaves
+// citations on the shared L1 fallback rather than guessing a line.
 function tableLines(
   sources: InteractionGraphSources,
-  count: number,
-): readonly number[] {
+  rows: readonly TableRow[],
+): readonly (number | undefined)[] {
   const text = sources.interactionTablesText;
   if (text === undefined) return [];
   const found: number[] = [];
@@ -115,7 +143,15 @@ function tableLines(
   for (const [index, line] of lines.entries()) {
     if (/^\s*itemId:\s*'/u.test(line)) found.push(index + 1);
   }
-  return found.length === count ? found : [];
+  const itemRows = rows.filter((row) => row.itemId !== undefined).length;
+  if (found.length !== itemRows) return [];
+  let next = 0;
+  return rows.map((row) => {
+    if (row.itemId === undefined) return;
+    const line = found[next];
+    next += 1;
+    return line;
+  });
 }
 
 // Flags named only by a table row get nodes citing the table file. A flag a
@@ -126,7 +162,7 @@ export function emitTableFlagNodes(
   sources: InteractionGraphSources,
 ): void {
   const rows = rowsOf(sources);
-  const lines = tableLines(sources, rows.length);
+  const lines = tableLines(sources, rows);
   for (const [index, row] of rows.entries()) {
     const anchor = anchorOf(context, row);
     if (anchor === undefined) continue;

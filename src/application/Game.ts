@@ -277,8 +277,10 @@ export function createGame(dependencies: GameDependencies): Game {
     state = next;
     adoptSeed(dependencies.random, state);
     conversationPrompt = undefined;
+    // A restored state re-lists persisted hints, so the hint view stays
+    // cleared until a fresh hint-shown (application-and-ui.md §7.2).
     isHintViewSuppressed = false;
-    isHintViewCleared = false;
+    isHintViewCleared = true;
     hintViewRoomId = undefined;
     rebind();
     dependencies.clearViews?.();
@@ -315,7 +317,7 @@ export function createGame(dependencies: GameDependencies): Game {
       adoptSeed(dependencies.random, state);
       conversationPrompt = undefined;
       isHintViewSuppressed = false;
-      isHintViewCleared = false;
+      isHintViewCleared = true;
       hintViewRoomId = undefined;
       rebind();
       dependencies.clearViews?.();

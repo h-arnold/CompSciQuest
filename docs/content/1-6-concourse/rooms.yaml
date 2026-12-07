@@ -1,0 +1,85 @@
+# area card for 1-6-concourse
+# Rules in scope: N1-N10, P1, D2, D3, D4, V1
+kind: area
+areaId: 1-6-concourse
+status: draft
+
+definition:
+  id: area-1-6-concourse
+  worldId: world-wjec-gcse-computer-science-2025-spec
+  name: The Garden Gate
+  startRoomId: room-1-6-concourse
+  lives: 3
+
+# A world is declared once, by the area whose startAreaId it names (D3).
+# This area is not that owner: it sets only definition.worldId and omits worlds.
+
+# rooms: id, title, description (block scalar), exits, score (D3, N8)
+rooms:
+  - id: room-1-6-concourse
+    title: The Garden Gate
+    aliases: [garden gate, the gate, front garden]
+    description: |
+      The gate clicks shut behind you, and the walled front garden takes you in. Wet gravel shifts underfoot, raked into a path that runs north to the house steps. The box hedges are clipped into overlapping circles, each ring half swallowed by the next, a Venn of leaves with the damp dark in the overlaps. The leaves smell green and sharp. Beyond the hedge tops the house shows its face, red brick and dark glass, and the chimneys send coal smoke up in a slow, considering way. The windows are warm all the same. Someone has kept the lamps in.
+
+      The gate is iron, cold to the palm, and its four panels carry raised marks: a dot, a plus, a bar, and a plus inside a ring. Hands have worn the edges bright. Through the house wall, muffled by brick and glass, comes the tick of a pendulum, steady, steady, then a beat too soon. You count it twice and get a different answer. Coal smoke settles in your collar, and the gravel gives a small wet sound as you turn.
+    exits:
+      - { direction: out, to: room-network-hub }
+      - { direction: north, to: room-entrance-hall }
+    topicIds: []
+    score: 0
+    authoring:
+      interesting: >-
+        The walled front garden of Boole's house: box hedges clipped into a Venn
+        of circles, four iron marks on the gate, warm windows beyond and a
+        pendulum through the wall beating a beat too often to be trusted.
+      pillar: >-
+        P-b leads, because the garden is a place in the machine rather than a
+        menu between places: the gravel, the hedges and the iron gate are the
+        world's own furniture. P-d comes through the Venn of leaves and the
+        wrong-beat pendulum, held deadpan. P-c is the two plain ways on, both
+        open and both named in prose. P-a is only the threshold feeling, because
+        the AI's demand for attention begins inside the house.
+      note: >-
+        P1 navigation-only. topicIds is empty, and the room carries no cast, no
+        conversation, no topic, no score award, no duck, no hazard and no items.
+        The navigation-only concourse exemption in areas.md "The duck
+        collectible" applies. The room has score 0, so it is a place to pass
+        through rather than a challenge. The Garden Gate is the concourse's own
+        identity: a thin, navigation-only spoke between the Network Hub and the
+        house, standing in the walled front garden outside the front door. The
+        house entry is the Entrance Hall (room-entrance-hall), the startRoomId of
+        area-1-6-logical-operators, not this concourse. The two exits are the
+        only ways on.
+      sensory: >-
+        Sight: wet gravel, box hedges clipped into overlapping circles, four iron
+        marks on the gate, warm windows in red brick and coal smoke from the
+        chimneys. Sound: gravel underfoot and the muffled pendulum, a beat too
+        often. Smell: clipped box, wet earth, coal smoke. Texture: cold iron, wet
+        gravel, soft damp leaves.
+      spatial: >-
+        One walled front garden. The gate is behind you, the gravel path runs
+        north from it to the house steps and the front door, and the clipped
+        hedges ring the garden on either side. Out returns to the Network Hub,
+        which the gate opens onto. North leads into the Entrance Hall. There is
+        no up or down exit and no other route.
+      atmosphere: >-
+        Cosy Victorian garden mystery, warm and deadpan, with one small wrongness
+        in the pendulum and no harm. Safe navigation with no hazard, no quiz and
+        no life lost.
+      motifs: >-
+        The Venn of clipped circles, the four iron operator marks, the warm
+        windows over the dark glass, the coal smoke and the pendulum's wrong
+        beat.
+      tone: >-
+        Household Inquiry: warm, deadpan and harmless. The garden is welcoming at
+        the gate and a little uncanny in its timing. The AI is not named here.
+      readability: >-
+        Two short paragraphs of about 205 words for a reader of fourteen to
+        sixteen. That sits at the lower end of N8's 200-300 working range, which
+        is what a navigation-only garden warrants: enough texture, in wet gravel,
+        clipped box, cold iron and coal smoke, to make the place real, and no
+        teaching payload to carry (P1). The Victorian details are plain words or
+        glossed by their own sentences, and room descriptions carry no
+        direction sentences, since wayfinding is the generated location line.
+        British English, with no semicolon, dash or em dash.

@@ -7,10 +7,17 @@ import type { TurnContext } from '../TurnContext';
 import { withArticle } from '../displayNames';
 import { sectionLightsText } from './SectionLights';
 import {
+  doesTopicMatchItem,
+  flagsSetBy,
+  producedFlagsForTopic,
+} from './TopicFlags';
+import {
   type AuthoredUseInteraction,
   AUTHORED_USES,
   type FlagInteraction,
+  type PutInteraction,
   PUT_INTERACTIONS,
+  TAKE_INTERACTIONS,
   USE_INTERACTIONS,
 } from './interactionTables';
 
@@ -111,28 +118,55 @@ function normalise(phrase: string): string {
   return phrase.trim().toLowerCase().replaceAll(/\s+/gu, ' ');
 }
 
-// Every flag an item's interactions can write, from the canonical tables and
-// from the authored rows on its own definition. PuzzleItemProtection compares
-// this set with the requirements of unsolved puzzles.
+// Every flag an authored-use row writes or reads: the claim flag, the rule's
+// required, forbidden and reset flags and every expected row flag.
+function authoredRowFlags(row: AuthoredUseInteraction): readonly string[] {
+  const flags: string[] = [];
+  if (row.setsFlag !== undefined) flags.push(row.setsFlag);
+  if (row.rule === undefined) return flags;
+  flags.push(
+    ...(row.rule.all ?? []),
+    ...(row.rule.none ?? []),
+    ...(row.rule.reset ?? []),
+  );
+  const expectedRows = row.rule.rows ?? [];
+  for (const entry of expectedRows) flags.push(entry.flag);
+  return flags;
+}
+
+// Every flag an item's interactions can write, from the canonical tables, the
+// authored rows on its own definition and the topics that name it. Puzzle item
+// protection compares this set with the requirements of unsolved puzzles.
 export function interactionFlagsForItem(
   context: TurnContext,
   itemId: string,
 ): readonly string[] {
   const flags: string[] = [];
-  const rows: readonly FlagInteraction[] = [
-    ...USE_INTERACTIONS,
-    ...PUT_INTERACTIONS,
-  ];
+  // Both tables share only the item and flag fields; reading them structurally
+  // keeps each table's own row type intact.
+  const rows: readonly {
+    readonly itemId?: string;
+    readonly flags: readonly string[];
+  }[] = [...USE_INTERACTIONS, ...PUT_INTERACTIONS];
   for (const row of rows) {
     if (row.itemId === itemId) flags.push(...row.flags);
   }
-  const authored = AUTHORED_USES.find((row) => row.itemId === itemId);
-  if (authored?.setsFlag !== undefined) flags.push(authored.setsFlag);
+  for (const row of AUTHORED_USES) {
+    if (row.itemId === itemId) flags.push(...authoredRowFlags(row));
+  }
+  for (const row of TAKE_INTERACTIONS) {
+    if (row.itemId === itemId) flags.push(row.groupFlag);
+  }
   const item = context.bundle.items.getById(itemId);
   const targetedUses = item?.targetedUses ?? [];
   for (const row of targetedUses) {
-    for (const effect of row.effects) {
-      if (effect.kind === 'set-flag') flags.push(effect.flag);
+    flags.push(...flagsSetBy(row.effects));
+  }
+  // A topic speaks for the item it names, so its effects, and those of a quiz
+  // it starts, are the item's own contributions.
+  for (const topic of context.bundle.conversationTopics.all) {
+    if (doesTopicMatchItem(topic, itemId)) {
+      flags.push(...producedFlagsForTopic(context, topic));
     }
   }
   return flags;
@@ -194,12 +228,29 @@ export function sceneryDisplayName(
   return entry?.aliases[0];
 }
 
-function flagEffects(interaction: FlagInteraction): readonly Effect[] {
+function flagEffects(interaction: {
+  readonly flags: readonly string[];
+}): readonly Effect[] {
   return interaction.flags.map((flag) => ({
     kind: 'set-flag',
     flag,
     value: true,
   }));
+}
+
+function setFlag(flag: string, isSet: boolean): Effect {
+  return { kind: 'set-flag', flag, value: isSet };
+}
+
+// A row's reply: its fixed table text when it has one, otherwise the used
+// item's authored success line, otherwise that item's description.
+function interactionText(
+  interaction: FlagInteraction,
+  context: TurnContext,
+): string | undefined {
+  if ('text' in interaction) return interaction.text;
+  const item = context.bundle.items.getById(interaction.itemId);
+  return item?.useText?.success ?? item?.description;
 }
 
 function matchingInteraction(
@@ -216,16 +267,62 @@ function matchingInteraction(
   );
 }
 
+function isFlagSet(context: TurnContext, flag: string): boolean {
+  return context.state.flags[flag] === true;
+}
+
+// One declarative pattern for conditional authored rows: `all` must be set,
+// `none` must be clear and every `rows` entry must match its expected `lit`
+// value. A failure springs every `reset` flag and names the first disagreeing
+// row in `{row}` (1-6-logical-operations.md §5).
+function authoredUseRuleEffects(
+  interaction: AuthoredUseInteraction,
+  context: TurnContext,
+): readonly Effect[] {
+  const rule = interaction.rule ?? {};
+  const item = context.bundle.items.getById(interaction.itemId);
+  const text = item?.interactionText ?? item?.useText;
+  const description = item?.description ?? '';
+  const allSet = (rule.all ?? []).every((flag) => isFlagSet(context, flag));
+  const noneSet = (rule.none ?? []).every((flag) => !isFlagSet(context, flag));
+  const mismatch = (rule.rows ?? []).find(
+    (row) => isFlagSet(context, row.flag) !== row.lit,
+  );
+  if (allSet && noneSet && mismatch === undefined) {
+    const effects: Effect[] = [];
+    if (interaction.setsFlag !== undefined) {
+      effects.push(setFlag(interaction.setsFlag, true));
+    }
+    effects.push({ kind: 'message', text: text?.success ?? description });
+    return effects;
+  }
+  const effects: Effect[] = (rule.reset ?? []).map((flag) =>
+    setFlag(flag, false),
+  );
+  const blocked = text?.blocked ?? description;
+  effects.push({
+    kind: 'message',
+    text:
+      mismatch === undefined
+        ? blocked
+        : blocked.replaceAll('{row}', () => mismatch.label),
+  });
+  return effects;
+}
+
 function authoredUseEffects(
   interaction: AuthoredUseInteraction,
   context: TurnContext,
 ): readonly Effect[] | undefined {
   const item = context.bundle.items.getById(interaction.itemId);
   if (item === undefined) return undefined;
-  const allFlagsSet = (interaction.requires ?? []).every(
-    (flag) => context.state.flags[flag] === true,
+  if (interaction.rule !== undefined) {
+    return authoredUseRuleEffects(interaction, context);
+  }
+  const allFlagsSet = (interaction.requires ?? []).every((flag) =>
+    isFlagSet(context, flag),
   );
-  const useText = item.useText;
+  const useText = item.interactionText ?? item.useText;
   if (useText === undefined) {
     return allFlagsSet
       ? [{ kind: 'message', text: item.description }]
@@ -238,7 +335,7 @@ function authoredUseEffects(
   }
   const effects: Effect[] = [];
   if (interaction.setsFlag !== undefined) {
-    effects.push({ kind: 'set-flag', flag: interaction.setsFlag, value: true });
+    effects.push(setFlag(interaction.setsFlag, true));
   }
   effects.push({ kind: 'message', text: useText.success });
   return effects;
@@ -274,6 +371,21 @@ function repeatedUseReply(
   ];
 }
 
+// A repeated targeted use may run again only when one of the row's authored
+// set-flag effects would change the live value; an absent flag counts as false.
+// A message-only row therefore keeps the once-per-state refusal (user decision
+// 2026-12-07).
+function willChangeFlagState(
+  effects: readonly Effect[],
+  context: TurnContext,
+): boolean {
+  return effects.some(
+    (effect) =>
+      effect.kind === 'set-flag' &&
+      isFlagSet(context, effect.flag) !== effect.value,
+  );
+}
+
 // Card-authored targeted uses are read from the used item itself, so the item
 // match is inherent and no content identifier is embedded here. A matching row
 // with an unmet prerequisite contributes nothing, not even a partial effect.
@@ -294,7 +406,10 @@ function targetedUseEffects(
   );
   if (!allFlagsSet) return [];
   const key = `${command.itemId}:${command.targetId}:${context.state.player.position.roomId}`;
-  if (hasSpoken(context.state, key)) {
+  if (
+    hasSpoken(context.state, key) &&
+    !willChangeFlagState(row.effects, context)
+  ) {
     const itemName =
       context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
     const targetName =
@@ -313,14 +428,12 @@ export function useInteraction(
 ): readonly Effect[] | undefined {
   const targeted = targetedUseEffects(command, context);
   if (targeted !== undefined) return targeted;
-  const authored =
-    command.targetId === undefined
-      ? AUTHORED_USES.find(
-          (entry) =>
-            entry.itemId === command.itemId &&
-            entry.roomId === context.state.player.position.roomId,
-        )
-      : undefined;
+  const authored = AUTHORED_USES.find(
+    (entry) =>
+      entry.itemId === command.itemId &&
+      entry.roomId === context.state.player.position.roomId &&
+      entry.targetId === command.targetId,
+  );
   if (authored !== undefined) return authoredUseEffects(authored, context);
   const interaction = matchingInteraction(
     USE_INTERACTIONS,
@@ -332,7 +445,7 @@ export function useInteraction(
     // application-and-ui.md §5.2: a bare `use <item>` with no matching targeted
     // row, authored-use row or fixed interaction speaks the item's own authored
     // `useText` when its card declares one, changing no state; otherwise the
-    // handler's fixed refusal stands (verbs/index.ts useHandler).
+    // handler's fixed refusal stands (verbs/itemHandlers.ts useHandler).
     if (command.targetId === undefined) {
       const item = context.bundle.items.getById(command.itemId);
       if (item?.useText !== undefined) {
@@ -346,7 +459,9 @@ export function useInteraction(
       (flag) => context.state.flags[flag] !== true,
     )
   ) {
-    return [{ kind: 'message', text: interaction.blocked ?? interaction.text }];
+    const blocked =
+      interaction.blocked ?? interactionText(interaction, context);
+    return blocked === undefined ? [] : [{ kind: 'message', text: blocked }];
   }
   if (
     interaction.repeated !== undefined &&
@@ -354,26 +469,97 @@ export function useInteraction(
   ) {
     return [{ kind: 'message', text: interaction.repeated }];
   }
-  return [
-    ...flagEffects(interaction),
-    { kind: 'message', text: interaction.text },
-  ];
+  const effects: Effect[] = [...flagEffects(interaction)];
+  const text = interactionText(interaction, context);
+  if (text !== undefined) effects.push({ kind: 'message', text });
+  return effects;
+}
+
+// A matched put row's reply: literal table prose first, then the target card's
+// authored line when the row speaks for the target, then the put item's own.
+function putReplyText(
+  interaction: PutInteraction,
+  command: Extract<TurnContext['command'], { kind: 'put' }>,
+  context: TurnContext,
+): string | undefined {
+  if (interaction.text !== undefined) return interaction.text;
+  const cardLine = (itemId: string): string | undefined => {
+    const item = context.bundle.items.getById(itemId);
+    return (
+      item?.interactionText?.success ??
+      item?.useText?.success ??
+      item?.description
+    );
+  };
+  if (interaction.speaksTargetText === true) {
+    return cardLine(command.targetId);
+  }
+  if (interaction.speaksItemText === true) {
+    return cardLine(command.itemId);
+  }
+  return undefined;
+}
+
+export interface PutInteractionOutcome {
+  readonly matched: boolean;
+  readonly effects: readonly Effect[];
+  readonly isDestructive: boolean;
 }
 
 export function putInteraction(
   command: Extract<TurnContext['command'], { kind: 'put' }>,
   context: TurnContext,
-): readonly Effect[] {
-  const interaction = matchingInteraction(
-    PUT_INTERACTIONS,
-    context,
-    command.itemId,
-    command.targetId,
+): PutInteractionOutcome {
+  const roomId = context.state.player.position.roomId;
+  const rows = PUT_INTERACTIONS.filter(
+    (entry) => entry.roomId === roomId && entry.targetId === command.targetId,
   );
-  return interaction === undefined
-    ? []
-    : [
-        ...flagEffects(interaction),
-        { kind: 'message', text: interaction.text },
-      ];
+  // An item-specific row wins over the wildcard row whatever the table order.
+  const interaction =
+    rows.find((entry) => entry.itemId === command.itemId) ??
+    rows.find((entry) => entry.itemId === undefined);
+  if (interaction === undefined) {
+    return { matched: false, effects: [], isDestructive: false };
+  }
+  const isDestructive = interaction.destroysItem === true;
+  const effects: Effect[] = [
+    ...flagEffects(interaction),
+    ...(interaction.effects ?? []),
+  ];
+  if (isDestructive) {
+    effects.push({ kind: 'remove-item', itemId: command.itemId });
+  }
+  const text = putReplyText(interaction, command, context);
+  if (text !== undefined) effects.push({ kind: 'message', text });
+  return { matched: true, effects, isDestructive };
+}
+
+export const GENERIC_TAKE_REFUSAL = 'You cannot take that item with you.';
+
+export interface TakeInteractionResult {
+  readonly blocked?: string;
+  readonly groupFlag?: string;
+}
+
+// The one-course group: the first dish taken claims the shared flag; a later
+// dish refuses through its own `useText.blocked`, then `refusalText`, then the
+// engine's generic take refusal. No item moves on a refusal.
+export function takeInteraction(
+  command: Extract<TurnContext['command'], { kind: 'take' }>,
+  context: TurnContext,
+): TakeInteractionResult | undefined {
+  const row = TAKE_INTERACTIONS.find(
+    (entry) =>
+      entry.itemId === command.itemId &&
+      entry.roomId === context.state.player.position.roomId,
+  );
+  if (row === undefined) return undefined;
+  if (context.state.flags[row.groupFlag] === true) {
+    const item = context.bundle.items.getById(command.itemId);
+    return {
+      blocked:
+        item?.useText?.blocked ?? item?.refusalText ?? GENERIC_TAKE_REFUSAL,
+    };
+  }
+  return { groupFlag: row.groupFlag };
 }

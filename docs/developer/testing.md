@@ -60,6 +60,11 @@ Conditions:
 - Keep the W7 playtest blind: do not hand `play-tester` the intended trace as a
   script. Ask it to record the exact commands typed and the transcript observed,
   so there is a real sequence to encode afterwards.
+- Every W7 content-review report ends with the three-question verdict defined
+  in the play-tester agent file (`agents/play-tester.md`): works, fair and
+  want-to-play, each PASS, CONCERNS or FAIL with cited findings. A focused run
+  scopes want-to-play to what it traversed; the whole-game verdict comes from a
+  full-playthrough brief with no `Focus:` line.
 - Pin a minimal, stable subset in E2E, not a full replay of the playthrough: a
   state transition, a persistence boundary, a bug regression or a channel/DOM
   seam. Quiz order is randomised and several paths are valid, so replaying every
