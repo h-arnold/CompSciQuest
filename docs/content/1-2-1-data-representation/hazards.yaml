@@ -154,9 +154,9 @@ hazards:
     authoring:
       telegraph: >-
         H1. The byte identical line "Flaking labels and a dry smell." is on a
-        notice beside the south arch in room-relay-hall, now standing as its own
-        final paragraph, read before the player can take the south exit to
-        room-signal-vault, the trigger room. The notice continues with the
+        notice beside the south arch in room-relay-hall, standing at the head of
+        the hall's second paragraph, read before the player can take the south
+        exit to room-signal-vault, the trigger room. The notice continues with the
         imperative to take the capacity rule from the mark racks before going
         south and now also names the cost (bit rot will cost a life if ignored),
         and the south exit's open location-line note reads "Flaking labels:
@@ -181,9 +181,10 @@ hazards:
         vault sign off.
       notes: >-
         Fairness. The warning is on the notice beside the south arch in
-        room-relay-hall, now its own final paragraph there and now naming the
-        cost of ignoring it, with the south exit's open location-line note, both
-        read before the player takes the south exit. Recovery is the level start
+        room-relay-hall, standing at the head of the hall's second paragraph
+        there and now naming the cost of ignoring it, with the south exit's
+        open location-line note, both read before the player takes the south
+        exit. Recovery is the level start
         return with puzzle phase intact, and the cause is named without blaming
         the AI. The failure text now names the countermeasure, closing the G-04
         audit minor, while the on-room-enter trigger remains unchanged.
