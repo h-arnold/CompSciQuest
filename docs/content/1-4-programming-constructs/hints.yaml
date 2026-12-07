@@ -21,7 +21,8 @@ hintSequences:
   #    algorithm.
   # ──────────────────────────────────────────────────────────────────────────
   - id: hint-pattern-bureau
-    targets: [algorithms-and-pseudocode, quiz-pattern-bureau]
+    targets:
+      [algorithms-and-pseudocode, quiz-pattern-bureau, room-pattern-bureau]
     levels:
       - level: 1
         text: >-
@@ -74,7 +75,8 @@ hintSequences:
   # 2. The Threading Order. Sequence: one step after another, ground to hem.
   # ──────────────────────────────────────────────────────────────────────────
   - id: hint-threading-order
-    targets: [programming-constructs, puzzle-dress-the-warp]
+    targets:
+      [programming-constructs, puzzle-dress-the-warp, room-threading-order]
     levels:
       - level: 1
         text: >-
@@ -124,7 +126,7 @@ hintSequences:
   #    others. The case rail holds both arms.
   # ──────────────────────────────────────────────────────────────────────────
   - id: hint-colour-court
-    targets: [programming-constructs, puzzle-lift-the-shed]
+    targets: [programming-constructs, puzzle-lift-the-shed, room-colour-court]
     levels:
       - level: 1
         text: >-
@@ -178,7 +180,8 @@ hintSequences:
   # 4. The Weft Counter. The bound of ten and the slip tooth.
   # ──────────────────────────────────────────────────────────────────────────
   - id: hint-weft-tally
-    targets: [programming-constructs, puzzle-seat-the-ratchet]
+    targets:
+      [programming-constructs, puzzle-seat-the-ratchet, room-weft-counter]
     levels:
       - level: 1
         text: >-
@@ -222,7 +225,8 @@ hintSequences:
   #    the rogue thread that ends it.
   # ──────────────────────────────────────────────────────────────────────────
   - id: hint-selvedge
-    targets: [programming-constructs, puzzle-close-the-selvedge]
+    targets:
+      [programming-constructs, puzzle-close-the-selvedge, room-endless-selvedge]
     levels:
       - level: 1
         text: >-
@@ -265,7 +269,7 @@ hintSequences:
   # 6. The Finished Rail. Prediction, then weave.
   # ──────────────────────────────────────────────────────────────────────────
   - id: hint-finished-rail
-    targets: [algorithms-and-pseudocode, quiz-finished-rail]
+    targets: [algorithms-and-pseudocode, quiz-finished-rail, room-finished-rail]
     levels:
       - level: 1
         text: >-
@@ -313,7 +317,7 @@ hintSequences:
   #    wire, and the addressing plate's letter rack.
   # ──────────────────────────────────────────────────────────────────────────
   - id: hint-bobbin-window
-    targets: [programming-constructs, puzzle-mend-the-bell]
+    targets: [programming-constructs, puzzle-mend-the-bell, room-bobbin-window]
     levels:
       - level: 1
         text: >-

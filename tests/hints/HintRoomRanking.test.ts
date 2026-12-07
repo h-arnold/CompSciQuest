@@ -183,11 +183,27 @@ const ROOM_TIER_PUZZLE: Puzzle = {
   dependsOn: [],
 };
 
+// HRT-08: register the targeted room so the restrictive predicate resolves
+// it through bundle.rooms instead of passing through the topic branch.
+function hintHallRooms(): ContentBundle['rooms'] {
+  return catalogueOf([
+    {
+      id: ROOM,
+      title: 'Hint hall fixture room',
+      description: 'A deterministic fixture room.',
+      exits: [],
+      entryEffects: [],
+      score: 0,
+    },
+  ]);
+}
+
 function hintBundle(): ContentBundle {
   return {
     ...makeBundle({
       topics: [makeTopic({ id: TOPIC, roomIds: [ROOM] })],
     }),
+    rooms: hintHallRooms(),
     hints: catalogueOf([FIRST_LADDER, SECOND_LADDER]),
     puzzles: catalogueOf([FIRST_PUZZLE, SECOND_PUZZLE]),
   };
@@ -224,6 +240,7 @@ function shadowingBundle(): ContentBundle {
     ...makeBundle({
       topics: [makeTopic({ id: TOPIC, roomIds: [ROOM] })],
     }),
+    rooms: hintHallRooms(),
     hints: catalogueOf([EXHAUSTED_LADDER, ROOM_LADDER]),
     puzzles: catalogueOf([EXHAUSTED_PUZZLE, ROOM_PUZZLE]),
   };
@@ -236,6 +253,7 @@ function tierBundle(): ContentBundle {
     ...makeBundle({
       topics: [makeTopic({ id: TOPIC, roomIds: [ROOM] })],
     }),
+    rooms: hintHallRooms(),
     hints: catalogueOf([TOPIC_TIER_LADDER, ROOM_TIER_LADDER]),
     puzzles: catalogueOf([TOPIC_TIER_PUZZLE, ROOM_TIER_PUZZLE]),
   };
