@@ -33,13 +33,14 @@ specification stays `SPECIFIED` (or `GAP` when no document is named to decide it
 even if a test passes, and its `verification evidence` cell must state that the
 evidence is a recorded reading, not a settled contract.
 
-Deterministic-core slices start from a red Vitest test. UI, browser and
-narrative/player-facing slices go straight to implementation; E2E and playtest
-are their primary gates. See [Sequencing](#sequencing) for when E2E is authored.
-A deterministic-core slice has a red report, a UI or browser slice has E2E/QA
-evidence, an accepted content area has W7 playtest evidence, a tooling hook
-slice has a shell observation in a named scratchpad file, and a
-documentation-only slice has a docs review note or docs-freeze report.
+Deterministic-core slices start from a red Vitest test; UI, browser and
+narrative slices go straight to implementation, with E2E and playtest as their
+gates. See [Sequencing](#sequencing) for when E2E is authored. A trivial
+`src/**` edit by `code-lead`, within the bounds in
+[`agents/code-lead.md`](../../agents/code-lead.md), is exempt from red-first; the
+lead records its verification. A deterministic-core slice has a red report, a
+UI or browser slice E2E/QA evidence, an accepted area W7 playtest evidence, a
+tooling hook a shell observation, and a docs-only slice a docs review note.
 
 ## Sequencing
 

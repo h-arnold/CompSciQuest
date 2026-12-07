@@ -163,21 +163,14 @@ its exact output path; no agent invents one.
    filter.
 
 The workflow is contract-first: scaffolding (TypeScript lint support,
-`playwright.config.ts` and DTO types) is exempt from red-first; red-first is
-mandatory only for the deterministic core — parser, command resolution, effects,
-conditions, scoring, persistence, content validation and renderer security
-invariants. A trivial `src/**` edit by `code-lead` of at most five changed lines
-is exempt, as scaffolding is. UI, browser and narrative/player-facing work is
-verification-led, with E2E and playtest as the primary gates. Browser work has
-two passes:
-exploration with a QA report and screenshots after implementation, then E2E
-authoring once the area's behaviour is confirmed by playtest and findings are
-resolved. [testing.md](docs/developer/testing.md) owns that sequencing rule, the
-evidence rule, the test-value filter and copy-pinning guidance.
-`code-lead` sequences slices against
-[architecture.md](docs/developer/architecture.md) §§4–5 and the evidence rules
-in [testing.md](docs/developer/testing.md). The final content check is the W7
-playtest required for each accepted area by V5 (`play-tester.md`).
+`playwright.config.ts` and DTO types) and a trivial `src/**` edit by `code-lead`
+under the bounds in `agents/code-lead.md` are exempt from red-first; red-first is
+mandatory for the deterministic core. UI, browser and narrative work is
+verification-led, with E2E and playtest as the primary gates.
+[testing.md](docs/developer/testing.md) owns the sequencing, evidence,
+test-value and copy-pinning rules. `code-lead` sequences slices against
+[architecture.md](docs/developer/architecture.md) §§4–5. The final content check
+is the W7 playtest required for each accepted area by V5 (`play-tester.md`).
 
 ### Graphify in every code brief
 

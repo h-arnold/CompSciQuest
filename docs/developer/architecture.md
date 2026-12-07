@@ -212,41 +212,32 @@ rules.
 
 ### 8.1 Design standards
 
-- **Keep it simple.** The smallest design that satisfies the contract wins. Do
-  not add an abstraction, option, extension point or generic helper until a
-  second caller needs it. A pattern is justified by the problem, not by
-  familiarity.
+- **Keep it simple.** The smallest design that satisfies the contract. Add no
+  abstraction, option or generic helper before a second caller needs it.
 - **One owner per responsibility.** A rule, computation or persisted shape has
-  one canonical home. Extend that owner; do not add a parallel helper, registry,
-  shim or re-export. Duplicate knowledge is a defect. Incidental similarity in
-  code shape is not a reason to merge unrelated things.
-- **Encapsulate behaviour with the data it governs.** State changes go through
-  the object or system that owns the state. Use classes for stateful objects
-  with a lifecycle (UI views, adapters) and interfaces plus `create*` factories
-  for core entities. Compose rather than inherit; no deep class trees and no
-  procedural sprawl that reaches across owners.
+  one canonical home. Extend it; never add a parallel helper, registry, shim or
+  re-export. Similar code shape alone is not a reason to merge unrelated things.
+- **Encapsulate behaviour with its data.** State changes go through the object
+  or system that owns the state. Classes for stateful objects with a lifecycle;
+  interfaces plus `create*` factories for core entities; composition over
+  inheritance.
 - **Handle failure explicitly.** Recoverable failure returns a result type at the
-  boundary. Do not swallow an error, catch and continue silently, or fall back to
-  a default that hides corruption. A caller-contract violation may throw:
-  `saveSlot` and `loadSlot` throw `RangeError` for an out-of-range slot
+  boundary. Never swallow an error or hide corruption behind a default. A
+  caller-contract violation may throw: `saveSlot` and `loadSlot` throw
+  `RangeError` for an out-of-range slot
   ([storage-schema.md §10](storage-schema.md#10-api-contracts)), and a factory
-  rejects invalid authored content rather than building a broken state. Save,
-  load and import fail closed and leave existing state untouched;
+  rejects invalid authored content. Save, load and import fail closed and leave
+  existing state untouched;
   [storage-schema.md §8](storage-schema.md#8-validation-contract) owns the
   contract.
-- **Comment the why, not the what.** Exported APIs carry JSDoc for their
-  contract, not a restatement of the signature. Inline comments explain a
-  non-obvious decision or constraint. Update comments with the behaviour. Delete
-  commented-out code and TODOs without an owner.
-- **Name for the domain.** Use the vocabulary of the owning document. Avoid
-  `Utils`, `Helpers`, catch-all `Manager` classes and abbreviations that need a
-  comment.
-- **Add no dependency without user approval.** Use the libraries already in
-  `package.json`; a new runtime or development dependency is a design and
-  supply-chain decision for the user.
-- **Split before the cap.** The `max-lines` limit in `eslint.config.js` is a
-  hard limit. Split by responsibility, not line count. A split that creates
-  pass-through modules or a new god module is not a fix.
+- **Comment the why, not the what.** JSDoc states the contract. Update comments
+  with the behaviour; delete commented-out code and ownerless TODOs.
+- **Name for the domain.** Use the owning document's vocabulary. No `Utils`,
+  `Helpers` or catch-all `Manager` classes.
+- **Add no dependency without user approval.** A new runtime or development
+  dependency is the user's decision.
+- **Split before the cap.** `max-lines` is hard. Split by responsibility, not
+  line count; no pass-through modules or new god module.
 
 ### 8.2 TypeScript and file shape
 
