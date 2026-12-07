@@ -64,7 +64,7 @@ describe('ENG2-HELP-01 help handler output', () => {
       );
     }
     for (const syntax of [
-      'use <item> on <target>',
+      'use <item> [on <target>]',
       'answer N',
       'hint [target]',
     ]) {

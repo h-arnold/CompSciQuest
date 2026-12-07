@@ -48,7 +48,11 @@ const CANONICAL_COMMANDS: readonly CommandSpec[] = [
     aliases: ['get', 'pick up'],
   },
   { verb: 'drop', syntax: 'drop <item>', aliases: ['put down'] },
-  { verb: 'use', syntax: 'use <item> on <target>', aliases: [] },
+  {
+    verb: 'use',
+    syntax: 'use <item> [on <target>]',
+    aliases: ['calibrate', 'turn'],
+  },
   {
     verb: 'examine',
     syntax: 'examine <target>',
@@ -187,7 +191,7 @@ describe('ENG2-HELP-01 canonical command table', () => {
       '<direction>',
       '<item> <target>',
       '<npc> <item>',
-      '<item> on <target>',
+      '<item> [on <target>]',
       'N',
       '[target]',
     ]) {

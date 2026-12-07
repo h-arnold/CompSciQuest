@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Command } from '../../src/core/commands/Command';
 import type { Effect } from '../../src/core/effects/Effect';
-import { loadCommandTable } from '../fixtures/commandTable';
+import { hasCommandToken, loadCommandTable } from '../fixtures/commandTable';
 import { CONVERSATION_TOPIC_NOTE_TEXT } from '../fixtures/help';
 import { loadVerbTable, makeTurnContext } from '../fixtures/parser';
 
@@ -225,5 +225,43 @@ describe('MD-HELP grouped generated help', () => {
       nextNonEmpty,
       'the conversation note must be the last line of the People group',
     ).toBe('**Progress**');
+  });
+});
+
+// parser-prose-surface.md §3: the `use` line is truthful about the documented
+// bare form and advertises the natural verb synonyms. The rest of the grouped
+// help is pinned unchanged by the MD-HELP and ENG2-HELP tests above.
+describe('UI-01 use help line', () => {
+  it('UI-01: the use line reads `use <item> [on <target>]` and advertises turn and calibrate', async () => {
+    const { helpText } = await loadCommandTable();
+    const lines = helpText().split('\n');
+    const useLine = lines.find((line) => line.startsWith('- `use '));
+
+    expect(
+      useLine,
+      'the use command line must be in the grouped help',
+    ).toBeDefined();
+    expect(useLine).toMatch(/^- `use <item> \[on <target>\]` {2}\(/u);
+    expect(useLine?.endsWith(')')).toBe(true);
+
+    const advertised =
+      useLine?.slice(useLine.indexOf('(') + 1, -1).split(', ') ?? [];
+    expect(
+      advertised.toSorted((left: string, right: string) =>
+        left.localeCompare(right),
+      ),
+    ).toEqual(['calibrate', 'turn']);
+
+    // The new aliases are advertised on the use line and nowhere else, so the
+    // rest of the grouped help is unchanged.
+    const otherLines = lines.filter((entry) => entry !== useLine);
+    for (const line of otherLines) {
+      for (const alias of ['turn', 'calibrate']) {
+        expect(
+          hasCommandToken(line, alias),
+          `${alias} must appear only on the use line`,
+        ).toBe(false);
+      }
+    }
   });
 });
