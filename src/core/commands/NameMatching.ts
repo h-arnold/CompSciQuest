@@ -2,7 +2,7 @@
 // normalisation, full and head matching and regular plural equivalence, so
 // items, actors and scenery all resolve through one rule. It knows nothing
 // about rooms, visibility or content: callers pass the candidates.
-import { LEADING_ARTICLES } from '../displayNames';
+import { LEADING_ARTICLES } from '../displayNames.ts';
 
 export type NameKind = 'object' | 'scenery';
 
@@ -60,6 +60,13 @@ export function stripLeadingArticle(phrase: string): string {
     : words.join(' ');
 }
 
+// An article-led name is a defect under policy A (parser-prose-surface.md §2):
+// the command seam strips one article, so the name can never match as written.
+export function hasLeadingArticle(phrase: string): boolean {
+  const first = wordsOf(phrase)[0];
+  return first !== undefined && LEADING_ARTICLES.has(first);
+}
+
 // Regular English plural of one word, best effort and dictionary-free. A final
 // y after a consonant becomes ies; s, x, z, ch and sh take es; every other word
 // takes s. The vowel+y case (key/keys) follows English and keeps a pluralised
@@ -75,6 +82,27 @@ function pluralOf(word: string): string {
 // ambiguity, and the resolver never guesses.
 function isPluralEquivalent(left: string, right: string): boolean {
   return left === right || pluralOf(left) === right || pluralOf(right) === left;
+}
+
+// Full-name equivalence for alias identity (parser-prose-surface.md §7): both
+// names are normalised, one leading article is stripped from each, and only the
+// final word is compared by regular plural. A different word count or an
+// earlier-word difference is never equivalent, so head-noun overlap such as
+// board/recovery board is excluded. The relation is symmetric.
+export function isEquivalentName(left: string, right: string): boolean {
+  const leftWords = wordsOf(stripLeadingArticle(left));
+  const rightWords = wordsOf(stripLeadingArticle(right));
+  if (leftWords.length === 0 || leftWords.length !== rightWords.length) {
+    return false;
+  }
+  const leftLast = leftWords.at(-1);
+  const rightLast = rightWords.at(-1);
+  return leftLast === undefined || rightLast === undefined
+    ? false
+    : leftWords
+        .slice(0, -1)
+        .every((word, index) => word === rightWords[index]) &&
+        isPluralEquivalent(leftLast, rightLast);
 }
 
 // The strongest way one name matches the typed words, if it matches at all.
