@@ -284,3 +284,199 @@ export function targetedUseFindings(cards: ParsedCardSet): readonly Finding[] {
   }
   return found;
 }
+
+// Row keys with no authoring meaning: `targetId` is never authored because
+// the declaring item is the target, `flags` is not a card row field and
+// `requires` has no defined gating yet (targeted-puts.md §2.1, §2.7).
+const PUT_UNSUPPORTED_KEYS: readonly string[] = [
+  'targetId',
+  'flags',
+  'requires',
+];
+
+// targeted-puts.md §2.4: destructive means the shorthand, an explicit removal
+// of the put item, or a transfer away from the player.
+function isPutDestructive(
+  row: Record<string, unknown>,
+  effects: readonly Record<string, unknown>[],
+): boolean {
+  if (row['destroysItem'] === true) return true;
+  const putItemId = asText(row['itemId']);
+  return effects.some((effect) => {
+    const kind = asText(effect['kind']);
+    return kind === 'remove-item'
+      ? putItemId.length > 0 && asText(effect['itemId']) === putItemId
+      : kind === 'transfer-item' &&
+          putItemId.length > 0 &&
+          asText(effect['itemId']) === putItemId &&
+          asText(effect['fromOwnerId']) === 'player' &&
+          asText(effect['toOwnerId']) !== 'player';
+  });
+}
+
+// §2.6: a positive `change-lives` or a `grant-item` makes a row a reward.
+function isPutReward(effects: readonly Record<string, unknown>[]): boolean {
+  return effects.some((effect) => {
+    const kind = asText(effect['kind']);
+    return (
+      kind === 'grant-item' ||
+      (kind === 'change-lives' && asNumber(effect['delta']) > 0)
+    );
+  });
+}
+
+// §2.3: at most one of text, speaksItemText, speaksTargetText or a message
+// effect. Any number of message effects still counts as one source.
+function putReplySources(
+  row: Record<string, unknown>,
+  effects: readonly Record<string, unknown>[],
+): number {
+  const sources = [
+    asText(row['text']).length > 0,
+    row['speaksItemText'] === true,
+    row['speaksTargetText'] === true,
+    effects.some((effect) => asText(effect['kind']) === 'message'),
+  ];
+  return sources.filter(Boolean).length;
+}
+
+// Reference and key checks for one put row: unsupported row keys, cross-card
+// item and room references, and the self-reference rule.
+function putReferenceFindings(
+  item: CardEntry,
+  row: Record<string, unknown>,
+  itemIds: ReadonlySet<string>,
+  roomIds: ReadonlySet<string>,
+): readonly Finding[] {
+  const found: Finding[] = [];
+  const push = (message: string): void => {
+    found.push(finding(item.path, item.entry, message, 'content-ids'));
+  };
+  for (const key of PUT_UNSUPPORTED_KEYS) {
+    if (Object.hasOwn(row, key)) {
+      push(`targetedPuts row carries unsupported key '${key}'`);
+    }
+  }
+  const putItemId = asText(row['itemId']);
+  const roomId = asText(row['roomId']);
+  if (putItemId.length > 0 && !itemIds.has(putItemId)) {
+    push(`targetedPuts itemId '${putItemId}' names no item in the card set`);
+  }
+  if (roomId.length > 0 && !roomIds.has(roomId)) {
+    push(`targetedPuts roomId '${roomId}' names no room in the card set`);
+  }
+  const declaringId = asText(item.data['id']);
+  if (putItemId === declaringId && putItemId.length > 0) {
+    push(
+      `targetedPuts row on '${declaringId}' names its declaring item as itemId`,
+    );
+  }
+  return found;
+}
+
+// Effect-kind, reply-source and reward checks for one put row (targeted-puts.md
+// §2.3, §2.4, §2.6).
+function putMeaningFindings(
+  item: CardEntry,
+  row: Record<string, unknown>,
+  effects: readonly Record<string, unknown>[],
+): readonly Finding[] {
+  const found: Finding[] = [];
+  const push = (message: string): void => {
+    found.push(finding(item.path, item.entry, message, 'content-ids'));
+  };
+  for (const effect of effects) {
+    const kind = asText(effect['kind']);
+    if (!EFFECT_KINDS.has(kind)) {
+      push(`unknown effect kind '${kind}' in targetedPuts`);
+    }
+  }
+  if (putReplySources(row, effects) > 1) {
+    push(
+      'targetedPuts row has more than one reply source: use at most one of text, speaksItemText, speaksTargetText or a message effect',
+    );
+  }
+  if (!isPutReward(effects)) return found;
+  const putItemId = asText(row['itemId']);
+  const isDestructive = isPutDestructive(row, effects);
+  const grants = effects.filter(
+    (effect) => asText(effect['kind']) === 'grant-item',
+  );
+  if (putItemId.length === 0 && grants.length > 0) {
+    // §2.6: a wildcard row may not grant at all because the put item is
+    // unknown; the destructive rule still applies to the same row.
+    push(
+      isDestructive
+        ? 'a wildcard targetedPuts reward row may not carry grant-item: the put item is unknown'
+        : 'a wildcard targetedPuts reward row may not carry grant-item, and a reward row must be destructive',
+    );
+    return found;
+  }
+  if (!isDestructive) {
+    push(
+      'targetedPuts reward row with a positive change-lives or grant-item effect must be destructive',
+    );
+    return found;
+  }
+  if (
+    putItemId.length > 0 &&
+    grants.some((grant) => asText(grant['itemId']) === putItemId)
+  ) {
+    push(`targetedPuts reward row grants back the put item '${putItemId}'`);
+  }
+  if (
+    putItemId.length > 0 &&
+    effects.some(
+      (effect) =>
+        asText(effect['kind']) === 'transfer-item' &&
+        asText(effect['itemId']) === putItemId &&
+        asText(effect['toOwnerId']) === 'player',
+    )
+  ) {
+    push(
+      `targetedPuts reward row ends with the put item '${putItemId}' in the player's inventory`,
+    );
+  }
+  return found;
+}
+
+// Authoring meaning checks for the generic `targetedPuts` field, mirroring
+// targetedUseFindings. Rows are declared on the target item and `itemId` names
+// the put item, so the declaring item is the target and target existence is
+// inherent (targeted-puts.md §2.1). Item and room references may cross cards.
+export function targetedPutFindings(cards: ParsedCardSet): readonly Finding[] {
+  const items = collection(cards, 'items');
+  const itemIds = idsOf(items);
+  const roomIds = idsOf(collection(cards, 'rooms'));
+  const found: Finding[] = [];
+  // §2.2: the normalised key is (itemId | wildcard, target, roomId); one
+  // finding per repeated key, and a specific row and a wildcard row coexist.
+  const seenKeys = new Set<string>();
+  const reportedKeys = new Set<string>();
+  for (const item of items) {
+    const declaringId = asText(item.data['id']);
+    const rows = asObjectArray(item.data['targetedPuts']);
+    for (const row of rows) {
+      found.push(...putReferenceFindings(item, row, itemIds, roomIds));
+      const putItemId = asText(row['itemId']);
+      const roomId = asText(row['roomId']);
+      const key = `${putItemId.length > 0 ? putItemId : '*'}|${declaringId}|${roomId}`;
+      if (seenKeys.has(key) && !reportedKeys.has(key)) {
+        reportedKeys.add(key);
+        found.push(
+          finding(
+            item.path,
+            item.entry,
+            `duplicate targetedPuts row: item '${putItemId.length > 0 ? putItemId : '*'}' on '${declaringId}' in room '${roomId}'`,
+            'content-ids',
+          ),
+        );
+      }
+      seenKeys.add(key);
+      found.push(
+        ...putMeaningFindings(item, row, asObjectArray(row['effects'])),
+      );
+    }
+  }
+  return found;
+}

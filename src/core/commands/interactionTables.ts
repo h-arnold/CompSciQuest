@@ -282,25 +282,6 @@ export const PUT_INTERACTIONS: readonly PutInteraction[] = [
     flags: ['portrait-not-hung'],
     speaksItemText: true,
   },
-  // The cartridge is consumed by the chute and rewards one extra life; the
-  // reward row wins over the wildcard row below regardless of table order.
-  {
-    itemId: 'item-comic-sans-cartridge',
-    targetId: 'item-rubbish-chute',
-    roomId: 'room-servants-hall',
-    flags: [],
-    destroysItem: true,
-    speaksItemText: true,
-    effects: [{ kind: 'change-lives', delta: 1, reason: 'cartridge reward' }],
-  },
-  // Any other item put into the chute is destroyed and the chute card speaks.
-  {
-    targetId: 'item-rubbish-chute',
-    roomId: 'room-servants-hall',
-    flags: [],
-    destroysItem: true,
-    speaksTargetText: true,
-  },
 ];
 
 // The XOR trial serves one course: whichever dish is taken first claims the

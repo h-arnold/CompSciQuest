@@ -827,8 +827,9 @@ and is assessed by nothing.
 
 ### 8.6 Trace-pinned verb-action rows (the W6 contract)
 
-The engine seam is landed (`src/core/commands/InteractionRules.ts` —
-`USE_INTERACTIONS`/`PUT_INTERACTIONS`, zone-1's rows present). W6 wires Zone A as the
+The engine seam is landed (`src/core/commands/InteractionRules.ts`, with
+`USE_INTERACTIONS`/`PUT_INTERACTIONS` in `interactionTables.ts`; zone-1's rows
+present). W6 wires Zone A as the
 ten rows below (shape per `FlagInteraction`: itemId, optional targetId, roomId, flags,
 text) and declares the three new sceneries the rows need (`scenery-step-hangers` +
 `scenery-shade-cards` in room-threading-order; `scenery-intake-bell` in

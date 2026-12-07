@@ -13,6 +13,7 @@ import { sharedFindings } from './adapt.ts';
 import {
   finding,
   normalisedCards,
+  targetedPutFindings,
   targetedUseFindings,
 } from './gates/common.ts';
 import { checkContentIds } from './gates/contentIds.ts';
@@ -69,6 +70,7 @@ export function validateCards(
     ...checkScore(normalised),
     ...checkFlagGraph(normalised),
     ...targetedUseFindings(normalised),
+    ...targetedPutFindings(normalised),
     ...sharedFindings(normalised, options),
     ...uncheckedFindings(normalised, options),
   ];

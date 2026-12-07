@@ -1,6 +1,20 @@
 // Canonical definition from application-and-ui.md §3.2.
 import type { Effect } from '../core/effects/Effect';
 
+// One authored put row on the target item's card (targeted-puts plan §2.1, §3).
+// The declaring item is the target; an omitted `itemId` is the wildcard for any
+// put item. Prose fields and `destroysItem` are read by the runtime put
+// resolution, and `effects` stays the canonical Effect list.
+export interface TargetedPut {
+  readonly itemId?: string;
+  readonly roomId: string;
+  readonly effects?: readonly Effect[];
+  readonly text?: string;
+  readonly speaksItemText?: boolean;
+  readonly speaksTargetText?: boolean;
+  readonly destroysItem?: boolean;
+}
+
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
@@ -40,6 +54,10 @@ export interface ItemDefinition {
     readonly requires?: readonly string[];
     readonly effects: readonly Effect[];
   }[];
+  // Optional targeted `put <item> into <target>` rows authored on the target
+  // item; omit when absent (targeted-puts plan §2.1, §3). The card author
+  // supplies every identifier, effect and prose flag.
+  readonly targetedPuts?: readonly TargetedPut[];
   // areas.md §3: an optional collectible duck; omit otherwise.
   readonly collection?: 'duck';
 }

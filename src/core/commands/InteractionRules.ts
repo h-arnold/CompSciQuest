@@ -5,7 +5,7 @@ import type { Effect } from '../effects/Effect';
 import type { GameState } from '../GameState';
 import type { TurnContext } from '../TurnContext';
 import { withArticle } from '../displayNames';
-import { sectionLightsText } from './SectionLights';
+import { SCENERY, type SceneryDefinition } from './Scenery';
 import {
   doesTopicMatchItem,
   flagsSetBy,
@@ -20,99 +20,6 @@ import {
   TAKE_INTERACTIONS,
   USE_INTERACTIONS,
 } from './interactionTables';
-
-interface SceneryDefinition {
-  readonly id: string;
-  readonly roomId: string;
-  readonly aliases: readonly string[];
-  readonly description: string;
-  readonly describe?: (state: GameState) => string;
-}
-
-const SCENERY: readonly SceneryDefinition[] = [
-  {
-    // walkthrough.md §8.6: code-owned scenery reusing the accepted room-arrival
-    // prose, with no new item ID or authored card edit.
-    id: 'scenery-arrival-register',
-    roomId: 'room-arrival',
-    // The parser keeps articles in the noun phrase, so the two definite forms
-    // are listed as well; the four bare names remain the primary aliases.
-    aliases: [
-      'register',
-      'attendance record',
-      'record',
-      'mark',
-      'the record',
-      'the mark',
-    ],
-    description:
-      'The attendance record lies open, a mark beside your name. The AI reads the mark aloud in a flat voice.',
-  },
-  {
-    id: 'scenery-shade-cards',
-    roomId: 'room-threading-order',
-    aliases: ['shade cards', 'cards'],
-    description: "The shade cards hang in somebody else's sequence.",
-  },
-  {
-    id: 'scenery-step-hangers',
-    roomId: 'room-threading-order',
-    aliases: ['step hangers', 'hangers'],
-    description: 'The step hangers carry the five steps of the pattern.',
-  },
-  {
-    id: 'scenery-intake-bell',
-    roomId: 'room-bobbin-window',
-    aliases: ['intake bell', 'bell'],
-    description: 'The intake bell hangs short, its hook empty.',
-  },
-  {
-    id: 'scenery-plate-frame',
-    roomId: 'room-colour-court',
-    aliases: [
-      'plate frame',
-      'frame',
-      'diamond slot',
-      'plain slot',
-      'plain rectangular slot',
-      'rectangular slot',
-      'plate slots',
-    ],
-    description: 'The plate frame holds a diamond slot and a plain slot.',
-  },
-  {
-    // Code owned scenery: the flags belong to the accepted puzzles, so the
-    // reply can be read from live state while the room's entry prose stays
-    // authored on its card.
-    id: 'scenery-section-lights',
-    roomId: 'room-warp-walk',
-    aliases: ['section lights', 'lights', 'glass section lights'],
-    description: 'The glass sections wait for the loom.',
-    describe: sectionLightsText,
-  },
-  {
-    // Code-owned scenery reusing the accepted room prose. Aliases stay
-    // room-scoped so the plate frame and exit frame resolve in their own rooms.
-    id: 'scenery-case-rail',
-    roomId: 'room-colour-court',
-    aliases: ['case rail'],
-    description:
-      "Her case rail runs the loom's length with one labelled case after another. This is case select, for the patterns that say pick one from many.",
-  },
-  {
-    id: 'scenery-whist-table',
-    roomId: 'room-endless-selvedge',
-    aliases: ['whist table'],
-    description:
-      "The plate that carries the condition lies on the whist table's felt instead.",
-  },
-  {
-    id: 'scenery-exit-frame',
-    roomId: 'room-endless-selvedge',
-    aliases: ['exit frame', 'plate frame'],
-    description: 'The exit frame waits for the plate that reads until.',
-  },
-];
 
 function normalise(phrase: string): string {
   return phrase.trim().toLowerCase().replaceAll(/\s+/gu, ' ');
@@ -162,6 +69,14 @@ export function interactionFlagsForItem(
   for (const row of targetedUses) {
     flags.push(...flagsSetBy(row.effects));
   }
+  // Specific put rows protect their item; wildcard rows protect none (§2.5).
+  flags.push(
+    ...context.bundle.items.all.flatMap((target) =>
+      (target.targetedPuts ?? []).flatMap((row) =>
+        row.itemId === itemId ? flagsSetBy(row.effects ?? []) : [],
+      ),
+    ),
+  );
   // A topic speaks for the item it names, so its effects, and those of a quiz
   // it starts, are the item's own contributions.
   for (const topic of context.bundle.conversationTopics.all) {
@@ -504,6 +419,9 @@ export interface PutInteractionOutcome {
   readonly matched: boolean;
   readonly effects: readonly Effect[];
   readonly isDestructive: boolean;
+  // Every item the row removes or moves from the player to another owner; the
+  // put handler's protection guard walks them (targeted-puts.md §2.4).
+  readonly affectedItemIds: readonly string[];
 }
 
 export function putInteraction(
@@ -511,27 +429,62 @@ export function putInteraction(
   context: TurnContext,
 ): PutInteractionOutcome {
   const roomId = context.state.player.position.roomId;
-  const rows = PUT_INTERACTIONS.filter(
+  const cardRows: readonly PutInteraction[] = (
+    context.bundle.items.getById(command.targetId)?.targetedPuts ?? []
+  )
+    .filter((row) => row.roomId === roomId)
+    .map(({ speaksItemText, speaksTargetText, destroysItem, ...row }) => ({
+      ...row,
+      targetId: command.targetId,
+      flags: [],
+      ...(speaksItemText === true && { speaksItemText: true as const }),
+      ...(speaksTargetText === true && { speaksTargetText: true as const }),
+      ...(destroysItem === true && { destroysItem: true as const }),
+    }));
+  const tableRows = PUT_INTERACTIONS.filter(
     (entry) => entry.roomId === roomId && entry.targetId === command.targetId,
   );
-  // An item-specific row wins over the wildcard row whatever the table order.
+  // An item-specific row wins over the wildcard row whatever the source order;
+  // between equally specific rows the card row wins (§2.2).
   const interaction =
-    rows.find((entry) => entry.itemId === command.itemId) ??
-    rows.find((entry) => entry.itemId === undefined);
+    cardRows.find((entry) => entry.itemId === command.itemId) ??
+    tableRows.find((entry) => entry.itemId === command.itemId) ??
+    cardRows.find((entry) => entry.itemId === undefined) ??
+    tableRows.find((entry) => entry.itemId === undefined);
   if (interaction === undefined) {
-    return { matched: false, effects: [], isDestructive: false };
+    return {
+      matched: false,
+      effects: [],
+      isDestructive: false,
+      affectedItemIds: [],
+    };
   }
-  const isDestructive = interaction.destroysItem === true;
-  const effects: Effect[] = [
+  const rowEffects: readonly Effect[] = [
     ...flagEffects(interaction),
     ...(interaction.effects ?? []),
   ];
-  if (isDestructive) {
+  // §2.4: destructive means the shorthand, an explicit removal of the put item,
+  // or a transfer of it from the player to a non-player owner.
+  const affectedItemIds = rowEffects.flatMap((effect) =>
+    effect.kind === 'remove-item' ||
+    (effect.kind === 'transfer-item' &&
+      effect.fromOwnerId === 'player' &&
+      effect.toOwnerId !== 'player')
+      ? [effect.itemId]
+      : [],
+  );
+  const isDestructive =
+    interaction.destroysItem === true ||
+    affectedItemIds.includes(command.itemId);
+  const effects: Effect[] = [...rowEffects];
+  // One destruction emits one item-moved event: expand only when no effect
+  // already moves the put item away.
+  if (isDestructive && !affectedItemIds.includes(command.itemId)) {
     effects.push({ kind: 'remove-item', itemId: command.itemId });
   }
   const text = putReplyText(interaction, command, context);
   if (text !== undefined) effects.push({ kind: 'message', text });
-  return { matched: true, effects, isDestructive };
+  return { matched: true, effects, isDestructive, affectedItemIds };
 }
 
 export const GENERIC_TAKE_REFUSAL = 'You cannot take that item with you.';

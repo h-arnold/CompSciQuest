@@ -218,6 +218,12 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
           ...(Array.isArray(item['targetedUses']) && {
             targetedUses: item['targetedUses'],
           }),
+          // Copy the authored put rows verbatim too; omit the field when the
+          // card has none so no value is invented under
+          // exactOptionalPropertyTypes (targeted-puts plan §4 Slice 1).
+          ...(Array.isArray(item['targetedPuts']) && {
+            targetedPuts: item['targetedPuts'],
+          }),
           // The top-level marker is copied to the canonical item; a key under
           // authoring: never reaches this field (content-toolchain.md §5).
           ...(item['collection'] === 'duck' && { collection: 'duck' as const }),

@@ -91,9 +91,10 @@ point over every flag-producing rule: fixed USE rows, `AUTHORED_USES` rows
 `targetedUses`, TAKE rows and conversation-topic effects, including the `onPass`
 effects of a quiz a topic starts. A rule whose produced flag is needed makes
 its read flags needed too. An item is protected when its contributed flags
-intersect the set: the flags of its USE, PUT, `AUTHORED_USES`, TAKE and
-`targetedUses` rows, plus the produced flags of every topic that names it
-through `match.itemIds` or `objectIds` ([npcs.md §2](npcs.md#2-model)).
+intersect the set: the flags of its USE, PUT, `AUTHORED_USES`, TAKE,
+`targetedUses` and `targetedPuts` rows, plus the produced flags of every topic
+that names it through `match.itemIds` or `objectIds`
+([npcs.md §2](npcs.md#2-model)).
 
 Protection also covers exit gates. The needed set is seeded from
 the preconditions of every exit whose target room has not been visited, where
