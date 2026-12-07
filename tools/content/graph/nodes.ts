@@ -63,21 +63,43 @@ export function emitNodes(context: Context): void {
   }
 }
 
+function collectUseFlags(
+  context: Context,
+  id: string,
+  uses: readonly unknown[],
+): void {
+  for (const use of uses) {
+    if (!isRecord(use)) continue;
+    const requires = list(use['requires']);
+    for (const flag of requires) {
+      if (typeof flag === 'string') {
+        registerFlag(context, flag, 'targetedUses', id);
+      }
+    }
+    registerEffectFlags(context, use['effects'], 'targetedUses', id);
+  }
+}
+
+// A put row is declared on its target, so the declaring item owns the flag
+// entry. `requires` is deferred and not registered (targeted-puts.md §2.5,
+// §2.7).
+function collectPutFlags(
+  context: Context,
+  id: string,
+  puts: readonly unknown[],
+): void {
+  for (const put of puts) {
+    if (!isRecord(put)) continue;
+    registerEffectFlags(context, put['effects'], 'targetedPuts', id);
+  }
+}
+
 export function collectFlagsFromItems(context: Context): void {
   const items = context.build.catalogues.items;
   for (const entry of items) {
     const id = asText(entry['id']);
-    const uses = list(entry['targetedUses']);
-    for (const use of uses) {
-      if (!isRecord(use)) continue;
-      const requires = list(use['requires']);
-      for (const flag of requires) {
-        if (typeof flag === 'string') {
-          registerFlag(context, flag, 'targetedUses', id);
-        }
-      }
-      registerEffectFlags(context, use['effects'], 'targetedUses', id);
-    }
+    collectUseFlags(context, id, list(entry['targetedUses']));
+    collectPutFlags(context, id, list(entry['targetedPuts']));
   }
 }
 

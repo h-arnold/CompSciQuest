@@ -94,8 +94,8 @@ because a wildcard row cannot name that item at authoring time. Explicit
 `remove-item` effects stay legal.
 
 - Destructive means `destroysItem`, an explicit `remove-item` naming the put
-  item, or a `transfer-item` with `fromOwnerId: 'player'` and a `toOwnerId`
-  other than `player`.
+  item, or a `transfer-item` naming the put item with `fromOwnerId: 'player'`
+  and a `toOwnerId` other than `player`.
 - The guard keeps the carrying check on the put item when the row is
   destructive.
 - The guard runs `isItemRequiredByUnsolvedPuzzle()` for **every** item the row
@@ -124,14 +124,15 @@ so `targetedPuts` keeps parity. Put rows still protect items through
 Card put rows repeat on every match, like table rows: there is no spoken-row
 guard. Idempotent rows (message, set-flag, transfer) may repeat. To stop a
 reward farm, the validator requires a row carrying a positive `change-lives`
-or a `grant-item` effect to be destructive per §2.4, and rejects a reward that
-restores the put item: a reward row may not end with the put item in the
-player's inventory. The guard covers any effect that returns it, not only
-`grant-item`: `grant-item` naming the put item, or `transfer-item` naming it
-with `toOwnerId: player`. A wildcard reward row still may not carry
-`grant-item` at all because the put item is unknown. A message-only repeat is
-pinned by a test. The deferred `requires` field is the future way to gate any
-remaining repeat.
+or a `grant-item` effect to be destructive per §2.4: a reward row must consume
+the put item or move it away from the player, so it cannot repeat. It also
+rejects a reward that restores the put item: a reward row may not end with the
+put item in the player's inventory. The guard covers any effect that returns
+it, not only `grant-item`: `grant-item` naming the put item, or
+`transfer-item` naming it with `toOwnerId: player`. A wildcard reward row still
+may not carry `grant-item` at all because the put item is unknown. A
+message-only repeat is pinned by a test. The deferred `requires` field is the
+future way to gate any remaining repeat.
 
 ### 2.7 `requires`
 
