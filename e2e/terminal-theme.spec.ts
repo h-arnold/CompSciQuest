@@ -526,9 +526,11 @@ test.describe('terminal theme shell', () => {
     // below still exercise authored bold content rather than an entity span.
     const bold = page
       .locator('.output-log strong')
-      .filter({ hasText: 'register' })
+      .filter({ hasText: 'attendance record' })
       .first();
-    await expect(bold, 'authored bold scenery').toContainText('register');
+    await expect(bold, 'authored bold scenery').toContainText(
+      'attendance record',
+    );
     await expect(
       bold,
       'scenery stays bold without an entity class',
