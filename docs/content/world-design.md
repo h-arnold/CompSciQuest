@@ -1,7 +1,8 @@
 # CompSciQuest world design
 
 This document records the game-wide narrative frame only: the premise, pillars,
-key-node spine, area narrative arcs, standing topology and growth rule.
+key-node spine, area narrative arcs, standing topology, growth rule and seeded
+quest ideation.
 Entity-level content and intent live in the owning area cards' `authoring:`
 blocks; authoring rules live
 in the owning documents and subsystem contracts; `docs/exam-specs/wjec-unit1.md`
@@ -26,8 +27,10 @@ The canonical reading is:
   harm or save damage. The flavour rules are in
   [narrative-principles.md §§4, 7](narrative-principles.md#4-consequences); the
   lives, loss and restart behaviour is runtime contract owned by
-  [application-and-ui.md §3.2](../developer/application-and-ui.md#32-world-area-room-and-item-definitions)
-  and [storage-schema.md §2](../developer/storage-schema.md#2-envelope-keys-and-file-format).
+  [application-and-ui.md §4](../developer/application-and-ui.md#4-game-façade-and-meta-actions)
+  and [§11](../developer/application-and-ui.md#11-win-check-owner), and the
+  persisted shape by
+  [storage-schema.md §3.1](../developer/storage-schema.md#31-top-level-dto).
 - The player is **one of the pupils from the class** — specifically one of those
   the AI judged not to be paying attention.
 - The classroom attention scan shows that judgement being made: it is the moment
@@ -59,12 +62,12 @@ between them and reconverge at each gate. No unbounded branching, no maze.
 Zone-level spines, room clusters, gates and routes live in the owning area's
 cards once the zone is built, and in its topic file until then.
 
-| Node                                 | Narrative function                                                                                                                                                                                                                                                                                                                                                                                                   | Gate / reconvergence                                                                                                                                                                                                                                                                                                            |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Opening — The Arrival**            | The classroom attention scan catches the pupil out with a wrong answer and pulls them into the machine. The AI meets them in a new arrival room and states its rule: mastery of the whole of Unit 1, or deletion. From `room-arrival` the pupil is given a choice of two opening routes. The machine can be understood rather than merely feared, a hint the predecessor's glitchy aside carries in the Relay Tower. | Two opening routes: the Network Hub, where zone choice starts, or the labelled Assistance Ward tutorial. The tutorial is optional: its orientation sets `tutorial-complete`, which drives the `ward complete` sidebar label but gates nothing, and the ward reconverges at the hub. The Standing topology below owns the exits. |
-| **Mid-point — The Attention Audit**  | The AI rejects recall alone and demands application (AO2): a synthesis challenge spanning the zones built so far. Passing proves the pupil is "paying attention" in the way the AI recognises.                                                                                                                                                                                                                       | Reconverges all clusters built to date; unlocks later zones.                                                                                                                                                                                                                                                                    |
-| **Climax — The Final Demonstration** | Across every topic marked `covered` with evidence in `spec-topics.yaml`, the pupil demonstrates mastery in one in-world assessment. The AI is cornered by its own criterion.                                                                                                                                                                                                                                         | This is the win check in [application-and-ui.md §11](../developer/application-and-ui.md#11-win-check-owner): all such topics completed.                                                                                                                                                                                         |
-| **Resolution — The Door Back**       | Dry release: the AI opens an exit with grudging, bureaucratic congratulations. The pupil steps back into the classroom; the teacher is still drinking coffee.                                                                                                                                                                                                                                                        | `game-won`; the title screen's restart path is the exit from the end state.                                                                                                                                                                                                                                                     |
+| Node                                 | Narrative function                                                                                                                                                                                                                                                                                                                                                                                                   | Gate / reconvergence                                                                                                                                                              |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Opening — The Arrival**            | The classroom attention scan catches the pupil out with a wrong answer and pulls them into the machine. The AI meets them in a new arrival room and states its rule: mastery of the whole of Unit 1, or deletion. From `room-arrival` the pupil is given a choice of two opening routes. The machine can be understood rather than merely feared, a hint the predecessor's glitchy aside carries in the Relay Tower. | Two opening routes: the Network Hub, where zone choice starts, or the Assistance Ward tutorial. [Standing topology](#standing-topology) owns the exits and the tutorial's status. |
+| **Mid-point — The Attention Audit**  | The AI rejects recall alone and demands application (AO2): a synthesis challenge spanning the zones built so far. Passing proves the pupil is "paying attention" in the way the AI recognises.                                                                                                                                                                                                                       | Reconverges all clusters built to date; unlocks later zones.                                                                                                                      |
+| **Climax — The Final Demonstration** | Across every topic marked `covered` with evidence in `spec-topics.yaml`, the pupil demonstrates mastery in one in-world assessment. The AI is cornered by its own criterion.                                                                                                                                                                                                                                         | This is the win check in [application-and-ui.md §11](../developer/application-and-ui.md#11-win-check-owner): all such topics completed.                                           |
+| **Resolution — The Door Back**       | Dry release: the AI opens an exit with grudging, bureaucratic congratulations. The pupil steps back into the classroom; the teacher is still drinking coffee.                                                                                                                                                                                                                                                        | `game-won`; the title screen's restart path is the exit from the end state.                                                                                                       |
 
 Losing exits at any node use the comic-deletion path: a bounded in-world gag
 followed by the authored hazard or quiz failure consequences
@@ -124,10 +127,11 @@ attaches through its own concourse-type area — one room, navigation-only, no
 score, no topics — that links back to the hub and forward to the zone's entry
 room. Inter-zone movement travels via the hub and the concourses, with one opening
 exception: `room-arrival` may route directly to the `area-assistance-ward`
-tutorial (`room-assistance-intake`); the tutorial is optional and reconverges at
-`room-network-hub`. Inside a zone, movement stays linear-or-bush with
-reconverging gates (N2). Zone 1's Lexicon Dome sits between the hub and the Relay
-Tower in both directions.
+tutorial (`room-assistance-intake`). The tutorial is optional: its orientation
+sets `tutorial-complete`, which drives the sidebar's ward-complete label but
+gates nothing, and the ward reconverges at `room-network-hub`. Inside a zone,
+movement stays linear-or-bush with reconverging gates (N2). Zone 1's Lexicon
+Dome sits between the hub and the Relay Tower in both directions.
 
 **World shape and boot start.** There is **one world for the machine**, declared
 in the start area's card, with the built areas listed in its `areaIds`; it boots
@@ -144,7 +148,7 @@ which zones are chosen. As new spec topics are created in
 created: a zone gets an area ID, a topic file before any brief, cards with the
 connecting exits, and a V4 trace that reaches `game-won`. A new zone is not
 implied by a topic ID alone, and no route may be authored to an unbuilt zone. A
-zone's hub exit and concourse are re-briefed whenever its routes or the V4 trace
+zone's hub exit and concourse are updated whenever its routes or the V4 trace
 change.
 
 ## Seeded quests (ideation, not approved design)

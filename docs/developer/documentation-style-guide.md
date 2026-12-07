@@ -20,10 +20,10 @@ output, documentation included. Link to them; do not restate them here.
 
 ## Audience and writing style
 
-| Audience                 | Where                                | Assumptions                              | Style                                                                                                                                                                       |
-| ------------------------ | ------------------------------------ | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Developers and AI agents | `docs/developer/`, root `README.md`  | Fluent in standard development practice. | About CompSciQuest only. No generic preamble or advice. Clear, concise and specific. Use the simplest wording that preserves nuance, and plain English over jargon.         |
-| Agents                   | `AGENTS.md`, `.opencode/agents/*.md` | Instructions are followed literally.     | Unambiguous imperative language: "must" and "must not". State expected behaviour and constraints directly, with no narrative context or prose that weakens the instruction. |
+| Audience                 | Where                                                            | Assumptions                              | Style                                                                                                                                                                       |
+| ------------------------ | ---------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Developers and AI agents | `docs/developer/`, root `README.md`                              | Fluent in standard development practice. | About CompSciQuest only. No generic preamble or advice. Clear, concise and specific. Use the simplest wording that preserves nuance, and plain English over jargon.         |
+| Agents                   | `AGENTS.md`, `agents/*.md`, generated to `.opencode/agents/*.md` | Instructions are followed literally.     | Unambiguous imperative language: "must" and "must not". State expected behaviour and constraints directly, with no narrative context or prose that weakens the instruction. |
 
 When general tone guidance below conflicts with an audience row, the audience
 row wins.
@@ -77,7 +77,7 @@ The source is the owner of a symbol's contract:
 - **Inventories** that the filesystem, scripts or test names already express.
 - **Planning vocabulary** — option letters, draft-section numbers, increment or
   slice names and issue references used as headings or narrative structure. A
-  workflow's defined identifiers (W3, V4, Gate 2) are live terms: cite them as
+  workflow's defined identifiers (W3, V4, Build) are live terms: cite them as
   labels, never as narrative structure.
 - **Negative change commentary** — "no new counter is introduced", "this
   change does not redesign X", "unchanged". State the invariant positively
@@ -215,10 +215,10 @@ the authority for all of them.
 ## Scope of documentation audits
 
 - In scope: `docs/developer/**`, `docs/content/**`, root `AGENTS.md`, root
-  `README.md`, and the documentation-reference duties in
-  `.opencode/agents/*.md`. For `docs/content/**`, judge accuracy against the
-  YAML cards, `world-design.md`, `coverage-rules.md` and the owning rule
-  documents; creative decisions and course facts are not audit findings.
+  `README.md`, and the documentation-reference duties in `agents/*.md`. For
+  `docs/content/**`, judge accuracy against the YAML cards, `world-design.md`,
+  `coverage-rules.md` and the owning rule documents; creative decisions and
+  course facts are not audit findings.
 - Out of scope: `docs/exam-specs/**`, both `graphify-out/` trees, working notes
   under `.opencode/scratchpad/**`, generated `src/content/authored/**`, and
   this guide — it is the standard other files are audited against, not an

@@ -84,7 +84,7 @@ an update here.
 | Persistence                                   | `storage-schema.md` (§§3, 7–9)                                                |
 | Turn pipeline, conditions, triggers, effects  | `shared-rules.md` (§§2–5, §10)                                                |
 | Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T rules, card format and gates), `puzzles.md` — each owns its kind's authoring rules |
-| Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates); W1–W7 in `content-editor.md`, reviewer rubrics in `content-critic.md` and `pck-reviewer.md` |
+| Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates); W1–W7 in `agents/content-editor.md`, reviewer rubrics in `agents/content-critic.md` and `agents/pck-reviewer.md` |
 | Content difficulty and playability             | `docs/content/difficulty-and-fairness.md` (docs-owned guidance)              |
 | Spec topics and coverage                      | `docs/content/spec-topics.yaml` (authority, authored by `content-editor`); coverage rules in `coverage-rules.md`                             |
 | Documentation writing rules                   | `docs/developer/documentation-style-guide.md`                                 |
@@ -97,9 +97,8 @@ Review inputs, not documentation references:
   as named in the row.
 - `graphify-out/reflections/LESSONS.md` for prior corrections and preferred
   sources.
-- `.opencode/agents/test-planner.md` and `.opencode/agents/test-writer.md` for
-  the vacuous-test criteria. The test-value filter is owned by
-  `testing.md` §Test-value filter.
+- `agents/test-planner.md` and `agents/test-writer.md` for the vacuous-test
+  criteria. The test-value filter is owned by `testing.md` §Test-value filter.
 
 ## Findings
 
@@ -116,7 +115,9 @@ slice added or changed, otherwise `pre-existing`. A pre-existing finding is
 reported, but it does not by itself force `FAIL`; `code-lead` takes it to the
 user for a fix-or-defer decision. End with exactly one verdict line: `PASS`,
 `PASS WITH MINORS` or `FAIL`. `FAIL` means at least one in-slice blocker or
-major.
+major. `PASS WITH MINORS` means at least one in-slice minor and no in-slice
+blocker or major. `PASS` means no open in-slice finding; a review whose only
+findings are `pre-existing` returns `PASS`.
 
 Check, in order:
 
@@ -204,10 +205,9 @@ A test is vacuous when it would pass regardless of the behaviour under test. An
 assertion that cannot fail is vacuous whatever the code does, for example an
 empty-set guard or a truthy check on a value the code always produces.
 
-The criteria come from `.opencode/agents/test-planner.md` and
-`.opencode/agents/test-writer.md`, applied with the test-value filter owned by
-`testing.md` §Test-value filter. A test fails them, and is treated as vacuous,
-when:
+The criteria come from `agents/test-planner.md` and `agents/test-writer.md`,
+applied with the test-value filter owned by `testing.md` §Test-value filter. A
+test fails them, and is treated as vacuous, when:
 
 - it exists only to fill a matrix row or to satisfy a process gate.
 - it restates a line of implementation or asserts private internals.

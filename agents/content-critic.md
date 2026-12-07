@@ -120,7 +120,7 @@ Apply every rule that owns the card kind, cited by ID.
 
 | Card kind | Contract doc | Rules to apply |
 | --- | --- | --- |
-| Rooms and items | `docs/developer/areas.md` | N4–N8, N11, D2–D4, duck contract |
+| Rooms and items | `docs/developer/areas.md` | N4–N6, N8; applies N11; D2–D4; duck contract |
 | NPCs | `docs/developer/npcs.md` | A1–A6, T1–T6, N4/N5/N8/N9 |
 | Quizzes | `docs/developer/combat.md` | P3–P5, N3/N4, D3 |
 | Puzzles | `docs/developer/puzzles.md` | N6/N7, P1/P2, D3/D4 |
@@ -167,7 +167,7 @@ Apply `docs/content/difficulty-and-fairness.md`:
 - quiz and hazard consequences are readable;
 - failure and retry friction are proportionate;
 - the start room or first cluster signposts the area's problem (N11);
-- puzzle prose references only ancestors in the PDG (N5–N7, H1–H3; `docs/developer/puzzles.md` §4).
+- puzzle prose references only ancestors in the PDG (N7; `docs/developer/puzzles.md` §4).
 
 Every puzzle has a hint sequence targeting it. A quiz has one where the approved design pins a ladder for it (H2a; thin-card design review checklist). Hazard harm stays inside H1b: only the allowed effects, no progress reset, and `once` or `cooldownTurns` where the hazard repeats.
 
@@ -199,7 +199,7 @@ Check:
 
 For scoped NPC topics, confirm the `in-room` or `in-area` condition names a declared room or area, the topic is asked there on the V4 path when one is supplied, and the actor's catch-all carries the same scope (T2). At the thin-card pass, check the scope against the approved design's planned path instead.
 
-For T5, apply the full reviewer checks in `docs/developer/npcs.md` §9 and the overlap proof in §10.1. Use the proof's scope and exemptions. Do not report a same-node teaching sequence that the proof exempts. Report an unproved pair as a major finding naming both topic IDs and a state where both are live. Confirm the V4 beat expects the topic the runtime would actually select, the first live match, and that the trace's phrase reaches it. At the thin-card pass, confirm the planned beat in the brief. A match that depends on the topic ID string is a finding, not a tie-break.
+For T5, apply the full reviewer checks in `docs/developer/npcs.md` §9 and the overlap proof in §10.1. Use the proof's scope and exemptions. Do not report a same-node teaching sequence that the proof exempts. Report an unproved pair as a major finding naming both topic IDs and a state where both are live. Confirm the V4 beat selects the menu entry whose prompt maps to the intended topic, and that the topic's `isActive` condition holds at that step. At the thin-card pass, confirm the planned beat in the brief. A menu label that does not map to the intended topic is a finding.
 
 Apply the duck contract in `docs/developer/areas.md` §The duck collectible: one unique collectable duck per teaching area, never a gate, score source, quiz, hint target, life-loss trigger or evidence, and a valid delivery mode.
 
@@ -280,7 +280,7 @@ End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. `FAIL` 
 
 ## 9. Definition of done
 
-- The header names the pass, every card, the checks run and not run, and which graphs were used.
+- The header names the pass, the number of cards, the checks run and not run, and which graphs were used.
 - Every card path named in the brief was reviewed in full, including its `authoring:` block.
 - C1–C9 were applied to every card; C10 was applied when the brief supplied the whole card set and the trace.
 - The prime-directive gate was applied to every player-facing passage and recorded.

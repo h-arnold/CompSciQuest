@@ -80,7 +80,7 @@ Read in full:
 Read the named sections of:
 
 - `docs/developer/content-toolchain.md` §Review labels;
-- `docs/developer/coverage-rules.md` (P1, P2);
+- `docs/developer/coverage-rules.md` (P1, P2, Evidence before covered);
 - `docs/developer/application-and-ui.md` §10 (P6);
 - `docs/developer/combat.md` (P3–P5);
 - `docs/developer/npcs.md` §9;
@@ -122,7 +122,7 @@ graphify explain "<spec topic>" --graph docs/graphify-out/graph.json
 graphify section "<heading>" --graph docs/graphify-out/graph.json
 ```
 
-Use it to find the declared topic, its spec section and its evidence. Confirm every claim in `docs/exam-specs/wjec-unit1.md` and every coverage fact in `docs/content/spec-topics.yaml`.
+Use it to find the declared topic, its spec section and its evidence. Confirm every card claim against `docs/exam-specs/wjec-unit1.md` and every coverage fact in `docs/content/spec-topics.yaml`.
 
 ### Interaction graph
 
@@ -159,7 +159,7 @@ Apply every tag that the card kind and the brief bring into scope.
 | `PCK-AO` | Each question assesses the objective it is tagged with and matches the spec's command words. AO3 is used only for design or evaluation topics such as algorithms and SDLC. Whether the quiz mixes AO1 and AO2 is `content-critic`'s P3 check. | The tag, the question's actual demand and the command word. |
 | `PCK-DISTRACTOR` | Wrong options are plausible misconceptions a GCSE learner actually holds. The spec contradicts them. They are not arbitrary nonsense and are not also correct under another reading. | The misconception and the spec sentence that contradicts it. |
 | `PCK-DIALOGUE` | A 12 year old reader can restate the subject content of what an NPC told them, why it helps and what to do next. The restatement must be correct. | The reply and the restatement. |
-| `PCK-EVIDENCE` | The mapped `spec-topics.yaml` entry's `specReference` supports the claim, and the entry's evidence agrees with the card. Presence of the card's `authoring:` evidence note is `content-critic`'s check. A topic is not treated as covered without teaching and assessment evidence. | The card's `authoring:` note, the mapped `specReference` and the topic entry. |
+| `PCK-EVIDENCE` | The mapped `spec-topics.yaml` entry's `specReference` supports the claim, and the entry's evidence agrees with the card. A correction required by `PCK-TEACH` is recorded in the card's `authoring:` note. Presence and claim naming in that note are `content-critic`'s check. A topic is not treated as covered without teaching and assessment evidence. | The mapped `specReference`, the topic entry and the card's correction note where one is required. |
 
 ### `PCK-ACC` in detail
 
@@ -207,11 +207,11 @@ A question tagged AO2 must require application to a new scenario, not recall wit
 Check:
 
 - the mapped `spec-topics.yaml` entry's `specReference` points to the section that actually supports the claim, not just any section;
-- the card's `authoring:` evidence note (for quizzes, `authoring.spec`) names the specific claim or correction;
+- the card's `authoring:` evidence note records the correction where `PCK-TEACH` found garbled guidance;
 - the `spec-topics.yaml` entry's evidence agrees with the card;
 - a topic marked `covered` has both teaching and assessment evidence.
 
-Presence of the card's evidence note is `content-critic`'s check; you check that it supports the claim and that the topic entry agrees. Do not propose a status change. Report the evidence gap and let `content-editor` decide.
+Presence of the card's evidence note and whether it names the claim are `content-critic`'s C7 check; you check that the mapped `specReference` supports the claim, that the topic entry agrees, and that any required correction is recorded. Do not propose a status change. Report the evidence gap and let `content-editor` decide.
 
 ## 8. Boundary with `content-critic`
 
@@ -257,7 +257,7 @@ The source column is tag-dependent:
 - `PCK-ACC`, `PCK-DEPTH`, `PCK-TERM`, `PCK-AO`, `PCK-DISTRACTOR` and `PCK-TEACH`: the spec section heading and the quoted sentence that supports or contradicts the claim; page only when citing the PDF.
 - `PCK-DIALOGUE`: the reply and the restatement that should follow from it.
 - `PCK-LOAD`: the teaching order and the first use of the concept.
-- `PCK-EVIDENCE`: the card's `authoring:` evidence note, the mapped `specReference` and the topic entry.
+- `PCK-EVIDENCE`: the card's correction note where one is required, the mapped `specReference` and the topic entry.
 
 Record out-of-scope issues as referrals:
 
@@ -271,7 +271,7 @@ End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. `FAIL` 
 
 ## 10. Definition of done
 
-- The header names the pass, every card, the topics and sections checked, the claims checked and which graphs were used.
+- The header names the pass, the number of cards, the topics and sections checked, the claims checked and which graphs were used.
 - Every card path named in the brief was reviewed in full, including its `authoring:` block.
 - Every factual claim, definition, example, number, term, quiz key, explanation, hint fact and dialogue claim was checked against `wjec-unit1.md` or the cited PDF.
 - Depth, terminology, cognitive load, AO demand, distractor plausibility, teaching depth and corrections, dialogue comprehension and evidence were each checked.

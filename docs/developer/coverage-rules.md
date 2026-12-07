@@ -56,5 +56,7 @@ The coverage graph, built from `docs/`
 ([content-toolchain.md §7](content-toolchain.md#7-coverage-graph-extraction)), is
 derived evidence, not proof: check its confidence-tagged edges and the cited
 spec sections before treating a topic as covered, and an absent path is not
-proof of a gap. The data shapes of rooms, puzzles, quizzes and hints are
-owned by [content-toolchain.md §2](content-toolchain.md#2-authoring-format).
+proof of a gap. Room shapes are owned by
+[application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions);
+puzzle, quiz and hint shapes by [puzzles.md §2](puzzles.md#2-model),
+[combat.md §2](combat.md#2-model) and [hints.md §2](hints.md#2-model).

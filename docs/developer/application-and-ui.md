@@ -172,8 +172,8 @@ An item's `initialRoom` may name a declared room or a declared non-portable item
 fixture as its starting owner. Ownership lives in state from then on;
 [areas.md §3](areas.md#3-exits-and-items) owns the authoring rule and
 [content-toolchain.md §4](content-toolchain.md#4-validation) validates the target.
-`collection: duck` marks an item as one of the game's optional ducks; the authoring
-shape is owned by [content-toolchain.md §2](content-toolchain.md#2-authoring-format).
+`collection: duck` marks an item as one of the game's optional ducks; the
+authoring rule is owned by [areas.md §3](areas.md#the-duck-collectible).
 
 An exit in a rooms card carries `blockedText` and optional `stateText` beside
 its other keys, omitted when absent. `stateText` is a map keyed by location
@@ -650,8 +650,8 @@ calibration dial in `room-assistance-records`, the practice bell in
 `room-assistance-demonstration`, and the Boole Study rows for the left and
 right bell cords, the left and right burners, the sign, levers A and B, the
 check plate, the check dial and the targeted press handle. The Boole rows
-follow the design in
-[1-6-logical-operations.md](../content/topics/1-6-logical-operations.md). The
+follow the design recorded in the Boole Study cards, starting with
+[rooms.yaml](../content/1-6-logical-operators/rooms.yaml). The
 approved prose for the dial and bell is carried by the accepted item cards in
 [rooms.yaml](../content/assistance-ward/rooms.yaml)
 (`item-assistance-calibration-dial`, `item-assistance-practice-bell`); the

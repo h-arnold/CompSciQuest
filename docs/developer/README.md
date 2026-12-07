@@ -37,21 +37,21 @@ and writing rules.
 | [coverage-rules.md](coverage-rules.md)             | Coverage rules: topic registration (P1), the three-beat rule (P2), evidence before `covered`, and `spec-topics.yaml` as the coverage authority.                  |
 | [writer-agent-pattern.md](writer-agent-pattern.md) | The three layers of content writing — writer agent file, contract document, cross-cutting rules — and the templates for the first two.                           |
 
-The W1–W7 workflow and its gates live in `.opencode/agents/content-editor.md`.
+The W1–W7 workflow and its gates live in `agents/content-editor.md`.
 Content rules live in `docs/content/world-design.md`,
 [coverage-rules.md](coverage-rules.md), `narrative-principles.md`, the subsystem
 contract docs and the toolchain.
 
 ## Subsystems
 
-| Doc                      | Owns                                                                                                                  |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| [areas.md](areas.md)     | Area, room and item authoring (N4–N8, N11), card format, world ownership, exits and the duck collectible contract.    |
-| [combat.md](combat.md)   | Quiz authoring (P3–P5) and adversarial combat: questions, grading, pass/fail effects, retries, seeded question order. |
-| [hazards.md](hazards.md) | Hazard authoring (H1), the game-wide hazard palette and declarative, scheduled life-loss rules.                       |
-| [hints.md](hints.md)     | Hint authoring (H2, H3): escalating ladders, cooldowns and score penalties.                                           |
-| [npcs.md](npcs.md)       | NPC authoring (A1–A6, T1–T6), actors, states, topics, `ConvNode`, knowledge gating and `TopicResolver`.               |
-| [puzzles.md](puzzles.md) | Puzzle authoring (N7) and action-flag completion, rewards and Puzzle Dependency Graph validation.                     |
+| Doc                      | Owns                                                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| [areas.md](areas.md)     | Area, room and item authoring (N4–N6, N8; applies N11), card format, world ownership, exits and the duck collectible contract. |
+| [combat.md](combat.md)   | Quiz authoring (P3–P5) and adversarial combat: questions, grading, pass/fail effects, retries, seeded question order.          |
+| [hazards.md](hazards.md) | Hazard authoring (H1), the game-wide hazard palette and declarative, scheduled life-loss rules.                                |
+| [hints.md](hints.md)     | Hint authoring (H2, H3): escalating ladders, cooldowns and score penalties.                                                    |
+| [npcs.md](npcs.md)       | NPC authoring (A1–A6, T1–T6), actors, states, topics, `ConvNode`, knowledge gating and `TopicResolver`.                        |
+| [puzzles.md](puzzles.md) | Puzzle authoring (N7) and action-flag completion, rewards and Puzzle Dependency Graph validation.                              |
 
 ## Documentation outside this folder
 

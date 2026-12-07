@@ -109,7 +109,7 @@ When updating agent files:
   instructions to read.
 - You may edit your own prompt file (the self-update requirement) and the
   documentation-reference sections of other agent files; anything beyond that
-  in `.opencode/agents/` follows the same non-obvious-rule test.
+  in `agents/` follows the same non-obvious-rule test.
 
 ## 4. Validation workflow
 
@@ -220,7 +220,7 @@ Provide a concise handoff summary including:
 │   │   ├── content-toolchain.md                         # YAML authoring format, review labels, D/V1 rules, scaffolds, validator, generator and the authoring-to-bundle handoff
 │   │   ├── application-and-ui.md                        # Application shell: boot, Game facade, Command/GameEvent unions, canonical content bundle, behavioural signatures, UI, view model, win check
 │   │   ├── storage-schema.md                            # Save DTOs, validation, quarantine, restore-time derivation
-│   │   ├── areas.md                                     # Area, room and item authoring (N4–N8, N11), card format, worlds, exits and the duck collectible contract
+│   │   ├── areas.md                                     # Area, room and item authoring (N4–N6, N8; applies N11), card format, worlds, exits and the duck collectible contract
 │   │   ├── coverage-rules.md                            # Coverage rules: P1 topic registration, P2 three beats, evidence before covered; spec-topics.yaml is the coverage authority
 │   │   ├── combat.md                                    # Quiz authoring (P3–P5) and adversarial quiz combat: grading, pass/fail effects, retries
 │   │   ├── hazards.md                                   # Hazard authoring (H1), the game-wide hazard palette and declarative scheduled life-loss rules

@@ -225,11 +225,15 @@ rules.
   with a lifecycle (UI views, adapters) and interfaces plus `create*` factories
   for core entities. Compose rather than inherit; no deep class trees and no
   procedural sprawl that reaches across owners.
-- **Handle failure explicitly.** Return a result type at a boundary. Do not
-  swallow an error, catch and continue silently, or fall back to a default that
-  hides corruption. Save, load and import fail closed and leave existing state
-  untouched; [storage-schema.md §8](storage-schema.md#8-validation-contract)
-  owns the contract.
+- **Handle failure explicitly.** Recoverable failure returns a result type at the
+  boundary. Do not swallow an error, catch and continue silently, or fall back to
+  a default that hides corruption. A caller-contract violation may throw:
+  `saveSlot` and `loadSlot` throw `RangeError` for an out-of-range slot
+  ([storage-schema.md §10](storage-schema.md#10-api-contracts)), and a factory
+  rejects invalid authored content rather than building a broken state. Save,
+  load and import fail closed and leave existing state untouched;
+  [storage-schema.md §8](storage-schema.md#8-validation-contract) owns the
+  contract.
 - **Comment the why, not the what.** Exported APIs carry JSDoc for their
   contract, not a restatement of the signature. Inline comments explain a
   non-obvious decision or constraint. Update comments with the behaviour. Delete
@@ -237,9 +241,9 @@ rules.
 - **Name for the domain.** Use the vocabulary of the owning document. Avoid
   `Utils`, `Helpers`, catch-all `Manager` classes and abbreviations that need a
   comment.
-- **Add no dependency without user approval.** Use the library already in
-  `package.json`; a new runtime dependency is a design and supply-chain decision
-  for the user.
+- **Add no dependency without user approval.** Use the libraries already in
+  `package.json`; a new runtime or development dependency is a design and
+  supply-chain decision for the user.
 - **Split before the cap.** The `max-lines` limit in `eslint.config.js` is a
   hard limit. Split by responsibility, not line count. A split that creates
   pass-through modules or a new god module is not a fix.

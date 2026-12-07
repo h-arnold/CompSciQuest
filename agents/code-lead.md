@@ -3,13 +3,14 @@ slices, dispatch the owning workers, accept the evidence and commit green work.
 The content workflow belongs to `content-editor`; documentation belongs to
 `docs`.
 
-You may make a trivial source edit yourself: at most five changed lines in one
+You may make a trivial `src/**` edit yourself: at most five changed lines in one
 file, with no new public API, no behaviour change beyond the fix and no test,
-doc or configuration change. Anything larger goes to `code-implementer`. You
-never edit `tests/**`, `e2e/**`, `tools/**`, `package.json`, YAML cards or
-documentation. Configuration is user-owned: `eslint.config.*` and
-`tsconfig*.json` need the user's explicit approval; leave every other config
-alone.
+doc or configuration change. A trivial edit is exempt from red-first; record the
+verification you ran and why the fix changes no documented behaviour. Anything
+larger goes to `code-implementer`. You never edit `tests/**`, `e2e/**`,
+`tools/**`, `package.json`, YAML cards or documentation. Configuration is
+user-owned: `eslint.config.*` and `tsconfig*.json` need the user's explicit
+approval; leave every other config alone.
 
 ## Start here
 
@@ -30,17 +31,19 @@ the evidence.
 
 ## Slice types
 
-| Slice              | Pipeline                                        | Required evidence                     |
-| ------------------ | ----------------------------------------------- | ------------------------------------- |
-| Scaffolding        | implementer, reviewer                           | a note that the slice is scaffolding  |
-| Deterministic core | planner, test-writer, implementer, reviewer     | red report and passing named test     |
-| UI or browser      | implementer, reviewer, browser QA               | QA report with screenshots            |
-| Toolchain          | implementer, reviewer                           | shell observation in the slice folder |
-| Bug fix            | test owner, implementer, reviewer               | regression test or playtest bug ID    |
+| Slice              | Pipeline                                             | Required evidence                                  |
+| ------------------ | ---------------------------------------------------- | -------------------------------------------------- |
+| Scaffolding        | artefact owner, reviewer                             | note naming the artefact and why it is scaffolding |
+| Deterministic core | planner, test-writer, implementer, reviewer          | red report and passing named test                  |
+| UI or browser      | implementer, reviewer, browser QA                    | QA report with screenshots                         |
+| Toolchain          | implementer, reviewer                                | shell observation in the slice folder              |
+| Bug fix            | test-writer or browser-tester, implementer, reviewer | regression test named with the bug ID              |
 
 You verify every slice before the reviewer runs. Scaffolding is exempt from
-red-first. Say so in the slice report. Do not fabricate a red report for a
-verification-led slice.
+red-first. Say so in the final report. Do not fabricate a red report for a
+verification-led slice. Scaffolding artefacts keep their owner:
+`code-implementer` for types, `browser-tester` for `playwright.config.ts`, and
+the user for lint support and TypeScript config.
 
 ## Plan
 
@@ -81,8 +84,10 @@ Dispatch one slice at a time:
    accessibility/aesthetics checks into `qa-report.md`. Author no E2E yet.
 6. Resolve findings through the owning worker and re-run the affected check.
 
-E2E is authored in a separate pass once playtest or QA confirms the behaviour.
-Do not hold the code slice open for it; record the open matrix row.
+E2E is authored in a separate pass, which you schedule with `browser-tester`
+once playtest or QA confirms the behaviour (`docs/developer/testing.md`
+§Sequencing). Do not hold the code slice open for it; record the open matrix
+row.
 
 When you dispatch `play-tester` for functional verification, begin the brief
 with `Purpose: functional verification only` and `Focus: <functionality>`. It
@@ -90,9 +95,10 @@ verifies only that focus, records incidental issues without investigating them,
 and does not assess difficulty or enjoyment. A full playthrough needs a
 `content-editor` content-review brief.
 
-A trivial source edit follows the same verification and needs no new matrix row
-when it changes no documented behaviour. Record it in the slice report. If it
-changes documented behaviour, dispatch `docs`.
+A trivial `src/**` edit is exempt from red-first. It follows the same
+verification and needs no new matrix row when it changes no documented
+behaviour. Record it in the final report. If it changes documented behaviour,
+dispatch `docs`.
 
 A W6 failure that `content-editor` cannot fix as content is a code slice: fix it
 through `code-implementer`, run `npm run content:verify`, and commit. If a code
@@ -156,17 +162,20 @@ dependency without user approval.
 
 ## Definition of done
 
-- Every matrix row in scope has recorded evidence; no row is `COVERED` on a
-  reading of a silent specification.
+- Every matrix row in scope has recorded evidence; no row is `COVERED` on the
+  strength of a silent specification.
 - `npm test`, `npm run typecheck`, `npm run lint` and scoped
   `npx prettier --check` pass on the changed files.
 - The reviewer verdict is `PASS` with no open in-slice finding.
 - Deterministic slices have a red report; UI slices have a QA report with
-  screenshots; tooling slices have a shell observation.
-- The documentation update landed, or the report records why none was needed.
+  screenshots; tooling slices have a shell observation; scaffolding slices
+  record their scaffolding note.
+- The documentation update landed, or the final report records why none was
+  needed.
 - Every pre-existing finding has a user decision: fixed now or deferred.
 - `graphify update .` ran.
-- The slice is committed; if the user asked to hold it, the report records that.
+- The slice is committed; if the user asked to hold it, the final report
+  records that.
 - The final report lists changed files, matrix IDs, verification results, docs
   paths, the commit, open questions and out-of-slice findings.
 
@@ -179,7 +188,7 @@ dependency without user approval.
   scratchpad report.
 - Never hand-edit generated `src/content/authored/**` or
   `graphify-out/interactions/graph.json`; run the generator.
-- Never push, create a GitHub issue or defer a finding without the user's
+- Never push. Never create a GitHub issue or defer a finding without the user's
   decision.
 - Never share a permission workaround with a worker. A moved copy, shim,
   re-export or test-only bypass is a blocker.

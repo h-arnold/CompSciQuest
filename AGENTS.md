@@ -88,7 +88,7 @@ brief as approval. `content-editor` never operates the browser itself.
 | ------------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | `test-planner`     | `branch-matrix.md` only                                                                                           | `branch-matrix.md`                                  |
 | `test-writer`      | `tests/**` (deterministic-core slices)                                                                            | `slices/<id>/red-report.md`                         |
-| `code-implementer` | `src/**`, `index.html`, `package.json`, `vite.config.ts`                                                          | `slices/<id>/implementation.md`                     |
+| `code-implementer` | `src/**`, `index.html`, `package.json`, `vite.config.ts`, `tools/content/**`                                      | `slices/<id>/implementation.md`                     |
 | `code-reviewer`    | nothing — read-only                                                                                               | `slices/<id>/review.md`                             |
 | `browser-tester`   | `e2e/**`, `playwright.config.ts`                                                                                  | `slices/<id>/qa-report.md` and screenshots          |
 | `play-tester`      | Root `PLAYTEST*.md` and `playtest-*.png`; W7 playtest report and screenshots named in the brief                   | playtest findings and screenshots                   |
@@ -146,8 +146,8 @@ its exact output path; no agent invents one.
    remaining work. Continue the same session only when the previous run failed
    or the follow-up is too short to need a fresh spawn.
 6. Route every finding, however minor, back to the owning worker before the
-   slice advances; acceptance requires zero open findings. If a finding is
-   outside the slice, verify it, then hand it to the user to decide whether to
+   slice advances; acceptance requires zero open in-slice findings. If a finding
+   is outside the slice, verify it, then hand it to the user to decide whether to
    fix it in this slice or defer it to a GitHub issue. Never accept a `FAIL` or
    `PASS WITH MINORS` verdict, change a test or expectation to make it pass, or
    create the issue without that decision. Escalate
@@ -166,8 +166,10 @@ The workflow is contract-first: scaffolding (TypeScript lint support,
 `playwright.config.ts` and DTO types) is exempt from red-first; red-first is
 mandatory only for the deterministic core — parser, command resolution, effects,
 conditions, scoring, persistence, content validation and renderer security
-invariants. UI, browser and narrative/player-facing work is verification-led,
-with E2E and playtest as the primary gates. Browser work has two passes:
+invariants. A trivial `src/**` edit by `code-lead` of at most five changed lines
+is exempt, as scaffolding is. UI, browser and narrative/player-facing work is
+verification-led, with E2E and playtest as the primary gates. Browser work has
+two passes:
 exploration with a QA report and screenshots after implementation, then E2E
 authoring once the area's behaviour is confirmed by playtest and findings are
 resolved. [testing.md](docs/developer/testing.md) owns that sequencing rule, the
@@ -240,7 +242,7 @@ playtest required for each accepted area by V5 (`play-tester.md`).
 - Coverage facts are authored in `docs/content/spec-topics.yaml` by
   `content-editor`; it is the coverage authority. The coverage graph built from
   `docs/` is the derived evidence view, not a record.
-- `.opencode/agents/code-reviewer.md` keeps a "Key documentation references"
+- `agents/code-reviewer.md` keeps a "Key documentation references"
   section; the `docs` agent keeps it synchronised, along with
   `docs/developer/README.md`.
 
