@@ -114,9 +114,9 @@ rooms:
     title: The Relay Hall
     aliases: [relay hall, hall]
     description: |-
-      An old stencilled word, Tŵr, tower, still names the lift door on this storey, painted before the compliance notices arrived. Five bins stand open in a row, each with a flaking shelf label, and a paper sleeve near them hums with a warm, ${item:item-comic-sans-cartridge}. A ${item:item-switch-housing} sits under the lift shaft with a brass plate that reads SET EVERY SWITCH, THEN TAKE THE UP STAIR. A route diagram painted on the floor shows five arches, one for each way out, with the names written beneath them in a careful hand. A notice calls unauthorised font use a breach. ${npc:npc-predecessor} is tipping ducks out of a coat pocket onto the bench, rubber, resin, wooden, some in wellies and some on little wheels, and keeps one back for you. 'Ah, there you are. I saved this one. It has never settled on a single pond. Duck, definitely duck.'
+      An old stencilled word, Tŵr, tower, still names the lift door on this storey, painted before the compliance notices arrived. Five bins stand open in a row, each with a flaking shelf label, and a paper sleeve near them hums with a warm, ${item:item-comic-sans-cartridge}. A ${item:item-switch-housing} sits under the lift shaft with a brass plate that reads SET EVERY SWITCH, THEN TAKE THE UP STAIR. A route diagram painted on the floor shows five arches, one for each way out, with the names written beneath them in a careful hand. A ${item:item-compliance-notice} calls unauthorised font use a breach. ${npc:npc-predecessor} is tipping ducks out of a coat pocket onto the bench, rubber, resin, wooden, some in wellies and some on little wheels, and keeps one back for you. 'Ah, there you are. I saved this one. It has never settled on a single pond. Duck, definitely duck.'
 
-      Beside the bins, the ${npc:npc-bin-warden} fusses over the open samples and lifts one from each, then holds a small ${item:item-type-legend} against the shelf labels. 'A switch is a Boolean, a whole number is an integer. Right bin, right sample.' The legend names five kinds, and the bin warden expects each sample matched to its kind. A strip of tape beside the arch to the counting deck reads A stuck lamp drips spare ones into a tray. A ${item:item-carry-token} lies on the bench just under the tape, its face stamped with a small one and an arrow to the next column. Slip it into your pocket before you go. The lamp settles once the token is used on it. A notice beside the lift door reads Flaking labels and a dry smell. The capacity rule on the mark racks seals those shelves before you reach the vault. The paper tape says every arch is earned.
+      A notice beside the south arch reads Flaking labels and a dry smell. Take the ${item:item-capacity-rule} from the mark racks before you go south. It seals those shelves. Go south without it and bit rot will cost you a life. The paper tape says every arch is earned. Beside the bins, the ${npc:npc-bin-warden} fusses over the open samples and lifts one from each, then holds a small ${item:item-type-legend} against the shelf labels. 'A switch is a Boolean, a whole number is an integer. Right bin, right sample.' The legend names five kinds, and the bin warden expects each sample matched to its kind. A strip of tape beside the arch to the counting deck reads A stuck lamp drips spare ones into a tray. A ${item:item-carry-token} lies on the bench just under the tape, its face stamped with a small one and an arrow to the next column. Slip it into your pocket before you go. The lamp settles once the token is used on it.
     topicIds: [data-types]
     exits:
       - { direction: down, to: room-switch-gallery }
@@ -133,7 +133,11 @@ rooms:
           to: room-signal-vault,
           conditions: [{ kind: flag-set, flag: marks-done }],
           blockedText: The south arch stays shut. Two mark results are still missing from the file.,
-          stateText: { shut: Shut until the marks are filed },
+          stateText:
+            {
+              open: 'Flaking labels: carry the capacity rule',
+              shut: Shut until the marks are filed,
+            },
         }
       - {
           direction: in,
@@ -169,6 +173,7 @@ rooms:
         - Use the stamp pad on the tile first. Then use the glyph tile on the frame. The form records both. The south arch opens on its own. There is no signing to do.
         - Two empty columns wait for two signatures.
         - Write both results in the two columns. The lift door opens on its own. There is no signing to do.
+        - Take the capacity rule from the mark racks before you go south. It seals those shelves. Go south without it and bit rot will cost you a life.
 
   - id: room-counting-deck
     title: The Counting Deck
@@ -202,7 +207,7 @@ rooms:
     title: The Mark Racks
     aliases: [mark racks, racks]
     description: |-
-      A glyph corner missing and grey dust. The racks here hold shallow trays, and a ${item:item-glyph-tile} sits in each one. A ${item:item-mosaic-frame} leans against the wall with two empty slots cut into its backing. At the type rack side, the ${npc:npc-character-registrar} sits lining tiles up with a neat little ruler, while the ${npc:npc-mosaic-framer} kneels at the frame side, apologising to it under their breath and wiping its glass with a sleeve. A ${item:item-stamp-pad} and a ${item:item-mark-file} lie between them. 'Lovely. Another mark to file. Every mark gets a number,' says the character registrar, then, softer, 'Verify a tile before you lift a tool. The dust gets into everything. Use the stamp pad on the tile first.' A spare tile bearing ŵ lies in the tray with no set name written on it, and an ASCII sheet is pinned flat beside it.
+      A glyph corner missing and grey dust. The racks here hold shallow trays, and a ${item:item-glyph-tile} sits in each one. A ${item:item-mosaic-frame} leans against the wall with two empty slots cut into its backing. At the type rack side, the ${npc:npc-character-registrar} sits lining tiles up with a neat little ruler, while the ${npc:npc-mosaic-framer} kneels at the frame side, apologising to it under their breath and wiping its glass with a sleeve. A ${item:item-stamp-pad} and a ${item:item-mark-file} lie between them. 'Lovely. Another mark to file. Every mark gets a number,' says the character registrar, then, softer, 'Verify a tile before you lift a tool. The dust gets into everything. Use the stamp pad on the tile first.' A ${item:item-spare-tile} bearing ŵ lies in the tray with no set name written on it, and an ${item:item-ascii-sheet} is pinned flat beside it.
 
       'The frame has two empty slots and refuses a chipped glyph,' says the framer. 'A vector outline scales. A raster grid holds its pixels.' A ${item:item-character-code-slip} and a ${item:item-colour-code-chip} wait on the rack ledge, each with a destination written on its back. A note under the tray reads A glyph corner missing and grey dust. The mark file lies open between the two residents, and the framer adds, 'Use the stamp pad on the tile first. Then use the glyph tile on the frame. The form records both. The south arch opens on its own. There is no signing to do.' A ${item:item-capacity-rule} leans against the rack end, its brass notches marked in steps of 1024.
     topicIds: [character-representation, graphics-representation]
@@ -272,7 +277,7 @@ rooms:
     description: |-
       The gloom of the archive loft is cut by a single lamp over a ${item:item-bale-press}. Paper tape hangs in festoons from the rafters, and every strip carries the same compliance stamp. A ${item:item-bale-cord} is coiled on the floor beside a ${item:item-ratio-measure} whose scale is marked in original size and compressed size. The ${npc:npc-archive-packer} is tying a bale with the gloom of someone who expects it to burst, and mutters, 'It will never fit.' They look up only when the cord is pulled tight. 'Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.' A plate on the press reads The press rejects loose files. Tie them first. The packer says only that a smaller file is no use if it cannot be opened again, and that the ratio comes from dividing the original size by the compressed size.
 
-      A shelf of rejected bales leans sideways under the lamp, each tagged with a ratio that did not satisfy the press. The packer taps the plate again. 'The press rejects loose files. Tie them first.'
+      A shelf of ${item:item-rejected-bales} leans sideways under the lamp, each tagged with a ratio that did not satisfy the press. The packer taps the plate again. 'The press rejects loose files. Tie them first.'
     topicIds: [data-compression]
     exits:
       - { direction: out, to: room-relay-hall }
@@ -365,6 +370,26 @@ items:
       telegraph: A notice calls unauthorised font use a breach.
       note: >-
         Nods to the predecessor without requiring the teacher to appear.
+
+  - id: item-compliance-notice
+    name: notice
+    aliases: [notice, compliance notice]
+    portable: false
+    refusalText: >-
+      The notice is fixed to the hall wall. You can examine the notices where they hang.
+    description: >-
+      A notice on the hall wall calls unauthorised font use a breach. A second notice beside the south arch reads Flaking labels and a dry smell. Take the capacity rule from the mark racks before you go south. It seals those shelves. Go south without it and bit rot will cost you a life. The paper tape says every arch is earned.
+    initialRoom: room-relay-hall
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture in `room-relay-hall`. It exists so the two hall
+        notices named in the room prose are examinable under a registered noun.
+        It is decorative and required by no gate or puzzle, and examining it sets
+        no flag.
+      useNotes: >-
+        EXAMINE the compliance notice to read both hall notices. TAKE is refused
+        in world because the notices hang on the hall wall and beside the south
+        arch. Examining it sets no flag.
 
   - id: item-clock-key
     name: winding key
@@ -726,6 +751,48 @@ items:
         - Two empty slots wait for two results.
         - Use the stamp pad on the tile first. Then use the glyph tile on the frame. The form records both. The south arch opens on its own. There is no signing to do.
 
+  - id: item-ascii-sheet
+    name: ASCII sheet
+    aliases: [ascii sheet]
+    portable: false
+    refusalText: >-
+      The ASCII sheet is pinned flat in the tray. It stays beside the spare tile where the pin holds it.
+    description: >-
+      An ASCII sheet is pinned flat beside the spare tile in the tray. It lies flat under its pin at the type rack side.
+    initialRoom: room-mark-racks
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture in `room-mark-racks`. It exists so the sheet pinned
+        flat beside the spare tile in the room prose is examinable under a
+        registered noun. It makes no character set claim beyond what the room
+        text already says. It is decorative and required by no gate or puzzle,
+        and examining it sets no flag.
+      useNotes: >-
+        EXAMINE the ASCII sheet to see where it is pinned. TAKE is refused in
+        world because the sheet is pinned flat in the tray. Examining it sets
+        no flag.
+
+  - id: item-spare-tile
+    name: spare tile
+    aliases: [spare tile]
+    portable: false
+    refusalText: >-
+      The spare tile stays in the tray. Its face bears ŵ and no set name is written on it.
+    description: >-
+      A spare tile bearing ŵ lies in the tray with no set name written on it. It sits beside the ASCII sheet at the type rack side.
+    initialRoom: room-mark-racks
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture in `room-mark-racks`. It exists so the spare tile
+        named in the room prose is examinable under a registered noun. No set
+        name is written on it and no set membership is asserted for it. It is
+        decorative and required by no gate or puzzle, and examining it sets no
+        flag.
+      useNotes: >-
+        EXAMINE the spare tile to see the character on its face. TAKE is refused
+        in world because the tile stays in the tray at the type rack side.
+        Examining it sets no flag.
+
   - id: item-capacity-comparison-slip
     name: capacity comparison slip
     aliases: [capacity comparison slip, unit slip]
@@ -776,7 +843,7 @@ items:
 
   - id: item-tone-wedge
     name: sampling wedge
-    aliases: [tone wedge, sampling wedge]
+    aliases: [tone wedge, sampling wedge, tone wedges]
     portable: true
     description: >-
       A small wedge of soft metal that fits a slot on the sound bench. One wedge lies loose beside the bench, and a label reads The wedges are loose. A sample taken without one drifts.
@@ -945,6 +1012,26 @@ items:
       clues:
         - The press rejects loose files. Tie them first.
         - Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.
+
+  - id: item-rejected-bales
+    name: rejected bales
+    aliases: [rejected bales, rejected bale]
+    portable: false
+    refusalText: >-
+      The rejected bales lean on their shelf beside the press. Each bale keeps its tag where the packer left it.
+    description: >-
+      A shelf of rejected bales leans beside the press, each bale tagged with a ratio the press would not accept. The shelf leans sideways under the lamp.
+    initialRoom: room-archive-loft
+    authoring:
+      fixtureNotes: >-
+        Non portable fixture in `room-archive-loft`. It exists so the shelf of
+        rejected bales named in the room prose is examinable under a registered
+        noun. It is decorative and required by no gate or puzzle, and examining
+        it sets no flag.
+      useNotes: >-
+        EXAMINE the rejected bales to see their tags. TAKE is refused in world
+        because the bales lean on their shelf beside the press. Examining them
+        sets no flag.
 
   - id: item-superposition-duck
     name: Super(position) Duck
