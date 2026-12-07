@@ -347,7 +347,9 @@ Provide a concise handoff summary including:
 │   │   ├── puzzles.md                                   # Puzzle authoring (N7), action-flag completion, rewards, PDG validation
 │   │   └── writer-agent-pattern.md                      # The three layers of content writing (writer skill, contract doc, cross-cutting rules) and the templates for the first two
 │   ├── content/                                         # Owned by docs agent: world-design.md (game-wide narrative frame),
-│   │                                                    #   narrative-principles.md (cross-cutting register, tonal modes, harm floor and teachable-interaction doctrine),
+│   │                                                    #   narrative-principles.md (readability, register, tonal modes, harm floor, fourth wall, Welsh references),
+│   │                                                    #   teachable-interactions.md (how a reply, item text, quiz explanation or hint teaches a topic point),
+│   │                                                    #   pattern-log.md (confirmed prose patterns and their constraints),
 │   │                                                    #   difficulty-and-fairness.md (cross-content difficulty, fairness and playtest guidance),
 │   │                                                    #   walkthrough.md, topics/<section>.md (zone design for areas with no cards),
 │   │                                                    #   <area-id>/<kind>.yaml and spec-topics.yaml (authoritative);

@@ -55,7 +55,7 @@ with no entering edge is a dead card.
    ([npcs.md §Profile depth](../../../docs/developer/npcs.md#profile-depth)).
    Vernacular must serve the character, stay in British English, avoid parody
    or dialect mockery, and stay under the harm floor
-   ([narrative-principles.md §8](../../../docs/content/narrative-principles.md#8-harm-floor)).
+   ([narrative-principles.md §7](../../../docs/content/narrative-principles.md#7-harm-floor)).
 4. Gate lesson ladders with evidence and its negation, never declaration order
    (T2); keep one live target per input (T5).
 5. For a teachable topic, draft the explanation from the topic's Teacher

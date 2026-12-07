@@ -80,7 +80,7 @@ validation.
 ### Confirmed patterns
 
 The two patterns below are confirmed in
-[narrative principles §11](../content/narrative-principles.md#11-pattern-log-living)
+[pattern-log.md](../content/pattern-log.md)
 and must be applied in room briefs.
 
 - **Flair before the fact.** Give one concrete sensory or character beat before

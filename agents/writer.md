@@ -13,7 +13,7 @@ legend in `docs/developer/content-toolchain.md` §2 (`#review-labels`),
 `docs/content/narrative-principles.md` in full and the brief. When the content
 teaches a topic point, read that point's **Teacher guidance** section in
 `docs/exam-specs/wjec-unit1.md` and teach to at least that depth
-([Teachable interactions](../../docs/content/narrative-principles.md#teachable-interactions)).
+([Teachable interactions](../../docs/content/teachable-interactions.md#teachable-interactions)).
 The skill names the kind's contract document and any further reading for the
 kind.
 

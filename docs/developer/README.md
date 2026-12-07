@@ -67,8 +67,10 @@ contract docs and the toolchain.
   readability, failure, playtest difficulty and the W7 three-question verdict
   (works, fair, want-to-play) every content-review playtest ends with.
   [narrative-principles.md](../content/narrative-principles.md) owns
-  readability, register, the tonal modes, the harm floor and the
-  teachable-interaction doctrine.
+  readability, register, the tonal modes and the harm floor.
+  [teachable-interactions.md](../content/teachable-interactions.md) owns how a
+  reply, item text, quiz explanation or hint teaches a topic point, and
+  [pattern-log.md](../content/pattern-log.md) records confirmed prose patterns.
 - `docs/content/spec-topics.yaml` — the coverage authority: every topic's
   status, evidence, room IDs and score budget
   ([coverage-rules.md](coverage-rules.md)); the coverage graph built from

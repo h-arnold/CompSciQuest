@@ -34,7 +34,7 @@ difficulty document named by its kind, and the brief. When the brief includes
 teachable interactions, the writer also reads the relevant **Teacher guidance**
 sections of `docs/exam-specs/wjec-unit1.md` directly and teaches to at least
 their depth
-([Teachable interactions](../content/narrative-principles.md#teachable-interactions)).
+([Teachable interactions](../content/teachable-interactions.md#teachable-interactions)).
 Every skill names the same reading list.
 
 Authoring rules come first in each contract doc: the reader starts with the
@@ -92,7 +92,7 @@ sections>, `docs/content/world-design.md`, `docs/developer/coverage-rules.md`,
 <difficulty doc where relevant> and the brief. When the brief includes
 teachable interactions, read the relevant **Teacher guidance** sections in
 `docs/exam-specs/wjec-unit1.md` directly and teach to at least their depth
-([Teachable interactions](../content/narrative-principles.md#teachable-interactions)).
+([Teachable interactions](../content/teachable-interactions.md#teachable-interactions)).
 In a card brief the output path is given in the brief and always ends in
 `<file>.yaml`; write only that file. Use block scalars for prose, keep authoring
 metadata under `authoring:`, and never edit the schema, validator, generator or

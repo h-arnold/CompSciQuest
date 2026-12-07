@@ -48,7 +48,7 @@ electrified"). The player had no chance to act, so the loss teaches nothing.
 All three themes are available to every area. The area's hazards are selected in
 the area design stage and the card records the concrete IDs, telegraphs and
 triggers. Absurd options are comic detours, not gates, and are owned by
-[narrative-principles.md §6](../content/narrative-principles.md#6-absurd-options).
+[narrative-principles.md §5](../content/narrative-principles.md#5-absurd-options).
 
 | Palette            | Reserved ID       | Typical zone use                                                                          |
 | ------------------ | ----------------- | ----------------------------------------------------------------------------------------- |

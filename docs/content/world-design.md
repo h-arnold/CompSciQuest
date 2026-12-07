@@ -30,7 +30,7 @@ The canonical reading is:
   and
   [storage-schema.md §2](../developer/storage-schema.md#2-envelope-keys-and-file-format);
   the flavour rules are
-  [narrative-principles.md §§5, 8](narrative-principles.md#5-consequences).
+  [narrative-principles.md §§4, 7](narrative-principles.md#4-consequences).
 - The player is **one of the pupils from the class** — specifically one of those
   the AI judged not to be paying attention.
 - The classroom attention scan shows that judgement being made: it is the moment
@@ -55,7 +55,7 @@ cannot is rejected.
 | P-a | **Attention is the scarce resource** | The AI's misalignment is about attention. The game never accepts "I was there" as mastery; the player must _demonstrate_ understanding. Source of the premise, the arrival key node and the AI's voice.                                                                                                                                         |
 | P-b | **The machine is a place**           | Every GCSE concept is a mechanism of the world, not an interruption to it (N3). A quiz is a challenge issued by an in-world actor; a puzzle is a task that uses the concept.                                                                                                                                                                    |
 | P-c | **Competence opens doors**           | Gates are conceptual mastery, not arbitrary keys. Every gate has an in-fiction reason and two discoverable clues in room, NPC or item text (N6). No guess-the-verb or guess-the-noun traps: verbs come from the agreed parser list and nouns from the aliases declared on items and actors. Difficulty is reasoning (AO2/AO3), never obscurity. |
-| P-d | **Deadpan absurdity**                | Comic timing, cartoon peril, absurd options, bounded comeuppance. The joke never changes a course fact and stays inside the harm floor (narrative-principles.md §§3, 6, 8).                                                                                                                                                                     |
+| P-d | **Deadpan absurdity**                | Comic timing, cartoon peril, absurd options, bounded comeuppance. The joke never changes a course fact and stays inside the harm floor (narrative-principles.md §§3, 5, 7).                                                                                                                                                                     |
 | P-e | **Oversight matters**                | Legal, social, ethical, environmental and professional dimensions are integrated into topics, not bolted on — the spec requires this and the premise embodies it (1.1.1, 1.2.3, 1.5.2, 1.8.1).                                                                                                                                                  |
 
 ## Key-node spine (N2)
@@ -97,11 +97,14 @@ An area arc must:
   and room prose stays within N8.
 - **Give a reason to care beyond the gate.** One or two plain sentences say why
   the problem matters to the world or to a resident, at the
-  [narrative-principles.md §2](narrative-principles.md#2-register-and-technical-language)
-  reading level: a 14-year-old grasps it in one reading.
+  [narrative-principles.md §2](narrative-principles.md#2-register-and-voice)
+  reading level: a 12-year-old grasps it in one reading. Stakes are real: the
+  challenge is not trivial, the outcome is never bland or anodyne, and the player
+  must want to solve the problem, not just pass the gate. Failure stings, but its
+  cost is a comic indignity, never topic or puzzle progress (P5, H1).
 - **Stay diegetic and in-fiction.** Stakes are in-world; mechanical harm stays
   with hazards and quizzes (P5, H1). The arc never threatens progress, the save
-  or the reader ([narrative-principles.md §§5, 8, 9](narrative-principles.md#5-consequences)).
+  or the reader ([narrative-principles.md §§4, 7, 8](narrative-principles.md#4-consequences)).
 - **Nest inside the N2 spine.** An area arc adds no new key nodes and no
   unbounded branching; it resolves at the area's reconvergence point.
 - **Trace to a pillar, primarily P-a.** The arc is the area-level carrier of

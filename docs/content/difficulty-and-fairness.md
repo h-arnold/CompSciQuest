@@ -145,7 +145,7 @@ the author expected.
   intended action discoverable through registered vocabulary and feedback rather
   than through trial-and-error punishment.
 - Formatting must not cue an answer or promise an action the game will not honour.
-  Under the N10 affordance rule in [narrative-principles.md](narrative-principles.md#markdown-affordance-formatting-n10), emphasis marks a real affordance: a bold noun
+  Under the N10 affordance rule in [application-and-ui.md §6.2](../developer/application-and-ui.md#62-authored-markdown-affordances-n10), emphasis marks a real affordance: a bold noun
   resolves to something the player can examine or use, and an unexaminable noun
   is never styled as examinable. A shut way is never presented as open: gating
   is communicated by the generated location line's state emoji and its
@@ -421,7 +421,7 @@ failure explanations so findings can return to the owning writer, the owning
 record (the card's `authoring:` block or `world-design.md`) or the code owner.
 Every such report ends with the three-question verdict defined in
 `play-tester.md`: whether the game works as the player sees it, whether the
-content played is fair for a 14-year-old with only basic inference skills
+content played is fair for a 12-year-old with only basic inference skills
 against this document and the prime directive in
 [narrative-principles.md](narrative-principles.md), and whether the player
 would want to play on, judged for arc clarity and puzzle satisfaction against

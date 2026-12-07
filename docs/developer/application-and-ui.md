@@ -617,7 +617,7 @@ room and remains examinable, and the handler emits exactly one `message` effect
 using the item's `refusalText` when present and non-empty, otherwise the exact
 fallback "You cannot take that item with you." An empty `refusalText` is treated
 as absent. This is in-world feedback under
-[narrative-principles.md §2](../content/narrative-principles.md#2-register-and-technical-language), not a parser-style
+[narrative-principles.md §2](../content/narrative-principles.md#2-register-and-voice), not a parser-style
 denial. `drop` shares `takeHandler()` and is unaffected
 by `portable`: it transfers from the player to the room and emits "Dropped.".
 
@@ -1010,6 +1010,104 @@ parenthesised pupil line therefore appears once, in the transcript, and its
 unparenthesised form appears once in the menu. `ConversationView.prompt` remains
 in `GameViewData` for other consumers and metadata (§7.2).
 
+### 6.2 Authored Markdown affordances (N10)
+
+Player-facing prose is constrained Markdown. Styling describes an affordance, not
+a taxonomy: it gives one precedence rule when a noun is also a door or a person,
+matches the parser's command families, and is taught in `help`.
+
+A room description marks a person with `${npc:<actor-id>}` and a thing with
+`${item:<item-id>}`. The marker replaces the noun alone, leaving its article and
+adjectives as ordinary prose. Only `rooms[].description` takes markers; item
+descriptions, dialogue, hints, quizzes and Help keep the Markdown rules below.
+Scenery keeps `**bold**` and exits carry no styling, because wayfinding is the
+generated location line. No exit or scenery marker exists.
+
+Outside room descriptions, and for scenery inside them, the styles are:
+
+| Style               | Meaning                                    | Commands it advertises                               |
+| ------------------- | ------------------------------------------ | ---------------------------------------------------- |
+| `**bold**`          | A thing the player can handle              | `examine`, `take`, `use`, `open`, `put`              |
+| `***bold italic***` | A person the player can address            | `talk-to`, numbered menu pick, `bye`, `give`, `show` |
+| `*italic*`          | Only the note on a generated location line | None                                                 |
+| Plain               | Scene, atmosphere, abstract nouns          | None                                                 |
+
+A room description carries no italic direction span: a way through is never
+styled inside a sentence. A noun that is both a thing and a way through is styled
+once, as the thing:
+
+```text
+The **east door** is bolted.
+A **port label** on the east socket reads LIVE.
+```
+
+Do not stack `***` on a door or scenery; bold italic marks a person alone.
+
+In a room description, every interactable is styled on its first mention,
+non-interactables are not, and the room sets the number of spans rather than a
+cap.
+
+Guardrails:
+
+1. **Resolvable spans only.** A marker ID must name a declared actor or item. A
+   bold span must resolve through an item or actor name or alias, or a scenery
+   entry; an italic span must name a direction the room accepts, even if gated.
+   Bold must never promise an `EXAMINE` that fails. The generated location line
+   is an index, not authored prose, so this does not bind its direction labels.
+2. **First mention only.** Mark or style a noun on its first mention in a room
+   entry or message; repeat mentions are plain.
+3. **No rhetorical emphasis.** No `*very*`, no `**never**` and no bold for
+   shouting. Rewrite a sentence that needs stress; the cues stay unambiguous.
+4. **Formatting supplements presence.** Every styled noun sits in a physical
+   clause; no "Items here:" lists or labels stand in for prose
+   ([pattern log](../content/pattern-log.md#presence-not-labels)).
+5. **No styles in titles, names, aliases, topic prompts or quoted speech.**
+   Dialogue stays in quotation marks; inline code is allowed when an NPC dictates
+   code or a value.
+6. **No emphasis in hints, quiz prompts, quiz options or quiz explanations.**
+   Inline code, lists, tables and fences are enough; emphasis must not cue an
+   answer.
+7. **Accessibility does not depend on styling.** Screen readers flatten bold and
+   italic and do not announce colour or weight, so each cue is additional and the
+   words carry the meaning. An entity gets no aria label or screen-reader-only
+   text.
+
+Where each format belongs:
+
+- **Room description:** paragraphs; ID markers for interactables and `**bold**`
+  scenery; inline code sparingly; no lists, tables, fences or links.
+- **Generated location line:** no paragraphs; `**Direction:**` labels, a plain
+  destination and an optional italic note. It is an index, not prose, so italic
+  here is not a way through. No inline code, lists, tables, fences or links.
+- **Item or actor description:** paragraphs, emphasis and inline code; lists when
+  they teach, otherwise sparingly; tables for reference objects or a teaching
+  comparison; ASCII-diagram fences when they teach; no links.
+- **NPC dialogue or node text:** paragraphs and inline code for code and values;
+  lists in a teachable reply (otherwise sparingly), tables in a teachable reply,
+  and fences for machine readouts or an ASCII diagram in a teachable reply; no
+  emphasis or links.
+- **Hint:** paragraphs, inline code, lists for steps, tables for comparisons and
+  fences for code; no emphasis or links.
+- **Quiz prompt and options:** prompt paragraphs only, with inline code for
+  expressions; a table only in the prompt, for one the player completes or reads,
+  never in options; no emphasis, lists, fences or links.
+- **Quiz explanation:** paragraphs, inline code, lists, tables and fences; no
+  emphasis or links.
+- **Help, title and credits:** paragraphs, group headings and the legend, inline
+  code for syntax, lists and a directions table if useful; no fences. Links only
+  to GitHub Pages when requested.
+- **Anywhere:** no raw HTML, images or decorative rules.
+
+A **teachable reply** or **teaching item text** is one whose job is to teach or
+clarify a topic point ([teachable interactions](../content/teachable-interactions.md)).
+
+**Links.** The renderer permits only the GitHub Pages site
+`https://h-arnold.github.io/CompSciQuest/` and paths beneath it (§7.1). Links are
+allowed by the renderer but must not appear in content unless the user explicitly
+requests one; the default is no links. Link text is descriptive, never a bare URL
+or "click here", and a link is never required to understand or solve anything.
+Disallowed links render as plain label text.
+
 ## 7. UI structure and view-model
 
 ### 7.1 DOM layout
@@ -1091,7 +1189,7 @@ transcript text pure white at weight 700 with a near-white underline, offset
 `0.15em` and thickness `0.08em`. The underline is scoped to transcript bold, so
 Help panel section labels keep their weight without it. Light mode renders bold
 in the foreground colour at bold weight. This treatment stays for the remaining
-[N10 emphasis](../content/narrative-principles.md#markdown-affordance-formatting-n10)
+[N10 emphasis](#62-authored-markdown-affordances-n10)
 in other strings.
 
 Resolved entity spans use the accent in both themes: weight 600 in light mode,
@@ -1171,7 +1269,7 @@ explicit non-default port. Query strings and fragments are permitted because
 they do not change the destination. Allowed links carry `target="_blank"` and
 `rel="noopener noreferrer"`; every other link, raw HTML and images render as
 plain text. Content uses no links by default; the Pages footer link in `help`
-is the exception ([narrative-principles.md §2 N10](../content/narrative-principles.md#markdown-affordance-formatting-n10)).
+is the exception ([N10](#62-authored-markdown-affordances-n10)).
 
 ### 7.2 View data
 
@@ -1305,7 +1403,7 @@ acquired in this save. `ScorePanel` presents them as the plain-text line
 `Ducks collected: N / M` and derives no counts or rules itself. The line
 appears only when at least one duck is authored, and it is UI chrome, not game
 prose: characters never mention it
-([narrative-principles.md §9](../content/narrative-principles.md#9-fourth-wall)).
+([narrative-principles.md §8](../content/narrative-principles.md#8-fourth-wall)).
 The collectible contract itself is owned by
 [areas.md §The duck collectible](areas.md#the-duck-collectible).
 

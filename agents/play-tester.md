@@ -175,7 +175,7 @@ owning documents rather than to general impressions:
 
 - Works: <PASS | CONCERNS | FAIL> — does the game work as the player sees it?
   Any `blocker` finding forces FAIL. Cite finding numbers.
-- Fair: <PASS | CONCERNS | FAIL> — could a 14-year-old with only basic inference
+- Fair: <PASS | CONCERNS | FAIL> — could a 12-year-old with only basic inference
   skills solve the focused content, judged against
   `docs/content/difficulty-and-fairness.md` §§2–4 and the prime directive in
   `docs/content/narrative-principles.md`? Cite finding numbers.

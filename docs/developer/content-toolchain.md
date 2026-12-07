@@ -64,7 +64,7 @@ description may carry `${npc:<actor-id>}` or `${item:<item-id>}` markers for
 interactables; the marker replaces the noun alone and remains inside the same
 string, so no schema change is required. The convention, its first mention rule
 and the retained Markdown roles for exits and scenery belong to
-[narrative-principles.md N10](../content/narrative-principles.md#markdown-affordance-formatting-n10).
+[application-and-ui.md §6.2 N10](application-and-ui.md#62-authored-markdown-affordances-n10).
 `npm run content:validate` checks markers under the existing `content-ids` gate:
 bad syntax, an ID with no declared actor or item, and a marker outside
 `rooms[].description` are findings (§4).

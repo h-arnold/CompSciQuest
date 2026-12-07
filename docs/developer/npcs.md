@@ -57,7 +57,7 @@ and close with a next action. The one-takeaway rule is about the reply.
 | A2  | Goal and payoff   | Give every non-default topic a clear goal and payoff; deliver its takeaway in character so the player can say why the exchange exists and what to do next.                                                                  | Offer a reachable next question after the takeaway.                                                                                             | Restate another topic, add no information, give away a quiz answer, or leave the goal implicit. Each is a major finding.                | T6, V4                 |
 | A3  | Relevance         | Answer the player's question or change the situation. The reply advances one topic. A sentence inside the reply may set up, illustrate or land the point. It does not have to carry a new fact on its own.                  | Add a fresh in-world detail that helps the player continue.                                                                                     | Restate another topic, give no new information, reveal a quiz answer, or add unrelated exposition.                                      | N9, A6                 |
 | A4  | Length            | Limit each reply to one takeaway. A reply may use two or three short sentences to set up, state and land that takeaway. Split the reply only when it has a second takeaway. Let the learner's comprehension set the length. | Cut padding, not explanation: give the concrete beat or example the learner needs to follow the point, and run the reply as long as that takes. | Write a wall of text or stack several topics or mechanics into one reply.                                                               | N8, A2, A6             |
-| A5  | Comprehension     | Let a typical 14–16 learner restate the point, why it matters and the next action; use plain GCSE vocabulary before invented world terms. Never use parser-error phrasing.                                                  | Gloss the first technical term in apposition.                                                                                                   | Use engine or authoring vocabulary, parser phrases, or lists of lives, resets, progress costs, save behaviour or revision-game framing. | N9, T1, `PCK-DIALOGUE` |
+| A5  | Comprehension     | Let a 12 year old reader restate the point, why it matters and the next action; use plain vocabulary before invented world terms. Never use parser-error phrasing.                                                          | Gloss the first technical term in apposition.                                                                                                   | Use engine or authoring vocabulary, parser phrases, or lists of lives, resets, progress costs, save behaviour or revision-game framing. | N9, T1, `PCK-DIALOGUE` |
 | A6  | Fallback value    | Give a default or catch-all reply a clue, reaction, useful next question or changed stance; repeats add information or change the response.                                                                                 | Change the character's stance when repetition is likely.                                                                                        | List lives, resets, progress costs, parser commands, save behaviour or revision-game framing.                                           | N9, T1                 |
 
 **Scoped controls tutorial exception.** The Assistance Ward is the game's
@@ -104,7 +104,7 @@ passive-aggressive; and the exact opposite. There is no quota on inverted
 personas, and any target inside the fiction is fair game, including the player's
 avatar, their intelligence and their ability. Wit is the only limit beyond the
 harm floor in
-[narrative-principles.md §8](../content/narrative-principles.md#8-harm-floor).
+[narrative-principles.md §7](../content/narrative-principles.md#7-harm-floor).
 
 An approved area-specific variation, such as the **Assistance Ward guide** or
 the Lexicon Dome greeting, is a creative decision recorded in the owning card's
@@ -195,7 +195,7 @@ it forward or rewording it. New content must never introduce an "ask me about X"
 line. This does not remove genuine command teaching topics whose purpose is to
 explain a command used outside conversation, such as the Assistance Ward topics
 for the hint command or quiz answering
-([narrative-principles.md §7](../content/narrative-principles.md#7-npcs-and-voice)).
+([narrative-principles.md §6](../content/narrative-principles.md#6-npcs-and-voice)).
 
 ### Choosing the mechanism
 
@@ -661,12 +661,12 @@ edit a card or invent course facts.
 
 `pck-reviewer` follows the format and shared tags in
 [pck-reviewer.md](../../.opencode/agents/pck-reviewer.md). `PCK-DIALOGUE` is an
-authoring comprehension test: a 14–16 learner can restate what an NPC told them,
+authoring comprehension test: a 12 year old reader can restate what an NPC told them,
 why it helps and what to do next. Internal mechanics, parser vocabulary and
 authoring constraints are not course knowledge; register and comic timing stay
 with `content-critic`. Teaching depth against the topic's **Teacher guidance**
 and the correction of garbled guidance are checked under `PCK-TEACH`
-([Teachable interactions](../content/narrative-principles.md#teachable-interactions)).
+([Teachable interactions](../content/teachable-interactions.md#teachable-interactions)).
 
 **V4 — walkthrough audit for NPC beats.** Name the natural player wording for
 each key beat and check the recorded takeaway against the response.
