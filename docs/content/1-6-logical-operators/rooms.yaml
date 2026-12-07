@@ -961,7 +961,7 @@ items:
 
   - id: item-rubbish-chute
     name: rubbish chute
-    aliases: [rubbish chute, chute, bin chute, kitchen chute, the chute]
+    aliases: [rubbish chute, chute, bin chute, kitchen chute]
     portable: false
     refusalText: >-
       The hatch stays where it is. The chute belongs to the wall, and the wall
