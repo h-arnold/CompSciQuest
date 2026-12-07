@@ -15623,6 +15623,41 @@
       }
     },
     {
+      "source": "content_item_comic_sans_cartridge",
+      "target": "content_item_rubbish_chute",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L7",
+      "_origin": "derived",
+      "metadata": {
+        "targetId": "item-rubbish-chute",
+        "roomId": "room-servants-hall",
+        "requires": [],
+        "effects": [
+          {
+            "kind": "change-lives",
+            "delta": 1,
+            "reason": "cartridge reward"
+          }
+        ]
+      }
+    },
+    {
+      "source": "content_item_comic_sans_cartridge",
+      "target": "content_item_comic_sans_cartridge",
+      "relation": "life-loss",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L7",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "change-lives",
+        "delta": 1,
+        "reason": "cartridge reward"
+      }
+    },
+    {
       "source": "content_room_servants_hall",
       "target": "content_item_tea_towel",
       "relation": "holds",

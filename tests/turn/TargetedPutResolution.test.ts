@@ -5,19 +5,14 @@
 // authored YAML, real storage, clock, Math.random, network or file system.
 import { describe, expect, it } from 'vitest';
 import { putInteraction } from '../../src/core/commands/InteractionRules';
+import { PUT_INTERACTIONS } from '../../src/core/commands/interactionTables';
 import { CARRYING_PUT_REFUSAL } from '../../src/core/commands/verbs/index';
 import type { Effect } from '../../src/core/effects/Effect';
 import {
-  CARTRIDGE_ID,
-  CHUTE_ID,
   COLOUR_COURT_ID,
   ENTRANCE_HALL_ID,
-  PEBBLE_ID,
   PLATE_FRAME_ID,
   SERVANTS_HALL_ID,
-  cartridgeItem,
-  chuteItem,
-  pebbleItem,
 } from '../fixtures/rubbishChute';
 import {
   applyEffects,
@@ -49,6 +44,12 @@ import {
   transferEffect,
   type PutScene,
 } from '../fixtures/targetedPuts';
+
+// A table specific put row that survives the chute migration, plus its target
+// (an item, not scenery) and its room.
+const SELVEDGE_ROOM_ID = 'room-endless-selvedge';
+const ROGUE_THREAD_ID = 'item-rogue-thread';
+const COUNTERFOIL_DRAWER_ID = 'item-counterfoil-drawer';
 
 function resolveOutcome(
   scene: PutScene,
@@ -94,97 +95,120 @@ describe('targeted put resolution (TP-RES-01 to TP-RES-23)', () => {
   });
 
   it('TP-RES-02: a table specific row beats a card wildcard row', () => {
-    const chute = chuteItem({
-      targetedPuts: [
-        putRow({ effects: [flagEffect(WILDCARD_FLAG)], text: WILDCARD_TEXT }),
+    // The chute's cartridge row moved to the chute card (TP-MIG-02), so this
+    // uses a table specific put row that still exists: the rogue thread in the
+    // counterfoil drawer. The target is an item, not scenery.
+    const tableRow = PUT_INTERACTIONS.find(
+      (row) =>
+        row.itemId === ROGUE_THREAD_ID &&
+        row.targetId === COUNTERFOIL_DRAWER_ID,
+    );
+    expect(
+      tableRow,
+      'the rogue-thread put row must still exist in PUT_INTERACTIONS',
+    ).toBeDefined();
+    if (tableRow === undefined) throw new Error('unreachable after assertion');
+    // Both rows must be room-scoped to the scene room to be candidates: the
+    // card wildcard row is authored on the scene room, not putRow's default.
+    const target = targetItem(
+      [
+        putRow({
+          roomId: SELVEDGE_ROOM_ID,
+          effects: [flagEffect(WILDCARD_FLAG)],
+          text: WILDCARD_TEXT,
+        }),
       ],
-    });
+      { id: COUNTERFOIL_DRAWER_ID },
+    );
     const scene = putScene({
-      target: chute,
-      items: [cartridgeItem()],
-      inventory: [CARTRIDGE_ID],
+      target,
+      items: [putItem({ id: ROGUE_THREAD_ID })],
+      inventory: [ROGUE_THREAD_ID],
+      roomId: SELVEDGE_ROOM_ID,
+      roomInventory: { [SELVEDGE_ROOM_ID]: [COUNTERFOIL_DRAWER_ID] },
     });
 
-    const outcome = resolveOutcome(scene, CARTRIDGE_ID, CHUTE_ID);
+    const outcome = resolveOutcome(
+      scene,
+      ROGUE_THREAD_ID,
+      COUNTERFOIL_DRAWER_ID,
+    );
 
-    expect(outcome.effects).toContainEqual({
-      kind: 'change-lives',
-      delta: 1,
-      reason: 'cartridge reward',
-    });
+    // The table row's own flag and text, with no expanded removal: the exact
+    // effects are derived from the row, never copied from it.
+    const tableText = tableRow.text;
+    if (tableText === undefined) {
+      throw new Error('the rogue-thread row must carry literal text');
+    }
+    const expectedEffects: Effect[] = [
+      ...tableRow.flags.map((flag) => flagEffect(flag)),
+      ...(tableRow.effects ?? []),
+      messageEffect(tableText),
+    ];
+    expect(outcome.matched).toBe(true);
+    expect(outcome.isDestructive).toBe(false);
+    expect(outcome.effects).toEqual(expectedEffects);
     expect(
       outcome.effects.filter((effect) => effect.kind === 'remove-item'),
-    ).toEqual([removeEffect(CARTRIDGE_ID)]);
+    ).toEqual([]);
     expect(outcome.effects).not.toContainEqual(flagEffect(WILDCARD_FLAG));
     expect(messageTexts(outcome.effects)).not.toContain(WILDCARD_TEXT);
   });
 
   it('TP-RES-03: a card specific row beats a table specific row for the same item', () => {
-    const chute = chuteItem({
-      targetedPuts: [
+    // The chute's table rows migrated to the card (TP-MIG-02), so the table
+    // competitor is the surviving rogue-thread row in the counterfoil drawer.
+    const tableRow = PUT_INTERACTIONS.find(
+      (row) =>
+        row.itemId === ROGUE_THREAD_ID &&
+        row.targetId === COUNTERFOIL_DRAWER_ID,
+    );
+    expect(
+      tableRow,
+      'the rogue-thread put row must still exist in PUT_INTERACTIONS',
+    ).toBeDefined();
+    if (tableRow === undefined) throw new Error('unreachable after assertion');
+    const tableFlag = tableRow.flags[0];
+    if (tableFlag === undefined) {
+      throw new Error('the rogue-thread row must carry a literal flag');
+    }
+    const tableText = tableRow.text;
+    if (tableText === undefined) {
+      throw new Error('the rogue-thread row must carry literal text');
+    }
+    const target = targetItem(
+      [
         putRow({
-          itemId: CARTRIDGE_ID,
+          itemId: ROGUE_THREAD_ID,
+          roomId: SELVEDGE_ROOM_ID,
           effects: [flagEffect(SPECIFIC_FLAG)],
           text: SPECIFIC_TEXT,
         }),
       ],
-    });
+      { id: COUNTERFOIL_DRAWER_ID },
+    );
     const scene = putScene({
-      target: chute,
-      items: [cartridgeItem()],
-      inventory: [CARTRIDGE_ID],
+      target,
+      items: [putItem({ id: ROGUE_THREAD_ID })],
+      inventory: [ROGUE_THREAD_ID],
+      roomId: SELVEDGE_ROOM_ID,
+      roomInventory: { [SELVEDGE_ROOM_ID]: [COUNTERFOIL_DRAWER_ID] },
     });
 
-    const outcome = resolveOutcome(scene, CARTRIDGE_ID, CHUTE_ID);
+    const outcome = resolveOutcome(
+      scene,
+      ROGUE_THREAD_ID,
+      COUNTERFOIL_DRAWER_ID,
+    );
 
+    expect(outcome.matched).toBe(true);
     expect(outcome.effects).toContainEqual(flagEffect(SPECIFIC_FLAG));
-    expect(outcome.effects).not.toContainEqual({
-      kind: 'change-lives',
-      delta: 1,
-      reason: 'cartridge reward',
-    });
-    expect(
-      outcome.effects.filter((effect) => effect.kind === 'remove-item'),
-    ).toEqual([]);
+    expect(outcome.effects).not.toContainEqual(flagEffect(tableFlag));
     expect(messageTexts(outcome.effects)).toEqual([SPECIFIC_TEXT]);
-  });
-
-  it('TP-RES-04: a card wildcard row beats a table wildcard row when no specific row matches', () => {
-    const chute = chuteItem({
-      targetedPuts: [
-        putRow({ effects: [flagEffect(WILDCARD_FLAG)], text: WILDCARD_TEXT }),
-      ],
-    });
-    const scene = putScene({
-      target: chute,
-      items: [pebbleItem()],
-      inventory: [PEBBLE_ID],
-    });
-
-    const outcome = resolveOutcome(scene, PEBBLE_ID, CHUTE_ID);
-
-    expect(outcome.effects).toContainEqual(flagEffect(WILDCARD_FLAG));
+    expect(messageTexts(outcome.effects)).not.toContain(tableText);
     expect(
       outcome.effects.filter((effect) => effect.kind === 'remove-item'),
     ).toEqual([]);
-    expect(messageTexts(outcome.effects)).toEqual([WILDCARD_TEXT]);
-  });
-
-  it('TP-RES-05: a table specific row still beats a table wildcard row', () => {
-    const scene = putScene({
-      target: chuteItem(),
-      items: [cartridgeItem()],
-      inventory: [CARTRIDGE_ID],
-    });
-
-    const outcome = resolveOutcome(scene, CARTRIDGE_ID, CHUTE_ID);
-
-    expect(outcome.effects.map((effect) => effect.kind)).toEqual([
-      'change-lives',
-      'remove-item',
-      'message',
-    ]);
-    expect(outcome.effects).toContainEqual(removeEffect(CARTRIDGE_ID));
   });
 
   it('TP-RES-06: a wildcard row matches an arbitrary carried item no row names', () => {

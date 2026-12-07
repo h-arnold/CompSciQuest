@@ -359,9 +359,13 @@ items:
     authoring:
       useNotes: >-
         USING the comic sans cartridge triggers `hazard-detention-bell` once and
-        costs one life, returning to `room-relay-hall`. Kept with its existing ID
-        and aliases. It is expendable and required by no puzzle, so leaving it
-        alone avoids the hazard and using it can never strand the player.
+        costs one life, returning to `room-relay-hall`. Its put reward row lives
+        on the chute card in 1-6-logical-operators (item-rubbish-chute
+        targetedPuts): putting the cartridge in the chute destroys it, speaks
+        this card's interactionText.success and grants one life. Kept with its
+        existing ID and aliases. It is expendable and required by no puzzle, so
+        leaving it alone avoids the hazard and using it can never strand the
+        player.
       telegraph: A notice calls unauthorised font use a breach.
       note: >-
         Nods to the predecessor without requiring the teacher to appear.
