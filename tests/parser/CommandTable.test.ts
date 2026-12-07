@@ -1,7 +1,8 @@
-// ENG2-HELP-01: the canonical command table is the single source of truth for
-// player-facing syntax and parser aliases (application-and-ui.md §5.1 and §5.2).
-// The expected values below are transcribed from the design doc, not read back
-// from the module under test.
+// ENG2-HELP-01: pins the player-visible command table: every canonical verb's
+// syntax, aliases and help group, transcribed by hand from
+// application-and-ui.md §5.2. Keep these expectations in sync with that
+// section when the table changes; they are not read back from the module under
+// test.
 import { describe, expect, it } from 'vitest';
 import type { CommandSpec } from '../fixtures/commandTable';
 import {
