@@ -371,6 +371,21 @@ function repeatedUseReply(
   ];
 }
 
+// A repeated targeted use may run again only when one of the row's authored
+// set-flag effects would change the live value; an absent flag counts as false.
+// A message-only row therefore keeps the once-per-state refusal (user decision
+// 2026-12-07).
+function willChangeFlagState(
+  effects: readonly Effect[],
+  context: TurnContext,
+): boolean {
+  return effects.some(
+    (effect) =>
+      effect.kind === 'set-flag' &&
+      isFlagSet(context, effect.flag) !== effect.value,
+  );
+}
+
 // Card-authored targeted uses are read from the used item itself, so the item
 // match is inherent and no content identifier is embedded here. A matching row
 // with an unmet prerequisite contributes nothing, not even a partial effect.
@@ -391,7 +406,10 @@ function targetedUseEffects(
   );
   if (!allFlagsSet) return [];
   const key = `${command.itemId}:${command.targetId}:${context.state.player.position.roomId}`;
-  if (hasSpoken(context.state, key)) {
+  if (
+    hasSpoken(context.state, key) &&
+    !willChangeFlagState(row.effects, context)
+  ) {
     const itemName =
       context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
     const targetName =

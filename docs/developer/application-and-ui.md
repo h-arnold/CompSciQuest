@@ -468,6 +468,15 @@ arbitrary flag name. A matching row with an unmet prerequisite contributes no
 effects. A wrong target contributes no authored effects. Every effect comes from
 the pinned `Effect` union ([shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier)).
 
+A row that has run is remembered for the life of the live state, keyed by item,
+target and room; the record is not persisted. A repeat runs again only when at
+least one of the row's authored `set-flag` effects would change the current flag
+value, with an absent flag counting as false. Otherwise the repeated-use refusal
+answers and no effect is applied, so a repeat that would change nothing neither
+replays the success prose nor rewrites state. A message-only row therefore keeps
+the once-per-state refusal, while a reversible pair runs again once another
+action clears its flag.
+
 An item whose declared `initialRoom` names a non-portable fixture stays hidden
 from name resolution and `take` until `container-open:<fixtureId>` is true;
 opening the fixture emits one engine-generated line naming its contents, with
@@ -714,8 +723,9 @@ name, target item and room, so the engine hard codes none of them.
 
 Take-from-container, `put`, `take`, the `give` handover, the `show` display line,
 the `Talking with ...` conversation chrome, the inventory listing, the examine
-container-owner line, the repeated-use refusal and the two unlock refusals name
-actors and items through one shared display helper. A container name follows the same article rule as
+container-owner line, the repeated-use refusal
+([§5.1](#51-door-and-container-verbs)) and the two unlock refusals name actors
+and items through one shared display helper. A container name follows the same article rule as
 the item it holds, and a name that opens a sentence takes the capitalised
 articled form. The helper governs naming only: command resolution uses the
 lowercase aliases; when a display lookup fails the engine falls back to the raw

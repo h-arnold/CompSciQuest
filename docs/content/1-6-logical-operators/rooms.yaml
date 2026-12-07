@@ -517,7 +517,7 @@ items:
     description: >-
       A wooden goose carved from pale wood, its neck long, its wings folded
       tight and its beak chipped orange. A paper label tied to one foot says NOT
-      A DUCK, which is exactly the sort of argument that makes it one.
+      a duck, which is exactly the sort of argument that makes it one.
     initialRoom: item-ornament-box
     authoring:
       form: >-
@@ -967,14 +967,15 @@ items:
       The hatch stays where it is. The chute belongs to the wall, and the wall
       has been here longer than you have.
     description: >-
-      A square iron hatch is set in the far wall at waist height, its door ajar.
-      Beyond it the shaft drops further than the house is tall, and the air
-      rising from it is cold and smells of iron and nothing at all, as if the
-      house has been throwing things in for years and kept none of them. The
-      cord that should hold the hatch runs from a cleat to the latch, and it
-      hangs slack, so the door swings with every draught. The hatch is only as
-      strong as its slack cord, and it will not take your weight. The sill is
-      worn smooth, and the dark below is colder than the iron.
+      A square iron hatch is set in the far wall at waist height, its iron door
+      heavy on its hinge. Beyond it the shaft drops further than the house is
+      tall, and the air rising from it is cold and smells of iron and nothing at
+      all, as if the house has been throwing things in for years and kept none
+      of them. The cord that should hold the hatch runs from a cleat to the
+      latch, and a slack cord lets the door swing with every draught. The hatch
+      is only as strong as the cord that holds it, and a slack cord will not
+      take your weight. The sill is worn smooth, and the dark below is colder
+      than the iron.
     interactionText:
       success: >-
         The chute takes it with a soft knock of iron, and the house is one thing
@@ -1007,8 +1008,8 @@ items:
     aliases: [tea towel, towel]
     portable: true
     description: >-
-      A checked tea towel, clean except for one corner of flour. It is folded
-      into a neat square, and the check is the same red as the notice.
+      A checked tea towel, clean except for one corner of flour. The check is
+      the same red as the notice, and the cloth is worn soft at the hem.
     targetedUses:
       - targetId: item-hand-bell
         roomId: room-servants-hall
