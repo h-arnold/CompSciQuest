@@ -530,12 +530,12 @@ v1 recognises the canonical verbs with these aliases:
 | `hint`          | —                                                                                  |
 
 Typed `ask` and `tell` are accepted conversation openers and aliases of
-`talk-to`. After one leading article is dropped, the resolver splits the tokens
-at the first `about`. The tokens before `about` are the actor phrase, and
-everything from `about` onwards is accepted and ignored, so `ask the archivist
-about the ring` opens a conversation with the archivist. With no `about`, the
-whole remainder is the actor phrase. The resolved name must be an actor: an item
-or scenery name keeps the standard `unknown` reply. The numbered menu selects
+`talk-to`. The resolver splits the tokens at the first `about`: the tokens
+before it are the actor phrase, and everything from `about` onwards is accepted
+and ignored, so `ask the archivist about the ring` opens a conversation with the
+archivist. With no `about`, the whole remainder is the actor phrase. The
+resolved name must be an actor: an item or scenery name keeps the standard
+`unknown` reply. The numbered menu selects
 the topic, and typed words never select a topic by keyword
 ([npcs.md §3](npcs.md#3-commands-and-topic-resolution)).
 
@@ -587,16 +587,14 @@ only state mutator. `TurnContext` carries the read-only state, the injected
 `Random`, the content bundle, the turn number and the `Command` being handled
 (§8). Ambiguity is avoided by
 globally unique object/NPC aliases ([npcs.md §3](npcs.md#3-commands-and-topic-resolution));
-there is **no disambiguation prompt**. Name resolution keeps the typed noun
-phrase verbatim, with three article exceptions. `use` drops one leading article
-(`the`, `a`, `an`) from each noun phrase it resolves: the item phrase in the
-bare form, and the item and target phrases in its prepositioned forms
-(`on`, `with`, `using`). `look in|inside|into` drops one from the remainder
-before resolving it. `talk-to` drops one from an addressed actor phrase.
-The article rule in §5.3 governs generated display names, not resolution.
+there is **no disambiguation prompt**. The command seam in
+`resolveGameCommand()` strips exactly one leading article (`the`, `a`, `an`)
+from each noun phrase before name resolution. `NameResolver` and the scenery
+fallback never strip, so a typed article is removed exactly once. The article
+rule in §5.3 governs generated display names, not resolution.
 
 `look in|inside|into <remainder>` reads as `use <item>`: the remainder is
-resolved after the article drop, and the command becomes `use` only when it
+resolved like any other noun phrase, and the command becomes `use` only when it
 resolves to an item. An unresolved phrase, an actor or a scenery name keeps the
 plain `look`. `look at` stays the `examine` alias.
 

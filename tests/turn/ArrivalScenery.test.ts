@@ -95,9 +95,11 @@ describe('WR2-E1 — arrival nouns resolve to scenery (application-and-ui.md §5
 });
 
 // Verification of the review minor: `record` and `mark` are aliases of the
-// same single room-arrival SCENERY entry. hasMatchingName() folds all aliases
-// into one boolean per entry via names.some(...), and resolveScenery() counts
-// matching entries, so several matching aliases still resolve unambiguously.
+// same single room-arrival SCENERY entry. resolveName() receives one candidate
+// per entry carrying every alias (`register`, `attendance record`, `record`,
+// `mark`), so several matching aliases still name one owner, and
+// resolveScenery() maps the room's entries to those candidates and returns
+// that single owner.
 describe('VERIFICATION — bare record and mark aliases resolve to the same arrival scenery', () => {
   for (const raw of ['examine record', 'examine mark']) {
     it(`VERIFICATION: '${raw}' returns one in-world scenery message and changes no state`, async () => {

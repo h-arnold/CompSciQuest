@@ -1,11 +1,12 @@
-// Red-first acceptance for the leading-article forms of `use` (slice
-// w7-followups; rows W7F-07, W7F-08 and W7F-09). Phrases resolve verbatim
-// today, so `use the practice bell` fails while `use practice bell` works.
-// The rows pin the resolved Command shapes through resolveGameCommand
-// (application-and-ui.md §5.2; npcs.md §3): the article forms must resolve to
-// exactly the same command as the article-less forms, exactly one leading
-// article is dropped per phrase, an unresolvable phrase stays unknown, and no
-// other verb gains article acceptance. Fixtures come from
+// Acceptance for the leading-article forms of `use` under article policy A
+// (parser-prose-surface.md §2; rows W7F-07, W7F-08, W7F-09 and P-30).
+// resolveGameCommand strips exactly one leading article per noun phrase at the
+// command seam for every content-noun verb; NameResolver and the scenery
+// fallback never strip. The rows pin the resolved Command shapes
+// (application-and-ui.md §5.2; npcs.md §3): the article forms resolve to
+// exactly the same command as the article-less forms, a doubled article stays
+// verbatim and unresolved, an unresolvable phrase stays unknown, and `take`
+// accepts one leading article exactly like `use` (P-30). Fixtures come from
 // tests/fixtures/useSeamFixtures.ts; no authored YAML, real storage, wall
 // clock, Math.random, network or production file is used.
 

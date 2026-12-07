@@ -1,8 +1,9 @@
 // P-01..P-19: the one shared name matcher (parser-prose-surface.md §1).
-// NameMatching.ts does not exist yet, so every case loads `resolveName` through
-// the dynamic seam in tests/fixtures/seams.ts: a missing module or export is a
-// named failure, never a collection error. Candidates are in-memory literals;
-// no authored YAML, storage, clock, random source or network is read.
+// These cases were written red-first, before NameMatching.ts existed. Every
+// case loads `resolveName` through the dynamic seam in tests/fixtures/seams.ts,
+// the red-first harness that turns a missing module or export into a named
+// failure, never a collection error. Candidates are in-memory literals; no
+// authored YAML, storage, clock, random source or network is read.
 import { describe, expect, it } from 'vitest';
 import { loadNameMatching, type NameCandidate } from '../fixtures/parser';
 
