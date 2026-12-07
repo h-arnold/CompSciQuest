@@ -177,8 +177,8 @@ hazards:
 
 `content-critic` applies the table above, checks that each telegraph is placed
 before the trigger and that every hazard has counterplay, and verifies the V4
-trace names the trigger and its clue. `pck-reviewer` checks course facts and GCSE
-reading load only. `play-tester` confirms in W7 that the warning is discoverable
+trace names the trigger and its clue. `pck-reviewer` checks course facts and the
+prime directive's readability test only. `play-tester` confirms in W7 that the warning is discoverable
 in ordinary play and that the penalty and retry are proportionate.
 
 ## 9. Agent acceptance

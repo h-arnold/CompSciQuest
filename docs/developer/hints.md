@@ -219,7 +219,7 @@ hintSequences:
 `content-critic` applies the table above and checks that each rung is strictly
 less revealing than the next, that no level gives the answer, and that the V4
 trace names every hint target. `pck-reviewer` checks course facts, command words
-and GCSE reading load only. `play-tester` confirms in W7 that a ladder targets
+and the prime directive's readability test only. `play-tester` confirms in W7 that a ladder targets
 the real stalled step and that automatic help arrives only after genuine stuck
 evidence.
 

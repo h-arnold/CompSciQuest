@@ -32,18 +32,19 @@ a `PCK-ACC` blocker.
 
 Cross-cutting rules live with the document that owns their subject:
 
-| IDs        | Subject                                     | Owner                                                                                                 |
-| ---------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| N1–N3, N11 | Premise, key-node spine, pillars, area arcs | [world-design.md](world-design.md)                                                                    |
-| N4, N5, N9 | Register, command feedback, clarity         | This document                                                                                         |
-| N6, N8     | Fair gates, prose length                    | [areas.md](../developer/areas.md) (N6 also [puzzles.md](../developer/puzzles.md))                     |
-| N7         | Puzzle design                               | [puzzles.md](../developer/puzzles.md)                                                                 |
-| N10        | Player-facing Markdown                      | [application-and-ui.md §6.2](../developer/application-and-ui.md#62-authored-markdown-affordances-n10) |
-| A, T       | NPC conversation                            | [npcs.md](../developer/npcs.md)                                                                       |
-| H          | Hazards and hints                           | [hazards.md](../developer/hazards.md), [hints.md](../developer/hints.md)                              |
-| P          | Coverage and quizzes                        | [coverage-rules.md](../developer/coverage-rules.md), [combat.md](../developer/combat.md)              |
-| D          | YAML authoring                              | [content-toolchain.md](../developer/content-toolchain.md)                                             |
-| V          | Editor and play-tester checks               | The `content-editor` and `play-tester` instructions                                                   |
+| IDs        | Subject                                     | Owner                                                                                                                                                                                            |
+| ---------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| N1–N3, N11 | Premise, key-node spine, pillars, area arcs | [world-design.md](world-design.md)                                                                                                                                                               |
+| N4, N5     | Register, command feedback                  | This document and [areas.md](../developer/areas.md)                                                                                                                                              |
+| N9         | Clarity                                     | This document                                                                                                                                                                                    |
+| N6, N8     | Fair gates, prose length                    | [areas.md](../developer/areas.md) (N6 also [puzzles.md](../developer/puzzles.md))                                                                                                                |
+| N7         | Puzzle design                               | [puzzles.md](../developer/puzzles.md)                                                                                                                                                            |
+| N10        | Player-facing Markdown                      | [application-and-ui.md §6.2](../developer/application-and-ui.md#62-authored-markdown-affordances-n10)                                                                                            |
+| A, T       | NPC conversation                            | [npcs.md](../developer/npcs.md)                                                                                                                                                                  |
+| H          | Hazards and hints                           | [hazards.md](../developer/hazards.md), [hints.md](../developer/hints.md)                                                                                                                         |
+| P          | Coverage and quizzes                        | [coverage-rules.md](../developer/coverage-rules.md), [combat.md](../developer/combat.md), [application-and-ui.md §10](../developer/application-and-ui.md#10-scoring-with-many-puzzles-per-topic) |
+| D          | YAML authoring                              | [content-toolchain.md](../developer/content-toolchain.md)                                                                                                                                        |
+| V          | Editor and play-tester checks               | The `content-editor` and `play-tester` instructions                                                                                                                                              |
 
 If a principle and a rule disagree, the rule wins and the editor escalates rather
 than choosing silently. The prime directive is the exception: its readability rule
@@ -284,8 +285,8 @@ target.
 
 ## Related contracts and records
 
-- [Pattern log](pattern-log.md) records prose patterns the user has confirmed and
-  the constraints that follow from them.
+- [Pattern log](pattern-log.md) records prose patterns and their status, with the
+  constraints that follow from them.
 - [Teachable interactions](teachable-interactions.md) owns how a reply, item text,
   quiz explanation or hint teaches a topic point.
 - [application-and-ui.md §6.2](../developer/application-and-ui.md#62-authored-markdown-affordances-n10)

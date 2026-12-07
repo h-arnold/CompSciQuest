@@ -161,7 +161,7 @@ owning documents rather than to general impressions:
 - Want-to-play: <PASS | CONCERNS | FAIL> — is the narrative arc clear and
   engaging, and are the puzzles satisfying to solve, judged against
   `docs/content/world-design.md` (premise, pillars, N2 spine, N11 area arc) and
-  the prose-quality second reading in `docs/content/narrative-principles.md`?
+  the readability check (N9) in `docs/content/narrative-principles.md`?
   Cite finding numbers.
 ```
 
@@ -214,7 +214,7 @@ Set severity as you capture each issue, using what the player can see and do.
   and report it in the final summary. This is not `BLOCKED:`, which covers a
   setup failure, a missing purpose or an unclear focus.
 - `major`: the player can continue, but progress depends on brute force or
-  inference beyond a basic GCSE-age level. This includes needing one exact verb
+  inference beyond the prime directive's 12 year old reader. This includes needing one exact verb
   or a hidden dependency after reasonable alternatives fail, an undiscoverable
   gated exit or essential clue, losing a life with no in-world prevention or
   warning, or repeated attempts with no new information and no usable hint.
@@ -268,6 +268,5 @@ project's banned-word rule in `AGENTS.md`.
   verification, only the focus was assessed and the difficulty document was not
   used. When no focus was supplied, the complete-playthrough fallback covered the
   reachable game.
-- For the Markdown formatting pilot, the report covers the two rooms' affordances, the legend table, the AI verdict fence and the help legend and footer link, and records a `##` versus `###` heading recommendation with evidence.
 - You report back the durable file path, the findings rated `blocker` and the
   MCP tools used.

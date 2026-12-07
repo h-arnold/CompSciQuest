@@ -104,7 +104,7 @@ markers or blank lines between them.
 - Bold marks a direction in the exits list.
 - 🔓 marks a way that is open now, and 🔒 marks a way that is shut.
 
-`narrative-principles.md` gains a row for the generated location line. The
+`application-and-ui.md` §6.2 gains a row for the generated location line. The
 bold-must-not-promise-an-examine guardrail binds authored prose, not this
 generated index. The note on a location line is the only italic in player-facing
 output.
@@ -115,8 +115,9 @@ output.
 boot against the generated bundle and at authoring time through the shared
 findings adapter. Findings carry the `shape` gate. It reports:
 
-- an italic span in a room description that does not name a direction the room
-  declares;
+- for legacy cards, an italic span in a room description that does not name a
+  direction the room declares (new italic direction spans are forbidden by
+  `application-and-ui.md` §6.2);
 - a `stateText` key that is not a known state, or a value that is not a
   non-empty string.
 

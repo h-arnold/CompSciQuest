@@ -83,8 +83,8 @@ You do **not** adjudicate subject-matter accuracy, GCSE-level scope or terminolo
   - Room-description markers name declared actors or items and appear on first
     mention only; no marker appears in another field.
   - Bold and italic spans resolve to their affordances.
-  - Scenery and exits keep their Markdown form; no entity marker is used for
-    them.
+  - Scenery keeps its bold Markdown; exits carry no styling; no entity marker is
+    used for them.
   - No rhetorical emphasis appears.
   - No links appear unless explicitly requested inside the Pages allowlist.
 - Every finding uses exactly `[blocker|major|minor] RULE-ID card-path — issue — why — suggested fix`.

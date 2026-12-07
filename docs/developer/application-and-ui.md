@@ -1021,7 +1021,8 @@ A room description marks a person with `${npc:<actor-id>}` and a thing with
 adjectives as ordinary prose. Only `rooms[].description` takes markers; item
 descriptions, dialogue, hints, quizzes and Help keep the Markdown rules below.
 Scenery keeps `**bold**` and exits carry no styling, because wayfinding is the
-generated location line. No exit or scenery marker exists.
+generated location line. No exit or scenery marker exists. Marker resolution and
+sentence-initial capitalisation are owned by §6.1.
 
 Outside room descriptions, and for scenery inside them, the styles are:
 
@@ -1051,9 +1052,10 @@ Guardrails:
 
 1. **Resolvable spans only.** A marker ID must name a declared actor or item. A
    bold span must resolve through an item or actor name or alias, or a scenery
-   entry; an italic span must name a direction the room accepts, even if gated.
-   Bold must never promise an `EXAMINE` that fails. The generated location line
-   is an index, not authored prose, so this does not bind its direction labels.
+   entry. Italic appears only as the note on a generated location line, never as
+   a direction span in a room description. Bold must never promise an `EXAMINE`
+   that fails. The generated location line is an index, not authored prose, so
+   this does not bind its direction labels.
 2. **First mention only.** Mark or style a noun on its first mention in a room
    entry or message; repeat mentions are plain.
 3. **No rhetorical emphasis.** No `*very*`, no `**never**` and no bold for

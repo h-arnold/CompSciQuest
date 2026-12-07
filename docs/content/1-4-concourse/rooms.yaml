@@ -97,7 +97,7 @@ rooms:
         - The Metropolitan Museum of Art, "Geometric Design in Islamic Art".
         - 1001 Inventions, "Code Breaking a Thousand Years Ago" (al-Kindi).
       readability: >-
-        Two paragraphs of about 280 words for a reader of fourteen to sixteen. The
+        Two paragraphs of about 280 words for a 12 year old reader. The
         madrassa, mihrab, astrolabe and treatise are glossed in apposition on
         first use. British English. No assessable Unit 1 fact.
 
@@ -129,7 +129,7 @@ items:
         al-muqabala. His name was Latinised as Algoritmi, the root of algorithm.
         Earlier scholars solved equations, so the note credits the written system.
       readability: >-
-        Three short paragraphs for a reader of fourteen to sixteen. Algebra and
+        Three short paragraphs for a 12 year old reader. Algebra and
         algorithm are glossed on first use. British English. No pseudocode and no
         flowchart shapes, which belong to the Pattern Mill.
 
@@ -158,7 +158,7 @@ items:
         arithmetic treatise described the Indian system and helped carry it west.
         The board teaches no conversion method.
       readability: >-
-        Three short paragraphs for a reader of fourteen to sixteen. Place value is
+        Three short paragraphs for a 12 year old reader. Place value is
         glossed by the board itself. British English. No binary, denary or
         hexadecimal conversion, which belongs to the Relay Tower.
 
@@ -186,7 +186,7 @@ items:
         were set out with a compass and a straightedge. The AI's coordinate method
         is the AI's own and is not a historical claim about the craftsmen.
       readability: >-
-        Three short paragraphs for a reader of fourteen to sixteen. The pattern
+        Three short paragraphs for a 12 year old reader. The pattern
         is described plainly, and the compass, straightedge and coordinates are
         explained in context. British English. No algorithm and no flowchart.
 
@@ -214,7 +214,7 @@ items:
         world refined it. The note does not say it was invented in the Islamic
         world.
       readability: >-
-        Three short paragraphs for a reader of fourteen to sixteen. Astrolabe and
+        Three short paragraphs for a 12 year old reader. Astrolabe and
         qibla are glossed on first use. British English. No assessable Unit 1
         fact.
 
@@ -242,7 +242,7 @@ items:
         frequency analysis. The cipher wheel teaches no 1.3.2 encryption content.
         Encryption belongs to the cybersecurity topic.
       readability: >-
-        Three short paragraphs for a reader of fourteen to sixteen. Cipher and
+        Three short paragraphs for a 12 year old reader. Cipher and
         frequency analysis are glossed in context. British English. Historical
         only, with no examinable encryption content.
 
@@ -269,7 +269,7 @@ items:
         book around 1206 and recorded water clock and automaton designs. The note
         does not say he invented the water clock.
       readability: >-
-        Three short paragraphs for a reader of fourteen to sixteen. Automata is
+        Three short paragraphs for a 12 year old reader. Automata is
         glossed in apposition as the self-moving devices. British English. No
         assessable Unit 1 fact.
 
@@ -294,7 +294,7 @@ items:
         marks the direction of prayer. The niche is plain by design. The card makes
         no doctrinal claim.
       readability: >-
-        Two short paragraphs for a reader of fourteen to sixteen. Mihrab is glossed
+        Two short paragraphs for a 12 year old reader. Mihrab is glossed
         on first use. British English. No assessable Unit 1 fact.
 
   - id: item-1-4-sealed-archways
@@ -320,5 +320,5 @@ items:
         Zones B to D. The archways are set dressing with no exits, and no zone is
         opened by this card.
       readability: >-
-        Three short paragraphs for a reader of fourteen to sixteen. The three
+        Three short paragraphs for a 12 year old reader. The three
         labels are read out plainly. British English. No assessable Unit 1 fact.

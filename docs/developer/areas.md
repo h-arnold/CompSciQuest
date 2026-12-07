@@ -7,7 +7,8 @@ in full before beginning work; its brief is only a workflow checklist.
 Rules are cited by ID from their owning documents; the W1–W7 workflow lives in
 [content-editor.md](../../.opencode/agents/content-editor.md). [Narrative
 principles](../content/narrative-principles.md) owns readability, the
-shared register, harm floor and confirmed prose patterns.
+shared register and the harm floor; [pattern-log.md](../content/pattern-log.md)
+owns confirmed prose patterns.
 
 Rule map: [write the room first](#write-the-room-first),
 [card format](#7-card-format),
@@ -264,7 +265,8 @@ targetedUses:
 `content-critic` applies the table above, checks that every gate has two clues
 placed where the player can find them, that the start room or first cluster
 signposts the area's problem (N11), and verifies the V4 trace names every room
-and exit. `pck-reviewer` checks course facts and GCSE reading load only.
+and exit. `pck-reviewer` checks course facts and the prime directive's
+readability test only.
 `play-tester` confirms in W7 that clue locations are discoverable and that no
 room relies on a label or a guess-the-noun trap.
 

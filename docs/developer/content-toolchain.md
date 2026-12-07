@@ -63,7 +63,7 @@ that indentation, so the Markdown reaches the transcript unchanged. A room
 description may carry `${npc:<actor-id>}` or `${item:<item-id>}` markers for
 interactables; the marker replaces the noun alone and remains inside the same
 string, so no schema change is required. The convention, its first mention rule
-and the retained Markdown roles for exits and scenery belong to
+and the Markdown roles for scenery and the generated location line belong to
 [application-and-ui.md §6.2 N10](application-and-ui.md#62-authored-markdown-affordances-n10).
 `npm run content:validate` checks markers under the existing `content-ids` gate:
 bad syntax, an ID with no declared actor or item, and a marker outside
@@ -289,8 +289,11 @@ It reports malformed interaction and scenery shape (a present non-array
 including on EXAMINE, any acting item on EXAMINE, and malformed scenery names,
 descriptions and aliases). It also runs `roomExitProblems()` for room exits: a
 `stateText` key that is not a known location state, a `stateText` value that is
-not a non-empty string, and an italic direction token in a room description that
-names a direction the room does not declare. Authoring findings carry gate
+not a non-empty string, and, as a defensive check for legacy cards, an italic
+direction token in a room description that names a direction the room does not
+declare. New italic direction spans are forbidden by
+[application-and-ui.md §6.2](application-and-ui.md#62-authored-markdown-affordances-n10).
+Authoring findings carry gate
 `shape` and the path of the room card that owns the problem. Target existence
 stays with `content-ids`, so a shape finding never substitutes for a missing
 target.
