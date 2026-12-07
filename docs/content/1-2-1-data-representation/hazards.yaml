@@ -99,10 +99,14 @@ hazards:
     once: true
     authoring:
       telegraph: >-
-        H1. The byte identical line "A stuck lamp drips spare ones into a tray." is in
-        the room-counting-deck description, which you read on entry before this trigger
-        can fire. The tally rod line and the surveyor line also warn about the dripping
-        lamp. The clue says what is wrong, not what to do.
+        H1. The byte identical line "A stuck lamp drips spare ones into a tray."
+        is on a tape beside the arch to the counting deck in room-relay-hall, read
+        before the trigger room, with the carry token lying under that tape and
+        the imperative to slip it into your pocket before you go. The same line in
+        the room-counting-deck description, the tally rod line and the surveyor
+        line are reinforcement read only after entry. The tape line itself says
+        what is wrong, not what to do, while the following imperative sentence
+        names the counterplay to carry.
       counterplay: >-
         H1a. Use the carry token on the carry lamp to clear it and set counting-done,
         which disarms the hazard. The surveyor beat points at the same action. H1b. The
@@ -114,11 +118,11 @@ hazards:
         P-b, P-c. Arithmetic is a physical track under the surveyor, and clearing the
         carry opens the next storey.
       notes: >-
-        Fairness. The warning is sensory and in the room you enter. Recovery is the
-        level start return with puzzle phase preserved, so no progress is lost and the
-        retry is cheap. The failure text now names the countermeasure, closing the
-        G-04 audit minor, while the telegraph and on-room-enter trigger remain
-        unchanged.
+        Fairness. The warning is sensory and on the tape beside the arch to the
+        counting deck in room-relay-hall, read before entry. Recovery is the
+        level start return with puzzle phase preserved, so no progress is lost and
+        the retry is cheap. The failure text now names the countermeasure, closing
+        the G-04 audit minor, while the on-room-enter trigger remains unchanged.
 
   - id: hazard-bit-rot
     trigger: { kind: on-room-enter, roomId: room-signal-vault }
@@ -149,10 +153,18 @@ hazards:
     once: true
     authoring:
       telegraph: >-
-        H1. The byte identical line "Flaking labels and a dry smell." is in the
-        room-signal-vault description, read on entry before this trigger can fire. The
-        auditor line about sealing shelves with the rule reinforces it. The clue says
-        what is wrong, not what to do.
+        H1. The byte identical line "Flaking labels and a dry smell." is on a
+        notice beside the south arch in room-relay-hall, now standing as its own
+        final paragraph, read before the player can take the south exit to
+        room-signal-vault, the trigger room. The notice continues with the
+        imperative to take the capacity rule from the mark racks before going
+        south and now also names the cost (bit rot will cost a life if ignored),
+        and the south exit's open location-line note reads "Flaking labels:
+        carry the capacity rule". The same line in the room-signal-vault
+        description is reinforcement read only after entry, with the auditor
+        line about sealing shelves with the rule. The sensory line itself says
+        what is wrong, not what to do, while the notice's following sentences
+        name what to carry and what ignoring it costs.
       counterplay: >-
         H1a. Use the capacity rule on the capacity ladder to seal the shelves and set
         capacity-sealed, which disarms the hazard. The auditor owns that action. H1b.
@@ -168,11 +180,13 @@ hazards:
         P-b, P-c. Capacity is a physical chain of shelves, and sealing it lets the
         vault sign off.
       notes: >-
-        Fairness. The warning is in the room description before harm. Recovery is the
-        level start return with puzzle phase intact, and the cause is named without
-        blaming the AI. The failure text now names the countermeasure, closing the
-        G-04 audit minor, while the telegraph and on-room-enter trigger remain
-        unchanged.
+        Fairness. The warning is on the notice beside the south arch in
+        room-relay-hall, now its own final paragraph there and now naming the
+        cost of ignoring it, with the south exit's open location-line note, both
+        read before the player takes the south exit. Recovery is the level start
+        return with puzzle phase intact, and the cause is named without blaming
+        the AI. The failure text now names the countermeasure, closing the G-04
+        audit minor, while the on-room-enter trigger remains unchanged.
 
   - id: hazard-glyph-flake
     trigger: { kind: on-item-used, itemId: item-stamp-pad }
@@ -247,8 +261,11 @@ hazards:
     authoring:
       telegraph: >-
         H1. The byte identical line "A notice calls unauthorised font use a breach." is
-        in the room-relay-hall description and on the cartridge itself, so you read it
-        before you use the cartridge. It says what is wrong, not what to do.
+        in the room-relay-hall description, read before you use the cartridge. The
+        cartridge itself carries the sense-equivalent sticker "Unauthorised font use is
+        a compliance infringement", and its description notes the hall notice repeats
+        the same words, so the warning is met both in the room and on the object before
+        any use. It says what is wrong, not what to do.
       counterplay: >-
         H1a. The cartridge is expendable and required by no puzzle, so leaving it
         unused avoids the hazard entirely. There is no disarm flag by design. H1b. The
