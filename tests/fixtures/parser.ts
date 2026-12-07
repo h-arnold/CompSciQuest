@@ -59,6 +59,27 @@ export function loadNameResolver(): Promise<() => NameResolver> {
   );
 }
 
+// The shared matcher's candidate shape (parser-prose-surface.md §1): one owner
+// ID, its kind and every name or alias it declares.
+export interface NameCandidate {
+  readonly id: string;
+  readonly kind: 'object' | 'scenery';
+  readonly names: readonly string[];
+}
+
+export type ResolveName = (
+  phrase: string,
+  candidates: readonly NameCandidate[],
+) => string | undefined;
+
+export function loadNameMatching(): Promise<ResolveName> {
+  return loadSeam<ResolveName>(
+    '../../src/core/commands/NameMatching',
+    'resolveName',
+    'parser-prose-surface.md §1 — one owner for full, head and plural matching',
+  );
+}
+
 export function loadVerbTable(): Promise<VerbTableLike> {
   return loadSeam<VerbTableLike>(
     '../../src/core/commands/verbs/index',

@@ -5,6 +5,7 @@ import type { Effect } from '../effects/Effect';
 import type { GameState } from '../GameState';
 import type { TurnContext } from '../TurnContext';
 import { withArticle } from '../displayNames';
+import { type NameCandidate, resolveName } from './NameMatching';
 import { sectionLightsText } from './SectionLights';
 import {
   doesTopicMatchItem,
@@ -114,10 +115,6 @@ const SCENERY: readonly SceneryDefinition[] = [
   },
 ];
 
-function normalise(phrase: string): string {
-  return phrase.trim().toLowerCase().replaceAll(/\s+/gu, ' ');
-}
-
 // Every flag an authored-use row writes or reads: the claim flag, the rule's
 // required, forbidden and reset flags and every expected row flag.
 function authoredRowFlags(row: AuthoredUseInteraction): readonly string[] {
@@ -172,28 +169,25 @@ export function interactionFlagsForItem(
   return flags;
 }
 
-function hasMatchingName(names: readonly string[], phrase: string): boolean {
-  const normalised = normalise(phrase);
-  return names.some((name) => {
-    const candidate = normalise(name);
-    return (
-      candidate === normalised || candidate.split(' ').at(-1) === normalised
-    );
-  });
-}
-
 function sceneryInRoom(roomId: string): readonly SceneryDefinition[] {
   return SCENERY.filter((entry) => entry.roomId === roomId);
+}
+
+// The scenery candidates a room offers to the shared matcher. NameResolver
+// composes them with items and actors so cross-kind phases apply.
+export function sceneryCandidates(roomId: string): readonly NameCandidate[] {
+  return sceneryInRoom(roomId).map((entry) => ({
+    id: entry.id,
+    kind: 'scenery',
+    names: entry.aliases,
+  }));
 }
 
 export function resolveScenery(
   phrase: string,
   state: GameState,
 ): string | undefined {
-  const matches = sceneryInRoom(state.player.position.roomId).filter((entry) =>
-    hasMatchingName(entry.aliases, phrase),
-  );
-  return matches.length === 1 ? matches[0]?.id : undefined;
+  return resolveName(phrase, sceneryCandidates(state.player.position.roomId));
 }
 
 export function isSceneryVisible(
