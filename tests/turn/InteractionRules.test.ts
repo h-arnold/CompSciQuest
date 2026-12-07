@@ -5,10 +5,16 @@
 // storage, wall clock, Math.random, network or browser is used.
 
 import { describe, expect, it } from 'vitest';
-import { UNKNOWN_COMMAND_MESSAGE } from '../../src/core/commands/verbs/index';
+import { resolveGameCommand } from '../../src/application/commandResolution';
+import type { Command } from '../../src/core/commands/Command';
+import {
+  getCommandHandler,
+  UNKNOWN_COMMAND_MESSAGE,
+} from '../../src/core/commands/verbs/index';
 import type { Effect } from '../../src/core/effects/Effect';
 import type { GameEvent } from '../../src/core/events/GameEvent';
-import type { GameStateDto } from '../../src/core/GameState';
+import type { GameState, GameStateDto } from '../../src/core/GameState';
+import { makeTurnContext } from '../fixtures/parser';
 import {
   authoredBundle,
   authoredGame,
@@ -21,7 +27,15 @@ import {
 const BELL_ROOM = 'room-bobbin-window';
 const COLOUR_ROOM = 'room-colour-court';
 const SELVEDGE_ROOM = 'room-endless-selvedge';
+const THREADING_ROOM = 'room-threading-order';
 const MEND_PUZZLE = 'puzzle-mend-the-bell';
+const DRESS_THE_WARP = 'puzzle-dress-the-warp';
+const SHADE_CARDS = 'scenery-shade-cards';
+const STEP_HANGERS = 'scenery-step-hangers';
+const ELSE_PLATE = 'item-else-plate';
+const USE_REFUSAL = 'That does not fit the mechanism here.';
+const PUT_NUDGE =
+  'That is a put, not a use. Put shade cards on step hangers instead.';
 
 // The accepted neutral wording replacing the false code-owned ring claim
 // (puzzles.yaml L12-23 owns the mechanic and the solved line; the wire prose at
@@ -79,6 +93,38 @@ function authoredSolveLine(): string {
     throw new Error(`'${MEND_PUZZLE}' must carry an authored message effect.`);
   }
   return message.text;
+}
+
+// The Threading Order, optionally with the dressing puzzle solved. Solving it
+// releases the shade cards from puzzle-item protection; leaving it unsolved
+// keeps them protected.
+function threadingState(isPuzzleSolved: boolean): GameState {
+  const base = authoredState({ roomId: THREADING_ROOM });
+  if (!isPuzzleSolved) return base;
+  return authoredState({
+    roomId: THREADING_ROOM,
+    puzzles: { ...base.puzzles, [DRESS_THE_WARP]: { phase: 'solved' } },
+  });
+}
+
+function stateSnapshot(state: GameState): string {
+  return JSON.stringify(state);
+}
+
+// Resolve the typed command through the real seam, then run its handler. The
+// handler returns effects and never mutates state, so the caller can compare
+// the injected state before and after.
+function handlerEffects(
+  raw: string,
+  state: GameState,
+): { readonly command: Command; readonly effects: readonly Effect[] } {
+  const command = resolveGameCommand(raw, state, authoredBundle);
+  const handler = getCommandHandler(command);
+  if (handler === undefined) {
+    throw new Error(`No command handler for ${command.kind}.`);
+  }
+  const context = makeTurnContext({ state, bundle: authoredBundle, command });
+  return { command, effects: handler(command, context) };
 }
 
 function expectSceneryExamineLeftStateAlone(observed: Observation): void {
@@ -155,5 +201,77 @@ describe('Pattern Mill interaction replies (content/menu-prompt-labels)', () => 
 
     expect(messageTexts(observed.batch)).toEqual([UNKNOWN_COMMAND_MESSAGE]);
     expectSceneryExamineLeftStateAlone(observed);
+  });
+});
+
+// parser-prose-surface.md §4: when `use` matches no row but the PUT path can
+// succeed for the same pair, the USE handler corrects the verb in voice and
+// changes no state. The nudge never runs the PUT.
+describe('verb nudge (parser-prose-surface.md §4)', () => {
+  it('P-24: use <item> on <target> with a workable PUT row nudges towards put and changes no state', () => {
+    const state = threadingState(true);
+    const before = stateSnapshot(state);
+
+    const { command, effects } = handlerEffects(
+      'use shade cards on step hangers',
+      state,
+    );
+
+    expect(command).toEqual({
+      kind: 'use',
+      itemId: SHADE_CARDS,
+      targetId: STEP_HANGERS,
+    });
+    expect(effects).toEqual([{ kind: 'message', text: PUT_NUDGE }]);
+    expect(stateSnapshot(state)).toBe(before);
+  });
+
+  it('P-25: the bare pair form use <item> <target> resolves and nudges the same way', () => {
+    const state = threadingState(true);
+    const before = stateSnapshot(state);
+
+    const { command, effects } = handlerEffects(
+      'use shade cards step hangers',
+      state,
+    );
+
+    expect(command).toEqual({
+      kind: 'use',
+      itemId: SHADE_CARDS,
+      targetId: STEP_HANGERS,
+    });
+    expect(effects).toEqual([{ kind: 'message', text: PUT_NUDGE }]);
+    expect(stateSnapshot(state)).toBe(before);
+  });
+
+  it('P-26: use <item> on <target> without a PUT row keeps the existing refusal and changes no state', () => {
+    const state = threadingState(true);
+    const before = stateSnapshot(state);
+
+    const { command, effects } = handlerEffects(
+      'use else plate on step hangers',
+      state,
+    );
+
+    expect(command).toEqual({
+      kind: 'use',
+      itemId: ELSE_PLATE,
+      targetId: STEP_HANGERS,
+    });
+    expect(effects).toEqual([{ kind: 'message', text: USE_REFUSAL }]);
+    expect(stateSnapshot(state)).toBe(before);
+  });
+
+  it('P-27: a matching PUT row whose item is protected by an unsolved puzzle emits no nudge', () => {
+    const state = threadingState(false);
+    const before = stateSnapshot(state);
+
+    const { effects } = handlerEffects(
+      'use shade cards on step hangers',
+      state,
+    );
+
+    expect(effects).toEqual([{ kind: 'message', text: USE_REFUSAL }]);
+    expect(stateSnapshot(state)).toBe(before);
   });
 });

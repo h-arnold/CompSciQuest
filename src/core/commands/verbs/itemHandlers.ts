@@ -7,6 +7,7 @@ import {
   isSceneryVisible,
   type PutInteractionOutcome,
   putInteraction,
+  sceneryDisplayName,
   takeInteraction,
   useInteraction,
 } from '../InteractionRules';
@@ -113,6 +114,39 @@ export function putHandler(
   ];
 }
 
+// parser-prose-surface.md §4: a `use` on a pair the PUT path would accept is a
+// wrong verb, not a broken mechanism. The PUT is never executed; the nudge only
+// names the working verb. The PUT's own preconditions decide: a matching row,
+// no refusal from putRefusal() and no unsolved puzzle still needing the item.
+function putNudge(
+  command: Extract<Command, { kind: 'use' }>,
+  context: TurnContext,
+): Effect | undefined {
+  if (command.targetId === undefined) return undefined;
+  const putCommand: Extract<Command, { kind: 'put' }> = {
+    kind: 'put',
+    itemId: command.itemId,
+    targetId: command.targetId,
+  };
+  const outcome = putInteraction(putCommand, context);
+  if (!outcome.matched) return undefined;
+  if (putRefusal(putCommand, context, outcome) !== undefined) return undefined;
+  // A matched non-destructive row has no putRefusal(), but an unsolved puzzle
+  // still protects the item, so the nudge must stay silent (P-27).
+  if (isItemRequiredByUnsolvedPuzzle(context, command.itemId)) return undefined;
+  const itemName =
+    context.bundle.items.getById(command.itemId)?.name ??
+    sceneryDisplayName(context, command.itemId) ??
+    command.itemId;
+  const targetName =
+    context.bundle.items.getById(command.targetId)?.name ??
+    sceneryDisplayName(context, command.targetId) ??
+    command.targetId;
+  return message(
+    `That is a put, not a use. Put ${itemName} on ${targetName} instead.`,
+  );
+}
+
 export function useHandler(
   command: Command,
   context: TurnContext,
@@ -131,11 +165,12 @@ export function useHandler(
   ) {
     return [message('You cannot see that here.')];
   }
-  return (
-    useInteraction(command, context) ?? [
+  const effects = useInteraction(command, context);
+  if (effects !== undefined) return effects;
+  return [
+    putNudge(command, context) ??
       message('That does not fit the mechanism here.'),
-    ]
-  );
+  ];
 }
 
 type TakeGate =
@@ -186,6 +221,11 @@ export function takeHandler(
   context: TurnContext,
 ): readonly Effect[] {
   if (command.kind !== 'take' && command.kind !== 'drop') return [];
+  // parser-prose-surface.md §5: neither take nor drop can act on room scenery.
+  // One fixed in-voice line answers both, before any transfer or flag claim.
+  if (isSceneryVisible(context, command.itemId)) {
+    return [message('That is part of the room. You cannot move it.')];
+  }
   // Only `take` is gated by portability; `drop` shares this handler but must
   // always hand the item back to the room.
   let claim: readonly Effect[] = [];

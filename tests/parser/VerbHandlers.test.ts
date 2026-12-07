@@ -459,3 +459,80 @@ describe('P-TAKE-01: portable item handling', () => {
     expect(stateSnapshot(state)).toBe(before);
   });
 });
+
+// parser-prose-surface.md §4: the nudge only fires when the PUT path can
+// succeed.
+describe('parser prose surface slice 3: nudge preconditions', () => {
+  const USE_REFUSAL = 'That does not fit the mechanism here.';
+  const SERVANTS_HALL = 'room-servants-hall';
+  const CARTRIDGE_ID = 'item-comic-sans-cartridge';
+  const CHUTE_ID = 'item-rubbish-chute';
+
+  // The rubbish chute carries the engine's destructive PUT rows: a destructive
+  // row consumes the item, so it refuses an uncarried one before any transfer.
+  function chuteBundle(): ContentBundle {
+    return {
+      ...makeParserBundle(),
+      items: catalogueOf([
+        {
+          id: CARTRIDGE_ID,
+          name: 'comic sans cartridge',
+          aliases: ['cursed cartridge'],
+          portable: true,
+          description: 'A warm, humming cartridge in a paper sleeve.',
+          initialRoom: SERVANTS_HALL,
+        },
+        {
+          id: CHUTE_ID,
+          name: 'rubbish chute',
+          aliases: ['chute'],
+          portable: false,
+          description: 'A square hatch in the far wall.',
+          initialRoom: SERVANTS_HALL,
+        },
+      ]),
+    };
+  }
+
+  // The cartridge lies in the room, not in the player's inventory.
+  function chuteState(): GameState {
+    return makeParserState({
+      player: {
+        position: {
+          worldId: 'world-stub',
+          areaId: 'area-stub',
+          roomId: SERVANTS_HALL,
+        },
+        inventory: [],
+        lives: 3,
+      },
+      rooms: { [SERVANTS_HALL]: { inventory: [CARTRIDGE_ID, CHUTE_ID] } },
+      flags: {},
+    });
+  }
+
+  it('P-27: a destructive PUT row with an uncarried item emits no nudge and keeps the refusal', async () => {
+    const table = await loadVerbTable();
+    const state = chuteState();
+    const before = stateSnapshot(state);
+    const command: Command = {
+      kind: 'use',
+      itemId: CARTRIDGE_ID,
+      targetId: CHUTE_ID,
+    };
+    const handler = table.getCommandHandler(command);
+    if (!handler) {
+      throw new Error(
+        'getCommandHandler must return a handler for use (application-and-ui.md §5.1)',
+      );
+    }
+
+    const effects = handler(
+      command,
+      makeTurnContext({ state, bundle: chuteBundle() }),
+    );
+
+    expect(effects).toEqual([{ kind: 'message', text: USE_REFUSAL }]);
+    expect(stateSnapshot(state)).toBe(before);
+  });
+});
