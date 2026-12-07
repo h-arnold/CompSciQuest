@@ -124,27 +124,6 @@ quiz, puzzle, hazard and `game-won` transition within the brief's focus by
 reaching it in the running app. A mismatch is a finding, with the expected claim
 and the observed behaviour.
 
-### Markdown formatting pilot
-
-When the brief names the Markdown formatting pilot for `room-arrival` and
-`room-network-hub`, check these in the running app only, using ordinary player
-commands:
-
-- In `room-arrival`, `${npc:npc-the-ai}` renders the canonical name with the
-  `entity-npc` class on first mention and plain later mentions, `**register**` and
-  `**mark**` stay bold with no entity class, and the exit stays italic.
-- In `room-network-hub`, `${npc:npc-the-ai}`, `${item:item-port-label}` and
-  `${item:item-patch-bay-legend}` render canonical names with the fixed classes,
-  the exits stay italic, and the physical clause introduces the patch-bay legend.
-- `examine patch-bay legend` shows the port table with readable, aligned columns.
-- The AI verdict shows the fenced machine readout after the prose.
-- `help` shows the reading legend, grouped sections and the GitHub Pages footer
-  link.
-
-Record a recommendation on whether the location heading should be `##` or
-`###`, with the on-screen evidence. Treat the brief's expected outcome as a
-claim to check, not a command script.
-
 As you play, assess the difficulty guidance:
 
 - Can you tell what the goal, obstacle and available tools are?
