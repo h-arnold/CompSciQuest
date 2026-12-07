@@ -63,7 +63,7 @@ function enteredEvent(): GameEvent {
       id: START_ROOM,
       title: 'Stub Starting Room',
       description: 'A deterministic placeholder room.',
-      exits: [],
+      locations: [],
     },
   };
 }

@@ -163,17 +163,26 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
         id: text(room['id']),
         title: text(room['title']),
         description: text(room['description']),
-        exits: unpack(room['exits']).map((exit) => ({
-          direction: text(exit['direction']),
-          targetRoomId: text(exit['targetRoomId']),
-          preconditions: unpack(exit['conditions']),
-          // Preserve authored in-world denial prose only when the card supplies
-          // a non-empty string; never materialise undefined or null.
-          ...(typeof exit['blockedText'] === 'string' &&
-            exit['blockedText'].trim().length > 0 && {
-              blockedText: exit['blockedText'],
-            }),
-        })) as unknown as RoomDefinition['exits'],
+        exits: unpack(room['exits']).map((exit) => {
+          const stateTextRecord = asRecord(exit['stateText']);
+          const stateText =
+            stateTextRecord === undefined ? undefined : { ...stateTextRecord };
+          return {
+            direction: text(exit['direction']),
+            targetRoomId: text(exit['targetRoomId']),
+            preconditions: unpack(exit['conditions']),
+            // Preserve authored in-world denial prose only when the card supplies
+            // a non-empty string; never materialise undefined or null.
+            ...(typeof exit['blockedText'] === 'string' &&
+              exit['blockedText'].trim().length > 0 && {
+                blockedText: exit['blockedText'],
+              }),
+            // Preserve per-state location notes verbatim when the card supplies a
+            // map; never invent values. Strict key/value validation is owned by S3.
+            ...(stateText !== undefined &&
+              Object.keys(stateText).length > 0 && { stateText }),
+          };
+        }) as unknown as RoomDefinition['exits'],
         entryEffects: unpack(
           room['entryEffects'],
         ) as unknown as RoomDefinition['entryEffects'],
@@ -308,9 +317,11 @@ export function sharedFindings(
     cards.cards.find((card) =>
       unpack(card.data['rooms']).some((room) => asText(room['id']) === roomId),
     )?.path ?? path;
+  const shapeProblemSet = new Set(shapeProblems);
   return [
     ...problems
       .filter((problem) => !problem.includes('declares no rooms'))
+      .filter((problem) => !shapeProblemSet.has(problem))
       .filter((problem) => {
         const id = /^Area '([^']+)' has a missing startRoomId/u.exec(
           problem,

@@ -45,7 +45,20 @@ const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
       id: ROOM_ID,
       title: 'Stub Hall',
       description: 'A small hall.',
-      exits: ['north', 'west'],
+      locations: [
+        {
+          direction: 'north',
+          state: 'open',
+          name: 'North Room',
+          emoji: '🔓',
+        },
+        {
+          direction: 'west',
+          state: 'open',
+          name: 'West Room',
+          emoji: '🔓',
+        },
+      ],
     },
   },
   {

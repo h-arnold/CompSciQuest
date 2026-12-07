@@ -124,9 +124,17 @@ counterplay are noted where they matter.
   shows every route at once: south into the tutorial, east and north into the
   teaching areas, west back to arrival. Select `(Which route is open?)` from the
   numbered menu with `npc-the-ai`: `topic-ai-escape` is scoped to this room and
-  explains the four exits. `tutorial-complete` is set on ward solve but gates
-  nothing. The hub itself is navigation-only and owns no teaching topic or
-  score.
+  explains the four exits. Three further menu picks are scoped here:
+  `topic-ai-hub-centre` `(Why is the hub in the middle of everything?)`,
+  `topic-ai-hub-history` `(When were hubs last widely used?)` and
+  `topic-ai-hub-spec` `(Why is it still on the specification?)`. Each is
+  once-only with no effects, explains a hub only at Unit 1 teacher-guidance
+  depth, and makes no coverage claim. `npc-custodian` is scoped here too, with
+  five once-only topics on the list, the one setting, the slow reply, the
+  foreseen problem and the escape procedure, plus a rotating catch-all. They
+  set no flag and gate nothing. `tutorial-complete` is set on ward solve but
+  gates nothing. The hub itself is navigation-only and owns no teaching topic
+  or score.
 - **C2.1 — South → `room-assistance-intake`.** Reachable south from
   `room-arrival` (opening tutorial route) or south from `room-network-hub`
   (always-open tutorial spoke). Ungated. Starting
@@ -873,9 +881,8 @@ cues were replaced with `put`, `exit gate` with the registered `exit frame`, and
 the stored-units label now reads `Bytes climb in steps of 1024`.
 
 The same round brought every Pattern Mill room description under N10: present
-actors and declared items carry markers on first mention, declared scenery is bold
-and every direction word is italic. The gate conditions, action rows and reachable
-set are unchanged.
+actors and declared items carry markers on first mention and declared scenery is
+bold. The gate conditions, action rows and reachable set are unchanged.
 
 A separate prose-quality pass then removed the cryptic flourishes and unclear
 phrasing the review found across the Pattern Mill cards and the Signal Vault

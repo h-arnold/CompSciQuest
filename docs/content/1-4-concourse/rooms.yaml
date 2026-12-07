@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Hamish Arnold
+# SPDX-License-Identifier: CC-BY-NC-4.0
 kind: area
 areaId: 1-4-concourse
 status: approved
@@ -16,7 +18,7 @@ rooms:
     description: |-
       Warm air moves through the lattice as you step in, and the light falls in stars of eight points across the floor of blue tile. Glazed panels of turquoise and white line the walls, and the hall smells of cedar, brass and paper, with the machine's one low hum under the floor that never quite stops. ${npc:npc-the-ai} has rebuilt this front hall as a madrassa, a place of study in the style of Abbasid Baghdad. It has named the room for the House of Wisdom, the royal library where al-Khwarizmi worked. It stands at a plain lectern in front of you with an open ${item:item-1-4-treatise} before it, a written work of method. Everything in the room has been set exactly so. A ${item:item-1-4-numeral-board} waits beside the lectern, its columns ruled in chalk, with a small circle in one column holding the empty place so the other marks keep theirs.
 
-      On the north wall ahead of you a ${item:item-1-4-tile-panel} repeats its geometry without a seam. A brass ${item:item-1-4-astrolabe}, an instrument for reading the sky, hangs beside a ${item:item-1-4-cipher-wheel}. In the corner a ${item:item-1-4-water-clock} marks the hour, its float rising through a glass jar. A plain ${item:item-1-4-mihrab}, a niche for the direction of prayer, sits in the eastern wall, left bare. The tile pattern stops at its stone. Three ${item:item-1-4-sealed-archways} break the north wall, labelled SEARCHING AND SORTING, MAINTAINABLE PROGRAMS and VALIDATION AND VERIFICATION. Their handles are gone, and brown paper across each one is marked RETURNED TO SENDER. The east door still carries THE PATTERN MILL in gold on green, with Y Felin, the mill, painted smaller beneath by a hand that knew the letters. *South* returns to the Network Hub. *East* leads to the Pattern Mill.
+      On the north wall ahead of you a ${item:item-1-4-tile-panel} repeats its geometry without a seam. A brass ${item:item-1-4-astrolabe}, an instrument for reading the sky, hangs beside a ${item:item-1-4-cipher-wheel}. In the corner a ${item:item-1-4-water-clock} marks the hour, its float rising through a glass jar. A plain ${item:item-1-4-mihrab}, a niche for the direction of prayer, sits in the eastern wall, left bare. The tile pattern stops at its stone. Three ${item:item-1-4-sealed-archways} break the north wall, labelled SEARCHING AND SORTING, MAINTAINABLE PROGRAMS and VALIDATION AND VERIFICATION. Their handles are gone, and brown paper across each one is marked RETURNED TO SENDER. The east door still carries THE PATTERN MILL in gold on green, with Y Felin, the mill, painted smaller beneath by a hand that knew the letters.
     topicIds: []
     exits:
       - { direction: south, to: room-network-hub }

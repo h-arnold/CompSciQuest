@@ -427,7 +427,7 @@ export function useInteraction(
     // application-and-ui.md §5.2: a bare `use <item>` with no matching targeted
     // row, authored-use row or fixed interaction speaks the item's own authored
     // `useText` when its card declares one, changing no state; otherwise the
-    // handler's fixed refusal stands (verbs/index.ts useHandler).
+    // handler's fixed refusal stands (verbs/itemHandlers.ts useHandler).
     if (command.targetId === undefined) {
       const item = context.bundle.items.getById(command.itemId);
       if (item?.useText !== undefined) {

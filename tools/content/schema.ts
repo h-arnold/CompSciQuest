@@ -51,10 +51,13 @@ const itemsShape = z.array(itemShape).optional();
 // value fails this shape (content-toolchain.md §2).
 const actorShape = entryShape.extend({ displayName: z.string().optional() });
 const actorsShape = z.array(actorShape).optional();
-// Authored exits may supply optional in-world denial prose. Every other exit
-// key stays permitted via passthrough.
+// Authored exits may supply optional in-world denial prose and per-state
+// location notes. Every other exit key stays permitted via passthrough.
 const exitShape = z
-  .object({ blockedText: z.string().optional() })
+  .object({
+    blockedText: z.string().optional(),
+    stateText: z.record(z.string(), z.string()).optional(),
+  })
   .passthrough();
 const roomShape = entryShape.extend({
   exits: z.array(exitShape).optional(),

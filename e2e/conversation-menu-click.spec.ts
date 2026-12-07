@@ -16,14 +16,26 @@ import {
 
 const DEFAULT_LABEL = 'What should I do next?';
 const ROUTE_LABEL = 'Which route is open?';
-const OPTION_LABELS = [DEFAULT_LABEL, ROUTE_LABEL];
+// Observed printed order in the Network Hub: the catch-all, the route, then
+// the three hub-scoped topics. The printed index is derived from that order.
+const OPTION_LABELS = [
+  DEFAULT_LABEL,
+  ROUTE_LABEL,
+  'Why is the hub in the middle of everything?',
+  'When were hubs last widely used?',
+  'Why is it still on the specification?',
+];
+const ROUTE_INDEX = OPTION_LABELS.indexOf(ROUTE_LABEL) + 1;
+const REMAINING_OPTION_LABELS = OPTION_LABELS.filter(
+  (label) => label !== ROUTE_LABEL,
+);
 
 // Verbatim transcript replies observed in the running app on port 5174. The
 // default topic rotates, so its first reply is the one pinned here.
 const DEFAULT_REPLY =
   "You have a choice. Take the east route to the Network Hub to start without the tutorial, or take the south route to the Assistance Ward tutorial. The tutorial is optional. From the Network Hub, east and north are open to the teaching areas. I've every confidence in you.";
 const ROUTE_REPLY =
-  'The south route is always open to the optional Assistance Ward tutorial. It is a safe checkpoint you can leave and return to without losing a life. East and north reach teaching areas. You can start without attempting the tutorial. The west route returns you to arrival. North from the ward brings you back here.';
+  'A very sensible question. The south route leads to the optional Assistance Ward tutorial. East and north reach teaching areas. You may start without attempting the tutorial. The west route returns you to arrival. North from the ward brings you back here.';
 const UNKNOWN_REPLY =
   'Nothing here answers to that. Have a look around, or type help for the controls.';
 const FOCUS_OUTLINE = {
@@ -53,7 +65,9 @@ async function openHubConversation(page: Page): Promise<void> {
   await waitForLine(page, 'The Network Hub');
   await submit(page, 'talk-to AI');
   await waitForLine(page, '> talk-to AI');
-  await expect(page.locator('.conversation-options > li')).toHaveCount(2);
+  await expect(page.locator('.conversation-options > li')).toHaveCount(
+    OPTION_LABELS.length,
+  );
 }
 
 // The command textbox keeps focus after a submission; the confirmed order is
@@ -110,7 +124,7 @@ test.describe('numbered conversation menu interaction', () => {
     ).toBe('decimal');
 
     const items = list.locator('li');
-    await expect(items).toHaveCount(2);
+    await expect(items).toHaveCount(OPTION_LABELS.length);
     expect(await options(page)).toEqual(OPTION_LABELS);
     const itemElements = await items.all();
     for (const item of itemElements) {
@@ -137,14 +151,17 @@ test.describe('numbered conversation menu interaction', () => {
     await page.getByRole('button', { name: ROUTE_LABEL, exact: true }).click();
 
     expect(await linesSince(page, before)).toEqual([
-      '> 2',
+      `> ${ROUTE_INDEX}`,
       ROUTE_REPLY,
       `(${ROUTE_LABEL})`,
     ]);
     await expect(
       page.getByRole('button', { name: ROUTE_LABEL, exact: true }),
     ).toHaveCount(0);
-    await expect(page.locator('.conversation-options button')).toHaveCount(1);
+    await expect(page.locator('.conversation-options button')).toHaveCount(
+      REMAINING_OPTION_LABELS.length,
+    );
+    expect(await options(page)).toEqual(REMAINING_OPTION_LABELS);
   });
 
   test('W7F-CLICK-01 — click and bare digit use the same printed index and consume the same option', async ({
@@ -161,11 +178,13 @@ test.describe('numbered conversation menu interaction', () => {
     await submit(page, 'east');
     await submit(page, 'talk-to AI');
     const beforeTyped = await transcriptCount(page);
-    await submit(page, '2');
+    await submit(page, String(ROUTE_INDEX));
 
-    expect(clicked[0]).toBe('> 2');
+    expect(clicked[0]).toBe(`> ${ROUTE_INDEX}`);
     expect(await linesSince(page, beforeTyped)).toEqual(clicked);
-    expect(await transcript(page)).not.toContain('> select-topic 2');
+    expect(await transcript(page)).not.toContain(
+      `> select-topic ${ROUTE_INDEX}`,
+    );
   });
 
   test('W7F-CLICK-03 — Tab then Enter activates the focused option', async ({
@@ -193,7 +212,7 @@ test.describe('numbered conversation menu interaction', () => {
     await page.keyboard.press('Enter');
 
     expect(await linesSince(page, before)).toEqual([
-      '> 2',
+      `> ${ROUTE_INDEX}`,
       ROUTE_REPLY,
       `(${ROUTE_LABEL})`,
     ]);
@@ -238,20 +257,21 @@ test.describe('numbered conversation menu interaction', () => {
   }) => {
     await openHubConversation(page);
     const beforeValid = await transcriptCount(page);
-    await submit(page, '2');
+    await submit(page, String(ROUTE_INDEX));
     expect(await linesSince(page, beforeValid)).toEqual([
-      '> 2',
+      `> ${ROUTE_INDEX}`,
       ROUTE_REPLY,
       `(${ROUTE_LABEL})`,
     ]);
 
+    const outOfRange = String(REMAINING_OPTION_LABELS.length + 1);
     const beforeInvalid = await transcriptCount(page);
-    await submit(page, '3');
+    await submit(page, outOfRange);
     expect(await linesSince(page, beforeInvalid)).toEqual([
-      '> 3',
-      'Choose a number from 1 to 1.',
+      `> ${outOfRange}`,
+      `Choose a number from 1 to ${REMAINING_OPTION_LABELS.length}.`,
     ]);
-    expect(await options(page)).toEqual([DEFAULT_LABEL]);
+    expect(await options(page)).toEqual(REMAINING_OPTION_LABELS);
   });
 
   test('W7F-CLICK-05 — typed topic text stays unknown and leaves the menu intact', async ({

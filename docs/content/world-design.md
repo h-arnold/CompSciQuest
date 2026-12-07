@@ -156,3 +156,23 @@ which zones are chosen. As new spec topics are created in
 created: a zone gets an area ID, a topic file before any brief, cards with the
 connecting exits, and a V4 trace that reaches `game-won`. A new zone is not
 implied by a topic ID alone, and no route may be authored to an unbuilt zone.
+
+## Seeded quests (ideation, not approved design)
+
+Long-running quest seeds are recorded here so future areas can carry their
+elements. They are not approved design: no writer may use one until a design
+stage briefs it, and no element is retrofitted into an area that already has
+cards.
+
+### The five forms
+
+Agreed with the user on 2026-12-06, from the Custodian's escape paperwork.
+
+- Five forms are required. They are gathered one at a time, each from a
+  different future area, one form per area as that area is designed.
+- Three NPCs must sign off the forms. Each signatory is introduced in a future
+  area, with its own reason to withhold or grant a signature.
+- One game event and a full moon condition are also required at some point.
+- The elements assemble into a larger quest later. Until then each is optional
+  colour or a small local beat, and none may gate an existing route.
+- Every element stays in-world and deniable, naming no real organisation.

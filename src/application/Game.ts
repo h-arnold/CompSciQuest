@@ -23,6 +23,7 @@ import { createQuizSystem } from '../core/combat/QuizSystem';
 import { createHintSystem } from '../core/hints/HintSystem';
 import { createConditionEvaluator } from '../core/rules/ConditionEvaluator';
 import { createRuleEngine } from '../core/rules/RuleEngine';
+import { createWorld } from '../core/World';
 import { createScheduler } from '../core/scheduling/Scheduler';
 import { createScoreTracker } from '../core/scoring/ScoreTracker';
 import type { ScoreTracker } from '../core/scoring/ScoreTracker';
@@ -129,11 +130,18 @@ export function createGame(dependencies: GameDependencies): Game {
     createScoreTracker(state, { bundle: dependencies.bundle });
   let session: Session =
     dependencies.session ?? createSession(state, dependencies.bundle);
+  const evaluator = createConditionEvaluator();
+  const world = createWorld({
+    bundle: dependencies.bundle,
+    evaluator,
+    random: dependencies.random,
+  });
   let apply: (effect: Effect) => readonly GameEvent[] =
     dependencies.apply ??
     createEffectApplier(state, {
       random: dependencies.random,
       bundle: dependencies.bundle,
+      world,
     }).apply;
   // The current suggestion is view state, not persisted game state. It comes
   // only from the NPC event stream; the panel never computes a prompt itself.
@@ -145,12 +153,11 @@ export function createGame(dependencies: GameDependencies): Game {
   let isHintViewSuppressed = false;
   let isHintViewCleared = false;
   let hintViewRoomId: string | undefined;
-
-  const evaluator = createConditionEvaluator();
   const ruleEngine = createRuleEngine({
     bundle: dependencies.bundle,
     evaluator,
     random: dependencies.random,
+    world,
   });
   const check =
     dependencies.check ??
@@ -178,6 +185,7 @@ export function createGame(dependencies: GameDependencies): Game {
     const applier = createEffectApplier(current, {
       random: dependencies.random,
       bundle: dependencies.bundle,
+      world,
     });
     return createComposedReaction({
       scheduler: createScheduler({ applier }),
@@ -218,6 +226,7 @@ export function createGame(dependencies: GameDependencies): Game {
       apply = createEffectApplier(state, {
         random: dependencies.random,
         bundle: dependencies.bundle,
+        world,
       }).apply;
     }
   };
@@ -274,7 +283,7 @@ export function createGame(dependencies: GameDependencies): Game {
     rebind();
     dependencies.clearViews?.();
     if (shouldResetSession) session.newGame();
-    return initialBatch(state, dependencies.bundle);
+    return initialBatch(state, dependencies.bundle, world);
   };
 
   const saveGame = (): void => {
@@ -469,6 +478,7 @@ export function createGame(dependencies: GameDependencies): Game {
         bundle: dependencies.bundle,
         random: dependencies.random,
         command,
+        world,
       };
       const events = runTurn(command, context);
       recordSeed(dependencies.random, state);
@@ -561,7 +571,7 @@ export function createGame(dependencies: GameDependencies): Game {
       if (result.ok) {
         // A restore emits the restored room before its single confirmation,
         // just like the other meta actions that replace state (§4.1).
-        const batch = initialBatch(state, dependencies.bundle);
+        const batch = initialBatch(state, dependencies.bundle, world);
         publish([...batch, { type: 'message', text: 'Game imported.' }]);
       } else {
         publish([

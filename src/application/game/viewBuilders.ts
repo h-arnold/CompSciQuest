@@ -2,8 +2,10 @@
 // read state and the bundle only; the UI never builds or scores these views.
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { GameState } from '../../core/GameState';
-import type { GameEvent, RoomSummary } from '../../core/events/GameEvent';
+import type { World } from '../../core/World';
+import type { GameEvent } from '../../core/events/GameEvent';
 import type { HintSequence } from '../../core/hints/HintSequence';
+import { buildRoomSummary } from '../../core/locations/index';
 import {
   WARD_COMPLETE_LABEL,
   type AreaProgressView,
@@ -15,19 +17,19 @@ import {
 export function initialBatch(
   state: GameState,
   bundle: ContentBundle,
+  world: World,
 ): readonly GameEvent[] {
   const roomId = state.player.position.roomId;
   const room = bundle.rooms.getById(roomId);
   if (!room) {
     return [{ type: 'message', text: 'The adventure begins.' }];
   }
-  const summary: RoomSummary = {
-    id: room.id,
-    title: room.title,
-    description: room.description,
-    exits: room.exits.map((exit) => exit.direction),
-  };
-  return [{ type: 'room-entered', room: summary }];
+  return [
+    {
+      type: 'room-entered',
+      room: buildRoomSummary({ roomId, state, bundle, world }),
+    },
+  ];
 }
 
 export function areaViews(

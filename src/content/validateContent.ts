@@ -2,6 +2,7 @@
 // argument is a test-owned injection seam: the declared spec-topic IDs are
 // supplied as data. The one-argument boot-time signature is unchanged.
 import { hazardContentFindings } from '../core/hazards/HazardValidation.ts';
+import { isLocationState } from '../core/locations/LocationState.ts';
 import { puzzleGraphFindings } from '../core/puzzles/PuzzleGraph.ts';
 import type { SpecTopic } from '../core/scoring/SpecTopic';
 import type { Direction } from '../types/domain';
@@ -97,32 +98,151 @@ function interactionProblems(label: string, value: unknown): readonly string[] {
   return problems;
 }
 
+function isDirection(value: string): value is Direction {
+  return DIRECTIONS.has(value as Direction);
+}
+
+function italicDirectionTokens(description: string): readonly string[] {
+  const tokens: string[] = [];
+  // Single-delimiter italic spans only; ignore bold (**...** / __...__).
+  const pattern = /(?<![*_])([*_])([^*_\n]+)\1(?![*_])/gu;
+  for (const match of description.matchAll(pattern)) {
+    const content = match[2]?.trim().toLowerCase();
+    if (content !== undefined && isDirection(content)) {
+      tokens.push(content);
+    }
+  }
+  return tokens;
+}
+
+function declaredDirectionsOf(exits: readonly unknown[]): ReadonlySet<string> {
+  const directions = new Set<string>();
+  for (const exitValue of exits) {
+    const exit = asRecord(exitValue);
+    const direction = exit?.['direction'];
+    if (typeof direction === 'string') {
+      directions.add(direction.toLowerCase());
+    }
+  }
+  return directions;
+}
+
+function undeclaredItalicDirectionProblems(
+  roomLabel: string,
+  description: unknown,
+  declaredDirections: ReadonlySet<string>,
+): readonly string[] {
+  if (typeof description !== 'string') return [];
+  const problems: string[] = [];
+  const reported = new Set<string>();
+  for (const token of italicDirectionTokens(description)) {
+    if (declaredDirections.has(token) || reported.has(token)) continue;
+    reported.add(token);
+    problems.push(
+      `${roomLabel} description contains italic direction '${token}' but no '${token}' exit is declared`,
+    );
+  }
+  return problems;
+}
+
+function stateTextProblems(
+  roomLabel: string,
+  directionLabel: string,
+  stateText: unknown,
+): readonly string[] {
+  const record = asRecord(stateText);
+  if (record === undefined) {
+    return [`${roomLabel} exit ${directionLabel} stateText must be an object`];
+  }
+  const problems: string[] = [];
+  for (const [key, value] of Object.entries(record)) {
+    if (!isLocationState(key)) {
+      problems.push(
+        `${roomLabel} exit ${directionLabel} has unknown stateText key '${key}'`,
+      );
+    }
+    if (typeof value !== 'string' || value.trim().length === 0) {
+      problems.push(
+        `${roomLabel} exit ${directionLabel} stateText '${key}' must be a non-empty string`,
+      );
+    }
+  }
+  return problems;
+}
+
+function exitStateTextProblems(
+  roomLabel: string,
+  exits: readonly unknown[],
+): readonly string[] {
+  const problems: string[] = [];
+  for (const exitValue of exits) {
+    const exit = asRecord(exitValue);
+    if (exit === undefined || !('stateText' in exit)) continue;
+    const direction = exit['direction'];
+    const directionLabel =
+      typeof direction === 'string' && direction.trim().length > 0
+        ? `'${direction}'`
+        : '(unknown direction)';
+    problems.push(
+      ...stateTextProblems(roomLabel, directionLabel, exit['stateText']),
+    );
+  }
+  return problems;
+}
+
+// One shared room-exit shape check for the runtime bundle and the authoring
+// adapter. It reports invalid per-state notes and undeclared italic direction
+// tokens as shape findings; it never mutates its input.
+export function roomExitProblems(rooms: readonly unknown[]): readonly string[] {
+  return rooms.flatMap((value) => {
+    const room = asRecord(value);
+    if (room === undefined) return [];
+    const roomId = typeof room['id'] === 'string' ? room['id'] : 'unknown-room';
+    const roomLabel = `Room '${roomId}'`;
+    const exitsValue = room['exits'];
+    const exits = Array.isArray(exitsValue) ? exitsValue : [];
+    const declaredDirections = declaredDirectionsOf(exits);
+    return [
+      ...undeclaredItalicDirectionProblems(
+        roomLabel,
+        room['description'],
+        declaredDirections,
+      ),
+      ...exitStateTextProblems(roomLabel, exits),
+    ];
+  });
+}
+
 // One shared interaction/scenery shape check for the runtime bundle and the
 // authoring adapter. Target-reference existence stays with `referenceProblems()`;
 // this function only inspects local shape and never mutates its input.
 export function interactionShapeProblems(
   rooms: readonly unknown[],
 ): readonly string[] {
-  return rooms.flatMap((value) => {
-    const room = asRecord(value);
-    if (room === undefined) return [];
-    const roomId = typeof room['id'] === 'string' ? room['id'] : 'unknown-room';
-    const label = `Room '${roomId}'`;
-    const problems = [
-      ...(room['scenery'] === undefined
-        ? []
-        : sceneryProblems(label, room['scenery'])),
-    ];
-    const interactions = room['interactions'];
-    if (interactions === undefined) return problems;
-    if (!Array.isArray(interactions)) {
-      return [...problems, `${label} interactions must be an array`];
-    }
-    return [
-      ...problems,
-      ...interactions.flatMap((entry) => interactionProblems(label, entry)),
-    ];
-  });
+  return [
+    ...rooms.flatMap((value) => {
+      const room = asRecord(value);
+      if (room === undefined) return [];
+      const roomId =
+        typeof room['id'] === 'string' ? room['id'] : 'unknown-room';
+      const label = `Room '${roomId}'`;
+      const problems = [
+        ...(room['scenery'] === undefined
+          ? []
+          : sceneryProblems(label, room['scenery'])),
+      ];
+      const interactions = room['interactions'];
+      if (interactions === undefined) return problems;
+      if (!Array.isArray(interactions)) {
+        return [...problems, `${label} interactions must be an array`];
+      }
+      return [
+        ...problems,
+        ...interactions.flatMap((entry) => interactionProblems(label, entry)),
+      ];
+    }),
+    ...roomExitProblems(rooms),
+  ];
 }
 
 function repeated(values: readonly string[]): readonly string[] {

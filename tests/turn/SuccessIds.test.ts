@@ -148,7 +148,20 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
         id: 'room-pattern-bureau',
         title: 'Pattern Bureau',
         description: 'A room of ticking switches.',
-        exits: ['north', 'west'],
+        locations: [
+          {
+            direction: 'north',
+            state: 'open',
+            name: 'North Room',
+            emoji: '🔓',
+          },
+          {
+            direction: 'west',
+            state: 'open',
+            name: 'West Room',
+            emoji: '🔓',
+          },
+        ],
       },
     };
     const question: GameEvent = {
@@ -163,7 +176,9 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
       '## Pattern Bureau',
       '',
       'A room of ticking switches.',
-      'Exits: north, west',
+      'Exits:',
+      '🔓**North:** North Room',
+      '🔓**West:** West Room',
     ]);
     expect(formatEvent(question, BUNDLE)).toEqual([
       'Which structure repeats?',

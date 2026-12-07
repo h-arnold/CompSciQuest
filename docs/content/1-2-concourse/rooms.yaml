@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Hamish Arnold
+# SPDX-License-Identifier: CC-BY-NC-4.0
 kind: area
 areaId: 1-2-concourse
 status: approved
@@ -16,7 +18,7 @@ rooms:
     description: |-
       Words crowd the inside of the dome, inked large on the curve from floor to crown, each tied by a thread to others that mean nearly the same thing. The mind map has no centre and no bottom. A knot of synonyms sits above your head, three words arriving at the same meaning. A strand runs from 'near' to 'far' and doubles back, and the threads thicken wherever the sense sits close. ${npc:npc-the-ai} calls this the cleanest picture of the world it has ever been given. It means the world as it reads it, which is not quite the same thing.
 
-      The AI waits at the thickest part of the web. Four sheets lie in a pile on its desk, the top one headed ${item:item-token-note}. *West* leads back to the Network Hub. *East* leads to the Relay Tower, where the work is done one bit at a time. Those storeys are quaint, it says, and then admits, in the flat way it uses for forms, that they still form the basis of all computing today. A ${item:item-section-slate} by the east arch names the section. Two ${item:item-dark-sockets} beneath it wait for sections that have not opened.
+      The AI waits at the thickest part of the web. Four sheets lie in a pile on its desk, the top one headed ${item:item-token-note}. It calls the storeys beyond the east arch quaint, and then admits, in the flat way it uses for forms, that they still form the basis of all computing today. A ${item:item-section-slate} by the east arch names the section. Two ${item:item-dark-sockets} beneath it wait for sections that have not opened.
     topicIds: []
     exits:
       - { direction: west, to: room-network-hub }

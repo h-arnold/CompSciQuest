@@ -442,7 +442,14 @@ it('MD-UI-09: formatted events use Markdown while numbering and friendly copy su
         id: 'room-stub-start',
         title: 'The Hub',
         description: 'A **port** here.',
-        exits: ['north'],
+        locations: [
+          {
+            direction: 'north',
+            state: 'open',
+            name: 'North Room',
+            emoji: '🔓',
+          },
+        ],
       },
     },
     question,

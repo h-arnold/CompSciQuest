@@ -22,7 +22,7 @@ rooms:
     description: |
       The gate clicks shut behind you, and the walled front garden takes you in. Wet gravel shifts underfoot, raked into a path that runs north to the house steps. The box hedges are clipped into overlapping circles, each ring half swallowed by the next, a Venn of leaves with the damp dark in the overlaps. The leaves smell green and sharp. Beyond the hedge tops the house shows its face, red brick and dark glass, and the chimneys send coal smoke up in a slow, considering way. The windows are warm all the same. Someone has kept the lamps in.
 
-      The gate is iron, cold to the palm, and its four panels carry raised marks: a dot, a plus, a bar, and a plus inside a ring. Hands have worn the edges bright. Through the house wall, muffled by brick and glass, comes the tick of a pendulum, steady, steady, then a beat too soon. You count it twice and get a different answer. Coal smoke settles in your collar, and the gravel gives a small wet sound as you turn. *Out* leads back through the gate to the Network Hub. *North* takes the path to the house steps and the front door.
+      The gate is iron, cold to the palm, and its four panels carry raised marks: a dot, a plus, a bar, and a plus inside a ring. Hands have worn the edges bright. Through the house wall, muffled by brick and glass, comes the tick of a pendulum, steady, steady, then a beat too soon. You count it twice and get a different answer. Coal smoke settles in your collar, and the gravel gives a small wet sound as you turn.
     exits:
       - { direction: out, to: room-network-hub }
       - { direction: north, to: room-entrance-hall }
@@ -80,5 +80,6 @@ rooms:
         is what a navigation-only garden warrants: enough texture, in wet gravel,
         clipped box, cold iron and coal smoke, to make the place real, and no
         teaching payload to carry (P1). The Victorian details are plain words or
-        glossed by their own sentences, and every direction is italicised.
+        glossed by their own sentences, and room descriptions carry no
+        direction sentences, since wayfinding is the generated location line.
         British English, with no semicolon, dash or em dash.

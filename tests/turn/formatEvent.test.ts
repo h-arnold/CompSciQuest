@@ -14,7 +14,20 @@ const EVENTS: readonly GameEvent[] = [
       id: 'room-stub-start',
       title: 'Stub Hall',
       description: 'A small hall.',
-      exits: ['north', 'west'],
+      locations: [
+        {
+          direction: 'north',
+          state: 'open',
+          name: 'North Room',
+          emoji: '🔓',
+        },
+        {
+          direction: 'west',
+          state: 'open',
+          name: 'West Room',
+          emoji: '🔓',
+        },
+      ],
     },
   },
   {
@@ -124,8 +137,34 @@ describe('formatEvent', () => {
       '## Stub Hall',
       '',
       'A small hall.',
-      'Exits: north, west',
+      'Exits:',
+      '🔓**North:** North Room',
+      '🔓**West:** West Room',
     ]);
+  });
+
+  it('regression: roomDescription message with structured lines preserves internal newlines', async () => {
+    const formatEvent = await loadFormatEvent();
+    const bundle = makeBundle();
+    const lines = [
+      '## Stub Hall',
+      '',
+      'First paragraph.\n\nSecond paragraph.',
+      'Exits:',
+      '🔓**North:** North Room',
+    ];
+
+    expect(
+      formatEvent(
+        {
+          type: 'message',
+          text: lines.join('\n'),
+          roomDescription: true,
+          lines,
+        },
+        bundle,
+      ),
+    ).toEqual(lines);
   });
 
   it('W7C-18: the game-over line uses a colon and a full stop, not an em dash', async () => {
@@ -177,8 +216,8 @@ describe('formatEvent', () => {
     expect(roomLines).toContain('Stub Hall');
     expect(roomLines).toContain('A small hall.');
     expect(roomLines).toContain('Exits:');
-    expect(roomLines).toContain('north');
-    expect(roomLines).toContain('west');
+    expect(roomLines).toContain('**North:** North Room');
+    expect(roomLines).toContain('**West:** West Room');
 
     const questionLines = formatEvent(EVENTS[15]!, bundle).join('\n');
     expect(questionLines).toContain('1. A loop');

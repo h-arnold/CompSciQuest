@@ -48,3 +48,10 @@ export function displayNameOf(
 export function withArticle(name: string): string {
   return isBlockCapitals(name) ? name : `the ${name}`;
 }
+
+// Sentence-opening form of withArticle: the same article rule, with the first
+// character capitalised so a name can open a line verbatim.
+export function withArticleSentence(name: string): string {
+  const form = withArticle(name);
+  return form.charAt(0).toUpperCase() + form.slice(1);
+}
