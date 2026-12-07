@@ -160,7 +160,10 @@ skips automatic delivery.
 - **Puzzle trigger.** Each active puzzle's `turns-since:<puzzleId>` counter
   advances every turn. The ladder offers a level once, on the turn the counter
   reaches `autoOfferAfter`; a counter that stays above the threshold never
-  triggers again.
+  triggers again. The offer also requires the ladder to be reachable from the
+  current room per §3 step 3 (its `targets` include the current room ID or one
+  of its mapped spec topics), and a ladder unreachable on the turn the counter
+  reaches `autoOfferAfter` is missed, not deferred.
 
 Each trigger delivers at most one level, and a hint shown this turn is not
 delivered again by a later pass in the same turn. Further levels remain

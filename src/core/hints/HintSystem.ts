@@ -92,6 +92,20 @@ function shouldReplace(
   return candidate.counter > chosen.counter;
 }
 
+// Whether a ladder is reachable from a room: it targets the room itself or
+// one of the spec topics mapped to that room (hints.md §3 step 3). Shared by
+// sequenceForRoom and the automatic puzzle loop so both apply the same test.
+function isReachableFromRoom(
+  sequence: HintSequence,
+  roomId: string,
+  topicIds: readonly string[],
+): boolean {
+  return (
+    sequence.targets.includes(roomId) ||
+    topicIds.some((topicId) => sequence.targets.includes(topicId))
+  );
+}
+
 // Several ladders may share one spec topic. Within the room context only an
 // active stalled puzzle whose ladder is reachable through this room ID or one
 // of its mapped spec topics competes. An explicit room target outranks a
@@ -115,10 +129,7 @@ function sequenceForRoom(
     if (sequence === undefined) continue;
     const roomTargeted = sequence.targets.includes(roomId);
     // A puzzle left active in another area must not compete for this room.
-    const reachable =
-      roomTargeted ||
-      topicIds.some((topicId) => sequence.targets.includes(topicId));
-    if (!reachable) continue;
+    if (!isReachableFromRoom(sequence, roomId, topicIds)) continue;
     const counter = state.counters[`turns-since:${puzzle.id}`] ?? 0;
     const shown = new Set(state.hints[sequence.id]?.levelsShown);
     const available = sequence.levels.some((level) => !shown.has(level.level));
@@ -323,13 +334,27 @@ function autoCandidates(
     );
   }
   // A puzzle offers once, on the turn its stuck-turn counter reaches the
-  // threshold; an unchanged counter above it never triggers again.
+  // threshold, and only when its ladder is reachable from the current room
+  // (hints.md §3 step 3, §4): the ladder targets this room or a spec topic
+  // mapped to it. Reachability is judged on that exact turn only, so a ladder
+  // unreachable at equality is missed, not deferred; a counter above the
+  // threshold never triggers again.
+  const roomId = state.player.position.roomId;
+  const topicIds = bundle.specTopics
+    .getByRoomId(roomId)
+    .map((topic) => topic.id);
   for (const [puzzleId, record] of Object.entries(state.puzzles)) {
     if (record.phase !== 'active') continue;
     const counterKey = `turns-since:${puzzleId}`;
     const sequence = sequenceForPuzzle(bundle, puzzleId);
+    if (
+      sequence === undefined ||
+      !isReachableFromRoom(sequence, roomId, topicIds)
+    ) {
+      continue;
+    }
     const isTriggered =
-      sequence?.autoOfferAfter !== undefined &&
+      sequence.autoOfferAfter !== undefined &&
       (state.counters[counterKey] ?? 0) === sequence.autoOfferAfter;
     consider(sequence, counterKey, isTriggered);
   }

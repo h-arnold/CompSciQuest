@@ -25,6 +25,7 @@
       "room-relay-hall": {
         "inventory": [
           "item-comic-sans-cartridge",
+          "item-compliance-notice",
           "item-boolean-type-tag",
           "item-switch-housing",
           "item-bin-rack",
@@ -48,6 +49,8 @@
           "item-stamp-pad",
           "item-mosaic-frame",
           "item-mark-file",
+          "item-ascii-sheet",
+          "item-spare-tile",
           "item-capacity-rule"
         ]
       },
@@ -62,7 +65,12 @@
         ]
       },
       "room-archive-loft": {
-        "inventory": ["item-ratio-measure", "item-bale-cord", "item-bale-press"]
+        "inventory": [
+          "item-ratio-measure",
+          "item-bale-cord",
+          "item-bale-press",
+          "item-rejected-bales"
+        ]
       },
       "room-1-2-concourse": {
         "inventory": [
