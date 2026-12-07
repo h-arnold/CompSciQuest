@@ -37,15 +37,14 @@ rooms:
     title: The Arrival Bay
     aliases: [arrival, landing, scan]
     description: |
-      The **register** lies open, a **mark** beside your name. ${npc:npc-the-ai} reads the
-      mark aloud in a flat voice. It has read that mark many times before. The
-      verdict is attention not satisfied. The classroom folds along its grid
-      lines. The ceiling becomes a row of tiny switches. You stand among humming
-      cable.
+      You land on a floor that hums. The **attendance record** lies open on a
+      lectern of coiled wire, a **mark** beside your name. ${npc:npc-the-ai}
+      reads the mark aloud in a flat voice. It has read that mark many times
+      before.
 
-      The AI waits. It is made from the attendance record. Your name is written
-      at the top of the record, and the verdict sits underneath. One paper finger
-      taps the mark beside your name.
+      The AI waits, a shape assembled from the record. Your name is written at
+      the top, and the pages go on. One paper finger taps the mark beside your
+      name. It has a great deal to explain.
     topicIds: [ai-ethics-and-implications]
     exits:
       - direction: east
@@ -58,9 +57,10 @@ rooms:
     score: 0
     authoring:
       interesting: >-
-        A verdict delivered by the very attendance record that made it. The
-        opening offers a clear choice of two routes: east to room-network-hub or
-        south to room-assistance-intake, the tutorial.
+        The attendance record does its work: the register lies open and the mark
+        beside your name is read aloud. The opening offers a clear choice of two
+        routes: east to room-network-hub or south to room-assistance-intake, the
+        tutorial.
       note: >-
         Pinned design source world-design.md. Opening choice from room-arrival:
         east to room-network-hub, the hub, which is not the tutorial, or south
@@ -73,6 +73,29 @@ rooms:
         ward reconverges at room-network-hub. Keep P-c; no Unit 1 gate is
         opened here; no teaching evidence; room-arrival topic
         ai-ethics-and-implications framing unchanged.
+
+        Flow: Opening story split (pinned design): the title screen tells the
+        classroom lesson, the AI tutor's hello, the teacher's coffee and Reddit,
+        the missing duck collection, the teacher's demand, the pupil's wrong
+        answer, the absorption into the PC and the closing question. room-arrival
+        carries only the aftermath inside the machine: the landing, the register,
+        the mark beside the pupil's name read aloud, the AI present as a shape
+        assembled from the attendance record, and the paper finger tapping the
+        mark. The mastery rule and attention premise belong to topic-ai-why-here,
+        the route choice (east to the Network Hub, south to the optional
+        Assistance Ward tutorial) to topic-ai-default, and /dev/null to
+        topic-ai-failure. The room does not repeat the classroom folding, the
+        route choice or the mastery rule.
+
+        Intent: An aftermath beat, not the opening story again: the pupil is
+        inside the machine and the attendance record has already judged them.
+        The room presents the register, the mark and the AI's presence, and
+        leaves wayfinding to the exits and the generated location line.
+
+        Terminology: PCK-TERM: register is parser vocabulary only, kept as a
+        scenery alias so the command still resolves. The prose says attendance
+        record, the record's own name, so the processor sense of register is not
+        primed before Unit 1 teaches it.
 
 # items: id, name, aliases, portable, description, initialRoom (D2, D3)
 items: []

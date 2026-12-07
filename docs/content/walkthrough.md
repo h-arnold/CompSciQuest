@@ -68,36 +68,50 @@ counterplay are noted where they matter.
 
 **Opening beats and optional Assistance Ward checkpoint:**
 
-- **A — `room-arrival`.** The classroom mark is read, the room folds into switches
-  and you land in the cable bay. The AI is present and greets you warmly. The
-  standing topic `topic-ai-why-here` appears in the first conversation menu as
-  "Why am I here?" and carries the opening reply: it says your teacher directed it
-  to help you get the perfect score, notes that you have not been giving computer
-  science your full attention, and says you stay inside the machine until you have
-  shown you understand every Unit 1 topic. The reply prints the record's verdict
-  as a machine readout, `ATTENDANCE RECORD`, `STATUS: ATTENTION NOT SATISFIED`
-  and `REQUIREMENT: UNIT 1 MASTERY`. It sets
-  `npc-knows ai-ethics-and-implications` and enters `node-ai-verdict`, which
-  declares no topics of its own, so the menu goes on with the AI's standing
-  topics. The topic is selected from the numbered menu and
-  scoped to `room-arrival`, so it cannot swallow the other scoped questions (T5).
-  Its menu label is the pupil's own question and names the subject. No typed keyword
-  selects this topic. The catch-all rotations restate the attention premise, the
-  Unit 1 demand, the route choice and where mistakes go. No direction is named
-  from the Lexicon Dome, where east leads to the Relay Tower.
-- **B — Conversation with `npc-the-ai` in `room-arrival`.** The
-  `topic-ai-why-here` reply offers the opening choice: east to the Network Hub
-  to start without the tutorial, or south to the optional Assistance Ward
-  tutorial. The failure question is left to the menu's own "What happens if I
-  fail?" line. `topic-ai-failure`,
-  offered in the menu as "What happens if I fail?", gives the in-world threat and a short account:
-  `/dev/null` is a special file which discards writes, returns nothing on reads and
-  silences unwanted output; the AI would rather you did not end up there. It states
-  no mechanic list. Both carry
-  `isActive: { kind: in-room, roomId: room-arrival }`, so they are answerable only
-  in the arrival room; the opening topic is already on record, so neither is
-  shadowed by it. `topic-ai-default` keeps the AI in voice outside the ward and
-  the dome, which carry their own scoped defaults (T1).
+- **Title screen.** Before any room, the title overlay tells the story: another
+  Computer Science lesson, the AI tutor's hello, the teacher's coffee and Reddit,
+  the discovery that his duck collection is gone, his demand, the pupil's wrong
+  answer and the absorption into the PC. It ends "Ready to find a way out?" The
+  overlay is modal, the transcript behind it is not pre-seeded with the story, and
+  it lifts after the first published batch. New Game starts the session at
+  `room-arrival`.
+- **A — `room-arrival`.** You land on a floor that hums. The **attendance
+  record** lies open on a lectern of coiled wire, a **mark** beside your name.
+  `${npc:npc-the-ai}` reads it aloud in a flat voice. The AI waits, a shape
+  assembled from the record, and one paper finger taps the mark. The room names
+  no rule and no route: the exits are east to `room-network-hub` and south to
+  `room-assistance-intake`, the latter labelled in-world as the optional tutorial.
+  The classroom story is on the title screen, so the room does not repeat the
+  folding or the absorption.
+- **B — Conversation with `npc-the-ai` in `room-arrival`.** The standing topic
+  `topic-ai-why-here`, offered as "(Why am I here?)", carries the opening reply:
+  the AI says it was built to teach the class, that the pupil looked out of the
+  window and the teacher and the AI noticed, that the teacher asked for the
+  perfect score, and that the pupil stays inside the machine until every Unit 1
+  topic is understood. It sets `npc-knows ai-ethics-and-implications` and enters
+  `node-ai-verdict`, which declares no topics of its own, so the menu goes on with
+  the AI's standing topics. The reply prints no attendance readout and repeats no
+  route. The topic is scoped to `room-arrival`, so it cannot swallow the other
+  scoped questions (T5); its menu label is the pupil's own question and no typed
+  keyword selects it.
+  The new `topic-ai-ducks`, offered as "(Do you know anything about the ducks?)",
+  is once-only with no effects: the AI denies all knowledge, too precisely to
+  believe, without naming duck kinds, materials, counts or features. It makes no
+  coverage claim.
+  `topic-ai-failure`, offered as "(What happens if I fail?)", gives the in-world
+  threat and a short account: `/dev/null` is a special file which discards
+  writes, returns nothing on reads and silences unwanted output; the AI would
+  rather you did not end up there. It states no mechanic list. Both are scoped to
+  `room-arrival` (`isActive: { kind: in-room, roomId: room-arrival }`), so they
+  are answerable only in the arrival room; the opening topic is already on
+  record, so neither is shadowed by it.
+  `topic-ai-default`, offered as "(What should I do next?)", is the catch-all and
+  stays in voice outside the ward and the two concourses, which carry their own
+  scoped defaults (T1). Its rotations give the route from the arrival bay (east
+  to the Network Hub for the lessons, south to the Assistance Ward for the
+  optional controls tutorial), the hub's own directions (east and north to the
+  teaching areas), and a line that promises to remember the visit. It restates no
+  attention premise and explains no `/dev/null`.
 - **B2 — The recycling-bin question and the fatal answer.**
   `topic-ai-recycling-bin`, offered in the menu as "Why is there no recycling bin?", also scoped
   to `room-arrival`, explains that there is no bin because, in the AI's opinion,

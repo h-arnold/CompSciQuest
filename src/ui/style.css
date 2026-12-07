@@ -62,11 +62,23 @@ a:focus-visible {
   padding: 2rem 1rem;
 }
 
+/* The boot overlay is absolutely positioned inside the window, so only while
+   it exists does the app fill the viewport height and the window stretch with
+   it; after dismissal the window hugs its content again. 100vh is the
+   fallback and 100dvh follows a mobile URL bar. border-box keeps the padding
+   inside the viewport height, so the page does not scroll just because of it. */
+#app:has(> .window > .title-overlay) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
 .window {
   position: relative;
   width: min(72rem, 100%);
-  /* The title overlay is absolutely positioned and the workspace is hidden at
-     boot, so reserve enough height for the overlay to sit inside the chrome. */
+  /* The boot overlay is absolutely positioned inside the window, so while it
+     is present the app fills the viewport (see above) and the window stretches
+     with it; this floor only applies on very short screens. */
   min-height: 24rem;
   border: 1px solid var(--border);
   border-radius: 0.5rem;
@@ -538,13 +550,37 @@ aside[hidden],
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* Safe alignment keeps the top reachable when the copy is taller than the
+     window; the plain value is the fallback for browsers without it. */
   justify-content: center;
+  justify-content: safe center;
   gap: 0.75rem;
   padding: 1rem;
   box-sizing: border-box;
+  overflow-y: auto;
   background: var(--bg);
 }
 
 .title-overlay h1 {
   color: var(--accent);
+}
+
+/* The approved objective holds six paragraphs joined by literal newlines;
+   pre-line keeps those breaks while still collapsing other whitespace. */
+.title-objective {
+  white-space: pre-line;
+}
+
+/* At narrow widths the approved objective wraps to many lines. Trading the
+   default heading and paragraph margins for the flex gap and trimming the
+   overlay padding lets the copy and both actions fit a 390x844 viewport;
+   overflow-y stays as the fallback on shorter screens. */
+@media (max-width: 48rem) {
+  .title-overlay {
+    padding: 0.75rem;
+  }
+
+  .title-overlay > * {
+    margin: 0;
+  }
 }

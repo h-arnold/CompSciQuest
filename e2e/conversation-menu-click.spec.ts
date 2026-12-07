@@ -33,7 +33,7 @@ const REMAINING_OPTION_LABELS = OPTION_LABELS.filter(
 // Verbatim transcript replies observed in the running app on port 5174. The
 // default topic rotates, so its first reply is the one pinned here.
 const DEFAULT_REPLY =
-  "You have a choice. Take the east route to the Network Hub to start without the tutorial, or take the south route to the Assistance Ward tutorial. The tutorial is optional. From the Network Hub, east and north are open to the teaching areas. I've every confidence in you.";
+  'From the arrival bay, east leads to the Network Hub, where the lessons begin. South leads to the Assistance Ward and the controls tutorial, if you want it. I have every confidence in you.';
 const ROUTE_REPLY =
   'A very sensible question. The south route leads to the optional Assistance Ward tutorial. East and north reach teaching areas. You may start without attempting the tutorial. The west route returns you to arrival. North from the ward brings you back here.';
 const UNKNOWN_REPLY =

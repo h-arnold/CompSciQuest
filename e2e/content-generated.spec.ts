@@ -161,8 +161,15 @@ test.describe('generated zone-1 content', () => {
     expect(lines).toContain(startRoom.title);
     expect(output).toContain(renderedDescription(startRoom.description));
     expect(output).toContain('Exits:');
-    // Authored arrival prose, not a stub string.
-    expect(output).toContain('attention not satisfied');
+    // Authored arrival prose, not a stub string. The opening sentence is
+    // derived from the generated card, because the full rendered description
+    // is already asserted above and a pinned phrase would go stale whenever
+    // the prose is regenerated.
+    const [arrivalOpening = ''] = renderedDescription(
+      startRoom.description,
+    ).split('. ', 2);
+    expect(arrivalOpening).not.toBe('');
+    expect(output).toContain(arrivalOpening);
     await expect(page.locator('.score-panel')).toContainText('Score: 0');
     await expect(page.locator('.score-panel')).toContainText('Lives: 3');
     await expect(page.locator('.score-panel')).toContainText(

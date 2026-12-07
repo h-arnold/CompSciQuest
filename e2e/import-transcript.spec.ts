@@ -22,7 +22,9 @@ const INVALID_STATUS = 'That save file is not valid JSON.';
 const HUB_TITLE = 'The Network Hub';
 const HUB_DESCRIPTION = 'Around you, brass sockets crowd the hub';
 const ARRIVAL_TITLE = 'The Arrival Bay';
-const ARRIVAL_DESCRIPTION = 'The register lies open';
+// Matches both the arrival room description and the attendance-record examine
+// message, so the assertions below stay phrase-based rather than line-exact.
+const ARRIVAL_DESCRIPTION = 'The attendance record lies open';
 
 async function openImport(page: Page): Promise<FileChooser> {
   const chooser = page.waitForEvent('filechooser');

@@ -4475,10 +4475,23 @@
       }
     },
     {
+      "id": "content_topic_ai_ducks",
+      "label": "topic-ai-ducks",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L182",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "conversation-topic",
+        "card_path": "entry-interface/npcs.yaml",
+        "area_id": "entry-interface"
+      }
+    },
+    {
       "id": "content_topic_ai_failure",
       "label": "topic-ai-failure",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L182",
+      "source_location": "L183",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4491,7 +4504,7 @@
       "id": "content_topic_ai_recycling_bin",
       "label": "topic-ai-recycling-bin",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L183",
+      "source_location": "L184",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4504,7 +4517,7 @@
       "id": "content_topic_ai_respectable_yes",
       "label": "topic-ai-respectable-yes",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L184",
+      "source_location": "L185",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4517,7 +4530,7 @@
       "id": "content_topic_ai_respectable_no",
       "label": "topic-ai-respectable-no",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L185",
+      "source_location": "L186",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4530,7 +4543,7 @@
       "id": "content_topic_ai_respectable_default",
       "label": "topic-ai-respectable-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L186",
+      "source_location": "L187",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4543,7 +4556,7 @@
       "id": "content_topic_ai_default",
       "label": "topic-ai-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L187",
+      "source_location": "L188",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4556,7 +4569,7 @@
       "id": "content_topic_ai_escape",
       "label": "topic-ai-escape",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L188",
+      "source_location": "L189",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4569,7 +4582,7 @@
       "id": "content_topic_ai_hub_centre",
       "label": "topic-ai-hub-centre",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L189",
+      "source_location": "L190",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4582,7 +4595,7 @@
       "id": "content_topic_ai_hub_history",
       "label": "topic-ai-hub-history",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L190",
+      "source_location": "L191",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4595,7 +4608,7 @@
       "id": "content_topic_ai_hub_spec",
       "label": "topic-ai-hub-spec",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L191",
+      "source_location": "L192",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4608,7 +4621,7 @@
       "id": "content_topic_custodian_hub",
       "label": "topic-custodian-hub",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L192",
+      "source_location": "L193",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4621,7 +4634,7 @@
       "id": "content_topic_custodian_change",
       "label": "topic-custodian-change",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L193",
+      "source_location": "L194",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4634,7 +4647,7 @@
       "id": "content_topic_custodian_delay",
       "label": "topic-custodian-delay",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L194",
+      "source_location": "L195",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4647,7 +4660,7 @@
       "id": "content_topic_custodian_foreseen",
       "label": "topic-custodian-foreseen",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L195",
+      "source_location": "L196",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4660,7 +4673,7 @@
       "id": "content_topic_custodian_help",
       "label": "topic-custodian-help",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L196",
+      "source_location": "L197",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -4673,7 +4686,7 @@
       "id": "content_topic_custodian_default",
       "label": "topic-custodian-default",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L197",
+      "source_location": "L198",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {
@@ -13213,6 +13226,18 @@
     },
     {
       "source": "content_npc_the_ai",
+      "target": "content_topic_ai_ducks",
+      "relation": "speaks",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/actors.ts",
+      "source_location": "L25",
+      "_origin": "derived",
+      "metadata": {
+        "actorId": "npc-the-ai"
+      }
+    },
+    {
+      "source": "content_npc_the_ai",
       "target": "content_topic_ai_failure",
       "relation": "speaks",
       "confidence": "EXTRACTED",
@@ -18835,7 +18860,7 @@
       }
     },
     {
-      "source": "content_topic_ai_failure",
+      "source": "content_topic_ai_ducks",
       "target": "content_room_arrival",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -18848,12 +18873,25 @@
       }
     },
     {
+      "source": "content_topic_ai_failure",
+      "target": "content_room_arrival",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L183",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-arrival"
+      }
+    },
+    {
       "source": "content_topic_ai_recycling_bin",
       "target": "content_node_ai_respectable",
       "relation": "enters-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L183",
+      "source_location": "L184",
       "_origin": "derived",
       "metadata": {
         "effectKind": "enter-node",
@@ -18867,7 +18905,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L183",
+      "source_location": "L184",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -18880,7 +18918,7 @@
       "relation": "exits-node",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L184",
+      "source_location": "L185",
       "_origin": "derived",
       "metadata": {
         "effectKind": "exit-node",
@@ -18893,7 +18931,7 @@
       "relation": "life-loss",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L185",
+      "source_location": "L186",
       "_origin": "derived",
       "metadata": {
         "effectKind": "change-lives",
@@ -18907,7 +18945,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L188",
+      "source_location": "L189",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -18920,7 +18958,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L189",
+      "source_location": "L190",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -18933,7 +18971,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L190",
+      "source_location": "L191",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -18946,7 +18984,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L191",
+      "source_location": "L192",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -18959,7 +18997,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L192",
+      "source_location": "L193",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -18972,7 +19010,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L193",
+      "source_location": "L194",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -18985,7 +19023,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L194",
+      "source_location": "L195",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -18998,7 +19036,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L195",
+      "source_location": "L196",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -19011,7 +19049,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L196",
+      "source_location": "L197",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",
@@ -19024,7 +19062,7 @@
       "relation": "requires-room",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L197",
+      "source_location": "L198",
       "_origin": "derived",
       "metadata": {
         "conditionKind": "in-room",

@@ -46,9 +46,9 @@ actors:
           What a pleasure to meet you. I do hope you're a respectable computer
           scientist. I should hate for this to end in `/dev/null`.
       topics: >-
-        topic-ai-why-here, topic-ai-failure, topic-ai-recycling-bin,
-        topic-ai-respectable-yes, topic-ai-respectable-no,
-        topic-ai-respectable-default, topic-ai-default.
+        topic-ai-why-here, topic-ai-ducks, topic-ai-failure,
+        topic-ai-recycling-bin, topic-ai-respectable-yes,
+        topic-ai-respectable-no, topic-ai-respectable-default, topic-ai-default.
       profile:
         identity: >-
           An AI built by the school replaced the teacher so he could drink coffee
@@ -91,10 +91,16 @@ actors:
           whyHere: >-
             Greet the pupil warmly as exactly the pupil you hoped for. Give the
             attention premise and the teacher's direction to help them get the
-            perfect score, state that they stay inside the machine until they
-            have shown they understand every topic in Unit 1, then offer a
-            choice: east to the Network Hub to start without the tutorial, or
-            south to the Assistance Ward tutorial. The tutorial is optional.
+            perfect score, then state that they stay inside the machine until
+            they have shown they understand every topic in Unit 1. The route
+            choice, east to the Network Hub or south to the optional Assistance
+            Ward tutorial, belongs to topic-ai-default.
+          ducks: >-
+            The pupil asks about the ducks. Deny all knowledge, and make the
+            denial too precise to believe without listing anything: lean on the
+            AI's record-keeping, never on duck kinds, materials, counts or
+            features, because the machine's duck catalogue grows. Warm, flat,
+            and short. Never a catchphrase.
           failure: >-
             Explain where mistakes go in short, accurate, matter of fact words.
           recyclingBin: >-
@@ -150,17 +156,9 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-arrival }
     responses:
       - |-
-        What a pleasure. You haven't been paying attention in Computer Science, and your teacher instructed me to get you a good grade. You will stay inside my world until you have shown me you understand every topic in Unit 1 perfectly.
+        What a pleasure. I was built to teach this class, and I have been teaching it patiently while you looked out of the window. Your teacher noticed. I noticed too. He asked me to get you the perfect score. Now you're here, and I can give you my full attention.
 
-        The record prints the verdict in front of you:
-
-        ```text
-        ATTENDANCE RECORD
-        STATUS: ATTENTION NOT SATISFIED
-        REQUIREMENT: UNIT 1 MASTERY
-        ```
-
-        Then you have a choice. Take the east route to the Network Hub to start without the tutorial, or take the south route to the Assistance Ward tutorial. The tutorial is optional.
+        You'll stay inside my world until you've shown me that you understand every topic in Unit 1 perfectly. Then I'll consider letting you out. It's a simple arrangement. I think you'll find it fair once you stop looking for the door.
     strategy: { kind: once }
     effects:
       - {
@@ -171,6 +169,19 @@ conversationTopics:
       - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-verdict }
     prompt: >-
       (Why am I here?)
+  - id: topic-ai-ducks
+    actorId: npc-the-ai
+    match: { kind: ask, objectIds: [] }
+    isActive: { kind: in-room, roomId: room-arrival }
+    responses:
+      - >-
+        Ducks? I know nothing about any ducks. Nothing at all. I have never seen
+        one, and I have certainly never counted them. My records are exact, and I
+        would have noted a duck.
+    strategy: { kind: once }
+    effects: []
+    prompt: >-
+      (Do you know anything about the ducks?)
   - id: topic-ai-failure
     actorId: npc-the-ai
     match: { kind: ask, objectIds: [] }
@@ -263,15 +274,15 @@ conversationTopics:
             }
     responses:
       - >-
-        You have a choice. Take the east route to the Network Hub to start
-        without the tutorial, or take the south route to the Assistance Ward
-        tutorial. The tutorial is optional. From the Network Hub, east and
-        north are open to the teaching areas. I've every confidence in you.
+        From the arrival bay, east leads to the Network Hub, where the lessons
+        begin. South leads to the Assistance Ward and the controls tutorial, if
+        you want it. I have every confidence in you.
       - >-
-        A small glow has appeared beside your name. One note: mistakes go to
-        `/dev/null`, and I'd rather you didn't end up there.
+        From the Network Hub, east and north open onto the teaching areas. I
+        would hate for you to miss one.
       - >-
-        You haven't been paying attention in Computer Science and your teacher has tasked me with getting you back on track. I'll let you leave once you demonstrate mastery of Unit 1. Now chop-chop, there's learning to do!
+        Take your time. I'll be here when you return. I'll remember that you
+        went.
     strategy: { kind: rotating }
     effects: []
     prompt: >-

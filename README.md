@@ -19,12 +19,12 @@ once they have demonstrated mastery of the whole of Unit 1, with "digital
 death" as the price of failure.
 
 You play one of the pupils the AI judged not to be paying attention. Your
-journey runs from a classroom attention scan through the machine's onboarding
-ward, out into teaching zones such as **The Relay Tower** (data representation)
-and **The Pattern Mill** (programming constructs), and ends at a final
-demonstration the AI cannot refuse. Along the way you can also recover the
-teacher's hoarded rubber duck collection, which the AI scattered through the
-machine.
+journey runs from the classroom where the AI catches you out, through the
+machine's onboarding ward, out into teaching zones such as **The Relay Tower**
+(data representation) and **The Pattern Mill** (programming constructs), and
+ends at a final demonstration the AI cannot refuse. Along the way you can also
+recover the teacher's hoarded rubber duck collection, which the AI scattered
+through the machine.
 
 Failure is cartoon, not permanent: lives are lost to hazards and quizzes, a
 lost run restarts from the title screen, and saves are never damaged.
@@ -58,8 +58,7 @@ The title screen, where a new game begins or a previous session resumes:
 
 ![Title screen](docs/screenshots/title-screen.png)
 
-The Arrival Bay, where the AI reads the attention-scan verdict and states its
-rule:
+The Arrival Bay, where the AI meets you and explains the arrangement:
 
 ![The Arrival Bay](docs/screenshots/arrival-bay.png)
 
