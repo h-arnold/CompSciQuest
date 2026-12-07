@@ -234,9 +234,11 @@ test.describe('Relay Tower browser behaviour', () => {
     const tallyFragment = authoredHint('hint-tally-carries');
     await seedFromLiveSave(page, (state) => {
       hallPreconditions(state);
+      // Continue is a state replacement, so it clears the rendered hint view
+      // (application-and-ui.md §7.2). Only the unrelated tally ladder is
+      // seeded; the bin ladder is shown again below with a live hint command.
       state.hints = {
         'hint-tally-carries': { levelsShown: [1] },
-        'hint-bin-values': { levelsShown: [1] },
       };
       state.quiz = {
         activeQuizId: QUIZ_ID,
@@ -251,6 +253,9 @@ test.describe('Relay Tower browser behaviour', () => {
     const quizPanel = page.locator('.quiz-panel');
     const hintPanel = page.locator('.hint-panel');
     await expect(quizPanel).toContainText('Question 4 of 4');
+    // An explicit hint target outranks the quiz context (hints.md §3), so this
+    // restores the bin ladder in the view after Continue cleared it.
+    await submit(page, 'hint puzzle bin the values');
     await expect(hintPanel).toBeVisible();
     await expect(hintPanel).toContainText(binFragment);
 
