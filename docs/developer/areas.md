@@ -260,6 +260,16 @@ targetedUses:
       - { kind: set-flag, flag: <flag-name>, value: true }
 ```
 
+An item may also carry an optional `targetedPuts` array for a
+`put <item> into <target>` interaction. Every row is declared on the target
+item: `itemId` names the put item and an omitted `itemId` matches any item, and
+`roomId` is required. A row may carry `effects`, `text`, `speaksItemText`,
+`speaksTargetText` and `destroysItem`. The schema fixes the shape
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format));
+resolution and precedence are owned by
+[application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)
+and item protection by [§5.1](application-and-ui.md#51-door-and-container-verbs).
+
 ## 8. Reviewer and playtest checks
 
 `content-critic` applies the table above, checks that every gate has two clues
