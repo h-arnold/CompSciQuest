@@ -145,8 +145,8 @@ export type Trigger =
 Triggers are checked in phase 4 against the turn's buffered events, final state
 and the command being handled. The command carrier is `TurnContext.command`,
 pinned in [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures):
-`on-verb` matches `command.kind === trigger.verb`, and `on-item-used` matches an
-`itemId` on the command equal to `trigger.itemId`. `Command` is the single
+`on-verb` matches `command.kind === trigger.verb`, and `on-item-used` matches a
+`use` command whose `itemId` equals `trigger.itemId`. `Command` is the single
 canonical union in
 [application-and-ui.md §5](application-and-ui.md#5-canonical-command-union-and-verbs).
 A definition may have one trigger; multiple conditions combine with `all`.

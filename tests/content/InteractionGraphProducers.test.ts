@@ -11,6 +11,7 @@ import {
   loadCliSeam,
   memoryIo,
   tableSources,
+  tableSourcesWithWildcardPut,
   type GraphLink,
   type GraphNode,
   type InteractionGraph,
@@ -90,6 +91,45 @@ describe('code-owned flag producers in the interaction graph', () => {
       'container-unlocked:item-plate-mount',
       'requires-flag',
     );
+  });
+
+  it('IG-34: a wildcard put row does not shift item-bearing table citations', async () => {
+    const sources = tableSourcesWithWildcardPut();
+    const text = sources.interactionTablesText ?? '';
+    const lineOf = (itemId: string): string => {
+      const index = text
+        .split('\n')
+        .findIndex((line) => line.includes(`itemId: '${itemId}'`));
+      expect(
+        index,
+        `table text must declare itemId '${itemId}'`,
+      ).toBeGreaterThanOrEqual(0);
+      return `L${index + 1}`;
+    };
+    const graph = await graphFrom(graphCardSet(), sources);
+
+    // The wildcard row has no itemId line, so item-bearing rows keep their
+    // lines: the expectation is derived from the fixture text, not hard-coded.
+    expect(nodeOf(graph, 'plate-seated').source_location).toBe(
+      lineOf('item-sort-plate'),
+    );
+    expect(nodeOf(graph, 'cache-calibrated').source_location).toBe(
+      lineOf('item-register-cache'),
+    );
+
+    // The wildcard row's flag has no item anchor: it either gets the shared L1
+    // fallback or no node at all, never another row's itemId line.
+    const wildcard = graph.nodes.find(
+      (node) => node.label === 'wildcard-chute-seated',
+    );
+    if (wildcard !== undefined) {
+      expect(wildcard.source_location).toBe('L1');
+    }
+    expect(
+      ['item-sort-plate', 'item-register-cache', 'scenery-shade-hangers'].map(
+        (itemId) => lineOf(itemId),
+      ),
+    ).not.toContain(wildcard?.source_location);
   });
 
   it('BSP-GRAPH-01: a TAKE_INTERACTIONS row emits a sets-flag edge from the taken item', async () => {

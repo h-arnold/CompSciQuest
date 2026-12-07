@@ -149,7 +149,7 @@ rooms:
     description: |-
       You come down into the servants' hall, a low room of scrubbed tables and a range gone cold. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} wait under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
 
-      The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} is folded beside it, and the ${item:item-valve-key} hangs from a nail. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet. *Up* returns to the entrance hall and *east* leads to the pantry.
+      The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} is folded beside it, and the ${item:item-valve-key} hangs from a nail. A ${item:item-rubbish-chute} is set in the far wall, its square hatch ajar and its cord hanging loose. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet. *Up* returns to the entrance hall and *east* leads to the pantry.
     topicIds: [logical-operators]
     exits:
       - { direction: up, to: room-entrance-hall }
@@ -957,6 +957,49 @@ items:
         above the long scrubbed table, not a dresser, so the 1-4 dresser alias
         is not invited here.
 
+  - id: item-rubbish-chute
+    name: rubbish chute
+    aliases: [rubbish chute, chute, bin chute, kitchen chute, the chute]
+    portable: false
+    refusalText: >-
+      The hatch stays where it is. The chute belongs to the wall, and the wall
+      has been here longer than you have.
+    description: >-
+      A square iron hatch is set in the far wall at waist height, its door ajar.
+      Beyond it the shaft drops further than the house is tall, and the air
+      rising from it is cold and smells of iron and nothing at all, as if the
+      house has been throwing things in for years and kept none of them. The
+      cord that should hold the hatch runs from a cleat to the latch, and it
+      hangs slack, so the door swings with every draught. The hatch is only as
+      strong as its slack cord, and it will not take your weight. The sill is
+      worn smooth, and the dark below is colder than the iron.
+    interactionText:
+      success: >-
+        The chute takes it with a soft knock of iron, and the house is one thing
+        lighter. Somewhere far below, the thing lands, is filed, and is not
+        spoken of again.
+    useText:
+      success: >-
+        You lean in over the lip of the hatch, one hand on the frame. The shaft
+        below is cold and patient, and the dark does not hurry.
+    initialRoom: room-servants-hall
+    authoring:
+      useNotes: >-
+        PUT any carried item in the chute: the code-owned PUT row speaks
+        interactionText.success and destroys the item. The
+        item-comic-sans-cartridge row speaks that card's interactionText.success
+        and grants one life. USE chute, including LOOK IN chute, speaks
+        useText.success and then fires hazard-rubbish-chute. USE tea towel on
+        chute sets chute-lashed (tea towel targetedUses), the hazard's
+        counterplay. The chute sets no flag itself. PUT refuses any carried
+        item that can still contribute a flag to an unsolved puzzle, an
+        unpassed win-gating quiz, or an exit whose target room still needs a
+        producer, directly or through another rule or conversation topic, and
+        each of those stops protecting its items once it is done.
+      telegraph: >-
+        The shaft drops further than the house is tall, the slack cord lets the
+        hatch swing, and the air smells of iron and nothing at all.
+
   - id: item-tea-towel
     name: tea towel
     aliases: [tea towel, towel]
@@ -973,11 +1016,20 @@ items:
               text: 'You wrap the towel round the bell and tuck the ends in. Whatever the kitchen sends next will have to shout.',
             }
           - { kind: set-flag, flag: pop-quiz-muffled, value: true }
+      - targetId: item-rubbish-chute
+        roomId: room-servants-hall
+        effects:
+          - {
+              kind: message,
+              text: 'You knot the tea towel through the hatch cord and pull it snug. The iron door settles against its latch, and the dark below narrows to a crack.',
+            }
+          - { kind: set-flag, flag: chute-lashed, value: true }
     initialRoom: room-servants-hall
     authoring:
       useNotes: >-
         USE tea towel on hand bell sets pop-quiz-muffled (card-owned
-        targetedUses), the pop-quiz hazard's counterplay.
+        targetedUses), the pop-quiz hazard's counterplay. USE tea towel on
+        rubbish chute sets chute-lashed, the rubbish-chute hazard's counterplay.
 
   - id: item-valve-key
     name: valve key

@@ -1341,6 +1341,14 @@ conversationTopics:
         Say it again, or say it differently, and I shall agree with it either
         way. One of those agreements might be useful. That is the most anybody
         can promise in a kitchen.
+      - >-
+        They have put a chute in the servants' hall, love, and it goes down to
+        /dev/null, which is the house's bin, and I am fond of it already
+        because it never sends a plate back. I have sent it a few plates I was
+        not proud of, and it has never asked me to explain them, which is more
+        than the pantry manages. It has no opinion at all, so it is the only
+        guest in this house I can agree with and never have to argue with
+        afterwards.
     strategy: { kind: rotating }
     effects: []
     prompt: (What is for dinner?)

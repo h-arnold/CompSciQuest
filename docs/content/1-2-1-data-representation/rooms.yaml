@@ -343,6 +343,12 @@ items:
     description: >-
       A warm, humming cartridge in a paper sleeve. A handwritten sticker reads Unauthorised font use is a compliance infringement. A notice on the hall wall repeats the same words. It looks as if it would like to be used.
     initialRoom: room-relay-hall
+    interactionText:
+      success: >-
+        The chute takes the cartridge, and Comic Sans goes down with it,
+        uninstalled from the world at last. Something below gives a satisfied
+        clunk, and one life comes back to you. The font is filed under history
+        now, in a drawer that sticks.
     authoring:
       useNotes: >-
         USING the comic sans cartridge triggers `hazard-detention-bell` once and

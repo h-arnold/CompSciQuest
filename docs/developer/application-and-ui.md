@@ -429,12 +429,12 @@ forms name the actor first. The item first forms with `to` are also accepted
 Doors and containers have dedicated verbs in v1 rather than relying solely on
 `use`:
 
-| Command                                                  | Meaning                                                     | Flag effect                                                           |
-| -------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------- |
-| `open <target>`                                          | Open an unlocked door or container                          | `door-open:<itemId>` / `container-open:<itemId>` = `true`             |
-| `close <target>`                                         | Close an open door or container                             | the same flag = `false`                                               |
-| `unlock <item> <target>` / `unlock <item> with <target>` | Use a key-like item; sets the action flag but does not open | `door-unlocked:<targetId>` / `container-unlocked:<targetId>` = `true` |
-| `put <item> <target>` / `place <item> <target>`          | Place a visible item or scenery on a visible target         | `transfer-item` to the target owner (the room for scenery)            |
+| Command                                                  | Meaning                                                     | Flag effect                                                                                    |
+| -------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `open <target>`                                          | Open an unlocked door or container                          | `door-open:<itemId>` / `container-open:<itemId>` = `true`                                      |
+| `close <target>`                                         | Close an open door or container                             | the same flag = `false`                                                                        |
+| `unlock <item> <target>` / `unlock <item> with <target>` | Use a key-like item; sets the action flag but does not open | `door-unlocked:<targetId>` / `container-unlocked:<targetId>` = `true`                          |
+| `put <item> <target>` / `place <item> <target>`          | Place a visible item or scenery on a visible target         | `transfer-item` (room for a matched row or scenery, else target); `remove-item` if destructive |
 
 A bare `unlock <target>` with one resolvable visible target and no acting item
 gets a friendly in-voice reply pointing at the needed key and the item-first
@@ -471,12 +471,15 @@ fixture is closed: `put` transfers it without setting
 flags and item transfers as described above.
 
 An item still required by an unsolved puzzle is protected from the generic
-transfer paths. An unmatched `put` and a `give` without an authored
-`transfer-item` effect refuse in world and leave state unchanged, so the actor
-and the item stay where they were. `show` has no built-in transfer. A matched
-`put` interaction and an authored `transfer-item` effect still apply, so a
-`give` or `show` topic must not carry a `transfer-item` effect for an item that
-is still required ([puzzles.md §2](puzzles.md#2-model)).
+transfer paths. The same protection covers gate items for exits the player
+still needs, including exits into rooms not yet visited
+([puzzles.md §2](puzzles.md#2-model)). An unmatched
+`put`, a destructive `put` row and a `give` without an authored `transfer-item`
+effect refuse in world and leave state unchanged, so the actor and the item
+stay where they were. `show` has no built-in transfer. A matched
+non-destructive `put` interaction and an authored `transfer-item` effect still
+apply, so a `give` or `show` topic must not carry a `transfer-item` effect for
+an item that is still required ([puzzles.md §2](puzzles.md#2-model)).
 
 An untargeted `use` that supplies only one half of a compound action must not
 emit a success line while a requirement is unmet. It refuses in world and leaves
@@ -567,11 +570,18 @@ only state mutator. `TurnContext` carries the read-only state, the injected
 (§8). Ambiguity is avoided by
 globally unique object/NPC aliases ([npcs.md §3](npcs.md#3-commands-and-topic-resolution));
 there is **no disambiguation prompt**. Name resolution keeps the typed noun
-phrase verbatim, with two article exceptions. `use` drops one leading article
+phrase verbatim, with three article exceptions. `use` drops one leading article
 (`the`, `a`, `an`) from each noun phrase it resolves: the item phrase in the
 bare form, and the item and target phrases in its prepositioned forms
-(`on`, `with`, `using`). `talk-to` drops one from an addressed actor phrase.
+(`on`, `with`, `using`). `look in|inside|into` drops one from the remainder
+before resolving it. `talk-to` drops one from an addressed actor phrase.
 The article rule in §5.3 governs generated display names, not resolution.
+
+`look in|inside|into <remainder>` reads as `use <item>`: the remainder is
+resolved after the article drop, and the command becomes `use` only when it
+resolves to an item. An unresolved phrase, an actor or a scenery name keeps the
+plain `look`. `look at` stays the `examine` alias.
+
 The verb and alias tables are engine constants (not content), but individual
 item/actor aliases come from content.
 A room card may declare `aliases`, but they are authoring-only: the generator
@@ -667,10 +677,21 @@ half must not carry `useText`: its bare form matches no targeted row and would
 speak success while the requirement is unmet (§5.1). Its authored prose belongs
 in `interactionText`.
 
-A `put` interaction row replies with fixed table prose, or with the used item's
-own text when the row is authored to speak it: `useText.success` first, then
-the item's `description`. The four operator portrait rows use the item text, so
-hanging a portrait speaks its own card's success line.
+A `put` interaction row may omit `itemId` to match any item put into its
+target; an item-specific row wins over a wildcard row regardless of table order.
+A matched row transfers the item first; a destructive row consumes it instead.
+The row's other effects emit in order: its `flags`, then its `effects` in
+declared order, then the expanded `remove-item` for a `destroysItem` row, then
+its reply. A destructive row refuses an uncarried item with `You can only put
+in what you are carrying.`; the protected-item refusal is in
+[§5.1](#51-door-and-container-verbs).
+
+A row replies with its literal `text`, or with card text when it is authored to
+speak it. A row that speaks the target reads the target's
+`interactionText.success`, then `useText.success`, then `description`; a row
+that speaks the item reads the same chain from the put item. The four operator
+portrait rows use the item text, so hanging a portrait speaks its own card's
+success line.
 
 The targeted `use <item> on <target>` seam is authored on the item card rather
 than in an engine table. The item card author supplies the `targetedUses` entries
@@ -1447,8 +1468,8 @@ allows the move.
 `src/core/effects/EffectApplier.ts`.
 
 `TurnContext.command` carries the command being handled: `on-verb` matches
-`command.kind === trigger.verb`, and `on-item-used` matches an `itemId` on the
-command equal to `trigger.itemId`
+`command.kind === trigger.verb`, and `on-item-used` matches a `use` command
+whose `itemId` equals `trigger.itemId`
 ([shared-rules.md §4](shared-rules.md#4-trigger)). `Command` is the single
 canonical union in §5.
 
@@ -1612,6 +1633,10 @@ Two conditions must both hold:
    flag). The batch clause matters because the flag is applied before phase 5 in
    the same turn; the flag alone cannot distinguish the first pass from a
    replay.
+
+Puzzle item protection seeds the pass flag of every unpassed win-gating quiz,
+so the item that starts a required quiz is not transferred away
+([puzzles.md §2](puzzles.md#2-model)).
 
 `Quiz.score` itself is still awarded once per quiz by `ScoreTracker` (§10).
 

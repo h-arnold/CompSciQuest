@@ -1,7 +1,7 @@
 # Hazards card for The Boole Study (1-6-logical-operators).
-# Two telegraphed, bounded household hazards: the back-stairs boiler and the
-# servants' hall kitchen bell. Neither is in the start room, and neither starts
-# a quiz (H1, H1a, H1b).
+# Three telegraphed, bounded household hazards: the back-stairs boiler, the
+# servants' hall kitchen bell and the servants' hall rubbish chute. None is in
+# the start room, and none starts a quiz (H1, H1a, H1b).
 kind: hazard
 areaId: 1-6-logical-operators
 status: draft
@@ -138,3 +138,76 @@ hazards:
         topic progress. W7 2026-12-06 finding 11, resolved by the user: the
         towel and the bell are on the long scrubbed table, not a dresser, so
         the 1-4 dresser alias is not invited by this hazard's text.
+
+  - id: hazard-rubbish-chute
+    trigger: { kind: on-item-used, itemId: item-rubbish-chute }
+    when:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-servants-hall }
+        - { kind: not, of: { kind: flag-set, flag: chute-lashed } }
+    effects:
+      - kind: message
+        text: |-
+          The hatch swings under your hand. You lean in over the lip, and the sill, worn smooth by every hand before yours, gives your weight a friendly nudge. The cord that should hold the door runs slack from cleat to latch, the iron hatch drops open, and down you go.
+
+          The chute is the house's bin, the place where data is gone at once and nothing is kept at the bottom. The fall is long and cold, iron on every side, and the dark receives you without a sound.
+
+          Then the house puts you back. It restores you from a backup taken before you leaned in, and you are standing in the entrance hall, one life lighter, your ears cold and your head full of a very long drop. Below, the hatch cord still hangs loose. A tea towel knotted through it would have held the door.
+      - {
+          kind: change-lives,
+          delta: -1,
+          reason: 'the rubbish chute let you fall into the house bin',
+        }
+      - {
+          kind: move-player,
+          roomId: room-entrance-hall,
+          reason: 'returned to the entrance hall after the chute let you fall',
+        }
+    once: true
+    authoring:
+      telegraph: >-
+        H1. In the rooms card, room-servants-hall paragraph 2, read on entry
+        before the chute is used: "A rubbish chute is set in the far wall, its
+        square hatch ajar and its cord hanging loose." The chute item, read
+        before USE, adds: "Beyond it the shaft drops further than the house is
+        tall, and the air rising from it is cold and smells of iron and nothing
+        at all, as if the house has been throwing things in for years and kept
+        none of them." It continues: "The cord that should hold the hatch runs
+        from a cleat to the latch, and it hangs slack, so the door swings with
+        every draught." and "The sill is worn smooth, and the dark below is
+        colder than the iron." The tea towel is folded on the long scrubbed
+        table in the same room, and its check is "the same red as the notice",
+        so the remedy's tool is visible beside the cause. Every clue says what
+        is wrong, not what to do.
+      counterplay: >-
+        H1a. USE tea towel on rubbish chute: item-tea-towel's card-owned
+        targetedUses row (rooms card, room-servants-hall) knots the towel
+        through the hatch cord and sets chute-lashed, the disarm flag. This
+        hazard's when excludes the lashed state, so the fall cannot fire once
+        the door is held. The towel is folded in the same room, so the fix is in
+        reach from the warning, and using the chute is what fires the hazard, so
+        leaving it alone avoids it too. The lashing command uses the towel, not
+        the chute, so it does not match this on-item-used trigger
+        (shared-rules.md §4). H1b. The once cap bounds a second use to no
+        further harm.
+      pillar: >-
+        P-b leads: the chute is the household's own machinery, the bin the house
+        keeps for what it no longer needs, and the restore is the house tidying
+        after itself. P-d follows: the fall is a brief comic indignity delivered
+        deadpan, and the house's calm backup is the punchline. P-c follows: the
+        slack cord and the checked towel are there to be read and used, and the
+        fix is competence rather than a key. P-a edges in: the house chooses
+        what to keep and what to restore, and it does not consult you.
+      notes: >-
+        Fairness. Three surfaces warn before the trigger (N6, H1): the room
+        sentence, the chute description and the towel's visible red check
+        beside it. The counterplay is in the same room and inferable from the
+        slack cord (H1a). Harm is bounded to one message, one life and the
+        return to the entrance hall, the area start room, with items, puzzle
+        phase and topic progress intact (H1b, P5), and once: true caps a second
+        use, closing RC-HAZ-07. The failure names the cause, echoes the clue and
+        leaves a hypothesis (a towel through the cord), and it is a comic fall
+        into the house bin rather than an injury (N5). It never shames the
+        learner and never addresses them as a failure (N4). The hazard starts no
+        quiz, attaches no hint, changes no puzzle phase and touches no score.

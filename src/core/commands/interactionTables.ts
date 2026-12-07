@@ -1,6 +1,8 @@
 // Declarative flag-driven use and put tables. Runtime resolution and the
 // room-scoped scenery catalogue live in InteractionRules.ts; this module owns
 // only the data.
+import type { Effect } from '../effects/Effect';
+
 interface FlagInteractionFields {
   readonly itemId: string;
   readonly targetId?: string;
@@ -16,6 +18,21 @@ interface FlagInteractionFields {
 export type FlagInteraction =
   | (FlagInteractionFields & { readonly text: string })
   | (FlagInteractionFields & { readonly speaksItemText: true });
+
+// A put row is standalone: an omitted `itemId` matches any item put into the
+// target, and `speaksTargetText` reads the target's card instead of the item's.
+// `flags` stays required so every table consumer can read it.
+export interface PutInteraction {
+  readonly itemId?: string;
+  readonly targetId: string;
+  readonly roomId: string;
+  readonly flags: readonly string[];
+  readonly text?: string;
+  readonly speaksItemText?: true;
+  readonly speaksTargetText?: true;
+  readonly effects?: readonly Effect[];
+  readonly destroysItem?: true;
+}
 
 // One expected row of a declarative rule: `flag` must equal `lit`, and `label`
 // is the row name the blocked line may interpolate as `{row}`.
@@ -200,7 +217,7 @@ export const AUTHORED_USES: readonly AuthoredUseInteraction[] = [
   },
 ];
 
-export const PUT_INTERACTIONS: readonly FlagInteraction[] = [
+export const PUT_INTERACTIONS: readonly PutInteraction[] = [
   {
     itemId: 'scenery-shade-cards',
     targetId: 'scenery-step-hangers',
@@ -264,6 +281,25 @@ export const PUT_INTERACTIONS: readonly FlagInteraction[] = [
     roomId: 'room-back-stairs',
     flags: ['portrait-not-hung'],
     speaksItemText: true,
+  },
+  // The cartridge is consumed by the chute and rewards one extra life; the
+  // reward row wins over the wildcard row below regardless of table order.
+  {
+    itemId: 'item-comic-sans-cartridge',
+    targetId: 'item-rubbish-chute',
+    roomId: 'room-servants-hall',
+    flags: [],
+    destroysItem: true,
+    speaksItemText: true,
+    effects: [{ kind: 'change-lives', delta: 1, reason: 'cartridge reward' }],
+  },
+  // Any other item put into the chute is destroyed and the chute card speaks.
+  {
+    targetId: 'item-rubbish-chute',
+    roomId: 'room-servants-hall',
+    flags: [],
+    destroysItem: true,
+    speaksTargetText: true,
   },
 ];
 

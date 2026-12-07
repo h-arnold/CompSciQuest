@@ -15,6 +15,7 @@ import {
   describeScenery,
   GENERIC_TAKE_REFUSAL,
   isSceneryVisible,
+  type PutInteractionOutcome,
   putInteraction,
   sceneryDisplayName,
   takeInteraction,
@@ -276,6 +277,31 @@ function putResultText(
     : `You put ${withArticle(itemName)} in the ${containerName}.`;
 }
 
+// A destructive put consumes the item, so the item must be carried first.
+export const CARRYING_PUT_REFUSAL =
+  'You can only put in what you are carrying.';
+
+// A destructive row consumes the item, so it must be carried and must not
+// still be wanted by an unsolved puzzle. An unmatched put keeps the puzzle
+// protection too (puzzles.md §2); a matched non-destructive row is the intended
+// way to use an item, so it keeps its authored reply.
+function putRefusal(
+  command: Extract<Command, { kind: 'put' }>,
+  context: TurnContext,
+  outcome: PutInteractionOutcome,
+): readonly Effect[] | undefined {
+  if (outcome.isDestructive) {
+    if (!hasItem(context, command.itemId)) {
+      return [message(CARRYING_PUT_REFUSAL)];
+    }
+  } else if (outcome.matched) {
+    return undefined;
+  }
+  return isItemRequiredByUnsolvedPuzzle(context, command.itemId)
+    ? [message(PROTECTED_ITEM_REFUSAL)]
+    : undefined;
+}
+
 function putHandler(command: Command, context: TurnContext): readonly Effect[] {
   if (command.kind !== 'put') return [];
   // Fixtures and items in the room are reachable sources as well as carried
@@ -297,33 +323,35 @@ function putHandler(command: Command, context: TurnContext): readonly Effect[] {
   ) {
     return [message('You cannot see that here.')];
   }
-  // puzzles.md §2: an item still required by an unsolved puzzle cannot be
-  // dropped through an unmatched put. The matched interaction is the intended
-  // way to use it, so it keeps its authored reply instead of the generic line.
-  const putEffects = putInteraction(command, context);
-  const hasMatch = putEffects.length > 0;
-  if (!hasMatch && isItemRequiredByUnsolvedPuzzle(context, command.itemId)) {
-    return [message(PROTECTED_ITEM_REFUSAL)];
-  }
+  const outcome = putInteraction(command, context);
+  const refusal = putRefusal(command, context, outcome);
+  if (refusal !== undefined) return refusal;
   // storage-schema.md §3.3: transfer-item owner keys are 'player', actor IDs
   // or room IDs. Scenery and authored item fixtures are interaction targets,
   // not room catalogue entries, so a put onto either belongs to the room it
   // stands in. A plain item target (for example a container) keeps its ID.
   const toOwnerId =
-    hasMatch || isSceneryVisible(context, command.targetId)
+    outcome.matched || isSceneryVisible(context, command.targetId)
       ? context.state.player.position.roomId
       : command.targetId;
   const containerName = visibleContainerName(context, command.targetId);
   const itemName = item?.name;
+  const transfer: readonly Effect[] = outcome.isDestructive
+    ? []
+    : [
+        {
+          kind: 'transfer-item',
+          itemId: command.itemId,
+          fromOwnerId,
+          toOwnerId,
+        },
+      ];
   return [
-    {
-      kind: 'transfer-item',
-      itemId: command.itemId,
-      fromOwnerId,
-      toOwnerId,
-    },
-    ...putEffects,
-    ...(hasMatch ? [] : [message(putResultText(itemName, containerName))]),
+    ...transfer,
+    ...outcome.effects,
+    ...(outcome.matched
+      ? []
+      : [message(putResultText(itemName, containerName))]),
   ];
 }
 

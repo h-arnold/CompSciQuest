@@ -9,19 +9,11 @@ import {
   setConversation,
 } from '../npcs/conversation-flow/ConversationState';
 import type { SessionStatus } from '../SessionStatus';
-import type { SpecTopic } from '../scoring/SpecTopic';
+import { winGatingQuizzes, winSetTopics } from '../scoring/WinSet';
 
 export interface Session {
   observe(events: readonly GameEvent[]): readonly GameEvent[];
   newGame(): void;
-}
-
-function winSetTopics(bundle: ContentBundle): readonly SpecTopic[] {
-  return bundle.areas.all
-    .flatMap((area) => bundle.specTopics.getByAreaId(area.worldId, area.id))
-    .filter(
-      (topic) => topic.status === 'covered' && topic.evidence.trim() !== '',
-    );
 }
 
 export function isWon(state: GameState, bundle: ContentBundle): boolean {
@@ -49,10 +41,7 @@ function areQuizzesPassed(
   for (const event of events) {
     if (event.type === 'quiz-ended' && event.passed) passed.add(event.quizId);
   }
-  const winSet = new Set(winSetTopics(bundle).map((topic) => topic.id));
-  return bundle.quizzes.all
-    .filter((quiz) => quiz.questionIds.length > 0 && winSet.has(quiz.topicId))
-    .every((quiz) => passed.has(quiz.id));
+  return winGatingQuizzes(bundle).every((quiz) => passed.has(quiz.id));
 }
 
 export function createSession(

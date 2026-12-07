@@ -146,7 +146,11 @@
         "inventory": []
       },
       "room-entrance-hall": {
-        "inventory": ["item-pendulum-clock", "item-boole-portrait"]
+        "inventory": [
+          "item-pendulum-clock",
+          "item-boole-portrait",
+          "item-coal-fire"
+        ]
       },
       "room-boole-study": {
         "inventory": [
@@ -161,7 +165,8 @@
           "item-candle-11",
           "item-spill",
           "item-snuffer",
-          "item-study-bell-pulls"
+          "item-study-bell-pulls",
+          "item-waste-paper-basket"
         ]
       },
       "room-servants-hall": {
@@ -174,6 +179,7 @@
           "item-kettle",
           "item-hand-bell",
           "item-red-notice",
+          "item-rubbish-chute",
           "item-tea-towel",
           "item-valve-key",
           "item-portrait-and",

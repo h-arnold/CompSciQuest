@@ -26,6 +26,11 @@ const DIRECTION_BY_TOKEN: ReadonlyMap<string, string> = new Map(
 const USE_PREPOSITIONS: ReadonlySet<string> = new Set(['on', 'with', 'using']);
 const PUT_PREPOSITIONS: ReadonlySet<string> = new Set(['in', 'into', 'on']);
 const UNLOCK_PREPOSITIONS: ReadonlySet<string> = new Set(['with', 'using']);
+const LOOK_IN_PREPOSITIONS: ReadonlySet<string> = new Set([
+  'in',
+  'inside',
+  'into',
+]);
 
 // The natural `unlock <target>` attempt names only the lock. Teach the
 // documented item-first form in voice rather than ending on a parser refusal
@@ -95,6 +100,28 @@ function directionCommand(token: string | undefined): Command | undefined {
     ? undefined
     : // DIRECTIONS is the canonical eight-value table, so its names are Directions.
       { kind: 'go', direction: name as Direction };
+}
+
+// `look in|inside|into <item>` reads as `use <item>`: looking into an item is
+// using it. `look at` is the examine multiword alias, so it never reaches this
+// mapping. Only a resolved item maps; an actor, scenery or unknown phrase keeps
+// the plain look (application-and-ui.md §5.2).
+function lookCommand(
+  tokens: readonly string[],
+  resolve: (phrase: string) => string | undefined,
+  bundle: ContentBundle,
+): Command {
+  const first = tokens[0];
+  if (first !== undefined && LOOK_IN_PREPOSITIONS.has(first)) {
+    const remainder = withoutLeadingArticle(tokens.slice(1));
+    if (remainder.length > 0) {
+      const id = resolve(remainder.join(' '));
+      if (id !== undefined && bundle.items.getById(id) !== undefined) {
+        return { kind: 'use', itemId: id };
+      }
+    }
+  }
+  return { kind: 'look' };
 }
 
 function noArgumentCommand(kind: string): Command | undefined {
@@ -368,6 +395,21 @@ function bareAnswerCommand(
     : { kind: 'answer', option };
 }
 
+// A bare number outside a quiz selects the panel item while a runtime
+// conversation session is open (application-and-ui.md §5). The index stays one
+// based. The NPC turn selects the exact enumerated topic from the menu rather
+// than matching free text.
+function barePanelCommand(verb: string, state: GameState): Command | undefined {
+  const bareAnswer = bareAnswerCommand(verb, state);
+  if (bareAnswer !== undefined) return bareAnswer;
+  const numeric = Number(verb);
+  return /^\d+$/u.test(verb) &&
+    Number.isSafeInteger(numeric) &&
+    conversationOf(state) !== undefined
+    ? { kind: 'select-topic', index: numeric }
+    : undefined;
+}
+
 function answerCommand(
   tokens: readonly string[],
   state: GameState,
@@ -431,6 +473,7 @@ export function resolveGameCommand(
   const tokens = addressedActorTokens(parsed.verb, parsed.nounPhrases);
   const resolve = (phrase: string): string | undefined =>
     resolver.resolve(phrase, state, bundle);
+  if (parsed.verb === 'look') return lookCommand(tokens, resolve, bundle);
   const unknown = (reply?: string): Command =>
     reply === undefined
       ? { kind: 'unknown', raw }
@@ -443,20 +486,8 @@ export function resolveGameCommand(
   }
   if (parsed.verb === 'answer') return answerCommand(tokens, state, bundle);
   if (tokens.length === 0) {
-    const bareAnswer = bareAnswerCommand(parsed.verb, state);
-    if (bareAnswer !== undefined) return bareAnswer;
-    // A bare number outside a quiz selects the panel item while a runtime
-    // conversation session is open (application-and-ui.md §5). The index stays
-    // one based. The NPC turn selects the exact enumerated topic from the menu
-    // rather than matching free text.
-    const numeric = Number(parsed.verb);
-    if (
-      /^\d+$/u.test(parsed.verb) &&
-      Number.isSafeInteger(numeric) &&
-      conversationOf(state) !== undefined
-    ) {
-      return { kind: 'select-topic', index: numeric };
-    }
+    const barePanel = barePanelCommand(parsed.verb, state);
+    if (barePanel !== undefined) return barePanel;
   }
   if (parsed.verb === 'hint') {
     if (tokens.length === 0) return { kind: 'hint' };
