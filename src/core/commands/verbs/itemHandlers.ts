@@ -7,8 +7,8 @@ import {
   isSceneryVisible,
   type PutInteractionOutcome,
   putInteraction,
-  sceneryDisplayName,
   takeInteraction,
+  targetDisplayName,
   useInteraction,
 } from '../InteractionRules';
 import { itemVisibility } from '../ItemVisibility';
@@ -116,8 +116,10 @@ export function putHandler(
 
 // parser-prose-surface.md §4: a `use` on a pair the PUT path would accept is a
 // wrong verb, not a broken mechanism. The PUT is never executed; the nudge only
-// names the working verb. The PUT's own preconditions decide: a matching row,
-// no refusal from putRefusal() and no unsolved puzzle still needing the item.
+// names the working verb. The PUT's own preconditions decide: putInteraction()
+// must match a row and putRefusal() must not refuse. A matched non-destructive
+// row nudges even while an unsolved puzzle still needs the item, because `put`
+// succeeds there; a destructive uncarried row still refuses (P-27).
 function putNudge(
   command: Extract<Command, { kind: 'use' }>,
   context: TurnContext,
@@ -131,19 +133,10 @@ function putNudge(
   const outcome = putInteraction(putCommand, context);
   if (!outcome.matched) return undefined;
   if (putRefusal(putCommand, context, outcome) !== undefined) return undefined;
-  // A matched non-destructive row has no putRefusal(), but an unsolved puzzle
-  // still protects the item, so the nudge must stay silent (P-27).
-  if (isItemRequiredByUnsolvedPuzzle(context, command.itemId)) return undefined;
-  const itemName =
-    context.bundle.items.getById(command.itemId)?.name ??
-    sceneryDisplayName(context, command.itemId) ??
-    command.itemId;
-  const targetName =
-    context.bundle.items.getById(command.targetId)?.name ??
-    sceneryDisplayName(context, command.targetId) ??
-    command.targetId;
+  const itemName = targetDisplayName(context, command.itemId);
+  const targetName = targetDisplayName(context, command.targetId);
   return message(
-    `That is a put, not a use. Put ${itemName} on ${targetName} instead.`,
+    `That does not fit as a use. Put ${itemName} on ${targetName} instead.`,
   );
 }
 
@@ -224,7 +217,7 @@ export function takeHandler(
   // parser-prose-surface.md §5: neither take nor drop can act on room scenery.
   // One fixed in-voice line answers both, before any transfer or flag claim.
   if (isSceneryVisible(context, command.itemId)) {
-    return [message('That is part of the room. You cannot move it.')];
+    return [message('That is part of the room. It stays where it is.')];
   }
   // Only `take` is gated by portability; `drop` shares this handler but must
   // always hand the item back to the room.

@@ -35,7 +35,7 @@ const STEP_HANGERS = 'scenery-step-hangers';
 const ELSE_PLATE = 'item-else-plate';
 const USE_REFUSAL = 'That does not fit the mechanism here.';
 const PUT_NUDGE =
-  'That is a put, not a use. Put shade cards on step hangers instead.';
+  'That does not fit as a use. Put shade cards on step hangers instead.';
 
 // The accepted neutral wording replacing the false code-owned ring claim
 // (puzzles.yaml L12-23 owns the mechanic and the solved line; the wire prose at
@@ -262,7 +262,7 @@ describe('verb nudge (parser-prose-surface.md §4)', () => {
     expect(stateSnapshot(state)).toBe(before);
   });
 
-  it('P-27: a matching PUT row whose item is protected by an unsolved puzzle emits no nudge', () => {
+  it('P-27: a matching PUT row whose item is protected by an unsolved puzzle still nudges towards put and changes no state', () => {
     const state = threadingState(false);
     const before = stateSnapshot(state);
 
@@ -271,7 +271,7 @@ describe('verb nudge (parser-prose-surface.md §4)', () => {
       state,
     );
 
-    expect(effects).toEqual([{ kind: 'message', text: USE_REFUSAL }]);
+    expect(effects).toEqual([{ kind: 'message', text: PUT_NUDGE }]);
     expect(stateSnapshot(state)).toBe(before);
   });
 });

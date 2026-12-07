@@ -45,7 +45,6 @@ const SHORTCUTS: ReadonlyArray<readonly [string, string]> = [
 ];
 
 const NO_ALIAS_VERBS = [
-  'use',
   'open',
   'unlock',
   PUT,

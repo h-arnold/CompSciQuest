@@ -2,7 +2,7 @@ import type { TurnContext } from '../../TurnContext';
 import { withArticle, withArticleSentence } from '../../displayNames';
 import type { Effect } from '../../effects/Effect';
 import type { Command } from '../Command';
-import { sceneryDisplayName } from '../InteractionRules';
+import { targetDisplayName } from '../InteractionRules';
 import {
   describeTarget,
   flagPrefix,
@@ -100,10 +100,7 @@ export function unlockHandler(
     // falsely claiming the carried object is absent.
     const item =
       context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
-    const target =
-      context.bundle.items.getById(command.targetId)?.name ??
-      sceneryDisplayName(context, command.targetId) ??
-      command.targetId;
+    const target = targetDisplayName(context, command.targetId);
     return [
       message(
         `You need ${withArticle(item)} in hand before it will turn in ${withArticle(target)}.`,

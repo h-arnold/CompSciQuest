@@ -215,6 +215,16 @@ export function sceneryDisplayName(
   return entry?.aliases[0];
 }
 
+// The player-facing name for an item or scenery ID: the item card first, then
+// the room scenery alias, then the internal ID as the last resort.
+export function targetDisplayName(context: TurnContext, id: string): string {
+  return (
+    context.bundle.items.getById(id)?.name ??
+    sceneryDisplayName(context, id) ??
+    id
+  );
+}
+
 function flagEffects(interaction: {
   readonly flags: readonly string[];
 }): readonly Effect[] {
@@ -399,11 +409,10 @@ function targetedUseEffects(
   ) {
     const itemName =
       context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
-    const targetName =
-      context.bundle.items.getById(command.targetId)?.name ??
-      sceneryDisplayName(context, command.targetId) ??
-      command.targetId;
-    return repeatedUseReply(itemName, targetName);
+    return repeatedUseReply(
+      itemName,
+      targetDisplayName(context, command.targetId),
+    );
   }
   markSpoken(context.state, key);
   return row.effects;

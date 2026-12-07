@@ -255,7 +255,7 @@ describe('inventory reply — display article rule (glo-s5-direction-retirement)
 describe('scenery take and drop guard - P-28', () => {
   const THREADING_ROOM = 'room-threading-order';
   const SHADE_CARDS = 'scenery-shade-cards';
-  const SCENERY_REFUSAL = 'That is part of the room. You cannot move it.';
+  const SCENERY_REFUSAL = 'That is part of the room. It stays where it is.';
 
   function threadingContext(): TurnContext {
     const state: GameState = makeParserState({
