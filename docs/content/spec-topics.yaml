@@ -513,12 +513,24 @@ topics:
     specReference: >-
       1.6.1 Logical operators (`wjec-unit1.md` L1706–1770).
     codeLocation: ''
-    status: not started
+    status: covered
     evidence: >-
-      Reserved for section 1.6.1 — no cards, rooms or assessment exist for this
-      topic yet.
-    roomIds: []
-    maxScore: 0
+      The Boole Study cards teach the AND, OR, NOT and XOR truth tables and
+      their Boolean notation (the study's truth table and the operators' trial
+      clues), assess them in seven quizzes (24 questions) and apply them in ten
+      puzzles. The full prose and PCK reviews passed and the V4 trace records
+      the completion path in walkthrough.md section 9.
+    roomIds:
+      [
+        room-entrance-hall,
+        room-boole-study,
+        room-servants-hall,
+        room-pantry,
+        room-back-stairs,
+        room-notation-cabinet,
+        room-prompt-press,
+      ]
+    maxScore: 19
 
   - id: operating-systems
     title: Operating systems

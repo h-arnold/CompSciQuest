@@ -5,6 +5,7 @@
 // the original success line is derived from the authored card, never pinned
 // here, and no exact wording is required for the new acknowledgement.
 import { describe, expect, it } from 'vitest';
+import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { Effect } from '../../src/core/effects/Effect';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import {
@@ -17,6 +18,12 @@ import {
   producerState,
   readSave,
 } from '../fixtures/authored';
+import {
+  catalogueOf,
+  makeBundle,
+  makeRuntimeState,
+  makeStateDto,
+} from '../fixtures/persistence';
 
 const COUNTING_DONE = 'counting-done';
 const DECK = 'room-counting-deck';
@@ -126,5 +133,169 @@ describe('repeated interaction feedback (RT-07)', () => {
     expect(messageTexts(repeat)).toEqual([
       'the carry token has already been used on the carry lamp. Nothing changes. Try another action or look around.',
     ]);
+  });
+});
+
+const BOOLE_STUDY = 'room-boole-study';
+const CANDLE_00 = 'item-candle-00';
+const CANDLE_00_LIT = 'candle-00-lit';
+const SPILL = 'item-spill';
+const SNUFFER = 'item-snuffer';
+
+const STUB_START = 'room-stub-start';
+const TAPER = 'item-quiet-taper';
+const TAPER_LAMP = 'lamp';
+const TAPER_TEXT = 'The taper passes over the lamp and nothing catches.';
+
+function candleFlagValues(events: readonly GameEvent[]): boolean[] {
+  return events.flatMap((event) =>
+    event.type === 'flag-changed' && event.flag === CANDLE_00_LIT
+      ? [event.value]
+      : [],
+  );
+}
+
+function booleStudyGame(heldItems: readonly string[]) {
+  return authoredGame({
+    state: authoredState({ roomId: BOOLE_STUDY, heldItems }),
+  });
+}
+
+// A minimal bundle whose only targeted-use row is a message, so no set-flag
+// effect could ever justify a rerun.
+function messageOnlyTaperGame() {
+  const bundle: ContentBundle = {
+    ...makeBundle(),
+    items: catalogueOf([
+      {
+        id: TAPER,
+        name: 'taper',
+        aliases: ['taper'],
+        portable: true,
+        description: 'A short taper, dry and unlit.',
+        initialRoom: STUB_START,
+        targetedUses: [
+          {
+            targetId: TAPER_LAMP,
+            roomId: STUB_START,
+            effects: [{ kind: 'message', text: TAPER_TEXT }],
+          },
+        ],
+      },
+      {
+        id: TAPER_LAMP,
+        name: 'lamp',
+        aliases: [],
+        portable: true,
+        description: 'A small lamp.',
+        initialRoom: STUB_START,
+      },
+    ]),
+  };
+  const state = makeRuntimeState(
+    makeStateDto({
+      player: {
+        position: {
+          worldId: 'world-stub',
+          areaId: 'area-stub',
+          roomId: STUB_START,
+        },
+        inventory: [TAPER_LAMP, TAPER],
+        lives: 3,
+      },
+      rooms: {
+        [STUB_START]: { inventory: [] },
+        'room-stub-north': { inventory: [] },
+      },
+    }),
+  );
+  return authoredGame({ bundle, state });
+}
+
+describe('targeted-use repeatability (TUR-REPEAT)', () => {
+  it('TUR-REPEAT-01: a spill relights a candle the snuffer cleared and speaks its success line again', () => {
+    const fixture = booleStudyGame([SPILL, SNUFFER]);
+    const spillText = authoredSuccessText(SPILL, CANDLE_00, BOOLE_STUDY);
+
+    // Fixture guard: the first spill lights candle 00 and the snuffer clears it.
+    const first = fixture.game.submit('use spill on candle 00');
+    expect(messageTexts(first)).toContain(spillText);
+    expect(candleFlagValues(first)).toEqual([true]);
+    const snuff = fixture.game.submit('use snuffer on candle 00');
+    expect(candleFlagValues(snuff)).toEqual([false]);
+
+    const second = fixture.game.submit('use spill on candle 00');
+
+    // The authored set-flag would change the state again, so the row reruns.
+    expect(messageTexts(second)).toContain(spillText);
+    expect(candleFlagValues(second)).toEqual([true]);
+  });
+
+  it('TUR-REPEAT-02: a no-op repeat is refused without replaying success prose or changing the persisted snapshot', () => {
+    const fixture = booleStudyGame([SPILL]);
+    const spillText = authoredSuccessText(SPILL, CANDLE_00, BOOLE_STUDY);
+
+    // Fixture guard: the first spill lights candle 00, so a second would write
+    // true over true.
+    const first = fixture.game.submit('use spill on candle 00');
+    expect(messageTexts(first)).toContain(spillText);
+    expect(candleFlagValues(first)).toEqual([true]);
+    const settled = gameplaySnapshot(
+      readSave(fixture.game, fixture.storage).dto.state,
+    );
+
+    const repeat = fixture.game.submit('use spill on candle 00');
+
+    expect(messageTexts(repeat).length).toBeGreaterThan(0);
+    expect(messageTexts(repeat)).not.toContain(spillText);
+    expect(stateChangeTypes(repeat)).toEqual([]);
+    expect(
+      gameplaySnapshot(readSave(fixture.game, fixture.storage).dto.state),
+    ).toBe(settled);
+  });
+
+  it('TUR-REPEAT-04: snuffer after spill is allowed, a further snuffer is refused, and the spill is then allowed again', () => {
+    const fixture = booleStudyGame([SPILL, SNUFFER]);
+    const spillText = authoredSuccessText(SPILL, CANDLE_00, BOOLE_STUDY);
+    const snufferText = authoredSuccessText(SNUFFER, CANDLE_00, BOOLE_STUDY);
+
+    const light = fixture.game.submit('use spill on candle 00');
+    expect(candleFlagValues(light)).toEqual([true]);
+
+    // The first snuff is meaningful; the second would write false over false.
+    const snuff = fixture.game.submit('use snuffer on candle 00');
+    expect(messageTexts(snuff)).toContain(snufferText);
+    expect(candleFlagValues(snuff)).toEqual([false]);
+
+    const snuffAgain = fixture.game.submit('use snuffer on candle 00');
+    expect(messageTexts(snuffAgain).length).toBeGreaterThan(0);
+    expect(messageTexts(snuffAgain)).not.toContain(snufferText);
+    expect(stateChangeTypes(snuffAgain)).toEqual([]);
+
+    // Symmetric repeatability: the spill is meaningful again because the flag
+    // is false, not because the candle flag is hard-coded true.
+    const relight = fixture.game.submit('use spill on candle 00');
+    expect(messageTexts(relight)).toContain(spillText);
+    expect(candleFlagValues(relight)).toEqual([true]);
+  });
+
+  it('TUR-REPEAT-05: a message-only targeted use keeps the once-per-state refusal', () => {
+    const fixture = messageOnlyTaperGame();
+
+    // Fixture guard: the first use speaks the row's only effect.
+    const first = fixture.game.submit('use taper on lamp');
+    expect(messageTexts(first)).toContain(TAPER_TEXT);
+    const settled = gameplaySnapshot(
+      readSave(fixture.game, fixture.storage).dto.state,
+    );
+
+    const repeat = fixture.game.submit('use taper on lamp');
+
+    expect(messageTexts(repeat).length).toBeGreaterThan(0);
+    expect(messageTexts(repeat)).not.toContain(TAPER_TEXT);
+    expect(stateChangeTypes(repeat)).toEqual([]);
+    expect(
+      gameplaySnapshot(readSave(fixture.game, fixture.storage).dto.state),
+    ).toBe(settled);
   });
 });

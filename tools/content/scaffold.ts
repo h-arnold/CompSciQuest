@@ -25,12 +25,23 @@ const RULES: Readonly<Record<string, string>> = {
   hints: 'H2, H3',
 };
 
+// Plural file groups to the singular values of the schema `kind` enum
+// (content-toolchain.md §2; tools/content/schema.ts KINDS).
+const SCAFFOLD_KINDS: Readonly<Record<string, string>> = {
+  rooms: 'area',
+  npcs: 'npc',
+  quizzes: 'quiz',
+  puzzles: 'puzzle',
+  hazards: 'hazard',
+  hints: 'hint',
+};
+
 function header(kind: string, areaId: string, rules: string): string {
   return [
     `# ${kind} card for ${areaId}`,
     '# Replace each todo with approved content from the editor brief.',
     `# Applicable rules: ${rules}`,
-    `kind: ${kind}`,
+    `kind: ${SCAFFOLD_KINDS[kind] ?? kind}`,
     `areaId: ${areaId}`,
     'status: draft # draft | reviewed | approved (V1)',
     '',

@@ -146,11 +146,15 @@ export interface ItemDefinition {
   readonly portable: boolean;
   readonly description: string;
   readonly initialRoom: string; // a declared room or non-portable item fixture
-  readonly refusalText?: string; // in-world take refusal for a non-portable item; omit when absent (§5.2)
+  readonly refusalText?: string; // in-world take refusal for a non-portable item or a later take in a take group; omit when absent (§5.2)
   readonly useText?: {
     readonly success: string;
     readonly blocked?: string;
   }; // authored prose for a conditional `use` producer; omit when absent (§5.2)
+  readonly interactionText?: {
+    readonly success: string;
+    readonly blocked?: string;
+  }; // authored prose for a code-owned AUTHORED_USES row; omit when absent (§5.2)
   readonly unlockText?: string; // authored success line for a successful unlock, read from the unlock's target item; omit when absent (§5.2)
   readonly targetedUses?: readonly {
     readonly targetId: string;
@@ -433,12 +437,12 @@ forms name the actor first. The item first forms with `to` are also accepted
 Doors and containers have dedicated verbs in v1 rather than relying solely on
 `use`:
 
-| Command                                                  | Meaning                                                     | Flag effect                                                           |
-| -------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------- |
-| `open <target>`                                          | Open an unlocked door or container                          | `door-open:<itemId>` / `container-open:<itemId>` = `true`             |
-| `close <target>`                                         | Close an open door or container                             | the same flag = `false`                                               |
-| `unlock <item> <target>` / `unlock <item> with <target>` | Use a key-like item; sets the action flag but does not open | `door-unlocked:<targetId>` / `container-unlocked:<targetId>` = `true` |
-| `put <item> <target>` / `place <item> <target>`          | Place a visible item or scenery on a visible target         | `transfer-item` to the target owner (the room for scenery)            |
+| Command                                                  | Meaning                                                     | Flag effect                                                                                    |
+| -------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `open <target>`                                          | Open an unlocked door or container                          | `door-open:<itemId>` / `container-open:<itemId>` = `true`                                      |
+| `close <target>`                                         | Close an open door or container                             | the same flag = `false`                                                                        |
+| `unlock <item> <target>` / `unlock <item> with <target>` | Use a key-like item; sets the action flag but does not open | `door-unlocked:<targetId>` / `container-unlocked:<targetId>` = `true`                          |
+| `put <item> <target>` / `place <item> <target>`          | Place a visible item or scenery on a visible target         | `transfer-item` (room for a matched row or scenery, else target); `remove-item` if destructive |
 
 A bare `unlock <target>` with one resolvable visible target and no acting item
 gets a friendly in-voice reply pointing at the needed key and the item-first
@@ -464,6 +468,15 @@ arbitrary flag name. A matching row with an unmet prerequisite contributes no
 effects. A wrong target contributes no authored effects. Every effect comes from
 the pinned `Effect` union ([shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier)).
 
+A row that has run is remembered for the life of the live state, keyed by item,
+target and room; the record is not persisted. A repeat runs again only when at
+least one of the row's authored `set-flag` effects would change the current flag
+value, with an absent flag counting as false. Otherwise the repeated-use refusal
+answers and no effect is applied, so a repeat that would change nothing neither
+replays the success prose nor rewrites state. A message-only row therefore keeps
+the once-per-state refusal, while a reversible pair runs again once another
+action clears its flag.
+
 An item whose declared `initialRoom` names a non-portable fixture stays hidden
 from name resolution and `take` until `container-open:<fixtureId>` is true;
 opening the fixture emits one engine-generated line naming its contents, with
@@ -475,12 +488,15 @@ fixture is closed: `put` transfers it without setting
 flags and item transfers as described above.
 
 An item still required by an unsolved puzzle is protected from the generic
-transfer paths. An unmatched `put` and a `give` without an authored
-`transfer-item` effect refuse in world and leave state unchanged, so the actor
-and the item stay where they were. `show` has no built-in transfer. A matched
-`put` interaction and an authored `transfer-item` effect still apply, so a
-`give` or `show` topic must not carry a `transfer-item` effect for an item that
-is still required ([puzzles.md §2](puzzles.md#2-model)).
+transfer paths. The same protection covers gate items for exits the player
+still needs, including exits into rooms not yet visited
+([puzzles.md §2](puzzles.md#2-model)). An unmatched
+`put`, a destructive `put` row and a `give` without an authored `transfer-item`
+effect refuse in world and leave state unchanged, so the actor and the item
+stay where they were. `show` has no built-in transfer. A matched
+non-destructive `put` interaction and an authored `transfer-item` effect still
+apply, so a `give` or `show` topic must not carry a `transfer-item` effect for
+an item that is still required ([puzzles.md §2](puzzles.md#2-model)).
 
 An untargeted `use` that supplies only one half of a compound action must not
 emit a success line while a requirement is unmet. It refuses in world and leaves
@@ -571,15 +587,28 @@ only state mutator. `TurnContext` carries the read-only state, the injected
 (§8). Ambiguity is avoided by
 globally unique object/NPC aliases ([npcs.md §3](npcs.md#3-commands-and-topic-resolution));
 there is **no disambiguation prompt**. Name resolution keeps the typed noun
-phrase verbatim, with two article exceptions. `use` drops one leading article
+phrase verbatim, with three article exceptions. `use` drops one leading article
 (`the`, `a`, `an`) from each noun phrase it resolves: the item phrase in the
 bare form, and the item and target phrases in its prepositioned forms
-(`on`, `with`, `using`). `talk-to` drops one from an addressed actor phrase.
+(`on`, `with`, `using`). `look in|inside|into` drops one from the remainder
+before resolving it. `talk-to` drops one from an addressed actor phrase.
 The article rule in §5.3 governs generated display names, not resolution.
+
+`look in|inside|into <remainder>` reads as `use <item>`: the remainder is
+resolved after the article drop, and the command becomes `use` only when it
+resolves to an item. An unresolved phrase, an actor or a scenery name keeps the
+plain `look`. `look at` stays the `examine` alias.
+
 The verb and alias tables are engine constants (not content), but individual
 item/actor aliases come from content.
 A room card may declare `aliases`, but they are authoring-only: the generator
 drops them and `NameResolver` never resolves a room name.
+
+`use` resolves the whole noun phrase before splitting an item/target pair:
+`use dot sigil` resolves the `dot sigil` item, not the pair `dot` and `sigil`,
+even when `dot` alone names an actor. A prepositioned
+`use <item> on <target>` is split at `on`, `with` or `using` first; the pair
+reading applies only when the whole phrase names no item.
 
 `take` transfers a visible portable item to the player and emits "Taken.". A
 visible item whose `portable` is `false` is never transferred: it stays in the
@@ -590,6 +619,12 @@ as absent. This is in-world feedback under
 [narrative-principles.md §2](../content/narrative-principles.md#2-register-and-technical-language), not a parser-style
 denial. `drop` shares `takeHandler()` and is unaffected
 by `portable`: it transfers from the player to the room and emits "Dropped.".
+
+The soup and pudding form one take group for the XOR trial. The first take of
+either dish claims `xor-one-dish`. A later take of either dish is refused with
+that item's `useText.blocked`, then `refusalText`, then the generic take
+refusal, and transfers nothing: the dish keeps its owner and the claimed flag
+stays set.
 
 `use` and `put` accept a **visible source**: a carried item, a visible room item
 or a visible scenery ID. `use` has an optional target and `put` requires one;
@@ -610,35 +645,70 @@ fixed `message`, "It is already unlocked.", and writes no flag: the authored
 keeps the successful path above.
 
 A small authored-use table handles bare `use <item>` with no target: the
-calibration dial in `room-assistance-records` and the practice bell in
-`room-assistance-demonstration`. The approved prose is carried by the accepted item cards in
+calibration dial in `room-assistance-records`, the practice bell in
+`room-assistance-demonstration`, and the Boole Study rows for the left and
+right bell cords, the left and right burners, the sign, levers A and B, the
+check plate, the check dial and the targeted press handle. The Boole rows
+follow the design in
+[1-6-logical-operations.md](../content/topics/1-6-logical-operations.md). The
+approved prose for the dial and bell is carried by the accepted item cards in
 [rooms.yaml](../content/assistance-ward/rooms.yaml)
 (`item-assistance-calibration-dial`, `item-assistance-practice-bell`); the
 dial's `use` producer and its `assistance-dial-calibrated` flag are recorded in
 [puzzle-calibrate-assistance](../content/assistance-ward/puzzles.yaml)
 (`authoring.producedBy`).
 For these rows the table holds IDs, prerequisites and the flag to set; all
-player-facing text comes from the item (§3.2). With all five dial prerequisites
-set, the producer emits one `message` from `useText.success` and one
-`set-flag assistance-dial-calibrated: true`; with any missing, it emits only
+player-facing text comes from the item (§3.2), preferring `interactionText`
+and falling back to `useText`. With all five dial prerequisites set, the
+producer emits one `message` from `useText.success` and one `set-flag
+assistance-dial-calibrated: true`; with any missing, it emits only
 `useText.blocked` and leaves state unchanged. The bell has no prerequisites
 or flag and emits one `message` from its authored `useText.success`,
 changing no state, on the first ring and on every repeat. A producer
-without `useText` replies with its `description` when its prerequisites are
-met; a blocked producer without `blocked` prose emits no authored effect, and
-the handler's fixed refusal "That does not fit the mechanism here." answers
+with neither text field replies with its `description` when its prerequisites
+are met; a blocked producer without `blocked` prose emits no authored effect,
+and the handler's fixed refusal "That does not fit the mechanism here." answers
 instead.
+
+A conditional authored-use row may declare a pattern instead of a flat
+prerequisite list. `all` names flags that must be set, `none` flags that must be
+clear, `rows` the expected row states (each a flag, a label and its expected
+`lit` value) and `reset` flags cleared when the pattern fails. The engine runs
+the pattern generically; no content flag name appears in engine logic. Success
+sets the row's flag, when it declares one, and speaks the success line. Failure
+clears every `reset` flag and speaks the blocked line, with `{row}` replaced by
+the first mismatching row's label in declared order. The compound-row dial
+labels its rows `00`, `01`, `10` and `11`. A blocked line without the token, or
+one whose failure comes from `all` or `none` alone, is spoken unchanged.
 
 The bare form also has a general fallback: a `use <item>` with no target that
 matches no targeted row, no authored-use row and no fixed `USE_INTERACTIONS`
 row emits one `message` with the item's authored `useText.success` and changes
-no state. The condition is which rows match the command as given, not the
+no state. The fallback reads only `useText`, never `interactionText`. The
+condition is which rows match the command as given, not the
 item's shape: an item whose `targetedUses` rows address other targets still
 reaches the fallback when none of them matches. An item with no `useText`
 keeps that fixed refusal instead. A matched row owns the response even when it
 declines, so the fallback fires only when nothing matches. A compound-action
 half must not carry `useText`: its bare form matches no targeted row and would
-speak success while the requirement is unmet (§5.1).
+speak success while the requirement is unmet (§5.1). Its authored prose belongs
+in `interactionText`.
+
+A `put` interaction row may omit `itemId` to match any item put into its
+target; an item-specific row wins over a wildcard row regardless of table order.
+A matched row transfers the item first; a destructive row consumes it instead.
+The row's other effects emit in order: its `flags`, then its `effects` in
+declared order, then the expanded `remove-item` for a `destroysItem` row, then
+its reply. A destructive row refuses an uncarried item with `You can only put
+in what you are carrying.`; the protected-item refusal is in
+[§5.1](#51-door-and-container-verbs).
+
+A row replies with its literal `text`, or with card text when it is authored to
+speak it. A row that speaks the target reads the target's
+`interactionText.success`, then `useText.success`, then `description`; a row
+that speaks the item reads the same chain from the put item. The four operator
+portrait rows use the item text, so hanging a portrait speaks its own card's
+success line.
 
 The targeted `use <item> on <target>` seam is authored on the item card rather
 than in an engine table. The item card author supplies the `targetedUses` entries
@@ -653,8 +723,9 @@ name, target item and room, so the engine hard codes none of them.
 
 Take-from-container, `put`, `take`, the `give` handover, the `show` display line,
 the `Talking with ...` conversation chrome, the inventory listing, the examine
-container-owner line, the repeated-use refusal and the two unlock refusals name
-actors and items through one shared display helper. A container name follows the same article rule as
+container-owner line, the repeated-use refusal
+([§5.1](#51-door-and-container-verbs)) and the two unlock refusals name actors
+and items through one shared display helper. A container name follows the same article rule as
 the item it holds, and a name that opens a sentence takes the capitalised
 articled form. The helper governs naming only: command resolution uses the
 lowercase aliases; when a display lookup fails the engine falls back to the raw
@@ -1436,8 +1507,8 @@ allows the move.
 `src/core/effects/EffectApplier.ts`.
 
 `TurnContext.command` carries the command being handled: `on-verb` matches
-`command.kind === trigger.verb`, and `on-item-used` matches an `itemId` on the
-command equal to `trigger.itemId`
+`command.kind === trigger.verb`, and `on-item-used` matches a `use` command
+whose `itemId` equals `trigger.itemId`
 ([shared-rules.md §4](shared-rules.md#4-trigger)). `Command` is the single
 canonical union in §5.
 
@@ -1601,6 +1672,10 @@ Two conditions must both hold:
    flag). The batch clause matters because the flag is applied before phase 5 in
    the same turn; the flag alone cannot distinguish the first pass from a
    replay.
+
+Puzzle item protection seeds the pass flag of every unpassed win-gating quiz,
+so the item that starts a required quiz is not transferred away
+([puzzles.md §2](puzzles.md#2-model)).
 
 `Quiz.score` itself is still awarded once per quiz by `ScoreTracker` (§10).
 

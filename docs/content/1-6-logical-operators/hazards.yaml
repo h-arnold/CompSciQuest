@@ -1,0 +1,216 @@
+# Hazards card for The Boole Study (1-6-logical-operators).
+# Three telegraphed, bounded household hazards: the back-stairs boiler, the
+# servants' hall kitchen bell and the servants' hall rubbish chute. None is in
+# the start room, and none starts a quiz (H1, H1a, H1b).
+kind: hazard
+areaId: 1-6-logical-operators
+status: draft
+topicIds: [logical-operators]
+
+hazards:
+  - id: hazard-boiler-overheat
+    trigger: { kind: on-room-enter, roomId: room-back-stairs }
+    when:
+      kind: all
+      of:
+        - { kind: not, of: { kind: flag-set, flag: boiler-cooled } }
+        - { kind: not, of: { kind: has-item, itemId: item-valve-key } }
+    effects:
+      - kind: message
+        text: |-
+          The pipe above the landing shrieks like a kettle with a grievance. The gauge needle climbs out of the red, taps the brass stop, and climbs again, and the boiler's iron bands creak as if the whole squat tank has drawn a breath it does not mean to give back. The stair rail turns from warm to hot under your hand, then hotter. Steam finds the seam in the landing boards and curls down the shaft, smelling of hot iron, old coal and something faintly singed that you decide not to name.
+
+          The needle gives one last hop, the gaslight gutters, and the boiler ticks once, like a held breath let go.
+
+          You are back in the entrance hall, your ears ringing and one life less to spend. The brass valve on the feed pipe takes a square key, and the valve key is hanging on a nail in the servants' hall. Turn the wheel before you climb again, and the stairs will keep their temper.
+      - {
+          kind: change-lives,
+          delta: -1,
+          reason: 'the back-stairs boiler raced into the red',
+        }
+      - {
+          kind: move-player,
+          roomId: room-entrance-hall,
+          reason: 'returned to the entrance hall after the boiler overheated',
+        }
+    once: true
+    authoring:
+      telegraph: >-
+        H1. Approach-room telegraph in room-entrance-hall, read before the stairs
+        are climbed: "The stair rail above is warm to the touch, and the brass
+        valve key that turns the pressure down hangs on a nail in the servants'
+        hall." It names the symptom and the tool's whereabouts without giving a
+        command. In room-back-stairs the warning repeats: "the rail warm under
+        your hand", "A pipe hisses above the landing" and "the boiler ticks there
+        like a held breath, its gauge needle well into the red". The boiler item
+        adds "topped by a pressure gauge whose needle sits deep in the red. The
+        pipe above it hisses." and "The whole case ticks like something counting
+        to a number it does not like." The brass valve is visible at the boiler,
+        "the wheel green with age". Three surfaces, all saying what is wrong, not
+        what to do.
+      counterplay: >-
+        H1a. The response is in reach from the warning: fetch the valve key from
+        the nail in the servants' hall, then USE valve key on brass valve at the
+        boiler to set boiler-cooled, the lasting disarm (item-valve-key
+        targetedUses in the rooms card). The plain form is the fixed USE verb
+        with a registered item and a registered fixture, so no new verb or alias
+        is needed. Carrying the valve key also keeps entry safe through the
+        has-item arm, so a player who has fetched it may walk the stairs before
+        turning the wheel, and the key is not consumed. The key is downstairs and
+        the valve upstairs, so the fix is a short round trip through the hall,
+        not a guess. H1b. The once cap bounds a careless entry to one life, and
+        the disarm is permanent for the save. No puzzle flag, no hint and no quiz
+        is attached.
+      pillar: >-
+        P-b leads: the boiler is part of the household's working machinery, not
+        an interruption, and its pressure is the house's own. P-d follows: the
+        peril is a cartoon boiler with a grievance, played deadpan, and the harm
+        is a comic indignity rather than an injury. P-a edges in: the gauge that
+        will not hold a reading is the master's non-determinism leaking into the
+        house's machinery (topic design).
+      notes: >-
+        Fairness. Two independent clues precede the trigger (N6): the entrance
+        hall line and the back-stairs prose, with the boiler item as a third.
+        The warning is sensory and actionable, and the response is a short trip
+        away, so failure points back at the clue instead of surprising the
+        player (H1, H1a). Recovery is the existing entrance-hall return with
+        puzzle phase intact, no timer and no random quiz, and the once cap keeps
+        the total cost at one life (H1b). The failure text echoes the gauge and
+        names the valve and the key's location, so the next attempt has a
+        hypothesis. The boiler never starts a quiz and never touches score.
+
+  - id: hazard-pop-quiz
+    trigger: { kind: on-item-used, itemId: item-hand-bell }
+    when: { kind: not, of: { kind: flag-set, flag: pop-quiz-muffled } }
+    effects:
+      - kind: message
+        text: |-
+          The hand bell rings once under your hand, the red cloth dulling its note to a thud that still carries. The red notice lifts at one corner, and a paper slides out from beneath it, stiff as a summons and bordered in red. It unrolls itself with a dry little cough. At the top, in a hand that has never doubted itself: POP QUIZ. Question one is already underlined, twice. Question two has been left blank for your convenience, and the blank is the longest part of the page.
+
+          The pencil on its string swings, eager, and somewhere under the paper the bell goes on thudding. You are back in the entrance hall, one life lighter. A tea towel lies folded on the long scrubbed table beside the bell, and a muffled bell cannot call anything. Wrap the bell before you ring it again.
+      - {
+          kind: change-lives,
+          delta: -1,
+          reason: 'the kitchen bell called a pop quiz',
+        }
+      - {
+          kind: move-player,
+          roomId: room-entrance-hall,
+          reason: 'returned to the entrance hall after the pop quiz',
+        }
+    once: true
+    authoring:
+      telegraph: >-
+        H1. In the rooms card, room-servants-hall, read before the bell is rung:
+        "The hand bell stands on the long scrubbed table beneath the red notice,
+        a paper with a red border and a pencil on a string." The bell item adds
+        "IF THIS BELL RINGS, THE EXAMINATION BEGINS", and its useText confirms
+        the act:
+        "You ring the bell. The red cloth takes the edge off the note and
+        nothing more, and without the tea towel the thud would carry through the
+        kitchen. The tea towel has the weight to muffle it." The red notice
+        repeats "EXAMINATION IN PROGRESS". The tea
+        towel is close at hand, and its check is "the same red as the
+        notice", so the room shows both the cause and the remedy's tool. They
+        say what is wrong, not what to do.
+      counterplay: >-
+        H1a. USE tea towel on hand bell sets pop-quiz-muffled before the bell is
+        rung (item-tea-towel targetedUses in the rooms card). The towel is close
+        at hand, so the remedy is in the room and needs no trip. The
+        bell's only use is to ring it, and ringing it is this hazard's trigger,
+        so leaving it alone avoids the hazard entirely. Hazard checks run in
+        phase 4 against final state (shared-rules.md §4), so the muffling use,
+        which names the bell, cannot fire it. H1b. The once cap bounds it to one
+        life. It never calls start-quiz, attaches no hint and changes no puzzle
+        phase.
+      pillar: >-
+        P-d leads: a schoolroom examination erupting from a kitchen bell is the
+        house's deadpan absurdity, and the paper's pomposity is the joke. P-b
+        follows: the bell is a household mechanism and the examination is part
+        of the machine. P-a edges in: the house demands attention with a bell and
+        a blank question.
+      notes: >-
+        Fairness. The room prose, the bell card and the red notice all warn
+        before the act (N6, H1), and the towel that disarms it is close at hand
+        (H1a). The failure is a paper and a bell, not an injury, and it costs one
+        life and a walk back (H1b). Recovery is the existing entrance-hall return
+        with puzzle phase intact, one move from the servants' hall, and there is
+        no timer. The failure text names the towel, so the next attempt has a
+        hypothesis. The hazard never starts a quiz and never touches score or
+        topic progress. W7 2026-12-06 finding 11, resolved by the user: the
+        towel and the bell are on the long scrubbed table, not a dresser, so
+        the 1-4 dresser alias is not invited by this hazard's text.
+
+  - id: hazard-rubbish-chute
+    trigger: { kind: on-item-used, itemId: item-rubbish-chute }
+    when:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-servants-hall }
+        - { kind: not, of: { kind: flag-set, flag: chute-lashed } }
+    effects:
+      - kind: message
+        text: |-
+          The hatch swings under your hand. You lean in over the lip, and the sill, worn smooth by every hand before yours, gives your weight a friendly nudge. The cord that should hold the door runs slack from cleat to latch, the iron hatch drops open, and down you go.
+
+          The chute is the house's bin, the place where data is gone at once and nothing is kept at the bottom. The fall is long and cold, iron on every side, and the dark receives you without a sound.
+
+          Then the house puts you back. It restores you from a backup taken before you leaned in, and you are standing in the entrance hall, one life lighter, your ears cold and your head full of a very long drop. Below, the hatch cord still hangs loose. A tea towel knotted through it would have held the door.
+      - {
+          kind: change-lives,
+          delta: -1,
+          reason: 'the rubbish chute let you fall into the house bin',
+        }
+      - {
+          kind: move-player,
+          roomId: room-entrance-hall,
+          reason: 'returned to the entrance hall after the chute let you fall',
+        }
+    once: true
+    authoring:
+      telegraph: >-
+        H1. In the rooms card, room-servants-hall paragraph 2, read on entry
+        before the chute is used: "A rubbish chute is set in the far wall, its
+        square hatch and its cord the only things between the kitchen and the
+        dark below." The chute item, read
+        before USE, adds: "Beyond it the shaft drops further than the house is
+        tall, and the air rising from it is cold and smells of iron and nothing
+        at all, as if the house has been throwing things in for years and kept
+        none of them." It continues: "The cord that should hold the hatch runs
+        from a cleat to the latch, and a slack cord lets the door swing with
+        every draught." and "The sill is worn smooth, and the dark below is
+        colder than the iron." The tea towel is close at hand in the same room,
+        and its check is "the same red as the notice", so the remedy's tool is
+        visible beside the cause. Every clue says what
+        is wrong, not what to do.
+      counterplay: >-
+        H1a. USE tea towel on rubbish chute: item-tea-towel's card-owned
+        targetedUses row (rooms card, room-servants-hall) knots the towel
+        through the hatch cord and sets chute-lashed, the disarm flag. This
+        hazard's when excludes the lashed state, so the fall cannot fire once
+        the door is held. The towel is close at hand in the same room, so the fix
+        is in reach from the warning, and using the chute is what fires the
+        hazard, so leaving it alone avoids it too. The lashing command uses the towel, not
+        the chute, so it does not match this on-item-used trigger
+        (shared-rules.md §4). H1b. The once cap bounds a second use to no
+        further harm.
+      pillar: >-
+        P-b leads: the chute is the household's own machinery, the bin the house
+        keeps for what it no longer needs, and the restore is the house tidying
+        after itself. P-d follows: the fall is a brief comic indignity delivered
+        deadpan, and the house's calm backup is the punchline. P-c follows: the
+        slack cord and the checked towel are there to be read and used, and the
+        fix is competence rather than a key. P-a edges in: the house chooses
+        what to keep and what to restore, and it does not consult you.
+      notes: >-
+        Fairness. Three surfaces warn before the trigger (N6, H1): the room
+        sentence, the chute description and the towel's visible red check
+        close at hand. The counterplay is in the same room and inferable from the
+        slack cord (H1a). Harm is bounded to one message, one life and the
+        return to the entrance hall, the area start room, with items, puzzle
+        phase and topic progress intact (H1b, P5), and once: true caps a second
+        use, closing RC-HAZ-07. The failure names the cause, echoes the clue and
+        leaves a hypothesis (a towel through the cord), and it is a comic fall
+        into the house bin rather than an injury (N5). It never shames the
+        learner and never addresses them as a failure (N4). The hazard starts no
+        quiz, attaches no hint, changes no puzzle phase and touches no score.

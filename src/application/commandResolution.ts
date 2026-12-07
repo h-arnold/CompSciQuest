@@ -26,6 +26,11 @@ const DIRECTION_BY_TOKEN: ReadonlyMap<string, string> = new Map(
 const USE_PREPOSITIONS: ReadonlySet<string> = new Set(['on', 'with', 'using']);
 const PUT_PREPOSITIONS: ReadonlySet<string> = new Set(['in', 'into', 'on']);
 const UNLOCK_PREPOSITIONS: ReadonlySet<string> = new Set(['with', 'using']);
+const LOOK_IN_PREPOSITIONS: ReadonlySet<string> = new Set([
+  'in',
+  'inside',
+  'into',
+]);
 
 // The natural `unlock <target>` attempt names only the lock. Teach the
 // documented item-first form in voice rather than ending on a parser refusal
@@ -95,6 +100,28 @@ function directionCommand(token: string | undefined): Command | undefined {
     ? undefined
     : // DIRECTIONS is the canonical eight-value table, so its names are Directions.
       { kind: 'go', direction: name as Direction };
+}
+
+// `look in|inside|into <item>` reads as `use <item>`: looking into an item is
+// using it. `look at` is the examine multiword alias, so it never reaches this
+// mapping. Only a resolved item maps; an actor, scenery or unknown phrase keeps
+// the plain look (application-and-ui.md §5.2).
+function lookCommand(
+  tokens: readonly string[],
+  resolve: (phrase: string) => string | undefined,
+  bundle: ContentBundle,
+): Command {
+  const first = tokens[0];
+  if (first !== undefined && LOOK_IN_PREPOSITIONS.has(first)) {
+    const remainder = withoutLeadingArticle(tokens.slice(1));
+    if (remainder.length > 0) {
+      const id = resolve(remainder.join(' '));
+      if (id !== undefined && bundle.items.getById(id) !== undefined) {
+        return { kind: 'use', itemId: id };
+      }
+    }
+  }
+  return { kind: 'look' };
 }
 
 function noArgumentCommand(kind: string): Command | undefined {
@@ -211,6 +238,7 @@ function conversationCommand(
 function useCommand(
   tokens: readonly string[],
   resolve: (phrase: string) => string | undefined,
+  bundle: ContentBundle,
   unknown: () => Command,
 ): Command {
   const stripped = withoutLeadingArticle(tokens);
@@ -223,12 +251,18 @@ function useCommand(
       ? unknown()
       : { kind: 'use', itemId, targetId };
   }
+  const whole = resolve(stripped.join(' '));
+  // §5.2: a whole noun phrase naming one visible item is the used item, before
+  // the pair split. An actor or scenery name does not win, so `use dot` keeps
+  // its actor reading and the item-on-target pair below keeps working.
+  if (whole !== undefined && bundle.items.getById(whole) !== undefined) {
+    return { kind: 'use', itemId: whole };
+  }
   const pair = resolvePair(stripped, resolve);
   if (pair !== undefined) {
     return { kind: 'use', itemId: pair[0], targetId: pair[1] };
   }
-  const itemId = resolve(stripped.join(' '));
-  return itemId === undefined ? unknown() : { kind: 'use', itemId };
+  return whole === undefined ? unknown() : { kind: 'use', itemId: whole };
 }
 
 function putCommand(
@@ -236,20 +270,17 @@ function putCommand(
   resolve: (phrase: string) => string | undefined,
   unknown: () => Command,
 ): Command {
-  const separated = splitAt(tokens, PUT_PREPOSITIONS) ?? fallbackPair(tokens);
-  if (separated === undefined) return unknown();
-  const itemId = resolve(separated[0].join(' '));
-  const targetId = resolve(separated[1].join(' '));
-  return itemId === undefined || targetId === undefined
+  const separated = splitAt(tokens, PUT_PREPOSITIONS);
+  // With a preposition the item comes first; in the bare form both names may
+  // be multi-word, so split on resolvable halves instead of the last token
+  // (application-and-ui.md §5.1).
+  const pair =
+    separated === undefined
+      ? resolvePair(tokens, resolve)
+      : resolveTokenPair(separated, resolve);
+  return pair === undefined
     ? unknown()
-    : { kind: 'put', itemId, targetId };
-}
-
-function fallbackPair(
-  tokens: readonly string[],
-): readonly [readonly string[], readonly string[]] | undefined {
-  const split = tokens.length - 1;
-  return split > 0 ? [tokens.slice(0, split), tokens.slice(split)] : undefined;
+    : { kind: 'put', itemId: pair[0], targetId: pair[1] };
 }
 
 function resolveTokenPair(
@@ -327,7 +358,7 @@ function targetedCommand(
       return conversationCommand(verb, tokens, resolve, bundle, unknown);
     }
     case 'use': {
-      return useCommand(tokens, resolve, unknown);
+      return useCommand(tokens, resolve, bundle, unknown);
     }
     case 'put': {
       return putCommand(tokens, resolve, unknown);
@@ -350,18 +381,38 @@ function normaliseOptionText(value: string): string {
   return value.trim().toLocaleLowerCase('en-GB');
 }
 
+// The token shape of a bare number (combat.md §4): digits only. Shared by the
+// numeric answer seam, the conversation panel seam and the exact-text seam so
+// they cannot drift apart.
+const DIGITS_ONLY = /^\d+$/u;
+
 // A bare number is the documented bare form of `answer N` (combat.md §4),
-// but only while a quiz is active; elsewhere it stays a friendly unknown.
+// but only while a quiz is active; elsewhere it stays a friendly unknown. The
+// number is passed through even when it is not a safe integer: it cannot name
+// a displayed option, so the quiz owns the out-of-range rejection.
 function bareAnswerCommand(
   verb: string,
   state: GameState,
 ): Command | undefined {
-  if (!/^\d+$/u.test(verb)) return undefined;
-  const option = Number(verb);
-  if (!Number.isSafeInteger(option)) return undefined;
+  if (!DIGITS_ONLY.test(verb)) return undefined;
   return state.quiz.activeQuizId === undefined
     ? undefined
-    : { kind: 'answer', option };
+    : { kind: 'answer', option: Number(verb) };
+}
+
+// A bare number outside a quiz selects the panel item while a runtime
+// conversation session is open (application-and-ui.md §5). The index stays one
+// based. The NPC turn selects the exact enumerated topic from the menu rather
+// than matching free text.
+function barePanelCommand(verb: string, state: GameState): Command | undefined {
+  const bareAnswer = bareAnswerCommand(verb, state);
+  if (bareAnswer !== undefined) return bareAnswer;
+  const numeric = Number(verb);
+  return DIGITS_ONLY.test(verb) &&
+    Number.isSafeInteger(numeric) &&
+    conversationOf(state) !== undefined
+    ? { kind: 'select-topic', index: numeric }
+    : undefined;
 }
 
 function answerCommand(
@@ -408,6 +459,13 @@ function exactOptionAnswerCommand(
     questionId === undefined ? undefined : bundle.questions.getById(questionId);
   if (question === undefined) return undefined;
   const phrase = normaliseOptionText(raw);
+  // A digits-only token that is a safe integer is the bare `N` answer form
+  // (combat.md §4), never option text: the displayed number wins even when an
+  // option's text is the same digits. An unsafe integer cannot name a
+  // displayed option, so exact text still applies to it.
+  if (DIGITS_ONLY.test(phrase) && Number.isSafeInteger(Number(phrase))) {
+    return undefined;
+  }
   const index = question.options.findIndex(
     (option) => normaliseOptionText(option) === phrase,
   );
@@ -427,6 +485,7 @@ export function resolveGameCommand(
   const tokens = addressedActorTokens(parsed.verb, parsed.nounPhrases);
   const resolve = (phrase: string): string | undefined =>
     resolver.resolve(phrase, state, bundle);
+  if (parsed.verb === 'look') return lookCommand(tokens, resolve, bundle);
   const unknown = (reply?: string): Command =>
     reply === undefined
       ? { kind: 'unknown', raw }
@@ -439,20 +498,8 @@ export function resolveGameCommand(
   }
   if (parsed.verb === 'answer') return answerCommand(tokens, state, bundle);
   if (tokens.length === 0) {
-    const bareAnswer = bareAnswerCommand(parsed.verb, state);
-    if (bareAnswer !== undefined) return bareAnswer;
-    // A bare number outside a quiz selects the panel item while a runtime
-    // conversation session is open (application-and-ui.md §5). The index stays
-    // one based. The NPC turn selects the exact enumerated topic from the menu
-    // rather than matching free text.
-    const numeric = Number(parsed.verb);
-    if (
-      /^\d+$/u.test(parsed.verb) &&
-      Number.isSafeInteger(numeric) &&
-      conversationOf(state) !== undefined
-    ) {
-      return { kind: 'select-topic', index: numeric };
-    }
+    const barePanel = barePanelCommand(parsed.verb, state);
+    if (barePanel !== undefined) return barePanel;
   }
   if (parsed.verb === 'hint') {
     if (tokens.length === 0) return { kind: 'hint' };

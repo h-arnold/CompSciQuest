@@ -39,6 +39,7 @@ const targetedUseShape = z.object({
 });
 const itemShape = entryShape.extend({
   useText: useTextShape.optional(),
+  interactionText: useTextShape.optional(),
   unlockText: z.string().optional(),
   targetedUses: z.array(targetedUseShape).optional(),
   // D3: only the literal `duck` marks an optional collectible; any other
@@ -154,6 +155,8 @@ const AUTHORING_KEYS: ReadonlySet<string> = new Set([
   'withheld',
   'accuracy',
   'sources',
+  'blocker',
+  'tools',
 ]);
 
 const COLLECTION_KEYS: readonly string[] = [

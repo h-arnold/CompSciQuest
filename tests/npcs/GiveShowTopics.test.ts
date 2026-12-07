@@ -84,9 +84,9 @@ function handLines(events: readonly GameEvent[]): string[] {
   return messagesOf(events).filter((text) => text.startsWith('You hand '));
 }
 
-function protectedBundle(): ContentBundle {
+function protectedBundle(topicEffects: readonly Effect[] = []): ContentBundle {
   return sessionBundle({
-    topics: [objectTopic()],
+    topics: [objectTopic(topicEffects)],
     items: [
       {
         ...LAMP,
@@ -195,6 +195,24 @@ describe('give and show object topics (npcs.md §3, §4)', () => {
         (id) => id === 'lamp',
       ),
     ).toHaveLength(1);
+  });
+
+  it('ICP-GIVE-01: an authored give transfer still applies for a required item and speaks one hand line', () => {
+    const authoredTransfer: Effect = {
+      kind: 'transfer-item',
+      itemId: 'lamp',
+      fromOwnerId: 'player',
+      toOwnerId: FIRST_ACTOR_ID,
+    };
+    const bundle = protectedBundle([authoredTransfer]);
+    const state = sessionState();
+    const { game } = sessionGame({ bundle, state });
+
+    const events = game.submit(`give ${FIRST_ALIAS} lamp`);
+
+    expect(messagesOf(events)).not.toContain(PROTECTED_ITEM_REFUSAL);
+    expect(transfers(events)).toHaveLength(1);
+    expect(handLines(events)).toHaveLength(1);
   });
 
   it('P-02: a give resolves the direct object topic and opens the session', () => {

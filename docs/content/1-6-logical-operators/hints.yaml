@@ -1,0 +1,495 @@
+# hints card for 1-6-logical-operators: The Boole Study (playable pass).
+# Pinned by docs/content/topics/1-6-logical-operations.md §9 (stage 5,
+# user-approved: Cross Room Evidence). Every ladder targets logical-operators
+# plus its puzzle (H2a). Unlocks use only turns-since and hints-shown (H3).
+# No autoOfferAfter, because the pin has no automatic offer, and no
+# scorePenalty (P6). The scaffold's `kind: hints` is replaced by `kind: hint`.
+# Applicable rules: H1, H2, H2a, H3, P6, D2, D4, V1, N4, N8.
+kind: hint
+areaId: 1-6-logical-operators
+status: draft
+topicIds: [logical-operators]
+
+hintSequences:
+  - id: hint-and-trial
+    targets: [logical-operators, puzzle-and-trial, room-servants-hall]
+    levels:
+      - level: 1
+        text: |-
+          The bell board keeps a card in a careful hand: ONE BELL RINGS NOTHING. AND is at the board with both cords in his fists, and he will not be satisfied with one. He is never satisfied with one. The card and the under-butler are saying the same thing before you have rung a note.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-and-trial,
+            value: 4,
+          }
+      - level: 2
+        text: |-
+          AND reads 1 only when both of his inputs are 1. Two cords, two bells, and the pair answering together is the whole of his table. He does not care which cord goes first, only that both have gone. One is still waiting.
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-and-trial, value: 1 }
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: make AND serve by ringing both bell cords. Obstacle: the card says
+        one bell rings nothing and the second cord is still. Misconception: one
+        bell is enough, or the cords must be rung in a fixed order.
+      fairness: >-
+        The bell board card and AND's own line are the two N6 surfaces, and
+        neither is quoted in full. Level 1 points at the card and at AND's
+        refusal to be satisfied with one cord. Level 2 states the AND rule and
+        leaves both the pull and the order to the player. Both rungs are
+        state-independent: they describe the board and the rule, never how many
+        bells are currently rung, so a half-finished trial still reads true. The
+        turns-since unlock is genuine stuck evidence on the active puzzle, and
+        the hints-shown unlock paces the ladder. No level names a flag or a
+        command.
+      counterProducers:
+        'turns-since:puzzle-and-trial': PuzzleSystem
+        'hints-shown:hint-and-trial': show-hint
+
+  - id: hint-or-trial
+    targets: [logical-operators, puzzle-or-trial, room-servants-hall]
+    levels:
+      - level: 1
+        text: |-
+          The goal is a pot of tea, and OR is willing. Two burners wait under the kettle, and she has never once said which one she prefers. Read the range before you choose. The choosing is the only part she leaves to you, and she leaves all of it.
+        unlock:
+          { kind: counter-at-least, key: turns-since:puzzle-or-trial, value: 4 }
+      - level: 2
+        text: |-
+          OR gives 1 when either input is 1. One warm burner is a yes, and two is a warmer yes with more tea in it. Either burner warms the kettle, so the choice of which is yours. Then talk to her and choose the tea order from the list of options she offers. She will agree with whichever line you choose, so the choosing is the part she needs from you.
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-or-trial, value: 1 }
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: warm the kettle and give OR an order. Obstacle: the range is cold
+        and OR agrees with whichever choice you make, so the choosing is yours.
+        Misconception: both burners must be lit, or the order is optional.
+      fairness: >-
+        The cold range prose and OR's own line are the two N6 surfaces, and the
+        order line is not quoted. Level 1 states the goal and points at the two
+        burners without fixing a temperature. Level 2 states the OR rule, says
+        either burner will do and points at the tea order in her list of options.
+        Both rungs stay true after a burner is lit, and neither names a burner
+        as the right one. The turns-since unlock is genuine stuck evidence on
+        the active puzzle, and the hints-shown unlock paces the ladder. Residual
+        risk: the order is given through OR's conversation, so a player who has
+        not opened her menu gets the rule but not the way to say it. No level
+        names a flag or a command.
+      counterProducers:
+        'turns-since:puzzle-or-trial': PuzzleSystem
+        'hints-shown:hint-or-trial': show-hint
+
+  - id: hint-not-trial
+    targets: [logical-operators, puzzle-not-trial, room-back-stairs]
+    levels:
+      - level: 1
+        text: |-
+          The goal is one plain claim for NOT to weigh. He is the porter, and refusing is his whole employment. The sign above the door is a claim. The bolt below it is the truth. He will be much happier once you have noticed which is which, though he will not say so.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-not-trial,
+            value: 4,
+          }
+      - level: 2
+        text: |-
+          NOT takes one claim and flips it. 0 becomes 1, and 1 becomes 0, and he will stand there until you have said one of them out loud. The door is the truth here, so turn the sign until it shows what the door is. Then talk to him and choose the line from his list of options that says the same. Keep it to one plain claim. He does not want an argument. He wants something to refuse.
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-not-trial, value: 1 }
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: make the sign and the spoken claim agree with the bolted door.
+        Obstacle: the sign reads OPEN and the door is shut. Misconception: the
+        sign is the truth, or NOT wants a refusal rather than a plain claim.
+      fairness: >-
+        The sign and bolt prose and NOT's own line are the two N6 surfaces, and
+        the exact claim is not quoted. Level 1 sets the claim against the bolt
+        and names the goal. Level 2 states the NOT rule, asks for one flipped
+        claim and leaves the wording to the player. Both rungs read true after
+        the sign is turned, because they describe the claim and the bolt rather
+        than the sign's current face. The turns-since unlock is genuine stuck
+        evidence on the active puzzle, and the hints-shown unlock paces the
+        ladder. No level names a flag or a command.
+      counterProducers:
+        'turns-since:puzzle-not-trial': PuzzleSystem
+        'hints-shown:hint-not-trial': show-hint
+
+  - id: hint-xor-trial
+    targets: [logical-operators, puzzle-xor-trial, room-back-stairs]
+    levels:
+      - level: 1
+        text: |-
+          The goal is one course, served and named. The menu card is XOR's rule in her own capitals, and she has read it often enough to have opinions about punctuation. The two dishes are only the argument. She is not asking which is nicer. She is asking how many.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-xor-trial,
+            value: 4,
+          }
+      - level: 2
+        text: |-
+          XOR gives 1 when exactly one input is 1. One dish is a course. Two is a muddle, and a muddle is worse than nothing, which is a thing she has said more than once. Take one dish, only one. Then talk to her and choose the one-course line from the list of options she offers. She will serve what you name and set the other back without being asked. Do not offer her both to be kind.
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-xor-trial, value: 1 }
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: take exactly one course and say so once. Obstacle: the tray
+        carries two dishes under a one-course card. Misconception: both dishes
+        can be taken, or the saying is optional.
+      fairness: >-
+        The menu card and XOR's own line are the two N6 surfaces, and no dish
+        is named. Level 1 states the goal and points at the card as her rule.
+        Level 2 states the XOR rule and asks for one take and one saying,
+        leaving the dish and the words to the player. Both rungs stay true after
+        a dish is taken, because they describe the rule rather than the tray.
+        The turns-since unlock is genuine stuck evidence on the active puzzle,
+        and the hints-shown unlock paces the ladder. No level names a flag or a
+        command.
+      counterProducers:
+        'turns-since:puzzle-xor-trial': PuzzleSystem
+        'hints-shown:hint-xor-trial': show-hint
+
+  - id: hint-stamp-notation
+    targets: [logical-operators, puzzle-stamp-notation]
+    levels:
+      - level: 1
+        text: |-
+          The press plate is cut with four sockets and engraved with four marks, and the ledger lies open at its key. Four marks, four sockets, one for each. The key knows which mark belongs to which operator, and the press is not particular about the order they arrive in. It is only particular about being complete.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-stamp-notation,
+            value: 4,
+          }
+      - level: 2
+        text: |-
+          Read the key a line at a time. `A . B` is AND, the dot that wants both. `A + B` is OR, the plus that takes either. `A ⊕ B` is XOR, the ringed plus that takes exactly one. `NOT A` is NOT, the bar that flips what it sits over. Each mark is an operator's shorthand, and each sigil in your hand carries one of them. The ledger is not hiding anything. It is written in the household's own hand.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-stamp-notation,
+            value: 1,
+          }
+      - level: 3
+        text: |-
+          Read a line from the ledger and find the sigil carrying its mark. Use that sigil on the press, then read the next line. The sockets do not mind which line goes first, so let the ledger lead you. If a mark's sigil is still missing, the operator who owns it is below or above, and their trial is still unfinished. When all four are stamped, the press will know it and the ledger will read like the household's own handwriting.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-stamp-notation,
+            value: 2,
+          }
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: stamp all four marks into the ledger. Obstacle: the press has four
+        sockets and the sigils must be matched to their marks. Misconception:
+        the marks must be stamped in a fixed order, or a socket accepts any
+        sigil.
+      fairness: >-
+        The press plate and the ledger key are the two N6 surfaces. Level 1
+        points at both and says the press wants completeness, not order. Level 2
+        restates the key's four notations with their operators, the depth the
+        truth table item already teaches. Level 3 gives the read, match, stamp,
+        next procedure, says the order is free and points a missing sigil back
+        to its operator's trial below or above. The turns-since unlock is
+        genuine stuck evidence on the active puzzle, and the hints-shown unlocks
+        pace the ladder. No level names a flag or a command.
+      counterProducers:
+        'turns-since:puzzle-stamp-notation': PuzzleSystem
+        'hints-shown:hint-stamp-notation': show-hint
+
+  - id: hint-testimony-table
+    targets: [logical-operators, puzzle-testimony-table]
+    levels:
+      - level: 1
+        text: |-
+          The testimony sheet wants one row, and the house has already fixed it. The left bell cord downstairs is warm from a recent pull, so A is 1. The cold chalk table in the study gives the other value, so B is 0. Warm is 1, cold is 0. You do not have to guess the row. You have to carry it.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-testimony-table,
+            value: 5,
+          }
+      - level: 2
+        text: |-
+          Write the row down before you read another statement: A from the warm rope and B from the cold chalk table. Then take one statement at a time and work it with its operator's table. `A . B`, `A + B`, `A ⊕ B` and `NOT B`, all on the same row, one line at a time. One statement is false, and only the table will say which. The sheet is not asking you to be clever. It is asking you to be thorough.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-testimony-table,
+            value: 1,
+          }
+      - level: 3
+        text: |-
+          Each statement uses one operator's rule. The makers keep a standing word for visitors, so a call in the servants' hall or on the back stairs will tell you how each one thinks, and the chalked truth table in the study states the rules plainly. Then check the statement against the rule it uses.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-testimony-table,
+            value: 2,
+          }
+      - level: 4
+        text: |-
+          Work all four statements on your row and compare the four results. The statement that promised 1 and delivered 0 is the false one, and the maker who owns it is the one to see. Carry the black seal to that maker and show it. The seal does the naming, not your voice. If you are wrong, the maker will tell you so, and you will have lost nothing but a walk.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-testimony-table,
+            value: 3,
+          }
+    cooldownTurns: 3
+    authoring:
+      stalledStep: >-
+        Goal: name the one false statement on the row the house has fixed.
+        Obstacle: four statements, four makers and a row that must be read from
+        two rooms. Misconception: the loudest operator is the liar, or the row
+        can be guessed from the statements alone.
+      fairness: >-
+        The testimony sheet, the warm rope and the cold chalk table, and the
+        makers' own rules are the N6 surfaces, and none is quoted in full.
+        Level 1 fixes the row from the warm rope and the cold chalk table. Level
+        2 asks for the row in writing and one statement at a time against its
+        table. Level 3 points at the makers' standing words and the chalked
+        truth table, an invitation rather than a requirement, in rooms already
+        open. Level 4 asks for all four comparisons and the seal, and names no
+        operator. Residual risk: the makers' topics are conversation-gated, so
+        a player who has not met a maker gets the rule from the table but not
+        the visit. The turns-since unlock is genuine stuck evidence on the
+        active puzzle, and the hints-shown unlocks pace the ladder.
+      counterProducers:
+        'turns-since:puzzle-testimony-table': PuzzleSystem
+        'hints-shown:hint-testimony-table': show-hint
+
+  - id: hint-pantry-row
+    targets: [logical-operators, puzzle-pantry-row]
+    levels:
+      - level: 1
+        text: |-
+          The riddle plate is not a sentence. `A . NOT B` has two inputs and one output, and the safe wants the single row where the output is 1. Four rows exist and three are wrong. The plate is not asking you to try all four. It is asking you to work out which one.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-pantry-row,
+            value: 5,
+          }
+      - level: 2
+        text: |-
+          Read it as clauses. A is one lever and B is the other. `NOT B` flips the second, so it is true exactly when B is false. The dot between them is AND, so the whole expression is true only when A is true and the flipped B is true as well. Two little columns, one answer. That is the row.
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-pantry-row, value: 1 }
+      - level: 3
+        text: |-
+          The row note lies beside the tray on the back stairs, in a firm hand, with one row ringed. The chalked truth table in the study sets out the columns it was worked from. Read both before you use a lever, and both are in rooms you have already opened. Then come back to the levers.
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-pantry-row, value: 2 }
+      - level: 4
+        text: |-
+          Work the clause order before you use a lever. NOT takes the single input, so decide what B must be for NOT B to give 1, and whether that leaves the B lever up or down. Then decide what A must be for the AND to give 1 with it. Use lever A and lever B to match the row, then use the check plate. If it refuses, it springs them back, which is a second chance and not a punishment. Read the row again before you use them again.
+        unlock:
+          { kind: counter-at-least, key: hints-shown:hint-pantry-row, value: 3 }
+    cooldownTurns: 3
+    authoring:
+      stalledStep: >-
+        Goal: set the levers to the one row that satisfies A . NOT B. Obstacle:
+        the expression is in notation and a wrong row springs the levers back.
+        Misconception: the row can be read from the expression's look, or the
+        levers are set independently of the clause order.
+      fairness: >-
+        The riddle plate, the row note and the chalked truth table are the N6
+        surfaces, and none is quoted in full. Level 1 says the expression has
+        two inputs and one output and one wanted row. Level 2 reads each clause
+        in notation. Level 3 points at the row note and the chalked truth
+        table, both in rooms already open. Level 4 gives the clause-first
+        procedure, names the accepted lever and plate actions as observations,
+        and states no row value. The turns-since unlock is genuine stuck
+        evidence on the active puzzle, and the hints-shown unlocks pace the
+        ladder. Residual risk: the row note is on the back stairs, so a player
+        who has not read it still gets the clause method but not the worked
+        row.
+      counterProducers:
+        'turns-since:puzzle-pantry-row': PuzzleSystem
+        'hints-shown:hint-pantry-row': show-hint
+
+  - id: hint-operator-portraits
+    targets: [logical-operators, puzzle-operator-portraits]
+    levels:
+      - level: 1
+        text: |-
+          Four portraits carry columns on their backs, and four frames carry operator labels with blank columns at their feet. Each column is looking for the frame that can read it. A column is an operator's whole table written down the back of a face, so the frames are not decoration. They are the question.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-operator-portraits,
+            value: 5,
+          }
+      - level: 2
+        text: |-
+          The chalked AND table in the study sets the row order. Read it from the top: 0 0, then 0 1, then 1 0, then 1 1. Every column in the house is read in that same order, so a column of four figures can be lined up against it and checked row by row. Two figures is NOT's column, and it keeps the same order with one input. Four figures is everybody else.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-operator-portraits,
+            value: 1,
+          }
+      - level: 3
+        text: |-
+          The chalked truth table in the study carries all four columns at full size, AND, OR, XOR and NOT, and the operators keep a standing word for callers besides. Read a block against the column on a portrait's back, and the match becomes a comparison rather than a guess. A second opinion is in the servants' hall or on the stairs, if you want one.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-operator-portraits,
+            value: 2,
+          }
+      - level: 4
+        text: |-
+          Put one portrait in its frame, then check the frame's label against the column on its back. If they agree, go on to the next. If not, take it out and read the column again against the chalked table. The frames do not mind which one you fill first, and a portrait taken out costs you nothing. Four agreements and the wall is settled.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-operator-portraits,
+            value: 3,
+          }
+    cooldownTurns: 3
+    authoring:
+      stalledStep: >-
+        Goal: hang each portrait under the frame labelled with its operator.
+        Obstacle: a column on the back and a blank column on the frame, with no
+        row labels in either place. Misconception: the columns are in the order
+        the portraits were found, or a frame accepts any portrait.
+      fairness: >-
+        The portrait columns, the chalked truth table and the operators'
+        standing words are the N6 surfaces. Level 1 points at the columns and
+        blank frames. Level 2 gives the row order from the chalked table without
+        listing any column. Level 3 points at the table's four blocks and the
+        standing words, in rooms already open, without promising a retired
+        topic. Level 4 gives the put, check, next procedure and names no
+        operator. Every rung stays true after a portrait is hung, because the
+        frames and the columns persist. The turns-since unlock is genuine stuck
+        evidence on the active puzzle, and the hints-shown unlocks pace the
+        ladder.
+      counterProducers:
+        'turns-since:puzzle-operator-portraits': PuzzleSystem
+        'hints-shown:hint-operator-portraits': show-hint
+
+  - id: hint-compound-rows
+    targets: [logical-operators, puzzle-compound-rows]
+    levels:
+      - level: 1
+        text: |-
+          The bracketed line at the foot of the slate is `(A . B) + NOT A`, and the check dial waits on the desk. The four candles are the four rows and the dial is the reader. Work the line on paper before you light anything. The candles will still be there, and a row lit by mistake is a row you have to read twice.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-compound-rows,
+            value: 5,
+          }
+      - level: 2
+        text: |-
+          Work the bracket first. `A . B` is one column, 1 only where both inputs are 1. `NOT A` is a second column, flipped from A. The plus outside joins them with OR, so the final column is 1 wherever either inner column is 1. The dial will tell you which row you missed.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-compound-rows,
+            value: 1,
+          }
+      - level: 3
+        text: |-
+          The chalked truth table states both inner rules at full size: NOT flips one bit, and AND gives 1 only when both sides are 1. The operators keep a standing word for callers besides. Write the two inner columns beside the row numbers, 00, 01, 10 and 11, and leave the final column for the OR. The table is only four rows long. It does not need to be carried in your head.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-compound-rows,
+            value: 2,
+          }
+      - level: 4
+        text: |-
+          Fill the final column row by row. Use the spill on only the candles whose row carries a 1, snuff the ones that do not, then use the check dial. If it stops, it names the row that disagrees, so you can read that row again and change just that candle. The snuffer is there for a reason. Nothing about a wrong row is permanent.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-compound-rows,
+            value: 3,
+          }
+    cooldownTurns: 3
+    authoring:
+      stalledStep: >-
+        Goal: light every candle where (A . B) + NOT A is 1 and pass the dial.
+        Obstacle: the expression has a bracket, two inner columns and an outer
+        OR. Misconception: the rows can be lit from the expression's look, or
+        the bracket is worked last.
+      fairness: >-
+        The bracketed slate line, the chalked truth table and the operators'
+        standing words are the N6 surfaces, and the dial's blocked line is the
+        failure feedback. Level 1 points at the bracket and the dial and asks
+        for paper first. Level 2 works the inner columns and the outer OR
+        without listing a row. Level 3 points at the table's NOT and AND blocks
+        and the standing words, in rooms already open. Level 4 gives the spill,
+        snuff, use the dial procedure and lets the dial name a wrong row. Residual risk: the candle flags are
+        reversible, so a player can light and snuff without penalty, and no rung
+        says how many rows should be lit. The turns-since unlock is genuine
+        stuck evidence on the active puzzle, and the hints-shown unlocks pace
+        the ladder.
+      counterProducers:
+        'turns-since:puzzle-compound-rows': PuzzleSystem
+        'hints-shown:hint-compound-rows': show-hint
+
+  - id: hint-press-system-prompt
+    targets: [logical-operators, puzzle-press-system-prompt]
+    levels:
+      - level: 1
+        text: |-
+          The iron plate above the bed names what the press prints, and the ledger margin defines it: a prompt is the frame a model reads before it answers. The handle at the wheel is cold. The press is not waiting on you. It is waiting on the household.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: turns-since:puzzle-press-system-prompt,
+            value: 5,
+          }
+      - level: 2
+        text: |-
+          Six records hold it shut. The notation, the final exam, the testimony, the pantry, the portraits and the compound rows. Each is a household member's own work, and each was set somewhere in the house: marks at the press, an exam at the master's word, a dinner argument, a safe, a wall of faces and a table of candles. The testimony is two parts, the liar named and the quiz passed, and the handle turns when all of it agrees, and not before.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-press-system-prompt,
+            value: 1,
+          }
+      - level: 3
+        text: |-
+          Go round the household with the list. The operators keep their own in the servants' hall and on the back stairs, the study keeps the table's, the pantry keeps the safe's, and the notation is stamped in the notation cabinet at its press. The testimony has two parts, the liar named and the quiz passed, and the study is where the master sets the second. The master keeps the final exam too, and he sets it here at the prompt press. A record still out of order will show at its own place. When everything is warm, use press handle on press.
+        unlock:
+          {
+            kind: counter-at-least,
+            key: hints-shown:hint-press-system-prompt,
+            value: 2,
+          }
+    cooldownTurns: 2
+    authoring:
+      stalledStep: >-
+        Goal: warm the press and print the prompt once the six records are in
+        order and the testimony quiz is passed. Obstacle: the handle is cold
+        and the press answers to the household's records, not to force.
+        Misconception: the handle alone opens it, one record can be skipped, or
+        the testimony is done when the liar is named.
+      fairness: >-
+        The iron plate, the ledger margin and the master's dismissal are the N6
+        surfaces, and none is quoted in full. Level 1 points at the plate, the
+        margin and the cold handle. Level 2 names the six records as a set with
+        one household image each and says the testimony is two parts. Level 3
+        sends the player round the household to check each record, the notation
+        cabinet, the testimony quiz in the study and the master's exam at the
+        prompt press included, names none as missing, then closes with the
+        accepted command, use press handle on press. The turns-since
+        unlock is genuine stuck evidence on the active puzzle, and the
+        hints-shown unlocks pace the ladder. Residual risk: the six records and
+        the testimony quiz are checked across the house, so the rung is a walk
+        as much as a hint.
+      counterProducers:
+        'turns-since:puzzle-press-system-prompt': PuzzleSystem
+        'hints-shown:hint-press-system-prompt': show-hint

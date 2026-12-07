@@ -98,9 +98,10 @@ function movesTo(
 }
 
 // GLO-S5: the put and take lines route the item name through withArticle but
-// hard-code `the` before the container name (src/core/commands/verbs/index.ts
-// putResultText and the take-from-container line). A block-capital container
-// name is a proper name and prints verbatim (application-and-ui.md §5.3).
+// hard-code `the` before the container name
+// (src/core/commands/verbs/itemHandlers.ts putResultText and the
+// take-from-container line). A block-capital container name is a proper name
+// and prints verbatim (application-and-ui.md §5.3).
 const PARTICLE_CABINET_NAME = 'PARTICLE CABINET';
 
 describe('transport line display names (application-and-ui.md §5.3)', () => {
