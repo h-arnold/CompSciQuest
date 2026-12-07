@@ -175,9 +175,11 @@ with no text) and the PUT path can succeed for the same pair, the USE handler
 replies with one in-voice line naming the working verb. It changes no state and
 never executes the PUT.
 
-"The PUT path can succeed" reuses the PUT handler's own preconditions: a row
-matches, it is not a destructive row with an uncarried item, and the item is not
-protected by an unsolved puzzle. The row lookup is extracted from
+"The PUT path can succeed" is decided by `putInteraction()` plus
+`putRefusal()` alone: a row matches and the refusal allows it. A matched
+non-destructive row is not suppressed because an unsolved puzzle still requires
+the put item, since `put` succeeds there. A destructive row with an uncarried
+item keeps the generic refusal. The row lookup is extracted from
 `putInteraction()` so there is one matcher, not two.
 
 The nudge fires for both `use X on Y` and the bare pair form `use X Y`, and the
