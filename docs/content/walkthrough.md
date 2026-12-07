@@ -942,7 +942,9 @@ The system-prompt beat frames `ai-ethics-and-implications` (in progress,
 Life arithmetic: entering `area-1-6-concourse`, then
 `area-1-6-logical-operators`, each resets lives to 3 (area change). No hazard
 costs a life on this route: the valve key is carried before the back stairs are
-climbed, and the kitchen bell is never rung. **End state: 3 of 3 lives.**
+climbed, the kitchen bell is never rung, and the rubbish chute is lashed with the
+tea towel before it is looked into, or not looked into at all. **End state: 3 of
+3 lives.**
 
 - **32 — Hub hand-off.** From `room-network-hub`, `in` → `room-1-6-concourse`
   (area change; lives reset). The Garden Gate: the walled front garden, wet
@@ -965,6 +967,14 @@ climbed, and the kitchen bell is never rung. **End state: 3 of 3 lives.**
   (`item-sigil-plus`, `or-recruited`); **`quiz-or`** (3 q) → pass. **PUT AND
   portrait in AND frame**; **PUT OR portrait in OR frame**. Do not ring the
   hand bell: `hazard-pop-quiz` triggers on it.
+  **Optional, the rubbish chute:** the chute is set in the servants' hall wall.
+  **USE tea towel on chute** → `chute-lashed`, which disarms the fall. Looking
+  in without lashing (`look in chute` or `use chute`) → `hazard-rubbish-chute`,
+  one life and a return to the entrance hall, once only. Putting any carried
+  item in destroys it (`/dev/null`), but items still needed by an unsolved
+  puzzle, an unpassed win-gating quiz or an exit whose target room still needs a
+  producer are refused. Putting the Comic Sans cartridge from the Relay Hall in
+  instead destroys it and grants one life.
 - **35 — Up → hall; up → `room-back-stairs`.** Carrying the valve key, so
   `hazard-boiler-overheat` does not fire on entry (its `has-item` arm). Ask
   **`topic-not-trial-clue`** and **`topic-xor-trial-clue`** before their trials.
@@ -1029,46 +1039,50 @@ climbed, and the kitchen bell is never rung. **End state: 3 of 3 lives.**
 
 ### 9.3 Gate conditions and their in-world satisfaction
 
-| Gate                     | Condition                                                              | Satisfied at                           |
-| ------------------------ | ---------------------------------------------------------------------- | -------------------------------------- |
-| Hub `in` → concourse     | none                                                                   | step 32                                |
-| Concourse `north` → hall | none                                                                   | step 33                                |
-| Hall's four exits        | none                                                                   | steps 34–36                            |
-| Study `north` → cabinet  | `has-item` for any two of the four sigils                              | step 38 (all four held since 34–35)    |
-| Cabinet `north` → press  | `has-item` for all four sigils                                         | step 40                                |
-| Seal show                | `in-room: room-servants-hall` (AND recruited)                          | step 36                                |
-| Testimony solve          | `testimony-liar-named` AND `and-recruited`                             | step 36 (AND recruited at 34)          |
-| Compound solve           | `compound-rows-lit` AND AND, OR and NOT recruited                      | step 37 (all recruited by 35)          |
-| Press handle             | the six records AND `quiz-passed:quiz-testimony`                       | step 41 (records by 35–40, quiz at 36) |
-| Press puzzle             | `press-warmed` AND the six records                                     | step 41                                |
-| Confession entry         | `boole-unmasked` and `in-room room-prompt-press`                       | step 42                                |
-| Confession               | `boole-unmasked`, then the node's ordered gates                        | steps 42–44                            |
-| Settled lines            | `study-settled` AND `actorstate-boole-gone`                            | step 45                                |
-| Compound quiz            | NOT trial, `table-tested`, the negation sigil, `actorstate-boole-gone` | step 46                                |
+| Gate                     | Condition                                                              | Satisfied at                                                    |
+| ------------------------ | ---------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Hub `in` → concourse     | none                                                                   | step 32                                                         |
+| Concourse `north` → hall | none                                                                   | step 33                                                         |
+| Hall's four exits        | none                                                                   | steps 34–36                                                     |
+| Study `north` → cabinet  | `has-item` for any two of the four sigils                              | step 38 (all four held since 34–35)                             |
+| Cabinet `north` → press  | `has-item` for all four sigils                                         | step 40                                                         |
+| Seal show                | `in-room: room-servants-hall` (AND recruited)                          | step 36                                                         |
+| Testimony solve          | `testimony-liar-named` AND `and-recruited`                             | step 36 (AND recruited at 34)                                   |
+| Compound solve           | `compound-rows-lit` AND AND, OR and NOT recruited                      | step 37 (all recruited by 35)                                   |
+| Press handle             | the six records AND `quiz-passed:quiz-testimony`                       | step 41 (records by 35–40, quiz at 36)                          |
+| Press puzzle             | `press-warmed` AND the six records                                     | step 41                                                         |
+| Confession entry         | `boole-unmasked` and `in-room room-prompt-press`                       | step 42                                                         |
+| Confession               | `boole-unmasked`, then the node's ordered gates                        | steps 42–44                                                     |
+| Settled lines            | `study-settled` AND `actorstate-boole-gone`                            | step 45                                                         |
+| Compound quiz            | NOT trial, `table-tested`, the negation sigil, `actorstate-boole-gone` | step 46                                                         |
+| Chute fall               | `on-item-used item-rubbish-chute` AND `not chute-lashed`               | avoided at step 34 (not looked in) or disarmed by the tea towel |
 
 The two hazards against the route: `hazard-boiler-overheat` (`on-room-enter`,
 unless `boiler-cooled` or carrying the valve key) never fires, because the key is
 carried at step 35 and the valve then sets `boiler-cooled`; `hazard-pop-quiz`
 (`on-item-used` of the hand bell, unless `pop-quiz-muffled`) never fires,
-because the bell is never rung, and the tea towel could muzzle it.
+because the bell is never rung, and the tea towel could muzzle it. The third,
+`hazard-rubbish-chute` (`on-item-used` of the chute, unless `chute-lashed`),
+never fires on the route, because the chute is not looked into, and the tea
+towel disarms it if it is.
 
 ### 9.4 Reachability table (Zone B)
 
 Every declared entity is reachable or triggerable before the end state.
 
-| Entity                                                                                                                                                                    | Covered at                                                                                                                  |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `room-1-6-concourse`                                                                                                                                                      | step 32                                                                                                                     |
-| The seven Zone B rooms (`room-entrance-hall` as `startRoomId`, the study, servants' hall, pantry, back stairs, notation cabinet, prompt press)                            | steps 33–46                                                                                                                 |
-| 56 items: hall 2, study 11 plus the goose inside the ornament box, servants' hall 16, back stairs 13, pantry 5, cabinet 3, press 4 plus the prompt sheet inside the press | examined, taken or used at the covering steps; the duck is `item-wooden-goose`, revealed from the ornament box in the study |
-| `npc-boole` (11 topics) and `node-boole-confession` (4 topics)                                                                                                            | steps 33, 36, 40, 42–44                                                                                                     |
-| `npc-and-operator` (6 topics) and `npc-or-operator` (9)                                                                                                                   | steps 34, 36, 45                                                                                                            |
-| `npc-xor-operator` (9 topics) and `npc-not-operator` (9)                                                                                                                  | steps 35, 45, 46                                                                                                            |
-| Seven quizzes, 24 questions                                                                                                                                               | steps 34, 35, 36, 40, 46                                                                                                    |
-| Ten puzzles                                                                                                                                                               | steps 34–41                                                                                                                 |
-| Two hazard triggers                                                                                                                                                       | steps 34–35 (both avoided)                                                                                                  |
-| Ten hint ladders                                                                                                                                                          | every target is step-covered: trial ladders 34–35, stamp 38, testimony 36, pantry 39, portraits 35, compound 37, press 41   |
-| All 16 exits in the extension (hub 1, concourse 2, Zone B 13)                                                                                                             | steps 32–46                                                                                                                 |
+| Entity                                                                                                                                                                   | Covered at                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `room-1-6-concourse`                                                                                                                                                     | step 32                                                                                                                     |
+| The seven Zone B rooms (`room-entrance-hall` as `startRoomId`, the study, servants' hall, pantry, back stairs, notation cabinet, prompt press)                           | steps 33–46                                                                                                                 |
+| 62 items: hall 3, study 13, servants' hall 17, back stairs 15, pantry 5, cabinet 3, press 4 plus the goose inside the ornament box and the prompt sheet inside the press | examined, taken or used at the covering steps; the duck is `item-wooden-goose`, revealed from the ornament box in the study |
+| `npc-boole` (14 topics) and `node-boole-confession` (4 topics)                                                                                                           | steps 33, 36, 40, 42–44; the incidental hall and study topics at steps 33–36                                                |
+| `npc-and-operator` (6 topics) and `npc-or-operator` (9)                                                                                                                  | steps 34, 36, 45                                                                                                            |
+| `npc-xor-operator` (9 topics) and `npc-not-operator` (9)                                                                                                                 | steps 35, 45, 46                                                                                                            |
+| Seven quizzes, 24 questions                                                                                                                                              | steps 34, 35, 36, 40, 46                                                                                                    |
+| Ten puzzles                                                                                                                                                              | steps 34–41                                                                                                                 |
+| Three hazard triggers                                                                                                                                                    | steps 34–35 (all avoided; the chute is optional)                                                                            |
+| Ten hint ladders                                                                                                                                                         | every target is step-covered: trial ladders 34–35, stamp 38, testimony 36, pantry 39, portraits 35, compound 37, press 41   |
+| All 16 exits in the extension (hub 1, concourse 2, Zone B 13)                                                                                                            | steps 32–46                                                                                                                 |
 
 ### 9.5 Per-topic evidence completion (Zone B)
 
@@ -1102,3 +1116,13 @@ soft-lock: the sigils are never consumed, the candles are reversible, the levers
 reset, and every requirement has a producer. W6 remains: the content-handoff
 fixtures expect 27 cards and must be reconciled after the catalogues are
 regenerated, and the interaction graph is regenerated.
+
+**Post-acceptance slices (2026-12-06/07).** After this trace was accepted, the
+area gained incidental enrichment (coal-fire and waste-paper-basket fixtures,
+Boole's clock, fire and ornament-box topics) and the rubbish chute (item,
+fall hazard, tea-towel disarm, destructive put, Comic Sans life reward). The
+chute's destructive put went through three V4 review rounds, all fixed and
+re-reviewed, which hardened the engine's item protection: it now closes over
+puzzle requirements, win-gating quizzes and exits into unvisited or still-needed
+rooms. The reachability counts above are updated to the current cards. These
+slices add no win-set change: the score stays 19 and the win path is unchanged.

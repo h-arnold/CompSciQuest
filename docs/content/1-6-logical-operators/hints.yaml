@@ -462,7 +462,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          Go round the household with the list. The operators keep their own in the servants' hall and on the back stairs, the study keeps the table's, the pantry keeps the safe's, and the notation is stamped in the notation cabinet at its press. The testimony has two parts, the liar named and the quiz passed, and the study is where the master sets the second. The master keeps the final exam too, and he sets it here at the prompt press. A record still out of order will show at its own place. When everything is warm, use the handle.
+          Go round the household with the list. The operators keep their own in the servants' hall and on the back stairs, the study keeps the table's, the pantry keeps the safe's, and the notation is stamped in the notation cabinet at its press. The testimony has two parts, the liar named and the quiz passed, and the study is where the master sets the second. The master keeps the final exam too, and he sets it here at the prompt press. A record still out of order will show at its own place. When everything is warm, use press handle on press.
         unlock:
           {
             kind: counter-at-least,
@@ -484,8 +484,8 @@ hintSequences:
         one household image each and says the testimony is two parts. Level 3
         sends the player round the household to check each record, the notation
         cabinet, the testimony quiz in the study and the master's exam at the
-        prompt press included, names none as missing, then gives the handle
-        procedure. The turns-since
+        prompt press included, names none as missing, then closes with the
+        accepted command, use press handle on press. The turns-since
         unlock is genuine stuck evidence on the active puzzle, and the
         hints-shown unlocks pace the ladder. Residual risk: the six records and
         the testimony quiz are checked across the house, so the rung is a walk

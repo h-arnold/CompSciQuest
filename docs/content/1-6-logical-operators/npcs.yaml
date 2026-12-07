@@ -45,6 +45,8 @@ authoring:
       topics on not in-node against in-node and not boole-unmasked against
       boole-unmasked, and the clock and fire differ from the ornament box on
       in-room (the hall against the study). Both catch alls are skipped.
+      topic-or-black-seal also requires has-item item-black-seal, which only
+      narrows it, so every pair it takes part in stays exclusive or improves.
     - >-
       Room scoping: the testimony topics are offered in the study, where the
       testimony sheet and the black seal are. The final-exam topics are offered
@@ -1172,6 +1174,7 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-servants-hall }
+        - { kind: has-item, itemId: item-black-seal }
         - {
             kind: not,
             of: { kind: puzzle-solved, puzzleId: puzzle-testimony-table },

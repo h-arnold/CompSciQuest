@@ -149,7 +149,7 @@ rooms:
     description: |-
       You come down into the servants' hall, a low room of scrubbed tables and a range gone cold. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} wait under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
 
-      The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} is folded beside it, and the ${item:item-valve-key} hangs from a nail. A ${item:item-rubbish-chute} is set in the far wall, its square hatch ajar and its cord hanging loose. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet.
+      The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} is close at hand, and the ${item:item-valve-key} hangs from a nail. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet.
     topicIds: [logical-operators]
     exits:
       - { direction: up, to: room-entrance-hall }
@@ -921,13 +921,15 @@ items:
     portable: false
     description: >-
       A brass hand bell on the long scrubbed table, its clapper wrapped in a
-      scrap of red cloth. A card beside it reads: IF THIS BELL RINGS, THE
-      EXAMINATION BEGINS. The cloth is tied with a neat knot, and the bell's
-      handle is polished by a firm grip.
+      scrap of red cloth thin enough to show the brass beneath. A card beside it
+      reads: IF THIS BELL RINGS, THE EXAMINATION BEGINS. The cloth is knotted
+      neatly and far too thin to smother the note, and the handle is polished by
+      a firm grip.
     useText:
       success: >-
-        You ring the bell. The red cloth dulls the note to a thud that still
-        carries.
+        You ring the bell. The red cloth takes the edge off the note and nothing
+        more, and without the tea towel the thud would carry through the
+        kitchen. The tea towel has the weight to muffle it.
     initialRoom: room-servants-hall
     authoring:
       useNotes: >-
@@ -1063,15 +1065,23 @@ items:
       A small oil portrait of a broad man with two bell cords over one
       shoulder, his expression hopeful. On the back, a column is pencilled: 0,
       0, 0, 1. The paint is fresh enough to shine.
-    useText:
+    interactionText:
       success: >-
         The AND portrait settles into its frame. The column on its back lines
         up with the frame's brass label, and both read the same.
+    useText:
+      success: >-
+        The AND portrait is a broad man with two bell cords over one shoulder,
+        and he looks hopeful in a way that needs a frame around it. Without the
+        AND frame, the column on his back has no brass label to meet, so he must
+        be put into it.
     initialRoom: room-servants-hall
     authoring:
       useNotes: >-
-        PUT AND portrait in AND frame: code-owned PUT row with speaksItemText,
-        so it speaks this useText.success and sets portrait-and-hung.
+        PUT AND portrait in AND frame: code-owned PUT row with speaksItemText
+        reads interactionText.success first, so it speaks the placement line and
+        sets portrait-and-hung. A bare USE speaks useText.success, which says the
+        portrait needs its frame.
 
   - id: item-portrait-or
     name: OR portrait
@@ -1081,15 +1091,22 @@ items:
       A small oil portrait of a woman with a tea strainer and an easy smile. On
       the back, a column is pencilled: 0, 1, 1, 1. The hook on its back is
       polished from hanging.
-    useText:
+    interactionText:
       success: >-
         The OR portrait settles into its frame. The column on its back lines up
         with the frame's brass label, and both read the same.
+    useText:
+      success: >-
+        The OR portrait shows a woman with a tea strainer and an easy smile,
+        and she seems content to wait. She still needs the OR frame, where her
+        column can meet its brass label, so put her into it.
     initialRoom: room-servants-hall
     authoring:
       useNotes: >-
-        PUT OR portrait in OR frame: code-owned PUT row with speaksItemText, so
-        it speaks this useText.success and sets portrait-or-hung.
+        PUT OR portrait in OR frame: code-owned PUT row with speaksItemText
+        reads interactionText.success first, so it speaks the placement line and
+        sets portrait-or-hung. A bare USE speaks useText.success, which says the
+        portrait needs its frame.
 
   - id: item-frame-and
     name: AND frame
@@ -1295,15 +1312,22 @@ items:
       A small oil portrait of a sharp woman holding one plate and no second
       one. On the back, a column is pencilled: 0, 1, 1, 0. Her expression is
       decided.
-    useText:
+    interactionText:
       success: >-
         The XOR portrait settles into its frame. The column on its back lines
         up with the frame's brass label, and both read the same.
+    useText:
+      success: >-
+        The XOR portrait is a sharp woman holding one plate and no second one,
+        decided as a verdict. She needs the XOR frame before her column can be
+        read against a label, so put her into it.
     initialRoom: room-back-stairs
     authoring:
       useNotes: >-
-        PUT XOR portrait in XOR frame: code-owned PUT row with speaksItemText,
-        so it speaks this useText.success and sets portrait-xor-hung.
+        PUT XOR portrait in XOR frame: code-owned PUT row with speaksItemText
+        reads interactionText.success first, so it speaks the placement line and
+        sets portrait-xor-hung. A bare USE speaks useText.success, which says the
+        portrait needs its frame.
 
   - id: item-portrait-not
     name: NOT portrait
@@ -1313,15 +1337,22 @@ items:
       A small oil portrait of a thin man with his back half turned and one
       eyebrow raised. On the back, a column is pencilled: 1, 0. He looks as if
       he has already refused the frame.
-    useText:
+    interactionText:
       success: >-
         The NOT portrait settles into its frame. The column on its back lines
         up with the frame's brass label, and both read the same.
+    useText:
+      success: >-
+        The NOT portrait is a thin man with his back half turned and one eyebrow
+        raised, and he looks as though he expects to be argued with. His column
+        needs the NOT frame's label, so put him into it.
     initialRoom: room-back-stairs
     authoring:
       useNotes: >-
-        PUT NOT portrait in NOT frame: code-owned PUT row with speaksItemText,
-        so it speaks this useText.success and sets portrait-not-hung.
+        PUT NOT portrait in NOT frame: code-owned PUT row with speaksItemText
+        reads interactionText.success first, so it speaks the placement line and
+        sets portrait-not-hung. A bare USE speaks useText.success, which says the
+        portrait needs its frame.
 
   - id: item-frame-xor
     name: XOR frame

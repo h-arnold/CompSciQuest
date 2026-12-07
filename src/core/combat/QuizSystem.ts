@@ -15,7 +15,7 @@ export interface QuizSystemDependencies {
 
 export const NO_QUESTION_MESSAGE =
   'That attempt is closed. Ask the AI about the orientation to begin again.';
-const OUT_OF_RANGE = 'That answer is not one of the choices.';
+export const OUT_OF_RANGE = 'That answer is not one of the choices.';
 
 function message(text: string): Effect {
   return { kind: 'message', text };

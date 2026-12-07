@@ -381,18 +381,23 @@ function normaliseOptionText(value: string): string {
   return value.trim().toLocaleLowerCase('en-GB');
 }
 
+// The token shape of a bare number (combat.md §4): digits only. Shared by the
+// numeric answer seam, the conversation panel seam and the exact-text seam so
+// they cannot drift apart.
+const DIGITS_ONLY = /^\d+$/u;
+
 // A bare number is the documented bare form of `answer N` (combat.md §4),
-// but only while a quiz is active; elsewhere it stays a friendly unknown.
+// but only while a quiz is active; elsewhere it stays a friendly unknown. The
+// number is passed through even when it is not a safe integer: it cannot name
+// a displayed option, so the quiz owns the out-of-range rejection.
 function bareAnswerCommand(
   verb: string,
   state: GameState,
 ): Command | undefined {
-  if (!/^\d+$/u.test(verb)) return undefined;
-  const option = Number(verb);
-  if (!Number.isSafeInteger(option)) return undefined;
+  if (!DIGITS_ONLY.test(verb)) return undefined;
   return state.quiz.activeQuizId === undefined
     ? undefined
-    : { kind: 'answer', option };
+    : { kind: 'answer', option: Number(verb) };
 }
 
 // A bare number outside a quiz selects the panel item while a runtime
@@ -403,7 +408,7 @@ function barePanelCommand(verb: string, state: GameState): Command | undefined {
   const bareAnswer = bareAnswerCommand(verb, state);
   if (bareAnswer !== undefined) return bareAnswer;
   const numeric = Number(verb);
-  return /^\d+$/u.test(verb) &&
+  return DIGITS_ONLY.test(verb) &&
     Number.isSafeInteger(numeric) &&
     conversationOf(state) !== undefined
     ? { kind: 'select-topic', index: numeric }
@@ -454,6 +459,13 @@ function exactOptionAnswerCommand(
     questionId === undefined ? undefined : bundle.questions.getById(questionId);
   if (question === undefined) return undefined;
   const phrase = normaliseOptionText(raw);
+  // A digits-only token that is a safe integer is the bare `N` answer form
+  // (combat.md §4), never option text: the displayed number wins even when an
+  // option's text is the same digits. An unsafe integer cannot name a
+  // displayed option, so exact text still applies to it.
+  if (DIGITS_ONLY.test(phrase) && Number.isSafeInteger(Number(phrase))) {
+    return undefined;
+  }
   const index = question.options.findIndex(
     (option) => normaliseOptionText(option) === phrase,
   );

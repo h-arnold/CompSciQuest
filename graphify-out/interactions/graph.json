@@ -25024,7 +25024,9 @@
         "matchKind": "show",
         "itemIds": [
           "item-black-seal"
-        ]
+        ],
+        "conditionKind": "has-item",
+        "itemId": "item-black-seal"
       }
     },
     {

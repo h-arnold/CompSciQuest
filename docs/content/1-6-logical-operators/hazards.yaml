@@ -106,8 +106,10 @@ hazards:
         a paper with a red border and a pencil on a string." The bell item adds
         "IF THIS BELL RINGS, THE EXAMINATION BEGINS", and its useText confirms
         the act:
-        "You ring the bell. The red cloth dulls the note to a thud that still
-        carries." The red notice repeats "EXAMINATION IN PROGRESS". The tea
+        "You ring the bell. The red cloth takes the edge off the note and
+        nothing more, and the thud of it still carries through the kitchen. The
+        tea towel is the thing with weight enough to muffle it." The red notice
+        repeats "EXAMINATION IN PROGRESS". The tea
         towel is folded beside the bell, and its check is "the same red as the
         notice", so the room shows both the cause and the remedy's tool. They
         say what is wrong, not what to do.
@@ -169,7 +171,8 @@ hazards:
       telegraph: >-
         H1. In the rooms card, room-servants-hall paragraph 2, read on entry
         before the chute is used: "A rubbish chute is set in the far wall, its
-        square hatch ajar and its cord hanging loose." The chute item, read
+        square hatch and its cord the only things between the kitchen and the
+        dark below." The chute item, read
         before USE, adds: "Beyond it the shaft drops further than the house is
         tall, and the air rising from it is cold and smells of iron and nothing
         at all, as if the house has been throwing things in for years and kept
