@@ -2,6 +2,7 @@
 // normalisation, full and head matching and regular plural equivalence, so
 // items, actors and scenery all resolve through one rule. It knows nothing
 // about rooms, visibility or content: callers pass the candidates.
+import { LEADING_ARTICLES } from '../displayNames';
 
 export type NameKind = 'object' | 'scenery';
 
@@ -45,6 +46,18 @@ function normalise(phrase: string): string {
 function wordsOf(phrase: string): readonly string[] {
   const normalised = normalise(phrase);
   return normalised.length === 0 ? [] : normalised.split(' ');
+}
+
+// One leading article is a display form, never part of a name
+// (parser-prose-surface.md §2). The phrase is trimmed and lowercased first, so
+// both typed token phrases and authored names are accepted; at most one
+// article token is dropped, so a doubled article never strips twice.
+export function stripLeadingArticle(phrase: string): string {
+  const words = wordsOf(phrase);
+  const first = words[0];
+  return first !== undefined && LEADING_ARTICLES.has(first)
+    ? words.slice(1).join(' ')
+    : words.join(' ');
 }
 
 // Regular English plural of one word, best effort and dictionary-free. A final

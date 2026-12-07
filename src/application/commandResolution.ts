@@ -4,9 +4,9 @@
 import type { ContentBundle } from '../content/ContentBundle';
 import { DIRECTIONS } from '../core/commands/CommandTable';
 import type { Command } from '../core/commands/Command';
+import { stripLeadingArticle } from '../core/commands/NameMatching';
 import { createNameResolver } from '../core/commands/NameResolver';
 import { parse } from '../core/commands/Parser';
-import { LEADING_ARTICLES } from '../core/displayNames';
 import type { GameState } from '../core/GameState';
 import { conversationOf } from '../core/npcs/ConversationFlow';
 import type { Direction } from '../types/domain';
@@ -41,32 +41,6 @@ const UNLOCK_NUDGE = 'That lock wants a key in hand. Try the key first.';
 // spaces. Compare a typed phrase against IDs under the same spelling.
 function idAsTyped(id: string): string {
   return id.replaceAll('-', ' ');
-}
-
-// A leading article is a display form, not part of an addressed actor alias.
-// Only the talk-to seam drops it there, and `use` drops one per noun phrase;
-// every other verb keeps the typed phrase verbatim (application-and-ui.md
-// §5.2/§5.3, npcs.md §3).
-function addressedActorTokens(
-  verb: string,
-  tokens: readonly string[],
-): readonly string[] {
-  const first = tokens[0];
-  return verb === 'talk-to' &&
-    first !== undefined &&
-    LEADING_ARTICLES.has(first)
-    ? tokens.slice(1)
-    : tokens;
-}
-
-// A leading article is a display form, not part of a content name. The `use`
-// verb drops one leading article per noun phrase before name resolution,
-// matching the talk-to seam (application-and-ui.md §5.2; npcs.md §3).
-function withoutLeadingArticle(tokens: readonly string[]): readonly string[] {
-  const first = tokens[0];
-  return first !== undefined && LEADING_ARTICLES.has(first)
-    ? tokens.slice(1)
-    : tokens;
 }
 
 // Only puzzle and hint sequence IDs address a ladder explicitly (hints.md §3).
@@ -113,7 +87,7 @@ function lookCommand(
 ): Command {
   const first = tokens[0];
   if (first !== undefined && LOOK_IN_PREPOSITIONS.has(first)) {
-    const remainder = withoutLeadingArticle(tokens.slice(1));
+    const remainder = tokens.slice(1);
     if (remainder.length > 0) {
       const id = resolve(remainder.join(' '));
       if (id !== undefined && bundle.items.getById(id) !== undefined) {
@@ -241,24 +215,23 @@ function useCommand(
   bundle: ContentBundle,
   unknown: () => Command,
 ): Command {
-  const stripped = withoutLeadingArticle(tokens);
-  const separated = splitAt(stripped, USE_PREPOSITIONS);
+  const separated = splitAt(tokens, USE_PREPOSITIONS);
   if (separated !== undefined) {
     const [itemTokens, targetTokens] = separated;
     const itemId = resolve(itemTokens.join(' '));
-    const targetId = resolve(withoutLeadingArticle(targetTokens).join(' '));
+    const targetId = resolve(targetTokens.join(' '));
     return itemId === undefined || targetId === undefined
       ? unknown()
       : { kind: 'use', itemId, targetId };
   }
-  const whole = resolve(stripped.join(' '));
+  const whole = resolve(tokens.join(' '));
   // §5.2: a whole noun phrase naming one visible item is the used item, before
   // the pair split. An actor or scenery name does not win, so `use dot` keeps
   // its actor reading and the item-on-target pair below keeps working.
   if (whole !== undefined && bundle.items.getById(whole) !== undefined) {
     return { kind: 'use', itemId: whole };
   }
-  const pair = resolvePair(stripped, resolve);
+  const pair = resolvePair(tokens, resolve);
   if (pair !== undefined) {
     return { kind: 'use', itemId: pair[0], targetId: pair[1] };
   }
@@ -324,10 +297,10 @@ function unlockCommand(
 }
 
 // `talk-to`, `ask` and `tell` address an actor before an optional `about`
-// clause. The tokens have already had one leading article dropped. The subject
-// after `about` is ignored: topic selection stays on the numbered menu
-// (npcs.md §3). Only a resolved actor ID yields talk-to; an item or scenery ID
-// stays unknown rather than becoming a silent no-op.
+// clause. Each noun phrase is resolved through the seam, which drops one
+// leading article. The subject after `about` is ignored: topic selection stays
+// on the numbered menu (npcs.md §3). Only a resolved actor ID yields talk-to;
+// an item or scenery ID stays unknown rather than becoming a silent no-op.
 function talkToCommand(
   tokens: readonly string[],
   resolve: (phrase: string) => string | undefined,
@@ -482,9 +455,12 @@ export function resolveGameCommand(
 
   const parsed = parse(raw);
   const resolver = createNameResolver();
-  const tokens = addressedActorTokens(parsed.verb, parsed.nounPhrases);
+  const tokens = parsed.nounPhrases;
+  // Policy A: a leading article is a display form, so the command seam strips
+  // exactly one per noun phrase before resolution. The resolver and the
+  // scenery fallback never strip (parser-prose-surface.md §2).
   const resolve = (phrase: string): string | undefined =>
-    resolver.resolve(phrase, state, bundle);
+    resolver.resolve(stripLeadingArticle(phrase), state, bundle);
   if (parsed.verb === 'look') return lookCommand(tokens, resolve, bundle);
   const unknown = (reply?: string): Command =>
     reply === undefined

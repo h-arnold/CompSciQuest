@@ -26,15 +26,19 @@ const ARRIVAL_SCENERY_TEXT =
 const UNKNOWN_TEXT = "I don't understand that.";
 
 // Every alias the arrival scenery declares (InteractionRules.ts SCENERY).
+// P-31: after the article-policy cleanup the two workaround aliases `the
+// record` and `the mark` are deleted, leaving the four bare forms. The
+// definite forms still resolve because the command seam strips one article.
 const ARRIVAL_ALIASES: readonly string[] = [
   'register',
   'attendance record',
   'record',
   'mark',
-  'the record',
-  'the mark',
 ];
 
+// The accepted arrival phrases. P-31: `examine the record` and `examine the
+// mark` keep resolving after the workaround SCENERY aliases are deleted,
+// through the single article strip at the command seam.
 const ARRIVAL_PHRASES: readonly string[] = [
   'examine register',
   'examine attendance record',
@@ -102,10 +106,10 @@ describe('VERIFICATION — bare record and mark aliases resolve to the same arri
   }
 });
 
-// P-10: all six aliases name the one arrival scenery entry, so none is
+// P-10 / P-31: all four aliases name the one arrival scenery entry, so none is
 // ambiguous between rows and none falls through to an item or actor name.
-describe('P-10 — every arrival alias resolves to the single scenery entry', () => {
-  it('P-10: the six aliases all resolve to scenery-arrival-register', () => {
+describe('P-10 / P-31 — every arrival alias resolves to the single scenery entry', () => {
+  it('P-10 / P-31: the four aliases all resolve to scenery-arrival-register', () => {
     const state = arrivalState();
     for (const alias of ARRIVAL_ALIASES) {
       expect(resolveScenery(alias, state), alias).toBe(

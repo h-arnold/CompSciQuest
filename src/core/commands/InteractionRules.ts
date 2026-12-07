@@ -36,16 +36,9 @@ const SCENERY: readonly SceneryDefinition[] = [
     // prose, with no new item ID or authored card edit.
     id: 'scenery-arrival-register',
     roomId: 'room-arrival',
-    // The parser keeps articles in the noun phrase, so the two definite forms
-    // are listed as well; the four bare names remain the primary aliases.
-    aliases: [
-      'register',
-      'attendance record',
-      'record',
-      'mark',
-      'the record',
-      'the mark',
-    ],
+    // Aliases are article-free by rule; the command seam strips one typed
+    // leading article (parser-prose-surface.md §2).
+    aliases: ['register', 'attendance record', 'record', 'mark'],
     description:
       'The attendance record lies open, a mark beside your name. The AI reads the mark aloud in a flat voice.',
   },

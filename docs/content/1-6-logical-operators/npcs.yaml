@@ -125,7 +125,7 @@ actors:
         prompt definition is a framing beat, not a WJEC fact.
 
   - id: npc-and-operator
-    aliases: [and gate, conjunction, the dot, under-butler, and]
+    aliases: [and gate, conjunction, the dot, dot, under-butler, and]
     displayName: AND, the under-butler
     initialStateId: actorstate-and-before
     authoring:
@@ -156,7 +156,7 @@ actors:
         and sets testimony-liar-named.
 
   - id: npc-or-operator
-    aliases: [or gate, disjunction, the plus, cook, or]
+    aliases: [or gate, disjunction, the plus, plus, cook, or]
     displayName: OR, the cook
     initialStateId: actorstate-or-before
     authoring:
@@ -188,7 +188,7 @@ actors:
         (T5).
 
   - id: npc-xor-operator
-    aliases: [xor gate, exclusive or, the xor mark, housekeeper, xor]
+    aliases: [xor gate, exclusive or, the xor mark, xor mark, housekeeper, xor]
     displayName: XOR, the housekeeper
     initialStateId: actorstate-xor-before
     authoring:
@@ -219,7 +219,7 @@ actors:
         rest on the AI.
 
   - id: npc-not-operator
-    aliases: [not gate, inverter, the negation, porter, not]
+    aliases: [not gate, inverter, the negation, negation, porter, not]
     displayName: NOT, the porter
     initialStateId: actorstate-not-before
     authoring:

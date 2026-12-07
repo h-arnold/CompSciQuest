@@ -178,7 +178,7 @@ describe('leading-article use resolution — prepositioned form (application-and
 });
 
 describe('leading-article use resolution — verbatim no-regression (application-and-ui.md §5.2)', () => {
-  it('W7F-09: article-less use forms resolve byte-identically and no other verb gains article acceptance', () => {
+  it('W7F-09 / P-30: policy A gives every content-noun verb one leading article, not only use', () => {
     const state = articleState();
     const bundle = articleBundle();
 
@@ -191,16 +191,25 @@ describe('leading-article use resolution — verbatim no-regression (application
       resolveGameCommand('use mallet on practice bell', state, bundle),
     ).toEqual({ kind: 'use', itemId: MALLET_ID, targetId: BELL_ID });
 
-    // Scope spot-check: `take` resolves the bare name but must NOT accept the
-    // article form — the phrase stays verbatim and unresolved. The lantern's
-    // name carries no article, so only the typed article can appear here.
+    // P-30: the old W7F-09 scope check ("no other verb gains article
+    // acceptance") is re-recorded under policy A, which makes the opposite the
+    // contract: `take` accepts one leading article exactly like `use`. The
+    // lantern's name carries no article, so only the typed article can appear.
     expect(resolveGameCommand('take lantern', state, bundle)).toEqual({
       kind: 'take',
       itemId: LANTERN_ID,
     });
     expect(resolveGameCommand('take the lantern', state, bundle)).toEqual({
+      kind: 'take',
+      itemId: LANTERN_ID,
+    });
+
+    // Post-policy-A scope statement: acceptance is the seam rule for every
+    // content-noun verb, and it is exactly one article. A doubled article
+    // stays verbatim and unresolved rather than being stripped twice.
+    expect(resolveGameCommand('take the the lantern', state, bundle)).toEqual({
       kind: 'unknown',
-      raw: 'take the lantern',
+      raw: 'take the the lantern',
     });
   });
 });
