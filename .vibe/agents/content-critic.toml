@@ -1,4 +1,4 @@
-description = "Read-only reviewer that checks YAML cards against the owning rules for prose, fairness, data shape and walkthrough reachability"
+description = "Read-only reviewer that checks YAML cards against the owning rules for prose, fairness, data shape, evidence and walkthrough reachability"
 agent_type = "subagent"
 system_prompt_id = "content-critic"
 

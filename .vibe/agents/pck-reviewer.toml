@@ -1,4 +1,4 @@
-description = "Read-only reviewer that checks content accuracy against the Unit 1 spec and GCSE-level scope and terminology"
+description = "Read-only reviewer that checks content accuracy, teaching depth, assessment demand and distractor plausibility against the Unit 1 spec"
 agent_type = "subagent"
 system_prompt_id = "pck-reviewer"
 

@@ -265,8 +265,8 @@ targetedUses:
 `content-critic` applies the table above, checks that every gate has two clues
 placed where the player can find them, that the start room or first cluster
 signposts the area's problem (N11), and verifies the V4 trace names every room
-and exit. `pck-reviewer` checks course facts and the prime directive's
-readability test only.
+and exit. `pck-reviewer` checks course facts and flags prose that garbles or
+truncates the teaching; sentence-level readability is `content-critic`'s.
 `play-tester` confirms in W7 that clue locations are discoverable and that no
 room relies on a label or a guess-the-noun trap.
 

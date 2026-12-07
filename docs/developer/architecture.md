@@ -208,15 +208,49 @@ declare a second copy.
 [storage-schema.md §7](storage-schema.md#7-restore-time-derivation) owns both
 rules.
 
-## 8. Conventions
+## 8. Code conventions
+
+### 8.1 Design standards
+
+- **Keep it simple.** The smallest design that satisfies the contract wins. Do
+  not add an abstraction, option, extension point or generic helper until a
+  second caller needs it. A pattern is justified by the problem, not by
+  familiarity.
+- **One owner per responsibility.** A rule, computation or persisted shape has
+  one canonical home. Extend that owner; do not add a parallel helper, registry,
+  shim or re-export. Duplicate knowledge is a defect. Incidental similarity in
+  code shape is not a reason to merge unrelated things.
+- **Encapsulate behaviour with the data it governs.** State changes go through
+  the object or system that owns the state. Use classes for stateful objects
+  with a lifecycle (UI views, adapters) and interfaces plus `create*` factories
+  for core entities. Compose rather than inherit; no deep class trees and no
+  procedural sprawl that reaches across owners.
+- **Handle failure explicitly.** Return a result type at a boundary. Do not
+  swallow an error, catch and continue silently, or fall back to a default that
+  hides corruption. Save, load and import fail closed and leave existing state
+  untouched; [storage-schema.md §8](storage-schema.md#8-validation-contract)
+  owns the contract.
+- **Comment the why, not the what.** Exported APIs carry JSDoc for their
+  contract, not a restatement of the signature. Inline comments explain a
+  non-obvious decision or constraint. Update comments with the behaviour. Delete
+  commented-out code and TODOs without an owner.
+- **Name for the domain.** Use the vocabulary of the owning document. Avoid
+  `Utils`, `Helpers`, catch-all `Manager` classes and abbreviations that need a
+  comment.
+- **Add no dependency without user approval.** Use the library already in
+  `package.json`; a new runtime dependency is a design and supply-chain decision
+  for the user.
+- **Split before the cap.** The `max-lines` limit in `eslint.config.js` is a
+  hard limit. Split by responsibility, not line count. A split that creates
+  pass-through modules or a new god module is not a fix.
+
+### 8.2 TypeScript and file shape
 
 Compiler flags live in [`tsconfig.json`](../../tsconfig.json); the non-obvious
 consequences for code shape are:
 
 - **One primary export per file**, named after the file. Small related types may
   share a `types` module.
-- **Core entities are interfaces plus `create*` factories.** UI views are classes;
-  behaviour lives in verb handlers and domain systems, not deep class trees.
 - **`erasableSyntaxOnly`**: no enums, parameter properties or namespaces. Use
   string-literal unions and ordinary modules.
 - **`verbatimModuleSyntax`**: use `import type` / `export type` for type-only

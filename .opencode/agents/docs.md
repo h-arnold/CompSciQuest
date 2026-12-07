@@ -330,7 +330,7 @@ Provide a concise handoff summary including:
 │   │   ├── README.md                                    # Index: one line per developer doc, naming its owned subject
 │   │   ├── documentation-style-guide.md                 # Canonical writing authority: writing rules, ownership, audit scope
 │   │   ├── devcontainer.md                              # Devcontainer image, pinned tools, bind mounts and local check commands
-│   │   ├── architecture.md                              # Layer boundaries and dependency direction, module layout, module responsibilities and code conventions.
+│   │   ├── architecture.md                              # Layer boundaries and dependency direction, module layout, module responsibilities, code quality standards and TypeScript conventions.
 │   │   ├── agent-config-sync.md                         # OpenCode/Vibe single-sourcing: canonical agents/ + opencode.json, generated .opencode/ and .vibe/ files, npm run sync:vibe
 │   │   ├── testing.md                                   # Testing strategy: verification evidence, red-first scope, test-value filter, generated-copy pinning, committed save fixtures
 │   │   ├── ci.md                                        # CI pipeline and Pages deployment: trigger set, gate order, generated-content drift check, published areas and deployment gating
@@ -338,12 +338,12 @@ Provide a concise handoff summary including:
 │   │   ├── content-toolchain.md                         # YAML authoring format, review labels, D/V1 rules, scaffolds, validator, generator and the authoring-to-bundle handoff
 │   │   ├── application-and-ui.md                        # Application shell: boot, Game facade, Command/GameEvent unions, canonical content bundle, behavioural signatures, UI, view model, win check
 │   │   ├── storage-schema.md                            # Save DTOs, validation, quarantine, restore-time derivation
-│   │   ├── areas.md                                     # Area, room and item authoring (N4–N6, N8), card format, worlds, exits and the duck collectible contract
+│   │   ├── areas.md                                     # Area, room and item authoring (N4–N8, N11), card format, worlds, exits and the duck collectible contract
 │   │   ├── coverage-rules.md                            # Coverage rules: P1 topic registration, P2 three beats, evidence before covered; spec-topics.yaml is the coverage authority
 │   │   ├── combat.md                                    # Quiz authoring (P3–P5) and adversarial quiz combat: grading, pass/fail effects, retries
 │   │   ├── hazards.md                                   # Hazard authoring (H1), the game-wide hazard palette and declarative scheduled life-loss rules
 │   │   ├── hints.md                                     # Hint authoring (H2, H3), escalating ladders, cooldowns, penalties
-│   │   ├── npcs.md                                      # NPC authoring (A1–A6, T1–T6, D6), actors, states, topics, ConvNode, knowledge gating, TopicResolver
+│   │   ├── npcs.md                                      # NPC authoring (A1–A6, T1–T6), actors, states, topics, ConvNode, knowledge gating, TopicResolver
 │   │   ├── puzzles.md                                   # Puzzle authoring (N7), action-flag completion, rewards, PDG validation
 │   │   └── writer-agent-pattern.md                      # The three layers of content writing (writer skill, contract doc, cross-cutting rules) and the templates for the first two
 │   ├── content/                                         # Owned by docs agent: world-design.md (game-wide narrative frame),

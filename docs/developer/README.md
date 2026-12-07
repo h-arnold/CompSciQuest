@@ -21,7 +21,7 @@ and writing rules.
 
 | Doc                                            | Owns                                                                                                                                                                                                                         |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [architecture.md](architecture.md)             | Layer boundaries and dependency direction, module layout, module responsibilities and code conventions.                                                                                                                      |
+| [architecture.md](architecture.md)             | Layer boundaries and dependency direction, module layout, module responsibilities, code quality standards and TypeScript conventions.                                                                                        |
 | [testing.md](testing.md)                       | Testing strategy: verification evidence, red-first scope, test-value filter, generated-copy pinning and committed save fixtures.                                                                                             |
 | [ci.md](ci.md)                                 | CI pipeline and Pages deployment: trigger set, gate order, generated-content drift check, published areas and deployment gating.                                                                                             |
 | [shared-rules.md](shared-rules.md)             | Conditions, triggers, effects, scheduler, seeded Random; owns the turn-pipeline contract (phase order, event batching and observer ordering).                                                                                |
@@ -44,14 +44,14 @@ contract docs and the toolchain.
 
 ## Subsystems
 
-| Doc                      | Owns                                                                                                                          |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| [areas.md](areas.md)     | Area, room and item authoring (N6, N8; applies N4/N5), card format, world ownership, exits and the duck collectible contract. |
-| [combat.md](combat.md)   | Quiz authoring (P3–P5) and adversarial combat: questions, grading, pass/fail effects, retries, seeded question order.         |
-| [hazards.md](hazards.md) | Hazard authoring (H1), the game-wide hazard palette and declarative, scheduled life-loss rules.                               |
-| [hints.md](hints.md)     | Hint authoring (H2, H3): escalating ladders, cooldowns and score penalties.                                                   |
-| [npcs.md](npcs.md)       | NPC authoring (A1–A6, T1–T6), actors, states, topics, `ConvNode`, knowledge gating and `TopicResolver`.                       |
-| [puzzles.md](puzzles.md) | Puzzle authoring (N7) and action-flag completion, rewards and Puzzle Dependency Graph validation.                             |
+| Doc                      | Owns                                                                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| [areas.md](areas.md)     | Area, room and item authoring (N4–N8, N11), card format, world ownership, exits and the duck collectible contract.    |
+| [combat.md](combat.md)   | Quiz authoring (P3–P5) and adversarial combat: questions, grading, pass/fail effects, retries, seeded question order. |
+| [hazards.md](hazards.md) | Hazard authoring (H1), the game-wide hazard palette and declarative, scheduled life-loss rules.                       |
+| [hints.md](hints.md)     | Hint authoring (H2, H3): escalating ladders, cooldowns and score penalties.                                           |
+| [npcs.md](npcs.md)       | NPC authoring (A1–A6, T1–T6), actors, states, topics, `ConvNode`, knowledge gating and `TopicResolver`.               |
+| [puzzles.md](puzzles.md) | Puzzle authoring (N7) and action-flag completion, rewards and Puzzle Dependency Graph validation.                     |
 
 ## Documentation outside this folder
 

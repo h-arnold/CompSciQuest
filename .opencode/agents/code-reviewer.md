@@ -78,12 +78,12 @@ an update here.
 
 | Domain                                        | Canonical docs                                                                |
 | --------------------------------------------- | ----------------------------------------------------------------------------- |
-| Architecture and module map                   | `architecture.md` (§§3–5, §6 flows, §8 conventions)                           |
+| Architecture and module map                   | `architecture.md` (§§3–5, §6 flows, §8 code conventions)                      |
 | Testing strategy and matrix evidence          | `testing.md` (evidence mechanisms, test-value filter)                         |
 | Application shell, UI, view model, win check  | `application-and-ui.md` (§§3–5, 6–11)                                        |
 | Persistence                                   | `storage-schema.md` (§§3, 7–9)                                                |
 | Turn pipeline, conditions, triggers, effects  | `shared-rules.md` (§§2–5, §10)                                                |
-| Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T/D6 rules, card format and gates), `puzzles.md` — each owns its kind's authoring rules |
+| Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T rules, card format and gates), `puzzles.md` — each owns its kind's authoring rules |
 | Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates); W1–W7 in `content-editor.md`, reviewer rubrics in `content-critic.md` and `pck-reviewer.md` |
 | Content difficulty and playability             | `docs/content/difficulty-and-fairness.md` (docs-owned guidance)              |
 | Spec topics and coverage                      | `docs/content/spec-topics.yaml` (authority, authored by `content-editor`); coverage rules in `coverage-rules.md`                             |
@@ -106,15 +106,17 @@ Review inputs, not documentation references:
 One finding per line, in this exact form:
 
 ```
-[blocker|major|minor] <DOC-REF> path::symbol — what is wrong — why — suggested fix
+[blocker|major|minor] [in-slice|pre-existing] <DOC-REF> path::symbol — what is wrong — why — suggested fix
 ```
 
 `<DOC-REF>` is a section anchor such as `architecture.md#8` or
 `storage-schema.md#3`. Cite the graph `source_location` when the finding was
-found through the graph. End with exactly one verdict line: `PASS`,
-`PASS WITH MINORS` or `FAIL`. `FAIL` means at least one blocker or major.
-Confirmed duplication and a vacuous test are blockers, so either forces
-`FAIL`.
+found through the graph. Scope is `in-slice` when the finding is in code this
+slice added or changed, otherwise `pre-existing`. A pre-existing finding is
+reported, but it does not by itself force `FAIL`; `code-lead` takes it to the
+user for a fix-or-defer decision. End with exactly one verdict line: `PASS`,
+`PASS WITH MINORS` or `FAIL`. `FAIL` means at least one in-slice blocker or
+major.
 
 Check, in order:
 
@@ -141,14 +143,21 @@ Check, in order:
    passes and `npx prettier --check` passes on the files the slice changed (the
    repo-wide `npm run format:check` may be red on unrelated user-owned files),
    and all user-visible text is British English.
-7. **Test traceability** — each assigned matrix ID has recorded verification
+7. **Design quality** — apply `architecture.md` §8: KISS (no speculative
+   abstraction or unused extension point), one owner per responsibility (no
+   near-duplicate rule, computation or registry under a different name, beyond
+   what the graph audit catches), encapsulation (behaviour with the data it
+   governs; no procedural sprawl across owners), explicit failure handling (no
+   empty catch or silent fallback), comments and JSDoc that match the
+   behaviour, and no new dependency without user approval.
+8. **Test traceability** — each assigned matrix ID has recorded verification
    evidence matching the mechanism in its row, with the path present;
    deterministic-core rows have a passing named test, documentation rows have a
    docs review note or docs-freeze report; negative cases assert "state
    unchanged"; no skipped or weakened tests.
-8. **Vacuous tests** — apply [Vacuous tests](#vacuous-tests-mandatory) to every
+9. **Vacuous tests** — apply [Vacuous tests](#vacuous-tests-mandatory) to every
    test the slice adds or changes and to any pre-existing test the review
-   otherwise reads. A vacuous test is a blocker and forces `FAIL`.
+   otherwise reads. An in-slice vacuous test is a blocker and forces `FAIL`.
 
 ## Graph audit (mandatory)
 
@@ -167,11 +176,14 @@ Check, in order:
    grep for it in files with no edge to the hub, reporting hits as "Bypasses");
    an unexpected new high-degree node; a new cross-layer edge or import cycle.
    Confirm each duplication lead in source: two actual definitions of one
-   contract, or a real bypass of a hub. Confirmed duplication is a blocker and
-   forces `FAIL`, whether it is new in this slice or pre-existing. A graph-only
-   suspicion with no source confirmation is a lead, not a blocker, and must be
-   reported as such. Cite the owning contract doc in the finding, or
-   `architecture.md#8` when no contract doc names the shared responsibility.
+   contract, or a real bypass of a hub. Confirmed duplication in code this slice
+   added or changed is a blocker and forces `FAIL`. Confirmed pre-existing
+   duplication is reported with scope `pre-existing`; it does not by itself
+   force `FAIL`, and `code-lead` takes it to the user for a fix-or-defer
+   decision. A graph-only suspicion with no source confirmation is a lead, not a
+   blocker, and must be reported as such. Cite the owning contract doc in the
+   finding, or `architecture.md#8` when no contract doc names the shared
+   responsibility.
 4. State explicitly what could not be verified. EXTRACTED edges are strong,
    INFERRED and AMBIGUOUS edges are leads only; absence from the graph is not
    proof of a gap. Never merge or delete code on a graph hint alone.
@@ -203,12 +215,14 @@ when:
   generated copy.
 
 Check every test the slice adds or changes, and any pre-existing test the
-review otherwise reads. A vacuous test is a blocker and forces `FAIL`, whether
-it is new in this slice or pre-existing. The fix is deletion, never weakening
-or skipping: the finding must call for deleting the test, and `code-lead`
-dispatches the owner of the file with the named file in the brief so it is in
-scope. That owner is `test-writer` for `tests/**` and `browser-tester` for
-`e2e/**`. Cite `testing.md#test-value-filter` in the finding.
+review otherwise reads. An in-slice vacuous test is a blocker and forces
+`FAIL`. A pre-existing vacuous test is reported with scope `pre-existing`; it
+does not by itself force `FAIL`, and `code-lead` takes it to the user for a
+fix-or-defer decision. The fix is deletion, never weakening or skipping: the
+finding must call for deleting the test, and `code-lead` dispatches the owner of
+the file with the named file in the brief so it is in scope. That owner is
+`test-writer` for `tests/**` and `browser-tester` for `e2e/**`. Cite
+`testing.md#test-value-filter` in the finding.
 
 The finding must also cover two cases:
 
@@ -218,7 +232,7 @@ The finding must also cover two cases:
   and drop keeps the guard, so call for replacing it with a test that
   reproduces the bug, never for leaving the bug unguarded.
 
-A missing red record is not vacuousness: it fails check 7, and its fix is to
+A missing red record is not vacuousness: it fails check 8, and its fix is to
 locate or establish the record, never to delete the test.
 
 ## Definition of done

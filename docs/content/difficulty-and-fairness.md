@@ -21,39 +21,25 @@ punishment. This document applies that message across rooms, items, NPCs, puzzle
 quizzes, hazards and hints. It creates no mechanic, global difficulty setting or
 save feature.
 
-Use the owning documents and subsystem contracts as boundaries:
+Use the owning contracts as boundaries; this document adds the fairness
+standard, never a mechanic:
 
-- A new game starts with **three lives**. Save, load, download, import and
-  restart are **manual** controls. The engine also autosaves the live save
-  after each turn, so a later turn replaces the previous live snapshot
-  ([application-and-ui.md §4](../developer/application-and-ui.md#4-game-façade-and-meta-actions), [storage-schema.md §§10–11](../developer/storage-schema.md#10-api-contracts)).
-  Five manual slots and five auto slots are available through the slots panel
-  and the typed aliases. The auto bank keeps the last five area arrivals.
-  There is no undo. Recovery comes from the authored
-  level-start return and preserved progress, not from a new checkpoint feature
-  ([application-and-ui.md §3.2](../developer/application-and-ui.md#32-world-area-room-and-item-definitions), [storage-schema.md §11](../developer/storage-schema.md#11-flow)).
-- Quiz combat is the current combat system. Quizzes have no timer and retries are
-  unlimited unless `attemptsAllowed` is explicitly authored. Failure follows the
-  quiz's authored `onFail` effects; the standard shape loses a life and returns to
-  the declared level start, while approved exceptions remain as authored
-  ([combat.md §3](../developer/combat.md#3-flow)).
-- Hazards are telegraphed before they can fire. Their standard harm loses a life
-  and returns the player to the area start; they may reset level-local flags but
-  never puzzle phase
-  ([hazards.md §4](../developer/hazards.md#4-failure-consequences),
-  [hazards.md authoring rules](../developer/hazards.md#write-the-hazard-first)).
-- A hint ladder has **2–4 levels**. No level reveals an answer or completes the
-  challenge. The default score penalty is zero
-  ([hints.md §4](../developer/hints.md#4-adaptive-behaviour),
-  [hints.md authoring rules](../developer/hints.md#write-the-ladder-first)).
-- The verb list and command forms are fixed; aliases come from the brief and
-  approved cards. Authors make intended
-  actions discoverable within those contracts; they do not add parser behaviour,
-  verbs, aliases or answer shortcuts
-  ([application-and-ui.md §5](../developer/application-and-ui.md#5-canonical-command-union-and-verbs)).
+- **Lives, saves and recovery** are owned by
+  [application-and-ui.md §4](../developer/application-and-ui.md#4-game-façade-and-meta-actions)
+  and [storage-schema.md §§10–11](../developer/storage-schema.md#10-api-contracts).
+  Guidance here works with the manual slots, the per-turn live autosave and the
+  absence of undo; it never promises a checkpoint.
+- **Quiz failure, retries and `attemptsAllowed`** are owned by
+  [combat.md §3](../developer/combat.md#3-flow).
+- **Hazard harm and recovery** are owned by
+  [hazards.md §4](../developer/hazards.md#4-failure-consequences).
+- **Hint levels, unlocks and score penalty** are owned by [hints.md](hints.md).
+- **The verb list, aliases and answer forms** are owned by
+  [application-and-ui.md §5](../developer/application-and-ui.md#5-canonical-command-union-and-verbs)
+  and [combat.md §4](../developer/combat.md#4-commands-and-events).
 - Optional difficulty settings, reduced-hint variants and extra challenge modes
-  are authoring guidance or future options only. They are not current promises and
-  require a separately approved design before use.
+  are future options only. They are not current promises and require a
+  separately approved design before use.
 
 ## 2. Playability principles
 
@@ -78,10 +64,7 @@ complexity of decisions rather than simply increasing damage or health.
   life penalties, denser prose or more arbitrary punishment for intellectual
   demand.
 - Use explanations and the existing graduated hint ladders to support different
-  learners. The baseline path keeps that support available; a player-facing
-  difficulty selector is not part of the current design.
-- Treat optional objectives or reduced support as possible future content, not as
-  a new global mode.
+  learners.
 
 ### 2.2 Make puzzles logically fair before making them hard
 
@@ -100,13 +83,13 @@ puzzle.
 **CompSciQuest application:**
 
 - Give every locked exit or puzzle an in-fiction justification and at least two
-  discoverable clues in room descriptions, NPC dialogue or item text (N6).
-- Make the goal, obstacle and available resources visible through those same
-  surfaces. Use registered nouns and the fixed verb list; never require a
-  guess-the-verb or guess-the-noun step.
-- Keep the Puzzle Dependency Graph acyclic and reachable. Puzzle prose may refer
-  only to ancestors, because the player need not have solved other nodes in a
-  fixed order (N7, [puzzles.md §4](../developer/puzzles.md#4-puzzle-dependency-graph)).
+  discoverable clues (N6), with the goal, obstacle and available resources
+  visible through room, item and NPC text.
+- Work within registered nouns and the fixed verb list; never require a
+  guess-the-verb or guess-the-noun step (N6).
+- Keep the Puzzle Dependency Graph acyclic and reachable, and reference only
+  ancestor plot points in puzzle prose (N7,
+  [puzzles.md §4](../developer/puzzles.md#4-puzzle-dependency-graph)).
 - When a player cannot answer one of the three questions, revise the clue,
   feedback or puzzle structure. Do not make the solution more obscure.
 
@@ -129,60 +112,33 @@ the author expected.
 
 **CompSciQuest application:**
 
-- The examples above explain the design principle; they are not permission to add
-  verbs or aliases. Work within the canonical command union and the aliases in
-  the brief and approved cards.
+- Work within the canonical command union and the aliases in the brief and
+  approved cards; the examples above do not permit new verbs or aliases.
 - Make important nouns physically present in room prose, item descriptions and
-  NPC prompts. Use the existing hint system and in-world teaching beats rather
-  than assuming a new tutorial system.
-- Give every submitted command meaningful in-voice feedback. Unknown verbs and
-  nouns degrade to a friendly response, never a parser error or a bare refusal
-  (N5, A5).
-- During a quiz, show a clear prompt and numbered options. The supported answer
-  forms are `answer N`, a bare `N`, and exact option text; do not invent letter
-  shortcuts ([combat.md §4](../developer/combat.md#4-commands-and-events)).
-- An essential puzzle action must not depend on one exact phrase. Make the
-  intended action discoverable through registered vocabulary and feedback rather
-  than through trial-and-error punishment.
-- Formatting must not cue an answer or promise an action the game will not honour.
-  Under the N10 affordance rule in [application-and-ui.md §6.2](../developer/application-and-ui.md#62-authored-markdown-affordances-n10), emphasis marks a real affordance: a bold noun
-  resolves to something the player can examine or use, and an unexaminable noun
-  is never styled as examinable. A shut way is never presented as open: gating
-  is communicated by the generated location line's state emoji and its
-  per-state note (`stateText`). Room interactables carry ID markers that resolve
-  to a declared actor or item, and the same rule binds them.
+  NPC prompts.
+- Give every submitted command meaningful in-voice feedback; unknown verbs and
+  nouns degrade to a friendly response (N5, A5).
+- An essential puzzle action must not depend on one exact phrase.
+- Formatting must not cue an answer or promise an action the game will not
+  honour. Emphasis, ID markers and exit state follow the N10 affordance rule in
+  [application-and-ui.md §6.2](../developer/application-and-ui.md#62-authored-markdown-affordances-n10).
 
 ### 2.4 Treat hints as part of the game's design
 
-A graduated, spoiler-controlled hint ladder is the established way to keep
-players moving without giving answers away:
-
-1. **Goal reminder:** what the player is trying to achieve.
-2. **Observation:** which object, description or clue deserves attention.
-3. **Connection:** how two previously discovered facts relate.
-4. **Next action:** the command or decision to try.
-
-Hints should respond to the current situation rather than dumping a walkthrough.
-Players who want more challenge can suppress hints or face additional optional
-objectives; players who are stuck can continue without abandoning the game.
+A graduated hint ladder keeps players moving without giving answers away: it
+responds to the current situation rather than dumping a walkthrough.
 
 **CompSciQuest application:**
 
-- Author **2–4 levels**, escalating from nudge to structure to procedure. The
-  final level must still leave the player to supply the answer or solve the
-  puzzle; "next action" must stop before the solution (H2).
-- Link each ladder through `targets` to the relevant puzzle, quiz or spec topic.
-  Let the existing context resolution choose the active quiz or current room and
-  topic ([hints.md §3](../developer/hints.md#3-commands-and-delivery)).
-- Unlock levels only through the agreed stuck counters. Automatic hints require
-  genuine evidence of being stuck: a wrong quiz answer or the configured number
-  of active-puzzle turns (H3).
-- Keep hints state-aware and incremental. A hint should help the player form the
-  next hypothesis, not reproduce the walkthrough.
-- Adjustable puzzle difficulty, multiple solutions, graded success, hint
-  suppression and extra challenge objectives are options, not current
-  mechanics. Any future use needs an approved design that fits the existing
-  contracts.
+- Keep ladders at 2–4 levels that escalate from nudge to structure to procedure,
+  with the final level still leaving the answer or solution to the player (H2).
+- Link each ladder through `targets` to its puzzle, quiz or spec topic and let
+  the existing context resolution choose it
+  ([hints.md §3](../developer/hints.md#3-commands-and-delivery)).
+- Unlock levels only on genuine stuck evidence: a wrong quiz answer or the
+  configured number of active-puzzle turns (H3).
+- Keep hints state-aware and incremental, so they help form the next hypothesis
+  rather than reproduce the walkthrough.
 
 ### 2.5 Pace information and reward partial progress
 
@@ -195,31 +151,22 @@ objectives; players who are stuck can continue without abandoning the game.
 - Make timed challenges replayable rather than allowing one mistake to ruin the
   game.
 
-A clue journal, objectives panel, conversation recap or map command can reduce
-mechanical memory work without reducing the puzzle's intellectual challenge.
-
 **CompSciQuest application:**
 
-- Use the key-node spine and reconverging clusters to control geography (N2).
-  Treat six or seven new rooms as a planning heuristic, not a hard limit; use
-  fewer when teaching or interactions are dense.
+- Use the key-node spine and reconverging clusters to control geography (N2),
+  with six or seven new rooms as a planning heuristic rather than a hard limit.
 - Reward intermediate steps through clear activation feedback, useful state
-  changes, access, items or authored messages. Any score still follows the
-  content-declared scoring contract; do not invent a separate partial-progress
-  score (P6).
-- Keep the world model consistent. Pair a world term with its formal Computer
-  Science term on first use, then reuse both consistently so later challenges
-  apply familiar rules.
+  changes, access, items or authored messages. Any score follows the
+  content-declared scoring contract (P6).
+- Pair a world term with its formal Computer Science term on first use, then
+  reuse both consistently.
 - Recap goals and essential clues through existing room descriptions, item text,
-  NPC topics, quiz explanations and hints. Do not assume that a clue journal,
-  objectives panel, conversation recap or map command exists; any such interface
-  is future work requiring approval.
-- Keep essential clues and resources obtainable after ordinary failure. Avoid
-  long repeat walks, excessive note-taking and one-use geography that turns a
-  reasoning task into a memory test.
-- Do not add a quiz timer. If an approved scheduled hazard supplies time pressure,
-  telegraph it, preserve puzzle progress and make recovery follow the hazard
-  contract rather than a new timed-mode rule.
+  NPC topics, quiz explanations and hints. No clue journal, objectives panel,
+  conversation recap or map command exists; any such interface needs approval.
+- Keep essential clues and resources obtainable after ordinary failure, with
+  short recovery loops and no one-use geography.
+- Do not add a quiz timer. Time pressure comes only from an approved, telegraphed
+  scheduled hazard, which follows the hazard contract.
 
 ### 2.6 Make combat readable, not trivial
 

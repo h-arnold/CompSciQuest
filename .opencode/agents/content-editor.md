@@ -159,7 +159,7 @@ in the pinned roster, at
 the world-need behind it, what the actor wants and the belief under it, a
 relationship and what the other party wants, voice rules with a sample line,
 the truths the actor never says, and the pinned intent for every non-default
-topic the design has committed to the actor. The rest of the D6 plan is
+topic the design has committed to the actor. The rest of the profile is
 completed when the topic is written, from those pins and the teaching beat.
 This stage is the brief the writer implements when it writes dialogue; a voice
 adjective and a relationship label do not pass it.
@@ -569,7 +569,7 @@ second copy of a settled fact.
 - The YAML cards and their `authoring:` blocks are the single content record; game-wide frame decisions are recorded in `docs/content/world-design.md` and every change to it was agreed first; each zone's design was pinned in an approved topic file before its first brief, and the file was deleted when the first card landed ([Topic-file lifecycle](#topic-file-lifecycle)).
 - Every design stage for the area was pinned and confirmed by the user before the next began: the area and its room cluster, the puzzle goals and quizzes, the cast and key items, the profiles, and the hints.
 - The thin-card design review ran on every batch — `content:validate`, the interaction graph and both reviewers at design scope — and the user approved the design before any prose was expanded ([Design authority](#design-authority)).
-- Every brief is self-contained: the specific pinned premise or design for the artefact in scope (area premise at the `areas.md` depth, actor profile at `npcs.md` §Profile depth, or the stage's pinned design from the owning record: the topic file, or the owning card where one exists), quoted or described with no lost decisions; the relevant `world-design.md` facts; assigned IDs and aliases; topic IDs; output path; the applicable N/P/H/D/V, A/T/D6 and PCK IDs; the writer's definition of done; the creative dossier; and the named `authoring:` block for storing it ([Briefing the writer for engaging, faithful content](#briefing-the-writer-for-engaging-faithful-content)). Do not paste the whole `world-design.md` frame; include any specific fact from it that bears on the artefact.
+- Every brief is self-contained: the specific pinned premise or design for the artefact in scope (area premise at the `areas.md` depth, actor profile at `npcs.md` §Profile depth, or the stage's pinned design from the owning record: the topic file, or the owning card where one exists), quoted or described with no lost decisions; the relevant `world-design.md` facts; assigned IDs and aliases; topic IDs; output path; the applicable N/P/H/D/V, A/T and PCK IDs; the writer's definition of done; the creative dossier; and the named `authoring:` block for storing it ([Briefing the writer for engaging, faithful content](#briefing-the-writer-for-engaging-faithful-content)). Do not paste the whole `world-design.md` frame; include any specific fact from it that bears on the artefact.
 - `content:validate` passed with no findings before both `content-critic` and `pck-reviewer` ran on each batch, and every finding from both is resolved.
 - For W6 handoff, `npm run content:verify` passed, or any failure was handed to `code-lead` with command, error and affected files.
 - `docs/content/walkthrough.md` records a verified walkthrough for each integrated area and, finally, the whole game, with no unreachable option or unachievable win contribution left unresolved (V4).

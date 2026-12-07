@@ -86,13 +86,7 @@ The source is the owner of a symbol's contract:
 
 ## Decisions
 
-There are no architecture decision records and no decision logs in developer
-docs. A settled decision is folded into the section that governs the
-behaviour and written as a current instruction; at most one sentence of
-rationale belongs inline, and only where it changes how the rule is applied.
-Decision history belongs in commit messages and the scratchpad. A log left at
-the end of a doc always risks disagreeing with the doc above it; that is why
-none exist.
+**Never** record decisions in docs - this is what the git history is for.
 
 ## Keep changes proportional
 
@@ -107,15 +101,12 @@ none exist.
 
 ## Write concisely
 
-- Prefer short sentences, direct instructions and plain language. Remove
-  filler, repetition and claims that do not change the reader's action.
-- Choose the simplest wording that preserves meaning. Avoid inflated language,
-  jargon and decorative synonyms such as "robust" or "comprehensive".
+- Prefer short sentences, direct instructions and plain language.
+- Opportunistically remove filler, repetition and claims that do not change the reader's action in docs you touch.
+- **Always** choose the simplest wording that preserves meaning. Avoid inflated language, jargon and decorative synonyms such as "robust" or "comprehensive".
 - Put the most important decision, requirement or warning first.
 - Keep one idea per paragraph, expressed in two or three short sentences.
-- Break up common density patterns: one bullet listing many files, several
-  rules joined by nested em-dashes, several examples for one rule, and prose
-  that restates a table.
+- Break up common density patterns: one bullet listing many files, several rules joined by nested em-dashes, several examples for one rule, and prose that restates a table.
 - Use British English.
 
 ## Formatting

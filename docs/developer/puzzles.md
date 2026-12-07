@@ -235,8 +235,8 @@ puzzles:
 
 `content-critic` applies the table above, checks that each clue is placed before
 it is needed, and verifies the V4 trace names every puzzle and dependency edge.
-`pck-reviewer` checks course facts, topic mapping and the prime directive's
-readability test only.
+`pck-reviewer` checks course facts, topic mapping and flags prose that garbles
+or truncates the teaching; sentence-level readability is `content-critic`'s.
 `play-tester` confirms in W7 that the challenge comes from applying the taught
 concept and that reasonable wrong actions produce useful feedback.
 

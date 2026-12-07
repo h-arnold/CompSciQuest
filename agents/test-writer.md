@@ -79,9 +79,9 @@ finding names. The evidence rule and test-value filter are owned by
   only writes.
 - Files you touched have zero lint errors or warnings.
 - Tests are deterministic, use only injected fakes, and assert contracts.
-- Green verification after implementation is owned by `code-lead` in Gate 3,
-  not by you; you are not re-dispatched for green verification once `src/**`
-  has changed.
+- Green verification after implementation is owned by `code-lead` at slice
+  close, not by you; you are not re-dispatched for green verification once
+  `src/**` has changed.
 
 ## Constraints and escalation
 

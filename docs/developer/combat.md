@@ -222,10 +222,11 @@ questions:
 
 ## 7. Reviewer and playtest checks
 
-`content-critic` applies the table above, checks AO mix, distractor plausibility
-and explanations, and verifies the V4 trace names every quiz and question.
-`pck-reviewer` checks every key and distractor against the spec and judges GCSE
-depth and cognitive load. `play-tester` confirms in W7 that readability,
+`content-critic` applies the table above, checks AO mix, that each question
+records a misconception and an explanation, and verifies the V4 trace names
+every quiz and question. `pck-reviewer` checks every key, option and explanation
+against the spec, judges GCSE depth and cognitive load, and checks distractor
+plausibility. `play-tester` confirms in W7 that readability,
 feedback and retry friction give a fair challenge.
 
 ## 8. Agent acceptance

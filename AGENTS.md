@@ -156,6 +156,7 @@ its exact output path; no agent invents one.
    `npx prettier --check` on the files the slice changed. The repo-wide
    `npm run format:check` may be red on user-owned docs and configuration and is
    not a gate. `code-lead`, not `test-writer`, owns the final green check.
+   `code-lead` commits the green slice and never pushes.
 8. Mark a matrix row `COVERED` only with recorded verification evidence from an
    approved mechanism, with the mechanism and evidence path in the row. See
    [testing.md](docs/developer/testing.md) for the mechanisms and test-value
@@ -171,12 +172,10 @@ exploration with a QA report and screenshots after implementation, then E2E
 authoring once the area's behaviour is confirmed by playtest and findings are
 resolved. [testing.md](docs/developer/testing.md) owns that sequencing rule, the
 evidence rule, the test-value filter and copy-pinning guidance.
-`code-lead` sequences the engine build — persistence, then content registry and
-UI shell, then hazards and puzzles, NPCs, quiz combat and hints — against
-[architecture.md](docs/developer/architecture.md) §4 and §5. Lint bootstrap and
-the parser slice are lead additions; the final content check is the W7 playtest
-required for each accepted area by V5 (`play-tester.md`), not a build-order
-requirement.
+`code-lead` sequences slices against
+[architecture.md](docs/developer/architecture.md) §§4–5 and the evidence rules
+in [testing.md](docs/developer/testing.md). The final content check is the W7
+playtest required for each accepted area by V5 (`play-tester.md`).
 
 ### Graphify in every code brief
 
@@ -211,7 +210,7 @@ requirement.
   owns the rule for docs.
 - **Same-change documentation obligation.** A change that alters documented
   behaviour carries its documentation update in the same slice, delegated to
-  the `docs` agent (`.opencode/agents/docs.md`). This binds `code-lead` and
+  the `docs` agent (`agents/docs.md`). This binds `code-lead` and
   `content-editor` alike. The `docs` agent owns `docs/content/**` as well as
   `docs/developer/**` and may change either without clearance from another
   agent. Design decisions stay with the user; course facts stay with
