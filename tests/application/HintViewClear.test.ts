@@ -204,4 +204,104 @@ describe('GameViewData.hints clears (application-and-ui.md §7.2)', () => {
       'hint-weft-tally',
     ]);
   });
+
+  it('RT-06: load clears the hint view, a later hint restores it and the next room change clears it again', () => {
+    const { game, storage } = authoredGame({
+      state: authoredState({ roomId: 'room-assistance-intake' }),
+    });
+    const firstHintLevel = 1;
+    const intake = levelOf(
+      authoredBundle,
+      'hint-assistance-intake',
+      firstHintLevel,
+    );
+    expect(game.submit('hint')).toContainEqual({
+      type: 'hint-shown',
+      hintId: 'hint-assistance-intake',
+      level: 1,
+      text: intake.text,
+    });
+    expect(game.getViewData().hints).toEqual([
+      { hintId: 'hint-assistance-intake', level: 1, text: intake.text },
+    ]);
+    // readSave performs the save that the load below restores from.
+    const before = readSave(game, storage).dto.state;
+    expect(before.hints['hint-assistance-intake']).toEqual({
+      levelsShown: [1],
+      lastShownTurn: before.turn,
+    });
+    expect(before.counters['hints-shown:hint-assistance-intake']).toBe(1);
+
+    expect(game.submit('load')).toContainEqual({
+      type: 'message',
+      text: 'Game loaded.',
+    });
+    const after = readSave(game, storage).dto.state;
+    expect(after.hints).toEqual(before.hints);
+    expect(after.counters['hints-shown:hint-assistance-intake']).toBe(1);
+    expect(game.getViewData().hints).toEqual([]);
+
+    expect(game.submit('east')).toContainEqual(
+      expect.objectContaining({
+        type: 'room-entered',
+        room: expect.objectContaining({ id: 'room-assistance-demonstration' }),
+      }),
+    );
+    expect(game.getViewData().hints).toEqual([]);
+    const demonstration = levelOf(
+      authoredBundle,
+      'hint-assistance-demonstration',
+      firstHintLevel,
+    );
+    expect(game.submit('hint')).toContainEqual({
+      type: 'hint-shown',
+      hintId: 'hint-assistance-demonstration',
+      level: 1,
+      text: demonstration.text,
+    });
+    expect(game.getViewData().hints).toContainEqual({
+      hintId: 'hint-assistance-demonstration',
+      level: 1,
+      text: demonstration.text,
+    });
+
+    expect(game.submit('west')).toContainEqual(
+      expect.objectContaining({
+        type: 'room-entered',
+        room: expect.objectContaining({ id: 'room-assistance-intake' }),
+      }),
+    );
+    expect(game.getViewData().hints).toEqual([]);
+  });
+
+  it('RT-06: continueGame and importSave clear the hint view and leave persisted hints and counters alone', () => {
+    const { game, storage } = authoredGame({
+      state: authoredState({ roomId: 'room-assistance-intake' }),
+    });
+    expect(game.submit('hint')).toContainEqual(
+      expect.objectContaining({
+        type: 'hint-shown',
+        hintId: 'hint-assistance-intake',
+        level: 1,
+      }),
+    );
+    const { dto } = readSave(game, storage);
+    expect(dto.state.hints['hint-assistance-intake']).toBeDefined();
+    expect(dto.state.counters['hints-shown:hint-assistance-intake']).toBe(1);
+
+    game.continueGame(dto);
+    expect(game.getViewData().hints).toEqual([]);
+    const afterContinue = readSave(game, storage).dto.state;
+    expect(afterContinue.hints).toEqual(dto.state.hints);
+    expect(afterContinue.counters['hints-shown:hint-assistance-intake']).toBe(
+      1,
+    );
+
+    const imported = game.importSave(JSON.stringify(dto));
+    expect(imported.ok).toBe(true);
+    expect(game.getViewData().hints).toEqual([]);
+    const afterImport = readSave(game, storage).dto.state;
+    expect(afterImport.hints).toEqual(dto.state.hints);
+    expect(afterImport.counters['hints-shown:hint-assistance-intake']).toBe(1);
+  });
 });
