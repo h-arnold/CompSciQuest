@@ -701,9 +701,9 @@ conversationTopics:
         Sequence, again, and I am glad of it, because this room is still
         lying. Every step of the cousin's shuffle is present. The order is
         wrong. Put the shade cards back on the step hangers in the order the
-        pattern says, ground first, then first stripe, cross-stripe, border,
-        hem. Give the loom its true order and the cloth will believe you
-        again.
+        pattern says, the ground step first, then the first stripe, the
+        cross-stripe, the border, the hem. Give the loom its true order and
+        the cloth will believe you again.
     strategy: { kind: rotating }
     effects: []
     prompt: >-
