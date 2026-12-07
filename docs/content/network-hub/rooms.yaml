@@ -40,7 +40,9 @@ rooms:
       stamp on a chain. ${npc:npc-custodian} stands behind the tray, with the
       chain looped around one wrist. A ${item:item-swatch-book} lies open on top
       of the cupboard, all its pages glued together except one. A brass sign above the
-      sockets reads HWB. A strip of paper beneath it reads HUB.
+      sockets reads HWB. A strip of paper beneath it reads HUB. A polished brass
+      plate beside the inner door reads THE GARDEN GATE, and the door leads
+      through it to the garden gate of the Boole Study.
     topicIds: []
     exits:
       - direction: west
@@ -52,6 +54,8 @@ rooms:
       - direction: south
         to: room-assistance-intake
         stateText: { open: Optional tutorial }
+      - direction: in
+        to: room-1-6-concourse
     score: 0
     authoring:
       interesting: >-

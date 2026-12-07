@@ -198,10 +198,11 @@ export async function loadEmitSeam(): Promise<EmitSeam> {
 }
 
 export interface TableInteractionRow {
-  readonly itemId: string;
+  readonly itemId?: string;
   readonly targetId?: string;
   readonly roomId: string;
   readonly flags?: readonly string[];
+  readonly groupFlag?: string;
   readonly text?: string;
   readonly requires?: readonly string[];
   readonly setsFlag?: string;
@@ -210,6 +211,7 @@ export interface TableInteractionRow {
 export interface GraphSources {
   readonly useInteractions?: readonly TableInteractionRow[];
   readonly putInteractions?: readonly TableInteractionRow[];
+  readonly takeInteractions?: readonly TableInteractionRow[];
   readonly authoredUses?: readonly TableInteractionRow[];
   readonly interactionTablesText?: string;
 }
@@ -363,6 +365,7 @@ const TABLES_TEXT = [
 
 export function tableSources(): GraphSources {
   return {
+    takeInteractions: [],
     useInteractions: [
       {
         itemId: 'item-sort-plate',
@@ -393,6 +396,24 @@ export function tableSources(): GraphSources {
       },
     ],
     interactionTablesText: TABLES_TEXT,
+  };
+}
+
+// A wildcard put row (no `itemId`) shares the same table text: the text keeps
+// one `itemId:` line per item-bearing row, so a line pairing that counts rows
+// instead of skipping wildcard rows drops every citation (RC-REV-10).
+export function tableSourcesWithWildcardPut(): GraphSources {
+  const base = tableSources();
+  return {
+    ...base,
+    putInteractions: [
+      ...(base.putInteractions ?? []),
+      {
+        roomId: 'room-sort-bay',
+        targetId: 'item-sort-plate',
+        flags: ['wildcard-chute-seated'],
+      },
+    ],
   };
 }
 

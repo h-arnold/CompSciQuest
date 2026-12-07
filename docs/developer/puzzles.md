@@ -73,14 +73,54 @@ in the dependency graph, but a puzzle may be activated before it is solved).
 [storage-schema.md §3.2](storage-schema.md#32-entity-and-system-state).
 
 An item still required by an unsolved puzzle is protected from the generic
-transfer paths. An unmatched `put` and a `give` without an authored
-`transfer-item` effect refuse in world and leave state unchanged, so the actor
-and the item stay where they were. `show` has no built-in transfer. A matched
-`put` interaction and an authored `transfer-item` effect still apply, so a
-`give` or `show` topic must not carry a `transfer-item` effect for an item that
-is still required. The refusal holds for every requirement of a puzzle that is
-not yet solved
+transfer paths
 ([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
+A solved puzzle is skipped, so it contributes nothing to the needed set. Every
+requirement of each unsolved puzzle seeds that set: `flag-set` adds its flag,
+`quiz-passed` adds `quiz-passed:<quizId>`
+([shared-rules.md §3](shared-rules.md#3-condition)), `has-item` protects its item
+directly, and `all`, `any` and `not` recurse. The needed set also seeds
+`quiz-passed:<quizId>` for every unpassed win-gating quiz, so an item that is
+the only way to start one stays protected; [combat.md §3](combat.md#3-flow)
+owns that flag and
+[application-and-ui.md §11](application-and-ui.md#11-win-check-owner) defines
+the win set. A win-gating quiz has at least one question and a topic in the win
+set, and a passed quiz drops out, releasing its item. The set closes to a fixed
+point over every flag-producing rule: fixed USE rows, `AUTHORED_USES` rows
+(reading `requires`, `all`, `none`, `reset` and expected-row flags), item
+`targetedUses`, TAKE rows and conversation-topic effects, including the `onPass`
+effects of a quiz a topic starts. A rule whose produced flag is needed makes
+its read flags needed too. An item is protected when its contributed flags
+intersect the set: the flags of its USE, PUT, `AUTHORED_USES`, TAKE and
+`targetedUses` rows, plus the produced flags of every topic that names it
+through `match.itemIds` or `objectIds` ([npcs.md §2](npcs.md#2-model)).
+
+Protection also covers exit gates. The needed set is seeded from
+the preconditions of every exit whose target room has not been visited, where
+visited is the union of every `AreaProgress.visitedRooms` entry and
+`state.player.position.roomId`
+([storage-schema.md §3.2](storage-schema.md#32-entity-and-system-state)). Each
+exit precondition is walked exactly like a puzzle requirement: `flag-set` adds
+its flag, `quiz-passed` adds `quiz-passed:<quizId>`, `has-item` protects its
+item, and `all`, `any` and `not` recurse. The seed is bundle-global, not limited
+to the player's current room or area, because a carried gate item can be
+destroyed far from its gate. Every branch of `any` and `not` is seeded
+conservatively, since over-protection can only refuse a destructive put, never
+softlock. An exit into a visited room keeps contributing while a flag producer
+scoped to that room can still produce a flag in the needed set. The producers
+are USE, `AUTHORED_USES`, TAKE and `targetedUses` rows, scoped by their
+`roomId`. A two-way gate can be left and must be re-entered to finish the
+room's interactions, so a first visit alone does not release it. Once those
+flags are no longer needed, for example when the room's puzzle is solved, that
+exit contributes nothing. This visited notion is protection-local and is not
+the `visited-room` `Condition` kind
+([shared-rules.md §3](shared-rules.md#3-condition)), which stays
+persisted-rows-only.
+
+An authored give transfer takes precedence over the protected refusal, and a
+matched non-destructive `put` interaction still applies, so a `give` or `show`
+topic must not carry a `transfer-item` effect for an item that is still
+required.
 
 ## 3. Completion detection
 

@@ -70,40 +70,69 @@ function sequenceForPuzzle(
   return byDeclaration ?? sequenceForTarget(bundle, puzzleId);
 }
 
+interface HintCandidate {
+  readonly sequence: HintSequence;
+  readonly counter: number;
+  readonly available: boolean;
+  readonly roomTargeted: boolean;
+}
+
+// A ladder with a level left to show outranks one whose levels are all shown,
+// so exhaustion never shadows usable help. Between equally available ladders an
+// explicit room target outranks the topic-only fallback, then the larger stuck
+// counter wins, and bundle declaration order breaks ties (hints.md §3).
+function shouldReplace(
+  chosen: HintCandidate | undefined,
+  candidate: HintCandidate,
+): boolean {
+  if (chosen === undefined) return true;
+  if (candidate.available !== chosen.available) return candidate.available;
+  if (candidate.roomTargeted !== chosen.roomTargeted)
+    return candidate.roomTargeted;
+  return candidate.counter > chosen.counter;
+}
+
 // Several ladders may share one spec topic. Within the room context only an
 // active stalled puzzle whose ladder is reachable through this room ID or one
-// of its mapped spec topics competes, and the largest stuck counter names the
-// ladder for the work in hand; the topic lookup is the final fallback
-// (hints.md §2, §3 and §4). Bundle declaration order breaks ties so state
-// insertion order cannot decide.
+// of its mapped spec topics competes. An explicit room target outranks a
+// topic-only ladder, then the largest stuck counter names the ladder for the
+// work in hand; the topic lookup is the final fallback (hints.md §2, §3 and
+// §4). Bundle declaration order breaks ties so state insertion order cannot
+// decide.
 function sequenceForRoom(
   bundle: ContentBundle,
   roomId: string,
   state: GameState,
 ): HintSequence | undefined {
-  const direct = sequenceForTarget(bundle, roomId);
-  if (direct !== undefined) return direct;
   const topicIds = bundle.specTopics
     .getByRoomId(roomId)
     .map((topic) => topic.id);
-  let chosen:
-    { readonly sequence: HintSequence; readonly counter: number } | undefined;
+  let chosen: HintCandidate | undefined;
   for (const puzzle of bundle.puzzles.all) {
     const record = state.puzzles[puzzle.id];
     if (record?.phase !== 'active') continue;
     const sequence = sequenceForTarget(bundle, puzzle.id);
     if (sequence === undefined) continue;
+    const roomTargeted = sequence.targets.includes(roomId);
     // A puzzle left active in another area must not compete for this room.
     const reachable =
-      sequence.targets.includes(roomId) ||
+      roomTargeted ||
       topicIds.some((topicId) => sequence.targets.includes(topicId));
     if (!reachable) continue;
     const counter = state.counters[`turns-since:${puzzle.id}`] ?? 0;
-    if (chosen === undefined || counter > chosen.counter) {
-      chosen = { sequence, counter };
-    }
+    const shown = new Set(state.hints[sequence.id]?.levelsShown);
+    const available = sequence.levels.some((level) => !shown.has(level.level));
+    const candidate: HintCandidate = {
+      sequence,
+      counter,
+      available,
+      roomTargeted,
+    };
+    if (shouldReplace(chosen, candidate)) chosen = candidate;
   }
   if (chosen !== undefined) return chosen.sequence;
+  const direct = sequenceForTarget(bundle, roomId);
+  if (direct !== undefined) return direct;
   for (const topic of bundle.specTopics.getByRoomId(roomId)) {
     const sequence = sequenceForTarget(bundle, topic.id);
     if (sequence !== undefined) return sequence;

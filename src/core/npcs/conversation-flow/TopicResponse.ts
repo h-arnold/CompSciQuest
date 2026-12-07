@@ -152,21 +152,23 @@ function conversationTransfer(
   if (command.kind !== 'give') return undefined;
   if (!context.state.player.inventory.includes(command.itemId))
     return undefined;
-  if (isItemRequiredByUnsolvedPuzzle(context, command.itemId)) {
-    return { kind: 'message', text: PROTECTED_ITEM_REFUSAL };
-  }
+  // An authored transfer on the topic still applies to a protected item
+  // (application-and-ui.md §5.1, puzzles.md §2); the refusal only replaces
+  // the built-in transfer.
   const authoredTransfer = topic.effects.some(
     (effect) =>
       effect.kind === 'transfer-item' && effect.itemId === command.itemId,
   );
-  return authoredTransfer
-    ? undefined
-    : {
-        kind: 'transfer-item',
-        itemId: command.itemId,
-        fromOwnerId: 'player',
-        toOwnerId: command.actorId,
-      };
+  if (authoredTransfer) return undefined;
+  if (isItemRequiredByUnsolvedPuzzle(context, command.itemId)) {
+    return { kind: 'message', text: PROTECTED_ITEM_REFUSAL };
+  }
+  return {
+    kind: 'transfer-item',
+    itemId: command.itemId,
+    fromOwnerId: 'player',
+    toOwnerId: command.actorId,
+  };
 }
 
 // npcs.md §4 step 6: one short in-world line at the moment a carried item is

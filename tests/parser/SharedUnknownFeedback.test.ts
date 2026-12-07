@@ -1,4 +1,5 @@
-// W7-F1 — the shared `unknown` verb handler (src/core/commands/verbs/index.ts)
+// W7-F1 — the shared `unknown` verb handler
+// (src/core/commands/verbs/worldHandlers.ts)
 // must give one in-voice reply for every near miss. State and bundle are
 // in-memory fixtures: no real storage, clock, random source or network.
 import { describe, expect, it } from 'vitest';

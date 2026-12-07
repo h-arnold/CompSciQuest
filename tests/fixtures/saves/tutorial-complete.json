@@ -142,6 +142,97 @@
       "room-finished-rail": {
         "inventory": ["item-rota-board"]
       },
+      "room-1-6-concourse": {
+        "inventory": []
+      },
+      "room-entrance-hall": {
+        "inventory": [
+          "item-pendulum-clock",
+          "item-boole-portrait",
+          "item-coal-fire"
+        ]
+      },
+      "room-boole-study": {
+        "inventory": [
+          "item-truth-table",
+          "item-ornament-box",
+          "item-testimony-sheet",
+          "item-black-seal",
+          "item-check-dial",
+          "item-candle-00",
+          "item-candle-01",
+          "item-candle-10",
+          "item-candle-11",
+          "item-spill",
+          "item-snuffer",
+          "item-study-bell-pulls",
+          "item-waste-paper-basket"
+        ]
+      },
+      "room-servants-hall": {
+        "inventory": [
+          "item-bell-board",
+          "item-left-bell-cord",
+          "item-right-bell-cord",
+          "item-left-burner",
+          "item-right-burner",
+          "item-kettle",
+          "item-hand-bell",
+          "item-red-notice",
+          "item-rubbish-chute",
+          "item-tea-towel",
+          "item-valve-key",
+          "item-portrait-and",
+          "item-portrait-or",
+          "item-frame-and",
+          "item-frame-or",
+          "item-sigil-dot",
+          "item-sigil-plus"
+        ]
+      },
+      "room-pantry": {
+        "inventory": [
+          "item-safe",
+          "item-lever-a",
+          "item-lever-b",
+          "item-check-plate",
+          "item-riddle-plate"
+        ]
+      },
+      "room-back-stairs": {
+        "inventory": [
+          "item-sign",
+          "item-back-door",
+          "item-menu-card",
+          "item-soup",
+          "item-pudding",
+          "item-boiler",
+          "item-boiler-gauge",
+          "item-brass-valve",
+          "item-portrait-xor",
+          "item-portrait-not",
+          "item-frame-xor",
+          "item-frame-not",
+          "item-row-note",
+          "item-sigil-negation",
+          "item-sigil-xor"
+        ]
+      },
+      "room-notation-cabinet": {
+        "inventory": [
+          "item-notation-press",
+          "item-press-plate",
+          "item-notation-ledger"
+        ]
+      },
+      "room-prompt-press": {
+        "inventory": [
+          "item-prompt-press",
+          "item-iron-plate",
+          "item-press-ledger",
+          "item-press-handle"
+        ]
+      },
       "room-assistance-intake": {
         "inventory": [
           "item-assistance-tally-token",
@@ -177,6 +268,12 @@
           "item-swatch-book",
           "item-tenancy-agreement"
         ]
+      },
+      "item-ornament-box": {
+        "inventory": ["item-wooden-goose"]
+      },
+      "item-prompt-press": {
+        "inventory": ["item-boole-system-prompt"]
       },
       "item-assistance-practice-cabinet": {
         "inventory": ["item-duck-clive"]
@@ -281,6 +378,36 @@
       },
       "npc-the-slop-cousin": {
         "stateId": "actorstate-slop-cousin-beaming",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-boole": {
+        "stateId": "actorstate-boole-disguise",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-and-operator": {
+        "stateId": "actorstate-and-before",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-or-operator": {
+        "stateId": "actorstate-or-before",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-xor-operator": {
+        "stateId": "actorstate-xor-before",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-not-operator": {
+        "stateId": "actorstate-not-before",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}

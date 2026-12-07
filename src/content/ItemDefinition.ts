@@ -8,8 +8,10 @@ export interface ItemDefinition {
   readonly portable: boolean;
   readonly description: string;
   readonly initialRoom: string; // starting owner; ownership lives in state
-  // §5.2: authored in-voice reply when a non-portable item is taken; omit when
-  // absent so the handler uses the canonical fallback (user decision, 2026-11-25).
+  // §5.2: authored in-voice refusal reply, read when a non-portable item is
+  // taken and by `takeInteraction()` as the fallback line for a grouped take
+  // (after `useText.blocked`, before the generic take refusal); omit when
+  // absent so each handler uses the canonical fallback (user decision, 2026-11-25).
   readonly refusalText?: string;
   // Optional authored prose for a `use` producer; the plain-`use` fallback also
   // speaks `success` when no targeted, authored-use or fixed row matches
@@ -18,6 +20,12 @@ export interface ItemDefinition {
   // docs/content/assistance-ward/rooms.yaml is the authority. Omit when the
   // card supplies no `useText`.
   readonly useText?: {
+    readonly success: string;
+    readonly blocked?: string;
+  };
+  // Authored prose for AUTHORED_USES rows, so a compound-action half never
+  // carries `useText`; the plain-use fallback reads only `useText` (§5.2).
+  readonly interactionText?: {
     readonly success: string;
     readonly blocked?: string;
   };

@@ -6,17 +6,10 @@ import type { Effect } from '../../effects/Effect';
 import { conversationOf } from '../../npcs/ConversationFlow';
 import type { Command } from '../Command';
 import type { CommandHandler } from '../CommandHandler';
-
-function message(text: string): Effect {
-  return { kind: 'message', text };
-}
+import { hasItem, message } from './shared';
 
 function isInConversation(context: TurnContext): boolean {
   return conversationOf(context.state) !== undefined;
-}
-
-function hasItem(context: TurnContext, itemId: string): boolean {
-  return context.state.player.inventory.includes(itemId);
 }
 
 export const npcHandler: CommandHandler = (

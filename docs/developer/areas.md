@@ -21,14 +21,15 @@ description and the affordances before writing exits, flags or `topicIds`; those
 fields must serve the scene. The MUST/SHOULD/MUST NOT labels and finding severity
 are defined under [review labels](content-toolchain.md#review-labels).
 
-Apply the rules in this reading order: N4/N5; N8; N6; N1/N2; D2/D3/D4. Resolve
-a conflict in favour of the rule earlier in that order.
+Apply the rules in this reading order: N4/N5; N8; N6; N1/N2/N11; D2/D3/D4.
+Resolve a conflict in favour of the rule earlier in that order.
 
 A brief must supply the area premise at this depth: physical logic, pillars
 served, the room cluster and each room's purpose, the resident cast or its
 absence, the sensory palette, the spec topics or the statement that it teaches
-none, and the hazard selection. A one-line index purpose is not enough to brief
-a writer.
+none, the area's problem and its first signpost (N11,
+[world-design.md](../content/world-design.md#area-narrative-arcs-n11)), and the
+hazard selection. A one-line index purpose is not enough to brief a writer.
 
 The area is designed before it is written. The premise, the room cluster and
 the area's hazards are settled in the area design stage, and the key items
@@ -261,8 +262,9 @@ targetedUses:
 ## 8. Reviewer and playtest checks
 
 `content-critic` applies the table above, checks that every gate has two clues
-placed where the player can find them, and verifies the V4 trace names every
-room and exit. `pck-reviewer` checks course facts and GCSE reading load only.
+placed where the player can find them, that the start room or first cluster
+signposts the area's problem (N11), and verifies the V4 trace names every room
+and exit. `pck-reviewer` checks course facts and GCSE reading load only.
 `play-tester` confirms in W7 that clue locations are discoverable and that no
 room relies on a label or a guess-the-noun trap.
 
@@ -280,6 +282,11 @@ room relies on a label or a guess-the-noun trap.
   targets exist; optional fields are omitted.
 - Every gate names at least two discoverable clue placements; no maze and no
   guess-the-verb or guess-the-noun trap.
+- The start room or first cluster signposts the area's problem (N11) through
+  room prose, a key NPC or an item, in plain in-world terms. The hook test
+  passes: after that room or cluster and any key NPC met there, a player can
+  say what is wrong and why they should care, without being told what the first
+  gate wants.
 - `definition.startRoomId` is declared once and names an existing room; there is
   no `levelStart` key.
 - Every item sets `portable` by real-world plausibility and records in
