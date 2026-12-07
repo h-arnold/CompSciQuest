@@ -39,20 +39,24 @@ export const CARRYING_PUT_REFUSAL =
 // A destructive row consumes the item, so it must be carried and must not
 // still be wanted by an unsolved puzzle. An unmatched put keeps the puzzle
 // protection too (puzzles.md §2); a matched non-destructive row is the intended
-// way to use an item, so it keeps its authored reply.
+// way to use the put item, so it keeps its authored reply, but every other item
+// the row takes from the player is guarded as well.
 function putRefusal(
   command: Extract<Command, { kind: 'put' }>,
   context: TurnContext,
   outcome: PutInteractionOutcome,
 ): readonly Effect[] | undefined {
-  if (outcome.isDestructive) {
-    if (!hasItem(context, command.itemId)) {
-      return [message(CARRYING_PUT_REFUSAL)];
-    }
-  } else if (outcome.matched) {
-    return undefined;
+  if (outcome.isDestructive && !hasItem(context, command.itemId)) {
+    return [message(CARRYING_PUT_REFUSAL)];
   }
-  return isItemRequiredByUnsolvedPuzzle(context, command.itemId)
+  const guarded = outcome.matched ? outcome.affectedItemIds : [command.itemId];
+  // The destructive row consumes the put item even when no effect names it.
+  const itemIds = outcome.isDestructive
+    ? [command.itemId, ...guarded]
+    : guarded;
+  return itemIds.some((itemId) =>
+    isItemRequiredByUnsolvedPuzzle(context, itemId),
+  )
     ? [message(PROTECTED_ITEM_REFUSAL)]
     : undefined;
 }
