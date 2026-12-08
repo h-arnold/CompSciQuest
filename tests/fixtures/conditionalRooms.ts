@@ -192,6 +192,9 @@ export interface CtStateOptions {
   readonly roomId?: string;
   readonly flags?: Readonly<Record<string, boolean>>;
   readonly lives?: number;
+  readonly inventory?: readonly string[];
+  readonly roomInventory?: Readonly<Record<string, readonly string[]>>;
+  readonly quizAttempts?: Readonly<Record<string, number>>;
 }
 
 export function ctState(options: CtStateOptions = {}): GameState {
@@ -201,7 +204,10 @@ export function ctState(options: CtStateOptions = {}): GameState {
     lives = LIVES_BEFORE,
   } = options;
   const rooms: GameStateDto['rooms'] = Object.fromEntries(
-    ALL_ROOM_IDS.map((id) => [id, { inventory: [] }]),
+    ALL_ROOM_IDS.map((id) => [
+      id,
+      { inventory: [...(options.roomInventory?.[id] ?? [])] },
+    ]),
   );
   const dto: GameStateDto = makeStateDto({
     player: {
@@ -210,10 +216,13 @@ export function ctState(options: CtStateOptions = {}): GameState {
         areaId: AREA_OF_ROOM[roomId] ?? AREA_A,
         roomId,
       },
-      inventory: [],
+      inventory: [...(options.inventory ?? [])],
       lives,
     },
     rooms,
+    ...(options.quizAttempts !== undefined && {
+      quizAttempts: { ...options.quizAttempts },
+    }),
     flags: { ...inputFlags },
     progress: [
       {
