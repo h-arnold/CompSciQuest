@@ -19,7 +19,7 @@ rooms:
     description: |-
       The front door closes behind you on a hall built for admiration, and still dressed for it. Gas jets burn low in their brass brackets, and a ${item:item-coal-fire} mutters in the grate. The air carries beeswax, coal and the ghost of pipe tobacco, and the black and white tiles underfoot are worn pale down the middle of the runner. A Welsh wool blanket is folded over the settle, its checks warm against dark oak. A long shadow climbs the staircase ahead of you and waits at the turn, as if it has been told to.
 
-      The ${item:item-boole-portrait} hangs above the mantel, a brass plaque screwed to its frame and a patient expression on the painted face. The ${item:item-pendulum-clock} stands beside the stair, its case tall and its pendulum swinging a beat too often, as if counting something that is not there. The hall is ${npc:npc-boole}'s, and it is arranged to receive. "I was just disagreeing with myself about dinner," he says, "and I digress." The stair rail above is warm to the touch, and the brass valve key that turns the pressure down hangs on a nail in the servants' hall. Somewhere below a bell rope stirs, and somewhere above a pipe complains. The house is listening.
+      The ${item:item-boole-portrait} hangs above the mantel, a brass plaque screwed to its frame and a patient expression on the painted face. The ${item:item-pendulum-clock} stands beside the stair, its case tall and its pendulum swinging a beat too often, as if counting something that is not there. The hall is ${npc:npc-boole}'s, and it is arranged to receive. "I was just disagreeing with myself about dinner," he says, "and I digress." The stair rail above is warm to the touch, and the brass valve key that turns the pressure down belongs downstairs in the servants' hall. Somewhere below a bell rope stirs, and somewhere above a pipe complains. The house is listening.
     topicIds: [logical-operators]
     exits:
       - { direction: south, to: room-1-6-concourse }
@@ -59,6 +59,10 @@ rooms:
       readability: >-
         Two paragraphs of about 240 words for a 12 year old reader.
         British English. No technical term is needed here beyond the scene.
+      note: >-
+        F3: the valve key placement verb is neutralised so the sentence
+        stays true once the key is carried, while the downstairs clue is
+        preserved.
 
   - id: room-boole-study
     title: The Study
@@ -150,13 +154,13 @@ rooms:
       default: |-
         You come down into the servants' hall, a low room of scrubbed tables and a range gone cold. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} wait under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
 
-        The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} is close at hand, and the ${item:item-valve-key} hangs from a nail. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet.
+        The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet.
       variants:
         - when: { kind: flag-set, flag: or-burner-lit }
           text: |-
             You come down into the servants' hall, a low room of scrubbed tables. The range ticks under a low blue flame, and the kettle above it has begun to mutter. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} sit under the ${item:item-kettle} on the range, and a blue flame burns beneath the kettle, its spout turned to an empty hearth.
 
-            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} is close at hand, and the ${item:item-valve-key} hangs from a nail. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of warm iron and baking that has not happened yet.
+            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} and the ${item:item-valve-key} belong to the scrubbed table's morning order. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of warm iron and baking that has not happened yet.
     topicIds: [logical-operators]
     exits:
       - { direction: up, to: room-entrance-hall }
@@ -195,7 +199,10 @@ rooms:
         because npc-the-warp-dresser owns the global alias dresser in 1-4. No
         ID, alias, flag or mechanic changes. Variant when or-burner-lit: the
         base range gone cold, the waiting burners and cold ash become false
-        once a burner is lit.
+        once a burner is lit. F3 neutralisation: placement claims for the
+        tea towel and valve key are removed, so the sentence is true in
+        carried and used states, and markers and the lit/cold variants are
+        otherwise unchanged.
       readability: >-
         Two paragraphs of about 250 words. British English. No course fact is
         stated here.
@@ -584,7 +591,7 @@ items:
       4. The chalk table is not warm.                    NOT B
       ```
 
-      A note in the margin says: a warm bell rope sets A to 1, and a cold chalk table sets B to 0. One statement is false. Name its maker with the black seal, and the seal will know the mark even if you do not.
+      A note in the margin says: a warm bell rope sets A to 1, and a cold chalk table sets B to 0. One statement is false. Take the black seal to the operators who made these statements, and show it to the maker of the statement the row refuses. The seal will know the mark even if you do not.
     initialRoom: room-boole-study
     authoring:
       useNotes: >-
@@ -592,7 +599,10 @@ items:
         cord (A = 1) in the servants' hall and the cold chalk table (B = 0) in
         this room. SHOW the black seal to the right operator (npcs card,
         topic-and-black-seal) sets testimony-liar-named. This item sets no flag
-        itself.
+        itself. Direction now points at the maker conversation (SHOW seal to
+        operator, topic-and-black-seal in the npcs card sets
+        testimony-liar-named); the row facts are unchanged and the maker is
+        still unnamed.
 
   - id: item-black-seal
     name: black seal
@@ -1535,11 +1545,20 @@ items:
     name: safe
     aliases: [safe, strongbox]
     portable: false
-    description: >-
-      A squat iron safe set into the pantry wall, its door a circle of rivets
-      and its handle a brass wheel. Two rods beside it rise and fall with the
-      levers, and a small grille between them reads the row. The door has no
-      keyhole, only the wheel.
+    description:
+      default: >-
+        A squat iron safe set into the pantry wall, its door a circle of rivets
+        and its handle a brass wheel. Two rods beside it rise and fall with the
+        levers, and a small grille between them reads the row. The door has no
+        keyhole, only the wheel.
+      variants:
+        - when: { kind: flag-set, flag: pantry-open }
+          text: >-
+            A squat iron safe set into the pantry wall, its door swung out on
+            its hinge, a circle of rivets round the rim and its handle a brass
+            wheel at the door's edge. Two rods beside it have settled with the
+            levers, and a small grille between them still reads the row. The
+            door has no keyhole, only the wheel, turned once and done.
     useText:
       success: >-
         You spin the brass wheel. The rods outside the door decide whether it
@@ -1549,6 +1568,8 @@ items:
       useNotes: >-
         The pantry puzzle's fixture (puzzle-pantry-row). It opens from the
         puzzle's onSolve setting pantry-open. Sets no flag itself.
+        Description variant: when pantry-open is set by puzzle-pantry-row,
+        the open-door variant is read instead of the default.
 
   - id: item-lever-a
     name: lever A
@@ -1755,9 +1776,15 @@ items:
         the testimony is part of the warmth now, asked and answered. The press
         bed begins to glow.
       blocked: >-
-        The handle turns a quarter and stops. Some household record is still
-        out of order, and the testimony can be one of them, so the press will
-        not force it.
+        The handle turns a quarter and stops. Six household records hold the
+        press shut, and the testimony quiz stands with them. The notation is
+        stamped at its press, the portraits hang on their walls, the pantry
+        safe is open, the candle rows agree, the dinner argument is settled,
+        and the master has set his final exam. One of those records is still
+        out of order, and each one keeps its own place in the house. The
+        master waits in this room for his exam, and in the study for the
+        testimony quiz. Walk the house and check each record where it lives.
+        The press will not force it.
     initialRoom: room-prompt-press
     authoring:
       useNotes: >-
@@ -1766,6 +1793,10 @@ items:
         pantry-open, portraits-matched and table-tested, plus
         quiz-passed:quiz-testimony (set by quiz-testimony's onPass). Success
         sets press-warmed. interactionText carries both lines, not useText.
+        F9 editor judgement: the refusal names the record set and their
+        places plus the two master settings (study testimony quiz, press-room
+        final exam) so an early attempt is diagnostic, but does not say which
+        record is missing; the hint ladder still escalates routing.
 
   - id: item-boole-system-prompt
     name: Boole system prompt

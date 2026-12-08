@@ -37184,6 +37184,19 @@
       }
     },
     {
+      "source": "content_item_safe",
+      "target": "content_pantry_open",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L131",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "pantry-open"
+      }
+    },
+    {
       "source": "content_item_notation_press",
       "target": "content_notation_mastered",
       "relation": "requires-flag",
