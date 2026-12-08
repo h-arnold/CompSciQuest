@@ -147,7 +147,6 @@ function makeLocationBundle() {
 
 function worldWith(canTraverse: (direction: string) => boolean): World {
   return {
-    getRoom: () => {},
     canTraverse(exit) {
       return canTraverse(exit.direction);
     },
@@ -477,7 +476,6 @@ describe('E-GLO location model (feature plan §State, §Destination name, §Play
     const bundle = makeLocationBundle();
     const traversedDirections: string[] = [];
     const world: World = {
-      getRoom: () => {},
       canTraverse(exit) {
         traversedDirections.push(exit.direction);
         return exit.direction === 'south';

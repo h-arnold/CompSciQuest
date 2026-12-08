@@ -2,6 +2,7 @@ import type { TurnContext } from '../../TurnContext';
 import { withArticle } from '../../displayNames';
 import type { Effect } from '../../effects/Effect';
 import { describeScenery } from '../InteractionRules';
+import { resolveItemText } from '../ItemText';
 import { itemVisibility } from '../ItemVisibility';
 
 export function message(text: string): Effect {
@@ -101,9 +102,9 @@ export function describeTarget(context: TurnContext, targetId: string): Effect {
     if (description !== undefined) return message(description);
   }
   const description =
-    item?.description ??
-    actor?.aliases[0] ??
-    describeScenery(context, targetId);
+    item === undefined
+      ? (actor?.aliases[0] ?? describeScenery(context, targetId))
+      : resolveItemText(item, context).description;
   const text = description ?? 'You see nothing special.';
   const container = visibleContainerOwner(context, targetId);
   return message(

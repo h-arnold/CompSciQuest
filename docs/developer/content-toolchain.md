@@ -42,6 +42,21 @@ an item's `targetedUses` and `targetedPuts`; the schema enforces their shape at
 parse time and §5 maps them into the bundle.
 Cross-artefact meaning belongs to the gates in §4, not the schema.
 
+A covered text field ([areas.md §7](areas.md#7-card-format)) takes either a
+plain string or a variant block. The schema's `variantTextShape` is the union
+of a non-blank string and a strict block: a required string `default` and a
+non-empty `variants` array of strict `{ when, text }` objects with string
+`text`. A `when` need only be a mapping at this layer; kind presence and
+stringness, known-ness and ID resolution belong solely to
+`conditionProblems()` in `ConditionValidation` (§4), so a missing or
+non-string `kind` passes the schema and reports through `content-ids`. The shape applies to a room `description`; an item `description`,
+`refusalText` (in `itemShape`) and `unlockText`; and to `useText.success`,
+`useText.blocked`, `interactionText.success` and `interactionText.blocked`,
+not to the `useText`/`interactionText` objects themselves. `success` stays
+required and `blocked` optional in both holders. The schema owns blankness
+for a plain string only; block `default` and variant `text` blankness belong
+to `VariantTextValidation` (§4).
+
 Multi-paragraph prose uses a literal YAML block scalar (`|`). A folded scalar
 (`>-`) joins its lines into one paragraph and destroys paragraph breaks, so it
 is reserved for single-paragraph strings. Fenced code and tables inside a
@@ -252,11 +267,33 @@ reports malformed interaction and scenery shape, including a present `itemId`
 that is not a non-empty string and any acting item on EXAMINE, and it reports a
 malformed `stateText` key or value. As a defensive check for legacy cards, it
 also reports an italic direction token in a room description that names a
-direction the room does not declare; new italic direction spans are forbidden by
+direction the room does not declare, walking a plain string, a block `default`
+and each variant `text` with tokens deduplicated across the field; new italic direction spans are forbidden by
 [application-and-ui.md §6.2](application-and-ui.md#62-authored-markdown-affordances-n10).
 Authoring findings carry gate `shape` and the path of the room card that owns
 the problem. Target existence stays with `content-ids`, so a shape finding never
 substitutes for a missing target.
+
+Variant text findings have one report each, routed by owner.
+`variantTextProblems()` (block blankness, duplicate variants, shadowed
+variants and the room-description self-visit rule) reports under gate `shape`,
+with the path and entry of the owning room or item card; `sharedFindings()`
+subtracts the same messages from the boot copy, so no second `world-graph`
+finding appears. Variant `when` defects report through
+`variantConditionProblems()` under `content-ids` only, likewise subtracted
+from the boot copy. Duplicate detection compares `when` values by deep
+equality, ignoring key order, runs before shadowing, and the shadowing pass
+skips an exact duplicate, so one mistake yields one finding. A later variant
+is shadowed when `doesEntail(later.when, earlier.when)` holds in
+`src/core/rules/ConditionEntailment.ts`, the same reasoner the `npc-content`
+T5 proof reuses. Shadowing is reported only within `doesEntail` reach —
+literal, `all`/`any`/`not` and `counter-at-least` entailment — and deeper
+logical reachability is not proved by the gate; it stays a review question.
+Every `flag-set` in a variant `when` is already walked by `flag-graph`, so an
+unproduced flag fails with no variant-specific rule. The self-visit walk
+([application-and-ui.md §3.3](application-and-ui.md#33-loading-and-validation))
+covers room description variants and exit preconditions, the latter read as
+`preconditions` or the raw-card `conditions`.
 
 | Gate             | Checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -268,7 +305,7 @@ substitutes for a missing target.
 | `hazard-content` | `authoring.telegraph` present; effects from the shared union and no `set-puzzle-*`; a declared `schedule` has positive `remainingTurns`; the area's `startRoomId` names a declared room.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `npc-content`    | Defined in [npcs.md §10](npcs.md#10-structural-validation-gates), including the T5 overlap proof ([§10.1](npcs.md#101-free-text-topic-overlap-proof)).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `score-content`  | Every room, puzzle and quiz declares a non-negative integer `score`; every `spec-topics.yaml` entry carries the `SpecTopic` fields declared in [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures) and a non-empty evidence note; the mapped room, puzzle and quiz scores total at most `maxScore` ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)); every area's `startRoomId` names a declared room.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `flag-graph`     | Every `flag-set` condition and every `targetedUses` `requires` entry names a flag that a card `set-flag` effect (a `targetedPuts` effect included), a code-owned interaction table row (`USE_INTERACTIONS`, `PUT_INTERACTIONS`, `AUTHORED_USES`, `TAKE_INTERACTIONS` in `src/core/commands/interactionTables.ts`) or an engine lock verb (`door-unlocked:`, `container-unlocked:`) actually sets; a producer no card consumes is not a finding. This is the machine check behind the Stage 3 flag map ([content-editor.md](../../.opencode/agents/content-editor.md#design-stages-w1w2)).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `flag-graph`     | Every `flag-set` condition (a variant `when` included) and every `targetedUses` `requires` entry names a flag that a card `set-flag` effect (a `targetedPuts` effect included), a code-owned interaction table row (`USE_INTERACTIONS`, `PUT_INTERACTIONS`, `AUTHORED_USES`, `TAKE_INTERACTIONS` in `src/core/commands/interactionTables.ts`) or an engine lock verb (`door-unlocked:`, `container-unlocked:`) actually sets; a producer no card consumes is not a finding. This is the machine check behind the Stage 3 flag map ([content-editor.md](../../.opencode/agents/content-editor.md#design-stages-w1w2)).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 ## 5. Generation
 
@@ -326,7 +363,15 @@ runtime types declare. Optional runtime fields — exit `blockedText`, item
 `refusalText`, `useText`, `interactionText`, `unlockText`, `targetedUses`,
 `targetedPuts`, `collection: duck` and actor `displayName` — are copied verbatim when the card
 supplies them and omitted otherwise, with every value taken from the card and
-nothing invented. The generator strips the `authoring:` block from every entry,
+nothing invented. A covered text field passes through `variantTextOf()` in
+`tools/content/adapt.ts`: a plain string passes unchanged, and a block passes
+unchanged when its `default` is a string and its `variants` is an array;
+anything else yields the existing fallback — `''` for a `description`,
+omission for an optional field — so a malformed card keeps its schema finding
+instead of crashing validation. `useTextOf()` accepts variant values for both
+`success` and `blocked`. Canonical rooms and items come from `bundleOf()` and
+`cleanEntry()` strips only `authoring:`, so accepted variant blocks reach the
+generated catalogues verbatim with no generator change. The generator strips the `authoring:` block from every entry,
 resolves a node's `topicIds` into embedded `topics` in declared order, and drops
 the node's authoring-only `actorId` while keeping a topic's optional binding.
 Generation is a mechanical handoff, not a second authoring pass.
@@ -385,6 +430,20 @@ consequence edges from the quiz, so `quiz-passed:*` flags resolve in queries
 alongside card-produced flags. Flags produced only at runtime outside these
 seams remain out of scope.
 
+Variant conditions enter the graph through the shared enumerator in both
+phases. Before `emitFlagNodes()`, `collectFlagsFromVariants()` registers each
+variant `when` through `registerConditionFlags()` under its top field name
+(`useText` for `useText.success`), so `FIELD_PRIORITY` governs which field a
+variant-only flag cites. In the edge phase, `emitVariantEdges()` walks each
+variant with `visitCondition()` into the generalised `linksForCondition()`
+hub — the same hub every other condition uses, with no second walker. The
+hub's endpoints for the kinds variants add are: `in-area` links the world and
+the area; `npc-knows` links the actor, and the topic only when a spec-topic
+or conversation-topic node carries that ID (otherwise the topic rides as
+metadata on the actor edge, because `knownTopics` is open); `in-node` links
+the actor and the node; and `counter-at-least`, which has no counter node
+kind, records a `counter-threshold` self-edge carrying its key and value.
+
 ### Reading the graph per writer skill
 
 The `writer` loads the named skill for the domain. Typical reads per role:
@@ -410,6 +469,7 @@ specific row cannot name its declaring item, so it cannot draw one either. A
 flag named by `targetedPuts` carries `namedBy: targetedPuts`. When several
 fields name one flag the strongest wins, ranked in `FIELD_PRIORITY`
 (`tools/content/graph/types.ts`): `targetedUses` outranks `targetedPuts`, which
-outranks `preconditions`. A state that no edge enters and no condition requires
+outranks `preconditions`. The variant text fields rank `description` 10,
+`useText` 11, `interactionText` 12, `refusalText` 13 and `unlockText` 14. A state that no edge enters and no condition requires
 is a dead card, and a required flag with no setter is a soft-lock candidate —
 both are graph checks every writer runs before finishing a card set.

@@ -19,6 +19,7 @@ import {
   applyEffects,
   interactionLine,
   isMessage,
+  plainTextOf,
   putEffects,
 } from '../fixtures/putSeam';
 import {
@@ -100,10 +101,12 @@ function rowText(
   }
   const item =
     spokenId === undefined ? undefined : bundle.items.getById(spokenId);
+  // CT-ITEM type flip: card fields become ConditionalText in S4; extract
+  // plain-or-default so the expected line stays the plain string today.
   const line =
-    item?.interactionText?.success ??
-    item?.useText?.success ??
-    item?.description;
+    plainTextOf(item?.interactionText?.success) ??
+    plainTextOf(item?.useText?.success) ??
+    plainTextOf(item?.description);
   if (line === undefined) {
     throw new Error('the matched put row must resolve a reply line');
   }
@@ -137,10 +140,10 @@ describe('put seam extension (application-and-ui.md §5.1/§5.2)', () => {
     ]);
     // The card's interactionText wins over its useText and its description.
     expect(messages.map((message) => message.text)).not.toContain(
-      cartridge.useText?.success,
+      plainTextOf(cartridge.useText?.success),
     );
     expect(messages.map((message) => message.text)).not.toContain(
-      cartridge.description,
+      plainTextOf(cartridge.description),
     );
   });
 

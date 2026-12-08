@@ -17,7 +17,8 @@ systems documented separately sit on top of it.
 | `Effect`    | "What should change?"     | `src/core/effects/Effect.ts`       |
 | `Scheduler` | "When on the turn clock?" | `src/core/scheduling/Scheduler.ts` |
 
-`EffectApplier` is the only code that applies effects to `GameState`. Scoring is
+`EffectApplier` is the only code that applies effects to `GameState` (its
+delegated `move-player` helper is called only from it, §5). Scoring is
 owned by [application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic):
 `ScoreTracker` is the sole writer of score and progress.
 
@@ -128,6 +129,31 @@ effects must set with `set-flag`. There is no other writer.
 Rules: conditions are pure; missing flags/IDs evaluate to `false`, never throw
 (`noUncheckedIndexedAccess`); the same evaluator powers pre-turn validation and
 post-turn reaction checks.
+
+**Variant condition references.** A conditional-text variant `when`
+([application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions))
+is validated by one owner, `conditionProblems()` in
+`src/core/rules/ConditionValidation.ts`, against caller-supplied
+`ConditionTargets`: the `content-ids` gate at authoring time and
+`validateContent()` at boot run the same checker, so both report the same
+defects. The checker is strict about keys (only `kind` and the kind's own
+fields are admitted), recurses through `all`, `any` and `not`, requires a
+non-empty `of` array for `all`/`any` and a single condition object for `not`,
+and rejects an empty `counter-at-least` key. Per kind it checks:
+
+| Kind                      | Checked                                                                                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `flag-set`                | `flag` a non-empty string; a producer is `flag-graph`'s concern ([content-toolchain.md §4](content-toolchain.md#4-validation))                                |
+| `has-item`                | `itemId` is a declared item                                                                                                                                   |
+| `visited-room`, `in-room` | `roomId` is a declared room                                                                                                                                   |
+| `in-area`                 | `worldId` is a declared world and `areaId` an area in that world                                                                                              |
+| `topic-complete`          | `topicId` is a declared spec topic (catalogue membership, so an unreferenced declared topic resolves)                                                         |
+| `npc-knows`               | `actorId` is a declared actor; `topicId` a non-empty string only — `knownTopics` is an open namespace ([npcs.md §4](npcs.md#4-conversation-flow))             |
+| `actor-state`             | `actorId` is a declared actor and `stateId` a declared actor state; the flat catalogue declares no actor ownership                                            |
+| `in-node`                 | `actorId` is a declared actor and `nodeId` a declared conversation node                                                                                       |
+| `puzzle-solved`           | `puzzleId` is a declared puzzle                                                                                                                               |
+| `quiz-passed`             | `quizId` is a declared quiz                                                                                                                                   |
+| `counter-at-least`        | `key` a non-empty string and `value` a finite number; the counter namespace is unchecked ([storage-schema.md §4](storage-schema.md#4-counters-and-stuckness)) |
 
 ## 4. Trigger
 
@@ -249,6 +275,12 @@ Conventions:
 
 - `EffectApplier.apply(effect): GameEvent[]` is the only mutator of these fields.
   Handlers and domain systems **return** effects; they do not write state directly.
+  Delegation stays behind this entry point: the `move-player` application in
+  `src/core/effects/MovePlayerEffect.ts` (`applyMovePlayer()`, which writes the
+  destination position and builds the room summary) is called only from
+  `EffectApplier`'s entity-effect path, and `areaChangeEvents()` stays in
+  `EffectApplier`, which appends its events, so the two modules do not import
+  each other.
   A `message` effect's optional `roomDescription` discriminator is propagated
   unchanged to the emitted `message` event.
 - `transfer-item` uses the reserved owner ID `'player'`; other owners are actor

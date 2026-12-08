@@ -10,6 +10,7 @@ import { resolveGameCommand } from '../../src/application/commandResolution';
 import { displayNameOf, withArticle } from '../../src/core/displayNames';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameState } from '../../src/core/GameState';
+import type { ConditionalText } from '../../src/content/ConditionalText';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import { topic } from '../fixtures/npcs';
 import {
@@ -44,6 +45,14 @@ const UNKNOWN = "I don't understand that.";
 // Small in-memory topic fixture, independent of the generated ward bundle.
 const FIXTURE_ITEM_ID = 'lamp';
 const FIXTURE_REPLY = 'The fixture speaker answers the object question.';
+// CT-ITEM type flip: ItemDefinition.description becomes ConditionalText in
+// S4; extract plain-or-default instead of assuming a string. The authored
+// card is a plain string today, so the extracted text is unchanged.
+function plainItemText(value: ConditionalText | undefined): string {
+  if (value === undefined) return '';
+  return typeof value === 'string' ? value : value.default;
+}
+
 const FIXTURE_LAMP: ItemDefinition = {
   id: FIXTURE_ITEM_ID,
   name: 'Lamp',
@@ -295,8 +304,9 @@ describe('W7 ward give/show contract (shared-rules.md §5, application-and-ui.md
     const { game } = authoredGame({ state });
     const flagsBefore = JSON.stringify(state.flags);
     const scoreBefore = state.score;
-    const description =
-      authoredBundle.items.getById(ITEM_ID)?.description ?? '';
+    const description = plainItemText(
+      authoredBundle.items.getById(ITEM_ID)?.description,
+    );
 
     const first = game.submit('show Mateo practice block');
     expect(showLines(first)).toEqual([SHOW_LINE]);

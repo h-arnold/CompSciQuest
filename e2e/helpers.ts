@@ -206,6 +206,16 @@ export function transcript(page: Page): Promise<string[]> {
   return page.locator('.output-log > div').allTextContents();
 }
 
+export async function transcriptCount(page: Page): Promise<number> {
+  const lines = await transcript(page);
+  return lines.length;
+}
+
+export async function linesSince(page: Page, count: number): Promise<string[]> {
+  const lines = await transcript(page);
+  return lines.slice(count);
+}
+
 export async function statusText(page: Page): Promise<string> {
   return (await page.locator('.save-status').textContent()) ?? '';
 }

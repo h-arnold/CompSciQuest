@@ -698,9 +698,12 @@ never compared with a catch all topic. A `special` topic is outside T5, and
 
 A pair is reported unless `isActive` is provably exclusive. The proof covers
 complements of `flag-set`, `npc-knows`, `has-item`, `visited-room`,
-`puzzle-solved` and `quiz-passed`, single-valued `in-room`, `in-area`,
-`actor-state` and `in-node` literals, and `counter-at-least` ranges, lifted
-through `all`, `any` and `not`. A `topic-complete` complement is not proved.
+`topic-complete`, `puzzle-solved` and `quiz-passed`, single-valued `in-room`,
+`in-area`, `actor-state` and `in-node` literals, and `counter-at-least`
+ranges, lifted through `all`, `any` and `not`. Resolution goes through
+`literalKey()` in `src/core/rules/ConditionEntailment.ts`, the one reasoner
+shared with variant shadowing, so `not topic-complete:X` is exclusive with
+`topic-complete:X`.
 
 Two topics in one node's `topicIds` are an explicit teaching sequence: the gate
 exempts the pair and `content-critic` checks it against the V4 trace. Every

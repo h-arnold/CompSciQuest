@@ -185,7 +185,9 @@ actors:
         Her black seal twins are a wrong witness: the pre-solve topic reacts
         and sets nothing, and the post-solve twin is gated on
         puzzle-solved:puzzle-testimony-table, so the pair is provably exclusive
-        (T5).
+        (T5). W7 F5: actorstate-or-before kettle wording neutralised so it
+        stays true before and after or-burner-lit; actor descriptions take no
+        variants.
 
   - id: npc-xor-operator
     aliases: [xor gate, exclusive or, xor mark, housekeeper, xor]
@@ -323,11 +325,12 @@ actorStates:
     stateDesc: >-
       OR leans on the range with a wooden spoon and no particular plan. She
       stirs a pot that is not there, tastes the spoon, and pronounces it either
-      way. The kettle is cold beside her, and she has not noticed, or she has
-      noticed and decided it is one of the options. Either kettle would do, if
-      either were hot, and that is a question she has decided not to settle.
+      way. The kettle sits beside her on the range, and she has not noticed
+      whether it is warm, or she has noticed and decided it is one of the
+      options. Either kettle would do, if either were hot, and that is a
+      question she has decided not to settle.
     specialDesc: >-
-      The cook at the cold range, stirring nothing and finding it acceptable.
+      The cook at the range, stirring nothing and finding it acceptable.
   - id: actorstate-or-recruited
     stateDesc: >-
       OR has the plus sigil in her apron pocket and both burners behind her,

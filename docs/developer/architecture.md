@@ -43,7 +43,7 @@ The subsystem document index is [docs/developer/README.md](README.md).
   │ Clock                                                        │
   ├──────────────────────────────────────────────────────────────┤
   │ Core engine (src/core)                                       │
-  │ GameState · World · Room · items · commands · rules          │
+  │ GameState · World · items · commands · rules · effects       │
   │ · events · scoring · lifecycle. Pure TS: no DOM, no storage. │
   ├──────────────────────────────────────────────────────────────┤
   │ Content definitions (src/content)                            │
@@ -56,21 +56,30 @@ outward import allowed is a **type-only** import of the `StorageAdapter` interfa
 (a port) from `src/storage` — no implementation is imported. The real
 `localStorage` implementation lives in `src/storage` and is injected at bootstrap.
 The UI depends on `application`/`core`. The only upward channel from the engine is
-the `EventBus` (event objects, not UI callbacks).
+the `EventBus` (event objects, not UI callbacks). Conditional text crosses the
+core/content boundary in both directions: `src/core/rules/TextSelection.ts`
+imports the `variantsOf()` value downward from `src/content`; the definition
+module `src/content/ConditionalText.ts` imports the `Condition` type only
+from `src/core/rules`; and the content validators import core rule values —
+`src/content/VariantTextValidation.ts` imports `conditionProblems()` and
+`doesEntail()`, and `src/content/validateContent.ts` imports
+`conditionTargetsOf()`. The content toolchain in `tools/content` imports the
+`src` owners (`ConditionValidation`, `ConditionEntailment`,
+`VariantTextValidation`) directly; `src` never imports `tools`.
 
 ## 4. Source layout
 
-| Directory         | Responsibility                                                                                |
-| ----------------- | --------------------------------------------------------------------------------------------- |
-| `src/application` | `Game` façade, turn orchestration, save/load, view data and schema.                           |
-| `src/core`        | DOM-free engine: state, commands, rules, effects, scheduling, scoring, lifecycle, subsystems. |
-| `src/content`     | Declarative definitions, committed generated catalogues and `loadContent()`.                  |
-| `src/storage`     | `StorageAdapter` port and its `localStorage` implementation.                                  |
-| `src/types`       | Shared domain types.                                                                          |
-| `src/ui`          | Browser-window chrome, terminal, panels and event formatting.                                 |
-| `tools/content`   | YAML scaffolds, schemas, validator and generator for authored content.                        |
-| `tests`           | Vitest coverage of engine logic.                                                              |
-| `e2e`             | Playwright browser flows.                                                                     |
+| Directory         | Responsibility                                                                                                        |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `src/application` | `Game` façade, turn orchestration, save/load, view data and schema.                                                   |
+| `src/core`        | DOM-free engine: state, commands, rules, effects, scheduling, scoring, lifecycle, subsystems.                         |
+| `src/content`     | Declarative definitions, committed generated catalogues, `loadContent()`, conditional-text types and boot validation. |
+| `src/storage`     | `StorageAdapter` port and its `localStorage` implementation.                                                          |
+| `src/types`       | Shared domain types.                                                                                                  |
+| `src/ui`          | Browser-window chrome, terminal, panels and event formatting.                                                         |
+| `tools/content`   | YAML scaffolds, schemas, validator and generator for authored content.                                                |
+| `tests`           | Vitest coverage of engine logic.                                                                                      |
+| `e2e`             | Playwright browser flows.                                                                                             |
 
 The subsystem folders under `src/core` share the rule spine in
 [shared-rules.md](shared-rules.md); [docs/developer/README.md](README.md) indexes
@@ -80,21 +89,34 @@ their documents.
 
 ### Core
 
-| Module                 | Responsibility                                                                                                                                                                           | Collaborators              |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| `GameState`            | Runtime state and the canonical DTO. `createInitial(bundle?)` starts a game; `createFromDto(dto)` restores one; `RuntimeGameState.toDto()` returns the DTO shape only. Score is derived. | `World`, `AreaProgress`    |
-| `GameState.player`     | The player's position, inventory and lives.                                                                                                                                              | `Position`                 |
-| `World`                | Registry and lookup for worlds, areas and rooms; validates exits.                                                                                                                        | `Room`, `Exit`             |
-| `Room`                 | A location's identity, description and exits. Entry effects come from `RoomDefinition.entryEffects`.                                                                                     | `Exit`                     |
-| `Exit`                 | A directed connection with conditions for traversing it.                                                                                                                                 | `Precondition`             |
-| `Item`                 | Portable and fixed objects as declarative definitions with an owner in state.                                                                                                            | `RuleEngine`               |
-| `Tokenizer` / `Parser` | Turn text into a `ParsedCommand` (verb plus raw noun phrases); verb aliases and direction shortcuts.                                                                                     | `ParsedCommand`            |
-| `NameResolver`         | Resolve noun phrases to object IDs and produce a `Command`; unresolved nouns produce `unknown`.                                                                                          | `Item`, `Room`, `Position` |
-| `RuleEngine`           | Evaluates declared `go` exit preconditions (application-and-ui.md §8); verb handlers check their own ([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).  | `Precondition`             |
-| `EventBus`             | Decouples engine from UI; `publish` takes a whole turn's event batch.                                                                                                                    | `GameEvent`                |
-| `ScoreTracker`         | Sole writer of `AreaProgress.earnedScore`, driven by events; total score is derived.                                                                                                     | `GameState`, `SpecTopic`   |
-| `SpecTopicCatalogue`   | Look up topic title and spec reference; owns the `(worldId, areaId)` index.                                                                                                              | `SpecTopic`                |
-| `Session`              | New game/restart/win/lose; handles `lives == 0`.                                                                                                                                         | `GameState`, `EventBus`    |
+| Module                                   | Responsibility                                                                                                                                                                                                                                                                        | Collaborators                      |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `GameState`                              | Runtime state and the canonical DTO. `createInitial(bundle?)` starts a game; `createFromDto(dto)` restores one; `RuntimeGameState.toDto()` returns the DTO shape only. Score is derived.                                                                                              | `World`, `AreaProgress`            |
+| `GameState.player`                       | The player's position, inventory and lives.                                                                                                                                                                                                                                           | `Position`                         |
+| `World`                                  | `canTraverse(exit, state)` over exit preconditions. Rooms are read from the bundle catalogues; no core `Room` mirror exists.                                                                                                                                                          | `Exit`                             |
+| `Exit`                                   | A directed connection with conditions for traversing it.                                                                                                                                                                                                                              | `Precondition`                     |
+| `Item`                                   | Portable and fixed objects as declarative definitions with an owner in state.                                                                                                                                                                                                         | `RuleEngine`                       |
+| `Tokenizer` / `Parser`                   | Turn text into a `ParsedCommand` (verb plus raw noun phrases); verb aliases and direction shortcuts.                                                                                                                                                                                  | `ParsedCommand`                    |
+| `NameResolver`                           | Resolve noun phrases to object IDs and produce a `Command`; unresolved nouns produce `unknown`.                                                                                                                                                                                       | `Item`, `Room`, `Position`         |
+| `RuleEngine`                             | Evaluates declared `go` exit preconditions (application-and-ui.md §8); verb handlers check their own ([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).                                                                                               | `Precondition`                     |
+| `TextSelection` (`src/core/rules`)       | `selectText()`: first-match order and `default` fallback over `ConditionalText`; condition truth stays with `ConditionEvaluator`, and a non-string runtime `default` throws. Contract in [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions). | `variantsOf`, `ConditionEvaluator` |
+| `ConditionContext` (`src/core/rules`)    | `neutralContext()`: the shared turn-free `TurnContext` (no `world`, inert `look` command, a random port that throws if drawn) for room summaries and topic menus.                                                                                                                     | `TurnContext`                      |
+| `ConditionValidation` (`src/core/rules`) | `conditionProblems()` / `conditionTargetsOf()`: the one shape and reference checker for a `Condition`, shared by the `content-ids` gate and boot validation. Contract in [shared-rules.md §3](shared-rules.md#3-condition).                                                           | —                                  |
+| `ConditionEntailment` (`src/core/rules`) | `doesEntail()` / `isExclusive()` / `literalKey()`: the one condition reasoner serving variant shadowing and the NPC T5 overlap proof (including `topic-complete` literals).                                                                                                           | —                                  |
+| `ItemText` (`src/core/commands`)         | `resolveItemText()`: the one resolved view of an item's conditional text at handler time. Contract in [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature).                                                                                        | `TextSelection`, `ItemDefinition`  |
+| `MovePlayerEffect` (`src/core/effects`)  | `applyMovePlayer()`: writes the destination position, then builds the room summary, returning the departed position for the area life gate. Called only from `EffectApplier` ([shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier)).                                      | `buildRoomSummary`, `AreaProgress` |
+| `EventBus`                               | Decouples engine from UI; `publish` takes a whole turn's event batch.                                                                                                                                                                                                                 | `GameEvent`                        |
+| `ScoreTracker`                           | Sole writer of `AreaProgress.earnedScore`, driven by events; total score is derived.                                                                                                                                                                                                  | `GameState`, `SpecTopic`           |
+| `SpecTopicCatalogue`                     | Look up topic title and spec reference; owns the `(worldId, areaId)` index.                                                                                                                                                                                                           | `SpecTopic`                        |
+| `Session`                                | New game/restart/win/lose; handles `lives == 0`.                                                                                                                                                                                                                                      | `GameState`, `EventBus`            |
+
+### Content definitions
+
+| Module                  | Responsibility                                                                                                                                                                                                                        | Collaborators                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `ConditionalText`       | The `ConditionalText` / `TextVariant` types and `variantsOf()`, the one total walk of a variant block over unknown input. Field types in [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions). | `Condition` (type only)                                                 |
+| `VariantTextValidation` | `textVariantsOf()` (the one enumerator over covered room and item fields) and `variantTextProblems()`: block blankness, duplicate and shadowed variants, and the room-description self-visit rule.                                    | `variantsOf`, `ConditionValidation`, `ConditionEntailment`, `SelfVisit` |
+| `SelfVisit`             | `selfVisitProblems()`: the walk through `all`/`any`/`not` that reports a `visited-room` naming its owning room, shared by description and exit-precondition checks.                                                                   | —                                                                       |
 
 ### Application services
 
