@@ -15,6 +15,7 @@ import {
   applyEffects,
   chuteLine,
   isMessage,
+  plainTextOf,
   putEffects,
 } from '../fixtures/putSeam';
 import { CARTRIDGE_ID, CHUTE_ID, chuteState } from '../fixtures/rubbishChute';
@@ -137,8 +138,11 @@ describe('indirect chute protection (real generated cards)', () => {
       [],
     );
     // TP-MIG-03: the real cartridge card's success line is what is spoken.
-    const cartridgeLine =
-      bundle.items.getById(CARTRIDGE_ID)?.interactionText?.success;
+    // CT-ITEM type flip: interactionText.success becomes ConditionalText in
+    // S4; extract plain-or-default (the card is a plain string today).
+    const cartridgeLine = plainTextOf(
+      bundle.items.getById(CARTRIDGE_ID)?.interactionText?.success,
+    );
     expect(
       cartridgeLine,
       'the real cartridge card must carry interactionText.success',

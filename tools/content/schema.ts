@@ -24,9 +24,36 @@ const KINDS = [
 
 const entryShape = z.object({ id: z.string() }).passthrough();
 const entriesShape = z.array(entryShape).optional();
+// A covered text field is a non-blank plain string or a strict block whose
+// variants are tried in order before its required default
+// (conditional-text.md §Content pipeline). Block blankness stays with the
+// boot owner in VariantTextValidation, so `default` and variant `text` are
+// plain strings here. A variant `when` need only be a mapping here: kind
+// presence, stringness and known-ness are owned solely by conditionProblems
+// in src/core/rules/ConditionValidation.ts at authoring and boot, while a
+// non-mapping `when` stays a shape finding because the variant enumerator
+// skips non-record conditions rather than reporting them.
+const variantWhenShape = z.record(z.string(), z.unknown());
+const variantEntryShape = z
+  .object({ when: variantWhenShape, text: z.string() })
+  .strict();
+const variantBlockShape = z
+  .object({
+    default: z.string(),
+    variants: z.array(variantEntryShape).nonempty(),
+  })
+  .strict();
+const nonBlankTextShape = z
+  .string()
+  .refine((value) => value.trim().length > 0, {
+    message: 'must be a non-blank string; omit the field when absent',
+  });
+const variantTextShape = z.union([nonBlankTextShape, variantBlockShape], {
+  message: 'must be a string or a variant block object',
+});
 const useTextShape = z.object({
-  success: z.string(),
-  blocked: z.string().optional(),
+  success: variantTextShape,
+  blocked: variantTextShape.optional(),
 });
 // The effect kind is deliberately left as a string. The shape keeps an
 // out-of-union kind verbatim so the authoring gate can name it in a finding.
@@ -50,9 +77,11 @@ const targetedPutShape = z.object({
   destroysItem: z.boolean().optional(),
 });
 const itemShape = entryShape.extend({
+  description: variantTextShape.optional(),
+  refusalText: variantTextShape.optional(),
   useText: useTextShape.optional(),
   interactionText: useTextShape.optional(),
-  unlockText: z.string().optional(),
+  unlockText: variantTextShape.optional(),
   targetedUses: z.array(targetedUseShape).optional(),
   targetedPuts: z.array(targetedPutShape).optional(),
   // D3: only the literal `duck` marks an optional collectible; any other
@@ -73,6 +102,7 @@ const exitShape = z
   })
   .passthrough();
 const roomShape = entryShape.extend({
+  description: variantTextShape.optional(),
   exits: z.array(exitShape).optional(),
 });
 const roomsShape = z.array(roomShape).optional();
@@ -192,6 +222,101 @@ function shapeFinding(path: string, entry: string, message: string): Finding {
   return finding(path, entry, message, SHAPE_GATE);
 }
 
+// Path segments a variant text field can appear under. A shape issue on one
+// of these names the owning room or item entry, and a null in a record-value
+// position within the value at such a path is reported only by
+// nullFindings() below (Zod collapses nested block failures to the field
+// path), so one defect yields one finding. Bare array-element nulls are not
+// suppressed: nullFindings() does not report them, so the schema finding
+// stays their only report.
+const VARIANT_PATH_SEGMENTS: ReadonlySet<string> = new Set([
+  'description',
+  'refusalText',
+  'unlockText',
+  'useText',
+  'interactionText',
+  'success',
+  'blocked',
+  'default',
+  'variants',
+  'when',
+  'text',
+]);
+
+function valueAtPath(
+  record: Record<string, unknown>,
+  path: readonly PropertyKey[],
+): unknown {
+  let current: unknown = record;
+  for (const segment of path) {
+    if (Array.isArray(current)) {
+      current = typeof segment === 'number' ? current[segment] : undefined;
+    } else {
+      const currentRecord = asRecord(current);
+      current =
+        currentRecord !== undefined && typeof segment === 'string'
+          ? currentRecord[segment]
+          : undefined;
+    }
+  }
+  return current;
+}
+
+// True when `value` holds a null in a record-value position: null itself
+// at the issue path, or null as the value of a record key at any depth,
+// including records nested inside arrays. Bare array-element nulls do not
+// count, because nullFindings() never reports them — suppressing an issue
+// for one would leave the defect with no reporter at all. Zod reports a
+// nested block failure (for example a null block `default`) at the field
+// path, so the exact-null check is not enough to leave such a defect to
+// nullFindings() alone.
+function hasNullRecordValue(
+  value: unknown,
+  seen: ReadonlySet<object>,
+): boolean {
+  if (value === null) return true;
+  if (Array.isArray(value)) {
+    if (seen.has(value)) return false;
+    const nextSeen = new Set<object>(seen);
+    nextSeen.add(value);
+    return value.some(
+      (child) => child !== null && hasNullRecordValue(child, nextSeen),
+    );
+  }
+  const record = asRecord(value);
+  if (record === undefined || seen.has(record)) return false;
+  const nextSeen = new Set<object>(seen);
+  nextSeen.add(record);
+  return Object.values(record).some((child) =>
+    hasNullRecordValue(child, nextSeen),
+  );
+}
+
+function entryForIssue(
+  record: Record<string, unknown>,
+  path: readonly PropertyKey[],
+  fallback: string,
+): string {
+  let current: unknown = record;
+  let entry: string | undefined;
+  for (const segment of path) {
+    if (typeof segment === 'number' && Array.isArray(current)) {
+      const item: unknown = current[segment];
+      const itemRecord = asRecord(item);
+      const id: unknown = itemRecord?.['id'];
+      if (typeof id === 'string' && id.length > 0) entry = id;
+      current = item;
+    } else if (typeof segment === 'string') {
+      const currentRecord = asRecord(current);
+      current =
+        currentRecord === undefined ? undefined : currentRecord[segment];
+    } else {
+      current = undefined;
+    }
+  }
+  return entry ?? fallback;
+}
+
 function nullFindings(
   value: unknown,
   path: string,
@@ -226,38 +351,8 @@ function nullFindings(
   return [];
 }
 
-function refusalTextFindings(
-  path: string,
-  entries: readonly unknown[],
-): readonly Finding[] {
-  const found: Finding[] = [];
-  for (const entry of entries) {
-    const record = asRecord(entry);
-    if (record === undefined) continue;
-    const label = String(record['id'] ?? path);
-    const value = record['refusalText'];
-    if (value === undefined || value === null) continue;
-    if (typeof value === 'string') {
-      if (value.trim().length === 0) {
-        found.push(
-          shapeFinding(
-            path,
-            label,
-            `refusalText is blank; omit the field or provide non-empty prose`,
-          ),
-        );
-      }
-      continue;
-    }
-    found.push(
-      shapeFinding(path, label, `refusalText must be a string when present`),
-    );
-  }
-  return found;
-}
-
-// Mirrors refusalTextFindings(): an authored exit denial is optional, but a
-// supplied one must be non-empty prose, never a blank or non-string placeholder.
+// An authored exit denial is optional, but a supplied one must be
+// non-empty prose, never a blank or non-string placeholder.
 function blockedTextFinding(
   path: string,
   label: string,
@@ -375,6 +470,38 @@ function strayFindings(
   return found;
 }
 
+function schemaFindings(
+  record: Record<string, unknown>,
+  path: string,
+): readonly Finding[] {
+  const result = cardShape.safeParse(record);
+  if (result.success) return [];
+  const found: Finding[] = [];
+  for (const issue of result.error.issues) {
+    const touchesVariant = issue.path.some(
+      (segment) =>
+        typeof segment === 'string' && VARIANT_PATH_SEGMENTS.has(segment),
+    );
+    if (
+      touchesVariant &&
+      hasNullRecordValue(valueAtPath(record, issue.path), new Set<object>())
+    ) {
+      continue;
+    }
+    const fallbackEntry = String(record['kind'] ?? path);
+    found.push(
+      shapeFinding(
+        path,
+        touchesVariant
+          ? entryForIssue(record, issue.path, fallbackEntry)
+          : fallbackEntry,
+        `Invalid card shape at ${issue.path.join('.') || 'root'}: ${issue.message}`,
+      ),
+    );
+  }
+  return found;
+}
+
 export function parseCardSet(cards: CardSet): ParseResult {
   const findings: Finding[] = [];
   const parsed: Record<string, Record<string, unknown>> = {};
@@ -397,23 +524,11 @@ export function parseCardSet(cards: CardSet): ParseResult {
       );
       continue;
     }
-    const result = cardShape.safeParse(record);
-    if (!result.success) {
-      for (const issue of result.error.issues) {
-        findings.push(
-          shapeFinding(
-            file.path,
-            String(record['kind'] ?? file.path),
-            `Invalid card shape at ${issue.path.join('.') || 'root'}: ${issue.message}`,
-          ),
-        );
-      }
-    }
     findings.push(
+      ...schemaFindings(record, file.path),
       ...nullFindings(record, file.path, file.path, new Set()),
       ...todoFindings(record, file.path, file.path, new Set()),
       ...strayFindings(file.path, record),
-      ...refusalTextFindings(file.path, asArray(record['items'])),
       ...blockedTextFindings(file.path, asArray(record['rooms'])),
     );
     parsed[file.path] = record;

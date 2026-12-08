@@ -52,7 +52,9 @@ const CANONICAL_COMMANDS: readonly CommandSpec[] = [
   {
     verb: 'use',
     syntax: 'use <item> [on <target>]',
-    aliases: ['calibrate', 'turn'],
+    // F1: `ring` joins calibrate/turn as a natural use synonym (the hand
+    // bell's action text is "You ring the bell").
+    aliases: ['calibrate', 'ring', 'turn'],
   },
   {
     verb: 'examine',

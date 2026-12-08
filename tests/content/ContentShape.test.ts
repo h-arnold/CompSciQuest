@@ -219,7 +219,10 @@ describe('C-CONTENT-18: authoring validation of item refusalText', () => {
 
     const result = validateCommand(cardsWithRefusalText('""'));
 
-    expectOneShapeFinding(result, /blank|omit|empty/u);
+    // CT-VAL-09 moves refusalText into itemShape, so the wording may come
+    // from the Zod variant-text shape rather than the retired owner; the
+    // gate, entry, path and exactly-one contract above is unchanged.
+    expectOneShapeFinding(result, /blank|omit|empty|character|small/iu);
   });
 
   it('C-CONTENT-18: a whitespace-only refusalText string is rejected', async () => {
@@ -227,7 +230,7 @@ describe('C-CONTENT-18: authoring validation of item refusalText', () => {
 
     const result = validateCommand(cardsWithRefusalText('"   "'));
 
-    expectOneShapeFinding(result, /blank|omit|empty/u);
+    expectOneShapeFinding(result, /blank|omit|empty|character|small/iu);
   });
 
   it.each([

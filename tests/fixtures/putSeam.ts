@@ -10,6 +10,7 @@ import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameState } from '../../src/core/GameState';
 import type { TurnContext } from '../../src/core/TurnContext';
 import type { ContentBundle } from '../../src/content/ContentBundle';
+import type { ConditionalText } from '../../src/content/ConditionalText';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import { FakeRandom } from './persistence';
 import { CHUTE_ID } from './rubbishChute';
@@ -61,11 +62,22 @@ export function applyEffects(
   return effects.flatMap((effect) => applier.apply(effect));
 }
 
+// CT-ITEM type flip: ItemDefinition text fields become ConditionalText in
+// S4, so card-line readers extract plain-or-default instead of assuming a
+// string. Today's authored cards are plain strings, so the extracted line
+// is unchanged.
+export function plainTextOf(
+  value: ConditionalText | undefined,
+): string | undefined {
+  if (value === undefined) return undefined;
+  return typeof value === 'string' ? value : value.default;
+}
+
 // A card-authored reply comes from the item's own interactionText, never from
 // a literal row text: the amended put contract (speaksTargetText/speaksItemText)
 // reads interactionText.success, then useText.success, then the description.
 export function interactionLine(item: ItemDefinition): string {
-  const line = item.interactionText?.success;
+  const line = plainTextOf(item.interactionText?.success);
   if (line === undefined) {
     throw new Error(`the ${item.id} fixture card must carry interactionText`);
   }

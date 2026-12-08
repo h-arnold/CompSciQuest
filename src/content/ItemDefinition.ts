@@ -1,4 +1,5 @@
 // Canonical definition from application-and-ui.md §3.2.
+import type { ConditionalText } from './ConditionalText';
 import type { Effect } from '../core/effects/Effect';
 
 // One authored put row on the target item's card (targeted-puts plan §2.1, §3).
@@ -20,13 +21,13 @@ export interface ItemDefinition {
   readonly name: string;
   readonly aliases: readonly string[];
   readonly portable: boolean;
-  readonly description: string;
+  readonly description: ConditionalText;
   readonly initialRoom: string; // starting owner; ownership lives in state
   // §5.2: authored in-voice refusal reply, read when a non-portable item is
   // taken and by `takeInteraction()` as the fallback line for a grouped take
   // (after `useText.blocked`, before the generic take refusal); omit when
   // absent so each handler uses the canonical fallback (user decision, 2026-11-25).
-  readonly refusalText?: string;
+  readonly refusalText?: ConditionalText;
   // Optional authored prose for a `use` producer; the plain-`use` fallback also
   // speaks `success` when no targeted, authored-use or fixed row matches
   // (application-and-ui.md §5.2). The accepted card field `useText` for
@@ -34,18 +35,18 @@ export interface ItemDefinition {
   // docs/content/assistance-ward/rooms.yaml is the authority. Omit when the
   // card supplies no `useText`.
   readonly useText?: {
-    readonly success: string;
-    readonly blocked?: string;
+    readonly success: ConditionalText;
+    readonly blocked?: ConditionalText;
   };
   // Authored prose for AUTHORED_USES rows, so a compound-action half never
   // carries `useText`; the plain-use fallback reads only `useText` (§5.2).
   readonly interactionText?: {
-    readonly success: string;
-    readonly blocked?: string;
+    readonly success: ConditionalText;
+    readonly blocked?: ConditionalText;
   };
   // §5.2: authored success line for a successful unlock, read from the unlock's
   // target item; card shape in content-toolchain.md §2; omit when absent.
-  readonly unlockText?: string;
+  readonly unlockText?: ConditionalText;
   // Optional targeted `use <item> on <target>` rows; omit when absent (§5.2,
   // areas.md §7). The card author supplies every identifier and effect.
   readonly targetedUses?: readonly {

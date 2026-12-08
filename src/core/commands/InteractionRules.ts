@@ -5,6 +5,7 @@ import type { Effect } from '../effects/Effect';
 import type { GameState } from '../GameState';
 import type { TurnContext } from '../TurnContext';
 import { withArticle } from '../displayNames';
+import { resolveItemText } from './ItemText';
 import { type NameCandidate, resolveName } from './NameMatching';
 import { SCENERY, type SceneryDefinition } from './Scenery';
 import {
@@ -169,7 +170,9 @@ function interactionText(
 ): string | undefined {
   if ('text' in interaction) return interaction.text;
   const item = context.bundle.items.getById(interaction.itemId);
-  return item?.useText?.success ?? item?.description;
+  if (item === undefined) return undefined;
+  const resolved = resolveItemText(item, context);
+  return resolved.useText?.success ?? resolved.description;
 }
 
 function matchingInteraction(
@@ -200,8 +203,10 @@ function authoredUseRuleEffects(
 ): readonly Effect[] {
   const rule = interaction.rule ?? {};
   const item = context.bundle.items.getById(interaction.itemId);
-  const text = item?.interactionText ?? item?.useText;
-  const description = item?.description ?? '';
+  const resolved =
+    item === undefined ? undefined : resolveItemText(item, context);
+  const text = resolved?.interactionText ?? resolved?.useText;
+  const description = resolved?.description ?? '';
   const allSet = (rule.all ?? []).every((flag) => isFlagSet(context, flag));
   const noneSet = (rule.none ?? []).every((flag) => !isFlagSet(context, flag));
   const mismatch = (rule.rows ?? []).find(
@@ -241,22 +246,23 @@ function authoredUseEffects(
   const allFlagsSet = (interaction.requires ?? []).every((flag) =>
     isFlagSet(context, flag),
   );
-  const useText = item.interactionText ?? item.useText;
-  if (useText === undefined) {
+  const resolved = resolveItemText(item, context);
+  const text = resolved.interactionText ?? resolved.useText;
+  if (text === undefined) {
     return allFlagsSet
-      ? [{ kind: 'message', text: item.description }]
+      ? [{ kind: 'message', text: resolved.description }]
       : undefined;
   }
   if (!allFlagsSet) {
-    return useText.blocked === undefined
+    return text.blocked === undefined
       ? undefined
-      : [{ kind: 'message', text: useText.blocked }];
+      : [{ kind: 'message', text: text.blocked }];
   }
   const effects: Effect[] = [];
   if (interaction.setsFlag !== undefined) {
     effects.push(setFlag(interaction.setsFlag, true));
   }
-  effects.push({ kind: 'message', text: useText.success });
+  effects.push({ kind: 'message', text: text.success });
   return effects;
 }
 
@@ -340,6 +346,22 @@ function targetedUseEffects(
   return row.effects;
 }
 
+// application-and-ui.md §5.2: a bare `use <item>` with no matching targeted
+// row, authored-use row or fixed interaction speaks the item's own authored
+// `useText` when its card declares one, changing no state; otherwise the
+// handler's fixed refusal stands (verbs/itemHandlers.ts useHandler).
+function bareUseEffects(
+  itemId: string,
+  context: TurnContext,
+): readonly Effect[] | undefined {
+  const item = context.bundle.items.getById(itemId);
+  if (item === undefined) return undefined;
+  const resolved = resolveItemText(item, context);
+  return resolved.useText === undefined
+    ? undefined
+    : [{ kind: 'message', text: resolved.useText.success }];
+}
+
 export function useInteraction(
   command: Extract<TurnContext['command'], { kind: 'use' }>,
   context: TurnContext,
@@ -360,17 +382,9 @@ export function useInteraction(
     command.targetId,
   );
   if (interaction === undefined) {
-    // application-and-ui.md §5.2: a bare `use <item>` with no matching targeted
-    // row, authored-use row or fixed interaction speaks the item's own authored
-    // `useText` when its card declares one, changing no state; otherwise the
-    // handler's fixed refusal stands (verbs/itemHandlers.ts useHandler).
-    if (command.targetId === undefined) {
-      const item = context.bundle.items.getById(command.itemId);
-      if (item?.useText !== undefined) {
-        return [{ kind: 'message', text: item.useText.success }];
-      }
-    }
-    return undefined;
+    return command.targetId === undefined
+      ? bareUseEffects(command.itemId, context)
+      : undefined;
   }
   if (
     (interaction.requires ?? []).some(
@@ -403,10 +417,12 @@ function putReplyText(
   if (interaction.text !== undefined) return interaction.text;
   const cardLine = (itemId: string): string | undefined => {
     const item = context.bundle.items.getById(itemId);
+    if (item === undefined) return undefined;
+    const resolved = resolveItemText(item, context);
     return (
-      item?.interactionText?.success ??
-      item?.useText?.success ??
-      item?.description
+      resolved.interactionText?.success ??
+      resolved.useText?.success ??
+      resolved.description
     );
   };
   if (interaction.speaksTargetText === true) {
@@ -512,9 +528,13 @@ export function takeInteraction(
   if (row === undefined) return undefined;
   if (context.state.flags[row.groupFlag] === true) {
     const item = context.bundle.items.getById(command.itemId);
+    const resolved =
+      item === undefined ? undefined : resolveItemText(item, context);
     return {
       blocked:
-        item?.useText?.blocked ?? item?.refusalText ?? GENERIC_TAKE_REFUSAL,
+        resolved?.useText?.blocked ??
+        resolved?.refusalText ??
+        GENERIC_TAKE_REFUSAL,
     };
   }
   return { groupFlag: row.groupFlag };

@@ -55,7 +55,7 @@ export const COMMAND_TABLE: readonly CommandSpec[] = [
   {
     verb: 'use',
     syntax: 'use <item> [on <target>]',
-    aliases: ['calibrate', 'turn'],
+    aliases: ['calibrate', 'ring', 'turn'],
     group: 'Looking and handling',
   },
   {

@@ -38,15 +38,15 @@ follow the pinned puzzle goals, so a writer is never asked to invent the shape
 of the place. See the
 [design stages](../../.opencode/agents/content-editor.md#design-stages-w1w2).
 
-| ID  | Test                   | MUST                                                                                                                                                                                           | SHOULD                                                                                                                                                             | MUST NOT                                                                   | Related |
-| --- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | ------- |
-| N4  | Voice                  | Write in second person, present tense and the shared register. Failure text, refusals and unmatched commands stay in voice.                                                                    | Give each room one concrete image rather than a stack of adjectives; bind each exit to a named landmark and keep a room's description stable across state changes. | Use first person, past tense, or a labelled inventory in place of a scene. | N5, A1  |
-| N5  | Feedback for every act | Give every submitted command text with new information: a clue, a sensory detail or a character reaction.                                                                                      | Make a wrong-target `use` answer in world and point back to a clue.                                                                                                | Write a bare "you can't", "nothing happens" or parser-style refusal.       | N4      |
-| N8  | Prose length           | Keep each room description to at most two paragraphs.                                                                                                                                          | Aim for 200–300 words as the usual case; go longer only where extra detail is warranted to describe the area accurately and enjoyably.                             | Pad a room to hit a word count or write a wall of text in a key node.      | N4      |
-| N6  | Fair gates             | Give each locked exit an in-fiction justification and at least two clues discoverable before the gate is needed, placed in room, item or NPC text. Use only agreed verbs and registered nouns. | Put a clue where the player naturally looks next to the blocker.                                                                                                   | Build a maze, a guess-the-verb trap or a guess-the-noun trap.              | N7, D2  |
-| D2  | IDs and aliases        | Take every ID and alias from the brief and authored cards; propose new ones for editor approval; `content-ids` enforces unique IDs, globally unique aliases and the fixed prefix set.          | Group aliases with the artefact they name.                                                                                                                         | Reuse an alias from another area or invent an id outside the brief.        | D1      |
-| D3  | Runtime shape          | Use the exact field names from [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions); omit optional fields. Prose uses block scalars.                    | Set `portable` from real-world plausibility.                                                                                                                       | Set `null` or `undefined` on an optional field, or author `roomIds`.       | D4      |
-| D4  | Authoring metadata     | Keep `interesting`, `useNotes` and clues under `authoring:`. A room's `topicIds` stay beside the room, not under `authoring:`.                                                                 | State in `useNotes` which action sets which flag.                                                                                                                  | Expect authoring keys to reach the runtime bundle.                         | D3      |
+| ID  | Test                   | MUST                                                                                                                                                                                           | SHOULD                                                                                                                                                                                                                                              | MUST NOT                                                                   | Related |
+| --- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------- |
+| N4  | Voice                  | Write in second person, present tense and the shared register. Failure text, refusals and unmatched commands stay in voice.                                                                    | Give each room one concrete image rather than a stack of adjectives; bind each exit to a named landmark and keep a room's description stable across state changes, with a variant only where the base prose would otherwise assert something false. | Use first person, past tense, or a labelled inventory in place of a scene. | N5, A1  |
+| N5  | Feedback for every act | Give every submitted command text with new information: a clue, a sensory detail or a character reaction.                                                                                      | Make a wrong-target `use` answer in world and point back to a clue.                                                                                                                                                                                 | Write a bare "you can't", "nothing happens" or parser-style refusal.       | N4      |
+| N8  | Prose length           | Keep each room description to at most two paragraphs.                                                                                                                                          | Aim for 200–300 words as the usual case; go longer only where extra detail is warranted to describe the area accurately and enjoyably.                                                                                                              | Pad a room to hit a word count or write a wall of text in a key node.      | N4      |
+| N6  | Fair gates             | Give each locked exit an in-fiction justification and at least two clues discoverable before the gate is needed, placed in room, item or NPC text. Use only agreed verbs and registered nouns. | Put a clue where the player naturally looks next to the blocker.                                                                                                                                                                                    | Build a maze, a guess-the-verb trap or a guess-the-noun trap.              | N7, D2  |
+| D2  | IDs and aliases        | Take every ID and alias from the brief and authored cards; propose new ones for editor approval; `content-ids` enforces unique IDs, globally unique aliases and the fixed prefix set.          | Group aliases with the artefact they name.                                                                                                                                                                                                          | Reuse an alias from another area or invent an id outside the brief.        | D1      |
+| D3  | Runtime shape          | Use the exact field names from [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions); omit optional fields. Prose uses block scalars.                    | Set `portable` from real-world plausibility.                                                                                                                                                                                                        | Set `null` or `undefined` on an optional field, or author `roomIds`.       | D4      |
+| D4  | Authoring metadata     | Keep `interesting`, `useNotes` and clues under `authoring:`. A room's `topicIds` stay beside the room, not under `authoring:`.                                                                 | State in `useNotes` which action sets which flag.                                                                                                                                                                                                   | Expect authoring keys to reach the runtime bundle.                         | D3      |
 
 A room description may open with a setup sentence or a character beat before the
 technical payload. The room must be clear as a whole. Do not force every
@@ -238,6 +238,41 @@ items:
     authoring:
       useNotes: Which action sets which flag.
 ```
+
+A covered text field may be a plain string or a block with a required
+`default` and an ordered `variants` array. Each variant carries only `when`
+(a shared `Condition`, [shared-rules.md §3](shared-rules.md#3-condition)) and
+`text`, and sits at the field, never under `authoring:`. Variants are reads:
+they never apply effects. Write a variant only where the base prose would
+otherwise assert something false in the state it describes; flavour that stays
+true in every state stays one string. Each variant stands alone in voice
+([narrative-principles.md §2](../content/narrative-principles.md#2-register-and-voice)).
+
+```yaml
+rooms:
+  - id: room-servants-hall
+    description:
+      default: >-
+        You come down into the servants' hall, a low room of scrubbed tables
+        and a range gone cold.
+      variants:
+        - when: { kind: flag-set, flag: or-burner-lit }
+          text: >-
+            You come down into the servants' hall. The range ticks under a low
+            blue flame, and the kettle above it has begun to mutter.
+```
+
+| Artefact | Covered field                                        |
+| -------- | ---------------------------------------------------- |
+| Room     | `description`                                        |
+| Item     | `description`, `refusalText`, `unlockText`           |
+| Item     | `useText.success`, `useText.blocked`                 |
+| Item     | `interactionText.success`, `interactionText.blocked` |
+
+A later prose field joins by adding its path to this table and to the text
+enumerator, with no new selection mechanism. The runtime contract is owned by
+[application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions);
+the card shape by [content-toolchain.md §2](content-toolchain.md#2-authoring-format).
 
 An item may also carry an optional `targetedUses` array for a targeted
 `use <item> on <target>` that applies authored effects. The item card author supplies

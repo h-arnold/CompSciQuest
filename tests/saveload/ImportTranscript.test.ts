@@ -12,6 +12,7 @@
 // loadFailureMessage (src/ui/loadFailureMessage.ts:L14) and initialBatch
 // (src/application/game/viewBuilders.ts:L14).
 import { afterEach, describe, expect, it } from 'vitest';
+import type { ConditionalText } from '../../src/content/ConditionalText';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import { GameWindow } from '../../src/ui/GameWindow';
 import { loadFailureMessage } from '../../src/ui/loadFailureMessage';
@@ -105,12 +106,18 @@ function plain(text: string): string {
     .trim();
 }
 
+// RoomDefinition.description is ConditionalText since feature-32 S3; today's
+// authored rooms are plain strings, so this extracts the same text as before.
+function textOf(description: ConditionalText): string {
+  return typeof description === 'string' ? description : description.default;
+}
+
 function hasRoom(
   lines: readonly string[],
-  room: { readonly title: string; readonly description: string },
+  room: { readonly title: string; readonly description: ConditionalText },
 ): boolean {
   const rendered = lines.map((line) => plain(line));
-  const descriptionStart = plain(room.description).slice(0, 48);
+  const descriptionStart = plain(textOf(room.description)).slice(0, 48);
   return (
     rendered.includes(room.title) &&
     rendered.some((line) => line.includes(descriptionStart))

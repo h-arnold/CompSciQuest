@@ -1,6 +1,7 @@
 // Catalogue-derived room summaries from application-and-ui.md §3.1/§3.2/§6/§9
 // and the accepted V4 trace in walkthrough.md §2/§3.
 import { describe, expect, it } from 'vitest';
+import type { RoomDefinition } from '../../src/content/RoomDefinition';
 import { createEffectApplier } from '../../src/core/effects/EffectApplier';
 import type { RoomSummary } from '../../src/core/events/GameEvent';
 import { buildRoomSummary } from '../../src/core/locations/index';
@@ -12,6 +13,18 @@ import {
   authoredGame,
   authoredState,
 } from '../fixtures/authored';
+
+// CT-ROOM type flip: RoomDefinition.description becomes ConditionalText in
+// S3, so catalogue completeness checks read every authored text (plain string,
+// or block default plus variant texts) instead of assuming a plain string.
+function allRoomText(description: RoomDefinition['description']): string {
+  return typeof description === 'string'
+    ? description
+    : [
+        description.default,
+        ...description.variants.map((variant) => variant.text),
+      ].join('\n');
+}
 
 function summaryOf(roomId: string, state = authoredState()): RoomSummary {
   const world = createWorld({
@@ -85,7 +98,7 @@ describe('authored room-entry summaries', () => {
     if (hall === undefined) {
       throw new Error('The authored Relay Hall is missing from the catalogue.');
     }
-    const description = hall.description;
+    const description = allRoomText(hall.description);
     for (const clue of [
       'SET EVERY SWITCH, THEN TAKE THE UP STAIR',
       'A route diagram painted on the floor shows five arches',

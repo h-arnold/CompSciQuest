@@ -6,10 +6,12 @@
 import { expect, test, type Locator, type Page } from 'playwright/test';
 import {
   expectWorkspace,
+  linesSince,
   seedStorage,
   startNewGame,
   submit,
   transcript,
+  transcriptCount,
   waitForLine,
   watchConsole,
 } from './helpers';
@@ -47,16 +49,6 @@ const noConsoleErrors: () => readonly string[] = () => [];
 
 async function options(page: Page): Promise<string[]> {
   return page.locator('.conversation-options button').allTextContents();
-}
-
-async function transcriptCount(page: Page): Promise<number> {
-  const lines = await transcript(page);
-  return lines.length;
-}
-
-async function linesSince(page: Page, count: number): Promise<string[]> {
-  const lines = await transcript(page);
-  return lines.slice(count);
 }
 
 async function openHubConversation(page: Page): Promise<void> {

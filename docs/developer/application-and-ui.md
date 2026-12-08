@@ -121,11 +121,20 @@ export interface AreaDefinition {
   readonly lives: number; // reset value on entering the area
 }
 
+// src/content/ConditionalText.ts — a plain string, or a block whose
+// variants are tried in order before the default (see the text contract below)
+export type ConditionalText =
+  | string
+  | {
+      readonly default: string;
+      readonly variants: readonly TextVariant[];
+    };
+
 // src/content/RoomDefinition.ts
 export interface RoomDefinition {
   readonly id: string;
   readonly title: string;
-  readonly description: string;
+  readonly description: ConditionalText;
   readonly exits: readonly ExitDefinition[];
   readonly entryEffects: readonly Effect[];
   readonly score: number; // first-visit award, 0 when not scoreable
@@ -156,18 +165,18 @@ export interface ItemDefinition {
   readonly name: string;
   readonly aliases: readonly string[];
   readonly portable: boolean;
-  readonly description: string;
+  readonly description: ConditionalText;
   readonly initialRoom: string; // a declared room or non-portable item fixture
-  readonly refusalText?: string; // in-world take refusal for a non-portable item or a later take in a take group; omit when absent (§5.2)
+  readonly refusalText?: ConditionalText; // in-world take refusal for a non-portable item or a later take in a take group; omit when absent (§5.2)
   readonly useText?: {
-    readonly success: string;
-    readonly blocked?: string;
+    readonly success: ConditionalText;
+    readonly blocked?: ConditionalText;
   }; // authored prose for a conditional `use` producer; omit when absent (§5.2)
   readonly interactionText?: {
-    readonly success: string;
-    readonly blocked?: string;
+    readonly success: ConditionalText;
+    readonly blocked?: ConditionalText;
   }; // authored prose for a code-owned AUTHORED_USES row; omit when absent (§5.2)
-  readonly unlockText?: string; // authored success line for a successful unlock, read from the unlock's target item; omit when absent (§5.2)
+  readonly unlockText?: ConditionalText; // authored success line for a successful unlock, read from the unlock's target item; omit when absent (§5.2)
   readonly targetedUses?: readonly {
     readonly targetId: string;
     readonly roomId: string;
@@ -178,6 +187,21 @@ export interface ItemDefinition {
   readonly collection?: 'duck'; // a collectible duck; omit otherwise
 }
 ```
+
+**Conditional text contract.** `selectText()` in `src/core/rules/TextSelection.ts`
+owns selection: a plain string returns itself; otherwise variants from
+`variantsOf()` in `src/content/ConditionalText.ts` are tried in order and the
+first whose `when` the canonical `ConditionEvaluator` finds true returns its
+`text`; otherwise the block `default` is returned. Selection owns only order
+and fallback and never grows a second switch over condition `kind`. If
+selection falls through every variant to a runtime `default` that is not a
+string, `selectText()` throws a `TypeError` rather than inventing text.
+Selection is pure and read-time: it reads live state, writes nothing, caches
+nothing and persists no selection, so a restored save with the same state
+selects the same text. Conditional text is separate from exit `stateText`:
+`stateText` is keyed by the derived `LocationState` (`open`/`shut`) for the
+generated exit line, while a variant is keyed by an authored `Condition` over
+prose fields.
 
 An item's `initialRoom` may name a declared room or a declared non-portable item
 fixture as its starting owner. Ownership lives in state from then on;
@@ -251,6 +275,28 @@ the interaction and scenery shape checks shared with authoring:
 - room interaction, scenery and exit shape holds, through the owner shared with
   the authoring gate ([content-toolchain.md §4](content-toolchain.md#4-validation)).
   Target-reference checks stay with `content-ids`.
+- conditional-text block semantics hold, through `variantTextProblems()` in
+  `src/content/VariantTextValidation.ts`: a block `default` and every variant
+  `text` are non-blank, no two variants in one field carry the same `when`,
+  no variant is shadowed by an earlier one, and no room description variant
+  keys on `visited-room` of its own room (see the next paragraph).
+- every variant `when` holds, through `conditionProblems()` in
+  `src/core/rules/ConditionValidation.ts` against `conditionTargetsOf(bundle)`:
+  the same checker the `content-ids` gate runs at authoring time
+  ([shared-rules.md §3](shared-rules.md#3-condition) owns the per-kind
+  reference contract).
+
+Ownership of conditional-text validation is split by layer. The Zod schema
+owns card structure and the blankness rule for a plain string
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format));
+`VariantTextValidation` is the sole owner of block blankness at boot and
+authoring. A plain `''` is not re-checked at boot: the adapter supplies `''`
+for an absent room or item description, so boot cannot tell it from an
+authored blank. The self-visit rule has two field owners over one walk,
+`selfVisitProblems()` in `src/content/SelfVisit.ts` (through `all`, `any` and
+`not`): `VariantTextValidation` checks room description variants and
+`roomExitProblems()` in `src/content/validateContent.ts` checks exit
+preconditions.
 
 NPC actor binding is checked at authoring time: every authored topic and node
 carries an `actorId` that resolves to one actor, except for a brief-approved
@@ -528,7 +574,7 @@ v1 recognises the canonical verbs with these aliases:
 | `go`            | direction shortcuts `n`, `s`, `e`, `w`, `u`, `d`, `in`, `out` and their full names |
 | `take`          | `get`, `pick up`                                                                   |
 | `drop`          | `put down` (distinct from `put … in …`)                                            |
-| `use`           | `calibrate`, `turn`                                                                |
+| `use`           | `calibrate`, `ring`, `turn`                                                        |
 | `examine`       | `x`, `look at`, `read`                                                             |
 | `open`          | —                                                                                  |
 | `close`         | `shut`                                                                             |
@@ -608,6 +654,17 @@ from each noun phrase before name resolution. `NameResolver` and the scenery
 fallback never strip, so a typed article is removed exactly once. The article
 rule in §5.3 governs generated display names, not resolution.
 
+Every covered item text field (§3.2) is read through `resolveItemText()` in
+`src/core/commands/ItemText.ts`, which returns one resolved view: each present
+field is selected by `selectText()` (§3.2) and a field absent on the item
+stays absent, except `description`, which is always present as `''` when the
+item omits it. Item variants resolve at handler time against the state the
+command read, before that command's effects are applied, so a variant keyed
+on a flag its own command will set reads the pre-effect value. No call site
+reads the raw `ConditionalText` union. Fallback chains use nullish
+coalescing, so a resolved `''` is a present value and does not fall through
+to the next field.
+
 `look in|inside|into <remainder>` reads as `use <item>`: the remainder is
 resolved like any other noun phrase, and the command becomes `use` only when it
 resolves to an item. An unresolved phrase, an actor or a scenery name keeps the
@@ -618,20 +675,20 @@ item/actor aliases come from content.
 A room card may declare `aliases`, but they are authoring-only: the generator
 drops them and `NameResolver` never resolves a room name.
 
-`use <item> [on <target>]` is the canonical syntax and help line, and `turn` and
-`calibrate` are its aliases. It resolves the whole noun phrase before splitting
-an item/target pair: `use dot sigil` resolves the `dot sigil` item, not the pair
-`dot` and `sigil`, even when `dot` alone names an actor. A prepositioned
-`use <item> on <target>` is split at `on`, `with` or `using` first; the pair
-reading applies only when the whole phrase names no item. A particle form such
-as `turn on the lantern` leaves the item half empty and stays `unknown`.
+`use <item> [on <target>]` is the canonical syntax and help line, and
+`turn`, `calibrate` and `ring` are its aliases. It resolves the whole noun phrase
+before splitting an item/target pair: `use dot sigil` resolves the `dot sigil`
+item, not the pair `dot` and `sigil`, even when `dot` alone names an actor. A
+prepositioned `use <item> on <target>` is split at `on`, `with` or `using` first;
+the pair reading applies only when the whole phrase names no item. A particle
+form such as `turn on the lantern` leaves the item half empty and stays `unknown`.
 
 `take` transfers a visible portable item to the player. A
 visible item whose `portable` is `false` is never transferred: it stays in the
 room and remains examinable, and the handler emits exactly one `message` effect
-using the item's `refusalText` when present and non-empty, otherwise the generic
-take refusal (§5.4). An empty `refusalText` is treated
-as absent. This is in-world feedback under
+using the item's resolved `refusalText` when present, otherwise the generic
+take refusal (§5.4). The fallback is nullish: a resolved `''` is a present
+value. This is in-world feedback under
 [narrative-principles.md §2](../content/narrative-principles.md#2-register-and-voice), not a parser-style
 denial. `drop` shares `takeHandler()` and is unaffected
 by `portable`: it transfers from the player to the room.
@@ -641,8 +698,8 @@ the fixed scenery line (§5.4) with no transfer and no flag change.
 
 The soup and pudding form one take group for the XOR trial. The first take of
 either dish claims `xor-one-dish`. A later take of either dish is refused with
-that item's `useText.blocked`, then `refusalText`, then the generic take
-refusal, and transfers nothing: the dish keeps its owner and the claimed flag
+that item's resolved `useText.blocked`, then resolved `refusalText`, then the
+generic take refusal, and transfers nothing: the dish keeps its owner and the claimed flag
 stays set.
 
 `use` and `put` accept a **visible source**: a carried item, a visible room item
@@ -655,7 +712,7 @@ trace, whose rows act on room items and scenery without an intervening `take`
 ([walkthrough.md §8.6](../content/walkthrough.md#86-trace-pinned-verb-action-rows-the-w6-contract)).
 
 A successful `unlock <item> <target>` sets the unlock flag on the target and
-emits one `message` effect: the target's authored `unlockText` when present,
+emits one `message` effect: the target's resolved `unlockText` when present,
 otherwise the exact fallback "You unlock it." The field is read from the item
 being unlocked, not from the key; the failure paths keep their fixed nudges.
 An `unlock` of a target whose unlock flag is already `true` emits exactly one
@@ -732,10 +789,13 @@ destruction emits one `item-moved` event. A destructive row refuses an uncarried
 item (§5.4); the protected-item refusal is in
 [§5.1](#51-door-and-container-verbs).
 
-A row replies with its literal `text`, or with card text when it is authored to
-speak it. A row that speaks the target reads the target's
-`interactionText.success`, then `useText.success`, then `description`; a row
-that speaks the item reads the same chain from the put item. A wildcard card row
+A row replies with its literal `text` first, or with card text when it is
+authored to speak it. The literal row text keeps precedence and is never
+resolved; only the spoken card line reads the resolved view
+(`resolveItemText()`), as `interactionText.success`, then `useText.success`,
+then `description`, from the target for a `speaksTargetText` row or the put
+item for a `speaksItemText` row. `targetedPuts[].text` is not part of that
+view. A wildcard card row
 may speak the item, and then speaks the actual item put. A row carries at most
 one reply source: one of `text`, `speaksItemText`, `speaksTargetText` or
 message effects, which count as one source however many there are. The four
@@ -1012,6 +1072,16 @@ real entry and must occupy height. `look` produces the same shape through one
 shared helper in core (`roomEntryLines()`), so the two paths cannot drift.
 Authored content headings start at `###`, because `##` belongs to the location.
 
+Room entry text is a snapshot. `buildRoomSummary()` in `src/core/locations/index.ts`
+resolves the entered room's description with a neutral context
+(`neutralContext()`, §8) while the `move-player` effect is applied, before
+`ScoreTracker` records the visit in phase 5. A variant keyed on
+`visited-room` of the entered room therefore reads the pre-entry value in the
+entry summary and the post-entry value on a later `look`; the exit states
+generated in the same summary read the same snapshot. Authored cards cannot
+key a room's own description or exit preconditions on that room's visit
+(§3.3).
+
 A `message` carrying `roomDescription: true` is room-description text from
 `look`. `formatEvent()` resolves its `${npc:...}` and `${item:...}` markers to
 visible bundle names per line before the Markdown lexer runs, with the existing
@@ -1103,7 +1173,10 @@ Outside room descriptions, and for scenery inside them, the styles are:
 | Plain               | Scene, atmosphere, abstract nouns          | None                                                 |
 
 A room description carries no italic direction span: a way through is never
-styled inside a sentence. A noun that is both a thing and a way through is styled
+styled inside a sentence. The boot and authoring walk behind this rule covers
+every string a room description can render — a plain string, the block
+`default` and each variant `text` — with reported tokens deduplicated across
+the field. A noun that is both a thing and a way through is styled
 once, as the thing:
 
 ```text
@@ -1529,13 +1602,15 @@ These pins complement the data contracts in the other documents. Signatures
 are deliberately small and pure where possible.
 
 ```ts
-// src/core/TurnContext.ts
+// src/core/TurnContext.ts — `world` is optional: neutral contexts built
+// outside a turn (§6.1) omit it
 export interface TurnContext {
   readonly turn: number;
   readonly state: GameState;
   readonly bundle: ContentBundle;
   readonly random: Random;
   readonly command: Command;
+  readonly world?: World;
 }
 
 // src/core/rules/ConditionEvaluator.ts
@@ -1576,21 +1651,32 @@ object the command already names, with actor binding preserved. It reads state
 only and applies no topic gate
 ([npcs.md §3](npcs.md#3-commands-and-topic-resolution)).
 
-// src/core/World.ts, Room.ts, Exit.ts
+// src/core/World.ts, Exit.ts — rooms are read from the bundle catalogues,
+// so no core `Room` mirror exists
 export interface World {
-  getRoom(position: Position): Room | undefined;
   canTraverse(exit: Exit, state: GameState): boolean;
-}
-export interface Room {
-  readonly id: string;
-  readonly title: string;
-  readonly description: string;
-  readonly exits: readonly Exit[];
 }
 export interface Exit {
   readonly direction: Direction;
   readonly targetRoomId: string;
   readonly preconditions: readonly Precondition[];
+}
+
+// src/core/commands/ItemText.ts — the one resolved view of an item's text;
+// field types are `ConditionalText` in §3.2 and every present field is
+// selected through `selectText()` (§3.2, §5.2)
+export interface ResolvedItemText {
+  readonly description: string;
+  readonly refusalText?: string;
+  readonly unlockText?: string;
+  readonly useText?: {
+    readonly success: string;
+    readonly blocked?: string;
+  };
+  readonly interactionText?: {
+    readonly success: string;
+    readonly blocked?: string;
+  };
 }
 
 // src/core/scheduling/Scheduler.ts — constructed with an injected EffectApplier

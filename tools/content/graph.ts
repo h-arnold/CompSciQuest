@@ -12,11 +12,13 @@ import {
   emitItemEdges,
   emitRoomEdges,
   emitSpecAndQuizEdges,
+  emitVariantEdges,
 } from './graph/entities.ts';
 import {
   collectFlagsFromConversations,
   collectFlagsFromItems,
   collectFlagsFromOwners,
+  collectFlagsFromVariants,
   collectRuleFlags,
   emitFlagNodes,
   emitNodes,
@@ -56,6 +58,7 @@ export function emitInteractionGraph(
   collectFlagsFromOwners(context);
   collectFlagsFromConversations(context);
   collectRuleFlags(context);
+  collectFlagsFromVariants(context);
   emitFlagNodes(context);
   emitTableFlagNodes(context, sources);
   emitTableEdges(context, sources);
@@ -69,6 +72,7 @@ export function emitInteractionGraph(
   emitHazardEdges(context);
   emitHintEdges(context);
   emitSpecAndQuizEdges(context);
+  emitVariantEdges(context);
   return {
     directed: true,
     multigraph: false,

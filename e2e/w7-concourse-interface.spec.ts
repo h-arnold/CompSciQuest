@@ -7,11 +7,12 @@ import path from 'node:path';
 import { expect, test, type FileChooser, type Page } from 'playwright/test';
 import { CONVERSATION_TOPIC_NOTE_TEXT } from '../tests/fixtures/help';
 import {
+  linesSince,
   seedStorage,
   selectSavesTab,
   startNewGame,
   submit,
-  transcript,
+  transcriptCount,
   waitForLine,
   watchConsole,
 } from './helpers';
@@ -38,16 +39,6 @@ async function startInHouseOfWisdom(page: Page): Promise<void> {
   await submit(page, 'north');
   await waitForLine(page, HOUSE_TITLE);
   await expect(page.locator('.score-panel')).toContainText(HOUSE_TITLE);
-}
-
-async function linesSince(page: Page, count: number): Promise<string[]> {
-  const lines = await transcript(page);
-  return lines.slice(count);
-}
-
-async function transcriptCount(page: Page): Promise<number> {
-  const lines = await transcript(page);
-  return lines.length;
 }
 
 test.describe('W7 concise interface regressions', () => {
