@@ -82,9 +82,9 @@ hintSequences:
         text: >-
           The Warp Dresser keeps a pattern paper pinned beside her rail. Read
           the order on the paper before you move a shade card. The paper names
-          the five steps in order: ground, first stripe, cross-stripe, border,
-          hem. If the order is hard to follow, ask the Dresser to read it aloud
-          again.
+          the five steps in order: the ground step, the first stripe, the
+          cross-stripe, the border, the hem. If the order is hard to follow, ask
+          the Dresser to read it aloud again.
         unlock:
           {
             kind: counter-at-least,
@@ -94,11 +94,11 @@ hintSequences:
       - level: 2
         text: >-
           Sequence is the formal name for one step after another. The mill calls
-          it the dressing order. Read the paper's five steps first, then hang the
-          shade cards on the step hangers in that order. Work from ground
-          to first stripe, then cross-stripe, then border, then hem. A card hung
-          out of turn shows across the whole cloth, so let no later step jump
-          the queue.
+          it the dressing order. Read the paper's five steps first, then put the
+          shade cards on the step hangers in that order. Work from the ground
+          step to the first stripe, then the cross-stripe, the border and the
+          hem. A card hung out of turn shows across the whole cloth, so let no
+          later step jump the queue.
         unlock:
           {
             kind: counter-at-least,
@@ -107,11 +107,11 @@ hintSequences:
           }
       - level: 3
         text: >-
-          The Warp Walk reads the hangers from ground to hem. It lights the
-          threading proof only when the cards hang in the paper's order and no
-          step has jumped the queue. Work the order out from the paper
-          yourself, put each shade card on its step hanger in that order, then
-          let the Walk check it.
+          The Warp Walk reads the hangers from the ground step to the hem. It
+          lights the threading proof only when the cards hang in the paper's
+          order and no step has jumped the queue. Work the order out from the
+          paper yourself, then type `put shade cards on step hangers`. The Walk
+          checks the order you hung.
         unlock:
           {
             kind: counter-at-least,

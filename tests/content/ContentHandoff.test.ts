@@ -32,10 +32,13 @@ import {
 import {
   AREA_ID,
   GATE_NAMES,
+  NPCS_PATH,
+  ROOMS_PATH,
   findingText,
   loadValidation,
   parsedCard,
   parsedSet,
+  type Finding,
   type ParsedCardSet,
 } from '../fixtures/contentToolchain';
 import { zone1CardSet, zone1DeclaredStart } from '../fixtures/zone1';
@@ -74,6 +77,34 @@ function declaredFixtureOwners(cards: ParsedCardSet): string[] {
         ),
     ),
   ];
+}
+
+// Findings are still data, not a printer: keep only the content-ids lines so a
+// fragment fixture's other gate noise cannot hide an alias-identity result.
+function contentIdsFindings(findings: readonly Finding[]): string {
+  return findingText(findings.filter((entry) => entry.gate === 'content-ids'));
+}
+
+// One item alias and one actor alias, so equivalence is tested across owners
+// of different kinds.
+function aliasPair(itemAlias: string, actorAlias: string): ParsedCardSet {
+  return parsedSet(
+    parsedCard(ROOMS_PATH, {
+      kind: 'area',
+      items: [
+        {
+          id: 'item-card',
+          aliases: [itemAlias],
+          portable: true,
+          initialRoom: 'room-binary-hall',
+        },
+      ],
+    }),
+    parsedCard(NPCS_PATH, {
+      kind: 'npc',
+      actors: [{ id: 'npc-cards', aliases: [actorAlias] }],
+    }),
+  );
 }
 
 describe('runtime handoff (application-and-ui.md §3.3)', () => {
@@ -142,6 +173,59 @@ describe('runtime handoff (application-and-ui.md §3.3)', () => {
       'the toolchain must report the same defect, so authoring and boot cannot drift',
     ).toContain('shared-alias');
     expect(snapshot(bundle)).toBe(before);
+
+    // C-02: the identity rule is shared too, not just exact repeats. A
+    // plural-equivalent pair and an article-led alias must be reported by
+    // boot and by the toolchain with the same outcome.
+    const pluralBundle = withActors(makeBundle(), [
+      makeActor({ id: 'npc-1', aliases: ['card'] }),
+      makeActor({ id: 'npc-2', aliases: ['cards'] }),
+    ]);
+    const pluralBefore = snapshot(pluralBundle);
+    expect(
+      validate(pluralBundle, COVERAGE_TOPIC_IDS).join(' '),
+      'boot must report a plural-equivalent alias pair',
+    ).toContain('card');
+    const pluralFindings = validateCards(
+      parsedSet(
+        parsedCard(NPCS_PATH, {
+          kind: 'npc',
+          actors: [
+            { id: 'npc-1', aliases: ['card'] },
+            { id: 'npc-2', aliases: ['cards'] },
+          ],
+        }),
+      ),
+      { coverageTopicIds: COVERAGE_TOPIC_IDS },
+    );
+    expect(
+      findingText(pluralFindings),
+      'authoring must report the same plural-equivalent alias pair',
+    ).toContain('card');
+    expect(snapshot(pluralBundle)).toBe(pluralBefore);
+
+    const articleBundle = withActors(makeBundle(), [
+      makeActor({ id: 'npc-dot', aliases: ['the dot'] }),
+    ]);
+    const articleBefore = snapshot(articleBundle);
+    expect(
+      validate(articleBundle, COVERAGE_TOPIC_IDS).join(' '),
+      'boot must report an article-led alias: the command seam strips it, so it can never match as written',
+    ).toContain('the dot');
+    const articleFindings = validateCards(
+      parsedSet(
+        parsedCard(NPCS_PATH, {
+          kind: 'npc',
+          actors: [{ id: 'npc-dot', aliases: ['the dot'] }],
+        }),
+      ),
+      { coverageTopicIds: COVERAGE_TOPIC_IDS },
+    );
+    expect(
+      findingText(articleFindings),
+      'authoring must report the same article-led alias',
+    ).toContain('the dot');
+    expect(snapshot(articleBundle)).toBe(articleBefore);
   });
 
   it('CT-HAND-03: Game.newGame resolves the authored start through the injected bundle', async () => {
@@ -252,5 +336,91 @@ describe('runtime handoff (application-and-ui.md §3.3)', () => {
       areaId: 'area-stub',
       roomId: 'room-stub-start',
     });
+  });
+});
+
+// parser-prose-surface.md §7: alias identity is shared by the authoring gate
+// and the boot mirror. These live beside CT-HAND-02 because
+// ContentGates.test.ts is already at the 600-line cap (AGENTS.md).
+describe('alias identity (parser-prose-surface.md §7)', () => {
+  it('C-01: an article-led alias or item name is a content-ids finding', async () => {
+    const { validateCards } = await loadValidation();
+    const cards = parsedSet(
+      parsedCard(ROOMS_PATH, {
+        kind: 'area',
+        items: [
+          {
+            id: 'item-lantern',
+            name: 'the lantern',
+            aliases: ['lantern'],
+            portable: true,
+            initialRoom: 'room-binary-hall',
+          },
+        ],
+      }),
+      parsedCard(NPCS_PATH, {
+        kind: 'npc',
+        actors: [{ id: 'npc-dot', aliases: ['the dot'] }],
+      }),
+    );
+    const before = JSON.stringify(cards);
+
+    const findings = validateCards(cards);
+    const contentIds = contentIdsFindings(findings).toLowerCase();
+    expect(
+      contentIds,
+      'an item name must not begin with an article (parser-prose-surface.md §7)',
+    ).toContain('the lantern');
+    expect(
+      contentIds,
+      'an alias must not begin with an article (parser-prose-surface.md §7)',
+    ).toContain('the dot');
+    expect(JSON.stringify(cards), 'validation must not mutate the cards').toBe(
+      before,
+    );
+  });
+
+  it('C-03: symmetric plural-equivalent aliases across owners are content-ids findings', async () => {
+    const { validateCards } = await loadValidation();
+
+    const exact = validateCards(aliasPair('card', 'card'));
+    expect(
+      contentIdsFindings(exact).toLowerCase(),
+      'exact repeats stay findings beside the symmetric rule',
+    ).toContain('card');
+
+    for (const [first, second] of [
+      ['card', 'cards'],
+      ['cards', 'card'],
+    ] as const) {
+      const findings = validateCards(aliasPair(first, second));
+      expect(
+        contentIdsFindings(findings).toLowerCase(),
+        `'${first}' and '${second}' are plural-equivalent across owners, so the pair is a finding in either order`,
+      ).toContain('card');
+    }
+  });
+
+  it('C-04: head-noun-only alias overlap across owners is not a content-ids finding', async () => {
+    const { validateCards } = await loadValidation();
+    const cards = aliasPair('board', 'recovery board');
+    const before = JSON.stringify(cards);
+
+    expect(
+      contentIdsFindings(validateCards(cards)),
+      'head-noun matching is excluded: board and recovery board are not the same name',
+    ).toBe('');
+
+    // The exclusion is only meaningful while the symmetric rule is live, so
+    // the same shape with a plural pair must still be a finding.
+    const plural = validateCards(aliasPair('board', 'boards'));
+    expect(
+      contentIdsFindings(plural).toLowerCase(),
+      'board and boards are plural-equivalent, so the rule must be active',
+    ).toContain('board');
+
+    expect(JSON.stringify(cards), 'validation must not mutate the cards').toBe(
+      before,
+    );
   });
 });

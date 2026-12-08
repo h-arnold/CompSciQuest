@@ -112,7 +112,7 @@ authoring:
 
 actors:
   - id: npc-the-loomwright
-    aliases: [loomwright, bureau registrar, the Loomwright]
+    aliases: [loomwright, bureau registrar]
     displayName: the Loomwright
     initialStateId: actorstate-loomwright-witnessing
     authoring:
@@ -155,7 +155,7 @@ actors:
         topic-loomwright-default, topic-loomwright-bureau-quiz-complete.
 
   - id: npc-the-warp-dresser
-    aliases: [warp dresser, dresser, the Warp Dresser]
+    aliases: [warp dresser, dresser]
     displayName: the Warp Dresser
     initialStateId: actorstate-warp-dresser-flustered
     authoring:
@@ -194,7 +194,7 @@ actors:
         topic-warp-dresser-card-given-complete, topic-warp-dresser-dress-complete.
 
   - id: npc-the-shed-opener
-    aliases: [shed opener, opener, the Shed Opener]
+    aliases: [shed opener, opener]
     displayName: the Shed Opener
     initialStateId: actorstate-shed-opener-dithering
     authoring:
@@ -232,7 +232,7 @@ actors:
         topic-shed-opener-card-given-complete, topic-shed-opener-shed-complete.
 
   - id: npc-the-weft-tally
-    aliases: [weft tally, tally, the Weft Tally]
+    aliases: [weft tally, tally]
     displayName: the Weft Tally
     initialStateId: actorstate-weft-tally-counting
     authoring:
@@ -273,7 +273,7 @@ actors:
         topic-weft-tally-pad-complete, topic-weft-tally-prediction-complete.
 
   - id: npc-the-selvedge-warden
-    aliases: [selvedge warden, warden, the Selvedge Warden]
+    aliases: [selvedge warden, warden]
     displayName: the Selvedge Warden
     initialStateId: actorstate-selvedge-warden-looping
     authoring:
@@ -348,7 +348,7 @@ actors:
         topic-bobbin-lad-bell-complete.
 
   - id: npc-the-slop-cousin
-    aliases: [slop cousin, cousin, the slop cousin]
+    aliases: [slop cousin, cousin]
     displayName: the slop cousin
     initialStateId: actorstate-slop-cousin-beaming
     authoring:
@@ -701,9 +701,9 @@ conversationTopics:
         Sequence, again, and I am glad of it, because this room is still
         lying. Every step of the cousin's shuffle is present. The order is
         wrong. Put the shade cards back on the step hangers in the order the
-        pattern says, ground first, then first stripe, cross-stripe, border,
-        hem. Give the loom its true order and the cloth will believe you
-        again.
+        pattern says, the ground step first, then the first stripe, the
+        cross-stripe, the border, the hem. Give the loom its true order and
+        the cloth will believe you again.
     strategy: { kind: rotating }
     effects: []
     prompt: >-

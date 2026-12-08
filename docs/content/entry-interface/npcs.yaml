@@ -13,7 +13,7 @@ authoring:
 
 actors:
   - id: npc-the-ai
-    aliases: [ai, tutor, the tutor, the AI]
+    aliases: [ai, tutor]
     displayName: the AI
     initialStateId: actorstate-ai-cold
     authoring:

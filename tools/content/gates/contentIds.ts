@@ -7,6 +7,10 @@ import type {
   ValidationOptions,
 } from '../contracts.ts';
 import {
+  hasLeadingArticle,
+  isEquivalentName,
+} from '../../../src/core/commands/NameMatching.ts';
+import {
   auditedAreaLikes,
   asArray,
   asObjectArray,
@@ -17,6 +21,7 @@ import {
   idsOf,
   knownTopicIds,
   stringList,
+  type CardEntry,
 } from './common.ts';
 
 const PREFIXES: Readonly<Record<string, string>> = {
@@ -73,23 +78,101 @@ function duplicateFindings(cards: ParsedCardSet): readonly Finding[] {
   return found;
 }
 
-function aliasFindings(cards: ParsedCardSet): readonly Finding[] {
-  const owners = [
-    ...collection(cards, 'items'),
-    ...collection(cards, 'actors'),
+// One declared name on the resolution surface, tagged with its owner so
+// equivalence is only ever reported between different owners.
+interface AliasOwner {
+  readonly alias: string;
+  readonly ownerIndex: number;
+  readonly path: string;
+}
+
+// Policy A (parser-prose-surface.md §2/§7): the command seam strips one leading
+// article, so an article-led name can never match as written.
+function articleFindings(
+  itemOwners: readonly CardEntry[],
+  aliases: readonly AliasOwner[],
+): readonly Finding[] {
+  return [
+    ...itemOwners.flatMap((item) => {
+      const name = asText(item.data['name']);
+      return hasLeadingArticle(name)
+        ? [
+            finding(
+              item.path,
+              item.entry,
+              `Item name '${name}' must not begin with an article`,
+              'content-ids',
+            ),
+          ]
+        : [];
+    }),
+    ...aliases.flatMap((entry) =>
+      hasLeadingArticle(entry.alias)
+        ? [
+            finding(
+              entry.path,
+              entry.alias,
+              // The existing alias-identity wording keeps the boot adapter
+              // (tools/content/adapt.ts gateOf) classifying the mirrored
+              // problem under content-ids.
+              `Duplicate object or NPC alias '${entry.alias}': a leading article never matches as written`,
+              'content-ids',
+            ),
+          ]
+        : [],
+    ),
   ];
-  const aliases = owners.flatMap((item) =>
-    stringList(item.data['aliases']).map((alias) => ({ alias, item })),
+}
+
+// §7: symmetric full-name equivalence after normalisation (article stripped,
+// regular plural on the final word only). Head-noun overlap is excluded by the
+// owner in NameMatching.ts. Exact repeats are reported separately and skipped.
+function equivalenceFindings(
+  aliases: readonly AliasOwner[],
+): readonly Finding[] {
+  return aliases.flatMap((left, index) =>
+    aliases
+      .slice(index + 1)
+      .flatMap((right) =>
+        left.ownerIndex !== right.ownerIndex &&
+        left.alias !== right.alias &&
+        isEquivalentName(left.alias, right.alias)
+          ? [
+              finding(
+                left.path,
+                left.alias,
+                `Duplicate object or NPC alias '${left.alias}': equivalent to '${right.alias}'`,
+                'content-ids',
+              ),
+            ]
+          : [],
+      ),
   );
-  return repeats(aliases.map((entry) => entry.alias)).map((alias) => {
-    const owner = aliases.find((entry) => entry.alias === alias)?.item;
-    return finding(
-      owner?.path ?? '',
+}
+
+function aliasFindings(cards: ParsedCardSet): readonly Finding[] {
+  const itemOwners = collection(cards, 'items');
+  const owners = [...itemOwners, ...collection(cards, 'actors')];
+  const aliases: readonly AliasOwner[] = owners.flatMap((item, ownerIndex) =>
+    stringList(item.data['aliases']).map((alias) => ({
       alias,
-      `Duplicate object or NPC alias '${alias}'`,
-      'content-ids',
-    );
-  });
+      ownerIndex,
+      path: item.path,
+    })),
+  );
+  return [
+    ...articleFindings(itemOwners, aliases),
+    ...repeats(aliases.map((entry) => entry.alias)).map((alias) => {
+      const owner = aliases.find((entry) => entry.alias === alias);
+      return finding(
+        owner?.path ?? '',
+        alias,
+        `Duplicate object or NPC alias '${alias}'`,
+        'content-ids',
+      );
+    }),
+    ...equivalenceFindings(aliases),
+  ];
 }
 
 function prefixProblem(id: string, prefix: string): string | undefined {

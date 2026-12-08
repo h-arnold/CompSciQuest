@@ -1,6 +1,10 @@
 // Canonical signature from application-and-ui.md §3.3. The optional coverage
 // argument is a test-owned injection seam: the declared spec-topic IDs are
 // supplied as data. The one-argument boot-time signature is unchanged.
+import {
+  hasLeadingArticle,
+  isEquivalentName,
+} from '../core/commands/NameMatching.ts';
 import { hazardContentFindings } from '../core/hazards/HazardValidation.ts';
 import { isLocationState } from '../core/locations/LocationState.ts';
 import { puzzleGraphFindings } from '../core/puzzles/PuzzleGraph.ts';
@@ -280,13 +284,39 @@ function catalogueIds(bundle: ContentBundle): readonly string[] {
   );
 }
 
+// Runtime mirror of the content-ids alias identity rule: article-led aliases
+// never match as written (policy A), exact repeats collide, and symmetric
+// full-name equivalents collide across owners. The rules themselves live in
+// NameMatching.ts, so authoring and boot cannot drift.
 function aliasProblems(bundle: ContentBundle): readonly string[] {
   const aliases = [...bundle.items.all, ...bundle.actors.all].flatMap(
-    (entry) => entry.aliases,
+    (entry, ownerIndex) =>
+      entry.aliases.map((alias) => ({ alias, ownerIndex })),
   );
-  return repeated(aliases).map(
+  const articleProblems = aliases
+    .filter((entry) => hasLeadingArticle(entry.alias))
+    .map(
+      (entry) =>
+        `Duplicate object or NPC alias '${entry.alias}': a leading article never matches as written`,
+    );
+  const repeatProblems = repeated(aliases.map((entry) => entry.alias)).map(
     (alias) => `Duplicate object or NPC alias '${alias}'`,
   );
+  const equivalenceProblems = aliases.flatMap((left, index) =>
+    aliases
+      .slice(index + 1)
+      .filter(
+        (right) =>
+          left.ownerIndex !== right.ownerIndex &&
+          left.alias !== right.alias &&
+          isEquivalentName(left.alias, right.alias),
+      )
+      .map(
+        (right) =>
+          `Duplicate object or NPC alias '${left.alias}': equivalent to '${right.alias}'`,
+      ),
+  );
+  return [...articleProblems, ...repeatProblems, ...equivalenceProblems];
 }
 
 function roomReferenceProblems(

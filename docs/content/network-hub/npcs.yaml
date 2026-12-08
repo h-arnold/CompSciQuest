@@ -7,7 +7,7 @@ topicIds: []
 
 actors:
   - id: npc-custodian
-    aliases: [custodian, clerk, the custodian]
+    aliases: [custodian, clerk]
     displayName: the Custodian
     initialStateId: actorstate-custodian-ready
     authoring:

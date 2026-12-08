@@ -528,7 +528,7 @@ v1 recognises the canonical verbs with these aliases:
 | `go`            | direction shortcuts `n`, `s`, `e`, `w`, `u`, `d`, `in`, `out` and their full names |
 | `take`          | `get`, `pick up`                                                                   |
 | `drop`          | `put down` (distinct from `put … in …`)                                            |
-| `use`           | —                                                                                  |
+| `use`           | `calibrate`, `turn`                                                                |
 | `examine`       | `x`, `look at`, `read`                                                             |
 | `open`          | —                                                                                  |
 | `close`         | `shut`                                                                             |
@@ -545,12 +545,12 @@ v1 recognises the canonical verbs with these aliases:
 | `hint`          | —                                                                                  |
 
 Typed `ask` and `tell` are accepted conversation openers and aliases of
-`talk-to`. After one leading article is dropped, the resolver splits the tokens
-at the first `about`. The tokens before `about` are the actor phrase, and
-everything from `about` onwards is accepted and ignored, so `ask the archivist
-about the ring` opens a conversation with the archivist. With no `about`, the
-whole remainder is the actor phrase. The resolved name must be an actor: an item
-or scenery name keeps the standard `unknown` reply. The numbered menu selects
+`talk-to`. The resolver splits the tokens at the first `about`: the tokens
+before it are the actor phrase, and everything from `about` onwards is accepted
+and ignored, so `ask the archivist about the ring` opens a conversation with the
+archivist. With no `about`, the whole remainder is the actor phrase. The
+resolved name must be an actor: an item or scenery name keeps the standard
+`unknown` reply. The numbered menu selects
 the topic, and typed words never select a topic by keyword
 ([npcs.md §3](npcs.md#3-commands-and-topic-resolution)).
 
@@ -602,16 +602,14 @@ only state mutator. `TurnContext` carries the read-only state, the injected
 `Random`, the content bundle, the turn number and the `Command` being handled
 (§8). Ambiguity is avoided by
 globally unique object/NPC aliases ([npcs.md §3](npcs.md#3-commands-and-topic-resolution));
-there is **no disambiguation prompt**. Name resolution keeps the typed noun
-phrase verbatim, with three article exceptions. `use` drops one leading article
-(`the`, `a`, `an`) from each noun phrase it resolves: the item phrase in the
-bare form, and the item and target phrases in its prepositioned forms
-(`on`, `with`, `using`). `look in|inside|into` drops one from the remainder
-before resolving it. `talk-to` drops one from an addressed actor phrase.
-The article rule in §5.3 governs generated display names, not resolution.
+there is **no disambiguation prompt**. The command seam in
+`resolveGameCommand()` strips exactly one leading article (`the`, `a`, `an`)
+from each noun phrase before name resolution. `NameResolver` and the scenery
+fallback never strip, so a typed article is removed exactly once. The article
+rule in §5.3 governs generated display names, not resolution.
 
 `look in|inside|into <remainder>` reads as `use <item>`: the remainder is
-resolved after the article drop, and the command becomes `use` only when it
+resolved like any other noun phrase, and the command becomes `use` only when it
 resolves to an item. An unresolved phrase, an actor or a scenery name keeps the
 plain `look`. `look at` stays the `examine` alias.
 
@@ -620,21 +618,26 @@ item/actor aliases come from content.
 A room card may declare `aliases`, but they are authoring-only: the generator
 drops them and `NameResolver` never resolves a room name.
 
-`use` resolves the whole noun phrase before splitting an item/target pair:
-`use dot sigil` resolves the `dot sigil` item, not the pair `dot` and `sigil`,
-even when `dot` alone names an actor. A prepositioned
+`use <item> [on <target>]` is the canonical syntax and help line, and `turn` and
+`calibrate` are its aliases. It resolves the whole noun phrase before splitting
+an item/target pair: `use dot sigil` resolves the `dot sigil` item, not the pair
+`dot` and `sigil`, even when `dot` alone names an actor. A prepositioned
 `use <item> on <target>` is split at `on`, `with` or `using` first; the pair
-reading applies only when the whole phrase names no item.
+reading applies only when the whole phrase names no item. A particle form such
+as `turn on the lantern` leaves the item half empty and stays `unknown`.
 
-`take` transfers a visible portable item to the player and emits "Taken.". A
+`take` transfers a visible portable item to the player. A
 visible item whose `portable` is `false` is never transferred: it stays in the
 room and remains examinable, and the handler emits exactly one `message` effect
-using the item's `refusalText` when present and non-empty, otherwise the exact
-fallback "You cannot take that item with you." An empty `refusalText` is treated
+using the item's `refusalText` when present and non-empty, otherwise the generic
+take refusal (§5.4). An empty `refusalText` is treated
 as absent. This is in-world feedback under
 [narrative-principles.md §2](../content/narrative-principles.md#2-register-and-voice), not a parser-style
 denial. `drop` shares `takeHandler()` and is unaffected
-by `portable`: it transfers from the player to the room and emits "Dropped.".
+by `portable`: it transfers from the player to the room.
+
+Neither `take` nor `drop` acts on room scenery. A visible scenery name answers
+the fixed scenery line (§5.4) with no transfer and no flag change.
 
 The soup and pudding form one take group for the XOR trial. The first take of
 either dish claims `xor-one-dish`. A later take of either dish is refused with
@@ -646,8 +649,8 @@ stays set.
 or a visible scenery ID. `use` has an optional target and `put` requires one;
 both targets must be visible. `put` derives `fromOwnerId` from live state —
 `player` when the source is carried, otherwise the current room — and sends a
-scenery target's transfer to that room. An unreachable source still emits
-"You are not carrying that.". This is the runtime allowance for the authored
+scenery target's transfer to that room. An unreachable source keeps the source
+refusal (§5.4). This is the runtime allowance for the authored
 trace, whose rows act on room items and scenery without an intervening `take`
 ([walkthrough.md §8.6](../content/walkthrough.md#86-trace-pinned-verb-action-rows-the-w6-contract)).
 
@@ -683,8 +686,8 @@ or flag and emits one `message` from its authored `useText.success`,
 changing no state, on the first ring and on every repeat. A producer
 with neither text field replies with its `description` when its prerequisites
 are met; a blocked producer without `blocked` prose emits no authored effect,
-and the handler's fixed refusal "That does not fit the mechanism here." answers
-instead.
+and the handler's fallback answers instead: the nudge when the pair would work
+as a `put`, otherwise the fixed refusal (§5.4).
 
 A conditional authored-use row may declare a pattern instead of a flat
 prerequisite list. `all` names flags that must be set, `none` flags that must be
@@ -725,8 +728,8 @@ explicit `remove-item`, or transfers the put item from the player to another
 owner. The row's other effects emit in order: its `flags`, then its `effects` in
 declared order, then one expanded `remove-item` when the row is destructive and
 no effect already takes the put item from the player, then its reply. So one
-destruction emits one `item-moved` event. A destructive row refuses an uncarried item with
-`You can only put in what you are carrying.`; the protected-item refusal is in
+destruction emits one `item-moved` event. A destructive row refuses an uncarried
+item (§5.4); the protected-item refusal is in
 [§5.1](#51-door-and-container-verbs).
 
 A row replies with its literal `text`, or with card text when it is authored to
@@ -749,6 +752,17 @@ copies the field into `ItemDefinition` verbatim and invents no values
 ([content-toolchain.md §5](content-toolchain.md#5-generation)). The USE handler
 consumes the field (§5.1). The seam is generic: each card chooses its own flag
 name, target item and room, so the engine hard codes none of them.
+
+A targeted `use` whose `useInteraction()` returns `undefined` asks whether the
+same pair would work as a `put`. When `putInteraction()` matches a row and
+`putRefusal()` allows it, the handler answers with the nudge line (§5.4),
+naming the item and target by their resolved display names. It changes no state
+and never runs the PUT. Both `use <item> on <target>` and the bare pair
+`use <item> <target>` nudge. A matched row that returns an empty effect list is
+not a miss, so it never nudges. An unmatched pair, or a row `putRefusal()`
+rejects such as a destructive row with an uncarried item, keeps the mechanism
+refusal (§5.4). A matched non-destructive row nudges even while an unsolved
+puzzle still needs the put item, because `put` succeeds there.
 
 ### 5.3 Display names in generated lines
 
@@ -775,6 +789,31 @@ article rule. A name in block capitals with at least one letter is a proper name
 and takes no `the`; every other name keeps `the`. Names are never derived from
 IDs and dashes are not replaced (`patch-bay legend` keeps its dash), so a
 take-from-container line reads `You take CLIVE from the practice cabinet.`
+
+### 5.4 Fixed replies for the item verbs
+
+These engine-owned lines answer `use`, `take`, `drop` and `put` when no authored
+content speaks. Angle-bracketed parts are filled from resolved display names
+(§5.3), never printed literally: the nudge uses the bare name, and the take
+lines apply the article rule. `take` checks portability and an existing copy
+before visibility; `use` and `put` check the source before the target.
+
+| Situation                                                                                                   | Exact reply                                                               |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `use` or `put` names a source the player cannot reach                                                       | `You are not carrying that.`                                              |
+| `use` or `put` names an invisible target, or `take` a portable, uncarried invisible item                    | `You cannot see that here.`                                               |
+| `use` with a target matches no USE row, and the PUT path would accept the pair                              | `That does not fit as a use. Put <item> on <target> instead.`             |
+| `use` with a target matches no USE row, and the PUT path would not accept it                                | `That does not fit the mechanism here.`                                   |
+| `take` or `drop` of visible room scenery                                                                    | `That is part of the room. It stays where it is.`                         |
+| `take` of a non-portable item with no `refusalText`                                                         | `You cannot take that item with you.`                                     |
+| second `take` of a carried item                                                                             | `You already have <item> with you. Check your inventory or try using it.` |
+| destructive `put` of an uncarried item                                                                      | `You can only put in what you are carrying.`                              |
+| unmatched `put` of an item still needed by an unsolved puzzle, or a `put` row that removes or transfers one | `That is still needed for something unfinished here.`                     |
+| successful `take` from a fixture                                                                            | `You take <item> from <container>.`                                       |
+| successful `take` of a room item / `drop`                                                                   | `Taken.` / `Dropped.`                                                     |
+
+The scenery line answers before any transfer or take-group claim, so a scenery
+name moves nothing and claims no group flag.
 
 ## 6. Canonical event union and rendering
 

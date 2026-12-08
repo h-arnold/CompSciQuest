@@ -79,33 +79,28 @@ export function buildLocationOptions(
     return [];
   }
 
-  return (
-    [...room.exits]
-      // eslint-disable-next-line unicorn/no-array-sort -- tsconfig lib target does not include Array#toSorted in this repo
-      .sort((left, right) => {
-        const leftIndex =
-          DISPLAY_DIRECTION_INDEX.get(left.direction) ??
-          Number.MAX_SAFE_INTEGER;
-        const rightIndex =
-          DISPLAY_DIRECTION_INDEX.get(right.direction) ??
-          Number.MAX_SAFE_INTEGER;
-        return leftIndex - rightIndex;
-      })
-      .map((exit) => {
-        const locationState = classifyLocationState(
-          world.canTraverse(exit, state),
-        );
-        const entry = locationStateEntry(locationState);
-        const note = noteForState(exit, locationState);
-        return {
-          direction: exit.direction,
-          state: locationState,
-          name: destinationName(bundle, roomId, exit),
-          emoji: entry.emoji,
-          ...(note !== undefined && { note }),
-        };
-      })
-  );
+  return room.exits
+    .toSorted((left, right) => {
+      const leftIndex =
+        DISPLAY_DIRECTION_INDEX.get(left.direction) ?? Number.MAX_SAFE_INTEGER;
+      const rightIndex =
+        DISPLAY_DIRECTION_INDEX.get(right.direction) ?? Number.MAX_SAFE_INTEGER;
+      return leftIndex - rightIndex;
+    })
+    .map((exit) => {
+      const locationState = classifyLocationState(
+        world.canTraverse(exit, state),
+      );
+      const entry = locationStateEntry(locationState);
+      const note = noteForState(exit, locationState);
+      return {
+        direction: exit.direction,
+        state: locationState,
+        name: destinationName(bundle, roomId, exit),
+        emoji: entry.emoji,
+        ...(note !== undefined && { note }),
+      };
+    });
 }
 
 export interface BuildRoomSummaryArguments {

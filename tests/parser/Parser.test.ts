@@ -1,6 +1,7 @@
 // Parser/alias-table contracts from architecture.md §5 and §9, and
 // application-and-ui.md §5.2. Every case observes ParsedCommand, never internals.
 import { describe, expect, it } from 'vitest';
+import { resolveGameCommand } from '../../src/application/commandResolution';
 import type { Command } from '../../src/core/commands/Command';
 import type { Effect } from '../../src/core/effects/Effect';
 import type { ParsedCommand } from '../../src/core/commands/ParsedCommand';
@@ -11,6 +12,15 @@ import {
   makePutFixture,
 } from '../fixtures/parser';
 import { loadGameWithPhases, makeTurnDependencies } from '../fixtures/turn';
+import {
+  DIAL_ID,
+  DIAL_ROOM_ID,
+  LANTERN_ID,
+  dialItem,
+  lanternItem,
+  useSeamBundle,
+  useSeamState,
+} from '../fixtures/useSeamFixtures';
 
 const GO = 'go';
 const TAKE = 'take';
@@ -35,7 +45,6 @@ const SHORTCUTS: ReadonlyArray<readonly [string, string]> = [
 ];
 
 const NO_ALIAS_VERBS = [
-  'use',
   'open',
   'unlock',
   PUT,
@@ -202,5 +211,67 @@ describe('parser verb table', () => {
     expect(captured).toEqual([
       { kind: PUT, itemId: KEY_A, targetId: CHEST_ID },
     ]);
+  });
+});
+
+// parser-prose-surface.md §3: `turn` and `calibrate` are natural synonyms of
+// `use`, and a particle form such as `turn on the lantern` still parses as
+// `use` with an empty item half and stays unknown (no context-sensitive verb
+// branch in Parser). The dial and lantern are in-memory fixture literals; no
+// authored YAML, real storage, wall clock or Math.random is used.
+function verbSynonymFixture(): {
+  readonly bundle: ReturnType<typeof useSeamBundle>;
+  readonly state: ReturnType<typeof useSeamState>;
+} {
+  return {
+    bundle: useSeamBundle([dialItem(undefined), lanternItem()]),
+    state: useSeamState({
+      roomId: DIAL_ROOM_ID,
+      roomInventory: [DIAL_ID, LANTERN_ID],
+    }),
+  };
+}
+
+describe('verb synonyms and particles (parser-prose-surface.md §3)', () => {
+  it('P-22: turn and calibrate map to use and produce the same command shape as use dial', async () => {
+    const { bundle, state } = verbSynonymFixture();
+    const expected = { kind: 'use', itemId: DIAL_ID };
+
+    // Harness guard: the dial is visible and the canonical verb resolves.
+    expect(resolveGameCommand('use dial', state, bundle)).toEqual(expected);
+
+    for (const raw of ['turn dial', 'calibrate dial']) {
+      const parsed = await parse(raw);
+
+      expect(parsed.verb, `${raw} must map to use`).toBe('use');
+      expect(parsed.nounPhrases, raw).toEqual(['dial']);
+      expect(resolveGameCommand(raw, state, bundle), raw).toEqual(expected);
+    }
+  });
+
+  it('P-23: turn on the lantern parses as use with an empty item half and resolves no partial command', async () => {
+    const { bundle, state } = verbSynonymFixture();
+    const raw = 'turn on the lantern';
+
+    // Harness guard: the lantern is visible, so the unknown result below comes
+    // from the empty item half and not from a missing lantern.
+    expect(resolveGameCommand('use lantern', state, bundle)).toEqual({
+      kind: 'use',
+      itemId: LANTERN_ID,
+    });
+
+    // The parser is context-free: it maps the synonym and keeps every token.
+    expect(await parse(raw)).toEqual({
+      verb: 'use',
+      nounPhrases: ['on', 'the', 'lantern'],
+      raw,
+    });
+
+    // No context-sensitive verb branch turns the particle form into a use of
+    // the lantern: it stays unknown with its raw input.
+    expect(resolveGameCommand(raw, state, bundle)).toEqual({
+      kind: 'unknown',
+      raw,
+    });
   });
 });

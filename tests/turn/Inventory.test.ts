@@ -10,6 +10,7 @@
 // Every collaborator is an in-memory fake: no clock, storage, random source,
 // network, file system or DOM is used.
 import { describe, expect, it } from 'vitest';
+import { resolveGameCommand } from '../../src/application/commandResolution';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import type { Command } from '../../src/core/commands/Command';
@@ -246,5 +247,62 @@ describe('inventory reply — display article rule (glo-s5-direction-retirement)
     const reply = inventoryReply([LEGEND.id], bundleWithItems([LEGEND]));
 
     expect(reply).toEqual(['You are carrying the the patch-bay legend.']);
+  });
+});
+
+// parser-prose-surface.md §5: take and drop cannot act on scenery. The guard
+// answers one fixed in-voice line and moves nothing.
+describe('scenery take and drop guard - P-28', () => {
+  const THREADING_ROOM = 'room-threading-order';
+  const SHADE_CARDS = 'scenery-shade-cards';
+  const SCENERY_REFUSAL = 'That is part of the room. It stays where it is.';
+
+  function threadingContext(): TurnContext {
+    const state: GameState = makeParserState({
+      player: {
+        position: {
+          worldId: 'world-stub',
+          areaId: 'area-stub',
+          roomId: THREADING_ROOM,
+        },
+        inventory: [],
+        lives: 3,
+      },
+      rooms: { [THREADING_ROOM]: { inventory: [] } },
+      flags: {},
+    });
+    return makeTurnContext({ state, bundle: makeBundle() });
+  }
+
+  it('P-28: take of scenery emits exactly the fixed line with no transfer and no flag change', () => {
+    const context = threadingContext();
+    const before = stateSnapshot(context.state);
+    const command = resolveGameCommand(
+      'take shade cards',
+      context.state,
+      context.bundle,
+    );
+
+    expect(command).toEqual({ kind: 'take', itemId: SHADE_CARDS });
+    expect(handlerFor(command)(command, context)).toEqual([
+      { kind: 'message', text: SCENERY_REFUSAL },
+    ]);
+    expect(stateSnapshot(context.state)).toBe(before);
+  });
+
+  it('P-28: drop of scenery emits exactly the fixed line with no transfer and no flag change', () => {
+    const context = threadingContext();
+    const before = stateSnapshot(context.state);
+    const command = resolveGameCommand(
+      'drop shade cards',
+      context.state,
+      context.bundle,
+    );
+
+    expect(command).toEqual({ kind: 'drop', itemId: SHADE_CARDS });
+    expect(handlerFor(command)(command, context)).toEqual([
+      { kind: 'message', text: SCENERY_REFUSAL },
+    ]);
+    expect(stateSnapshot(context.state)).toBe(before);
   });
 });

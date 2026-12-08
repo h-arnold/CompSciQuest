@@ -29,9 +29,10 @@ function startPosition(): {
   return { worldId: 'world-stub', areaId: 'area-stub', roomId: START_ROOM };
 }
 
-// The carried sigil is named "dot sigil", while the actor alias "the dot"
-// makes the bare token "dot" resolvable on its own. The pair split therefore
-// finds an actor/item pair before the whole phrase is ever tried.
+// The carried sigil is named "dot sigil", while the actor's bare alias "dot"
+// is resolvable on its own. The pair split therefore finds an actor/item pair
+// before the whole phrase is ever tried; P-32 pins that the actor alias stays
+// article-free and addressable.
 function booleBundle(): ContentBundle {
   return {
     ...makeBundle(),
@@ -48,7 +49,7 @@ function booleBundle(): ContentBundle {
     actors: catalogueOf([
       {
         id: AND_OPERATOR_ID,
-        aliases: ['and gate', 'conjunction', 'the dot', 'under-butler'],
+        aliases: ['and gate', 'conjunction', 'dot', 'under-butler'],
         initialStateId: 'actorstate-and',
       },
     ]),
@@ -118,10 +119,16 @@ function pairState(): GameState {
 }
 
 describe('use whole-phrase resolution (application-and-ui.md §5.2)', () => {
-  it('W7-09: "use dot sigil" names the carried sigil, not the actor aliased "the dot"', () => {
+  it('W7-09 / P-32: "use dot sigil" names the carried sigil, not the actor aliased "dot"', () => {
     expect(
       resolveGameCommand('use dot sigil', booleState(), booleBundle()),
     ).toEqual({ kind: 'use', itemId: SIGIL_ID });
+  });
+
+  it('W7-09 / P-32: the actor stays addressable by its bare, article-free alias', () => {
+    expect(
+      resolveGameCommand('talk to dot', booleState(), booleBundle()),
+    ).toEqual({ kind: 'talk-to', actorId: AND_OPERATOR_ID });
   });
 
   it('W7-09 control: "use valve key brass valve" keeps the item-on-target pair', () => {
