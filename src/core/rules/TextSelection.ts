@@ -1,6 +1,7 @@
 // Text selection from conditional-text.md §Selection: the first variant from
 // variantsOf() whose condition evaluates true wins, otherwise the block
-// default. Condition truth is delegated to the canonical evaluator
+// default. Fallthrough to a non-string runtime default throws a TypeError.
+// Condition truth is delegated to the canonical evaluator
 // (shared-rules.md §3); this module owns only order and fallback, writes
 // nothing and caches nothing.
 import type { ConditionalText } from '../../content/ConditionalText';

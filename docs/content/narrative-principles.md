@@ -62,6 +62,12 @@ full rule.
 - Write in second person, present tense and one consistent deadpan register (N4).
   Failed commands, unknown topics and hint text stay in voice; a card that drifts
   is a major finding.
+- Each conditional text variant stands alone in that voice. A variant may be
+  the first text the player reads for the field, so it carries its full sense
+  without the base prose and avoids wording that only makes sense against the
+  base, such as "still" or "no longer" measured against text never read.
+  [areas.md §7](../developer/areas.md#7-card-format) owns when a variant is
+  allowed at all.
 - Every submitted command produces text. Failure text gives new information (a
   clue, a sensory detail, a character reaction), never a bare "you can't" or
   "nothing happens", including `use` on the wrong target and `answer` outside a
