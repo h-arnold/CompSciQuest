@@ -60,7 +60,7 @@ export interface HintLevel {
 
 export interface HintSequence {
   readonly id: string;
-  readonly targets: readonly string[]; // puzzle / quiz / topic ids
+  readonly targets: readonly string[]; // puzzle / quiz / topic / declared room ids
   readonly levels: readonly HintLevel[];
   readonly autoOfferAfter?: number; // failed attempts or stuck turns
   readonly cooldownTurns?: number; // minimum turns between requests
@@ -71,8 +71,15 @@ export interface HintSequence {
 `HintSystem` can resolve context ([§3](#3-commands-and-delivery)). Hints are
 authored in `docs/content/<area>/hints.yaml` and generated into
 `src/content/authored/hints.ts` as `ContentBundle.hints`. `HintSystem` resolves
-a target through `bundle.hints.all` by sequence ID or by membership in
-`targets`.
+a target by sequence ID first, then by membership in `targets` in declaration
+order.
+
+A target counts as a room target only when it resolves to a room in
+`bundle.rooms`. A ladder with one or more room targets is reachable only from
+those rooms ([§3](#3-commands-and-delivery)). Topic reachability applies only
+to a ladder that names no room target. The spec-topic target required by H2a
+stays in `targets` alongside any room targets; it still resolves the ladder
+for quiz and puzzle targeting, but it does not widen room reachability.
 
 `HintStateDto` (`levelsShown`, `lastShownTurn?`) is defined in
 [storage-schema.md §3.2](storage-schema.md#32-entity-and-system-state).
@@ -91,13 +98,25 @@ Context resolution order:
 
 1. an explicit `targetId`, resolved to its ladder.
 2. the active quiz (`QuizStateDto.activeQuizId`), through the quiz's
-   `hintSequenceId` or a sequence that targets the quiz ID.
-3. the current room, through a `HintSequence` whose `targets` includes that
-   room's ID or one of its mapped spec topics.
+   `hintSequenceId` or a sequence that targets the quiz ID. This step is not
+   room-restricted.
+3. the current room. A ladder naming one or more room targets is reachable
+   only from those rooms; a ladder naming no room target is reachable from a
+   room that maps one of its spec topics.
 
-Within the current room, several ladders may share a topic. The active stalled
-puzzle with the largest stuck counter takes precedence over the room topic
-fallback.
+Within the current room, only active-puzzle ladders that pass that
+reachability test compete. A ladder with a level left to show outranks an
+exhausted one; between equally available ladders, a room-targeted ladder
+outranks a topic-only ladder, then the larger stuck counter wins, and
+declaration order breaks ties. If no active-puzzle ladder is chosen, the
+direct room fallback returns the first declared ladder naming the room,
+regardless of its puzzle's phase and subject to that ladder's level unlocks.
+If no ladder names the room, the topic fallback takes the room's topics in
+order. Within a topic, it tries the ladder whose ID equals the topic ID
+first, then ladders targeting that topic in declaration order, each tested
+against the reachability test. A candidate that fails does not end the
+topic: the next candidate in that topic is tried, and the fallback moves to
+the next topic only when no candidate in the current topic passes.
 
 A typed argument may name a puzzle ID or a hint sequence ID and resolves to that
 ladder. An unrecognised word acts as a bare `hint` and follows the order above,
@@ -156,14 +175,17 @@ skips automatic delivery.
 - **Quiz trigger.** A wrong answer increments `failed-attempts:<quizId>`, and the
   ladder offers a level on a turn whose batch contains an incorrect
   `answer-evaluated` for that quiz. A later turn with no wrong answer offers
-  nothing.
+  nothing. The automatic quiz branch is not room-filtered: a final wrong
+  answer can end the quiz and its `onFail` move can take the player to
+  another room before phase 4 delivery, and filtering there would suppress
+  the intended offer.
 - **Puzzle trigger.** Each active puzzle's `turns-since:<puzzleId>` counter
   advances every turn. The ladder offers a level once, on the turn the counter
   reaches `autoOfferAfter`; a counter that stays above the threshold never
   triggers again. The offer also requires the ladder to be reachable from the
-  current room per §3 step 3 (its `targets` include the current room ID or one
-  of its mapped spec topics), and a ladder unreachable on the turn the counter
-  reaches `autoOfferAfter` is missed, not deferred.
+  current room under the same reachability test as §3 step 3, and a ladder
+  unreachable on the turn the counter reaches `autoOfferAfter` is missed, not
+  deferred.
 
 Each trigger delivers at most one level, and a hint shown this turn is not
 delivered again by a later pass in the same turn. Further levels remain

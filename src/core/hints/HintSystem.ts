@@ -92,35 +92,60 @@ function shouldReplace(
   return candidate.counter > chosen.counter;
 }
 
-// Whether a ladder is reachable from a room: it targets the room itself or
-// one of the spec topics mapped to that room (hints.md §3 step 3). Shared by
-// sequenceForRoom and the automatic puzzle loop so both apply the same test.
+// Whether a ladder is reachable from a room: a ladder naming a room
+// registered in bundle.rooms is reachable only from those rooms; a ladder
+// naming no registered room is reachable from a room mapping one of its
+// spec topics (hints.md §3 step 3). Shared by sequenceForRoom and the
+// automatic puzzle loop so all call sites apply the same test.
 function isReachableFromRoom(
+  bundle: ContentBundle,
   sequence: HintSequence,
   roomId: string,
-  topicIds: readonly string[],
 ): boolean {
-  return (
-    sequence.targets.includes(roomId) ||
-    topicIds.some((topicId) => sequence.targets.includes(topicId))
+  const roomTargets = sequence.targets.filter(
+    (targetId) => bundle.rooms.getById(targetId) !== undefined,
+  );
+  return roomTargets.length > 0
+    ? roomTargets.includes(roomId)
+    : bundle.specTopics
+        .getByRoomId(roomId)
+        .some((topic) => sequence.targets.includes(topic.id));
+}
+
+// Within a topic the id-match ladder is tried first, as
+// sequenceForTarget resolved getById before targets, then
+// targets-matching ladders in declaration order excluding it. A
+// candidate failing the predicate does not end the topic; the next
+// candidate is tried, and only a topic with no passing candidate
+// moves on to the next topic.
+function sequenceForTopic(
+  bundle: ContentBundle,
+  topicId: string,
+  roomId: string,
+): HintSequence | undefined {
+  const idMatch = bundle.hints.getById(topicId);
+  const targetsMatches = bundle.hints.all.filter(
+    (candidate) =>
+      candidate.id !== topicId && candidate.targets.includes(topicId),
+  );
+  const candidates =
+    idMatch === undefined ? targetsMatches : [idMatch, ...targetsMatches];
+  return candidates.find((candidate) =>
+    isReachableFromRoom(bundle, candidate, roomId),
   );
 }
 
 // Several ladders may share one spec topic. Within the room context only an
-// active stalled puzzle whose ladder is reachable through this room ID or one
-// of its mapped spec topics competes. An explicit room target outranks a
-// topic-only ladder, then the largest stuck counter names the ladder for the
-// work in hand; the topic lookup is the final fallback (hints.md §2, §3 and
-// §4). Bundle declaration order breaks ties so state insertion order cannot
-// decide.
+// active stalled puzzle whose ladder is reachable from this room competes.
+// An explicit room target outranks a topic-only ladder, then the largest
+// stuck counter names the ladder for the work in hand; the topic lookup is
+// the final fallback (hints.md §2, §3 and §4). Bundle declaration order
+// breaks ties so state insertion order cannot decide.
 function sequenceForRoom(
   bundle: ContentBundle,
   roomId: string,
   state: GameState,
 ): HintSequence | undefined {
-  const topicIds = bundle.specTopics
-    .getByRoomId(roomId)
-    .map((topic) => topic.id);
   let chosen: HintCandidate | undefined;
   for (const puzzle of bundle.puzzles.all) {
     const record = state.puzzles[puzzle.id];
@@ -129,7 +154,7 @@ function sequenceForRoom(
     if (sequence === undefined) continue;
     const roomTargeted = sequence.targets.includes(roomId);
     // A puzzle left active in another area must not compete for this room.
-    if (!isReachableFromRoom(sequence, roomId, topicIds)) continue;
+    if (!isReachableFromRoom(bundle, sequence, roomId)) continue;
     const counter = state.counters[`turns-since:${puzzle.id}`] ?? 0;
     const shown = new Set(state.hints[sequence.id]?.levelsShown);
     const available = sequence.levels.some((level) => !shown.has(level.level));
@@ -145,7 +170,7 @@ function sequenceForRoom(
   const direct = sequenceForTarget(bundle, roomId);
   if (direct !== undefined) return direct;
   for (const topic of bundle.specTopics.getByRoomId(roomId)) {
-    const sequence = sequenceForTarget(bundle, topic.id);
+    const sequence = sequenceForTopic(bundle, topic.id, roomId);
     if (sequence !== undefined) return sequence;
   }
   return undefined;
@@ -335,21 +360,17 @@ function autoCandidates(
   }
   // A puzzle offers once, on the turn its stuck-turn counter reaches the
   // threshold, and only when its ladder is reachable from the current room
-  // (hints.md §3 step 3, §4): the ladder targets this room or a spec topic
-  // mapped to it. Reachability is judged on that exact turn only, so a ladder
-  // unreachable at equality is missed, not deferred; a counter above the
-  // threshold never triggers again.
+  // (hints.md §3 step 3, §4). Reachability is judged on that exact turn
+  // only, so a ladder unreachable at equality is missed, not deferred; a
+  // counter above the threshold never triggers again.
   const roomId = state.player.position.roomId;
-  const topicIds = bundle.specTopics
-    .getByRoomId(roomId)
-    .map((topic) => topic.id);
   for (const [puzzleId, record] of Object.entries(state.puzzles)) {
     if (record.phase !== 'active') continue;
     const counterKey = `turns-since:${puzzleId}`;
     const sequence = sequenceForPuzzle(bundle, puzzleId);
     if (
       sequence === undefined ||
-      !isReachableFromRoom(sequence, roomId, topicIds)
+      !isReachableFromRoom(bundle, sequence, roomId)
     ) {
       continue;
     }

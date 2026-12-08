@@ -16,7 +16,7 @@ topicIds:
 
 hintSequences:
   - id: hint-bin-values
-    targets: [data-types, puzzle-bin-the-values]
+    targets: [data-types, puzzle-bin-the-values, room-relay-hall]
     levels:
       - level: 1
         text: |-
@@ -63,15 +63,19 @@ hintSequences:
         leaves every choice to the player. W7 must record whether a wrong answer
         changes the next attempt, as the difficulty and fairness guidance requires.
         The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
-        because it would shadow sibling ladders in a shared room.
+        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
+        this ladder to its room under the restrictive rule in hints.md §3: while a
+        puzzle is active the candidate loop takes precedence, so a sibling ladder
+        only shadows another when no puzzle in the room is active, and the direct
+        fallback returns the first declared ladder naming the room, whose
+        declaration order matches progression order.
       counterProducers:
         'turns-since:puzzle-bin-the-values': PuzzleSystem
         'failed-attempts:quiz-relay-types': wrong quiz answers
         'hints-shown:hint-bin-values': show-hint
 
   - id: hint-tally-carries
-    targets: [number-conversion, puzzle-tally-the-carries]
+    targets: [number-conversion, puzzle-tally-the-carries, room-counting-deck]
     levels:
       - level: 1
         text: |-
@@ -129,15 +133,20 @@ hintSequences:
         shift or overflow number appears. W7 must check that the next attempt
         changes after a wrong answer.
         The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
-        because it would shadow sibling ladders in a shared room.
+        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
+        this ladder to its room under the restrictive rule in hints.md §3: while a
+        puzzle is active the candidate loop takes precedence, so a sibling ladder
+        only shadows another when no puzzle in the room is active, and the direct
+        fallback returns the first declared ladder naming the room, whose
+        declaration order matches progression order.
       counterProducers:
         'turns-since:puzzle-tally-the-carries': PuzzleSystem
         'failed-attempts:quiz-relay-conversion': wrong quiz answers
         'hints-shown:hint-tally-carries': show-hint
 
   - id: hint-verify-glyphs
-    targets: [character-representation, puzzle-verify-the-glyphs]
+    targets:
+      [character-representation, puzzle-verify-the-glyphs, room-mark-racks]
     levels:
       - level: 1
         text: |-
@@ -194,15 +203,19 @@ hintSequences:
         no particular character key is fixed. W7 must confirm the next attempt
         changes after a wrong answer.
         The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
-        because it would shadow sibling ladders in a shared room.
+        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
+        this ladder to its room under the restrictive rule in hints.md §3: while a
+        puzzle is active the candidate loop takes precedence, so a sibling ladder
+        only shadows another when no puzzle in the room is active, and the direct
+        fallback returns the first declared ladder naming the room, whose
+        declaration order matches progression order.
       counterProducers:
         'turns-since:puzzle-verify-the-glyphs': PuzzleSystem
         'failed-attempts:quiz-relay-characters': wrong quiz answers
         'hints-shown:hint-verify-glyphs': show-hint
 
   - id: hint-frame-mosaic
-    targets: [graphics-representation, puzzle-frame-the-mosaic]
+    targets: [graphics-representation, puzzle-frame-the-mosaic, room-mark-racks]
     levels:
       - level: 1
         text: |-
@@ -258,15 +271,19 @@ hintSequences:
         ancestor deck and the binary to pixel colour link. No bits per pixel figure
         is stated. W7 must confirm that wrong answers change the next attempt.
         The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
-        because it would shadow sibling ladders in a shared room.
+        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
+        this ladder to its room under the restrictive rule in hints.md §3: while a
+        puzzle is active the candidate loop takes precedence, so a sibling ladder
+        only shadows another when no puzzle in the room is active, and the direct
+        fallback returns the first declared ladder naming the room, whose
+        declaration order matches progression order.
       counterProducers:
         'turns-since:puzzle-frame-the-mosaic': PuzzleSystem
         'failed-attempts:quiz-relay-graphics': wrong quiz answers
         'hints-shown:hint-frame-mosaic': show-hint
 
   - id: hint-file-marks
-    targets: [character-representation, puzzle-file-the-marks]
+    targets: [character-representation, puzzle-file-the-marks, room-mark-racks]
     levels:
       - level: 1
         text: |-
@@ -309,14 +326,18 @@ hintSequences:
         step and state no course fact; the top rung names the supported actions
         and restates the framer's two-result clue without giving the order.
         The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
-        because it would shadow sibling ladders in a shared room.
+        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
+        this ladder to its room under the restrictive rule in hints.md §3: while a
+        puzzle is active the candidate loop takes precedence, so a sibling ladder
+        only shadows another when no puzzle in the room is active, and the direct
+        fallback returns the first declared ladder naming the room, whose
+        declaration order matches progression order.
       counterProducers:
         'turns-since:puzzle-file-the-marks': PuzzleSystem
         'hints-shown:hint-file-marks': show-hint
 
   - id: hint-sample-wave
-    targets: [sound-representation, puzzle-sample-the-wave]
+    targets: [sound-representation, puzzle-sample-the-wave, room-signal-vault]
     levels:
       - level: 1
         text: |-
@@ -373,15 +394,19 @@ hintSequences:
         rate is called free and no wedge is called optional. W7 must record whether
         a wrong answer changes the next attempt.
         The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
-        because it would shadow sibling ladders in a shared room.
+        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
+        this ladder to its room under the restrictive rule in hints.md §3: while a
+        puzzle is active the candidate loop takes precedence, so a sibling ladder
+        only shadows another when no puzzle in the room is active, and the direct
+        fallback returns the first declared ladder naming the room, whose
+        declaration order matches progression order.
       counterProducers:
         'turns-since:puzzle-sample-the-wave': PuzzleSystem
         'failed-attempts:quiz-relay-sound': wrong quiz answers
         'hints-shown:hint-sample-wave': show-hint
 
   - id: hint-climb-ladder
-    targets: [data-storage-units, puzzle-climb-the-ladder]
+    targets: [data-storage-units, puzzle-climb-the-ladder, room-signal-vault]
     levels:
       - level: 1
         text: |-
@@ -438,15 +463,19 @@ hintSequences:
         numeric result is fixed. W7 must record whether a wrong answer changes the
         next attempt.
         The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
-        because it would shadow sibling ladders in a shared room.
+        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
+        this ladder to its room under the restrictive rule in hints.md §3: while a
+        puzzle is active the candidate loop takes precedence, so a sibling ladder
+        only shadows another when no puzzle in the room is active, and the direct
+        fallback returns the first declared ladder naming the room, whose
+        declaration order matches progression order.
       counterProducers:
         'turns-since:puzzle-climb-the-ladder': PuzzleSystem
         'failed-attempts:quiz-relay-capacity': wrong quiz answers
         'hints-shown:hint-climb-ladder': show-hint
 
   - id: hint-sign-signals
-    targets: [sound-representation, puzzle-sign-the-signals]
+    targets: [sound-representation, puzzle-sign-the-signals, room-signal-vault]
     levels:
       - level: 1
         text: |-
@@ -495,14 +524,18 @@ hintSequences:
         10 is genuine stuck evidence. The rungs add no paperwork step and give no
         solution.
         The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
-        because it would shadow sibling ladders in a shared room.
+        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
+        this ladder to its room under the restrictive rule in hints.md §3: while a
+        puzzle is active the candidate loop takes precedence, so a sibling ladder
+        only shadows another when no puzzle in the room is active, and the direct
+        fallback returns the first declared ladder naming the room, whose
+        declaration order matches progression order.
       counterProducers:
         'turns-since:puzzle-sign-the-signals': PuzzleSystem
         'hints-shown:hint-sign-signals': show-hint
 
   - id: hint-bale-archive
-    targets: [data-compression, puzzle-bale-the-archive]
+    targets: [data-compression, puzzle-bale-the-archive, room-archive-loft]
     levels:
       - level: 1
         text: |-
@@ -559,8 +592,12 @@ hintSequences:
         and the storage to ratio link. Eryri is one unobtrusive place aside. W7 must
         record whether a wrong answer changes the next attempt.
         The raised autoOfferAfter threshold is genuine stuck evidence under
-        difficulty-and-fairness.md §2.4 / H3, and no room ID target was added
-        because it would shadow sibling ladders in a shared room.
+        difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
+        this ladder to its room under the restrictive rule in hints.md §3: while a
+        puzzle is active the candidate loop takes precedence, so a sibling ladder
+        only shadows another when no puzzle in the room is active, and the direct
+        fallback returns the first declared ladder naming the room, whose
+        declaration order matches progression order.
       counterProducers:
         'turns-since:puzzle-bale-the-archive': PuzzleSystem
         'failed-attempts:quiz-relay-compression': wrong quiz answers

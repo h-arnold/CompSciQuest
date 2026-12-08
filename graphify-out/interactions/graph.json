@@ -31168,6 +31168,19 @@
       }
     },
     {
+      "source": "content_hint_bin_values",
+      "target": "content_room_relay_hall",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L5",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-relay-hall",
+        "targetKind": "room"
+      }
+    },
+    {
       "source": "content_hint_tally_carries",
       "target": "content_number_conversion",
       "relation": "targets",
@@ -31191,6 +31204,19 @@
       "metadata": {
         "target": "puzzle-tally-the-carries",
         "targetKind": "puzzle"
+      }
+    },
+    {
+      "source": "content_hint_tally_carries",
+      "target": "content_room_counting_deck",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L6",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-counting-deck",
+        "targetKind": "room"
       }
     },
     {
@@ -31220,6 +31246,19 @@
       }
     },
     {
+      "source": "content_hint_verify_glyphs",
+      "target": "content_room_mark_racks",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L7",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-mark-racks",
+        "targetKind": "room"
+      }
+    },
+    {
       "source": "content_hint_frame_mosaic",
       "target": "content_graphics_representation",
       "relation": "targets",
@@ -31243,6 +31282,19 @@
       "metadata": {
         "target": "puzzle-frame-the-mosaic",
         "targetKind": "puzzle"
+      }
+    },
+    {
+      "source": "content_hint_frame_mosaic",
+      "target": "content_room_mark_racks",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L8",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-mark-racks",
+        "targetKind": "room"
       }
     },
     {
@@ -31272,6 +31324,19 @@
       }
     },
     {
+      "source": "content_hint_file_marks",
+      "target": "content_room_mark_racks",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L9",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-mark-racks",
+        "targetKind": "room"
+      }
+    },
+    {
       "source": "content_hint_sample_wave",
       "target": "content_sound_representation",
       "relation": "targets",
@@ -31295,6 +31360,19 @@
       "metadata": {
         "target": "puzzle-sample-the-wave",
         "targetKind": "puzzle"
+      }
+    },
+    {
+      "source": "content_hint_sample_wave",
+      "target": "content_room_signal_vault",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L10",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-signal-vault",
+        "targetKind": "room"
       }
     },
     {
@@ -31324,6 +31402,19 @@
       }
     },
     {
+      "source": "content_hint_climb_ladder",
+      "target": "content_room_signal_vault",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L11",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-signal-vault",
+        "targetKind": "room"
+      }
+    },
+    {
       "source": "content_hint_sign_signals",
       "target": "content_sound_representation",
       "relation": "targets",
@@ -31347,6 +31438,19 @@
       "metadata": {
         "target": "puzzle-sign-the-signals",
         "targetKind": "puzzle"
+      }
+    },
+    {
+      "source": "content_hint_sign_signals",
+      "target": "content_room_signal_vault",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L12",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-signal-vault",
+        "targetKind": "room"
       }
     },
     {
@@ -31376,6 +31480,19 @@
       }
     },
     {
+      "source": "content_hint_bale_archive",
+      "target": "content_room_archive_loft",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L13",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-archive-loft",
+        "targetKind": "room"
+      }
+    },
+    {
       "source": "content_hint_pattern_bureau",
       "target": "content_algorithms_and_pseudocode",
       "relation": "targets",
@@ -31399,6 +31516,19 @@
       "metadata": {
         "target": "quiz-pattern-bureau",
         "targetKind": "quiz"
+      }
+    },
+    {
+      "source": "content_hint_pattern_bureau",
+      "target": "content_room_pattern_bureau",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L14",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-pattern-bureau",
+        "targetKind": "room"
       }
     },
     {
@@ -31428,6 +31558,19 @@
       }
     },
     {
+      "source": "content_hint_threading_order",
+      "target": "content_room_threading_order",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-threading-order",
+        "targetKind": "room"
+      }
+    },
+    {
       "source": "content_hint_colour_court",
       "target": "content_programming_constructs",
       "relation": "targets",
@@ -31451,6 +31594,19 @@
       "metadata": {
         "target": "puzzle-lift-the-shed",
         "targetKind": "puzzle"
+      }
+    },
+    {
+      "source": "content_hint_colour_court",
+      "target": "content_room_colour_court",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-colour-court",
+        "targetKind": "room"
       }
     },
     {
@@ -31480,6 +31636,19 @@
       }
     },
     {
+      "source": "content_hint_weft_tally",
+      "target": "content_room_weft_counter",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L17",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-weft-counter",
+        "targetKind": "room"
+      }
+    },
+    {
       "source": "content_hint_selvedge",
       "target": "content_programming_constructs",
       "relation": "targets",
@@ -31503,6 +31672,19 @@
       "metadata": {
         "target": "puzzle-close-the-selvedge",
         "targetKind": "puzzle"
+      }
+    },
+    {
+      "source": "content_hint_selvedge",
+      "target": "content_room_endless_selvedge",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L18",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-endless-selvedge",
+        "targetKind": "room"
       }
     },
     {
@@ -31532,6 +31714,19 @@
       }
     },
     {
+      "source": "content_hint_finished_rail",
+      "target": "content_room_finished_rail",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L19",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-finished-rail",
+        "targetKind": "room"
+      }
+    },
+    {
       "source": "content_hint_bobbin_window",
       "target": "content_programming_constructs",
       "relation": "targets",
@@ -31555,6 +31750,19 @@
       "metadata": {
         "target": "puzzle-mend-the-bell",
         "targetKind": "puzzle"
+      }
+    },
+    {
+      "source": "content_hint_bobbin_window",
+      "target": "content_room_bobbin_window",
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/hints.ts",
+      "source_location": "L20",
+      "_origin": "derived",
+      "metadata": {
+        "target": "room-bobbin-window",
+        "targetKind": "room"
       }
     },
     {
