@@ -13,6 +13,11 @@ import {
   interactionShapeProblems,
   validateContent,
 } from '../../src/content/validateContent.ts';
+import {
+  variantConditionProblems,
+  variantTextProblems,
+} from '../../src/content/VariantTextValidation.ts';
+import { conditionTargetsOf } from '../../src/core/rules/ConditionValidation.ts';
 import type { Finding, ParsedCardSet, ValidationOptions } from './contracts.ts';
 import {
   asRecord,
@@ -65,16 +70,32 @@ function isTrue(value: unknown): boolean {
   return value === true;
 }
 
-function useTextOf(value: unknown): ItemDefinition['useText'] {
+// A plain string or a block with a string default and an array of variants
+// is preserved unchanged; anything else yields undefined so the caller can
+// apply its existing fallback ('' for a description, omission otherwise)
+// and the schema finding stays the only report for a malformed card.
+export function variantTextOf(value: unknown): unknown {
+  if (typeof value === 'string') return value;
   const record = asRecord(value);
-  if (record === undefined || typeof record['success'] !== 'string') {
-    return undefined;
-  }
-  const blocked = record['blocked'];
+  if (record === undefined) return undefined;
+  if (typeof record['default'] !== 'string') return undefined;
+  return Array.isArray(record['variants']) ? value : undefined;
+}
+
+function descriptionOf(value: unknown): string {
+  return (variantTextOf(value) ?? '') as string;
+}
+
+export function useTextOf(value: unknown): ItemDefinition['useText'] {
+  const record = asRecord(value);
+  if (record === undefined) return undefined;
+  const success = variantTextOf(record['success']);
+  if (success === undefined) return undefined;
+  const blocked = variantTextOf(record['blocked']);
   return {
-    success: record['success'],
-    ...(typeof blocked === 'string' && { blocked }),
-  };
+    success,
+    ...(blocked !== undefined && { blocked }),
+  } as unknown as ItemDefinition['useText'];
 }
 
 function unpack(value: unknown): readonly Record<string, unknown>[] {
@@ -162,7 +183,7 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
       rooms.map((room) => ({
         id: text(room['id']),
         title: text(room['title']),
-        description: text(room['description']),
+        description: descriptionOf(room['description']),
         exits: unpack(room['exits']).map((exit) => {
           const stateTextRecord = asRecord(exit['stateText']);
           const stateText =
@@ -193,25 +214,29 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
       of('items').map((item) => {
         const useText = useTextOf(item['useText']);
         const interactionText = useTextOf(item['interactionText']);
+        const refusalText = variantTextOf(item['refusalText']);
+        const unlockText = variantTextOf(item['unlockText']);
         return {
           id: text(item['id']),
           name: text(item['name']),
           aliases: strings(item['aliases']),
           portable: isTrue(item['portable']),
-          description: text(item['description']),
+          description: descriptionOf(item['description']),
           initialRoom: text(item['initialRoom']),
-          // Preserve the optional §5.2 refusal only when the card supplies one;
-          // never materialise an explicit `undefined` under exactOptionalPropertyTypes.
-          ...(typeof item['refusalText'] === 'string' && {
-            refusalText: item['refusalText'],
+          // Preserve the optional §5.2 refusal only when the card supplies a
+          // plain string or a well-formed variant block; never materialise an
+          // explicit `undefined` under exactOptionalPropertyTypes.
+          ...(refusalText !== undefined && {
+            refusalText: refusalText as string,
           }),
           ...(useText && { useText }),
           ...(interactionText && { interactionText }),
           // Preserve the optional §5.2 unlock success prose only when the card
-          // supplies a string; never materialise an explicit `undefined` under
+          // supplies a plain string or a well-formed variant block; never
+          // materialise an explicit `undefined` under
           // exactOptionalPropertyTypes.
-          ...(typeof item['unlockText'] === 'string' && {
-            unlockText: item['unlockText'],
+          ...(unlockText !== undefined && {
+            unlockText: unlockText as string,
           }),
           // Copy the authored rows verbatim; omit the field when the card has
           // none so no value is invented under exactOptionalPropertyTypes.
@@ -316,18 +341,35 @@ export function sharedFindings(
   const audited = new Set(
     auditedAreaLikes(cards).map((area) => asText(area.data['id'])),
   );
-  const shapeProblems = interactionShapeProblems(
-    cards.cards.flatMap((card) => unpack(card.data['rooms'])),
+  const shapeProblems = [
+    ...interactionShapeProblems(
+      cards.cards.flatMap((card) => unpack(card.data['rooms'])),
+    ),
+    ...variantTextProblems(bundle.rooms.all, bundle.items.all),
+  ];
+  // The authoring-computed condition set is subtracted from the boot copy,
+  // exactly as shape problems are, so content-ids stays the single report.
+  const conditionProblemSet = new Set(
+    variantConditionProblems(
+      bundle.rooms.all,
+      bundle.items.all,
+      conditionTargetsOf(bundle),
+    ).map((problem) => problem.message),
   );
-  const pathOfRoom = (roomId: string): string =>
+  const pathOfRoom = (roomId: string): string | undefined =>
     cards.cards.find((card) =>
       unpack(card.data['rooms']).some((room) => asText(room['id']) === roomId),
-    )?.path ?? path;
+    )?.path;
+  const pathOfItem = (itemId: string): string | undefined =>
+    cards.cards.find((card) =>
+      unpack(card.data['items']).some((item) => asText(item['id']) === itemId),
+    )?.path;
   const shapeProblemSet = new Set(shapeProblems);
   return [
     ...problems
       .filter((problem) => !problem.includes('declares no rooms'))
       .filter((problem) => !shapeProblemSet.has(problem))
+      .filter((problem) => !conditionProblemSet.has(problem))
       .filter((problem) => {
         const id = /^Area '([^']+)' has a missing startRoomId/u.exec(
           problem,
@@ -339,9 +381,11 @@ export function sharedFindings(
         return { path, entry: id, message: problem, gate: gateOf(problem) };
       }),
     ...shapeProblems.map((problem) => {
-      const id = /^Room '([^']+)'/u.exec(problem)?.[1] ?? 'bundle';
+      const match = /^(Room|Item) '([^']+)'/u.exec(problem);
+      const id = match?.[2] ?? 'bundle';
+      const ownerPath = match?.[1] === 'Item' ? pathOfItem(id) : pathOfRoom(id);
       return {
-        path: pathOfRoom(id),
+        path: ownerPath ?? path,
         entry: id,
         message: problem,
         gate: 'shape',

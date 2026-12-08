@@ -8,10 +8,17 @@ import {
 import { hazardContentFindings } from '../core/hazards/HazardValidation.ts';
 import { isLocationState } from '../core/locations/LocationState.ts';
 import { puzzleGraphFindings } from '../core/puzzles/PuzzleGraph.ts';
+import { conditionTargetsOf } from '../core/rules/ConditionValidation.ts';
 import type { SpecTopic } from '../core/scoring/SpecTopic';
 import type { Direction } from '../types/domain';
 import type { Catalogue } from './Catalogue';
+import { variantsOf } from './ConditionalText.ts';
 import type { ContentBundle } from './ContentBundle';
+import { selfVisitProblems } from './SelfVisit.ts';
+import {
+  variantConditionProblems,
+  variantTextProblems,
+} from './VariantTextValidation.ts';
 
 // Runtime mirror of the canonical eight-value Direction union in
 // architecture.md §7; this is a value set, not a second type declaration.
@@ -136,15 +143,30 @@ function undeclaredItalicDirectionProblems(
   description: unknown,
   declaredDirections: ReadonlySet<string>,
 ): readonly string[] {
-  if (typeof description !== 'string') return [];
+  // Every string a room description can render is walked: a plain string,
+  // a block default and each variant text, with tokens deduplicated across
+  // the field so one token reports once.
+  const texts: string[] = [];
+  if (typeof description === 'string') {
+    texts.push(description);
+  } else {
+    const record = asRecord(description);
+    const fallback: unknown = record?.['default'];
+    if (typeof fallback === 'string') texts.push(fallback);
+    for (const variant of variantsOf(description)) {
+      texts.push(variant.text);
+    }
+  }
   const problems: string[] = [];
   const reported = new Set<string>();
-  for (const token of italicDirectionTokens(description)) {
-    if (declaredDirections.has(token) || reported.has(token)) continue;
-    reported.add(token);
-    problems.push(
-      `${roomLabel} description contains italic direction '${token}' but no '${token}' exit is declared`,
-    );
+  for (const text of texts) {
+    for (const token of italicDirectionTokens(text)) {
+      if (declaredDirections.has(token) || reported.has(token)) continue;
+      reported.add(token);
+      problems.push(
+        `${roomLabel} description contains italic direction '${token}' but no '${token}' exit is declared`,
+      );
+    }
   }
   return problems;
 }
@@ -174,6 +196,13 @@ function stateTextProblems(
   return problems;
 }
 
+function directionLabelOf(exit: Record<string, unknown>): string {
+  const direction: unknown = exit['direction'];
+  return typeof direction === 'string' && direction.trim().length > 0
+    ? `'${direction}'`
+    : '(unknown direction)';
+}
+
 function exitStateTextProblems(
   roomLabel: string,
   exits: readonly unknown[],
@@ -182,16 +211,52 @@ function exitStateTextProblems(
   for (const exitValue of exits) {
     const exit = asRecord(exitValue);
     if (exit === undefined || !('stateText' in exit)) continue;
-    const direction = exit['direction'];
-    const directionLabel =
-      typeof direction === 'string' && direction.trim().length > 0
-        ? `'${direction}'`
-        : '(unknown direction)';
     problems.push(
-      ...stateTextProblems(roomLabel, directionLabel, exit['stateText']),
+      ...stateTextProblems(
+        roomLabel,
+        directionLabelOf(exit),
+        exit['stateText'],
+      ),
     );
   }
   return problems;
+}
+
+// Exit preconditions are read under their bundle name, falling back to the
+// raw-card name so the authoring adapter reports the same finding.
+function exitSelfVisitProblems(
+  roomLabel: string,
+  roomId: string,
+  exits: readonly unknown[],
+): readonly string[] {
+  const problems: string[] = [];
+  for (const exitValue of exits) {
+    const exit = asRecord(exitValue);
+    if (exit === undefined) continue;
+    const conditions: unknown = exit['preconditions'] ?? exit['conditions'];
+    if (!Array.isArray(conditions)) continue;
+    const label = `${roomLabel} exit ${directionLabelOf(exit)} precondition`;
+    for (const condition of conditions) {
+      problems.push(...selfVisitProblems(condition, roomId, label));
+    }
+  }
+  return problems;
+}
+
+// One room identity for every room-label walk. The authoring adapter
+// coerces a missing, empty or non-string room id to '', while raw cards
+// keep their authored value, so deriving the label in this one place with
+// the shared 'unknown-room' fallback keeps the raw-card and bundle label
+// strings identical and the authoring subtraction in sharedFindings()
+// working.
+function roomIdentityOf(room: Readonly<Record<string, unknown>>): {
+  readonly id: string;
+  readonly label: string;
+} {
+  const rawId: unknown = room['id'];
+  const id =
+    typeof rawId === 'string' && rawId.length > 0 ? rawId : 'unknown-room';
+  return { id, label: `Room '${id}'` };
 }
 
 // One shared room-exit shape check for the runtime bundle and the authoring
@@ -201,18 +266,18 @@ export function roomExitProblems(rooms: readonly unknown[]): readonly string[] {
   return rooms.flatMap((value) => {
     const room = asRecord(value);
     if (room === undefined) return [];
-    const roomId = typeof room['id'] === 'string' ? room['id'] : 'unknown-room';
-    const roomLabel = `Room '${roomId}'`;
+    const identity = roomIdentityOf(room);
     const exitsValue = room['exits'];
     const exits = Array.isArray(exitsValue) ? exitsValue : [];
     const declaredDirections = declaredDirectionsOf(exits);
     return [
       ...undeclaredItalicDirectionProblems(
-        roomLabel,
+        identity.label,
         room['description'],
         declaredDirections,
       ),
-      ...exitStateTextProblems(roomLabel, exits),
+      ...exitSelfVisitProblems(identity.label, identity.id, exits),
+      ...exitStateTextProblems(identity.label, exits),
     ];
   });
 }
@@ -227,9 +292,7 @@ export function interactionShapeProblems(
     ...rooms.flatMap((value) => {
       const room = asRecord(value);
       if (room === undefined) return [];
-      const roomId =
-        typeof room['id'] === 'string' ? room['id'] : 'unknown-room';
-      const label = `Room '${roomId}'`;
+      const label = roomIdentityOf(room).label;
       const problems = [
         ...(room['scenery'] === undefined
           ? []
@@ -509,5 +572,11 @@ export function validateContent(
     ...hazardContentFindings(bundle),
     ...puzzleGraphFindings(bundle),
     ...interactionShapeProblems(bundle.rooms.all),
+    ...variantTextProblems(bundle.rooms.all, bundle.items.all),
+    ...variantConditionProblems(
+      bundle.rooms.all,
+      bundle.items.all,
+      conditionTargetsOf(bundle),
+    ).map((problem) => problem.message),
   ];
 }

@@ -23,6 +23,9 @@ import {
   stringList,
   type CardEntry,
 } from './common.ts';
+import { bundleOf } from '../adapt.ts';
+import { conditionTargetsOf } from '../../../src/core/rules/ConditionValidation.ts';
+import { variantConditionProblems } from '../../../src/content/VariantTextValidation.ts';
 
 const PREFIXES: Readonly<Record<string, string>> = {
   worlds: 'world-',
@@ -591,6 +594,31 @@ function entityMarkerFindings(cards: ParsedCardSet): readonly Finding[] {
   );
 }
 
+// Variant `when` values are checked through the one condition owner at
+// authoring time, with targets derived from a single bundleOf(cards) pass
+// so the content-ids messages match the boot copy that sharedFindings()
+// subtracts.
+function variantConditionFindings(cards: ParsedCardSet): readonly Finding[] {
+  const bundle = bundleOf(cards);
+  const targets = conditionTargetsOf(bundle);
+  return variantConditionProblems(
+    bundle.rooms.all,
+    bundle.items.all,
+    targets,
+  ).map((problem) => {
+    const key = problem.ownerKind === 'room' ? 'rooms' : 'items';
+    const owner = collection(cards, key).find(
+      (entry) => asText(entry.data['id']) === problem.ownerId,
+    );
+    return finding(
+      owner?.path ?? cards.cards[0]?.path ?? '',
+      problem.ownerId,
+      problem.message,
+      'content-ids',
+    );
+  });
+}
+
 export function checkContentIds(
   cards: ParsedCardSet,
   options: ValidationOptions,
@@ -602,6 +630,7 @@ export function checkContentIds(
     ...topicFindings(cards, options),
     ...registryFindings(cards, options),
     ...referenceFindings(cards),
+    ...variantConditionFindings(cards),
     ...entityMarkerFindings(cards),
   ];
 }
