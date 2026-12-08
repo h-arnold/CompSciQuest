@@ -376,11 +376,14 @@ describe('P-TAKE-01: portable item handling', () => {
     expect(state.player.inventory).not.toContain(PLAQUE_ID);
   });
 
-  it('P-TAKE-01: an empty authored refusalText is treated as absent and uses the exact fallback, with no transfer and unchanged state', async () => {
+  it('P-TAKE-01: an empty authored refusalText is a present value and is spoken as-is, with no transfer and unchanged state', async () => {
     const table = await loadVerbTable();
     const state = portabilityState();
     // '' is an authored value, so the runtime attachment must receive it
-    // rather than omit the property (user decision of 2026-11-25).
+    // rather than omit the property (user decision of 2026-11-25). CT-ITEM-20
+    // (conditional-text.md §Runtime contract) unifies refusal fallback on
+    // nullish: a resolved '' refusalText is a present value and is spoken;
+    // only an absent refusalText falls through to the generic refusal.
     const bundle = portabilityBundle('');
     const before = stateSnapshot(state);
     const command: Command = { kind: 'take', itemId: PLAQUE_ID };
@@ -393,7 +396,7 @@ describe('P-TAKE-01: portable item handling', () => {
 
     const effects = handler(command, makeTurnContext({ state, bundle }));
 
-    expect(messageTexts(effects)).toEqual([FALLBACK_REFUSAL]);
+    expect(messageTexts(effects)).toEqual(['']);
     expect(effects.filter((effect) => effect.kind === 'message')).toHaveLength(
       1,
     );

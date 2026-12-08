@@ -11,6 +11,7 @@ import {
   targetDisplayName,
   useInteraction,
 } from '../InteractionRules';
+import { resolveItemText } from '../ItemText';
 import { itemVisibility } from '../ItemVisibility';
 import {
   isItemRequiredByUnsolvedPuzzle,
@@ -183,7 +184,8 @@ function takeGate(
 ): TakeGate {
   const item = context.bundle.items.getById(command.itemId);
   if (item?.portable === false) {
-    return { refusal: [message(item.refusalText || GENERIC_TAKE_REFUSAL)] };
+    const resolved = resolveItemText(item, context);
+    return { refusal: [message(resolved.refusalText ?? GENERIC_TAKE_REFUSAL)] };
   }
   // A second take of a held item must give new information (areas.md N5)
   // without another transfer.

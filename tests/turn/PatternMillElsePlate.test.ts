@@ -3,6 +3,7 @@
 // from docs/content/1-4-programming-constructs/rooms.yaml, so the assertions
 // pin ownership, flags, score and the home slot phrase on the authored card.
 import { describe, expect, it } from 'vitest';
+import type { ConditionalText } from '../../src/content/ConditionalText';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameStateDto } from '../../src/core/GameState';
 import {
@@ -51,8 +52,18 @@ function ownersOf(state: GameStateDto, itemId: string): string[] {
   return owners;
 }
 
+// CT-ITEM type flip: ItemDefinition.description becomes ConditionalText in
+// S4; extract plain-or-default before matching. The authored card is a plain
+// string today, so the phrase is unchanged.
+function plainItemText(value: ConditionalText | undefined): string | undefined {
+  if (value === undefined) return undefined;
+  return typeof value === 'string' ? value : value.default;
+}
+
 function authoredSlotPhrase(): string {
-  const description = authoredBundle.items.getById(ELSE_PLATE_ID)?.description;
+  const description = plainItemText(
+    authoredBundle.items.getById(ELSE_PLATE_ID)?.description,
+  );
   const phrase = description?.match(/is a (?<slot>[^,]+?) beside/u)?.groups?.[
     'slot'
   ];

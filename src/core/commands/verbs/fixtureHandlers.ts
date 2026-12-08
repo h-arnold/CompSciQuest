@@ -3,6 +3,7 @@ import { withArticle, withArticleSentence } from '../../displayNames';
 import type { Effect } from '../../effects/Effect';
 import type { Command } from '../Command';
 import { targetDisplayName } from '../InteractionRules';
+import { resolveItemText } from '../ItemText';
 import {
   describeTarget,
   flagPrefix,
@@ -116,6 +117,10 @@ export function unlockHandler(
     return [message('It is already unlocked.')];
   }
   const prefix = flagPrefix(context, command.targetId);
+  const unlockText =
+    targetDefinition === undefined
+      ? undefined
+      : resolveItemText(targetDefinition, context).unlockText;
   return [
     {
       kind: 'set-flag',
@@ -124,6 +129,6 @@ export function unlockHandler(
     },
     // application-and-ui.md §5.2: the success line is the unlock TARGET's
     // authored `unlockText` when present, otherwise the fixed fallback line.
-    message(targetDefinition?.unlockText ?? 'You unlock it.'),
+    message(unlockText ?? 'You unlock it.'),
   ];
 }
