@@ -21443,6 +21443,34 @@
     },
     {
       "source": "content_topic_ai_1_4_concourse_khwarizmi",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L69",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_khwarizmi",
+      "target": "content_node_ai_1_4_concourse_tour",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L69",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_khwarizmi",
       "target": "content_room_1_4_concourse",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -21452,6 +21480,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_numerals",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L70",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_numerals",
+      "target": "content_node_ai_1_4_concourse_tour",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L70",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
       }
     },
     {
@@ -21469,6 +21525,34 @@
     },
     {
       "source": "content_topic_ai_1_4_concourse_tiles",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L71",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_tiles",
+      "target": "content_node_ai_1_4_concourse_tour",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L71",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_tiles",
       "target": "content_room_1_4_concourse",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -21478,6 +21562,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_astrolabe",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L72",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_astrolabe",
+      "target": "content_node_ai_1_4_concourse_tour",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L72",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
       }
     },
     {
@@ -21495,6 +21607,34 @@
     },
     {
       "source": "content_topic_ai_1_4_concourse_cipher",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L73",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_cipher",
+      "target": "content_node_ai_1_4_concourse_tour",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L73",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_cipher",
       "target": "content_room_1_4_concourse",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -21504,6 +21644,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_water_clock",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L74",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_water_clock",
+      "target": "content_node_ai_1_4_concourse_tour",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L74",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
       }
     },
     {
@@ -21521,6 +21689,34 @@
     },
     {
       "source": "content_topic_ai_1_4_concourse_mihrab",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L75",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_mihrab",
+      "target": "content_node_ai_1_4_concourse_tour",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L75",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_mihrab",
       "target": "content_room_1_4_concourse",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -21534,6 +21730,34 @@
     },
     {
       "source": "content_topic_ai_1_4_concourse_archways",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L76",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_archways",
+      "target": "content_node_ai_1_4_concourse_tour",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L76",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_archways",
       "target": "content_room_1_4_concourse",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -21543,6 +21767,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_doors",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L77",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
+      }
+    },
+    {
+      "source": "content_topic_ai_1_4_concourse_doors",
+      "target": "content_node_ai_1_4_concourse_tour",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L77",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-1-4-concourse-tour"
       }
     },
     {
@@ -21614,6 +21866,34 @@
       }
     },
     {
+      "source": "content_topic_loomwright_pseudocode",
+      "target": "content_npc_the_loomwright",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L80",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-loomwright",
+        "topicId": "algorithms-and-pseudocode"
+      }
+    },
+    {
+      "source": "content_topic_loomwright_pseudocode",
+      "target": "content_algorithms_and_pseudocode",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L80",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-loomwright",
+        "topicId": "algorithms-and-pseudocode"
+      }
+    },
+    {
       "source": "content_topic_loomwright_shapes",
       "target": "content_room_pattern_bureau",
       "relation": "requires-room",
@@ -21651,6 +21931,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-pattern-bureau"
+      }
+    },
+    {
+      "source": "content_topic_loomwright_demonstration",
+      "target": "content_npc_the_loomwright",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L82",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-loomwright",
+        "topicId": "algorithms-and-pseudocode"
+      }
+    },
+    {
+      "source": "content_topic_loomwright_demonstration",
+      "target": "content_algorithms_and_pseudocode",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L82",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-loomwright",
+        "topicId": "algorithms-and-pseudocode"
       }
     },
     {
@@ -21775,6 +22083,34 @@
       }
     },
     {
+      "source": "content_topic_warp_dresser_order",
+      "target": "content_npc_the_warp_dresser",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L86",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-warp-dresser",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_warp_dresser_order",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L86",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-warp-dresser",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
       "source": "content_topic_warp_dresser_order_known",
       "target": "content_room_threading_order",
       "relation": "requires-room",
@@ -21785,6 +22121,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-threading-order"
+      }
+    },
+    {
+      "source": "content_topic_warp_dresser_order_known",
+      "target": "content_npc_the_warp_dresser",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L87",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-warp-dresser",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_warp_dresser_order_known",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L87",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-warp-dresser",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -21825,6 +22189,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-threading-order"
+      }
+    },
+    {
+      "source": "content_topic_warp_dresser_demonstration",
+      "target": "content_npc_the_warp_dresser",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L88",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-warp-dresser",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_warp_dresser_demonstration",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L88",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-warp-dresser",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -21880,6 +22272,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-threading-order"
+      }
+    },
+    {
+      "source": "content_topic_warp_dresser_mended",
+      "target": "content_npc_the_warp_dresser",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L89",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-warp-dresser",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_warp_dresser_mended",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L89",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-warp-dresser",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -22013,6 +22433,34 @@
       }
     },
     {
+      "source": "content_topic_shed_opener_selection",
+      "target": "content_npc_the_shed_opener",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L93",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-shed-opener",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_shed_opener_selection",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L93",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-shed-opener",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
       "source": "content_topic_shed_opener_selection_known",
       "target": "content_room_colour_court",
       "relation": "requires-room",
@@ -22023,6 +22471,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-colour-court"
+      }
+    },
+    {
+      "source": "content_topic_shed_opener_selection_known",
+      "target": "content_npc_the_shed_opener",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L94",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-shed-opener",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_shed_opener_selection_known",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L94",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-shed-opener",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -22063,6 +22539,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-colour-court"
+      }
+    },
+    {
+      "source": "content_topic_shed_opener_demonstration",
+      "target": "content_npc_the_shed_opener",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L95",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-shed-opener",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_shed_opener_demonstration",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L95",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-shed-opener",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -22118,6 +22622,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-colour-court"
+      }
+    },
+    {
+      "source": "content_topic_shed_opener_mended",
+      "target": "content_npc_the_shed_opener",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L96",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-shed-opener",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_shed_opener_mended",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L96",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-shed-opener",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -22264,6 +22796,34 @@
       }
     },
     {
+      "source": "content_topic_weft_tally_count",
+      "target": "content_npc_the_weft_tally",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L101",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_weft_tally_count",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L101",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
       "source": "content_topic_weft_tally_count_known",
       "target": "content_weft_ratchet_heard",
       "relation": "sets-flag",
@@ -22303,6 +22863,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-weft-counter"
+      }
+    },
+    {
+      "source": "content_topic_weft_tally_count_known",
+      "target": "content_npc_the_weft_tally",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L102",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_weft_tally_count_known",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L102",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -22373,6 +22961,34 @@
     },
     {
       "source": "content_topic_weft_tally_demonstration",
+      "target": "content_npc_the_weft_tally",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L103",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_weft_tally_demonstration",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L103",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_weft_tally_demonstration",
       "target": "content_quiz_weft_tally",
       "relation": "references-quiz",
       "confidence": "EXTRACTED",
@@ -22424,6 +23040,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-weft-counter"
+      }
+    },
+    {
+      "source": "content_topic_weft_tally_mended",
+      "target": "content_npc_the_weft_tally",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L104",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_weft_tally_mended",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L104",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -22509,6 +23153,34 @@
     },
     {
       "source": "content_topic_weft_tally_pad",
+      "target": "content_npc_the_weft_tally",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L105",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_weft_tally_pad",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L105",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_weft_tally_pad",
       "target": "content_pad_checked",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -22573,6 +23245,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-weft-counter"
+      }
+    },
+    {
+      "source": "content_topic_weft_tally_prediction",
+      "target": "content_npc_the_weft_tally",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L107",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_weft_tally_prediction",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L107",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-weft-tally",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -22971,6 +23671,34 @@
       }
     },
     {
+      "source": "content_topic_selvedge_warden_until",
+      "target": "content_npc_the_selvedge_warden",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L113",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-selvedge-warden",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_selvedge_warden_until",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L113",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-selvedge-warden",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
       "source": "content_topic_selvedge_warden_until_known",
       "target": "content_room_endless_selvedge",
       "relation": "requires-room",
@@ -22981,6 +23709,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-endless-selvedge"
+      }
+    },
+    {
+      "source": "content_topic_selvedge_warden_until_known",
+      "target": "content_npc_the_selvedge_warden",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L114",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-selvedge-warden",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_selvedge_warden_until_known",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L114",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-selvedge-warden",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -23038,6 +23794,34 @@
     },
     {
       "source": "content_topic_selvedge_warden_demonstration",
+      "target": "content_npc_the_selvedge_warden",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L115",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-selvedge-warden",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_selvedge_warden_demonstration",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L115",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-selvedge-warden",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_selvedge_warden_demonstration",
       "target": "content_quiz_selvedge",
       "relation": "references-quiz",
       "confidence": "EXTRACTED",
@@ -23089,6 +23873,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-endless-selvedge"
+      }
+    },
+    {
+      "source": "content_topic_selvedge_warden_mended",
+      "target": "content_npc_the_selvedge_warden",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L116",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-selvedge-warden",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_selvedge_warden_mended",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L116",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-selvedge-warden",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -23274,6 +24086,34 @@
       }
     },
     {
+      "source": "content_topic_bobbin_lad_trade",
+      "target": "content_npc_the_bobbin_lad",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L122",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-bobbin-lad",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_bobbin_lad_trade",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L122",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-bobbin-lad",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
       "source": "content_topic_bobbin_lad_average",
       "target": "content_programming_constructs",
       "relation": "references-spec-topic",
@@ -23299,6 +24139,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-bobbin-window"
+      }
+    },
+    {
+      "source": "content_topic_bobbin_lad_average",
+      "target": "content_npc_the_bobbin_lad",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L123",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-bobbin-lad",
+        "topicId": "programming-constructs"
+      }
+    },
+    {
+      "source": "content_topic_bobbin_lad_average",
+      "target": "content_programming_constructs",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L123",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-the-bobbin-lad",
+        "topicId": "programming-constructs"
       }
     },
     {
@@ -23969,6 +24837,34 @@
     },
     {
       "source": "content_topic_boole_confession",
+      "target": "content_npc_boole",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L154",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_confession",
+      "target": "content_node_boole_confession",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L154",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_confession",
       "target": "content_room_prompt_press",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -24023,6 +24919,62 @@
       }
     },
     {
+      "source": "content_topic_boole_prompt_defined",
+      "target": "content_npc_boole",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L155",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_prompt_defined",
+      "target": "content_node_boole_confession",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L155",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_prompt_defined",
+      "target": "content_npc_boole",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L155",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-boole",
+        "topicId": "topic-boole-prompt-defined"
+      }
+    },
+    {
+      "source": "content_topic_boole_prompt_defined",
+      "target": "content_topic_boole_prompt_defined",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L155",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-boole",
+        "topicId": "topic-boole-prompt-defined"
+      }
+    },
+    {
       "source": "content_topic_boole_who_was_boole",
       "target": "content_logical_operators",
       "relation": "references-spec-topic",
@@ -24048,6 +25000,76 @@
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "boole-unmasked"
+      }
+    },
+    {
+      "source": "content_topic_boole_who_was_boole",
+      "target": "content_npc_boole",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L156",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_who_was_boole",
+      "target": "content_node_boole_confession",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L156",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_who_was_boole",
+      "target": "content_npc_boole",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L156",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-boole",
+        "topicId": "topic-boole-who-was-boole"
+      }
+    },
+    {
+      "source": "content_topic_boole_who_was_boole",
+      "target": "content_topic_boole_prompt_defined",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L156",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-boole",
+        "topicId": "topic-boole-prompt-defined"
+      }
+    },
+    {
+      "source": "content_topic_boole_who_was_boole",
+      "target": "content_topic_boole_who_was_boole",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L156",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-boole",
+        "topicId": "topic-boole-who-was-boole"
       }
     },
     {
@@ -24106,6 +25128,62 @@
       }
     },
     {
+      "source": "content_topic_boole_what_now",
+      "target": "content_npc_boole",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L157",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_what_now",
+      "target": "content_node_boole_confession",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L157",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_what_now",
+      "target": "content_npc_boole",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L157",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-boole",
+        "topicId": "topic-boole-who-was-boole"
+      }
+    },
+    {
+      "source": "content_topic_boole_what_now",
+      "target": "content_topic_boole_who_was_boole",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L157",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-boole",
+        "topicId": "topic-boole-who-was-boole"
+      }
+    },
+    {
       "source": "content_topic_boole_confession_default",
       "target": "content_boole_unmasked",
       "relation": "requires-flag",
@@ -24116,6 +25194,34 @@
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "boole-unmasked"
+      }
+    },
+    {
+      "source": "content_topic_boole_confession_default",
+      "target": "content_npc_boole",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L158",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_confession_default",
+      "target": "content_node_boole_confession",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L158",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
       }
     },
     {
@@ -24187,6 +25293,34 @@
       }
     },
     {
+      "source": "content_topic_boole_testimony_quiz",
+      "target": "content_npc_boole",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L159",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_testimony_quiz",
+      "target": "content_node_boole_confession",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L159",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
       "source": "content_topic_boole_testimony_done",
       "target": "content_logical_operators",
       "relation": "references-spec-topic",
@@ -24225,6 +25359,34 @@
       "metadata": {
         "conditionKind": "quiz-passed",
         "quizId": "quiz-testimony"
+      }
+    },
+    {
+      "source": "content_topic_boole_testimony_done",
+      "target": "content_npc_boole",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L160",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_testimony_done",
+      "target": "content_node_boole_confession",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L160",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
       }
     },
     {
@@ -24445,6 +25607,34 @@
     },
     {
       "source": "content_topic_boole_pendulum_clock",
+      "target": "content_npc_boole",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L163",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_pendulum_clock",
+      "target": "content_node_boole_confession",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L163",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_pendulum_clock",
       "target": "content_boole_unmasked",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -24495,6 +25685,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-entrance-hall"
+      }
+    },
+    {
+      "source": "content_topic_boole_coal_fire",
+      "target": "content_npc_boole",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L164",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_coal_fire",
+      "target": "content_node_boole_confession",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L164",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
       }
     },
     {
@@ -24553,6 +25771,34 @@
     },
     {
       "source": "content_topic_boole_ornament_box",
+      "target": "content_npc_boole",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L165",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_ornament_box",
+      "target": "content_node_boole_confession",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L165",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_ornament_box",
       "target": "content_boole_unmasked",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -24602,6 +25848,34 @@
         "conditionKind": "actor-state",
         "actorId": "npc-boole",
         "stateId": "actorstate-boole-gone"
+      }
+    },
+    {
+      "source": "content_topic_boole_default",
+      "target": "content_npc_boole",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L166",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
+      }
+    },
+    {
+      "source": "content_topic_boole_default",
+      "target": "content_node_boole_confession",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L166",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-boole",
+        "nodeId": "node-boole-confession"
       }
     },
     {
@@ -25026,6 +26300,34 @@
     },
     {
       "source": "content_topic_or_trial_clue",
+      "target": "content_npc_or_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L174",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_or_trial_clue",
+      "target": "content_topic_or_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L174",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_or_trial_clue",
       "target": "content_study_settled",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -25063,6 +26365,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-servants-hall"
+      }
+    },
+    {
+      "source": "content_topic_or_tea_cold",
+      "target": "content_npc_or_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L175",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_or_tea_cold",
+      "target": "content_topic_or_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L175",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
       }
     },
     {
@@ -25131,6 +26461,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-servants-hall"
+      }
+    },
+    {
+      "source": "content_topic_or_tea_order",
+      "target": "content_npc_or_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L176",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_or_tea_order",
+      "target": "content_topic_or_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L176",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
       }
     },
     {
@@ -25300,6 +26658,34 @@
     },
     {
       "source": "content_topic_or_quiz",
+      "target": "content_npc_or_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L179",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_or_quiz",
+      "target": "content_topic_or_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L179",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_or_quiz",
       "target": "content_or_burner_lit",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -25419,6 +26805,34 @@
     },
     {
       "source": "content_topic_or_quiz_done",
+      "target": "content_npc_or_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L180",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_or_quiz_done",
+      "target": "content_topic_or_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L180",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_or_quiz_done",
       "target": "content_or_burner_lit",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -25522,6 +26936,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-servants-hall"
+      }
+    },
+    {
+      "source": "content_topic_or_settled",
+      "target": "content_npc_or_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L181",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_or_settled",
+      "target": "content_topic_or_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L181",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-or-operator",
+        "topicId": "topic-or-trial-clue"
       }
     },
     {
@@ -25659,6 +27101,34 @@
     },
     {
       "source": "content_topic_xor_trial_clue",
+      "target": "content_npc_xor_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L183",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_xor_trial_clue",
+      "target": "content_topic_xor_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L183",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_xor_trial_clue",
       "target": "content_study_settled",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -25696,6 +27166,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-back-stairs"
+      }
+    },
+    {
+      "source": "content_topic_xor_no_dish",
+      "target": "content_npc_xor_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L184",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_xor_no_dish",
+      "target": "content_topic_xor_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L184",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
       }
     },
     {
@@ -25764,6 +27262,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-back-stairs"
+      }
+    },
+    {
+      "source": "content_topic_xor_one_course",
+      "target": "content_npc_xor_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L185",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_xor_one_course",
+      "target": "content_topic_xor_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L185",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
       }
     },
     {
@@ -25931,6 +27457,34 @@
     },
     {
       "source": "content_topic_xor_quiz",
+      "target": "content_npc_xor_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L188",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_xor_quiz",
+      "target": "content_topic_xor_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L188",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_xor_quiz",
       "target": "content_xor_one_dish",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -26050,6 +27604,34 @@
     },
     {
       "source": "content_topic_xor_quiz_done",
+      "target": "content_npc_xor_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L189",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_xor_quiz_done",
+      "target": "content_topic_xor_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L189",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_xor_quiz_done",
       "target": "content_xor_one_dish",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -26153,6 +27735,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-back-stairs"
+      }
+    },
+    {
+      "source": "content_topic_xor_settled",
+      "target": "content_npc_xor_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L190",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_xor_settled",
+      "target": "content_topic_xor_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L190",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-xor-operator",
+        "topicId": "topic-xor-trial-clue"
       }
     },
     {
@@ -26290,6 +27900,34 @@
     },
     {
       "source": "content_topic_not_trial_clue",
+      "target": "content_npc_not_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L192",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_not_trial_clue",
+      "target": "content_topic_not_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L192",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_not_trial_clue",
       "target": "content_study_settled",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -26341,6 +27979,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-back-stairs"
+      }
+    },
+    {
+      "source": "content_topic_not_door_closed",
+      "target": "content_npc_not_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L193",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_not_door_closed",
+      "target": "content_topic_not_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L193",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
       }
     },
     {
@@ -26495,6 +28161,34 @@
     },
     {
       "source": "content_topic_not_quiz",
+      "target": "content_npc_not_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L196",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_not_quiz",
+      "target": "content_topic_not_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L196",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_not_quiz",
       "target": "content_not_door_asked",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -26601,6 +28295,34 @@
     },
     {
       "source": "content_topic_not_quiz_done",
+      "target": "content_npc_not_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L197",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_not_quiz_done",
+      "target": "content_topic_not_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L197",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_not_quiz_done",
       "target": "content_not_door_asked",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
@@ -26691,6 +28413,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-back-stairs"
+      }
+    },
+    {
+      "source": "content_topic_not_settled",
+      "target": "content_npc_not_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L198",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_not_settled",
+      "target": "content_topic_not_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L198",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
       }
     },
     {
@@ -26825,6 +28575,34 @@
       "metadata": {
         "conditionKind": "in-room",
         "roomId": "room-back-stairs"
+      }
+    },
+    {
+      "source": "content_topic_not_compound_quiz",
+      "target": "content_npc_not_operator",
+      "relation": "knows-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L200",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
+      }
+    },
+    {
+      "source": "content_topic_not_compound_quiz",
+      "target": "content_topic_not_trial_clue",
+      "relation": "references-topic",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L200",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "npc-knows",
+        "actorId": "npc-not-operator",
+        "topicId": "topic-not-trial-clue"
       }
     },
     {
@@ -27376,6 +29154,34 @@
     },
     {
       "source": "content_topic_ai_ward_complete",
+      "target": "content_world_wjec_gcse_computer_science_2025_spec",
+      "relation": "in-area",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L212",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-area",
+        "worldId": "world-wjec-gcse-computer-science-2025-spec",
+        "areaId": "area-assistance-ward"
+      }
+    },
+    {
+      "source": "content_topic_ai_ward_complete",
+      "target": "content_area_assistance_ward",
+      "relation": "in-area",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L212",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-area",
+        "worldId": "world-wjec-gcse-computer-science-2025-spec",
+        "areaId": "area-assistance-ward"
+      }
+    },
+    {
+      "source": "content_topic_ai_ward_complete",
       "target": "content_puzzle_calibrate_assistance",
       "relation": "depends-on",
       "confidence": "EXTRACTED",
@@ -27399,6 +29205,34 @@
         "effectKind": "set-actor-state",
         "actorId": "npc-the-ai",
         "stateId": "actorstate-ai-reluctant-guide"
+      }
+    },
+    {
+      "source": "content_topic_ai_ward_default",
+      "target": "content_world_wjec_gcse_computer_science_2025_spec",
+      "relation": "in-area",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L213",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-area",
+        "worldId": "world-wjec-gcse-computer-science-2025-spec",
+        "areaId": "area-assistance-ward"
+      }
+    },
+    {
+      "source": "content_topic_ai_ward_default",
+      "target": "content_area_assistance_ward",
+      "relation": "in-area",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L213",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-area",
+        "worldId": "world-wjec-gcse-computer-science-2025-spec",
+        "areaId": "area-assistance-ward"
       }
     },
     {
@@ -27833,6 +29667,34 @@
       }
     },
     {
+      "source": "content_topic_priya_choice_start",
+      "target": "content_npc_priya",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L223",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-priya",
+        "nodeId": "node-priya-choice"
+      }
+    },
+    {
+      "source": "content_topic_priya_choice_start",
+      "target": "content_node_priya_choice",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L223",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-priya",
+        "nodeId": "node-priya-choice"
+      }
+    },
+    {
       "source": "content_topic_priya_default",
       "target": "content_room_assistance_records",
       "relation": "requires-room",
@@ -27896,6 +29758,34 @@
         "effectKind": "set-flag",
         "flag": "priya-choice-taken",
         "value": true
+      }
+    },
+    {
+      "source": "content_topic_priya_choice_made",
+      "target": "content_npc_priya",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L226",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-priya",
+        "nodeId": "node-priya-choice"
+      }
+    },
+    {
+      "source": "content_topic_priya_choice_made",
+      "target": "content_node_priya_choice",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L226",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-priya",
+        "nodeId": "node-priya-choice"
       }
     },
     {
@@ -28085,6 +29975,34 @@
       }
     },
     {
+      "source": "content_topic_ai_respectable_yes",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L232",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-respectable"
+      }
+    },
+    {
+      "source": "content_topic_ai_respectable_yes",
+      "target": "content_node_ai_respectable",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L232",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-respectable"
+      }
+    },
+    {
       "source": "content_topic_ai_respectable_no",
       "target": "content_topic_ai_respectable_no",
       "relation": "life-loss",
@@ -28096,6 +30014,118 @@
         "effectKind": "change-lives",
         "delta": -3,
         "reason": "Not respectable after all"
+      }
+    },
+    {
+      "source": "content_topic_ai_respectable_no",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L233",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-respectable"
+      }
+    },
+    {
+      "source": "content_topic_ai_respectable_no",
+      "target": "content_node_ai_respectable",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L233",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-respectable"
+      }
+    },
+    {
+      "source": "content_topic_ai_respectable_default",
+      "target": "content_npc_the_ai",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L234",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-respectable"
+      }
+    },
+    {
+      "source": "content_topic_ai_respectable_default",
+      "target": "content_node_ai_respectable",
+      "relation": "in-node",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L234",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-node",
+        "actorId": "npc-the-ai",
+        "nodeId": "node-ai-respectable"
+      }
+    },
+    {
+      "source": "content_topic_ai_default",
+      "target": "content_world_wjec_gcse_computer_science_2025_spec",
+      "relation": "in-area",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L235",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-area",
+        "worldId": "world-wjec-gcse-computer-science-2025-spec",
+        "areaId": "area-1-4-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_default",
+      "target": "content_area_assistance_ward",
+      "relation": "in-area",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L235",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-area",
+        "worldId": "world-wjec-gcse-computer-science-2025-spec",
+        "areaId": "area-assistance-ward"
+      }
+    },
+    {
+      "source": "content_topic_ai_default",
+      "target": "content_area_1_2_concourse",
+      "relation": "in-area",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L235",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-area",
+        "worldId": "world-wjec-gcse-computer-science-2025-spec",
+        "areaId": "area-1-2-concourse"
+      }
+    },
+    {
+      "source": "content_topic_ai_default",
+      "target": "content_area_1_4_concourse",
+      "relation": "in-area",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L235",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-area",
+        "worldId": "world-wjec-gcse-computer-science-2025-spec",
+        "areaId": "area-1-4-concourse"
       }
     },
     {

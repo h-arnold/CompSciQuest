@@ -51,6 +51,7 @@ export interface VariantCardOptions {
   readonly description?: unknown;
   readonly exits?: unknown;
   readonly itemOverrides?: Data;
+  readonly conversationEffects?: unknown;
 }
 
 function itemEntry(overrides: Data = {}): Data {
@@ -173,7 +174,7 @@ export function variantRoomCards(
           isActive: flagSet(),
           responses: ['Conversation text.'],
           strategy: { kind: 'once' },
-          effects: [],
+          effects: options.conversationEffects ?? [],
           prompt: '(Ask about data types.)',
         },
       ],

@@ -2,7 +2,13 @@
 // bindings, embedded node topics, spec-topic coverage and quiz question order.
 // Declaration order is preserved and no prose reaches metadata.
 
-import { addLink, linksForEffect } from './edges.ts';
+import { textVariantsOf } from '../../../src/content/VariantTextValidation.ts';
+import {
+  addLink,
+  linksForCondition,
+  linksForEffect,
+  visitCondition,
+} from './edges.ts';
 import { asText, isRecord, list, type Context, type Data } from './types.ts';
 
 // Containment follows generated declaration order: world areaIds, then the
@@ -160,6 +166,19 @@ export function emitSpecAndQuizEdges(context: Context): void {
     }
   }
   emitQuizEdges(context);
+}
+
+// Variant conditions on room and item text become the same edges their
+// non-variant counterparts emit, through the shared enumerator and hub.
+export function emitVariantEdges(context: Context): void {
+  const rooms = context.build.catalogues.rooms;
+  const items = context.build.catalogues.items;
+  for (const entry of textVariantsOf(rooms, items)) {
+    if (entry.kind !== 'variant') continue;
+    visitCondition(entry.when, (condition) =>
+      linksForCondition(context, entry.ownerId, condition),
+    );
+  }
 }
 
 // Questions stay in authored order; onPass and onFail effects become flag,

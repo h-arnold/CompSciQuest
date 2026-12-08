@@ -2,6 +2,7 @@
 // entries that become src/content/authored/*.ts, plus flags named by canonical
 // effects and conditions; prose and counters never create nodes.
 
+import { textVariantsOf } from '../../../src/content/VariantTextValidation.ts';
 import type { BuiltCatalogues } from '../generate.ts';
 import {
   registerConditionFlags,
@@ -173,6 +174,20 @@ export function collectRuleFlags(context: Context): void {
         registerConditionFlags(context, level['unlock'], 'unlock', id);
       }
     }
+  }
+}
+
+// Variant conditions name flags under their top text field (for example
+// `useText` for `useText.success`), so FIELD_PRIORITY governs which field a
+// variant-only flag cites as its namedBy. The shared enumerator owns the
+// field list; registerConditionFlags owns the condition walk.
+export function collectFlagsFromVariants(context: Context): void {
+  const rooms = context.build.catalogues.rooms;
+  const items = context.build.catalogues.items;
+  for (const entry of textVariantsOf(rooms, items)) {
+    if (entry.kind !== 'variant') continue;
+    const field = entry.field.split('.', 1)[0] ?? entry.field;
+    registerConditionFlags(context, entry.when, field, entry.ownerId);
   }
 }
 

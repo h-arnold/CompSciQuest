@@ -294,6 +294,71 @@ export function linksForCondition(
       });
       break;
     }
+    case 'in-area': {
+      const worldId = asText(condition['worldId']);
+      const areaId = asText(condition['areaId']);
+      addLink(context, sourceId, worldId, 'in-area', {
+        conditionKind: kind,
+        worldId,
+        areaId,
+      });
+      addLink(context, sourceId, areaId, 'in-area', {
+        conditionKind: kind,
+        worldId,
+        areaId,
+      });
+      break;
+    }
+    case 'npc-knows': {
+      const actorId = asText(condition['actorId']);
+      const topicId = asText(condition['topicId']);
+      // knownTopics is an open namespace (npcs.md §4): the topicId rides on
+      // the actor edge as metadata and only becomes its own edge when a
+      // spec-topic or conversation-topic node carries that ID.
+      addLink(context, sourceId, actorId, 'knows-topic', {
+        conditionKind: kind,
+        actorId,
+        topicId,
+      });
+      const topicNode = context.nodesById.get(topicId);
+      const topicNodeType = topicNode?.metadata['node_type'];
+      if (
+        topicNodeType === 'spec-topic' ||
+        topicNodeType === 'conversation-topic'
+      ) {
+        addLink(context, sourceId, topicId, 'references-topic', {
+          conditionKind: kind,
+          actorId,
+          topicId,
+        });
+      }
+      break;
+    }
+    case 'in-node': {
+      const actorId = asText(condition['actorId']);
+      const conversationNodeId = asText(condition['nodeId']);
+      addLink(context, sourceId, actorId, 'in-node', {
+        conditionKind: kind,
+        actorId,
+        nodeId: conversationNodeId,
+      });
+      addLink(context, sourceId, conversationNodeId, 'in-node', {
+        conditionKind: kind,
+        actorId,
+        nodeId: conversationNodeId,
+      });
+      break;
+    }
+    case 'counter-at-least': {
+      // No counter node kind exists; the threshold detail lives on a
+      // self-edge following the change-lives precedent in linksForEffect.
+      addLink(context, sourceId, sourceId, 'counter-threshold', {
+        conditionKind: kind,
+        key: asText(condition['key']),
+        value: condition['value'],
+      });
+      break;
+    }
     case 'puzzle-solved': {
       const puzzleId = asText(condition['puzzleId']);
       addLink(context, sourceId, puzzleId, 'depends-on', {
