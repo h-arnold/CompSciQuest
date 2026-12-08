@@ -146,10 +146,17 @@ rooms:
   - id: room-servants-hall
     title: The Servants' Hall
     aliases: [servants hall, kitchen]
-    description: |-
-      You come down into the servants' hall, a low room of scrubbed tables and a range gone cold. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} wait under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
+    description:
+      default: |-
+        You come down into the servants' hall, a low room of scrubbed tables and a range gone cold. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} wait under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
 
-      The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} is close at hand, and the ${item:item-valve-key} hangs from a nail. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet.
+        The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} is close at hand, and the ${item:item-valve-key} hangs from a nail. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of cold ash and baking that has not happened yet.
+      variants:
+        - when: { kind: flag-set, flag: or-burner-lit }
+          text: |-
+            You come down into the servants' hall, a low room of scrubbed tables. The range ticks under a low blue flame, and the kettle above it has begun to mutter. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} sit under the ${item:item-kettle} on the range, and a blue flame burns beneath the kettle, its spout turned to an empty hearth.
+
+            The ${item:item-hand-bell} stands on the long scrubbed table beneath the ${item:item-red-notice}, a paper with a red border and a pencil on a string. The ${item:item-tea-towel} is close at hand, and the ${item:item-valve-key} hangs from a nail. A ${item:item-rubbish-chute} is set in the far wall, its square hatch and its cord the only things between the kitchen and the dark below. The ${item:item-portrait-and} and the ${item:item-portrait-or} lean against the ${item:item-frame-and} and the ${item:item-frame-or} on the sideboard, the output columns pencilled on their backs. The ceiling is low enough that the hall clock beats through it, and the whole room smells of warm iron and baking that has not happened yet.
     topicIds: [logical-operators]
     exits:
       - { direction: up, to: room-entrance-hall }
@@ -186,11 +193,12 @@ rooms:
         the red notice. W7 2026-12-06 finding 11, resolved by the user: the hand
         bell and red notice stand on a long scrubbed table, not a dresser,
         because npc-the-warp-dresser owns the global alias dresser in 1-4. No
-        ID, alias, flag or mechanic changes.
+        ID, alias, flag or mechanic changes. Variant when or-burner-lit: the
+        base range gone cold, the waiting burners and cold ash become false
+        once a burner is lit.
       readability: >-
         Two paragraphs of about 250 words. British English. No course fact is
         stated here.
-
   - id: room-pantry
     title: The Pantry
     aliases: [pantry]
@@ -232,10 +240,31 @@ rooms:
   - id: room-back-stairs
     title: The Back Stairs
     aliases: [back stairs, stairs]
-    description: |-
-      The back stairs climb through a narrow shaft of gaslight, the steps worn hollow in the middle and the rail warm under your hand. A pipe hisses above the landing, and the ${item:item-boiler} ticks there like a held breath, its ${item:item-boiler-gauge} needle well into the red. The ${item:item-brass-valve} waits at its side, the wheel green with age. The ${item:item-sign} hangs above a ${item:item-back-door} that is bolted fast, and it reads OPEN in large, cheerful letters.
+    description:
+      default: |-
+        The back stairs climb through a narrow shaft of gaslight, the steps worn hollow in the middle and the rail warm under your hand. A pipe hisses above the landing, and the ${item:item-boiler} ticks there like a held breath, its ${item:item-boiler-gauge} needle well into the red. The ${item:item-brass-valve} waits at its side, the wheel green with age. The ${item:item-sign} hangs above a ${item:item-back-door} that is bolted fast, and it reads OPEN in large, cheerful letters.
 
-      The ${item:item-menu-card} is propped on a tray beside two dishes, the ${item:item-soup} and the ${item:item-pudding}, and the card says ONE COURSE ONLY. ${npc:npc-xor-operator}, counts the dishes to one, and ${npc:npc-not-operator}, answers for the door, which is his to keep. The ${item:item-row-note} lies beside the tray in a firm hand, a row of figures with one column ringed. The ${item:item-portrait-xor} and the ${item:item-portrait-not} lean against the ${item:item-frame-xor} and the ${item:item-frame-not} by the landing, the output columns pencilled on their backs. Brick walls press close on either side, and the gaslight leans whenever the pipe hisses.
+        The ${item:item-menu-card} is propped on a tray beside two dishes, the ${item:item-soup} and the ${item:item-pudding}, and the card says ONE COURSE ONLY. ${npc:npc-xor-operator}, counts the dishes to one, and ${npc:npc-not-operator}, answers for the door, which is his to keep. The ${item:item-row-note} lies beside the tray in a firm hand, a row of figures with one column ringed. The ${item:item-portrait-xor} and the ${item:item-portrait-not} lean against the ${item:item-frame-xor} and the ${item:item-frame-not} by the landing, the output columns pencilled on their backs. Brick walls press close on either side, and the gaslight leans whenever the pipe hisses.
+      variants:
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: boiler-cooled }
+              - { kind: flag-set, flag: not-sign-turned }
+          text: |-
+            The back stairs climb through a narrow shaft of gaslight, the steps worn hollow in the middle and the rail warm under your hand. The pipe above the landing mutters, and the ${item:item-boiler} ticks there as it cools, its ${item:item-boiler-gauge} needle has come down out of the red. The ${item:item-brass-valve} waits at its side, the wheel green with age. The ${item:item-sign} hangs above a ${item:item-back-door} that is bolted fast, and the sign shows CLOSED in large, cheerful letters, its face toward the landing.
+
+            The ${item:item-menu-card} is propped on a tray beside two dishes, the ${item:item-soup} and the ${item:item-pudding}, and the card says ONE COURSE ONLY. ${npc:npc-xor-operator}, counts the dishes to one, and ${npc:npc-not-operator}, answers for the door, which is his to keep. The ${item:item-row-note} lies beside the tray in a firm hand, a row of figures with one column ringed. The ${item:item-portrait-xor} and the ${item:item-portrait-not} lean against the ${item:item-frame-xor} and the ${item:item-frame-not} by the landing, the output columns pencilled on their backs. Brick walls press close on either side, and the gaslight stands steady.
+        - when: { kind: flag-set, flag: boiler-cooled }
+          text: |-
+            The back stairs climb through a narrow shaft of gaslight, the steps worn hollow in the middle and the rail warm under your hand. The pipe above the landing mutters, and the ${item:item-boiler} ticks there as it cools, its ${item:item-boiler-gauge} needle has come down out of the red. The ${item:item-brass-valve} waits at its side, the wheel green with age. The ${item:item-sign} hangs above a ${item:item-back-door} that is bolted fast, and it reads OPEN in large, cheerful letters.
+
+            The ${item:item-menu-card} is propped on a tray beside two dishes, the ${item:item-soup} and the ${item:item-pudding}, and the card says ONE COURSE ONLY. ${npc:npc-xor-operator}, counts the dishes to one, and ${npc:npc-not-operator}, answers for the door, which is his to keep. The ${item:item-row-note} lies beside the tray in a firm hand, a row of figures with one column ringed. The ${item:item-portrait-xor} and the ${item:item-portrait-not} lean against the ${item:item-frame-xor} and the ${item:item-frame-not} by the landing, the output columns pencilled on their backs. Brick walls press close on either side, and the gaslight stands steady.
+        - when: { kind: flag-set, flag: not-sign-turned }
+          text: |-
+            The back stairs climb through a narrow shaft of gaslight, the steps worn hollow in the middle and the rail warm under your hand. A pipe hisses above the landing, and the ${item:item-boiler} ticks there like a held breath, its ${item:item-boiler-gauge} needle well into the red. The ${item:item-brass-valve} waits at its side, the wheel green with age. The ${item:item-sign} hangs above a ${item:item-back-door} that is bolted fast, and the sign shows CLOSED in large, cheerful letters, its face toward the landing.
+
+            The ${item:item-menu-card} is propped on a tray beside two dishes, the ${item:item-soup} and the ${item:item-pudding}, and the card says ONE COURSE ONLY. ${npc:npc-xor-operator}, counts the dishes to one, and ${npc:npc-not-operator}, answers for the door, which is his to keep. The ${item:item-row-note} lies beside the tray in a firm hand, a row of figures with one column ringed. The ${item:item-portrait-xor} and the ${item:item-portrait-not} lean against the ${item:item-frame-xor} and the ${item:item-frame-not} by the landing, the output columns pencilled on their backs. Brick walls press close on either side, and the gaslight leans whenever the pipe hisses.
     topicIds: [logical-operators]
     exits:
       - { direction: down, to: room-entrance-hall }
@@ -268,11 +297,13 @@ rooms:
         W7 2026-12-06 finding 12: the boiler gauge and the bolted door are now
         examinable non-portable fixtures, item-boiler-gauge and item-back-door.
         The room markers resolve to the same words, so the H1 telegraph and the
-        N6 clue prose render unchanged. Neither fixture sets a flag.
+        N6 clue prose render unchanged. Neither fixture sets a flag. Variants
+        when boiler-cooled and not-sign-turned (the combined variant first):
+        the base hissing pipe, red needle, leaning gaslight and OPEN sign
+        become false in those states.
       readability: >-
         Two paragraphs of about 255 words. British English. No course fact is
         stated here.
-
   - id: room-notation-cabinet
     title: The Notation Cabinet
     aliases: [notation cabinet, cabinet]
@@ -327,10 +358,17 @@ rooms:
   - id: room-prompt-press
     title: The Prompt Press
     aliases: [prompt press, press room]
-    description: |-
-      The prompt press is the last room the house keeps, a close chamber of iron and ink. The ${item:item-prompt-press} fills the middle of it, a printing press with a bed like a coffin for a single sheet, and the ${item:item-iron-plate} is bolted above the bed. The ${item:item-press-ledger} lies open on the margin shelf, and the ${item:item-press-handle} waits at the wheel, cold to the hand.
+    description:
+      default: |-
+        The prompt press is the last room the house keeps, a close chamber of iron and ink. The ${item:item-prompt-press} fills the middle of it, a printing press with a bed like a coffin for a single sheet, and the ${item:item-iron-plate} is bolted above the bed. The ${item:item-press-ledger} lies open on the margin shelf, and the ${item:item-press-handle} waits at the wheel, cold to the hand.
 
-      For once ${npc:npc-boole} is not explaining. A chair waits on the press step, its cushion worn to the shape of someone who sits there often. A blank sheet waits under the platen, the plate that presses the sheet, and the room smells of ink, hot metal and something older. The pendulum's beat comes down the stair, a little too often. The walls are close, the light is one gas jet, and the wheel has the shine of something turned many times.
+        For once ${npc:npc-boole} is not explaining. A chair waits on the press step, its cushion worn to the shape of someone who sits there often. A blank sheet waits under the platen, the plate that presses the sheet, and the room smells of ink, hot metal and something older. The pendulum's beat comes down the stair, a little too often. The walls are close, the light is one gas jet, and the wheel has the shine of something turned many times.
+      variants:
+        - when: { kind: flag-set, flag: study-settled }
+          text: |-
+            The prompt press is the last room the house keeps, a close chamber of iron and ink. The ${item:item-prompt-press} fills the middle of it, a printing press with a bed like a coffin for a single sheet, and the ${item:item-iron-plate} is bolted above the bed. The ${item:item-press-ledger} lies open on the margin shelf, and the ${item:item-press-handle} waits at the wheel, cold to the hand.
+
+            For once ${npc:npc-boole} is not explaining. A chair waits on the press step, its cushion worn to the shape of someone who sits there often. The printed sheet has been lifted from under the platen, the plate that presses the sheet, and the room smells of ink, hot metal and something older. The pendulum's beat comes down the stair, a little too often. The walls are close, the light is one gas jet, and the wheel has the shine of something turned many times.
     topicIds: [logical-operators]
     exits:
       - { direction: south, to: room-notation-cabinet }
@@ -360,11 +398,12 @@ rooms:
       note: >-
         The system prompt beat is a framing beat for ai-ethics-and-implications
         and claims no coverage. The definition lives in the system prompt item,
-        not in this room.
+        not in this room. Variant when study-settled: the base blank sheet
+        waiting under the platen becomes false once the printed sheet is
+        lifted.
       readability: >-
         Two paragraphs of about 210 words. British English. The technical
         definition is in the item, where it can be read at length.
-
 items:
   - id: item-pendulum-clock
     name: pendulum clock
@@ -919,6 +958,18 @@ items:
     name: hand bell
     aliases: [hand bell, kitchen bell]
     portable: false
+    refusalText:
+      default: >-
+        The bell stays on the long scrubbed table.
+      variants:
+        - when: { kind: flag-set, flag: pop-quiz-muffled }
+          text: >-
+            The bell stays on the long scrubbed table. The bell has been
+            muffled with the tea towel.
+        - when: { kind: has-item, itemId: item-tea-towel }
+          text: >-
+            The bell stays on the long scrubbed table. The tea towel in your
+            hand could muffle its note if you wrapped it round the bell.
     description: >-
       A brass hand bell on the long scrubbed table, its clapper wrapped in a
       scrap of red cloth thin enough to show the brass beneath. A card beside it
@@ -926,10 +977,15 @@ items:
       neatly and far too thin to smother the note, and the handle is polished by
       a firm grip.
     useText:
-      success: >-
-        You ring the bell. The red cloth takes the edge off the note and nothing
-        more, and without the tea towel the thud would carry through the
-        kitchen. The tea towel has the weight to muffle it.
+      success:
+        default: >-
+          You ring the bell. The red cloth takes the edge off the note and nothing
+          more, and without the tea towel the thud would carry through the
+          kitchen. The tea towel has the weight to muffle it.
+        variants:
+          - when: { kind: flag-set, flag: pop-quiz-muffled }
+            text: >-
+              You ring the bell. The note is swallowed whole.
     initialRoom: room-servants-hall
     authoring:
       useNotes: >-
@@ -940,6 +996,9 @@ items:
         W7 2026-12-06 finding 11, resolved by the user: the bell stands on the
         long scrubbed table, not a dresser. The 1-4 alias dresser is kept, and
         this card no longer names furniture that alias would answer for.
+        Variants when pop-quiz-muffled on useText.success and refusalText,
+        and when carrying item-tea-towel on refusalText: the base note's
+        outcome and the towel in hand are named in those states.
 
   - id: item-red-notice
     name: red notice
@@ -966,16 +1025,30 @@ items:
     refusalText: >-
       The hatch stays where it is. The chute belongs to the wall, and the wall
       has been here longer than you have.
-    description: >-
-      A square iron hatch is set in the far wall at waist height, its iron door
-      heavy on its hinge. Beyond it the shaft drops further than the house is
-      tall, and the air rising from it is cold and smells of iron and nothing at
-      all, as if the house has been throwing things in for years and kept none
-      of them. The cord that should hold the hatch runs from a cleat to the
-      latch, and a slack cord lets the door swing with every draught. The hatch
-      is only as strong as the cord that holds it, and a slack cord will not
-      take your weight. The sill is worn smooth, and the dark below is colder
-      than the iron.
+    description:
+      default: >-
+        A square iron hatch is set in the far wall at waist height, its iron door
+        heavy on its hinge. Beyond it the shaft drops further than the house is
+        tall, and the air rising from it is cold and smells of iron and nothing at
+        all, as if the house has been throwing things in for years and kept none
+        of them. The cord that should hold the hatch runs from a cleat to the
+        latch, and a slack cord lets the door swing with every draught. The hatch
+        is only as strong as the cord that holds it, and a slack cord will not
+        take your weight. The sill is worn smooth, and the dark below is colder
+        than the iron.
+      variants:
+        - when: { kind: flag-set, flag: chute-lashed }
+          text: >-
+            A square iron hatch is set in the far wall at waist height, its iron
+            door heavy on its hinge. Beyond it the shaft drops further than the
+            house is tall, and the air rising from it is cold and smells of iron
+            and nothing at all, as if the house has been throwing things in for
+            years and kept none of them. The cord that should hold the hatch runs
+            from a cleat to the latch, and the tea towel has been lashed through
+            that cord. The iron door rests settled against its latch. The hatch
+            is only as strong as the cord that holds it, held snug by the
+            lashing, and the dark below narrows to a crack. The sill is worn
+            smooth, and the air from below is colder than the iron.
     interactionText:
       success: >-
         The chute takes it with a soft knock of iron, and the house is one thing
@@ -1010,11 +1083,12 @@ items:
         to an unsolved puzzle, an unpassed win-gating quiz, or an exit whose
         target room still needs a producer, directly or through another rule or
         conversation topic, and each of those stops protecting its items once
-        it is done.
+        it is done. Variant when chute-lashed: the base slack cord, swinging
+        door and weight warning become false once the towel has been lashed
+        through the cord.
       telegraph: >-
         The shaft drops further than the house is tall, the slack cord lets the
         hatch swing, and the air smells of iron and nothing at all.
-
   - id: item-tea-towel
     name: tea towel
     aliases: [tea towel, towel]
@@ -1189,10 +1263,17 @@ items:
       small brass plate at the latch reads CLOSED, and the plate is older than
       the cheerful sign above it. The door does not answer to its handle.
     useText:
-      success: >-
-        You set your hand to the bolt. It does not shift. Above you the sign
-        swings on its hook, still reading OPEN, and the door stays exactly as
-        closed as it was.
+      success:
+        default: >-
+          You set your hand to the bolt. It does not shift. Above you the sign
+          swings on its hook, still reading OPEN, and the door stays exactly as
+          closed as it was.
+        variants:
+          - when: { kind: flag-set, flag: not-sign-turned }
+            text: >-
+              You set your hand to the bolt. It does not shift. Above you the sign
+              hangs on its hook showing its CLOSED face, and the door stays
+              exactly as closed as it was.
     initialRoom: room-back-stairs
     authoring:
       useNotes: >-
@@ -1203,6 +1284,9 @@ items:
         W7 2026-12-06 finding 12: `examine door` was unregistered. The door is
         now its own non-portable fixture, and the room marker resolves to the
         same word, so the N6 clue prose renders unchanged.
+      note: >-
+        Variant when not-sign-turned: the base sign reading OPEN becomes false
+        once the sign shows its CLOSED face.
 
   - id: item-menu-card
     name: menu card
@@ -1262,18 +1346,28 @@ items:
     name: boiler
     aliases: [boiler, boiler tank]
     portable: false
-    description: >-
-      A squat iron boiler on the landing, banded with brass and topped by a
-      pressure gauge whose needle sits deep in the red. The pipe above it
-      hisses. A brass valve at its side is the only thing between the needle and
-      the top of the scale. The whole case ticks like something counting to a
-      number it does not like.
+    description:
+      default: >-
+        A squat iron boiler on the landing, banded with brass and topped by a
+        pressure gauge whose needle sits deep in the red. The pipe above it
+        hisses. A brass valve at its side is the only thing between the needle and
+        the top of the scale. The whole case ticks like something counting to a
+        number it does not like.
+      variants:
+        - when: { kind: flag-set, flag: boiler-cooled }
+          text: >-
+            A squat iron boiler on the landing, banded with brass and topped by a
+            pressure gauge whose needle has come down out of the red. The pipe
+            above it mutters. A brass valve at its side has been turned with the
+            valve key. The whole case ticks as it cools.
     initialRoom: room-back-stairs
     authoring:
       useNotes: >-
         The overheat hazard's subject (hazards card). The gauge and the hiss are
         its telegraph. It sets no flag. Cooling is boiler-cooled, set by USE
-        valve key on brass valve.
+        valve key on brass valve. Variant when boiler-cooled: the base needle
+        deep in the red, hissing pipe, untouched valve and counting ticks
+        become false once the valve key turns the valve.
 
   - id: item-boiler-gauge
     name: gauge
@@ -1282,17 +1376,31 @@ items:
     refusalText: >-
       The gauge is screwed into the boiler's shoulder. It stays where the
       pressure can reach it.
-    description: >-
-      A brass pressure gauge screwed into the boiler's shoulder, its glass
-      clouded and its needle hard against the red. The needle does not hold
-      still. It climbs a hair, drops back, and climbs again, and the pipe above
-      answers each climb with a hiss. The brass valve at the boiler's side is
-      the only thing between the needle and the top of the scale.
+    description:
+      default: >-
+        A brass pressure gauge screwed into the boiler's shoulder, its glass
+        clouded and its needle hard against the red. The needle does not hold
+        still. It climbs a hair, drops back, and climbs again, and the pipe above
+        answers each climb with a hiss. The brass valve at the boiler's side is
+        the only thing between the needle and the top of the scale.
+      variants:
+        - when: { kind: flag-set, flag: boiler-cooled }
+          text: >-
+            A brass pressure gauge screwed into the boiler's shoulder, its glass
+            clouded and its needle has come down out of the red and rests there.
+            The pipe above mutters. The brass valve at the boiler's side has been
+            turned.
     useText:
-      success: >-
-        You tap the glass. The needle climbs, drops back, and climbs again, and
-        the pipe answers with a hiss. Below it, the brass valve waits with its
-        wheel green and its socket empty.
+      success:
+        default: >-
+          You tap the glass. The needle climbs, drops back, and climbs again, and
+          the pipe answers with a hiss. Below it, the brass valve waits with its
+          wheel green and its socket empty.
+        variants:
+          - when: { kind: flag-set, flag: boiler-cooled }
+            text: >-
+              You tap the glass. The needle stays down out of the red, and the
+              pipe mutters. The brass valve below it has been turned.
     initialRoom: room-back-stairs
     authoring:
       useNotes: >-
@@ -1302,6 +1410,10 @@ items:
         W7 2026-12-06 finding 12: `examine gauge` was unregistered. The gauge
         is now its own non-portable fixture, and the room marker resolves to
         the same word, so the H1 telegraph renders unchanged.
+      note: >-
+        Variants when boiler-cooled on description and useText.success: the
+        base red needle, climbing needle, hissing pipe and waiting valve
+        become false once the valve is turned.
 
   - id: item-brass-valve
     name: brass valve
@@ -1517,16 +1629,26 @@ items:
     name: notation press
     aliases: [notation press, stamping press]
     portable: false
-    description: >-
-      A squat brass press with a wide bed, a screw handle and four sockets
-      above the platen, each socket cut to a different mark. A sheet of the
-      ledger lies on the bed, waiting for a stamp. The sockets are lined with
-      felt, and the screw handle is worn smooth.
+    description:
+      default: >-
+        A squat brass press with a wide bed, a screw handle and four sockets
+        above the platen, each socket cut to a different mark. A sheet of the
+        ledger lies on the bed, waiting for a stamp. The sockets are lined with
+        felt, and the screw handle is worn smooth.
+      variants:
+        - when: { kind: flag-set, flag: notation-mastered }
+          text: >-
+            A squat brass press with a wide bed, a screw handle and four sockets
+            above the platen, each socket cut to a different mark. The sheet of
+            the ledger on the bed bears its four stamps, one for each mark. The
+            sockets are lined with felt, and the screw handle is worn smooth.
     initialRoom: room-notation-cabinet
     authoring:
       useNotes: >-
         Target of the four sigil targetedUses, each setting one
-        notation-<mark>-stamped flag. The press itself sets nothing.
+        notation-<mark>-stamped flag. The press itself sets nothing. Variant
+        when notation-mastered: the base sheet waiting for a stamp becomes
+        false once it bears four stamps.
 
   - id: item-press-plate
     name: press plate
@@ -1567,17 +1689,28 @@ items:
     name: prompt press
     aliases: [prompt press, printing press]
     portable: false
-    description: >-
-      An iron printing press, taller than you, with a platen that lowers like a
-      verdict and a wheel at its side. The bed holds one sheet, blank. Above it,
-      a plate is bolted to the frame. The iron is painted black, and the paint is
-      worn to silver where hands have braced against it.
+    description:
+      default: >-
+        An iron printing press, taller than you, with a platen that lowers like a
+        verdict and a wheel at its side. The bed holds one sheet, blank. Above it,
+        a plate is bolted to the frame. The iron is painted black, and the paint is
+        worn to silver where hands have braced against it.
+      variants:
+        - when: { kind: flag-set, flag: study-settled }
+          text: >-
+            An iron printing press, taller than you, with a platen that lowers like
+            a verdict and a wheel at its side. The bed stands empty where the
+            printed sheet lay. Above it, a plate is bolted to the frame. The iron
+            is painted black, and the paint is worn to silver where hands have
+            braced against it.
     initialRoom: room-prompt-press
     authoring:
       useNotes: >-
         The final puzzle's fixture. USE press handle on prompt press requires
         the six household records and quiz-passed:quiz-testimony, and sets
-        press-warmed. The press sets no flag itself.
+        press-warmed. The press sets no flag itself. Variant when
+        study-settled: the base blank sheet on the bed becomes false once the
+        printed sheet is lifted.
 
   - id: item-iron-plate
     name: iron plate

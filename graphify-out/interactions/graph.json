@@ -37052,6 +37052,162 @@
         "delta": 0,
         "reason": "No life is lost during an orientation attempt."
       }
+    },
+    {
+      "source": "content_room_servants_hall",
+      "target": "content_or_burner_lit",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L25",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "or-burner-lit"
+      }
+    },
+    {
+      "source": "content_room_back_stairs",
+      "target": "content_boiler_cooled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L27",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "boiler-cooled"
+      }
+    },
+    {
+      "source": "content_room_back_stairs",
+      "target": "content_not_sign_turned",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L27",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "not-sign-turned"
+      }
+    },
+    {
+      "source": "content_room_prompt_press",
+      "target": "content_study_settled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L29",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "study-settled"
+      }
+    },
+    {
+      "source": "content_item_hand_bell",
+      "target": "content_pop_quiz_muffled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L109",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "pop-quiz-muffled"
+      }
+    },
+    {
+      "source": "content_item_hand_bell",
+      "target": "content_item_tea_towel",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L109",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-tea-towel"
+      }
+    },
+    {
+      "source": "content_item_rubbish_chute",
+      "target": "content_chute_lashed",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L111",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "chute-lashed"
+      }
+    },
+    {
+      "source": "content_item_back_door",
+      "target": "content_not_sign_turned",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L119",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "not-sign-turned"
+      }
+    },
+    {
+      "source": "content_item_boiler",
+      "target": "content_boiler_cooled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L123",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "boiler-cooled"
+      }
+    },
+    {
+      "source": "content_item_boiler_gauge",
+      "target": "content_boiler_cooled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L124",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "boiler-cooled"
+      }
+    },
+    {
+      "source": "content_item_notation_press",
+      "target": "content_notation_mastered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L136",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "notation-mastered"
+      }
+    },
+    {
+      "source": "content_item_prompt_press",
+      "target": "content_study_settled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L139",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "study-settled"
+      }
     }
   ]
 }
