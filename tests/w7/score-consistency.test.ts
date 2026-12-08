@@ -92,7 +92,12 @@ function roomEntered(bundle: ContentBundle): GameEvent {
     room: {
       id: room.id,
       title: room.title,
-      description: room.description,
+      // CT-ROOM type flip: a summary carries resolved text; this helper only
+      // needs the room identity, so a block contributes its default text.
+      description:
+        typeof room.description === 'string'
+          ? room.description
+          : room.description.default,
       locations: [],
     },
   };

@@ -3,17 +3,12 @@
 // other documented effect its canonical event without inventing mechanics.
 import type { ContentBundle } from '../../content/ContentBundle';
 import { collectionTally } from '../collection/CollectionTally';
-import {
-  areaPairForRoom,
-  areaPairForTopic,
-  ensureProgressRow,
-} from '../AreaProgress';
+import { areaPairForTopic, ensureProgressRow } from '../AreaProgress';
 import type { GameState, RoomStateDto } from '../GameState';
 import type { QuizQuestion } from '../combat/QuizQuestion';
 import type { PuzzleStateDto } from '../PuzzleStateDto';
 import type { QuizStateDto } from '../QuizStateDto';
 import type { GameEvent } from '../events/GameEvent';
-import { buildRoomSummary } from '../locations/index';
 import type { Random } from '../Random';
 import {
   conversationOf,
@@ -23,6 +18,7 @@ import { createConditionEvaluator } from '../rules/ConditionEvaluator';
 import { createWorld } from '../World';
 import type { World } from '../World';
 import type { Effect } from './Effect';
+import { applyMovePlayer } from './MovePlayerEffect';
 
 export interface EffectApplierDependencies {
   readonly random: Random;
@@ -249,26 +245,13 @@ function applyEntityEffect(
   world: World | undefined,
 ): readonly GameEvent[] | undefined {
   if (effect.kind === 'move-player') {
-    const player = state.player as {
-      lives: number;
-      position: { worldId: string; areaId: string; roomId: string };
-    };
-    const previous = player.position;
-    const pair = areaPairForRoom(bundle, effect.roomId) ?? previous;
-    const events: GameEvent[] = [
-      {
-        type: 'room-entered',
-        room: buildRoomSummary({
-          roomId: effect.roomId,
-          state,
-          bundle,
-          world,
-        }),
-      },
-      ...areaChangeEvents(state, bundle, previous, pair),
-    ];
-    player.position = { ...pair, roomId: effect.roomId };
-    return events;
+    const { roomEvent, previous, pair } = applyMovePlayer(
+      state,
+      effect,
+      bundle,
+      world,
+    );
+    return [roomEvent, ...areaChangeEvents(state, bundle, previous, pair)];
   }
   if (effect.kind === 'set-actor-state') {
     const npc = state.npcs[effect.actorId] as { stateId: string } | undefined;

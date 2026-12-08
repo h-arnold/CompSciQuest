@@ -4,6 +4,8 @@ import type { GameState } from '../GameState';
 import type { World } from '../World';
 import type { Exit } from '../Exit';
 import { areaPairForRoom } from '../AreaProgress';
+import { neutralContext } from '../rules/ConditionContext';
+import { selectText } from '../rules/TextSelection';
 import { classifyLocationState, locationStateEntry } from './LocationState';
 import type { LocationState } from './LocationState';
 
@@ -118,21 +120,25 @@ export function buildRoomSummary(arguments_: BuildRoomSummaryArguments): {
 } {
   const { roomId, state, bundle, world } = arguments_;
   const room = bundle?.rooms.getById(roomId);
-  if (room === undefined) {
+  if (room === undefined || bundle === undefined) {
     return { id: roomId, title: roomId, description: '', locations: [] };
   }
-  if (bundle === undefined || world === undefined) {
+  const description = selectText(
+    room.description,
+    neutralContext(bundle, state),
+  );
+  if (world === undefined) {
     return {
       id: room.id,
       title: room.title,
-      description: room.description,
+      description,
       locations: [],
     };
   }
   return {
     id: room.id,
     title: room.title,
-    description: room.description,
+    description,
     locations: buildLocationOptions({ roomId, state, bundle, world }),
   };
 }

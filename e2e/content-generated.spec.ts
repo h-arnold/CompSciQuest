@@ -4,6 +4,7 @@
 import { readFile } from 'node:fs/promises';
 import { selectSavesTab } from './helpers';
 import { expect, test, type Page } from 'playwright/test';
+import type { ConditionalText } from '../src/content/ConditionalText';
 import { actors } from '../src/content/authored/actors';
 import { areas } from '../src/content/authored/areas';
 import { items } from '../src/content/authored/items';
@@ -90,9 +91,12 @@ function resolveMarkers(description: string): string {
 
 // The DOM-only renderer consumes Markdown emphasis markers and concatenates
 // paragraph nodes without a separator, so derive the expected transcript text
-// from the authored description in the same way before comparing.
-function renderedDescription(description: string): string {
-  return resolveMarkers(description)
+// from the authored description in the same way before comparing. A
+// conditional-text block contributes its default, as in the Vitest readers.
+function renderedDescription(description: ConditionalText): string {
+  const text =
+    typeof description === 'string' ? description : description.default;
+  return resolveMarkers(text)
     .replaceAll(/\*{1,3}/gu, '')
     .split(/\n{2,}/u)
     .map((paragraph) => paragraph.replaceAll(/\n+/gu, ' ').trim())

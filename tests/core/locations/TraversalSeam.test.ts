@@ -19,7 +19,7 @@ import {
 
 const CREATE_WORLD_SPECIFIER = '../../../src/core/World';
 const CREATE_WORLD_REASON =
-  'feature plan "Generated location options" §Runtime contracts — createWorld() implements World with getRoom() and canTraverse()';
+  'feature plan "Generated location options" §Runtime contracts — createWorld() implements World with canTraverse() (feature-32 CT-ROOM-13 deletes getRoom)';
 
 type CreateWorld = (dependencies: {
   readonly bundle: ReturnType<typeof makeBundle>;
@@ -213,7 +213,6 @@ describe('C-GLO RuleEngine delegates to World.canTraverse (feature plan §Runtim
       rooms: state.rooms,
     });
     const world: World = {
-      getRoom: (): ReturnType<World['getRoom']> => undefined,
       canTraverse: () => false,
     };
     const engine = engineWith(world, [blockedExit]);
@@ -238,7 +237,6 @@ describe('C-GLO RuleEngine delegates to World.canTraverse (feature plan §Runtim
       preconditions: [{ kind: 'flag-set', flag: 'open' }],
     });
     const world: World = {
-      getRoom: (): ReturnType<World['getRoom']> => undefined,
       canTraverse: () => true,
     };
     const engine = engineWith(world, [openExit]);
@@ -253,7 +251,6 @@ describe('C-GLO RuleEngine delegates to World.canTraverse (feature plan §Runtim
       preconditions: [{ kind: 'flag-set', flag: 'open' }],
     });
     const world: World = {
-      getRoom: (): ReturnType<World['getRoom']> => undefined,
       canTraverse: () => false,
     };
     const engine = engineWith(world, [blockedExit]);
@@ -274,7 +271,6 @@ describe('C-GLO RuleEngine delegates to World.canTraverse (feature plan §Runtim
     let calls = 0;
     let seenDirection: string | undefined;
     const world: World = {
-      getRoom: (): ReturnType<World['getRoom']> => undefined,
       canTraverse(receivedExit) {
         calls += 1;
         seenDirection = receivedExit.direction;

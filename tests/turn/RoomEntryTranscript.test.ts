@@ -1,6 +1,7 @@
 // Browser-facing room-entry acceptance translated to a deterministic Game +
 // formatter integration test (E2E-1, ROOM-TEXT-04 and ROOM-TEXT-05).
 import { describe, expect, it } from 'vitest';
+import type { RoomDefinition } from '../../src/content/RoomDefinition';
 import { formatEvent } from '../../src/ui/formatEvent';
 import type { GameEvent, RoomSummary } from '../../src/core/events/GameEvent';
 import { buildRoomSummary } from '../../src/core/locations/index';
@@ -15,6 +16,18 @@ import {
   messageTexts,
   readSave,
 } from '../fixtures/authored';
+
+// CT-ROOM type flip: RoomDefinition.description becomes ConditionalText in
+// S3, so catalogue completeness checks read every authored text (plain string,
+// or block default plus variant texts) instead of assuming a plain string.
+function allRoomText(description: RoomDefinition['description']): string {
+  return typeof description === 'string'
+    ? description
+    : [
+        description.default,
+        ...description.variants.map((variant) => variant.text),
+      ].join('\n');
+}
 
 function summaryOf(roomId: string, state = authoredState()): RoomSummary {
   const world = createWorld({
@@ -294,7 +307,7 @@ describe('authored room-entry transcript', () => {
       'A route diagram painted on the floor shows five arches',
       'The paper tape says every arch is earned.',
     ]) {
-      expect(hall.description).toContain(clue);
+      expect(allRoomText(hall.description)).toContain(clue);
     }
     const shutNotes = hall.exits.map((exit) => exit.stateText?.shut ?? '');
     for (const note of [
