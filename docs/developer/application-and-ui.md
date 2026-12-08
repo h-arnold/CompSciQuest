@@ -574,7 +574,7 @@ v1 recognises the canonical verbs with these aliases:
 | `go`            | direction shortcuts `n`, `s`, `e`, `w`, `u`, `d`, `in`, `out` and their full names |
 | `take`          | `get`, `pick up`                                                                   |
 | `drop`          | `put down` (distinct from `put … in …`)                                            |
-| `use`           | `calibrate`, `turn`                                                                |
+| `use`           | `calibrate`, `ring`, `turn`                                                        |
 | `examine`       | `x`, `look at`, `read`                                                             |
 | `open`          | —                                                                                  |
 | `close`         | `shut`                                                                             |
@@ -675,13 +675,13 @@ item/actor aliases come from content.
 A room card may declare `aliases`, but they are authoring-only: the generator
 drops them and `NameResolver` never resolves a room name.
 
-`use <item> [on <target>]` is the canonical syntax and help line, and `turn` and
-`calibrate` are its aliases. It resolves the whole noun phrase before splitting
-an item/target pair: `use dot sigil` resolves the `dot sigil` item, not the pair
-`dot` and `sigil`, even when `dot` alone names an actor. A prepositioned
-`use <item> on <target>` is split at `on`, `with` or `using` first; the pair
-reading applies only when the whole phrase names no item. A particle form such
-as `turn on the lantern` leaves the item half empty and stays `unknown`.
+`use <item> [on <target>]` is the canonical syntax and help line, and
+`turn`, `calibrate` and `ring` are its aliases. It resolves the whole noun phrase
+before splitting an item/target pair: `use dot sigil` resolves the `dot sigil`
+item, not the pair `dot` and `sigil`, even when `dot` alone names an actor. A
+prepositioned `use <item> on <target>` is split at `on`, `with` or `using` first;
+the pair reading applies only when the whole phrase names no item. A particle
+form such as `turn on the lantern` leaves the item half empty and stays `unknown`.
 
 `take` transfers a visible portable item to the player. A
 visible item whose `portable` is `false` is never transferred: it stays in the
