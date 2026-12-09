@@ -42,7 +42,7 @@ of the place. See the
 | --- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------- |
 | N4  | Voice                  | Write in second person, present tense and the shared register. Failure text, refusals and unmatched commands stay in voice.                                                                    | Give each room one concrete image rather than a stack of adjectives; bind each exit to a named landmark and keep a room's description stable across state changes, with a variant only where the base prose would otherwise assert something false. | Use first person, past tense, or a labelled inventory in place of a scene. | N5, A1  |
 | N5  | Feedback for every act | Give every submitted command text with new information: a clue, a sensory detail or a character reaction.                                                                                      | Make a wrong-target `use` answer in world and point back to a clue.                                                                                                                                                                                 | Write a bare "you can't", "nothing happens" or parser-style refusal.       | N4      |
-| N8  | Prose length           | Keep each room description to at most two paragraphs.                                                                                                                                          | Aim for 200–300 words as the usual case; go longer only where extra detail is warranted to describe the area accurately and enjoyably.                                                                                                              | Pad a room to hit a word count or write a wall of text in a key node.      | N4      |
+| N8  | Prose length           | Keep each room description to at most two paragraphs.                                                                                                                                          | Aim for 150–200 words as the usual case. Add extra detail and texture through items and NPC comments, not by lengthening the room description.                                                                                                      | Pad a room to hit a word count or write a wall of text in a key node.      | N4      |
 | N6  | Fair gates             | Give each locked exit an in-fiction justification and at least two clues discoverable before the gate is needed, placed in room, item or NPC text. Use only agreed verbs and registered nouns. | Put a clue where the player naturally looks next to the blocker.                                                                                                                                                                                    | Build a maze, a guess-the-verb trap or a guess-the-noun trap.              | N7, D2  |
 | D2  | IDs and aliases        | Take every ID and alias from the brief and authored cards; propose new ones for editor approval; `content-ids` enforces unique IDs, globally unique aliases and the fixed prefix set.          | Group aliases with the artefact they name.                                                                                                                                                                                                          | Reuse an alias from another area or invent an id outside the brief.        | D1      |
 | D3  | Runtime shape          | Use the exact field names from [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions); omit optional fields. Prose uses block scalars.                    | Set `portable` from real-world plausibility.                                                                                                                                                                                                        | Set `null` or `undefined` on an optional field, or author `roomIds`.       | D4      |
@@ -213,7 +213,7 @@ rooms:
     title: The CPU Lab
     aliases: [lab, cpu lab] # authoring-only; the generator drops room aliases
     description: >-
-      ... # at most two paragraphs, usually 200–300 words, second person present (N4, N8)
+      ... # at most two paragraphs, usually 150–200 words, second person present (N4, N8)
     topicIds: [cpu-components]
     exits:
       - direction: north
@@ -305,6 +305,24 @@ resolution and precedence are owned by
 [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)
 and item protection by [§5.1](application-and-ui.md#51-door-and-container-verbs).
 
+An item may also carry an optional `unlockKeys` array on the target of an
+`unlock <item> <target>`, declaring the key or keys its lock accepts. Each row
+names an accepted key `itemId` and may carry `effects` from the pinned `Effect`
+union and one `text` success line; an explicit empty array declares a lock that
+accepts nothing. The schema fixes the shape
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)); the
+handler and reply contract are owned by
+[application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature).
+
+```yaml
+unlockKeys:
+  - itemId: <accepted-key-item-id>
+    text: <success line for this key>
+  - itemId: <another-key-item-id>
+    effects:
+      - { kind: set-flag, flag: <flag-name>, value: true }
+```
+
 ## 8. Reviewer and playtest checks
 
 `content-critic` applies the table above, checks that every gate has two clues
@@ -323,7 +341,7 @@ room relies on a label or a guess-the-noun trap.
   an entry in `definition`, `rooms` or `items` (and `worlds` where the area owns
   the world).
 - Each room has an id, title, second-person present-tense block-scalar
-  description of at most two paragraphs, usually 200–300 words unless extra
+  description of at most two paragraphs, usually 150–200 words unless extra
   detail is warranted, aliases from the brief, `authoring.interesting`, at least one
   `topicIds` entry (or `navigation-only`), and exits whose directions and
   targets exist; optional fields are omitted.

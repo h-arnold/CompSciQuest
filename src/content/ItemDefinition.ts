@@ -16,6 +16,16 @@ export interface TargetedPut {
   readonly destroysItem?: boolean;
 }
 
+// One authored unlock row on the target item's card (§3.2). The declaring item
+// is the lock; `itemId` names an accepted key and the optional effects run in
+// order after the unlock flag. `text` is this key's success line and outranks
+// the target's `unlockText`.
+export interface UnlockKey {
+  readonly itemId: string;
+  readonly effects?: readonly Effect[];
+  readonly text?: string;
+}
+
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
@@ -59,6 +69,9 @@ export interface ItemDefinition {
   // item; omit when absent (targeted-puts plan §2.1, §3). The card author
   // supplies every identifier, effect and prose flag.
   readonly targetedPuts?: readonly TargetedPut[];
+  // Optional key rows the lock accepts, declared on the target item; `[]`
+  // accepts nothing; omit for the generic unlock (§5.1, §5.2, areas.md §7).
+  readonly unlockKeys?: readonly UnlockKey[];
   // areas.md §3: an optional collectible duck; omit otherwise.
   readonly collection?: 'duck';
 }

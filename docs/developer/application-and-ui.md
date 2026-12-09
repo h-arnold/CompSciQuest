@@ -160,6 +160,12 @@ export interface TargetedPut {
   readonly destroysItem?: boolean;
 }
 
+export interface UnlockKey {
+  readonly itemId: string; // an accepted key item
+  readonly effects?: readonly Effect[]; // applied in order after the unlock flag
+  readonly text?: string; // success line for this key; outranks `unlockText`
+}
+
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
@@ -184,6 +190,7 @@ export interface ItemDefinition {
     readonly effects: readonly Effect[];
   }[]; // optional targeted `use <item> on <target>` rows; omit when absent (§5.2, areas.md §7)
   readonly targetedPuts?: readonly TargetedPut[]; // optional `put <item> into <target>` rows declared on the target item; omit when absent (§5.2, areas.md §7)
+  readonly unlockKeys?: readonly UnlockKey[]; // optional key rows the lock accepts, declared on the target item; `[]` accepts nothing; omit for the generic unlock (§5.1, §5.2, areas.md §7)
   readonly collection?: 'duck'; // a collectible duck; omit otherwise
 }
 ```
@@ -507,6 +514,10 @@ gets a friendly in-voice reply pointing at the needed key and the item-first
 order instead of the generic unparsed message; that reply is feedback only and
 leaves every flag, item and lock as it was.
 
+A target's declared `unlockKeys` (§3.2) narrows which keys its lock accepts; an
+undeclared key is refused in world and changes nothing. §5.2 owns the handler
+order, the refusal lines and the success reply.
+
 The `flags` convention and the one-owner-per-item rule are owned by
 [storage-schema.md §3.3](storage-schema.md#33-invariants). Handlers check their
 own preconditions; `RuleEngine` gates `go` through declared exit preconditions
@@ -719,6 +730,27 @@ An `unlock` of a target whose unlock flag is already `true` emits exactly one
 fixed `message`, "It is already unlocked.", and writes no flag: the authored
 `unlockText` is not repeated and no state changes. An absent or `false` flag
 keeps the successful path above.
+
+A target may declare the keys its lock accepts with `unlockKeys` (§3.2),
+mirroring `targetedUses` and `targetedPuts`; the engine hard-codes no key ID.
+Existing gates keep their order
+and fixed friendly lines: the non-portable item nudge, the key-carried check,
+the target-visibility check and the already-unlocked check. When the target
+declares `unlockKeys`, only a row whose `itemId` equals the typed item is
+accepted. A match sets `<prefix>-unlocked:<targetId>` true, applies the row's
+`effects` in declared order, then emits one reply message: the row's `text`,
+else the target's resolved `unlockText`, else `You unlock it.`. The key is not
+consumed and the door is not opened. For a declared list the row's `text`
+therefore outranks the target's `unlockText`.
+
+A non-matching key against a non-empty list emits one in-world message naming
+the declared key or keys, for example `The practice cabinet only turns for the
+practice key.`, and changes nothing: no flag, no effects. An explicitly empty
+list (`unlockKeys: []`) declares a lock that accepts nothing and emits one
+in-world message, for example `The practice cabinet has no lock to turn.`, with
+no flag and no effects. A target with no `unlockKeys` keeps the generic
+behaviour above, so existing keyless containers stay openable. No path throws,
+including a missing item or target definition, an empty ID or an empty row.
 
 A small authored-use table handles bare `use <item>` with no target: the
 calibration dial in `room-assistance-records`, the practice bell in
@@ -1218,8 +1250,13 @@ Guardrails:
 
 Where each format belongs:
 
-- **Room description:** paragraphs; ID markers for interactables and `**bold**`
-  scenery; inline code sparingly; no lists, tables, fences or links.
+- **Room description:** paragraphs by default; ID markers for interactables and
+  `**bold**` scenery; inline code sparingly. Keep the presumption against lists:
+  a flat list with one idea per item is allowed only where it genuinely improves
+  clarity, such as where the alternative would be a comma-separated run or a
+  series of very short sentences. The allowance applies to every room
+  description. No tables, fences or links. The
+  [N8](areas.md#write-the-room-first) length limit still applies.
 - **Generated location line:** no paragraphs; `**Direction:**` labels, a plain
   destination and an optional italic note. It is an index, not prose, so italic
   here is not a way through. No inline code, lists, tables, fences or links.

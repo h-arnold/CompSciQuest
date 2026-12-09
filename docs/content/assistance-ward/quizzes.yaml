@@ -43,8 +43,8 @@ quizzes:
         text: >-
           The audit is passed. You have demonstrated that you can still function
           as a human being. The mark column stays empty, because the ward awards
-          no score for orientation. One step remains: the final calibration at
-          the dial in the Records Office.
+          no score for orientation. One step remains: type `use calibration dial`
+          at the dial in the Records Office.
     onFail:
       - kind: change-lives
         delta: 0
@@ -100,11 +100,12 @@ questions:
       `unlock <item> <target>` turns the key without opening the cabinet. The
       same form works with the preposition added,
       `unlock practice key with practice cabinet`. Both forms turn the lock
-      while the key is in your hand. `open <target>` is for a container that is
-      already unlocked, so it never turns a key. `use <item> on <target>` is the
-      general interaction, but the lock does not answer to it, so
-      `use practice key on practice cabinet` is refused. `examine <target>`
-      describes the cabinet and leaves the lock alone.
+      while the key is in your hand. A lock accepts only its own declared key,
+      so carrying a different item does not turn it. `open <target>` is for a
+      container that is already unlocked, so it never turns a key.
+      `use <item> on <target>` is the general interaction, but the lock does
+      not answer to it, so `use practice key on practice cabinet` is refused.
+      `examine <target>` describes the cabinet and leaves the lock alone.
     authoring:
       assessmentObjective: AO2
       difficulty: medium

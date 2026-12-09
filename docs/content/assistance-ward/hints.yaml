@@ -16,7 +16,7 @@ hintSequences:
     levels:
       - level: 1
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if any ward record is still blank, the recovery board lists the ward's five records. Find the record that is still blank. That is the job to finish next. The calibration dial is the last step after all five records.
+          If the ward is complete, you can stop reading. Otherwise, if the audit is open, answer the question in front of you. The ward has five records, each signed at its own source: OBSERVE with Nia and the lyrics sheet in Intake, READ with Mateo and the computer screen in the Demonstration Ward, REASON with Priya and the poster here, OPERATE with Kofi and the desktop in the Demonstration Ward, and ORIENTATION PASS from the practice audit. Go to each source in turn and do the work it sets. The calibration dial is the last step after all five records.
         unlock:
           {
             kind: counter-at-least,
@@ -25,7 +25,7 @@ hintSequences:
           }
       - level: 2
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, its source is in the room for that step: the observation card and Nia in Intake, the instruction card and Mateo in the Demonstration Ward, the audit card and Priya here, and the practice crank and Kofi in the Demonstration Ward. If the audit has not been passed, once all four pupil records are signed, choose the orientation line from the AI's menu in this room to start the audit.
+          If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, its source is in the room for that step: the lyrics sheet and Nia in Intake, the computer screen and Mateo in the Demonstration Ward, the poster and Priya here, and the desktop and Kofi in the Demonstration Ward. If the audit has not been passed, once all four pupil records are signed, type `talk-to ai` in this room to start the audit.
         unlock:
           {
             kind: counter-at-least,
@@ -34,7 +34,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, examine that pupil's source and then `talk-to` the pupil and choose the matching line from their menu. If the audit is open, answer the question in front of you. If the audit is passed, `talk-to` the AI and choose the calibration topic from its menu. It names the last step.
+          If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, `talk-to Priya` and choose "(Which font should the poster use, Priya?)". Then choose "You're a good person, Priya. …" from her menu. Then `take gill sans font`. Then `use gill sans font on poster`. Once the four pupil records are signed and the audit has not been passed, `talk-to ai` and choose "(How do I start the orientation audit now?)". If the audit is open, `answer N`, a bare `N`, or the exact option text for each question. Once the audit is passed, `use calibration dial`. Then `west` to leave.
         unlock:
           {
             kind: counter-at-least,
@@ -44,34 +44,36 @@ hintSequences:
     cooldownTurns: 2
     authoring:
       withheld: |-
-        No level names a correct audit option, Priya's choice, a flag, a dial
-        setting or the final `use` command, and no level names the chipped
-        corner or any other answer a pupil must supply. Level 1 names the
-        stalled step and the source; level 2 points at the clue or the
-        connection; level 3 gives the procedure that stops before the answer.
-        The final command stays in topic-ai-ward-calibration, which level 3
-        points at. Every level opens with the completion guard and then states
-        the stalled step, so a completed player is told to stop before any
+        No level names a quiz answer, a dial setting or a flag. Level 1
+        names the stalled step and the source, level 2 points at the clue or
+        the connection, and level 3 gives the pinned procedure from the plan.
+        Every level opens with the completion guard and then states the
+        stalled step, so a completed player is told to stop before any
         finished branch (H2, H2a).
       notes: |-
         Levels 1 and 2 are state aware (W7 round 9): a first hint after the
         quiz pass points to calibration rather than back to the finished
-        audit, and a first hint before it locates the open record. Level 1
-        names the recovery board, the ward's five records and the blank-record
-        job, and the calibration dial; it does not name the audit, which
-        levels 2 and 3 name. Residual risk: this ladder is one sequence over
-        four targets, so the runtime shows the lowest unshown level whatever
-        the player is stuck on; a player stuck inside the audit therefore
-        receives level 1 first, which locates the board and the next blank
-        record but not the audit. The ladder carries tutorial-mechanics
-        alongside its room, quiz and puzzle targets so every level satisfies
-        H2a and hints.md §8.1.
+        audit, and a first hint before it points at the records and their
+        sources. Level 1 names the ward's five records with their sources,
+        including the practice audit, and the calibration dial. Level 3
+        carries the pinned sequence from the plan, including Priya's font
+        beat, the poster use, the audit handoff, the answer forms, the dial
+        command and the west exit. It quotes the opening of Priya's prompt,
+        marked with an ellipsis, whose full text is pinned in the npcs card,
+        to keep the hint free of answer-shaped wording (H2). Residual risk:
+        this ladder is one sequence over four targets, so the runtime shows
+        the lowest unshown level whatever the player is stuck on. Level 1
+        leads with the audit branch and then names the five records and their
+        sources, so a player mid-audit is answered first, but a player stuck
+        inside Priya's font beat still starts at level 1.
+        The ladder carries tutorial-mechanics alongside its room, quiz and
+        puzzle targets so every level satisfies H2a and hints.md §8.1.
   - id: hint-assistance-intake
     targets: [room-assistance-intake, tutorial-mechanics]
     levels:
       - level: 1
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if the OBSERVE record is still blank, the next step is Nia at the counter and the observation card in front of her. She has to name the identifying feature herself, so the record stays hers to write.
+          If the ward is complete, you can stop reading. Otherwise, if the OBSERVE record is still blank, the next step is Nia by the waiting chairs and the folded lyrics sheet on the counter. She has to name the song herself, so the record stays hers to write. If the OBSERVE record is signed, the east doorway leads to the Demonstration Ward.
         unlock:
           {
             kind: counter-at-least,
@@ -80,7 +82,7 @@ hintSequences:
           }
       - level: 2
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if the OBSERVE record is still blank, look again at the question printed on the observation card. It asks for the one feature that would let you pick this card out of a drawer of otherwise identical cards. Look at the card yourself and find that detail before you speak to Nia. The tally token in the tray is optional carrying practice, not part of the record. If the OBSERVE record is written, the east doorway leads to the Demonstration Ward when you are ready.
+          If the ward is complete, you can stop reading. Otherwise, if the OBSERVE record is still blank, look again at the folded lyrics sheet on the counter. The title and the first two lines are printed on it, and Nia is the one who can read the song back to you. Read the sheet yourself and find the song and the singer before you speak to her. The tally token on the counter is optional carrying practice, not part of the record. If the OBSERVE record is written, the east doorway leads to the Demonstration Ward when you are ready.
         unlock:
           {
             kind: counter-at-least,
@@ -89,7 +91,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if the OBSERVE record is still blank, use `examine observation card`, then `talk-to Nia` and choose the observation card line from her menu. She names the feature herself once you ask, so the record is hers to write. If the OBSERVE record is written, the east doorway leads to the Demonstration Ward when you are ready.
+          If the ward is complete, you can stop reading. Otherwise, if the OBSERVE record is still blank, `talk-to ai` and choose "(What is this place and why am I here?)". Then `look`. Then `examine lyrics sheet`. Then `talk-to Nia` and choose "(Did you find my song, Nia?)". Once the OBSERVE record is signed, `east` leads to the Demonstration Ward when you are ready.
         unlock:
           {
             kind: counter-at-least,
@@ -99,34 +101,37 @@ hintSequences:
     cooldownTurns: 2
     authoring:
       withheld: |-
-        No level gives away a card answer, a flag or a command the player has
-        not been taught. Level 1 names the stalled step and the source; level
-        2 points at the clue; level 3 gives the procedure that stops before
-        the answer. Every level opens with the completion guard; levels 2
-        and 3 then state the stalled step or, once the OBSERVE record is
-        written, the east way on, so no level talks past the player's actual
-        position (H2, H2a).
+        No level gives away the song's title or singer, a flag or a command
+        the player has not been taught. Level 1 names the stalled step and the
+        source, level 2 points at the clue, and level 3 gives the pinned
+        procedure from the plan. Every level opens with the completion guard.
+        Every level then states the stalled step or, once the OBSERVE record
+        is written, the east way on, so no level talks past the player's
+        actual position (H2, H2a).
       notes: |-
         State aware (W7 round 7 pin, implemented 2026-12-04): all three
         levels scope their blank-record help inside 'if the OBSERVE record is
-        still blank', and levels 2 and 3 add the state-aware east branch once
-        Nia's record is written: the east doorway leads to the Demonstration
-        Ward when you are ready. That implements the 2026-11-28 round-7
-        design pin (user-directed; the W7 ward revision stays open). Level 1
-        keeps the completion guard and the stalled step only. Level 2's
-        tally-token aside is unconditional, as implemented. Residual risk:
-        the runtime shows the lowest unshown level whatever the player is
-        stuck on, so a player whose OBSERVE record is written but who calls
-        a first hint receives level 1, whose blank-record sentences then
-        describe a step that is finished; the east way on appears only at
-        levels 2 and 3. The ladder carries tutorial-mechanics alongside its
-        room target so every level satisfies H2a and hints.md §8.1.
+        still blank', and all three levels add the state-aware east branch
+        once Nia's record is written: the east doorway leads to the
+        Demonstration Ward when you are ready. That implements the
+        2026-11-28 round-7 design pin (user-directed; the W7 ward revision
+        stays open). Level 1 keeps the completion guard, the stalled step and
+        the east branch. Level 2's tally-token aside is unconditional, as
+        implemented. Level 3 carries the pinned sequence from the plan: the
+        AI's ward map, `look`, the lyrics sheet, Nia, then `east` once OBSERVE
+        is signed. Residual risk: the runtime shows the lowest unshown level
+        whatever the player is stuck on, so a player whose OBSERVE record is
+        written but who calls a first hint receives level 1, whose
+        blank-record sentences then describe a step that is finished, though
+        its east branch follows. The ladder carries tutorial-mechanics
+        alongside its room target so every level satisfies H2a and hints.md
+        §8.1.
   - id: hint-assistance-demonstration
     targets: [room-assistance-demonstration, tutorial-mechanics]
     levels:
       - level: 1
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, this room holds two pupil records and a cabinet lesson. If the READ record is still blank, Mateo has the instruction card for it. If the OPERATE record is still blank, Kofi is at the practice crank for it. The AI's bench lesson, `(What is the bench lesson?)`, sets out the cabinet order.
+          If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, this room holds two pupil records and a cabinet lesson. If the READ record is still blank, Mateo has the computer screen for it. If the OPERATE record is still blank, Kofi is at the desktop for it. The AI's bench lesson, `(What is the bench lesson?)`, sets out the cabinet order.
         unlock:
           {
             kind: counter-at-least,
@@ -135,7 +140,7 @@ hintSequences:
           }
       - level: 2
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, the source for a blank pupil record is the thing in front of that pupil: the instruction card for Mateo, the practice crank for Kofi. The cabinet and the crank are separate jobs, so either can come first. The AI's bench lesson ends by showing the block to Mateo rather than handing it over.
+          If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, the source for a blank pupil record is the thing in front of that pupil: the computer screen for Mateo, the desktop for Kofi. The cabinet and the desktop are separate jobs, so either can come first. The closet cat has no hat, and the hat on its hook is not decoration. The AI's bench lesson ends by showing the block to Mateo rather than handing it over.
         unlock:
           {
             kind: counter-at-least,
@@ -144,7 +149,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, examine the source in front of a pupil whose record is still blank, then `talk-to` that pupil and choose the matching line from their menu. If the block has not been shown to Mateo, the cabinet order is `take practice key`, `unlock practice key with practice cabinet`, `open practice cabinet`, `put practice block in practice cabinet`, `take practice block`, `close practice cabinet`, then `show Mateo practice block`. `show` is safe and keeps the block in your hand. If you have given the block away, skip the cabinet put and take and the `show`. The four records, the audit and the dial still complete the ward.
+          If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, `talk-to ai` and choose "(What is the bench lesson?)". Then `examine cat`. Then `take hat`, then `put hat on cat`. Then `take practice key`, then `unlock practice key with practice cabinet`. Then `open practice cabinet`, then `put practice block in practice cabinet`. Then `take practice block`, then `close practice cabinet`. Then `show Mateo practice block`. Then `examine computer screen`. Then `talk-to Mateo` and choose "(Refresh the page, Mateo.)" or "(Delete System32, Mateo.)". Then `examine desktop`. Then `talk-to Kofi` and choose "(The big button first, Kofi.)". Then choose "(Now the screen's button, Kofi.)". Then `north` once the READ and OPERATE records are signed. `show` is safe and keeps the block in your hand. If you have given the block away, skip the cabinet put and take and the `show`. The four records, the audit and the dial still complete the ward.
         unlock:
           {
             kind: counter-at-least,
@@ -154,8 +159,8 @@ hintSequences:
     cooldownTurns: 2
     authoring:
       stalledStep: |-
-        Goal: complete the Demonstration Ward's bench work: the READ record from Mateo and the instruction card, the OPERATE record from Kofi and the practice crank, and the cabinet lesson that ends by showing the block to Mateo. Obstacle: each pupil record has its source in front of the pupil, and the cabinet stays locked until the key is taken and used. Misconception: the crank and the cabinet must be done in a fixed order, and the block must be handed over rather than shown.
+        Goal: complete the Demonstration Ward's bench work: the READ record from Mateo and the computer screen, the OPERATE record from Kofi and the desktop, and the cabinet lesson that ends by showing the block to Mateo. Obstacle: each pupil record has its source in front of the pupil, and the cabinet stays locked until the key is taken and used. Misconception: the desktop and the cabinet must be done in a fixed order, and the block must be handed over rather than shown.
       notes: |-
-        The AI's bench lesson sets out the cabinet order. The crank's OPERATE record is a separate ward requirement and is not one of the cabinet steps. Level 1 names the instruction card and Mateo for the READ record, the practice crank and Kofi for the OPERATE record, and the AI's bench-lesson line, without giving the examine, talk-to or cabinet procedure. Level 2 points at the source in front of whichever pupil record is still blank, says the cabinet and the crank are separate jobs, and records that the lesson ends by showing the block rather than handing it over. Level 3 gives the record procedure, the cabinet order, the safe show, and the given-away-block recovery, and states that the four records, the audit and the dial still complete the ward. Show keeps the block in hand whereas give moves it for good, so the cabinet put and take practice becomes optional without stranding the ward.
+        The AI's bench lesson sets out the cabinet order. The desktop's OPERATE record is a separate ward requirement and is not one of the cabinet steps. Level 1 names the computer screen and Mateo for the READ record, the desktop and Kofi for the OPERATE record, and the AI's bench-lesson line, without giving the examine, talk-to or cabinet procedure. Level 2 points at the source in front of whichever pupil record is still blank, says the cabinet and the desktop are separate jobs, points at the hatless cat, and records that the lesson ends by showing the block rather than handing it over. Level 3 carries the pinned sequence from the plan, including the cat put, the cabinet order, Mateo's two replies, Kofi's two presses and `north`. Show keeps the block in hand whereas give moves it for good, so the cabinet put and take practice becomes optional without stranding the ward.
       counterProducers:
         'hints-shown:hint-assistance-demonstration': show-hint

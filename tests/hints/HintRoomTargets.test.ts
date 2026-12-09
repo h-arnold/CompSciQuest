@@ -52,7 +52,7 @@ function ladder(options: {
   readonly targets: readonly string[];
   readonly puzzleId: string;
   readonly text: string;
-  readonly autoOfferAfter?: number | undefined;
+  readonly autoOfferAfter?: number;
 }): HintSequence {
   const sequence: HintSequence = {
     id: options.id,
@@ -164,14 +164,14 @@ function sharedRoomBundle(autoOfferAfter?: number): ContentBundle {
     targets: [TOPIC, ROOM_A, 'puzzle-a'],
     puzzleId: 'puzzle-a',
     text: 'Room A ladder clue.',
-    autoOfferAfter,
+    ...(autoOfferAfter !== undefined && { autoOfferAfter }),
   });
   const roomB = ladder({
     id: 'hint-room-b',
     targets: [TOPIC, ROOM_B, 'puzzle-b'],
     puzzleId: 'puzzle-b',
     text: 'Room B ladder clue.',
-    autoOfferAfter,
+    ...(autoOfferAfter !== undefined && { autoOfferAfter }),
   });
   return fixtureBundle({
     topics: [makeTopic({ id: TOPIC, roomIds: [ROOM_A, ROOM_B] })],

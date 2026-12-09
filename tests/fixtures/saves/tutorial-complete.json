@@ -244,22 +244,24 @@
       "room-assistance-intake": {
         "inventory": [
           "item-assistance-tally-token",
-          "item-assistance-observation-card"
+          "item-assistance-lyrics-sheet"
         ]
       },
       "room-assistance-demonstration": {
         "inventory": [
-          "item-assistance-instruction-card",
-          "item-assistance-practice-key",
           "item-assistance-practice-cabinet",
           "item-assistance-practice-block",
           "item-assistance-practice-bell",
-          "item-assistance-practice-crank"
+          "item-assistance-computer-screen",
+          "item-assistance-desktop",
+          "item-assistance-closet-cat",
+          "item-assistance-striped-hat"
         ]
       },
       "room-assistance-records": {
         "inventory": [
-          "item-assistance-audit-card",
+          "item-priya-poster",
+          "item-assistance-gill-sans-font",
           "item-assistance-recovery-board",
           "item-assistance-calibration-dial"
         ]
@@ -284,7 +286,7 @@
         "inventory": ["item-boole-system-prompt"]
       },
       "item-assistance-practice-cabinet": {
-        "inventory": ["item-duck-clive"]
+        "inventory": ["item-assistance-practice-key", "item-duck-clive"]
       }
     },
     "npcs": {
@@ -308,12 +310,6 @@
       },
       "npc-character-registrar": {
         "stateId": "actorstate-ready",
-        "knownTopics": [],
-        "inventory": [],
-        "topicUses": {}
-      },
-      "npc-custodian": {
-        "stateId": "actorstate-custodian-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}
@@ -446,6 +442,12 @@
       },
       "npc-the-ai": {
         "stateId": "actorstate-ai-cold",
+        "knownTopics": [],
+        "inventory": [],
+        "topicUses": {}
+      },
+      "npc-custodian": {
+        "stateId": "actorstate-custodian-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}
