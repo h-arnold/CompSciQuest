@@ -3,7 +3,6 @@
 // other documented effect its canonical event without inventing mechanics.
 import type { ContentBundle } from '../../content/ContentBundle';
 import { collectionTally } from '../collection/CollectionTally';
-import { areaPairForTopic, ensureProgressRow } from '../AreaProgress';
 import type { GameState, RoomStateDto } from '../GameState';
 import type { QuizQuestion } from '../combat/QuizQuestion';
 import type { PuzzleStateDto } from '../PuzzleStateDto';
@@ -17,9 +16,10 @@ import {
 import { createConditionEvaluator } from '../rules/ConditionEvaluator';
 import { createWorld } from '../World';
 import type { World } from '../World';
+import { applyStateEffect, reprintForFact } from './applyStateEffect';
 import type { Effect } from './Effect';
 import { applyMovePlayer } from './MovePlayerEffect';
-import { roomVariantReprint } from './roomVariantReprint';
+import { quizPassedFlagFor } from './roomVariantReprint';
 import { showHint } from './showHint';
 
 export interface EffectApplierDependencies {
@@ -158,73 +158,6 @@ function applyItemEffect(
     },
   ];
   return reprintForFact(events, fact, state, bundle, world);
-}
-
-function reprintForFact(
-  events: readonly GameEvent[],
-  fact: Parameters<typeof roomVariantReprint>[1],
-  state: GameState,
-  bundle: ContentBundle | undefined,
-  world: World | undefined,
-): readonly GameEvent[] {
-  const reprint = roomVariantReprint(state, fact, bundle, world);
-  return reprint === undefined
-    ? events
-    : [...events, ...(applyStateEffect(state, reprint, bundle, world) ?? [])];
-}
-
-function applyStateEffect(
-  state: GameState,
-  effect: Effect,
-  bundle: ContentBundle | undefined,
-  world: World | undefined,
-): readonly GameEvent[] | undefined {
-  if (effect.kind === 'change-lives') {
-    const player = state.player as { lives: number };
-    player.lives = Math.max(0, player.lives + effect.delta);
-    return [{ type: 'lives-changed', lives: player.lives }];
-  }
-  if (effect.kind === 'set-flag') {
-    (state.flags as Record<string, boolean>)[effect.flag] = effect.value;
-    return reprintForFact(
-      [{ type: 'flag-changed', flag: effect.flag, value: effect.value }],
-      { kind: 'flag-set', flag: effect.flag },
-      state,
-      bundle,
-      world,
-    );
-  }
-  if (effect.kind === 'message') {
-    if (effect.roomDescription !== true)
-      return [{ type: 'message', text: effect.text }];
-    if (effect.lines === undefined)
-      return [{ type: 'message', text: effect.text, roomDescription: true }];
-    // prettier-ignore
-    return [{ type: 'message', text: effect.text, roomDescription: true, lines: effect.lines }];
-  }
-  if (effect.kind === 'complete-topic') {
-    const pair = areaPairForTopic(bundle, effect.topicId) ?? {
-      worldId: state.player.position.worldId,
-      areaId: state.player.position.areaId,
-    };
-    const current = ensureProgressRow(state, bundle, pair.worldId, pair.areaId);
-    if (!current.completedTopics.includes(effect.topicId)) {
-      current.completedTopics.push(effect.topicId);
-    }
-    return [{ type: 'topic-completed', topicId: effect.topicId }];
-  }
-  if (effect.kind === 'schedule') {
-    (state.schedule as unknown[]).push(effect.event);
-    return [
-      {
-        type: 'scheduled',
-        eventId: effect.event.id,
-        kind: effect.event.kind,
-        remainingTurns: effect.event.remainingTurns,
-      },
-    ];
-  }
-  return undefined;
 }
 
 // application-and-ui.md §3.2 (canonical owner): entering a new area resets
@@ -483,7 +416,12 @@ function endQuiz(
     }
   }
   const fact = { kind: 'quiz-passed', quizId: effect.quizId } as const;
-  return effect.passed === true
+  // QuizSystem buffers `end-quiz` before onPass writes the flag (QuizSystem.ts
+  // L89-99). Reprint here only when the flag is already set, so the ordinary
+  // pass flow supplies the post-pass text once through the `set-flag` write.
+  // A direct end-quiz on an already-set flag keeps its reprint.
+  return effect.passed === true &&
+    state.flags[quizPassedFlagFor(effect.quizId)] === true
     ? reprintForFact(events, fact, state, bundle, world)
     : events;
 }

@@ -1866,27 +1866,27 @@ refresh `AreaProgress.maxScore`.
 `Effect` union. Every effect emits at least one buffered event; some emit more.
 The complete mapping is:
 
-| Effect                                       | Event                                                                                                                                      |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `set-flag`                                   | `flag-changed`, plus a conditional room-description `message` (below)                                                                      |
-| `message`                                    | `message`                                                                                                                                  |
-| `change-lives`                               | `lives-changed`                                                                                                                            |
-| `complete-topic`                             | `topic-completed`                                                                                                                          |
-| `grant-item`, `remove-item`, `transfer-item` | `item-moved`, plus a conditional room-description `message` (below)                                                                        |
-| `move-player`                                | `room-entered`                                                                                                                             |
-| `set-actor-state`                            | `actor-state-changed`                                                                                                                      |
-| `learn-topic`                                | `knowledge-gained`                                                                                                                         |
-| `enter-node`                                 | `node-entered`                                                                                                                             |
-| `exit-node`                                  | `node-exited`                                                                                                                              |
-| `set-puzzle-active`                          | `puzzle-activated`                                                                                                                         |
-| `set-puzzle-solved`                          | `puzzle-solved`, plus a conditional room-description `message` (below)                                                                     |
-| `schedule`                                   | `scheduled`                                                                                                                                |
-| `start-quiz`                                 | `quiz-started`, `question-asked`                                                                                                           |
-| `ask-question`                               | `question-asked`                                                                                                                           |
-| `evaluate-answer`                            | `answer-evaluated`                                                                                                                         |
-| `end-quiz`                                   | `quiz-ended`, `actor-state-changed` (when the quiz names a known actor), plus a conditional room-description `message` when passed (below) |
-| `show-hint`                                  | `hint-shown`, `hint-penalty-applied`                                                                                                       |
-| `announce-hazard`                            | `hazard-triggered`                                                                                                                         |
+| Effect                                       | Event                                                                                                                                                                              |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `set-flag`                                   | `flag-changed`, plus a conditional room-description `message` (below)                                                                                                              |
+| `message`                                    | `message`                                                                                                                                                                          |
+| `change-lives`                               | `lives-changed`                                                                                                                                                                    |
+| `complete-topic`                             | `topic-completed`                                                                                                                                                                  |
+| `grant-item`, `remove-item`, `transfer-item` | `item-moved`, plus a conditional room-description `message` (below)                                                                                                                |
+| `move-player`                                | `room-entered`                                                                                                                                                                     |
+| `set-actor-state`                            | `actor-state-changed`                                                                                                                                                              |
+| `learn-topic`                                | `knowledge-gained`                                                                                                                                                                 |
+| `enter-node`                                 | `node-entered`                                                                                                                                                                     |
+| `exit-node`                                  | `node-exited`                                                                                                                                                                      |
+| `set-puzzle-active`                          | `puzzle-activated`                                                                                                                                                                 |
+| `set-puzzle-solved`                          | `puzzle-solved`, plus a conditional room-description `message` (below)                                                                                                             |
+| `schedule`                                   | `scheduled`                                                                                                                                                                        |
+| `start-quiz`                                 | `quiz-started`, `question-asked`                                                                                                                                                   |
+| `ask-question`                               | `question-asked`                                                                                                                                                                   |
+| `evaluate-answer`                            | `answer-evaluated`                                                                                                                                                                 |
+| `end-quiz`                                   | `quiz-ended`, `actor-state-changed` (when the quiz names a known actor), plus a conditional room-description `message` when passed with `quiz-passed:<quizId>` already set (below) |
+| `show-hint`                                  | `hint-shown`, `hint-penalty-applied`                                                                                                                                               |
+| `announce-hazard`                            | `hazard-triggered`                                                                                                                                                                 |
 
 A `message` effect may carry `roomDescription: true`; the emitted `message`
 event preserves it, so the formatter can tell re-read room text from other
@@ -1895,10 +1895,17 @@ messages. The `message` row emits one event per effect.
 A fact-changing path emits its primary event and, when the changed fact is
 consumed by a `when` condition of a description variant of the player's current
 room, the room-text `message` `look` would produce for the post-effect state.
-Four paths feed the rule: `set-flag` writes a `flag-set` fact, `item-moved`
+Four facts feed the rule: `set-flag` writes a `flag-set` fact, `item-moved`
 (from `grant-item`, `remove-item` or `transfer-item`) writes a `has-item` fact,
-a passed `quiz-ended` carries the `quiz-passed` fact, and `set-puzzle-solved`
-writes a `puzzle-solved` fact. A condition counts at any depth under `all`,
+a pass offers a `quiz-passed` fact, and `set-puzzle-solved` writes a
+`puzzle-solved` fact. A `set-flag` writing `quiz-passed:<quizId>` offers the
+`quiz-passed` fact for that quiz after the write, beside its ordinary `flag-set`
+fact; both build the same room text for the post-effect state, so at most one
+reprint follows the write. A passed `end-quiz` offers the `quiz-passed` fact
+only when `quiz-passed:<quizId>` is already set, because `QuizSystem` buffers
+`end-quiz` ahead of `onPass`: reprinting on the buffered event would show the
+stale pre-pass variant, while the ordinary pass reaches the seam once through
+the `set-flag` write. A condition counts at any depth under `all`,
 `any` and `not` ([shared-rules.md §3](shared-rules.md#3-condition)). A fact
 consumed only by another room's variants, or by no variant, adds no room-text
 event, and no room, item, quiz or puzzle ID is special-cased. `set-flag` still

@@ -20,6 +20,20 @@ type ChangedFact =
   | { readonly kind: 'quiz-passed'; readonly quizId: string }
   | { readonly kind: 'puzzle-solved'; readonly puzzleId: string };
 
+// shared-rules.md §3: the `quiz-passed` leaf reads the flag with this prefix.
+// Both directions of that form live here, next to the fact shape they describe.
+const QUIZ_PASSED_PREFIX = 'quiz-passed:';
+
+export function quizPassedFlagFor(quizId: string): string {
+  return `${QUIZ_PASSED_PREFIX}${quizId}`;
+}
+
+export function quizIdFromPassedFlag(flag: string): string | undefined {
+  return flag.startsWith(QUIZ_PASSED_PREFIX)
+    ? flag.slice(QUIZ_PASSED_PREFIX.length)
+    : undefined;
+}
+
 // A variant consumes a changed fact when a leaf of that kind and id occurs at
 // any depth, including inside all, any and not (shared-rules.md §3).
 function doesConditionUseFact(
