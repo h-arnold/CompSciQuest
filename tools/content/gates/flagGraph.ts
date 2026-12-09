@@ -12,8 +12,8 @@ import {
 } from '../../../src/core/commands/interactionTables.ts';
 import { asRecord, asText, finding } from './common.ts';
 
-// Set by the unlock/close verbs in src/core/commands/verbs, not by any card.
-const ENGINE_PRODUCED_PREFIXES = ['door-unlocked:', 'container-unlocked:'];
+// Set by the unlock verb in src/core/commands/verbs, not by any card.
+const ENGINE_PRODUCED_PREFIXES = ['unlocked:'];
 
 interface Usage {
   readonly flag: string;
@@ -34,8 +34,19 @@ function tableProducers(): Set<string> {
   return flags;
 }
 
+// The unified lock state a condition reads, or undefined for another kind
+// (content-toolchain.md §4).
+function lockFlagOf(record: Record<string, unknown>): string | undefined {
+  const kind = asText(record['kind']);
+  if (kind !== 'item-open' && kind !== 'item-unlocked') return undefined;
+  const itemId = asText(record['itemId']);
+  if (itemId.length === 0) return undefined;
+  return `${kind === 'item-open' ? 'open' : 'unlocked'}:${itemId}`;
+}
+
 // Records one record's flag role. `set-flag` effects produce; `flag-set`
-// conditions and `requires` string lists consume.
+// conditions, `item-open`/`item-unlocked` conditions and `requires` string
+// lists consume.
 function collectRecord(
   record: Record<string, unknown>,
   path: string,
@@ -52,6 +63,11 @@ function collectRecord(
     } else {
       usages.push({ flag, path, entry: label });
     }
+    return;
+  }
+  const lockFlag = lockFlagOf(record);
+  if (lockFlag !== undefined) {
+    usages.push({ flag: lockFlag, path, entry: label });
     return;
   }
   const requires = record['requires'];

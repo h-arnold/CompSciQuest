@@ -57,7 +57,7 @@ describe('hidden fixture contents (application-and-ui.md §5.1)', () => {
 
     expect(
       visible.has(DUCK_ITEM_ID),
-      'container-open:true must reveal the fixture contents',
+      'open: true must reveal the fixture contents',
     ).toBe(true);
   });
 
@@ -238,7 +238,7 @@ describe('hidden fixture contents (application-and-ui.md §5.1)', () => {
     expect(text).not.toContain('Inside:');
   });
 
-  it('DUCK-26: open sets container-open and close clears it without a contents line', () => {
+  it('DUCK-26: open sets open: and close clears it without a contents line', () => {
     const bundle = fixtureBundle();
     const state = fixtureState({ [unlockedFlag(FIXTURE_ITEM_ID)]: true });
 

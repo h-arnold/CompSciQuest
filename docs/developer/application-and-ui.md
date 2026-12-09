@@ -160,12 +160,6 @@ export interface TargetedPut {
   readonly destroysItem?: boolean;
 }
 
-export interface UnlockKey {
-  readonly itemId: string; // an accepted key item
-  readonly effects?: readonly Effect[]; // applied in order after the unlock flag
-  readonly text?: string; // success line for this key; outranks `unlockText`
-}
-
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
@@ -183,6 +177,10 @@ export interface ItemDefinition {
     readonly blocked?: ConditionalText;
   }; // authored prose for a code-owned AUTHORED_USES row; omit when absent (§5.2)
   readonly unlockText?: ConditionalText; // authored success line for a successful unlock, read from the unlock's target item; omit when absent (§5.2)
+  readonly fixture?: 'door' | 'container'; // an openable fixture; a `container` reveals held contents when opened (§5.1)
+  readonly lockable?: boolean; // default true when `fixture` is present; `open` requires an unlock first (§5.1)
+  readonly locked?: boolean; // default true when lockable; `locked: false` seeds `unlocked:<id>` at new game (§5.1)
+  readonly unlockedBy?: readonly string[]; // carried items the lock accepts; omit to accept any carried item, `[]` accepts none (§5.1, §5.2, areas.md §7)
   readonly targetedUses?: readonly {
     readonly targetId: string;
     readonly roomId: string;
@@ -190,7 +188,6 @@ export interface ItemDefinition {
     readonly effects: readonly Effect[];
   }[]; // optional targeted `use <item> on <target>` rows; omit when absent (§5.2, areas.md §7)
   readonly targetedPuts?: readonly TargetedPut[]; // optional `put <item> into <target>` rows declared on the target item; omit when absent (§5.2, areas.md §7)
-  readonly unlockKeys?: readonly UnlockKey[]; // optional key rows the lock accepts, declared on the target item; `[]` accepts nothing; omit for the generic unlock (§5.1, §5.2, areas.md §7)
   readonly collection?: 'duck'; // a collectible duck; omit otherwise
 }
 ```
@@ -504,9 +501,9 @@ Doors and containers have dedicated verbs in v1 rather than relying solely on
 
 | Command                                                  | Meaning                                                     | Flag effect                                                                                    |
 | -------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `open <target>`                                          | Open an unlocked door or container                          | `door-open:<itemId>` / `container-open:<itemId>` = `true`                                      |
-| `close <target>`                                         | Close an open door or container                             | the same flag = `false`                                                                        |
-| `unlock <item> <target>` / `unlock <item> with <target>` | Use a key-like item; sets the action flag but does not open | `door-unlocked:<targetId>` / `container-unlocked:<targetId>` = `true`                          |
+| `open <target>`                                          | Open an unlocked fixture                                    | `open:<itemId>` = `true`                                                                       |
+| `close <target>`                                         | Close an open fixture                                       | the same flag = `false`                                                                        |
+| `unlock <item> <target>` / `unlock <item> with <target>` | Use a key-like item; sets the action flag but does not open | `unlocked:<targetId>` = `true`                                                                 |
 | `put <item> <target>` / `place <item> <target>`          | Place a visible item or scenery on a visible target         | `transfer-item` (room for a matched row or scenery, else target); `remove-item` if destructive |
 
 A bare `unlock <target>` with one resolvable visible target and no acting item
@@ -514,9 +511,9 @@ gets a friendly in-voice reply pointing at the needed key and the item-first
 order instead of the generic unparsed message; that reply is feedback only and
 leaves every flag, item and lock as it was.
 
-A target's declared `unlockKeys` (§3.2) narrows which keys its lock accepts; an
-undeclared key is refused in world and changes nothing. §5.2 owns the handler
-order, the refusal lines and the success reply.
+A target's declared `unlockedBy` (§3.2) narrows which keys its lock accepts; a
+key outside the list is refused in world and changes nothing. §5.2 owns the
+handler order, the refusal lines and the success reply.
 
 The `flags` convention and the one-owner-per-item rule are owned by
 [storage-schema.md §3.3](storage-schema.md#33-invariants). Handlers check their
@@ -547,14 +544,16 @@ the once-per-state refusal, while a reversible pair runs again once another
 action clears its flag.
 
 An item whose declared `initialRoom` names a non-portable fixture stays hidden
-from name resolution and `take` until `container-open:<fixtureId>` is true;
-opening the fixture emits one engine-generated line naming its contents, with
-each revealed handleable item name in bold Markdown through the existing
-Markdown-block `message` channel and no authored card prose for that reveal. An
-item placed into a fixture during play stays nameable and retrievable while the
-fixture is closed: `put` transfers it without setting
-`container-open:<fixtureId>`. The unlock/open/close/put/take cycle keeps its
-flags and item transfers as described above.
+from name resolution and `take` until `open:<fixtureId>` is true: held-item
+visibility reads the `open:` flag for every fixture, door or container alike.
+Opening a `container` fixture emits one engine-generated line naming its
+contents, with each revealed handleable item name in bold Markdown through the
+existing Markdown-block `message` channel and no authored card prose for that
+reveal. A `door` fixture, or a contents-holding item that declares no `fixture`,
+speaks the plain open line instead. An item placed into a fixture during play
+stays nameable and retrievable while the fixture is closed: `put` transfers it
+without setting `open:<fixtureId>`. The unlock/open/close/put/take cycle keeps
+its flags and item transfers as described above.
 
 An item still required by an unsolved puzzle is protected from the generic
 transfer paths. The same protection covers gate items for exits the player
@@ -722,35 +721,34 @@ refusal (§5.4). This is the runtime allowance for the authored
 trace, whose rows act on room items and scenery without an intervening `take`
 ([walkthrough.md §8.6](../content/walkthrough.md#86-trace-pinned-verb-action-rows-the-w6-contract)).
 
-A successful `unlock <item> <target>` sets the unlock flag on the target and
-emits one `message` effect: the target's resolved `unlockText` when present,
-otherwise the exact fallback "You unlock it." The field is read from the item
-being unlocked, not from the key; the failure paths keep their fixed nudges.
-An `unlock` of a target whose unlock flag is already `true` emits exactly one
-fixed `message`, "It is already unlocked.", and writes no flag: the authored
-`unlockText` is not repeated and no state changes. An absent or `false` flag
-keeps the successful path above.
+A successful `unlock <item> <target>` sets `unlocked:<targetId>` and emits one
+`message` effect: the target's resolved `unlockText` when present, otherwise the
+exact fallback "You unlock it." The field is read from the item being unlocked,
+not from the key; the failure paths keep their fixed nudges. An `unlock` of a
+target that is already unlocked emits exactly one fixed `message`, "It is
+already unlocked.", and writes no flag: the authored `unlockText` is not
+repeated and no state changes. A target is already unlocked when
+`unlocked:<targetId>` is `true`, or when its card declares `lockable: false`:
+`lockable: false` wins over `locked: true`, so no lock is ever turned on it. For
+a lockable target, an absent or `false` flag keeps the successful path above.
 
-A target may declare the keys its lock accepts with `unlockKeys` (§3.2),
+A target may declare the keys its lock accepts with `unlockedBy` (§3.2),
 mirroring `targetedUses` and `targetedPuts`; the engine hard-codes no key ID.
-Existing gates keep their order
-and fixed friendly lines: the non-portable item nudge, the key-carried check,
-the target-visibility check and the already-unlocked check. When the target
-declares `unlockKeys`, only a row whose `itemId` equals the typed item is
-accepted. A match sets `<prefix>-unlocked:<targetId>` true, applies the row's
-`effects` in declared order, then emits one reply message: the row's `text`,
-else the target's resolved `unlockText`, else `You unlock it.`. The key is not
-consumed and the door is not opened. For a declared list the row's `text`
-therefore outranks the target's `unlockText`.
+Existing gates keep their order and fixed friendly lines: the non-portable item
+nudge, the key-carried check, the target-visibility check and the
+already-unlocked check. When the target declares `unlockedBy`, only a typed item
+whose ID is in that list is accepted. A match sets `unlocked:<targetId>` true
+and emits one reply message: the target's resolved `unlockText`, else
+`You unlock it.`. The key is not consumed and the fixture is not opened.
 
 A non-matching key against a non-empty list emits one in-world message naming
 the declared key or keys, for example `The practice cabinet only turns for the
-practice key.`, and changes nothing: no flag, no effects. An explicitly empty
-list (`unlockKeys: []`) declares a lock that accepts nothing and emits one
+practice key.`, and changes nothing: no flag is written. An explicitly empty
+list (`unlockedBy: []`) declares a lock that accepts nothing and emits one
 in-world message, for example `The practice cabinet has no lock to turn.`, with
-no flag and no effects. A target with no `unlockKeys` keeps the generic
-behaviour above, so existing keyless containers stay openable. No path throws,
-including a missing item or target definition, an empty ID or an empty row.
+no flag written. A target with no `unlockedBy` keeps the generic behaviour
+above, so any carried item turns it. No path throws, including a missing item or
+target definition, an empty ID or an empty list.
 
 A small authored-use table handles bare `use <item>` with no target: the
 calibration dial in `room-assistance-records`, the practice bell in
@@ -1659,7 +1657,7 @@ export interface ConditionEvaluator {
   ): boolean;
 }
 
-// src/core/rules/Precondition.ts — the subset usable on actions and exits
+// src/core/rules/Precondition.ts — a narrower named subset of Condition
 export type Precondition = Condition & {
   readonly kind:
     | 'flag-set'
@@ -1696,7 +1694,7 @@ export interface World {
 export interface Exit {
   readonly direction: Direction;
   readonly targetRoomId: string;
-  readonly preconditions: readonly Precondition[];
+  readonly preconditions: readonly Condition[];
 }
 
 // src/core/commands/ItemText.ts — the one resolved view of an item's text;

@@ -262,7 +262,7 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
         reason: 'left room',
       },
       { type: 'hint-penalty-applied', hintId: 'hint-pattern', delta: -1 },
-      { type: 'flag-changed', flag: 'door-open:door-1', value: true },
+      { type: 'flag-changed', flag: 'open:door-1', value: true },
       {
         type: 'item-moved',
         itemId: 'lamp',

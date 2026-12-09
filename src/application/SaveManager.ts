@@ -19,7 +19,9 @@ const CURSOR_KEY = `${SLOT_KEY_ROOT}:auto:cursor`;
 const FIRST_SLOT = 1;
 const LAST_SLOT = 5;
 const SLOT_BANKS = ['manual', 'auto'] as const;
-const DOOR_FLAG_PREFIX = 'door-open:';
+// The unified fixture state pair (storage-schema.md §3.3, §8.1). Every key
+// under these prefixes must name a declared item; older prefixes are ignored.
+const LOCK_FLAG_PREFIXES = ['open:', 'unlocked:'] as const;
 const ENTITY_RECORD_KEYS = [
   'rooms',
   'npcs',
@@ -318,16 +320,22 @@ function hasValidProgressReferences(
   );
 }
 
+// The unified open/unlock pair is validated symmetrically: each key under
+// either prefix carries a non-empty item ID that the bundle declares. Old
+// door/container prefixes are unknown extra flags and stay unvalidated
+// (storage-schema.md §8.1; unified-locking §8 has no shim).
 function hasValidFlagReferences(
   state: GameStateDto,
   bundle: ContentBundle,
 ): boolean {
-  return Object.keys(state.flags)
-    .filter((flag) => flag.startsWith(DOOR_FLAG_PREFIX))
-    .every((flag) => {
-      const itemId = flag.slice(DOOR_FLAG_PREFIX.length);
-      return itemId.length > 0 && bundle.items.getById(itemId) !== undefined;
-    });
+  return Object.keys(state.flags).every((flag) => {
+    const prefix = LOCK_FLAG_PREFIXES.find((candidate) =>
+      flag.startsWith(candidate),
+    );
+    if (prefix === undefined) return true;
+    const itemId = flag.slice(prefix.length);
+    return itemId.length > 0 && bundle.items.getById(itemId) !== undefined;
+  });
 }
 
 function hasValidReferences(

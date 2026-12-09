@@ -57,7 +57,7 @@ function bareState(): GameState {
 
 function permissiveState(): GameState {
   return makeParserState({
-    flags: { [`door-unlocked:${DOOR_ID}`]: true },
+    flags: { [`unlocked:${DOOR_ID}`]: true },
   });
 }
 
@@ -66,20 +66,18 @@ function permissiveState(): GameState {
 // visible) comes from the makeParserState defaults, as in permissiveState().
 function lockedState(): GameState {
   return makeParserState({
-    flags: { [`door-unlocked:${DOOR_ID}`]: false },
+    flags: { [`unlocked:${DOOR_ID}`]: false },
   });
 }
-
-type FlagPrefix = 'door' | 'container';
 
 // Unlocked but already open: the only unmet precondition is "target already
 // open" (application-and-ui.md §5.1). Both the action flag and its unlock flag
 // are set so no other reason can account for a blocked message.
-function alreadyOpenState(targetId: string, prefix: FlagPrefix): GameState {
+function alreadyOpenState(targetId: string): GameState {
   return makeParserState({
     flags: {
-      [`${prefix}-unlocked:${targetId}`]: true,
-      [`${prefix}-open:${targetId}`]: true,
+      [`unlocked:${targetId}`]: true,
+      [`open:${targetId}`]: true,
     },
   });
 }
@@ -117,7 +115,7 @@ describe('verb handlers', () => {
         command: { kind: 'open', targetId: DOOR_ID },
         expected: {
           kind: 'set-flag',
-          flag: `door-open:${DOOR_ID}`,
+          flag: `open:${DOOR_ID}`,
           value: true,
         },
       },
@@ -125,7 +123,7 @@ describe('verb handlers', () => {
         command: { kind: 'close', targetId: DOOR_ID },
         expected: {
           kind: 'set-flag',
-          flag: `door-open:${DOOR_ID}`,
+          flag: `open:${DOOR_ID}`,
           value: false,
         },
       },
@@ -140,7 +138,7 @@ describe('verb handlers', () => {
         state: lockedState(),
         expected: {
           kind: 'set-flag',
-          flag: `door-unlocked:${DOOR_ID}`,
+          flag: `unlocked:${DOOR_ID}`,
           value: true,
         },
       },
@@ -201,23 +199,20 @@ describe('verb handlers', () => {
     const alreadyOpenCases: ReadonlyArray<{
       readonly command: Command;
       readonly targetId: string;
-      readonly prefix: FlagPrefix;
     }> = [
       {
         command: { kind: 'open', targetId: DOOR_ID },
         targetId: DOOR_ID,
-        prefix: 'door',
       },
       {
         command: { kind: 'open', targetId: CHEST_ID },
         targetId: CHEST_ID,
-        prefix: 'container',
       },
     ];
-    for (const { command, targetId, prefix } of alreadyOpenCases) {
-      const state = alreadyOpenState(targetId, prefix);
+    for (const { command, targetId } of alreadyOpenCases) {
+      const state = alreadyOpenState(targetId);
       const before = stateSnapshot(state);
-      const flag = `${prefix}-open:${targetId}`;
+      const flag = `open:${targetId}`;
       const handler = table.getCommandHandler(command);
       if (!handler) {
         throw new Error(

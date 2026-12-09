@@ -440,101 +440,138 @@ function putMeaningFindings(
   return found;
 }
 
-// Reference checks for one unlock row: the key id must be non-empty, declare
-// an item in the card set and not name the lock itself.
-function unlockKeyReferenceFindings(
+// The item-card lock fields (unified-locking §2.2/§2.3; application-and-ui.md
+// §3.2). They are legal only on `items` entries.
+const LOCK_FIELDS = ['fixture', 'lockable', 'locked', 'unlockedBy'] as const;
+
+function itemLockEntryFindings(
   item: CardEntry,
-  row: Record<string, unknown>,
   itemIds: ReadonlySet<string>,
-  declaringId: string,
+  items: readonly CardEntry[],
 ): readonly Finding[] {
   const found: Finding[] = [];
+  const declaringId = asText(item.data['id']);
   const push = (message: string): void => {
     found.push(finding(item.path, item.entry, message, 'content-ids'));
   };
-  const keyId = asText(row['itemId']);
-  if (keyId.length === 0) {
-    push('unlockKeys row itemId must be non-empty and name a declared item');
-    return found;
+  // §2.2: the removed row list is not silently ignored; it points at the
+  // replacement field.
+  if (Object.hasOwn(item.data, 'unlockKeys')) {
+    push(`unlockKeys is no longer supported; use unlockedBy instead`);
   }
-  if (!itemIds.has(keyId)) {
-    push(`unlockKeys itemId '${keyId}' names no item in the card set`);
-  }
-  if (keyId === declaringId) {
-    push(
-      `unlockKeys row on '${declaringId}' names its declaring item as itemId`,
-    );
-  }
-  return found;
-}
-
-// Effect-kind and reply-source checks for one unlock row.
-function unlockKeyMeaningFindings(
-  item: CardEntry,
-  row: Record<string, unknown>,
-  effects: readonly Record<string, unknown>[],
-): readonly Finding[] {
-  const found: Finding[] = [];
-  const push = (message: string): void => {
-    found.push(finding(item.path, item.entry, message, 'content-ids'));
-  };
-  for (const effect of effects) {
-    const kind = asText(effect['kind']);
-    if (!EFFECT_KINDS.has(kind)) {
-      push(`unknown effect kind '${kind}' in unlockKeys`);
-    }
-  }
-  const replySources = [
-    asText(row['text']).length > 0,
-    effects.some((effect) => asText(effect['kind']) === 'message'),
-  ].filter(Boolean).length;
-  if (replySources > 1) {
-    push(
-      'unlockKeys row has more than one reply source: use text or a message effect, not both',
-    );
-  }
-  return found;
-}
-
-// Authoring meaning checks for the generic `unlockKeys` field, mirroring
-// targetedPutFindings. Rows are declared on the lock item and `itemId` names an
-// accepted key, so the declaring item is the target and naming it is a
-// self-reference (content-toolchain.md §4).
-export function unlockKeyFindings(cards: ParsedCardSet): readonly Finding[] {
-  const items = collection(cards, 'items');
-  const itemIds = idsOf(items);
-  const found: Finding[] = [];
+  // §3: every key is a non-empty ID naming a declared item other than the
+  // declaring lock; a repeated ID is one finding, not one per entry.
+  const keys = asArray(item.data['unlockedBy']);
   const seenKeys = new Set<string>();
   const reportedKeys = new Set<string>();
-  for (const item of items) {
-    const declaringId = asText(item.data['id']);
-    const rows = asObjectArray(item.data['unlockKeys']);
-    for (const row of rows) {
+  for (const key of keys) {
+    const keyId = asText(key);
+    if (keyId.length === 0) {
+      push(`unlockedBy entry on '${declaringId}' must be a non-empty item ID`);
+      continue;
+    }
+    if (!itemIds.has(keyId)) {
+      push(`unlockedBy entry '${keyId}' names no item in the card set`);
+    }
+    if (keyId === declaringId) {
+      push(`unlockedBy on '${declaringId}' names its declaring item`);
+    }
+    if (seenKeys.has(keyId) && !reportedKeys.has(keyId)) {
+      reportedKeys.add(keyId);
+      push(`duplicate unlockedBy entry '${keyId}' on '${declaringId}'`);
+    }
+    seenKeys.add(keyId);
+  }
+  // §4: an item that declares lock state, or is a non-portable owner of
+  // authored contents, must say which fixture it is. One finding per item.
+  const hasLockField = LOCK_FIELDS.some(
+    (field) => field !== 'fixture' && Object.hasOwn(item.data, field),
+  );
+  const hasOwnedContents = items.some(
+    (other) =>
+      asText(other.data['initialRoom']) === declaringId &&
+      asText(other.data['id']) !== declaringId,
+  );
+  if (
+    item.data['fixture'] === undefined &&
+    (hasLockField || (hasOwnedContents && item.data['portable'] === false))
+  ) {
+    push(
+      `item '${declaringId}' declares lock state or owns contents but has no fixture; declare fixture: door or container`,
+    );
+  }
+  return found;
+}
+
+function nonItemLockFindings(
+  record: Record<string, unknown>,
+  path: string,
+  entry: string,
+): readonly Finding[] {
+  return LOCK_FIELDS.filter((field) => Object.hasOwn(record, field)).map(
+    (field) =>
+      finding(
+        path,
+        entry,
+        `lock field '${field}' on non-item entry '${entry}'; lock fields belong on item cards`,
+        'content-ids',
+      ),
+  );
+}
+
+// §2.3: scenery and every other non-item entry stay out of the lock system.
+// The walk reaches the card record, its `definition:` and one level of
+// collection entries, skipping `authoring:` blocks and the `items` collection.
+function lockFieldEntryFindings(cards: ParsedCardSet): readonly Finding[] {
+  const found: Finding[] = [];
+  for (const card of cards.cards) {
+    found.push(
+      ...nonItemLockFindings(
+        card.data,
+        card.path,
+        asText(card.data['kind']) || card.path,
+      ),
+    );
+    const definition = asRecord(card.data['definition']);
+    if (definition !== undefined) {
       found.push(
-        ...unlockKeyReferenceFindings(item, row, itemIds, declaringId),
+        ...nonItemLockFindings(
+          definition,
+          card.path,
+          asText(definition['id']) || 'definition',
+        ),
       );
-      const keyId = asText(row['itemId']);
-      if (keyId.length > 0) {
-        const duplicateKey = `${declaringId}|${keyId}`;
-        if (seenKeys.has(duplicateKey) && !reportedKeys.has(duplicateKey)) {
-          reportedKeys.add(duplicateKey);
-          found.push(
-            finding(
-              item.path,
-              item.entry,
-              `duplicate unlockKeys row: item '${keyId}' on '${declaringId}'`,
-              'content-ids',
-            ),
-          );
-        }
-        seenKeys.add(duplicateKey);
+    }
+    for (const [key, value] of Object.entries(card.data)) {
+      if (key === 'authoring' || key === 'items' || !Array.isArray(value)) {
+        continue;
       }
-      found.push(
-        ...unlockKeyMeaningFindings(item, row, asObjectArray(row['effects'])),
-      );
+      for (const candidate of value) {
+        const record = asRecord(candidate);
+        if (record === undefined) continue;
+        found.push(
+          ...nonItemLockFindings(
+            record,
+            card.path,
+            asText(record['id']) || key,
+          ),
+        );
+      }
     }
   }
   return found;
+}
+
+// Lock-field gate: the stale `unlockKeys` rename, `unlockedBy` references and
+// duplicates, a fixture-less lock declaration and lock fields on non-items
+// (unified-locking §2.2/§2.3/§3/§4; content-toolchain.md §4).
+export function lockFieldFindings(cards: ParsedCardSet): readonly Finding[] {
+  const items = collection(cards, 'items');
+  const itemIds = idsOf(items);
+  return [
+    ...items.flatMap((item) => itemLockEntryFindings(item, itemIds, items)),
+    ...lockFieldEntryFindings(cards),
+  ];
 }
 
 // Authoring meaning checks for the generic `targetedPuts` field, mirroring

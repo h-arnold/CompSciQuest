@@ -353,23 +353,25 @@ resolution and precedence are owned by
 [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)
 and item protection by [§5.1](application-and-ui.md#51-door-and-container-verbs).
 
-An item may also carry an optional `unlockKeys` array on the target of an
-`unlock <item> <target>`, declaring the key or keys its lock accepts. Each row
-names an accepted key `itemId` and may carry `effects` from the pinned `Effect`
-union and one `text` success line; an explicit empty array declares a lock that
-accepts nothing. The schema fixes the shape
+An item may also declare an openable fixture. `fixture` is `door` or
+`container`: a container reveals its held contents when opened, while a door
+speaks the plain open line. A fixture is lockable by default (`lockable: true`)
+and a lockable fixture starts locked (`locked: true`). `lockable: false` removes
+the lock and wins over `locked: true`; `locked: false` starts it unlocked at new
+game. `unlockedBy` lists the carried items that turn the lock: omit it and any
+carried item unlocks, declare `[]` and the lock accepts nothing. Every listed ID
+names a declared item other than the declaring item, with no duplicates.
+`unlockText` is the success line.
+
+```yaml
+fixture: container
+unlockedBy: [<accepted-key-item-id>]
+```
+
+The schema fixes the shape
 ([content-toolchain.md §2](content-toolchain.md#2-authoring-format)); the
 handler and reply contract are owned by
 [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature).
-
-```yaml
-unlockKeys:
-  - itemId: <accepted-key-item-id>
-    text: <success line for this key>
-  - itemId: <another-key-item-id>
-    effects:
-      - { kind: set-flag, flag: <flag-name>, value: true }
-```
 
 ## 8. Reviewer and playtest checks
 

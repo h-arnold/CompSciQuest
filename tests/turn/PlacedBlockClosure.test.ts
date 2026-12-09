@@ -109,8 +109,8 @@ function placedBlockFixture(): Fixture {
     },
     rooms: { [DEMONSTRATION_ROOM]: { inventory: [CABINET_ID] } },
     flags: {
-      [`container-unlocked:${CABINET_ID}`]: true,
-      [`container-open:${CABINET_ID}`]: true,
+      [`unlocked:${CABINET_ID}`]: true,
+      [`open:${CABINET_ID}`]: true,
     },
     progress: [
       {
@@ -363,8 +363,8 @@ describe('WR4-B1: a placed practice block stays findable and retrievable', () =>
             lives: 3,
           },
           rooms: { [DEMONSTRATION_ROOM]: { inventory: [CABINET_ID] } },
-          // The cabinet is present and unlocked, but container-open is absent.
-          flags: { [`container-unlocked:${CABINET_ID}`]: true },
+          // The cabinet is present and unlocked, but open: is absent.
+          flags: { [`unlocked:${CABINET_ID}`]: true },
           progress: [
             {
               worldId: 'world-stub',
@@ -455,7 +455,7 @@ describe('GLO-S5 — proper names take no article in the examine container line'
         [DEMONSTRATION_ROOM]: { inventory: [CABINET_ID] },
         [CABINET_ID]: { inventory: [BLOCK_ID] },
       },
-      flags: { [`container-open:${CABINET_ID}`]: true },
+      flags: { [`open:${CABINET_ID}`]: true },
       progress: [
         {
           worldId: 'world-stub',

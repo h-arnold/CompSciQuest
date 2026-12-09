@@ -12,10 +12,10 @@ import { parseCardSet } from './schema.ts';
 import { sharedFindings } from './adapt.ts';
 import {
   finding,
+  lockFieldFindings,
   normalisedCards,
   targetedPutFindings,
   targetedUseFindings,
-  unlockKeyFindings,
 } from './gates/common.ts';
 import { checkContentIds } from './gates/contentIds.ts';
 import { checkQuiz } from './gates/quiz.ts';
@@ -72,7 +72,7 @@ export function validateCards(
     ...checkFlagGraph(normalised),
     ...targetedUseFindings(normalised),
     ...targetedPutFindings(normalised),
-    ...unlockKeyFindings(normalised),
+    ...lockFieldFindings(normalised),
     ...sharedFindings(normalised, options),
     ...uncheckedFindings(normalised, options),
   ];

@@ -158,8 +158,8 @@ teleport or flag reset can revert it.
 
 **Critical authoring rule:** requirements must be _action-set flags_, not mere
 possession. "Has the brass key" must not auto-solve "unlock the door"; the
-`use key on door` handler sets `door-unlocked`, and _that flag_ is a
-requirement. A possession check is only valid for puzzles whose solution
+`unlock key with door` handler sets `unlocked:<door-item-id>`, and _that flag_
+is a requirement. A possession check is only valid for puzzles whose solution
 genuinely is carrying something to a place.
 
 ## 4. Puzzle Dependency Graph

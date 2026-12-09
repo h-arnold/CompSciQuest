@@ -155,6 +155,12 @@ export function createInitial(
     throw new Error(`Area '${area.id}' has no room '${area.startRoomId}'.`);
   }
   const topics = bundle.specTopics.getByAreaId(world.id, area.id);
+  // unified-locking §2.2/§6.3: a fixture authored `locked: false` starts
+  // unlocked. Only the unlocked flag is seeded; open stays absent.
+  const initialFlags: Record<string, boolean> = {};
+  for (const item of bundle.items.all) {
+    if (item.locked === false) initialFlags[`unlocked:${item.id}`] = true;
+  }
   const roomState: Record<string, { inventory: string[] }> = Object.fromEntries(
     bundle.rooms.all.map((entry) => [entry.id, { inventory: [] as string[] }]),
   );
@@ -207,7 +213,7 @@ export function createInitial(
     hints: {},
     quiz: { questionIds: [], index: 0, correctCount: 0, answers: [] },
     quizAttempts: {},
-    flags: {},
+    flags: initialFlags,
     progress: [
       {
         worldId: world.id,

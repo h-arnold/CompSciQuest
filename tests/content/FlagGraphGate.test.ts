@@ -20,7 +20,7 @@ import {
 import { XOR_ONE_DISH } from '../fixtures/booleProducers';
 
 const ORPHAN = 'flag-orphan';
-const ENGINE_LOCK = 'door-unlocked:item-register-cache';
+const ENGINE_LOCK = 'unlocked:item-register-cache';
 
 function flagFindings(findings: readonly Finding[]): string {
   return findingText(
@@ -66,7 +66,7 @@ describe('flag-graph gate (content-toolchain.md §4)', () => {
     const cards = conformingCardSet();
     const hazards = cardText(cards, HAZARDS_PATH).replace(
       'flag: cooling-fitted',
-      'flag: door-unlocked:item-register-cache',
+      'flag: unlocked:item-register-cache',
     );
     const findings = await findingsOf(withCard(cards, HAZARDS_PATH, hazards));
     expect(flagFindings(findings)).not.toContain(ENGINE_LOCK);

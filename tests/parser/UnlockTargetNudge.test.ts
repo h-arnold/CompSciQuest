@@ -24,7 +24,7 @@ import {
 // Pinned once: the accepted in-world nudge for the one-target unlock form.
 const NUDGE = 'That lock wants a key in hand. Try the key first.';
 const GENERIC_REFUSAL = "I don't understand that.";
-const UNLOCK_FLAG = `container-unlocked:${W7_CABINET_ID}`;
+const UNLOCK_FLAG = `unlocked:${W7_CABINET_ID}`;
 
 function handleRaw(
   table: VerbTableLike,
