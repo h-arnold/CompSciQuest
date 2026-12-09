@@ -17,7 +17,6 @@ import {
   isEquivalentName,
   resolveNameDetailed,
 } from './NameMatching.ts';
-import { SCENERY, type LegacySceneryEntry } from './Scenery.ts';
 
 const WORLD_SCOPE: NameScope = { kind: 'world' };
 const AREA_SCOPE: NameScope = { kind: 'area' };
@@ -130,10 +129,8 @@ interface IndexedOwner {
   readonly areaId?: string;
   // The room that owns a scenery entry, used by the scenery filter.
   readonly roomId?: string;
-  // Card scenery and the transitional code table are both indexed; a card
-  // entry is the canonical owner of an ID.
+  // The card entry that owns a scenery ID.
   readonly scenery?: SceneryDefinition;
-  readonly legacyScenery?: LegacySceneryEntry;
 }
 
 // Opaque to callers: only this module's functions read it. `visibleItems`
@@ -184,10 +181,8 @@ export function buildNameIndex(bundle: ContentBundle): NameIndex {
       ...(actor.areaId !== undefined && { areaId: actor.areaId }),
     });
   }
-  const cardSceneryIds = new Set<string>();
   for (const room of bundle.rooms.all) {
     for (const entry of roomSceneryOf(room)) {
-      cardSceneryIds.add(entry.id);
       owners.push({
         id: entry.id,
         kind: 'scenery',
@@ -198,19 +193,6 @@ export function buildNameIndex(bundle: ContentBundle): NameIndex {
       });
     }
   }
-  // The transitional table stays readable until the content migration deletes
-  // it; a card entry with the same ID wins, so one ID has one owner (RS-03).
-  for (const entry of SCENERY) {
-    if (cardSceneryIds.has(entry.id)) continue;
-    owners.push({
-      id: entry.id,
-      kind: 'scenery',
-      ownerKind: 'scenery',
-      names: scopedNames(entry.aliases, roomScope([entry.roomId])),
-      roomId: entry.roomId,
-      legacyScenery: entry,
-    });
-  }
   return {
     owners,
     visibleItems: (state) => itemVisibility.visibleInRoom(state, bundle),
@@ -219,14 +201,12 @@ export function buildNameIndex(bundle: ContentBundle): NameIndex {
 
 // The scenery a room offers, read from the one index. InteractionRules uses
 // this for candidates, visibility, descriptions and display names, so the card
-// field and the transitional SCENERY table have a single reader.
+// field has a single reader.
 export interface SceneryOwner {
   readonly id: string;
   readonly aliases: readonly ScopedAlias[];
   // The card description, selected through selectText at read time.
   readonly description?: ConditionalText;
-  // The transitional code-table entry, until the content migration deletes it.
-  readonly legacyEntry?: LegacySceneryEntry;
 }
 
 export function sceneryOwnersIn(
@@ -240,9 +220,6 @@ export function sceneryOwnersIn(
       aliases: owner.names,
       ...(owner.scenery !== undefined && {
         description: owner.scenery.description,
-      }),
-      ...(owner.legacyScenery !== undefined && {
-        legacyEntry: owner.legacyScenery,
       }),
     };
   });

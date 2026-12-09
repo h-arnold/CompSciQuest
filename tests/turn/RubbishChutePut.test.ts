@@ -22,6 +22,7 @@ import {
   plainTextOf,
   putEffects,
 } from '../fixtures/putSeam';
+import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 import {
   BELL_BOARD_ID,
   CARTRIDGE_ID,
@@ -323,7 +324,11 @@ describe('put seam extension (application-and-ui.md §5.1/§5.2)', () => {
       inventory: [SHED_PLATE_ID],
       roomInventory: { [COLOUR_COURT_ID]: [] },
     });
-    const bundle = chuteBundle({ items: [chuteItem(), shedPlateItem()] });
+    const bundle = withRoomScenery(
+      chuteBundle({ items: [chuteItem(), shedPlateItem()] }),
+      COLOUR_COURT_ID,
+      [generatedScenery(PLATE_FRAME_ID)],
+    );
 
     const effects = putEffects(state, bundle, SHED_PLATE_ID, PLATE_FRAME_ID);
 

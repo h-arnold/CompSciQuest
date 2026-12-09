@@ -91,8 +91,8 @@ describe('room scenery reads the bundle (plan §5)', () => {
   });
 
   it('RS-03: sceneryDisplayName comes from the card entry, not the code-owned table', () => {
-    // scenery-section-lights still exists in SCENERY.ts and calls itself
-    // 'section lights'; the card entry is the canonical owner.
+    // The card entry is the only owner of scenery-section-lights; the fixture
+    // below gives it the display alias 'glass lights'.
     const legacyId = 'scenery-section-lights';
     const bundle = sceneryBundle([
       {

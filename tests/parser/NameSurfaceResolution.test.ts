@@ -11,9 +11,11 @@ import { resolveScenery } from '../../src/core/commands/InteractionRules';
 import { createNameResolver } from '../../src/core/commands/NameResolver';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
+import type { SceneryDefinition } from '../../src/content/SceneryDefinition';
 import type { GameState } from '../../src/core/GameState';
 import { scopedAliases, type AliasInput } from '../fixtures/aliases';
 import { KEY_A, makeParserBundle, makeParserState } from '../fixtures/parser';
+import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 import {
   USE_SEAM_ROOM_ID,
   useSeamBundle,
@@ -49,13 +51,14 @@ interface Scene {
 function scene(
   items: readonly ItemDefinition[],
   roomId: string = USE_SEAM_ROOM_ID,
+  roomScenery: readonly SceneryDefinition[] = [],
 ): Scene {
   return {
     state: useSeamState({
       roomId,
       roomInventory: items.map((entry) => entry.id),
     }),
-    bundle: useSeamBundle(items),
+    bundle: withRoomScenery(useSeamBundle(items), roomId, roomScenery),
   };
 }
 
@@ -213,6 +216,7 @@ describe('name resolution across items and scenery', () => {
     const { state, bundle } = scene(
       [fixtureItem('item-frame', 'Frame')],
       COLOUR_COURT,
+      [generatedScenery(PLATE_FRAME)],
     );
 
     // Harness guard: the scenery alias resolves in this room on its own.

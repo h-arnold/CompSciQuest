@@ -92,8 +92,8 @@ export function interactionFlagsForItem(
 }
 
 // The scenery a room offers, read from the one name index in NameScoping:
-// card entries plus the transitional code table, merged by ID (plan §5). The
-// matrix names this helper, so every other scenery read delegates here.
+// card entries only (plan §5). The matrix names this helper, so every other
+// scenery read delegates here.
 export function sceneryInRoom(
   bundle: ContentBundle,
   roomId: string,
@@ -102,7 +102,7 @@ export function sceneryInRoom(
 }
 
 // The scenery candidates a room offers to the shared matcher, read from the
-// one index so the SCENERY table and the card field have a single reader.
+// one index so the card field has a single reader.
 export function sceneryCandidates(
   bundle: ContentBundle,
   roomId: string,
@@ -143,20 +143,15 @@ export function isSceneryVisible(
 }
 
 // Card descriptions are conditional text, so selection is the shared
-// selectText. The transitional table keeps its describe callback, and a static
-// legacy description is the last fallback.
+// selectText.
 export function describeScenery(
   context: TurnContext,
   targetId: string,
 ): string | undefined {
   const entry = sceneryOwner(context, targetId);
-  if (entry?.legacyEntry?.describe !== undefined) {
-    return entry.legacyEntry.describe(context.state);
-  }
-  if (entry?.description !== undefined) {
-    return selectText(entry.description, context);
-  }
-  return entry?.legacyEntry?.description;
+  return entry?.description === undefined
+    ? undefined
+    : selectText(entry.description, context);
 }
 
 // The first registered alias is the player-facing name for a scenery target.

@@ -43,6 +43,7 @@ import {
   useSeamBundle,
   useSeamState,
 } from '../fixtures/useSeamFixtures';
+import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 
 // Pinned once: the fixed refusal the handler emits when the seam contributes
 // nothing. Stated in no design document (branch matrix Gaps 3); the row pins
@@ -194,13 +195,15 @@ describe('plain-use seam — bare use falls through to useText (content-toolchai
   it('W7F-05: a bare use whose phrase resolves to a scenery id keeps the fixed refusal and changes nothing', async () => {
     // W7F-05 sub-case (refusal preserved — the seam does not widen), pinned
     // for code-reviewer finding 2 (slice w7-followups): the phrase resolves
-    // to the engine-constant room-scoped scenery row 'scenery-arrival-register'
-    // (InteractionRules.ts SCENERY, roomId 'room-arrival'), so
-    // bundle.items.getById misses inside useInteraction's plain-use fallback
-    // and the handler's fixed refusal stands.
+    // to the room-scoped scenery 'scenery-arrival-register' declared on the
+    // room-arrival card, so bundle.items.getById misses inside
+    // useInteraction's plain-use fallback and the handler's fixed refusal
+    // stands.
     const table = await loadVerbTable();
     const state = useSeamState({ roomId: 'room-arrival' });
-    const bundle = useSeamBundle([]);
+    const bundle = withRoomScenery(useSeamBundle([]), 'room-arrival', [
+      generatedScenery('scenery-arrival-register'),
+    ]);
     const before = stateSnapshot(state);
     const command = useCommandFrom('use register', state, bundle);
     // Harness guard: the phrase resolved to the scenery id, not an item.

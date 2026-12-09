@@ -11,7 +11,6 @@ import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import { putInteraction } from '../../src/core/commands/InteractionRules';
 import { useInteraction } from '../../src/core/commands/InteractionRules';
 import type { Command } from '../../src/core/commands/Command';
-import { SCENERY } from '../../src/core/commands/Scenery';
 import { describeTarget } from '../../src/core/commands/verbs/shared';
 import type { GameState } from '../../src/core/GameState';
 import type { TurnContext } from '../../src/core/TurnContext';
@@ -29,6 +28,7 @@ import {
   stateSnapshot,
 } from '../fixtures/conditionalItems';
 import { scopedAliases } from '../fixtures/aliases';
+import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 
 // The resolved view shape from conditional-text.md §Runtime contract,
 // mirroring `ResolvedItemText` in src/core/commands/ItemText.ts. Declared
@@ -446,18 +446,17 @@ describe('conditional item text — out-of-scope fields stay literal (CT-ITEM-18
     ).toEqual({ kind: 'message', text: GUIDE_LINE });
     expect(stateSnapshot(actorState)).toBe(actorBefore);
 
-    const scenery = SCENERY.find((entry) => entry.id === 'scenery-plate-frame');
-    if (scenery === undefined) {
-      throw new Error('The scenery catalogue must carry scenery-plate-frame.');
-    }
+    const scenery = generatedScenery('scenery-plate-frame');
     const sceneryState = ctState({
       roomId: 'room-colour-court',
       flags: { [LIT_FLAG]: true },
     });
     const sceneryBefore = stateSnapshot(sceneryState);
-    const sceneryContext = ctContext(sceneryState, ctBundle([]), {
-      kind: 'look',
-    });
+    const sceneryContext = ctContext(
+      sceneryState,
+      withRoomScenery(ctBundle([]), 'room-colour-court', [scenery]),
+      { kind: 'look' },
+    );
     expect(describeTarget(sceneryContext, scenery.id)).toEqual({
       kind: 'message',
       text: scenery.description,

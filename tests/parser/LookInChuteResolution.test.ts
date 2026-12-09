@@ -15,8 +15,10 @@ import {
   maidActor,
   maidState,
 } from '../fixtures/rubbishChute';
+import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 
-// Engine-constant scenery in room-warp-walk (InteractionRules.ts SCENERY).
+// The warp-walk card carries the section lights the deleted code-owned table
+// used to supply; the real generated entry keeps its ID, aliases and prose.
 const SECTION_LIGHTS_ID = 'scenery-section-lights';
 
 describe('look in resolves to use only for a visible item (application-and-ui.md §5.2)', () => {
@@ -80,7 +82,9 @@ describe('look in resolves to use only for a visible item (application-and-ui.md
 
   it('RC-CMD-10: "look in section lights" stays look when the remainder resolves to scenery', () => {
     const state = chuteState({ roomId: WARP_WALK_ID });
-    const bundle = chuteBundle();
+    const bundle = withRoomScenery(chuteBundle(), WARP_WALK_ID, [
+      generatedScenery(SECTION_LIGHTS_ID),
+    ]);
     // Harness guard: the phrase really resolves, to a scenery ID.
     expect(createNameResolver().resolve('section lights', state, bundle)).toBe(
       SECTION_LIGHTS_ID,
