@@ -1,8 +1,8 @@
 // S2 variant registry: one registry-driven enumerator of variant-bearing text
-// fields for room, item and topic owners, plus boot/authoring parity for its
-// findings (plan §4.1; conditional-text.md §Content pipeline, §Validation;
-// branch-matrix VT-05, VT-06, VT-08, VT-09, VT-10, VT-11, VT-14). Scenery is S3
-// and is not exercised here. All cards and bundles are in-memory literals.
+// fields for room, item, scenery and topic owners, plus boot/authoring parity
+// for its findings (plan §4.1; conditional-text.md §Content pipeline,
+// §Validation; branch-matrix VT-05, VT-06, VT-08, VT-09, VT-10, VT-11, VT-14).
+// All cards and bundles are in-memory literals.
 import { describe, expect, it } from 'vitest';
 import {
   textVariantsOf,
@@ -30,6 +30,7 @@ import {
   OTHER_ITEM_ID,
   ROOM_ID,
   VARIANT_NPCS_PATH,
+  VARIANT_ROOMS_PATH,
   block,
   flagSet,
   variant,
@@ -48,6 +49,7 @@ const ITEM_FIELDS = [
 ] as const;
 
 const TOPIC_ID = 'topic-registry-alpha';
+const SCENERY_ID = 'scenery-registry-rail';
 
 function roomRecord(description: unknown): Data {
   return {
@@ -106,6 +108,39 @@ function cardsWithTopicResponses(responses: readonly unknown[]): ParsedCardSet {
       return parsedCard(card.path, {
         ...card.data,
         conversationTopics: rewritten,
+      });
+    }),
+  );
+}
+
+function sceneryRecord(overrides: Data = {}): Data {
+  return {
+    id: SCENERY_ID,
+    aliases: ['rail'],
+    description: 'A brass rail.',
+    ...overrides,
+  };
+}
+
+function roomWithScenery(scenery: readonly Data[]): Data {
+  return { ...roomRecord('Base room text.'), scenery };
+}
+
+// One card set carrying the fixture room with the supplied scenery entries.
+function cardsWithScenery(scenery: readonly Data[]): ParsedCardSet {
+  const base = variantRoomCards();
+  return parsedSet(
+    ...base.cards.map((card) => {
+      if (card.path !== VARIANT_ROOMS_PATH) return card;
+      const rooms: readonly unknown[] = Array.isArray(card.data['rooms'])
+        ? card.data['rooms']
+        : [];
+      return parsedCard(card.path, {
+        ...card.data,
+        rooms: rooms.map((room) => {
+          const record = asRecord(room);
+          return record?.['id'] === ROOM_ID ? { ...record, scenery } : room;
+        }),
       });
     }),
   );
@@ -267,6 +302,34 @@ describe('one registry-driven variant enumerator (plan §4.1)', () => {
     },
   );
 
+  it.each(GENERIC_CASES)(
+    'VT-11: a scenery description block with %s yields the same generic problem as room and item blocks',
+    (_label, text, pattern) => {
+      const roomProblems = variantTextProblems([roomRecord(text)], [], []);
+      const itemProblems = variantTextProblems(
+        [],
+        [itemRecord({ description: text })],
+        [],
+      );
+      const sceneryProblems = variantTextProblems(
+        [roomWithScenery([sceneryRecord({ description: text })])],
+        [],
+        [],
+      );
+
+      expect(
+        roomProblems.filter((problem) => pattern.test(problem)),
+      ).toHaveLength(1);
+      expect(
+        itemProblems.filter((problem) => pattern.test(problem)),
+      ).toHaveLength(1);
+      expect(
+        sceneryProblems.filter((problem) => pattern.test(problem)),
+        `the scenery block must yield the generic problem (${sceneryProblems.join('; ')})`,
+      ).toHaveLength(1);
+    },
+  );
+
   it('VT-11: the room-description self-visit rule still fires only for room descriptions', () => {
     const text = block([variant({ kind: 'visited-room', roomId: ROOM_ID })]);
     const roomProblems = variantTextProblems([roomRecord(text)], [], []);
@@ -355,6 +418,39 @@ describe('one registry-driven variant enumerator (plan §4.1)', () => {
     ).toEqual([]);
   });
 
+  it('VT-10: boot validateContent and content-ids report the same scenery description variant problem', async () => {
+    const missing = 'item-missing-scenery-variant';
+    const description = block([variant({ kind: 'has-item', itemId: missing })]);
+    const cards = cardsWithScenery([sceneryRecord({ description })]);
+    const validate = await loadValidator();
+    const bootMessages = problemMessages(
+      validate(bundleOf(cards), LOCAL_FIXTURE_COVERAGE_TOPIC_IDS),
+    ).filter((problem) => problem.includes(missing));
+
+    const { validateCards } = await loadValidation();
+    const findings = validateCards(cards);
+    const gateMessages = findings
+      .filter(
+        (finding) =>
+          finding.gate === 'content-ids' && finding.message.includes(missing),
+      )
+      .map((finding) => finding.message);
+
+    expect(
+      bootMessages,
+      `boot must enumerate the scenery description variant (${findingText(findings)})`,
+    ).toHaveLength(1);
+    expect(gateMessages).toHaveLength(1);
+    expect(gateMessages).toEqual(bootMessages);
+    expect(
+      findings.filter(
+        (finding) =>
+          finding.gate === 'world-graph' && finding.message.includes(missing),
+      ),
+      'the boot copy is subtracted so content-ids stays the single report',
+    ).toEqual([]);
+  });
+
   it('VT-12: a topic response variant finding names its owning card and entry', async () => {
     const missing = 'item-missing-topic-variant';
     const cards = cardsWithTopicResponses([
@@ -383,5 +479,36 @@ describe('one registry-driven variant enumerator (plan §4.1)', () => {
     expect(findings).toHaveLength(1);
     expect(findings[0]?.path).toBe(VARIANT_NPCS_PATH);
     expect(findings[0]?.entry).toBe(CONVERSATION_TOPIC_ID);
+  });
+
+  it('VT-12: a scenery description variant finding names its owning card and entry', async () => {
+    const missing = 'item-missing-scenery-variant';
+    const description = block([variant({ kind: 'has-item', itemId: missing })]);
+    const cards = cardsWithScenery([sceneryRecord({ description })]);
+    const { validateCards } = await loadValidation();
+    const findings = validateCards(cards).filter((finding) =>
+      finding.message.includes(missing),
+    );
+
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.path).toBe(VARIANT_ROOMS_PATH);
+    expect(findings[0]?.entry).toBe(SCENERY_ID);
+    expect(findings[0]?.gate).toBe('content-ids');
+  });
+
+  it('VT-12: a shape-level scenery problem is attributed to the room card and scenery entry through sharedFindings', () => {
+    const blankDefault = block([variant(flagSet())], ' '.repeat(3));
+    const cards = cardsWithScenery([
+      sceneryRecord({ description: blankDefault }),
+    ]);
+    const findings = sharedFindings(cards, {}).filter(
+      (finding) =>
+        finding.gate === 'shape' &&
+        finding.message.includes('default text is blank'),
+    );
+
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.path).toBe(VARIANT_ROOMS_PATH);
+    expect(findings[0]?.entry).toBe(SCENERY_ID);
   });
 });
