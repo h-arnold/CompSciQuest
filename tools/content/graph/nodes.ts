@@ -184,7 +184,8 @@ export function collectRuleFlags(context: Context): void {
 export function collectFlagsFromVariants(context: Context): void {
   const rooms = context.build.catalogues.rooms;
   const items = context.build.catalogues.items;
-  for (const entry of textVariantsOf(rooms, items)) {
+  const topics = context.build.catalogues.conversationTopics;
+  for (const entry of textVariantsOf(rooms, items, topics)) {
     if (entry.kind !== 'variant') continue;
     const field = entry.field.split('.', 1)[0] ?? entry.field;
     registerConditionFlags(context, entry.when, field, entry.ownerId);

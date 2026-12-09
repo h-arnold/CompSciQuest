@@ -1,6 +1,6 @@
 # Conditional text variants
 
-A room or item text field may declare state-dependent variants selected by the
+A covered text field may declare state-dependent variants selected by the
 shared `Condition` union. The first matching variant wins and the base text is
 the fallback. A plain string stays valid, so existing cards are unchanged.
 
@@ -42,14 +42,15 @@ items:
 
 The covered fields are:
 
-| Artefact | Field                                                   |
-| -------- | ------------------------------------------------------- |
-| Room     | `description`                                           |
-| Item     | `description`                                           |
-| Item     | `refusalText`                                           |
-| Item     | `unlockText`                                            |
-| Item     | `useText.success` and `useText.blocked`                 |
-| Item     | `interactionText.success` and `interactionText.blocked` |
+| Artefact           | Field                                                   |
+| ------------------ | ------------------------------------------------------- |
+| Room               | `description`                                           |
+| Item               | `description`                                           |
+| Item               | `refusalText`                                           |
+| Item               | `unlockText`                                            |
+| Item               | `useText.success` and `useText.blocked`                 |
+| Item               | `interactionText.success` and `interactionText.blocked` |
+| Conversation topic | `responses[]`                                           |
 
 A later prose field joins by adding its path to this table and to the
 enumerator, with no new selection mechanism. A row field such as
@@ -97,8 +98,8 @@ export type ConditionalText =
 ```
 
 `RoomDefinition.description` and the item fields above become
-`ConditionalText`. The core `Room` mirror follows the same union so the
-`World.getRoom()` cast stays sound.
+`ConditionalText`, as does each `ConversationTopic.responses` entry
+([npcs.md §2](../developer/npcs.md#2-model) owns the topic shape).
 
 Item text has one resolved view:
 
@@ -187,6 +188,7 @@ command and a random port that fails loudly rather than inventing a value.
 | Use and interaction text, description fallbacks, take-group blocked text | `InteractionRules.ts`                     | Read the resolved view.                                                                                                                                                                                                                                                                             |
 | Put replies                                                              | `putReplyText()` in `InteractionRules.ts` | The row's literal `interaction.text` keeps precedence; only the spoken card line (`interactionText.success ?? useText.success ?? description`) reads the resolved view, from the target for `speaksTargetText` or the put item for `speaksItemText`. `targetedPuts[].text` is not part of the view. |
 | Take refusal                                                             | `itemHandlers.ts`                         | Read the resolved view.                                                                                                                                                                                                                                                                             |
+| Conversation topic reply                                                 | `responseFor()` in `TopicResponse.ts`     | The topic's `strategy` picks a `responses[]` entry by index, then `selectText()` resolves it against the live `TurnContext`. [npcs.md §2](../developer/npcs.md#2-model) owns the reply rule.                                                                                                        |
 | Unlock success                                                           | `fixtureHandlers.ts`                      | Read the resolved view.                                                                                                                                                                                                                                                                             |
 
 Boot room text comes from `viewBuilders.initialBatch()`. The `look` handler and
@@ -246,9 +248,10 @@ No call site reads the raw union.
   string, or a strict object with a required string `default` and a
   non-empty `variants` array of strict `{ when, text }` objects with string
   `text`. `when` is a mapping with a string `kind`. It applies to room
-  `description`; item `description`, `refusalText` and `unlockText`; and to
-  `useText.success`, `useText.blocked`, `interactionText.success` and
-  `interactionText.blocked`, not to the `useText` objects themselves.
+  `description`; item `description`, `refusalText` and `unlockText`; each
+  conversation-topic `responses[]` element; and to `useText.success`,
+  `useText.blocked`, `interactionText.success` and `interactionText.blocked`,
+  not to the `useText` objects themselves.
   `description` stays optional because the adapter has always defaulted an
   absent one to `''`, so the blank rule for a plain string is authoring-only:
   at boot `''` is the legal default and cannot be told from an authored blank.
@@ -289,9 +292,9 @@ The nine gate IDs keep their contract; no new gate is added.
   `tools/content/adapt.ts`, which adds its messages to the existing shape
   problem set, so the finding is labelled `shape` once instead of also being
   reported under the `world-graph` default. Each message carries
-  `Room '<id>'` or `Item '<id>'`, and the shape path mapping resolves both
-  collections so the finding names the owning card and entry, not the first
-  card.
+  `Room '<id>'`, `Item '<id>'` or `Topic '<id>'`, and the shape path mapping
+  resolves all three collections so the finding names the owning card and
+  entry, not the first card.
 
 - **Snapshot consistency.** The self-visit rule has two owners by field:
   `VariantTextValidation` checks a room description variant, and
@@ -328,19 +331,23 @@ exit['conditions']`, because raw cards use `conditions` until `bundleOf()`
   computes the same condition problem set and subtracts it from the boot copy,
   exactly as it does for shape problems, so `content-ids` is the single report
   and the `world-graph` default never labels it. One enumerator,
-  `textVariantsOf(rooms, items)` in `VariantTextValidation.ts` walks each
-  covered field through `variantsOf(value)` in `ConditionalText.ts`. A plain
-  string yields no entry, so the adapter's `''` default is never re-checked. A
-  block yields `{ owner, field, kind: 'default', text }` followed by one
+  `textVariantsOf(rooms, items, conversationTopics)` in
+  `VariantTextValidation.ts` walks each covered field through
+  `variantsOf(value)` in `ConditionalText.ts`. A list field such as a topic's
+  `responses` is enumerated per element, each named `responses.<index>`, so
+  two blocks in one list are never grouped. A plain string yields no entry,
+  so the adapter's `''` default is never re-checked. A block yields
+  `{ owner, field, kind: 'default', text }` followed by one
   `{ owner, field, kind: 'variant', when, text }` per variant.
   `variantsOf()` is total over `unknown`: a non-array `variants` yields none,
   a non-record entry or `when` is skipped, and an entry is yielded only when
   its payload is a string, so `text: 42` or `default: 42` yields nothing and
   the schema finding remains the only report. `textVariantsOf()` is likewise
-  total over malformed room and item records: a non-record item, a non-record
-  `useText` or `interactionText`, and a `variants` value that is not an array
-  are skipped rather than thrown on. `content-ids` passes its card-set rooms
-  and items, and `validateContent()` passes the bundle's.
+  total over malformed room, item and topic records: a non-record owner, a
+  non-record `useText` or `interactionText`, a non-array `responses`, and a
+  `variants` value that is not an array are skipped rather than thrown on.
+  `content-ids` passes its card-set rooms, items and conversation topics, and
+  `validateContent()` passes the bundle's.
   `variantTextProblems()` consumes both entry kinds of a block;
   `ConditionValidation` consumes only variant entries.
   `ConditionTargets` and `conditionTargetsOf(bundle)` live with
@@ -379,9 +386,10 @@ exit['conditions']`, because raw cards use `conditions` until `bundleOf()`
 
 - **Boot mirror.** The italic-direction walk runs over every string a room
   description can render, the block `default` and each variant `text`, with
-  reported tokens deduplicated across the field. Item variant text has no exits
-  and is limited to the text-shape checks. Entity markers stay authoring-only in
-  `content-ids`, whose existing recursion already reaches variant text.
+  reported tokens deduplicated across the field. Item and topic variant text
+  has no exits and is limited to the text-shape checks. Entity markers stay
+  authoring-only in `content-ids`, whose existing recursion already reaches
+  variant text.
 
 - **Interaction graph.** The variant field enumerator calls the existing
   `visitCondition()` for every condition in every variant, so no second
@@ -409,10 +417,11 @@ amendment notes:
 | `areas.md` §7 and N4                         | Card shape, and when a variant is allowed instead of one stable description                                                                                                               |
 | `application-and-ui.md` §3.2                 | The text contract: first match, fallback, and its separation from exit `stateText`                                                                                                        |
 | `application-and-ui.md` §3.3                 | Loading and validation, including the shared text-shape check                                                                                                                             |
-| `application-and-ui.md` §5.2, §6.1, §6.2, §8 | Text read rules, room entry text, the italic-direction rule and the `Room` mirror                                                                                                         |
+| `application-and-ui.md` §5.2, §6.1, §6.2, §8 | Text read rules, room entry text and the italic-direction rule                                                                                                                            |
 | `shared-rules.md` §3 and §5                  | The condition reference contract (ID spaces, open namespaces and nesting) and the sole-mutator contract across the delegated move path                                                    |
 | `architecture.md` §4 and §5                  | The `ConditionalText`, `TextSelection`, `ConditionContext`, `ItemText`, `ConditionValidation`, `ConditionEntailment`, `VariantTextValidation`, `SelfVisit` and `MovePlayerEffect` modules |
 | `content-toolchain.md` §2, §4, §5, §8        | Schema, gates and their documented limits (including conservative shadowing reachability), generation and interaction graph                                                               |
+| `npcs.md` §2                                 | The `ConversationTopic` shape and the strategy-then-`selectText()` reply rule                                                                                                             |
 | `npcs.md` §10.1                              | The T5 overlap proof's covered literals, now including `topic-complete`                                                                                                                   |
 | `narrative-principles.md`                    | Each variant stands alone in voice and avoids counterfactual wording                                                                                                                      |
 

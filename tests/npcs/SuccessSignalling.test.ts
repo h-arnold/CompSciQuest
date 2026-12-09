@@ -161,6 +161,11 @@ function authoredNode(id: string): ConversationNode {
 function authoredReply(id: string): string {
   const found = authoredTopic(id).responses[0];
   if (found === undefined) throw new Error(`missing authored reply for ${id}`);
+  if (typeof found !== 'string') {
+    throw new TypeError(
+      `authored reply for ${id} is conditional text, not prose`,
+    );
+  }
   return found;
 }
 

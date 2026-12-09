@@ -1,5 +1,5 @@
-// content-ids gate: unique IDs, unique aliases, ID prefixes and resolvable
-// references.
+// content-ids gate: unique IDs, scoped aliases (world-scope unique,
+// equivalence within one scope), ID prefixes and resolvable references.
 
 import type {
   Finding,
@@ -45,6 +45,14 @@ const COLLECTIONS: readonly string[] = [
   'areas',
   'topics',
 ];
+
+// Variant owner kind to the card collection that declares it, so a finding
+// names the owning card. Scenery joins in S3.
+const OWNER_COLLECTION: Readonly<Record<string, string>> = {
+  room: 'rooms',
+  item: 'items',
+  topic: 'conversationTopics',
+};
 
 function duplicateFindings(cards: ParsedCardSet): readonly Finding[] {
   const found: Finding[] = [];
@@ -556,9 +564,10 @@ function variantConditionFindings(cards: ParsedCardSet): readonly Finding[] {
   return variantConditionProblems(
     bundle.rooms.all,
     bundle.items.all,
+    bundle.conversationTopics.all,
     targets,
   ).map((problem) => {
-    const key = problem.ownerKind === 'room' ? 'rooms' : 'items';
+    const key = OWNER_COLLECTION[problem.ownerKind] ?? 'items';
     const owner = collection(cards, key).find(
       (entry) => asText(entry.data['id']) === problem.ownerId,
     );

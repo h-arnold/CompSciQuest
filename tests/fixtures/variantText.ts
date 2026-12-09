@@ -52,6 +52,7 @@ export interface VariantCardOptions {
   readonly exits?: unknown;
   readonly itemOverrides?: Data;
   readonly conversationEffects?: unknown;
+  readonly topicResponses?: readonly unknown[];
 }
 
 function itemEntry(overrides: Data = {}): Data {
@@ -172,7 +173,7 @@ export function variantRoomCards(
           actorId: ACTOR_ID,
           match: { kind: 'askTell', objectIds: [SPEC_TOPIC_ID] },
           isActive: flagSet(),
-          responses: ['Conversation text.'],
+          responses: options.topicResponses ?? ['Conversation text.'],
           strategy: { kind: 'once' },
           effects: options.conversationEffects ?? [],
           prompt: '(Ask about data types.)',

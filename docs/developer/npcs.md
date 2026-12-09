@@ -279,12 +279,20 @@ export interface ConversationTopic {
   readonly actorId?: string; // optional binding; an unbound topic stays global
   readonly match: TopicMatch;
   readonly isActive: Condition; // shared rule spine §3
-  readonly responses: readonly string[];
+  readonly responses: readonly ConditionalText[];
   readonly strategy: ResponseStrategy;
   readonly effects: readonly Effect[]; // learn-topic, set-flag, enter-node, start-quiz…
   readonly prompt?: string; // "(You could ask why.)"
 }
 ```
+
+Each `responses` entry is a `ConditionalText`
+([conditional-text.md §Runtime contract](../feature-plans/conditional-text.md#runtime-contract)).
+When a topic speaks, its `strategy` picks one entry by index first, then
+`selectText()` resolves that entry against the live `TurnContext`: the first
+variant whose condition holds wins, otherwise the block default
+([§Selection](../feature-plans/conditional-text.md#selection)). Selection stores
+nothing, so a restored save in the same state speaks the same line.
 
 Every authored conversation topic carries a non blank `prompt`, a short line in
 the pupil's voice inside parentheses. The `npc-content` gate reports a topic

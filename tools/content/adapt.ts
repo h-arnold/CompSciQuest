@@ -387,6 +387,14 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
   return bundle;
 }
 
+// Owner label prefix to the card collection that declares it, so a generic
+// variant finding names its owning card. Scenery joins in S3.
+const OWNER_COLLECTIONS: Readonly<Record<string, string>> = {
+  Room: 'rooms',
+  Item: 'items',
+  Topic: 'conversationTopics',
+};
+
 function gateOf(problem: string): string {
   if (
     /Duplicate artifact ID|Duplicate object or NPC alias|exit targeting|invalid exit direction|move-player target|missing initialRoom|missing startRoomId|absent from the coverage index/u.test(
@@ -423,7 +431,11 @@ export function sharedFindings(
     ...interactionShapeProblems(
       cards.cards.flatMap((card) => unpack(card.data['rooms'])),
     ),
-    ...variantTextProblems(bundle.rooms.all, bundle.items.all),
+    ...variantTextProblems(
+      bundle.rooms.all,
+      bundle.items.all,
+      bundle.conversationTopics.all,
+    ),
   ];
   // The authoring-computed condition set is subtracted from the boot copy,
   // exactly as shape problems are, so content-ids stays the single report.
@@ -431,16 +443,15 @@ export function sharedFindings(
     variantConditionProblems(
       bundle.rooms.all,
       bundle.items.all,
+      bundle.conversationTopics.all,
       conditionTargetsOf(bundle),
     ).map((problem) => problem.message),
   );
-  const pathOfRoom = (roomId: string): string | undefined =>
+  const pathOf = (collectionKey: string, id: string): string | undefined =>
     cards.cards.find((card) =>
-      unpack(card.data['rooms']).some((room) => asText(room['id']) === roomId),
-    )?.path;
-  const pathOfItem = (itemId: string): string | undefined =>
-    cards.cards.find((card) =>
-      unpack(card.data['items']).some((item) => asText(item['id']) === itemId),
+      unpack(card.data[collectionKey]).some(
+        (entry) => asText(entry['id']) === id,
+      ),
     )?.path;
   const shapeProblemSet = new Set(shapeProblems);
   return [
@@ -459,9 +470,12 @@ export function sharedFindings(
         return { path, entry: id, message: problem, gate: gateOf(problem) };
       }),
     ...shapeProblems.map((problem) => {
-      const match = /^(Room|Item) '([^']+)'/u.exec(problem);
+      const match = /^(Room|Item|Topic) '([^']+)'/u.exec(problem);
       const id = match?.[2] ?? 'bundle';
-      const ownerPath = match?.[1] === 'Item' ? pathOfItem(id) : pathOfRoom(id);
+      const ownerPath = pathOf(
+        OWNER_COLLECTIONS[match?.[1] ?? ''] ?? 'rooms',
+        id,
+      );
       return {
         path: ownerPath ?? path,
         entry: id,

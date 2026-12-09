@@ -547,10 +547,15 @@ export function validateContent(
     ...hazardContentFindings(bundle),
     ...puzzleGraphFindings(bundle),
     ...interactionShapeProblems(bundle.rooms.all),
-    ...variantTextProblems(bundle.rooms.all, bundle.items.all),
+    ...variantTextProblems(
+      bundle.rooms.all,
+      bundle.items.all,
+      bundle.conversationTopics.all,
+    ),
     ...variantConditionProblems(
       bundle.rooms.all,
       bundle.items.all,
+      bundle.conversationTopics.all,
       conditionTargetsOf(bundle),
     ).map((problem) => problem.message),
   ];

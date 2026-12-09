@@ -245,6 +245,18 @@ describe('variant condition graph registration (CT-GRAPH-01…07)', () => {
     expect(link.relation).toBe('requires-flag');
   });
 
+  it('CT-GRAPH-08: a flag-set in a topic response variant registers the flag node and its requires-flag edge', async () => {
+    const flag = 'flag-topic-response-variant';
+    const responses = [block([variant(flagSet(flag))], 'Topic default.')];
+    const graph = await graphFor({ topicResponses: responses });
+
+    const flagNode = nodeOf(graph, flag);
+    expect(flagNode.metadata['node_type']).toBe('flag');
+    expect(flagNode.metadata['namedBy']).toBe('responses');
+    const link = expectLink(graph, CONVERSATION_TOPIC_ID, flag);
+    expect(link.relation).toBe('requires-flag');
+  });
+
   it('CT-GRAPH-07: variant field ranks 10-14 decide namedBy among prose fields, and effects (3) outranks a description variant (10)', async () => {
     const description = block([
       flagEntry('flag-rank-desc'),

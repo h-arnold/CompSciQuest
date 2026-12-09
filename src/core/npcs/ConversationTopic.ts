@@ -1,4 +1,5 @@
 // Canonical declarative shape from npcs.md §2.
+import type { ConditionalText } from '../../content/ConditionalText';
 import type { Effect } from '../effects/Effect';
 import type { Condition } from '../rules/Condition';
 import type { ResponseStrategy } from './ResponseStrategy';
@@ -11,7 +12,7 @@ export interface ConversationTopic {
   readonly actorId?: string;
   readonly match: TopicMatch;
   readonly isActive: Condition;
-  readonly responses: readonly string[];
+  readonly responses: readonly ConditionalText[];
   readonly strategy: ResponseStrategy;
   readonly effects: readonly Effect[];
   readonly prompt?: string; // "(You could ask why.)"

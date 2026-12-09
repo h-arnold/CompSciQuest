@@ -56,13 +56,15 @@ non-empty `variants` array of strict `{ when, text }` objects with string
 `text`. A `when` need only be a mapping at this layer; kind presence and
 stringness, known-ness and ID resolution belong solely to
 `conditionProblems()` in `ConditionValidation` (§4), so a missing or
-non-string `kind` passes the schema and reports through `content-ids`. The shape applies to a room `description`; an item `description`,
-`refusalText` (in `itemShape`) and `unlockText`; and to `useText.success`,
-`useText.blocked`, `interactionText.success` and `interactionText.blocked`,
-not to the `useText`/`interactionText` objects themselves. `success` stays
-required and `blocked` optional in both holders. The schema owns blankness
-for a plain string only; block `default` and variant `text` blankness belong
-to `VariantTextValidation` (§4).
+non-string `kind` passes the schema and reports through `content-ids`. The
+shape applies to a room `description`; an item `description`,
+`refusalText` (in `itemShape`) and `unlockText`; each conversation-topic
+`responses[]` element ([npcs.md §2](npcs.md#2-model)); and to
+`useText.success`, `useText.blocked`, `interactionText.success` and
+`interactionText.blocked`, not to the `useText`/`interactionText` objects
+themselves. `success` stays required and `blocked` optional in both holders.
+The schema owns blankness for a plain string only; block `default` and variant
+`text` blankness belong to `VariantTextValidation` (§4).
 
 Multi-paragraph prose uses a literal YAML block scalar (`|`). A folded scalar
 (`>-`) joins its lines into one paragraph and destroys paragraph breaks, so it
@@ -284,9 +286,9 @@ substitutes for a missing target.
 Variant text findings have one report each, routed by owner.
 `variantTextProblems()` (block blankness, duplicate variants, shadowed
 variants and the room-description self-visit rule) reports under gate `shape`,
-with the path and entry of the owning room or item card; `sharedFindings()`
-subtracts the same messages from the boot copy, so no second `world-graph`
-finding appears. Variant `when` defects report through
+with the path and entry of the owning room, item or conversation-topic card;
+`sharedFindings()` subtracts the same messages from the boot copy, so no
+second `world-graph` finding appears. Variant `when` defects report through
 `variantConditionProblems()` under `content-ids` only, likewise subtracted
 from the boot copy. Duplicate detection compares `when` values by deep
 equality, ignoring key order, runs before shadowing, and the shadowing pass

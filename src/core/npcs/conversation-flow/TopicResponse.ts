@@ -13,6 +13,7 @@ import { displayNameOf, withArticle } from '../../displayNames';
 import type { GameEvent } from '../../events/GameEvent';
 import type { GameState } from '../../GameState';
 import type { TurnContext } from '../../TurnContext';
+import { selectText } from '../../rules/TextSelection';
 import { activeNode } from '../ActiveNode';
 import type { ConversationNode } from '../ConversationNode';
 import type { ConversationTopic } from '../ConversationTopic';
@@ -57,9 +58,9 @@ function speakIdleTopic(
   actorId: string,
   dependencies: NpcDependencies,
   events: GameEvent[],
-  state: GameState,
+  context: TurnContext,
 ): void {
-  const response = responseFor(topic, usesOf(npc, topic.id));
+  const response = responseFor(topic, usesOf(npc, topic.id), context);
   if (response !== undefined) {
     events.push({ type: 'npc-spoke', actorId, text: response });
   }
@@ -70,22 +71,28 @@ function speakIdleTopic(
       text: topic.prompt,
     });
   }
-  applyTopicEffects(topic, npc, actorId, dependencies, events, state);
+  applyTopicEffects(topic, npc, actorId, dependencies, events, context.state);
 }
 
+// Keeps the strategy index pick, then resolves the picked entry through the
+// one selector so a response block reacts to live state (plan §4.2). No
+// selection logic lives here beyond the existing strategy choice.
 function responseFor(
   topic: ConversationTopic,
   uses: number,
+  context: TurnContext,
 ): string | undefined {
   const responses = topic.responses;
   const first = responses[0];
   if (first === undefined) return undefined;
-  if (topic.strategy.kind === 'once') return uses === 0 ? first : undefined;
+  if (topic.strategy.kind === 'once') {
+    return uses === 0 ? selectText(first, context) : undefined;
+  }
   const index =
     topic.strategy.kind === 'sequence'
       ? Math.min(uses, responses.length - 1)
       : uses % responses.length;
-  return responses[index] ?? first;
+  return selectText(responses[index] ?? first, context);
 }
 
 function applyTopicEffects(
@@ -301,7 +308,7 @@ function respondToTopic(
 ): void {
   const { topic } = selected;
   const uses = incrementUses(npc, topic.id);
-  const response = responseFor(topic, uses - 1);
+  const response = responseFor(topic, uses - 1, context);
   if (response !== undefined) {
     events.push({ type: 'npc-spoke', actorId, text: response });
   }
@@ -410,7 +417,7 @@ export function handleConversationTopic(
     node,
   );
   if (fallback !== undefined) {
-    speakIdleTopic(npc, fallback, actorId, dependencies, events, context.state);
+    speakIdleTopic(npc, fallback, actorId, dependencies, events, context);
     return;
   }
   if (isActorOutOfRoom(context, dependencies.evaluator, actorId)) {
@@ -441,5 +448,5 @@ export function handleIdleTopic(
   if (fallback === undefined) return;
   const npc = mutableNpc(context.state, actorId);
   if (npc === undefined) return;
-  speakIdleTopic(npc, fallback, actorId, dependencies, events, context.state);
+  speakIdleTopic(npc, fallback, actorId, dependencies, events, context);
 }

@@ -106,6 +106,12 @@ const roomShape = entryShape.extend({
   exits: z.array(exitShape).optional(),
 });
 const roomsShape = z.array(roomShape).optional();
+// A topic response element is a covered text field, so the same variant shape
+// applies to each responses[] entry (plan §4.3, conditional-text.md
+// §Content pipeline).
+const conversationTopicShape = entryShape.extend({
+  responses: z.array(variantTextShape).optional(),
+});
 
 // One envelope covers every kind; the kind-specific collections are optional
 // because a card holds only the collections its kind owns.
@@ -121,7 +127,7 @@ const cardShape = z
     items: itemsShape,
     actors: actorsShape,
     actorStates: entriesShape,
-    conversationTopics: entriesShape,
+    conversationTopics: z.array(conversationTopicShape).optional(),
     conversationNodes: entriesShape,
     quizzes: entriesShape,
     questions: entriesShape,
@@ -223,9 +229,9 @@ function shapeFinding(path: string, entry: string, message: string): Finding {
 }
 
 // Path segments a variant text field can appear under. A shape issue on one
-// of these names the owning room or item entry, and a null in a record-value
-// position within the value at such a path is reported only by
-// nullFindings() below (Zod collapses nested block failures to the field
+// of these names the owning room, item or conversation-topic entry, and a null
+// in a record-value position within the value at such a path is reported only
+// by nullFindings() below (Zod collapses nested block failures to the field
 // path), so one defect yields one finding. Bare array-element nulls are not
 // suppressed: nullFindings() does not report them, so the schema finding
 // stays their only report.
@@ -237,6 +243,7 @@ const VARIANT_PATH_SEGMENTS: ReadonlySet<string> = new Set([
   'interactionText',
   'success',
   'blocked',
+  'responses',
   'default',
   'variants',
   'when',
