@@ -9,6 +9,7 @@ import type { GameState, GameStateDto } from '../../src/core/GameState';
 import type { Hazard } from '../../src/core/hazards/Hazard';
 import type { NpcStateDto } from '../../src/core/NpcStateDto';
 import type { Puzzle } from '../../src/core/puzzles/Puzzle';
+import { scopedAliases } from './aliases';
 import { LOCAL_AREA_ID, LOCAL_WORLD_ID } from './localBundle';
 import { hazard, mechanicsBundle } from './mechanics';
 import { catalogueOf, makeRuntimeState, makeStateDto } from './persistence';
@@ -65,7 +66,12 @@ export function chuteItem(
   return {
     id: CHUTE_ID,
     name: 'rubbish chute',
-    aliases: ['chute', 'rubbish chute', 'bin chute', 'kitchen chute'],
+    aliases: scopedAliases(
+      'chute',
+      'rubbish chute',
+      'bin chute',
+      'kitchen chute',
+    ),
     portable: false,
     description: 'A narrow chute opens in the wall.',
     initialRoom: SERVANTS_HALL_ID,
@@ -96,7 +102,7 @@ export function cartridgeItem(
   return {
     id: CARTRIDGE_ID,
     name: 'comic sans cartridge',
-    aliases: ['cartridge', 'comic sans cartridge'],
+    aliases: scopedAliases('cartridge', 'comic sans cartridge'),
     portable: true,
     description: 'A cartridge of cheerful lettering.',
     initialRoom: SERVANTS_HALL_ID,
@@ -110,7 +116,7 @@ export function pebbleItem(): ItemDefinition {
   return {
     id: PEBBLE_ID,
     name: 'pebble',
-    aliases: ['pebble'],
+    aliases: scopedAliases('pebble'),
     portable: true,
     description: 'A plain grey pebble.',
     initialRoom: SERVANTS_HALL_ID,
@@ -121,7 +127,7 @@ export function bellBoardItem(): ItemDefinition {
   return {
     id: BELL_BOARD_ID,
     name: 'bell board',
-    aliases: ['bell board', 'board'],
+    aliases: scopedAliases('bell board', 'board'),
     portable: false,
     description: 'A board of labelled bell pulls.',
     initialRoom: SERVANTS_HALL_ID,
@@ -132,7 +138,7 @@ export function floorPlateItem(): ItemDefinition {
   return {
     id: FLOOR_PLATE_ID,
     name: 'floor plate',
-    aliases: ['floor plate'],
+    aliases: scopedAliases('floor plate'),
     portable: true,
     description: 'A loose plate from the floor.',
     initialRoom: SERVANTS_HALL_ID,
@@ -143,7 +149,7 @@ export function shedPlateItem(): ItemDefinition {
   return {
     id: SHED_PLATE_ID,
     name: 'shed plate',
-    aliases: ['shed plate'],
+    aliases: scopedAliases('shed plate'),
     portable: true,
     description: 'A shed plate cut for a diamond slot.',
     initialRoom: COLOUR_COURT_ID,
@@ -156,7 +162,7 @@ export function protectedRelicItem(): ItemDefinition {
   return {
     id: RELIC_ID,
     name: 'protected relic',
-    aliases: ['relic', 'protected relic'],
+    aliases: scopedAliases('relic', 'protected relic'),
     portable: true,
     description: 'A relic a puzzle still wants.',
     initialRoom: SERVANTS_HALL_ID,
@@ -181,7 +187,11 @@ export function relicPuzzle(): Puzzle {
 }
 
 export function maidActor(): ActorDefinition {
-  return { id: MAID_ID, aliases: ['maid'], initialStateId: 'idle' };
+  return {
+    id: MAID_ID,
+    aliases: scopedAliases('maid'),
+    initialStateId: 'idle',
+  };
 }
 
 export function maidState(): NpcStateDto {

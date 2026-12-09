@@ -55,7 +55,14 @@ function authoredResponses(topicId: string): readonly string[] {
   if (topic === undefined) {
     throw new Error(`Authored topic '${topicId}' is missing from the bundle.`);
   }
-  return topic.responses;
+  return topic.responses.map((response, index) => {
+    if (typeof response !== 'string') {
+      throw new TypeError(
+        `Authored reply ${index} of '${topicId}' is conditional text, not plain prose.`,
+      );
+    }
+    return response;
+  });
 }
 
 // A reply is the checklist when it renders as exactly one ordered list whose

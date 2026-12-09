@@ -6,10 +6,19 @@ import type { AreaDefinition } from '../../src/content/AreaDefinition.ts';
 import { catalogueOf } from '../../src/content/Catalogue.ts';
 import type { ContentBundle } from '../../src/content/ContentBundle.ts';
 import type { ItemDefinition } from '../../src/content/ItemDefinition.ts';
+import type { NameScope } from '../../src/content/NameScope.ts';
 import type { RoomDefinition } from '../../src/content/RoomDefinition.ts';
+import type { SceneryDefinition } from '../../src/content/SceneryDefinition.ts';
 import type { WorldDefinition } from '../../src/content/WorldDefinition.ts';
+import type { ScopedAlias } from '../../src/content/NameScope.ts';
+import { areaPairForRoom } from '../../src/core/AreaProgress.ts';
+import {
+  parseAliasEntry,
+  scopedAliasProblems,
+} from '../../src/core/commands/NameScoping.ts';
 import type { SpecTopic } from '../../src/core/scoring/SpecTopic.ts';
 import {
+  aliasOwners,
   interactionShapeProblems,
   validateContent,
 } from '../../src/content/validateContent.ts';
@@ -24,6 +33,7 @@ import {
   auditedAreaLikes,
   asText,
   coverageIds,
+  finding,
 } from './gates/common.ts';
 
 function strings(value: unknown): readonly string[] {
@@ -108,6 +118,97 @@ function unpack(value: unknown): readonly Record<string, unknown>[] {
     : [];
 }
 
+// The adapter parses every alias entry once through the one parser in
+// NameScoping.ts. A plain string takes the owner default (world for items and
+// actors, the owning room for scenery), so the returned DTO is canonical and no
+// downstream reader re-parses an authored form. Malformed entries are skipped
+// like variantTextOf()'s malformed blocks: the schema and content-ids own the
+// report, and the adapter never throws.
+function aliasEntries(
+  value: unknown,
+  defaultScope: NameScope,
+): readonly ScopedAlias[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    const record = asRecord(entry);
+    if (
+      typeof entry !== 'string' &&
+      (record === undefined || typeof record['name'] !== 'string')
+    ) {
+      return [];
+    }
+    try {
+      return parseAliasEntry(entry, defaultScope);
+    } catch {
+      return [];
+    }
+  });
+}
+
+const WORLD_SCOPE: NameScope = { kind: 'world' };
+
+// Card scenery is canonical room data: aliases are parsed once with the owning
+// room as the default scope, and a malformed description falls back to '' like
+// a room description, so the schema finding stays the only report. The
+// transitional card shape identifies an entry by `name`; it is adapted under
+// that identity until the content migration rewrites the cards, so no entry
+// that passed the shared shape check is dropped. An entry with neither field
+// fails that check and is not adapted.
+function sceneryOf(room: {
+  readonly id: string;
+  readonly scenery?: unknown;
+}): readonly SceneryDefinition[] {
+  const roomScope: NameScope = { kind: 'room', roomIds: [text(room.id)] };
+  return unpack(room.scenery).flatMap((entry) => {
+    const id = text(entry['id'] ?? entry['name']);
+    return id.length === 0
+      ? []
+      : {
+          id,
+          aliases: aliasEntries(entry['aliases'], roomScope),
+          description: descriptionOf(entry['description']),
+        };
+  });
+}
+
+// The area that declares a card: the area definition for rooms.yaml, the
+// card-level areaId for every other card kind. A card-level areaId is the short
+// area key, so it is resolved against the declared area IDs. Stamped onto items
+// and actors so `area`-scoped aliases know their home area
+// (scoped-names-and-variants.md §3.1).
+function declarationAreaIdOf(
+  card: ParsedCardSet['cards'][number],
+  declaredAreaIds: readonly string[],
+): string | undefined {
+  const definition = asRecord(card.data['definition']);
+  const definitionId = definition?.['id'];
+  if (typeof definitionId === 'string' && definitionId.length > 0) {
+    return definitionId;
+  }
+  const areaId = card.data['areaId'];
+  if (typeof areaId !== 'string' || areaId.length === 0) return undefined;
+  if (declaredAreaIds.includes(areaId)) return areaId;
+  const prefixed = `area-${areaId}`;
+  return declaredAreaIds.includes(prefixed) ? prefixed : areaId;
+}
+
+function entriesOf(
+  cards: ParsedCardSet,
+  key: string,
+  declaredAreaIds: readonly string[],
+): readonly {
+  readonly entry: Record<string, unknown>;
+  readonly areaId?: string;
+}[] {
+  return cards.cards.flatMap((card) => {
+    const areaId = declarationAreaIdOf(card, declaredAreaIds);
+    return unpack(card.data[key]).map((entry) => ({
+      entry,
+      ...(areaId !== undefined && { areaId }),
+    }));
+  });
+}
+
 export function bundleOf(cards: ParsedCardSet): ContentBundle {
   const of = (key: string): readonly Record<string, unknown>[] =>
     cards.cards.flatMap((card) => unpack(card.data[key]));
@@ -126,6 +227,7 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
       };
     }),
   ] as unknown as readonly AreaDefinition[];
+  const declaredAreaIds = areas.map((area) => area.id);
 
   const specTopics: readonly SpecTopic[] = of('topics').map((topic) => ({
     id: text(topic['id']),
@@ -144,17 +246,11 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
     getByRoomId(roomId: string): readonly SpecTopic[] {
       return specTopics.filter((topic) => topic.roomIds.includes(roomId));
     },
-    getByAreaId(worldId: string, areaId: string): readonly SpecTopic[] {
-      const area = areas.find((entry) => entry.id === areaId);
-      return area === undefined || area.worldId !== worldId
-        ? []
-        : specTopics.filter((topic) =>
-            topic.roomIds.some((roomId) => area.roomIds.includes(roomId)),
-          );
-    },
   };
 
-  return {
+  // The one room-to-area mapping is areaPairForRoom, so the inverse lookup goes
+  // through it instead of re-deriving area membership from roomIds.
+  const bundle: ContentBundle = {
     worlds: catalogueOf(
       of('worlds')
         .map((world) => ({
@@ -208,86 +304,99 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
           room['entryEffects'],
         ) as unknown as RoomDefinition['entryEffects'],
         score: number(room['score']),
+        // Omit the field when the card declares no scenery, so generated room
+        // entries stay unchanged until a card opts in.
+        ...(Array.isArray(room['scenery']) && { scenery: sceneryOf(room) }),
       })) as unknown as readonly RoomDefinition[],
     ),
     items: catalogueOf(
-      of('items').map((item) => {
-        const useText = useTextOf(item['useText']);
-        const interactionText = useTextOf(item['interactionText']);
-        const refusalText = variantTextOf(item['refusalText']);
-        const unlockText = variantTextOf(item['unlockText']);
-        return {
-          id: text(item['id']),
-          name: text(item['name']),
-          aliases: strings(item['aliases']),
-          portable: isTrue(item['portable']),
-          description: descriptionOf(item['description']),
-          initialRoom: text(item['initialRoom']),
-          // Preserve the optional §5.2 refusal only when the card supplies a
-          // plain string or a well-formed variant block; never materialise an
-          // explicit `undefined` under exactOptionalPropertyTypes.
-          ...(refusalText !== undefined && {
-            refusalText: refusalText as string,
-          }),
-          ...(useText && { useText }),
-          ...(interactionText && { interactionText }),
-          // Preserve the optional §5.2 unlock success prose only when the card
-          // supplies a plain string or a well-formed variant block; never
-          // materialise an explicit `undefined` under
-          // exactOptionalPropertyTypes.
-          ...(unlockText !== undefined && {
-            unlockText: unlockText as string,
-          }),
-          // Copy the authored rows verbatim; omit the field when the card has
-          // none so no value is invented under exactOptionalPropertyTypes.
-          ...(Array.isArray(item['targetedUses']) && {
-            targetedUses: item['targetedUses'],
-          }),
-          // Copy the authored put rows verbatim too; omit the field when the
-          // card has none so no value is invented under
-          // exactOptionalPropertyTypes (targeted-puts plan §4 Slice 1).
-          ...(Array.isArray(item['targetedPuts']) && {
-            targetedPuts: item['targetedPuts'],
-          }),
-          // §5.1 lock fields are copied only when the card supplies them;
-          // never materialise undefined. The unlock key list keeps an explicit
-          // [] because it declares a lock that accepts no key.
-          ...((item['fixture'] === 'door' ||
-            item['fixture'] === 'container') && {
-            fixture: item['fixture'],
-          }),
-          ...(typeof item['lockable'] === 'boolean' && {
-            lockable: item['lockable'],
-          }),
-          ...(typeof item['locked'] === 'boolean' && {
-            locked: item['locked'],
-          }),
-          ...(Array.isArray(item['unlockedBy']) && {
-            unlockedBy: item['unlockedBy'],
-          }),
-          // §5.1: copy the authored bare-unlock nudge verbatim and omit the
-          // field when the card has none; never materialise an explicit
-          // `undefined` under exactOptionalPropertyTypes.
-          ...(typeof item['unlockNudge'] === 'string' && {
-            unlockNudge: item['unlockNudge'],
-          }),
-          // The top-level marker is copied to the canonical item; a key under
-          // authoring: never reaches this field (content-toolchain.md §5).
-          ...(item['collection'] === 'duck' && { collection: 'duck' as const }),
-        };
-      }) as unknown as readonly ItemDefinition[],
+      entriesOf(cards, 'items', declaredAreaIds).map(
+        ({ entry: item, areaId }) => {
+          const useText = useTextOf(item['useText']);
+          const interactionText = useTextOf(item['interactionText']);
+          const refusalText = variantTextOf(item['refusalText']);
+          const unlockText = variantTextOf(item['unlockText']);
+          return {
+            id: text(item['id']),
+            name: text(item['name']),
+            aliases: aliasEntries(item['aliases'], WORLD_SCOPE),
+            ...(areaId !== undefined && { areaId }),
+            portable: isTrue(item['portable']),
+            description: descriptionOf(item['description']),
+            initialRoom: text(item['initialRoom']),
+            // Preserve the optional §5.2 refusal only when the card supplies a
+            // plain string or a well-formed variant block; never materialise an
+            // explicit `undefined` under exactOptionalPropertyTypes.
+            ...(refusalText !== undefined && {
+              refusalText: refusalText as string,
+            }),
+            ...(useText && { useText }),
+            ...(interactionText && { interactionText }),
+            // Preserve the optional §5.2 unlock success prose only when the card
+            // supplies a plain string or a well-formed variant block; never
+            // materialise an explicit `undefined` under
+            // exactOptionalPropertyTypes.
+            ...(unlockText !== undefined && {
+              unlockText: unlockText as string,
+            }),
+            // Copy the authored rows verbatim; omit the field when the card has
+            // none so no value is invented under exactOptionalPropertyTypes.
+            ...(Array.isArray(item['targetedUses']) && {
+              targetedUses: item['targetedUses'],
+            }),
+            // Copy the authored put rows verbatim too; omit the field when the
+            // card has none so no value is invented under
+            // exactOptionalPropertyTypes (targeted-puts plan §4 Slice 1).
+            ...(Array.isArray(item['targetedPuts']) && {
+              targetedPuts: item['targetedPuts'],
+            }),
+            // §5.1 lock fields are copied only when the card supplies them;
+            // never materialise undefined. The unlock key list keeps an explicit
+            // [] because it declares a lock that accepts no key.
+            ...((item['fixture'] === 'door' ||
+              item['fixture'] === 'container') && {
+              fixture: item['fixture'],
+            }),
+            ...(typeof item['lockable'] === 'boolean' && {
+              lockable: item['lockable'],
+            }),
+            ...(typeof item['locked'] === 'boolean' && {
+              locked: item['locked'],
+            }),
+            ...(Array.isArray(item['unlockedBy']) && {
+              unlockedBy: item['unlockedBy'],
+            }),
+            // §5.1: copy the authored bare-unlock nudge verbatim and omit the
+            // field when the card has none; never materialise an explicit
+            // `undefined` under exactOptionalPropertyTypes.
+            ...(typeof item['unlockNudge'] === 'string' && {
+              unlockNudge: item['unlockNudge'],
+            }),
+            // The top-level marker is copied to the canonical item; a key under
+            // authoring: never reaches this field (content-toolchain.md §5).
+            ...(item['collection'] === 'duck' && {
+              collection: 'duck' as const,
+            }),
+          };
+        },
+      ) as unknown as readonly ItemDefinition[],
     ),
     actors: catalogueOf(
-      of('actors').map((actor) => ({
-        id: text(actor['id']),
-        aliases: strings(actor['aliases']),
-        initialStateId: text(actor['initialStateId']),
-        // Copy the authored form verbatim and omit it when the card has none;
-        // an authoring-only key never reaches this field (§2/§5).
-        ...(typeof actor['displayName'] === 'string' && {
-          displayName: actor['displayName'],
-        }),
-      })) as unknown as ContentBundle['actors']['all'],
+      entriesOf(cards, 'actors', declaredAreaIds).map(
+        ({ entry: actor, areaId }) => {
+          return {
+            id: text(actor['id']),
+            aliases: aliasEntries(actor['aliases'], WORLD_SCOPE),
+            initialStateId: text(actor['initialStateId']),
+            ...(areaId !== undefined && { areaId }),
+            // Copy the authored form verbatim and omit it when the card has none;
+            // an authoring-only key never reaches this field (§2/§5).
+            ...(typeof actor['displayName'] === 'string' && {
+              displayName: actor['displayName'],
+            }),
+          };
+        },
+      ) as unknown as ContentBundle['actors']['all'],
     ),
     actorStates: catalogueOf(
       of('actorStates') as unknown as ContentBundle['actorStates']['all'],
@@ -326,10 +435,27 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
     specTopics: {
       getById: specTopicCatalogue.getById,
       getByRoomId: specTopicCatalogue.getByRoomId,
-      getByAreaId: specTopicCatalogue.getByAreaId,
+      getByAreaId(worldId: string, areaId: string): readonly SpecTopic[] {
+        return specTopics.filter((topic) =>
+          topic.roomIds.some((roomId) => {
+            const pair = areaPairForRoom(bundle, roomId);
+            return pair?.worldId === worldId && pair?.areaId === areaId;
+          }),
+        );
+      },
     },
   };
+  return bundle;
 }
+
+// Owner label prefix to the card collection that declares it, so a generic
+// variant finding names its owning card. Scenery lives inside its room card.
+const OWNER_COLLECTIONS: Readonly<Record<string, string>> = {
+  Room: 'rooms',
+  Item: 'items',
+  Topic: 'conversationTopics',
+  Scenery: 'rooms',
+};
 
 function gateOf(problem: string): string {
   if (
@@ -367,7 +493,11 @@ export function sharedFindings(
     ...interactionShapeProblems(
       cards.cards.flatMap((card) => unpack(card.data['rooms'])),
     ),
-    ...variantTextProblems(bundle.rooms.all, bundle.items.all),
+    ...variantTextProblems(
+      bundle.rooms.all,
+      bundle.items.all,
+      bundle.conversationTopics.all,
+    ),
   ];
   // The authoring-computed condition set is subtracted from the boot copy,
   // exactly as shape problems are, so content-ids stays the single report.
@@ -375,43 +505,55 @@ export function sharedFindings(
     variantConditionProblems(
       bundle.rooms.all,
       bundle.items.all,
+      bundle.conversationTopics.all,
       conditionTargetsOf(bundle),
     ).map((problem) => problem.message),
   );
-  const pathOfRoom = (roomId: string): string | undefined =>
+  const pathOf = (collectionKey: string, id: string): string | undefined =>
     cards.cards.find((card) =>
-      unpack(card.data['rooms']).some((room) => asText(room['id']) === roomId),
-    )?.path;
-  const pathOfItem = (itemId: string): string | undefined =>
-    cards.cards.find((card) =>
-      unpack(card.data['items']).some((item) => asText(item['id']) === itemId),
+      unpack(card.data[collectionKey]).some(
+        (entry) =>
+          asText(entry['id']) === id ||
+          unpack(entry['scenery']).some((child) => asText(child['id']) === id),
+      ),
     )?.path;
   const shapeProblemSet = new Set(shapeProblems);
+  // The content-ids gate already reports every alias problem once, so the same
+  // messages are subtracted from this boot copy exactly like shape problems.
+  // aliasOwners() is the shared owner list, scenery included.
+  const declaredRoomIds = new Set(bundle.rooms.all.map((room) => room.id));
+  const aliasMessages = scopedAliasProblems(
+    aliasOwners(bundle),
+    declaredRoomIds,
+  ).map((problem) => problem.message);
+  const aliasProblemSet = new Set(aliasMessages);
   return [
     ...problems
-      .filter((problem) => !problem.includes('declares no rooms'))
-      .filter((problem) => !shapeProblemSet.has(problem))
-      .filter((problem) => !conditionProblemSet.has(problem))
+      // The alias gate is the single report of its warnings; this boot copy
+      // mirrors errors only, so a warning is neither duplicated nor promoted.
+      .filter((problem) => problem.level !== 'warning')
+      .filter((problem) => !aliasProblemSet.has(problem.message))
+      .filter((problem) => !problem.message.includes('declares no rooms'))
+      .filter((problem) => !shapeProblemSet.has(problem.message))
+      .filter((problem) => !conditionProblemSet.has(problem.message))
       .filter((problem) => {
         const id = /^Area '([^']+)' has a missing startRoomId/u.exec(
-          problem,
+          problem.message,
         )?.[1];
         return id === undefined || audited.has(id);
       })
       .map((problem) => {
-        const id = /'([^']+)'/u.exec(problem)?.[1] ?? 'bundle';
-        return { path, entry: id, message: problem, gate: gateOf(problem) };
+        const id = /'([^']+)'/u.exec(problem.message)?.[1] ?? 'bundle';
+        return finding(path, id, problem.message, gateOf(problem.message));
       }),
     ...shapeProblems.map((problem) => {
-      const match = /^(Room|Item) '([^']+)'/u.exec(problem);
+      const match = /^(Room|Item|Topic|Scenery) '([^']+)'/u.exec(problem);
       const id = match?.[2] ?? 'bundle';
-      const ownerPath = match?.[1] === 'Item' ? pathOfItem(id) : pathOfRoom(id);
-      return {
-        path: ownerPath ?? path,
-        entry: id,
-        message: problem,
-        gate: 'shape',
-      };
+      const ownerPath = pathOf(
+        OWNER_COLLECTIONS[match?.[1] ?? ''] ?? 'rooms',
+        id,
+      );
+      return finding(ownerPath ?? path, id, problem, 'shape');
     }),
   ];
 }

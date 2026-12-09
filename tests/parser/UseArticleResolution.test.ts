@@ -30,7 +30,7 @@ import {
 
 // One deterministic room holding the bell, orb and lantern with the mallet
 // carried, so every noun phrase below resolves against exactly one visible
-// candidate (globally unique aliases; npcs.md §3).
+// candidate (aliases unique within their scope; npcs.md §3).
 function articleBundle(): ContentBundle {
   return useSeamBundle([bellItem(), orbItem(), lanternItem(), malletItem()]);
 }

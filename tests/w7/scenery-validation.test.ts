@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { RoomDefinition } from '../../src/content/RoomDefinition';
-import { loadValidator, makeRoom, withRooms } from '../fixtures/content';
+import {
+  loadValidator,
+  makeRoom,
+  problemText,
+  withRooms,
+} from '../fixtures/content';
 import {
   cardText,
   conformingCardSet,
@@ -328,7 +333,7 @@ describe('W7R-CONTENT-01 runtime scenery validation', () => {
       const problems = validate(bundle);
 
       expect(problems.length).toBeGreaterThan(0);
-      expect(problems.join('\n')).toMatch(pattern);
+      expect(problemText(problems, '\n')).toMatch(pattern);
       expect(JSON.stringify(bundle)).toBe(before);
     },
   );
@@ -351,7 +356,7 @@ describe('W7R-CONTENT-01 runtime scenery validation', () => {
       const problems = validate(bundle);
 
       expect(problems.length).toBeGreaterThan(0);
-      expect(problems.join('\n')).toMatch(
+      expect(problemText(problems, '\n')).toMatch(
         /EXAMINE interaction must omit its item/iu,
       );
       expect(JSON.stringify(bundle)).toBe(before);
@@ -366,7 +371,7 @@ describe('W7R-CONTENT-01 runtime scenery validation', () => {
     const problems = validate(bundle);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join('\n')).toMatch(/interactions.*array/iu);
+    expect(problemText(problems, '\n')).toMatch(/interactions.*array/iu);
     expect(JSON.stringify(bundle)).toBe(before);
   });
 

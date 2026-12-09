@@ -45,7 +45,7 @@ of the place. See the
 | N5  | Feedback for every act | Give every submitted command text with new information: a clue, a sensory detail or a character reaction.                                                                                      | Make a wrong-target `use` answer in world and point back to a clue.                                                                                                                                                                                 | Write a bare "you can't", "nothing happens" or parser-style refusal.       | N4      |
 | N8  | Prose length           | Keep each room description to at most two paragraphs.                                                                                                                                          | Aim for 150–200 words as the usual case. Add extra detail and texture through items and NPC comments, not by lengthening the room description.                                                                                                      | Pad a room to hit a word count or write a wall of text in a key node.      | N4      |
 | N6  | Fair gates             | Give each locked exit an in-fiction justification and at least two clues discoverable before the gate is needed, placed in room, item or NPC text. Use only agreed verbs and registered nouns. | Put a clue where the player naturally looks next to the blocker.                                                                                                                                                                                    | Build a maze, a guess-the-verb trap or a guess-the-noun trap.              | N7, D2  |
-| D2  | IDs and aliases        | Take every ID and alias from the brief and authored cards; propose new ones for editor approval; `content-ids` enforces unique IDs, globally unique aliases and the fixed prefix set.          | Group aliases with the artefact they name.                                                                                                                                                                                                          | Reuse an alias from another area or invent an id outside the brief.        | D1      |
+| D2  | IDs and aliases        | Take every ID and alias from the brief and authored cards; propose new ones for editor approval; `content-ids` enforces unique IDs, scoped aliases and the fixed prefix set.                   | Group aliases with the artefact they name; [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature) owns alias identity.                                                                                             | Reuse an alias from another area or invent an id outside the brief.        | D1      |
 | D3  | Runtime shape          | Use the exact field names from [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions); omit optional fields. Prose uses block scalars.                    | Set `portable` from real-world plausibility.                                                                                                                                                                                                        | Set `null` or `undefined` on an optional field, or author `roomIds`.       | D4      |
 | D4  | Authoring metadata     | Keep `interesting`, `useNotes` and clues under `authoring:`. A room's `topicIds` stay beside the room, not under `authoring:`.                                                                 | State in `useNotes` which action sets which flag.                                                                                                                                                                                                   | Expect authoring keys to reach the runtime bundle.                         | D3      |
 
@@ -120,8 +120,9 @@ The writer may add further examinable props that do not conflict with the
 plot, puzzles, gates or existing aliases. Mark each new ID and alias
 `proposed — needs editor approval` in the return; the editor approves them
 before the card is accepted (D2). The `content-ids` gate enforces unique IDs and
-globally unique aliases across every card, so an unapproved collision fails
-validation.
+scoped alias identity across every card
+([application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)),
+so an unapproved collision fails validation.
 
 ### Confirmed patterns
 
@@ -259,7 +260,6 @@ worlds:
 rooms:
   - id: room-cpu-lab
     title: The CPU Lab
-    aliases: [lab, cpu lab] # authoring-only; the generator drops room aliases
     description: >-
       ... # at most two paragraphs, usually 150–200 words, second person present (N4, N8)
     topicIds: [cpu-components]
@@ -271,6 +271,11 @@ rooms:
         conditions:
           - { kind: flag-set, flag: bus-mapped }
     score: 0 # first-visit award; 0 when not scoreable
+    scenery:
+      - id: scenery-cpu-rack
+        aliases: [rack, server rack]
+        description: >-
+          A rack of server units, their status lights blinking in the dark.
     authoring:
       interesting: The sensory and affordance hook.
 
@@ -286,6 +291,15 @@ items:
     authoring:
       useNotes: Which action sets which flag.
 ```
+
+`scenery` is a room-card field, optional and omitted when a room declares none.
+Each entry carries an `id`, an `aliases` array and a `description`. The first
+alias is the display name used in engine replies, so the player-facing name goes
+first. Alias entries use the same form as items and actors, except that a plain
+string defaults to the owning room's scope; an explicit `scope` overrides it.
+`description` is a covered text field, so it accepts a variant block; because
+one description is shown at a time, its variants must be pairwise exclusive
+([content-toolchain.md §4](content-toolchain.md#4-validation)).
 
 A covered text field may be a plain string or a block with a required
 `default` and an ordered `variants` array. Each variant carries only `when`
@@ -313,6 +327,7 @@ rooms:
 | Artefact | Covered field                                        |
 | -------- | ---------------------------------------------------- |
 | Room     | `description`                                        |
+| Scenery  | `description`                                        |
 | Item     | `description`, `refusalText`, `unlockText`           |
 | Item     | `useText.success`, `useText.blocked`                 |
 | Item     | `interactionText.success`, `interactionText.blocked` |
@@ -398,7 +413,7 @@ changed place.
   the world).
 - Each room has an id, title, second-person present-tense block-scalar
   description of at most two paragraphs, usually 150–200 words unless extra
-  detail is warranted, aliases from the brief, `authoring.interesting`, at least one
+  detail is warranted, `authoring.interesting`, at least one
   `topicIds` entry (or `navigation-only`), and exits whose directions and
   targets exist; optional fields are omitted.
 - Every gate names at least two discoverable clue placements; no maze and no

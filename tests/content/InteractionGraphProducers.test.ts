@@ -5,6 +5,7 @@
 // browser is touched.
 import { describe, expect, it } from 'vitest';
 import {
+  AREA_PATH,
   compactCardFiles,
   graphCardSet,
   graphFrom,
@@ -19,6 +20,42 @@ import {
 import { XOR_ONE_DISH } from '../fixtures/booleProducers';
 
 type Graph = InteractionGraph;
+
+const INSTRUMENT_ID = 'scenery-shade-hangers';
+
+// The shared graph fixture with the PUT row's scenery instrument declared on
+// its room card; the fixture itself is not changed.
+function graphCardSetWithSceneryInstrument(): ReturnType<typeof graphCardSet> {
+  const base = graphCardSet();
+  return {
+    cards: base.cards.map((card) => {
+      if (card.path !== AREA_PATH) return card;
+      const rooms = Array.isArray(card.data['rooms'])
+        ? (card.data['rooms'] as readonly Record<string, unknown>[])
+        : [];
+      return {
+        ...card,
+        data: {
+          ...card.data,
+          rooms: rooms.map((room) =>
+            room['id'] === 'room-sort-bay'
+              ? {
+                  ...room,
+                  scenery: [
+                    {
+                      id: INSTRUMENT_ID,
+                      aliases: ['shade hangers'],
+                      description: 'The shade hangers hold the sequence.',
+                    },
+                  ],
+                }
+              : room,
+          ),
+        },
+      };
+    }),
+  };
+}
 
 function nodeOf(graph: Graph, label: string): GraphNode {
   const found = graph.nodes.find((node) => node.label === label);
@@ -212,6 +249,41 @@ describe('code-owned flag producers in the interaction graph', () => {
     expect(edge.metadata['producer']).toBe('interaction-table');
     expect(edge.metadata['instrumentId']).toBe('scenery-shade-hangers');
     expect(edge.metadata['roomId']).toBe('room-sort-bay');
+  });
+
+  it('IG-32: a declared scenery instrument anchors its table row effect edges on the scenery node', async () => {
+    const graph = await graphFrom(
+      graphCardSetWithSceneryInstrument(),
+      tableSources(),
+    );
+
+    const flag = nodeOf(graph, 'dressing-ordered');
+    expect(flag.source_file).toBe('src/core/commands/interactionTables.ts');
+    expect(flag.source_location).toBe('L13');
+    expect(flag.metadata['namedBy']).toBe('PUT_INTERACTIONS');
+
+    const edge = edgeBetween(
+      graph,
+      INSTRUMENT_ID,
+      'dressing-ordered',
+      'sets-flag',
+    );
+    expect(edge.metadata['producer']).toBe('interaction-table');
+    expect(edge.metadata['table']).toBe('PUT_INTERACTIONS');
+    expect(edge.metadata['roomId']).toBe('room-sort-bay');
+
+    const roomId = nodeOf(graph, 'room-sort-bay').id;
+    const flagId = flag.id;
+    const roomAnchored = graph.links.some(
+      (link) =>
+        link.source === roomId &&
+        link.target === flagId &&
+        link.relation === 'sets-flag',
+    );
+    expect(
+      roomAnchored,
+      'the row must not fall back to the room anchor once the scenery is declared',
+    ).toBe(false);
   });
 
   it('IG-21: a targetedUses set-flag effect produces an explicit sets-flag edge', async () => {

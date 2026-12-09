@@ -94,7 +94,7 @@ export function describeTarget(context: TurnContext, targetId: string): Effect {
   }
   const description =
     item === undefined
-      ? (actor?.aliases[0] ?? describeScenery(context, targetId))
+      ? (actor?.aliases[0]?.name ?? describeScenery(context, targetId))
       : resolveItemText(item, context).description;
   const text = description ?? 'You see nothing special.';
   const container = visibleContainerOwner(context, targetId);

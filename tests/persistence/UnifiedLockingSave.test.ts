@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { createInitial } from '../../src/core/GameState';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
+import { scopedAliases } from '../fixtures/aliases';
 import {
   FIXED_ISO,
   MemoryStorage,
@@ -32,7 +33,7 @@ function fixtureItem(
   return {
     id,
     name,
-    aliases: [name.toLowerCase()],
+    aliases: scopedAliases(name.toLowerCase()),
     portable: false,
     description: `${name}.`,
     initialRoom: 'room-stub-start',

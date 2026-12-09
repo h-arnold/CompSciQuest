@@ -27,7 +27,7 @@ function visibleName(
 ): string | undefined {
   if (kind === 'npc') {
     const actor = bundle.actors.getById(id);
-    const name = actor?.displayName ?? actor?.aliases[0];
+    const name = actor?.displayName ?? actor?.aliases[0]?.name;
     return name === undefined || name === '' ? undefined : name;
   }
   const name = bundle.items.getById(id)?.name;

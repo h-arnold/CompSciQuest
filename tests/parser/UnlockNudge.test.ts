@@ -13,6 +13,7 @@ import type { GameState } from '../../src/core/GameState';
 import type { TurnContext } from '../../src/core/TurnContext';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
+import { scopedAliases } from '../fixtures/aliases';
 import { authoredBundle, authoredState } from '../fixtures/authored';
 import { loadVerbTable, type VerbTableLike } from '../fixtures/parser';
 import {
@@ -178,7 +179,7 @@ describe('bare unlock nudge (application-and-ui.md §5.1/§5.2; areas.md N5)', (
         {
           id: TWIN_A_ID,
           name: 'Twin widget A',
-          aliases: [TWIN_ALIAS],
+          aliases: scopedAliases(TWIN_ALIAS),
           portable: true,
           description: 'One twin.',
           initialRoom: W7_ROOM_ID,
@@ -186,7 +187,7 @@ describe('bare unlock nudge (application-and-ui.md §5.1/§5.2; areas.md N5)', (
         {
           id: TWIN_B_ID,
           name: 'Twin widget B',
-          aliases: [TWIN_ALIAS],
+          aliases: scopedAliases(TWIN_ALIAS),
           portable: true,
           description: 'The other twin.',
           initialRoom: W7_ROOM_ID,

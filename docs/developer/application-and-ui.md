@@ -96,8 +96,9 @@ export interface ContentBundle {
 The per-artefact interfaces (`ActorState`, `ConversationTopic`,
 `ConversationNode`, `Quiz`, `QuizQuestion`, `Puzzle`, `Hazard`, `HintSequence`)
 are defined in the subsystem documents and are not redeclared here.
-`WorldDefinition`, `AreaDefinition`, `RoomDefinition` and `ItemDefinition` are
-defined in §3.2; `SpecTopic` and `SpecTopicCatalogue` are defined in §8.
+`WorldDefinition`, `AreaDefinition`, `RoomDefinition`, `SceneryDefinition`
+and `ItemDefinition` are defined in §3.2; `SpecTopic` and `SpecTopicCatalogue`
+are defined in §8.
 
 ### 3.2 World, area, room and item definitions
 
@@ -130,6 +131,13 @@ export type ConditionalText =
       readonly variants: readonly TextVariant[];
     };
 
+// src/content/SceneryDefinition.ts
+export interface SceneryDefinition {
+  readonly id: string;
+  readonly aliases: readonly ScopedAlias[]; // parsed once by the adapter; a plain string defaults to the owning room
+  readonly description: ConditionalText;
+}
+
 // src/content/RoomDefinition.ts
 export interface RoomDefinition {
   readonly id: string;
@@ -138,6 +146,7 @@ export interface RoomDefinition {
   readonly exits: readonly ExitDefinition[];
   readonly entryEffects: readonly Effect[];
   readonly score: number; // first-visit award, 0 when not scoreable
+  readonly scenery?: readonly SceneryDefinition[]; // omit when the room declares none
 }
 
 // src/content/ExitDefinition.ts
@@ -147,6 +156,17 @@ export interface ExitDefinition {
   readonly preconditions: readonly Condition[];
   readonly blockedText?: string; // in-world response when preconditions fail; omit when absent (§8)
   readonly stateText?: Readonly<Partial<Record<LocationState, string>>>; // optional note per location state (`open`/`shut`) for the generated location line; omit when absent
+}
+
+// src/content/NameScope.ts
+export type NameScope =
+  | { readonly kind: 'world' }
+  | { readonly kind: 'area' }
+  | { readonly kind: 'room'; readonly roomIds: readonly string[] };
+
+export interface ScopedAlias {
+  readonly name: string;
+  readonly scope: NameScope;
 }
 
 // src/content/ItemDefinition.ts
@@ -163,7 +183,8 @@ export interface TargetedPut {
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
-  readonly aliases: readonly string[];
+  readonly aliases: readonly ScopedAlias[]; // parsed once by the adapter (§5.2)
+  readonly areaId?: string; // declaring area, stamped by the adapter so `area`-scoped aliases know their home
   readonly portable: boolean;
   readonly description: ConditionalText;
   readonly initialRoom: string; // a declared room or non-portable item fixture
@@ -192,6 +213,8 @@ export interface ItemDefinition {
   readonly collection?: 'duck'; // a collectible duck; omit otherwise
 }
 ```
+
+`ActorDefinition.aliases` has the same `readonly ScopedAlias[]` shape, and its optional `areaId` is stamped the same way; [npcs.md §2](npcs.md#2-model) owns the actor definition. `SceneryDefinition.aliases` uses the same entry form, with the owning room as the default scope; [areas.md §7](areas.md#7-card-format) owns the scenery authoring rule.
 
 **Conditional text contract.** `selectText()` in `src/core/rules/TextSelection.ts`
 owns selection: a plain string returns itself; otherwise variants from
@@ -258,18 +281,29 @@ lives, and the reset still runs through `change-lives` (§9).
 export function loadContent(): ContentBundle;
 
 // src/content/validateContent.ts
-export function validateContent(bundle: ContentBundle): readonly string[];
+export interface ContentProblem {
+  readonly level: 'error' | 'warning';
+  readonly message: string;
+}
+export function validateContent(
+  bundle: ContentBundle,
+): readonly ContentProblem[];
 ```
 
 `loadContent()` returns the `ContentBundle` assembled from the committed generated
 files in `src/content/authored/`; it never reads or parses YAML.
-`validateContent` returns a list of human-readable problems; an empty array
-means valid. At boot it re-runs these checks against the bundle: the runtime
+`validateContent` returns levelled, human-readable problems. Boot logs each
+`warning` with `console.warn` and continues, and throws a readable
+`Invalid content bundle` error only when an `error` remains. A scoped name
+equivalent to a world-scope name is allowed and warns, while every other
+problem, including a room scope naming an undeclared room, is an error.
+
+At boot it re-runs these checks against the bundle: the runtime
 mirrors of `content-ids`, `puzzle-graph`, `hazard-content` and `score-content`
 ([content-toolchain.md §4](content-toolchain.md#4-validation)), plus
 the interaction and scenery shape checks shared with authoring:
 
-- unique artefact IDs and globally unique object/NPC aliases;
+- unique artefact IDs and scoped object/NPC alias identity (§5.2);
 - every exit target, `area.startRoomId` and `move-player` target names a declared
   room, every item `initialRoom` names a declared room or non-portable fixture,
   and exit directions are valid;
@@ -283,8 +317,9 @@ the interaction and scenery shape checks shared with authoring:
 - conditional-text block semantics hold, through `variantTextProblems()` in
   `src/content/VariantTextValidation.ts`: a block `default` and every variant
   `text` are non-blank, no two variants in one field carry the same `when`,
-  no variant is shadowed by an earlier one, and no room description variant
-  keys on `visited-room` of its own room (see the next paragraph).
+  no variant is shadowed by an earlier one, a scenery description's variants
+  are pairwise exclusive, and no room description variant keys on
+  `visited-room` of its own room (see the next paragraph).
 - every variant `when` holds, through `conditionProblems()` in
   `src/core/rules/ConditionValidation.ts` against `conditionTargetsOf(bundle)`:
   the same checker the `content-ids` gate runs at authoring time
@@ -662,9 +697,23 @@ export type CommandHandler = (
 Handlers **return** effects and emit no events directly; `EffectApplier` is the
 only state mutator. `TurnContext` carries the read-only state, the injected
 `Random`, the content bundle, the turn number and the `Command` being handled
-(§8). Ambiguity is avoided by
-globally unique object/NPC aliases ([npcs.md §3](npcs.md#3-commands-and-topic-resolution));
-there is **no disambiguation prompt**. The command seam in
+(§8). Name resolution is tiered: room scope first, then area, then world, with
+the eight-phase `PHASES` table of `NameMatching.ts` applied unchanged inside
+each tier. An empty tier falls through to the next; an ambiguous tier resolves
+nothing and never falls through, so there is **no disambiguation prompt**. Every
+tier keeps the availability filters: items visible in the current room, actors
+seeded in the current state, scenery of the current room.
+
+An alias entry is a plain string or `{ name, scope }`, where `scope` is
+`world`, `area`, a room ID or a list of room IDs. A plain string takes its
+owner's default scope: world for items and actors, the owning room for scenery.
+Alias identity is scoped: world-scope names stay globally unique, equivalence is
+checked within one scope, and a same-owner same-scope exact repeat fails while a
+cross-scope repeat is allowed. A scoped name equivalent to a world-scope name is
+allowed and warns once per (alias entry, world-scope name) pair (§3.3). An
+article-led alias is rejected, because the command seam strips one article
+before matching. A room scope's identity is set equality after de-duplication,
+so room order and repetition never split one scope into two. The command seam in
 `resolveGameCommand()` strips exactly one leading article (`the`, `a`, `an`)
 from each noun phrase before name resolution. `NameResolver` and the scenery
 fallback never strip, so a typed article is removed exactly once. The article
@@ -687,9 +736,10 @@ resolves to an item. An unresolved phrase, an actor or a scenery name keeps the
 plain `look`. `look at` stays the `examine` alias.
 
 The verb and alias tables are engine constants (not content), but individual
-item/actor aliases come from content.
-A room card may declare `aliases`, but they are authoring-only: the generator
-drops them and `NameResolver` never resolves a room name.
+item/actor aliases come from content. Room `aliases` are retired: the schema
+reports `rooms[].aliases` as a retired key
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)), movement is
+by direction, and `NameResolver` never resolves a room name.
 
 `use <item> [on <target>]` is the canonical syntax and help line, and
 `turn`, `calibrate` and `ring` are its aliases. It resolves the whole noun phrase
@@ -1805,6 +1855,20 @@ export function createComposedReaction(
   dependencies: ComposedReactionDependencies,
 ): ComposedReaction;
 ```
+
+`NameResolver.resolve` delegates to `resolveScopedName()` in
+`src/core/commands/NameScoping.ts`, which owns tier precedence, candidate
+filtering and the alias identity rule (§5.2). It tries the room tier, then the
+area tier, then the world tier: an empty tier falls through, an ambiguous tier
+resolves nothing and never falls through, and a winning tier returns its owner.
+`resolveNameDetailed()` in `src/core/commands/NameMatching.ts` reports those
+three outcomes, and `resolveName()` wraps it for callers with a flat candidate
+list.
+
+An alias entry is a plain string or `{ name, scope }`; `NameScope` and
+`ScopedAlias` (§3.2) are its canonical DTO. A scoped name equivalent to a
+world-scope name is allowed and warns once per (alias entry, world-scope name)
+pair at the gate and at boot (§3.3).
 
 `RuleEngine.check` gates `go` through exit preconditions only (§5.1). When a
 precondition fails it emits one player-facing string: the exit's authored

@@ -15,6 +15,9 @@ export interface Finding {
   readonly entry: string;
   readonly message: string;
   readonly gate: string;
+  // Absent means error; only a warning is marked (scoped-names-and-variants.md
+  // §6, D3).
+  readonly level?: 'error' | 'warning';
 }
 
 export interface ParseResult {

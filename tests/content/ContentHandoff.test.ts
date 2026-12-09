@@ -14,6 +14,7 @@ import {
   makeItem,
   makeRoom,
   makeWorld,
+  problemText,
   snapshot,
   withActors,
   withAreas,
@@ -154,7 +155,7 @@ describe('runtime handoff (application-and-ui.md §3.3)', () => {
     const before = snapshot(bundle);
     const bootProblems = validate(bundle, COVERAGE_TOPIC_IDS);
     expect(bootProblems.length).toBeGreaterThan(0);
-    expect(bootProblems.join(' ')).toContain('shared-alias');
+    expect(problemText(bootProblems)).toContain('shared-alias');
 
     const cards = parsedSet(
       parsedCard(`${AREA_ID}/npcs.yaml`, {
@@ -183,7 +184,7 @@ describe('runtime handoff (application-and-ui.md §3.3)', () => {
     ]);
     const pluralBefore = snapshot(pluralBundle);
     expect(
-      validate(pluralBundle, COVERAGE_TOPIC_IDS).join(' '),
+      problemText(validate(pluralBundle, COVERAGE_TOPIC_IDS)),
       'boot must report a plural-equivalent alias pair',
     ).toContain('card');
     const pluralFindings = validateCards(
@@ -209,7 +210,7 @@ describe('runtime handoff (application-and-ui.md §3.3)', () => {
     ]);
     const articleBefore = snapshot(articleBundle);
     expect(
-      validate(articleBundle, COVERAGE_TOPIC_IDS).join(' '),
+      problemText(validate(articleBundle, COVERAGE_TOPIC_IDS)),
       'boot must report an article-led alias: the command seam strips it, so it can never match as written',
     ).toContain('the dot');
     const articleFindings = validateCards(

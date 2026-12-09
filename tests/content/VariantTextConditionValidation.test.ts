@@ -8,6 +8,7 @@ import { bundleOf } from '../../tools/content/adapt.ts';
 import {
   loadValidator,
   LOCAL_FIXTURE_COVERAGE_TOPIC_IDS,
+  type ContentProblem,
 } from '../fixtures/content';
 import {
   findingText,
@@ -46,7 +47,7 @@ async function contentIdsFor(when: unknown): Promise<readonly Finding[]> {
   return findings;
 }
 
-async function bootFor(when: unknown): Promise<readonly string[]> {
+async function bootFor(when: unknown): Promise<readonly ContentProblem[]> {
   const validate = await loadValidator();
   const entry = variant(when);
   const description = block([entry]);

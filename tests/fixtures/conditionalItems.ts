@@ -50,6 +50,20 @@ export function litVariant(text: string, flag: string = LIT_FLAG): TextVariant {
 
 export const CT_ITEM_ID = 'item-ct-object';
 
+// Overrides are a raw record, so an alias entry may still arrive as a plain
+// string; canonicalise it the way the adapter does (world default) before the
+// one cast below. Non-array values stay untouched, so a deliberate
+// `undefined` still reaches the item.
+function canonicalAliases(value: unknown): unknown {
+  return Array.isArray(value)
+    ? value.map((entry) =>
+        typeof entry === 'string'
+          ? { name: entry, scope: { kind: 'world' } }
+          : entry,
+      )
+    : value;
+}
+
 // One fixture item. Overrides are a raw record so fixtures can deliberately
 // build raw records the typed `ItemDefinition` cannot express, including an
 // omitted or `undefined` description; the single cast through `unknown` here
@@ -60,12 +74,16 @@ export function ctItem(
   const base: Record<string, unknown> = {
     id: CT_ITEM_ID,
     name: 'ct object',
-    aliases: ['ct object', 'object'],
+    aliases: canonicalAliases(['ct object', 'object']),
     portable: true,
     description: 'A ct object.',
     initialRoom: CT_ROOM,
   };
-  return { ...base, ...overrides } as unknown as ItemDefinition;
+  const merged = { ...base, ...overrides };
+  return {
+    ...merged,
+    aliases: canonicalAliases(merged['aliases']),
+  } as unknown as ItemDefinition;
 }
 
 export interface CtBundleOptions {

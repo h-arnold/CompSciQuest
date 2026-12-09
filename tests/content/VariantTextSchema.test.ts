@@ -21,6 +21,7 @@ import {
 } from '../fixtures/contentToolchain';
 import { importModule } from '../fixtures/persistence';
 import {
+  VARIANT_NPCS_PATH,
   block,
   flagSet,
   gateFindings,
@@ -38,6 +39,26 @@ function blockLines(indent: string, defaultText = 'Base text.'): string {
     `${indent}variants:`,
     `${indent}  - when: { kind: flag-set, flag: flag-alpha }`,
     `${indent}    text: Variant text.`,
+  ].join('\n');
+}
+
+// One npc card whose single conversation topic carries the given YAML
+// `responses:` lines, so a shape finding can be attributed to the topic.
+function topicCard(responses: string): string {
+  return [
+    'kind: npc',
+    'areaId: zone-alpha',
+    'status: draft',
+    '',
+    'conversationTopics:',
+    '  - id: topic-schema-alpha',
+    '    actorId: npc-alpha',
+    '    match: { kind: askTell, objectIds: [] }',
+    '    responses:',
+    responses,
+    '    strategy: { kind: once }',
+    '    prompt: (Ask about alpha.)',
+    '',
   ].join('\n');
 }
 
@@ -232,6 +253,33 @@ describe('variant text schema (conditional-text.md §Content pipeline)', () => {
       ],
     });
     expect(absentItemDescription.findings).toEqual([]);
+  });
+
+  it('CT-VAL-50: a conversation topic response shape finding names the topic entry', async () => {
+    const { parseCardSet } = await loadSchema();
+
+    const valid = parseCardSet({
+      files: [
+        {
+          path: VARIANT_NPCS_PATH,
+          text: topicCard('      - A plain response.'),
+        },
+      ],
+    });
+    expect(
+      valid.findings,
+      'a plain string response is a valid response entry',
+    ).toEqual([]);
+
+    const invalid = parseCardSet({
+      files: [{ path: VARIANT_NPCS_PATH, text: topicCard('      - 42') }],
+    });
+    const shape = gateFindings(invalid.findings, 'shape');
+    expect(shape).toHaveLength(1);
+    expect(
+      shape[0]?.entry,
+      'the response shape finding is attributed to the topic, not the card kind',
+    ).toBe('topic-schema-alpha');
   });
 
   it('CT-VAL-08: missing success in useText or interactionText is a shape finding; absent blocked stays valid', async () => {

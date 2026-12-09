@@ -18,7 +18,6 @@ definition:
 rooms:
   - id: room-1-6-concourse
     title: The Garden Gate
-    aliases: [garden gate, the gate, front garden]
     description: |
       The gate clicks shut behind you, and the walled front garden takes you in. Wet gravel shifts underfoot, raked into a path that runs north to the house steps. The box hedges are clipped into overlapping circles, each ring half swallowed by the next, a Venn of leaves with the damp dark in the overlaps. The leaves smell green and sharp. Beyond the hedge tops the house shows its face, red brick and dark glass, and the chimneys send coal smoke up in a slow, considering way. The windows are warm all the same. Someone has kept the lamps in.
 

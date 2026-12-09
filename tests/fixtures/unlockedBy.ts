@@ -9,6 +9,7 @@ import type { Command } from '../../src/core/commands/Command';
 import type { Effect } from '../../src/core/effects/Effect';
 import type { GameState } from '../../src/core/GameState';
 import type { TurnContext } from '../../src/core/TurnContext';
+import { scopedAliases } from './aliases';
 import type { VerbTableLike } from './parser';
 import {
   catalogueOf,
@@ -52,7 +53,7 @@ export function fixtureItem(
   return {
     id,
     name,
-    aliases: [name.toLowerCase()],
+    aliases: scopedAliases(name.toLowerCase()),
     portable: true,
     description: `${name}.`,
     initialRoom: UK_ROOM_ID,

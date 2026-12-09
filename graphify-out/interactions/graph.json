@@ -9623,6 +9623,214 @@
       }
     },
     {
+      "id": "content_scenery_switch_gallery_rail",
+      "label": "scenery-switch-gallery-rail",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L6",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-2-1-data-representation/rooms.yaml",
+        "area_id": "1-2-1-data-representation"
+      }
+    },
+    {
+      "id": "content_scenery_switch_gallery_case",
+      "label": "scenery-switch-gallery-case",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L6",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-2-1-data-representation/rooms.yaml",
+        "area_id": "1-2-1-data-representation"
+      }
+    },
+    {
+      "id": "content_scenery_switch_gallery_card",
+      "label": "scenery-switch-gallery-card",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L6",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-2-1-data-representation/rooms.yaml",
+        "area_id": "1-2-1-data-representation"
+      }
+    },
+    {
+      "id": "content_scenery_switch_gallery_stand",
+      "label": "scenery-switch-gallery-stand",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L6",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-2-1-data-representation/rooms.yaml",
+        "area_id": "1-2-1-data-representation"
+      }
+    },
+    {
+      "id": "content_scenery_relay_hall_shaft",
+      "label": "scenery-relay-hall-shaft",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L7",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-2-1-data-representation/rooms.yaml",
+        "area_id": "1-2-1-data-representation"
+      }
+    },
+    {
+      "id": "content_scenery_relay_hall_tray",
+      "label": "scenery-relay-hall-tray",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L7",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-2-1-data-representation/rooms.yaml",
+        "area_id": "1-2-1-data-representation"
+      }
+    },
+    {
+      "id": "content_scenery_relay_hall_shelf",
+      "label": "scenery-relay-hall-shelf",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L7",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-2-1-data-representation/rooms.yaml",
+        "area_id": "1-2-1-data-representation"
+      }
+    },
+    {
+      "id": "content_scenery_section_lights",
+      "label": "scenery-section-lights",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-4-programming-constructs/rooms.yaml",
+        "area_id": "1-4-programming-constructs"
+      }
+    },
+    {
+      "id": "content_scenery_shade_cards",
+      "label": "scenery-shade-cards",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L16",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-4-programming-constructs/rooms.yaml",
+        "area_id": "1-4-programming-constructs"
+      }
+    },
+    {
+      "id": "content_scenery_step_hangers",
+      "label": "scenery-step-hangers",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L16",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-4-programming-constructs/rooms.yaml",
+        "area_id": "1-4-programming-constructs"
+      }
+    },
+    {
+      "id": "content_scenery_plate_frame",
+      "label": "scenery-plate-frame",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L17",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-4-programming-constructs/rooms.yaml",
+        "area_id": "1-4-programming-constructs"
+      }
+    },
+    {
+      "id": "content_scenery_case_rail",
+      "label": "scenery-case-rail",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L17",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-4-programming-constructs/rooms.yaml",
+        "area_id": "1-4-programming-constructs"
+      }
+    },
+    {
+      "id": "content_scenery_whist_table",
+      "label": "scenery-whist-table",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L19",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-4-programming-constructs/rooms.yaml",
+        "area_id": "1-4-programming-constructs"
+      }
+    },
+    {
+      "id": "content_scenery_exit_frame",
+      "label": "scenery-exit-frame",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L19",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-4-programming-constructs/rooms.yaml",
+        "area_id": "1-4-programming-constructs"
+      }
+    },
+    {
+      "id": "content_scenery_intake_bell",
+      "label": "scenery-intake-bell",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L20",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "1-4-programming-constructs/rooms.yaml",
+        "area_id": "1-4-programming-constructs"
+      }
+    },
+    {
+      "id": "content_scenery_arrival_register",
+      "label": "scenery-arrival-register",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L33",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "scenery",
+        "card_path": "entry-interface/rooms.yaml",
+        "area_id": "entry-interface"
+      }
+    },
+    {
       "id": "content_master_set",
       "label": "master-set",
       "source_file": "src/content/authored/conversation-topics.ts",
@@ -11320,6 +11528,21 @@
     },
     {
       "source": "content_item_bell_wire",
+      "target": "content_scenery_intake_bell",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L54",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "USE_INTERACTIONS",
+        "roomId": "room-bobbin-window",
+        "targetId": "scenery-intake-bell"
+      }
+    },
+    {
+      "source": "content_item_bell_wire",
       "target": "content_bell_wire_seated",
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
@@ -11349,6 +11572,21 @@
     },
     {
       "source": "content_item_slip_tooth",
+      "target": "content_item_counting_ratchet",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L55",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "USE_INTERACTIONS",
+        "roomId": "room-weft-counter",
+        "targetId": "item-counting-ratchet"
+      }
+    },
+    {
+      "source": "content_item_slip_tooth",
       "target": "content_slip_tooth_pried",
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
@@ -11360,6 +11598,21 @@
         "table": "USE_INTERACTIONS",
         "roomId": "room-weft-counter",
         "targetId": "item-counting-ratchet"
+      }
+    },
+    {
+      "source": "content_item_shed_plate",
+      "target": "content_scenery_plate_frame",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L66",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-colour-court",
+        "targetId": "scenery-plate-frame"
       }
     },
     {
@@ -11701,6 +11954,21 @@
     },
     {
       "source": "content_item_press_handle",
+      "target": "content_item_prompt_press",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L142",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "AUTHORED_USES",
+        "roomId": "room-prompt-press",
+        "targetId": "item-prompt-press"
+      }
+    },
+    {
+      "source": "content_item_press_handle",
       "target": "content_press_warmed",
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
@@ -11820,7 +12088,22 @@
       }
     },
     {
-      "source": "content_room_threading_order",
+      "source": "content_scenery_shade_cards",
+      "target": "content_scenery_step_hangers",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L16",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-threading-order",
+        "targetId": "scenery-step-hangers"
+      }
+    },
+    {
+      "source": "content_scenery_shade_cards",
       "target": "content_dressing_re_ordered",
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
@@ -11831,8 +12114,22 @@
         "producer": "interaction-table",
         "table": "PUT_INTERACTIONS",
         "roomId": "room-threading-order",
-        "targetId": "scenery-step-hangers",
-        "instrumentId": "scenery-shade-cards"
+        "targetId": "scenery-step-hangers"
+      }
+    },
+    {
+      "source": "content_item_else_plate",
+      "target": "content_scenery_plate_frame",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L67",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-colour-court",
+        "targetId": "scenery-plate-frame"
       }
     },
     {
@@ -11852,6 +12149,21 @@
     },
     {
       "source": "content_item_condition_plate",
+      "target": "content_scenery_exit_frame",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L56",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-endless-selvedge",
+        "targetId": "scenery-exit-frame"
+      }
+    },
+    {
+      "source": "content_item_condition_plate",
       "target": "content_until_clause_restored",
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
@@ -11863,6 +12175,21 @@
         "table": "PUT_INTERACTIONS",
         "roomId": "room-endless-selvedge",
         "targetId": "scenery-exit-frame"
+      }
+    },
+    {
+      "source": "content_item_rogue_thread",
+      "target": "content_item_counterfoil_drawer",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L57",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-endless-selvedge",
+        "targetId": "item-counterfoil-drawer"
       }
     },
     {
@@ -11882,6 +12209,21 @@
     },
     {
       "source": "content_item_portrait_and",
+      "target": "content_item_frame_and",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L114",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-servants-hall",
+        "targetId": "item-frame-and"
+      }
+    },
+    {
+      "source": "content_item_portrait_and",
       "target": "content_portrait_and_hung",
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
@@ -11893,6 +12235,21 @@
         "table": "PUT_INTERACTIONS",
         "roomId": "room-servants-hall",
         "targetId": "item-frame-and"
+      }
+    },
+    {
+      "source": "content_item_portrait_or",
+      "target": "content_item_frame_or",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L115",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-servants-hall",
+        "targetId": "item-frame-or"
       }
     },
     {
@@ -11912,6 +12269,21 @@
     },
     {
       "source": "content_item_portrait_xor",
+      "target": "content_item_frame_xor",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L126",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-back-stairs",
+        "targetId": "item-frame-xor"
+      }
+    },
+    {
+      "source": "content_item_portrait_xor",
       "target": "content_portrait_xor_hung",
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
@@ -11923,6 +12295,21 @@
         "table": "PUT_INTERACTIONS",
         "roomId": "room-back-stairs",
         "targetId": "item-frame-xor"
+      }
+    },
+    {
+      "source": "content_item_portrait_not",
+      "target": "content_item_frame_not",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L127",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "interaction-table",
+        "table": "PUT_INTERACTIONS",
+        "roomId": "room-back-stairs",
+        "targetId": "item-frame-not"
       }
     },
     {
@@ -38406,6 +38793,71 @@
       }
     },
     {
+      "source": "content_scenery_section_lights",
+      "target": "content_threading_ordered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "threading-ordered"
+      }
+    },
+    {
+      "source": "content_scenery_section_lights",
+      "target": "content_colours_lifted",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "colours-lifted"
+      }
+    },
+    {
+      "source": "content_scenery_section_lights",
+      "target": "content_weft_counted",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "weft-counted"
+      }
+    },
+    {
+      "source": "content_scenery_section_lights",
+      "target": "content_condition_plate_set",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "condition-plate-set"
+      }
+    },
+    {
+      "source": "content_scenery_section_lights",
+      "target": "content_rogue_thread_filed",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "rogue-thread-filed"
+      }
+    },
+    {
       "source": "content_item_carry_lamp",
       "target": "content_counting_done",
       "relation": "requires-flag",
@@ -38702,6 +39154,32 @@
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "priya-poster-gill-sans"
+      }
+    },
+    {
+      "source": "content_topic_framer_frame_clue",
+      "target": "content_marks_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L21",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "marks-done"
+      }
+    },
+    {
+      "source": "content_topic_auditor_ledger_clue",
+      "target": "content_signals_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L31",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "signals-done"
       }
     }
   ]

@@ -5,11 +5,16 @@ import { expect } from 'vitest';
 import type { ActorDefinition } from '../../src/content/ActorDefinition';
 import type { AreaDefinition } from '../../src/content/AreaDefinition';
 import type { ContentBundle } from '../../src/content/ContentBundle';
+import type {
+  ContentProblem,
+  validateContent,
+} from '../../src/content/validateContent';
 import type { ExitDefinition } from '../../src/content/ExitDefinition';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import type { RoomDefinition } from '../../src/content/RoomDefinition';
 import type { WorldDefinition } from '../../src/content/WorldDefinition';
 import type { SpecTopic } from '../../src/core/scoring/SpecTopic';
+import { scopedAliases, type AliasInput } from './aliases';
 import { localBundle } from './localBundle';
 import { catalogueOf, importModule, makeBundle } from './persistence';
 
@@ -23,8 +28,28 @@ export { makeBundle } from './persistence';
 // W5 coverage flip.
 export type CoverageTopicIds = readonly string[];
 
-export interface ValidateContent {
-  (bundle: ContentBundle, coverage?: CoverageTopicIds): readonly string[];
+// The canonical levelled boot problem is declared once, in its owner
+// (application-and-ui.md §3.3, plan §6): a warning is logged and boot
+// continues, an error stops it. Re-exported so test files have one import.
+export type { ContentProblem } from '../../src/content/validateContent';
+
+// The canonical validator signature, read from its owner so this fixture
+// cannot drift from the documented shape.
+export type ValidateContent = typeof validateContent;
+
+// The assertions were written against the old plain-string result, so read the
+// levelled problems through their message whenever text is what matters.
+export function problemMessages(
+  problems: readonly ContentProblem[],
+): readonly string[] {
+  return problems.map((problem) => problem.message);
+}
+
+export function problemText(
+  problems: readonly ContentProblem[],
+  separator = ' ',
+): string {
+  return problemMessages(problems).join(separator);
 }
 
 export const COVERAGE_TOPIC_IDS: CoverageTopicIds = [
@@ -67,6 +92,8 @@ export async function loadValidator(): Promise<ValidateContent> {
     module['validateContent'],
     'validateContent must be exported from src/content/validateContent.ts (application-and-ui.md §3.3)',
   ).toBeTypeOf('function');
+  // The dynamic import is untyped; the one cast targets the canonical
+  // signature (typeof validateContent), never a local mirror.
   return module['validateContent'] as ValidateContent;
 }
 
@@ -117,10 +144,17 @@ export function makeRoom(
   return { ...BASE_ROOM, ...overrides };
 }
 
-export function makeItem(
-  overrides: Partial<ItemDefinition> = {},
-): ItemDefinition {
-  return { ...BASE_ITEM, ...overrides };
+export type ItemOverrides = Partial<Omit<ItemDefinition, 'aliases'>> & {
+  readonly aliases?: readonly AliasInput[];
+};
+
+export type ActorOverrides = Partial<Omit<ActorDefinition, 'aliases'>> & {
+  readonly aliases?: readonly AliasInput[];
+};
+
+export function makeItem(overrides: ItemOverrides = {}): ItemDefinition {
+  const { aliases = [], ...rest } = overrides;
+  return { ...BASE_ITEM, ...rest, aliases: scopedAliases(...aliases) };
 }
 
 export function makeArea(
@@ -135,10 +169,14 @@ export function makeWorld(
   return { ...BASE_WORLD, ...overrides };
 }
 
-export function makeActor(
-  overrides: Partial<ActorDefinition> = {},
-): ActorDefinition {
-  return { id: 'npc-1', aliases: [], initialStateId: 'idle', ...overrides };
+export function makeActor(overrides: ActorOverrides = {}): ActorDefinition {
+  const { aliases = [], ...rest } = overrides;
+  return {
+    id: 'npc-1',
+    aliases: scopedAliases(...aliases),
+    initialStateId: 'idle',
+    ...rest,
+  };
 }
 
 export function makeSpecTopic(overrides: Partial<SpecTopic> = {}): SpecTopic {

@@ -12,6 +12,7 @@ import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameState } from '../../src/core/GameState';
 import type { ConditionalText } from '../../src/content/ConditionalText';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
+import { scopedAliases } from '../fixtures/aliases';
 import { topic } from '../fixtures/npcs';
 import {
   authoredBundle,
@@ -56,7 +57,7 @@ function plainItemText(value: ConditionalText | undefined): string {
 const FIXTURE_LAMP: ItemDefinition = {
   id: FIXTURE_ITEM_ID,
   name: 'Lamp',
-  aliases: ['lamp'],
+  aliases: scopedAliases('lamp'),
   portable: true,
   description: 'A small lamp.',
   initialRoom: 'room-stub-start',

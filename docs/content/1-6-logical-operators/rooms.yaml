@@ -15,7 +15,6 @@ definition:
 rooms:
   - id: room-entrance-hall
     title: The Entrance Hall
-    aliases: [entrance hall, hall]
     description: |-
       The front door closes behind you on a hall built for admiration, and still dressed for it. Gas jets burn low in their brass brackets, and a ${item:item-coal-fire} mutters in the grate. The air carries beeswax, coal and the ghost of pipe tobacco, and the black and white tiles underfoot are worn pale down the middle of the runner. A Welsh wool blanket is folded over the settle, its checks warm against dark oak. A long shadow climbs the staircase ahead of you and waits at the turn, as if it has been told to.
 
@@ -66,7 +65,6 @@ rooms:
 
   - id: room-boole-study
     title: The Study
-    aliases: [boole study, study]
     description: |-
       The study is lined with ledgers and warmed by a fire too small for the room, and you feel the cold at its edge. The ${item:item-truth-table} stands in the middle on a chalk-dusted easel, its slate crowded with figures, and four ${item:item-study-bell-pulls} hang beside the door, each handle stamped with one mark: a dot, a plus, a bar and a ringed plus. The ${item:item-ornament-box} keeps the mantelpiece company, and four candles wait on the desk beside the ${item:item-check-dial}: ${item:item-candle-00}, ${item:item-candle-01}, ${item:item-candle-10} and ${item:item-candle-11}. The fire gives a small protest and settles, and the room smells of ink, chalk and cold ash. A ${item:item-waste-paper-basket} waits by the desk, heaped with crumpled sheets, the top one smoothed flat again as if its sum had been given a second chance.
 
@@ -149,7 +147,6 @@ rooms:
 
   - id: room-servants-hall
     title: The Servants' Hall
-    aliases: [servants hall, kitchen]
     description:
       default: |-
         You come down into the servants' hall, a low room of scrubbed tables and a range gone cold. The ${item:item-bell-board} fills one wall, a double row of bells above a card in a careful hand: ONE BELL RINGS NOTHING. It belongs to ${npc:npc-and-operator}, and the range to ${npc:npc-or-operator}. The ${item:item-left-bell-cord} hangs warm and worn, and the ${item:item-right-bell-cord} beside it hangs neat and still. The ${item:item-left-burner} and the ${item:item-right-burner} wait under the ${item:item-kettle} on the range, and the kettle's spout is turned to an empty hearth.
@@ -208,7 +205,6 @@ rooms:
         stated here.
   - id: room-pantry
     title: The Pantry
-    aliases: [pantry]
     description: |-
       The pantry is cool and narrow, its shelves crowded with jars and its air sharp with vinegar. The ${item:item-safe} is set into the far wall, a squat iron door ringed with rivets and a brass wheel at its centre, with two rods beside it. The ${item:item-lever-a} and the ${item:item-lever-b} rise from a plinth under the safe, each with a wooden handle worn smooth by hands that wanted in. The ${item:item-check-plate} sits between them, its face a small grille of slots and a pointer that reads whichever rods are raised.
 
@@ -246,7 +242,6 @@ rooms:
 
   - id: room-back-stairs
     title: The Back Stairs
-    aliases: [back stairs, stairs]
     description:
       default: |-
         The back stairs climb through a narrow shaft of gaslight, the steps worn hollow in the middle and the rail warm under your hand. A pipe hisses above the landing, and the ${item:item-boiler} ticks there like a held breath, its ${item:item-boiler-gauge} needle well into the red. The ${item:item-brass-valve} waits at its side, the wheel green with age. The ${item:item-sign} hangs above a ${item:item-back-door} that is bolted fast, and it reads OPEN in large, cheerful letters.
@@ -313,7 +308,6 @@ rooms:
         stated here.
   - id: room-notation-cabinet
     title: The Notation Cabinet
-    aliases: [notation cabinet, cabinet]
     description: |-
       You step into the notation cabinet, a small round room of shallow drawers, each labelled with a mark rather than a name. The ${item:item-notation-press} stands in the middle, a squat brass press with a bed wide enough for one page, and the ${item:item-press-plate} above it is cut with four sockets. The ${item:item-notation-ledger} lies open on the reading stand, its key to every mark written in a tidy clerk's hand.
 
@@ -364,7 +358,6 @@ rooms:
 
   - id: room-prompt-press
     title: The Prompt Press
-    aliases: [prompt press, press room]
     description:
       default: |-
         The prompt press is the last room the house keeps, a close chamber of iron and ink. The ${item:item-prompt-press} fills the middle of it, a printing press with a bed like a coffin for a single sheet, and the ${item:item-iron-plate} is bolted above the bed. The ${item:item-press-ledger} lies open on the margin shelf, and the ${item:item-press-handle} waits at the wheel, cold to the hand.

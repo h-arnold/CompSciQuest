@@ -52,6 +52,7 @@ export interface Finding {
   readonly entry: string;
   readonly message: string;
   readonly gate: string;
+  readonly level?: 'error' | 'warning';
 }
 
 export interface CatalogueOutput {

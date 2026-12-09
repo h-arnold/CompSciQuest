@@ -150,7 +150,6 @@ const TARGET_OF: Readonly<Record<string, string>> = {
 // The canonical-mapped kinds (worlds, areas, rooms, items) come from bundleOf;
 // these collections are copied from YAML after authoring blocks are stripped.
 const EMITTED_EXTRA_COLLECTION_KEYS: readonly string[] = [
-  'actors',
   'actorStates',
   'conversationTopics',
   'quizzes',
@@ -281,6 +280,7 @@ export function buildCatalogues(
     ['areas', canonical.areas.all],
     ['rooms', canonical.rooms.all],
     ['items', canonical.items.all],
+    ['actors', canonical.actors.all],
     ['questions', canonical.questions.all],
   ] as const;
   for (const [name, entries] of canonicalKinds) {
@@ -295,7 +295,8 @@ export function buildCatalogues(
     OUTPUTS.map((output) => [output.name, outputs.get(output.name) ?? []]),
   ) as unknown as Record<CatalogueName, readonly Data[]>;
   return {
-    ok: findings.length === 0,
+    // A warning never blocks generation; only an error does (plan §6, D3).
+    ok: findings.every((entry) => (entry.level ?? 'error') !== 'error'),
     findings,
     bundle: canonical,
     outputs: OUTPUTS,

@@ -9,6 +9,7 @@ import type { SaveManager } from './application/SaveManager';
 import type { ContentBundle } from './content/ContentBundle';
 import { loadContent } from './content/index';
 import { validateContent } from './content/validateContent';
+import type { ContentProblem } from './content/validateContent';
 import { createEventBus } from './core/events/EventBus';
 import type { EventBus } from './core/events/EventBus';
 import type { Random } from './core/Random';
@@ -28,7 +29,7 @@ interface BootstrapDependencies {
   readonly downloadFile: (filename: string, text: string) => void;
   readonly openSaveFile: () => Promise<string>;
   readonly themeToggle?: HTMLElement;
-  readonly validate?: (bundle: ContentBundle) => readonly string[];
+  readonly validate?: (bundle: ContentBundle) => readonly ContentProblem[];
 }
 
 interface BootResult {
@@ -47,11 +48,21 @@ export function bootstrap(dependencies: BootstrapDependencies): BootResult {
     throw new Error('Missing #app element (application-and-ui.md §2)');
   }
 
-  const validate: (bundle: ContentBundle) => readonly string[] =
+  const validate: (bundle: ContentBundle) => readonly ContentProblem[] =
     dependencies.validate ?? validateContent;
   const problems = validate(dependencies.bundle);
-  if (problems.length > 0) {
-    throw new Error(`Invalid content bundle:\n${problems.join('\n')}`);
+  // A warning is logged and boot continues; only an error stops it
+  // (application-and-ui.md §3.3, plan §6).
+  for (const problem of problems) {
+    if (problem.level === 'warning') {
+      console.warn(`Content warning: ${problem.message}`);
+    }
+  }
+  const errors = problems.filter((problem) => problem.level === 'error');
+  if (errors.length > 0) {
+    throw new Error(
+      `Invalid content bundle:\n${errors.map((problem) => problem.message).join('\n')}`,
+    );
   }
 
   const loadResult = dependencies.saveManager.load();

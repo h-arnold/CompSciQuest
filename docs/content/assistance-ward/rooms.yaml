@@ -15,7 +15,6 @@ definition:
 rooms:
   - id: room-assistance-intake
     title: Intake Bay
-    aliases: [intake, intake bay]
     description:
       default: |-
         ${npc:npc-the-ai} holds a clipboard, a stamp already inked. ${npc:npc-nia} kneels by the waiting chairs, humming, one hand feeling under the seats. A folded ${item:item-assistance-lyrics-sheet} sits on the counter beside a brass ${item:item-assistance-tally-token}, and nine chairs face the notice. The radiator ticks. The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT.
@@ -75,7 +74,6 @@ rooms:
 
   - id: room-assistance-demonstration
     title: Demonstration Ward
-    aliases: [demonstration, demonstration ward]
     description:
       default: |-
         The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A closet door hangs ajar, and a ${item:item-assistance-closet-cat} with no hat sits inside, watching a ${item:item-assistance-striped-hat} on a hook. ${npc:npc-mateo} frowns at the screen. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
@@ -230,7 +228,6 @@ rooms:
 
   - id: room-assistance-records
     title: Records Office
-    aliases: [records, records office]
     description:
       default: |-
         The staff room has become an office by the simple method of adding paper. Pigeonholes cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Calibri, with the ${item:item-assistance-gill-sans-font} at her elbow. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.

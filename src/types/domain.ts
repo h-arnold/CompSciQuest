@@ -8,13 +8,6 @@ export interface Position {
   readonly roomId: string;
 }
 
-export interface GameObject {
-  readonly id: string;
-  readonly name: string;
-  readonly aliases: readonly string[];
-  describe(): string;
-}
-
 export interface Serialisable<TDto> {
   toDto(): TDto;
 }

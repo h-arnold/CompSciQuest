@@ -382,8 +382,9 @@ targeted lookups, bundled into one injected `ContentBundle`; the concrete
 interfaces and the boot-time `validateContent` gate are canonical in
 [application-and-ui.md §3](application-and-ui.md#3-content-bundle-and-registration).
 The engine consumes catalogues through interfaces, so tests can inject small
-fixtures. Content validation enforces global uniqueness of object and NPC aliases
-so `NameResolver` never has to guess.
+fixtures. Content validation enforces object and NPC alias identity within each
+name scope so `NameResolver` never has to guess
+([application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)).
 
 ## 10. Determinism and ordering rules
 

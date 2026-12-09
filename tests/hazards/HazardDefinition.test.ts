@@ -7,6 +7,7 @@ import { createEffectApplier } from '../../src/core/effects/EffectApplier';
 import {
   LOCAL_FIXTURE_COVERAGE_TOPIC_IDS,
   loadValidator,
+  problemText,
 } from '../fixtures/content';
 import { FakeRandom, roundTripThroughJson } from '../fixtures/persistence';
 import {
@@ -107,7 +108,7 @@ describe('hazard definitions, registration and persistence', () => {
 
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
-    expect(problems.join(' ').toLowerCase()).toContain('telegraph');
+    expect(problemText(problems).toLowerCase()).toContain('telegraph');
     expect(snapshot(bundle)).toBe(before);
   });
 

@@ -12,6 +12,7 @@ import {
   makeRoom,
   withItems,
   withRooms,
+  type ContentProblem,
 } from '../fixtures/content';
 import {
   ITEM_ID,
@@ -26,7 +27,9 @@ import {
 } from '../fixtures/variantText';
 import type { ParsedCardSet } from '../fixtures/contentToolchain';
 
-async function bootProblems(cards: ParsedCardSet): Promise<readonly string[]> {
+async function bootProblems(
+  cards: ParsedCardSet,
+): Promise<readonly ContentProblem[]> {
   const validate = await loadValidator();
   const bundle = bundleOf(cards);
   return validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
@@ -104,7 +107,7 @@ describe('variant text boot validation (application-and-ui.md §3.3)', () => {
     ]);
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
     const descriptionProblems = problems.filter((problem) =>
-      /description/iu.test(problem),
+      /description/iu.test(problem.message),
     );
     expect(
       descriptionProblems,

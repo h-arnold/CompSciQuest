@@ -21,6 +21,8 @@ import type { GameState } from '../../src/core/GameState';
 import type { TurnContext } from '../../src/core/TurnContext';
 import { catalogueOf, makeBundle } from '../fixtures/persistence';
 import { makeParserState, makeTurnContext } from '../fixtures/parser';
+import { scopedAliases } from '../fixtures/aliases';
+import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 import { loadFormatEvent } from '../fixtures/turn';
 
 const CARTRIDGE_ID = 'item-comic-sans-cartridge';
@@ -33,7 +35,7 @@ const DEBUG_LINE = `${CARTRIDGE_NAME} moved from ${BINARY_HALL} to player.`;
 const CARTRIDGE: ItemDefinition = {
   id: CARTRIDGE_ID,
   name: CARTRIDGE_NAME,
-  aliases: [CARTRIDGE_NAME, 'cursed cartridge'],
+  aliases: scopedAliases(CARTRIDGE_NAME, 'cursed cartridge'),
   portable: true,
   description: 'A warm, humming cartridge in a paper sleeve.',
   initialRoom: BINARY_HALL,
@@ -271,7 +273,12 @@ describe('scenery take and drop guard - P-28', () => {
       rooms: { [THREADING_ROOM]: { inventory: [] } },
       flags: {},
     });
-    return makeTurnContext({ state, bundle: makeBundle() });
+    return makeTurnContext({
+      state,
+      bundle: withRoomScenery(makeBundle(), THREADING_ROOM, [
+        generatedScenery(SHADE_CARDS),
+      ]),
+    });
   }
 
   it('P-28: take of scenery emits exactly the fixed line with no transfer and no flag change', () => {

@@ -52,9 +52,10 @@ interface TableRow {
   readonly requires: readonly string[];
 }
 
-// A row is anchored on its item; a wildcard row or a scenery instrument has no
-// item node, so the row anchors on the room where the interaction happens. A
-// row with neither anchor resolves nowhere and invents nothing.
+// A row is anchored on its item; a scenery instrument is a node too, so it
+// anchors on itself. A wildcard row has no item node, so it anchors on the room
+// where the interaction happens. A row with no anchor resolves nowhere and
+// invents nothing.
 function anchorOf(context: Context, row: TableRow): string | undefined {
   const itemId = row.itemId;
   if (itemId !== undefined && context.nodesById.has(itemId)) return itemId;
@@ -204,6 +205,24 @@ export function emitTableEdges(
   for (const row of rowsOf(sources)) {
     const anchor = anchorOf(context, row);
     if (anchor === undefined) continue;
+    // A specific row acts on its target, exactly like a card targeted use or
+    // put row. A wildcard row has no acting item and never draws the edge, and
+    // addLink drops a target with no node, so a dangling reference invents
+    // nothing.
+    const targetId = row.targetId;
+    if (
+      targetId !== undefined &&
+      row.itemId !== undefined &&
+      anchor === row.itemId
+    ) {
+      addLink(
+        context,
+        anchor,
+        targetId,
+        'acts-on',
+        anchorMetadata(row, anchor),
+      );
+    }
     for (const flag of row.sets) {
       addLink(context, anchor, flag, 'sets-flag', anchorMetadata(row, anchor));
     }

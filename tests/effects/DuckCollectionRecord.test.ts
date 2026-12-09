@@ -36,6 +36,7 @@ import {
   START_ROOM_ID,
   unlockedFlag,
 } from '../fixtures/ducks';
+import { scopedAliases } from '../fixtures/aliases';
 
 function flagEvents(
   events: readonly GameEvent[],
@@ -63,7 +64,7 @@ function collectionBundle(): ContentBundle {
   return {
     ...fixtureBundle(),
     actors: catalogueOf([
-      { id: NPC_ID, aliases: ['helper'], initialStateId: 'idle' },
+      { id: NPC_ID, aliases: scopedAliases('helper'), initialStateId: 'idle' },
     ]),
   };
 }

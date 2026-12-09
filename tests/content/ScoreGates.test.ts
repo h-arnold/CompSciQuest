@@ -9,6 +9,7 @@ import {
   loadValidator,
   makeArea,
   makeSpecTopic,
+  problemText,
   scoredRooms,
   snapshot,
   withAreas,
@@ -28,7 +29,7 @@ describe('score-content validation gate', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain('topic-1');
+    expect(problemText(problems)).toContain('topic-1');
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -60,7 +61,7 @@ describe('score-content validation gate', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ').toLowerCase()).toContain('score');
+    expect(problemText(problems).toLowerCase()).toContain('score');
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -72,7 +73,7 @@ describe('score-content validation gate', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ').toLowerCase()).toContain('score');
+    expect(problemText(problems).toLowerCase()).toContain('score');
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -86,7 +87,7 @@ describe('score-content validation gate', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain(MISSING_ID);
+    expect(problemText(problems)).toContain(MISSING_ID);
     expect(snapshot(bundle)).toBe(before);
   });
 

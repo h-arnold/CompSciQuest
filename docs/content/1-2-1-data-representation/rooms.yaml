@@ -53,7 +53,6 @@ definition:
 rooms:
   - id: room-relay-dock
     title: The Relay Dock
-    aliases: [relay dock, dock]
     description: |-
       A goods lift stands open in a bay of warm dust, and the brass rail into it is polished by years of hands. ${item:item-paper-tape} threads the wall in a loose loop, its newest strip headed CROESO, a welcome printed for anyone who arrives. Below the greeting the strip has jammed half printed, its letters crowding where the feed stopped: RECORD INCOMPLETE. ARCHIVE AT RISK. NEXT PUPIL REQUIRED. Heat haze off the racks and faster clicks. The clicks come from somewhere above, though the shaft is dark until the gallery is satisfied. A ${item:item-clock-key} lies on the bench, its teeth bright and its bow worn smooth. A steel ${item:item-assistance-interface-plaque} is bolted under the bay arch with four rusted bolts.
 
@@ -85,7 +84,6 @@ rooms:
 
   - id: room-switch-gallery
     title: The Switch Gallery
-    aliases: [switch gallery, gallery]
     description: |-
       Heat haze off the racks and faster clicks. A brass rail runs the length of the gallery and a ${item:item-training-bit-switch} sits by it on a little bracket, its lever loose enough to flop either way. Paper tape from the compliance line curls into a bin at your feet, every strip stamped with a tick. One strip near the top is blank and flaking at the edge, as if the log missed a line. The ${npc:npc-relay-engineer} is crouched at the master switch, one hand on the rail, counting under his breath, and does not look up when you arrive. 'Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is scored.' A glazed case holds a before label from the days of vacuum tubes, and a small card explains that each transistor is a tiny switch, which decides whether a line carries a one or a zero. Modern ones arrive packed onto chips, the card says.
 
@@ -101,6 +99,23 @@ rooms:
           stateText: { shut: Shut until the rehearsal tick has been logged },
         }
     score: 0
+    scenery:
+      - id: scenery-switch-gallery-rail
+        aliases: [rail, brass rail]
+        description: >-
+          A brass rail runs the length of the gallery.
+      - id: scenery-switch-gallery-case
+        aliases: [case, glazed case]
+        description: >-
+          A glazed case holds a before label from the days of vacuum tubes.
+      - id: scenery-switch-gallery-card
+        aliases: [card, small card]
+        description: >-
+          A small card explains that each transistor is a tiny switch, which decides whether a line carries a one or a zero.
+      - id: scenery-switch-gallery-stand
+        aliases: [stand, little stand]
+        description: >-
+          A training bit switch sits on a little stand beside the rail, its lever loose enough to flop either way.
     authoring:
       interesting: >-
         A loose training switch and a crouched engineer counting ticks give the
@@ -121,7 +136,6 @@ rooms:
 
   - id: room-relay-hall
     title: The Relay Hall
-    aliases: [relay hall, hall]
     description: |-
       An old stencilled word, Tŵr, tower, still names the lift door, painted before the compliance notices arrived. The ${item:item-bin-rack} stand open in a row, five bins each with a flaking shelf label, and a paper sleeve near them hums with a warm, ${item:item-comic-sans-cartridge}. A ${item:item-switch-housing} sits under the lift shaft with a brass plate that reads SET EVERY SWITCH, THEN TAKE THE UP STAIR. A floor diagram shows five arches, one for each way out, the names beneath written in a careful hand. A ${item:item-compliance-notice} calls unauthorised font use a breach. ${npc:npc-predecessor} is tipping ducks out of a coat pocket onto the bench, rubber, resin, wooden, some in wellies and some on little wheels, and keeps one back for you. 'Ah, there you are. I saved this one. It has never settled on a single pond. Duck, definitely duck.' He mutters, 'I left the record half done. The shelves rot wherever a line is missing. Every storey you finish is one more the archive can keep. Walk away and the tower... forgets.'
 
@@ -153,6 +167,19 @@ rooms:
           stateText: { shut: Shut until the vault is signed off },
         }
     score: 0
+    scenery:
+      - id: scenery-relay-hall-shaft
+        aliases: [shaft, lift shaft]
+        description: >-
+          The lift shaft runs behind the lift door, and the switch housing sits under it with a brass plate that reads SET EVERY SWITCH, THEN TAKE THE UP STAIR.
+      - id: scenery-relay-hall-tray
+        aliases: [tray]
+        description: >-
+          A strip of tape beside the arch to the counting deck reads A stuck lamp drips spare ones into a tray.
+      - id: scenery-relay-hall-shelf
+        aliases: [shelf, shelves, shelf label, shelf labels]
+        description: >-
+          Five bins stand open in a row, each with a flaking shelf label, and the bin warden holds her legend against them.
     authoring:
       interesting: >-
         Five bins, a stamped housing, a painted route diagram and a predecessor
@@ -183,7 +210,6 @@ rooms:
 
   - id: room-counting-deck
     title: The Counting Deck
-    aliases: [counting deck, deck]
     description:
       default: |-
         A stuck lamp drips spare ones into a tray. A ${item:item-carry-lamp} hangs above a catch tray and keeps dropping little spare ones into it, one after another, each with a small tick. Paper tape from the compliance line is pinned to the rail, and a strip has been folded into a makeshift shim under the lamp. The ${npc:npc-carry-surveyor} is crouched by a ${item:item-tally-rod}, marking groups in threes on its face and saying 'Easy. It is just a carry' each time a spare one lands. 'The carry token is what stops the lamp dripping.' The catch tray holds nothing but damp rings. The spare ones go missing as they land, and an ${item:item-integer-type-tag} is clipped to the surveyor's sleeve. The rod's marks are a tally in threes. In binary addition, a carried one is added to the next column. The surveyor wants the carry proved, not guessed.
@@ -216,7 +242,6 @@ rooms:
 
   - id: room-mark-racks
     title: The Mark Racks
-    aliases: [mark racks, racks]
     description: |-
       A glyph corner missing and grey dust. The racks here hold shallow trays, and a ${item:item-glyph-tile} sits in each one. A ${item:item-mosaic-frame} leans against the wall with two slots cut into its backing. At the type rack side, the ${npc:npc-character-registrar} sits lining tiles up with a neat little ruler, while the ${npc:npc-mosaic-framer} kneels at the frame side, apologising to it under her breath and wiping its glass with a sleeve. A ${item:item-stamp-pad} and a ${item:item-mark-file} lie between them. 'Lovely. Another mark to file. Every mark gets a number,' says the character registrar, then, softer, 'Verify a tile before you lift a tool. The dust gets into everything. Use the stamp pad on the tile first.' A ${item:item-spare-tile} bearing ŵ lies in the tray with no set name written on it, and an ${item:item-ascii-sheet} is pinned flat beside it.
 
@@ -251,7 +276,6 @@ rooms:
 
   - id: room-signal-vault
     title: The Signal Vault
-    aliases: [signal vault, vault]
     description: |-
       Flaking labels and a dry smell. The vault is warmer than the storeys above, and the air over the benches moves in a faint haze. A ${item:item-sound-bench} sits on one side with a row of loose wedges beside it, the nearest a ${item:item-tone-wedge}. A ${item:item-capacity-ladder} leans on the other with shelf labels peeling at the top. A ${item:item-signal-ledger} lies open between them, with a column for each result. The ${npc:npc-wave-sampler} sits at the bench, barely moving, and says, 'Noted. Use the sampling wedge on the sound bench before you take a sample. Then answer for the rate you measured when the sampler asks.' The ${npc:npc-capacity-auditor} checks the ladder with a pencil and says, 'I already checked. Seal the shelves with the rule. Bit rot only gets in where a label is missing.' A ${item:item-depth-comparison-card} and a ${item:item-capacity-comparison-slip} lie together on the bench.
 
@@ -285,7 +309,6 @@ rooms:
 
   - id: room-archive-loft
     title: The Archive Loft
-    aliases: [archive loft, loft]
     description:
       default: |-
         The gloom of the archive loft is cut by a single lamp over a ${item:item-bale-press}. Paper tape hangs in festoons from the rafters, and every strip carries the same compliance stamp. A ${item:item-bale-cord} is coiled on the floor beside a ${item:item-ratio-measure} whose scale is marked in original size and compressed size. The ${npc:npc-archive-packer} is tying a bale with the gloom of someone who expects it to burst, and mutters, 'It will never fit.' He looks up only when the cord is pulled tight. 'Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.' A plate on the press reads The press rejects loose files. Use the cord on it first. The packer says only that a smaller file is no use if it cannot be opened again, and that the ratio comes from dividing the original size by the compressed size.

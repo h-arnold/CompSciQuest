@@ -10,6 +10,7 @@ import {
   type Finding,
   type ParsedCardSet,
 } from './contentToolchain';
+import type { ContentProblem } from './content';
 
 export type Data = Record<string, unknown>;
 
@@ -52,6 +53,7 @@ export interface VariantCardOptions {
   readonly exits?: unknown;
   readonly itemOverrides?: Data;
   readonly conversationEffects?: unknown;
+  readonly topicResponses?: readonly unknown[];
 }
 
 function itemEntry(overrides: Data = {}): Data {
@@ -172,7 +174,7 @@ export function variantRoomCards(
           actorId: ACTOR_ID,
           match: { kind: 'askTell', objectIds: [SPEC_TOPIC_ID] },
           isActive: flagSet(),
-          responses: ['Conversation text.'],
+          responses: options.topicResponses ?? ['Conversation text.'],
           strategy: { kind: 'once' },
           effects: options.conversationEffects ?? [],
           prompt: '(Ask about data types.)',
@@ -310,8 +312,10 @@ export function mentions(
 }
 
 export function problemsMention(
-  problems: readonly string[],
+  problems: readonly ContentProblem[],
   token: string,
 ): readonly string[] {
-  return problems.filter((problem) => problem.includes(token));
+  return problems
+    .map((problem) => problem.message)
+    .filter((message) => message.includes(token));
 }

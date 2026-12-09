@@ -190,12 +190,14 @@ export function emitSpecAndQuizEdges(context: Context): void {
   emitQuizEdges(context);
 }
 
-// Variant conditions on room and item text become the same edges their
-// non-variant counterparts emit, through the shared enumerator and hub.
+// Variant conditions on room, item, scenery and topic text become the same
+// edges their non-variant counterparts emit, through the shared enumerator and
+// hub. VARIANT_TEXT_FIELDS in VariantTextValidation.ts owns the field list.
 export function emitVariantEdges(context: Context): void {
   const rooms = context.build.catalogues.rooms;
   const items = context.build.catalogues.items;
-  for (const entry of textVariantsOf(rooms, items)) {
+  const topics = context.build.catalogues.conversationTopics;
+  for (const entry of textVariantsOf(rooms, items, topics)) {
     if (entry.kind !== 'variant') continue;
     visitCondition(entry.when, (condition) =>
       linksForCondition(context, entry.ownerId, condition),

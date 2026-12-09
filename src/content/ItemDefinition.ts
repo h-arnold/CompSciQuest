@@ -1,6 +1,7 @@
 // Canonical definition from application-and-ui.md §3.2.
 import type { ConditionalText } from './ConditionalText';
 import type { Effect } from '../core/effects/Effect';
+import type { ScopedAlias } from './NameScope';
 
 // One authored put row on the target item's card (targeted-puts plan §2.1, §3).
 // The declaring item is the target; an omitted `itemId` is the wildcard for any
@@ -19,7 +20,10 @@ export interface TargetedPut {
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
-  readonly aliases: readonly string[];
+  readonly aliases: readonly ScopedAlias[];
+  // The area that declares the card, stamped by the adapter so `area`-scoped
+  // aliases know their home area (scoped-names-and-variants.md §3.1).
+  readonly areaId?: string;
   readonly portable: boolean;
   readonly description: ConditionalText;
   readonly initialRoom: string; // starting owner; ownership lives in state

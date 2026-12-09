@@ -1,15 +1,11 @@
-// content-ids gate: unique IDs, unique aliases, ID prefixes and resolvable
-// references.
+// content-ids gate: unique IDs, scoped aliases (world-scope unique,
+// equivalence within one scope), ID prefixes and resolvable references.
 
 import type {
   Finding,
   ParsedCardSet,
   ValidationOptions,
 } from '../contracts.ts';
-import {
-  hasLeadingArticle,
-  isEquivalentName,
-} from '../../../src/core/commands/NameMatching.ts';
 import {
   auditedAreaLikes,
   asArray,
@@ -20,9 +16,15 @@ import {
   finding,
   idsOf,
   knownTopicIds,
+  pathOfOwner,
   stringList,
-  type CardEntry,
 } from './common.ts';
+import { aliasFindings } from './aliases.ts';
+import {
+  declaredSceneryIds,
+  sceneryDuplicateFindings,
+  sceneryPrefixFindings,
+} from './scenery.ts';
 import { bundleOf } from '../adapt.ts';
 import { conditionTargetsOf } from '../../../src/core/rules/ConditionValidation.ts';
 import { variantConditionProblems } from '../../../src/content/VariantTextValidation.ts';
@@ -48,15 +50,14 @@ const COLLECTIONS: readonly string[] = [
   'topics',
 ];
 
-function repeats(values: readonly string[]): readonly string[] {
-  const seen = new Set<string>();
-  const repeated = new Set<string>();
-  for (const value of values) {
-    if (seen.has(value)) repeated.add(value);
-    seen.add(value);
-  }
-  return [...repeated];
-}
+// Variant owner kind to the card collection that declares it, so a finding
+// names the owning card. Scenery is nested in its room card.
+const OWNER_COLLECTION: Readonly<Record<string, string>> = {
+  room: 'rooms',
+  item: 'items',
+  topic: 'conversationTopics',
+  scenery: 'rooms',
+};
 
 function duplicateFindings(cards: ParsedCardSet): readonly Finding[] {
   const found: Finding[] = [];
@@ -79,103 +80,6 @@ function duplicateFindings(cards: ParsedCardSet): readonly Finding[] {
     }
   }
   return found;
-}
-
-// One declared name on the resolution surface, tagged with its owner so
-// equivalence is only ever reported between different owners.
-interface AliasOwner {
-  readonly alias: string;
-  readonly ownerIndex: number;
-  readonly path: string;
-}
-
-// Policy A (parser-prose-surface.md §2/§7): the command seam strips one leading
-// article, so an article-led name can never match as written.
-function articleFindings(
-  itemOwners: readonly CardEntry[],
-  aliases: readonly AliasOwner[],
-): readonly Finding[] {
-  return [
-    ...itemOwners.flatMap((item) => {
-      const name = asText(item.data['name']);
-      return hasLeadingArticle(name)
-        ? [
-            finding(
-              item.path,
-              item.entry,
-              `Item name '${name}' must not begin with an article`,
-              'content-ids',
-            ),
-          ]
-        : [];
-    }),
-    ...aliases.flatMap((entry) =>
-      hasLeadingArticle(entry.alias)
-        ? [
-            finding(
-              entry.path,
-              entry.alias,
-              // The existing alias-identity wording keeps the boot adapter
-              // (tools/content/adapt.ts gateOf) classifying the mirrored
-              // problem under content-ids.
-              `Duplicate object or NPC alias '${entry.alias}': a leading article never matches as written`,
-              'content-ids',
-            ),
-          ]
-        : [],
-    ),
-  ];
-}
-
-// §7: symmetric full-name equivalence after normalisation (article stripped,
-// regular plural on the final word only). Head-noun overlap is excluded by the
-// owner in NameMatching.ts. Exact repeats are reported separately and skipped.
-function equivalenceFindings(
-  aliases: readonly AliasOwner[],
-): readonly Finding[] {
-  return aliases.flatMap((left, index) =>
-    aliases
-      .slice(index + 1)
-      .flatMap((right) =>
-        left.ownerIndex !== right.ownerIndex &&
-        left.alias !== right.alias &&
-        isEquivalentName(left.alias, right.alias)
-          ? [
-              finding(
-                left.path,
-                left.alias,
-                `Duplicate object or NPC alias '${left.alias}': equivalent to '${right.alias}'`,
-                'content-ids',
-              ),
-            ]
-          : [],
-      ),
-  );
-}
-
-function aliasFindings(cards: ParsedCardSet): readonly Finding[] {
-  const itemOwners = collection(cards, 'items');
-  const owners = [...itemOwners, ...collection(cards, 'actors')];
-  const aliases: readonly AliasOwner[] = owners.flatMap((item, ownerIndex) =>
-    stringList(item.data['aliases']).map((alias) => ({
-      alias,
-      ownerIndex,
-      path: item.path,
-    })),
-  );
-  return [
-    ...articleFindings(itemOwners, aliases),
-    ...repeats(aliases.map((entry) => entry.alias)).map((alias) => {
-      const owner = aliases.find((entry) => entry.alias === alias);
-      return finding(
-        owner?.path ?? '',
-        alias,
-        `Duplicate object or NPC alias '${alias}'`,
-        'content-ids',
-      );
-    }),
-    ...equivalenceFindings(aliases),
-  ];
 }
 
 function prefixProblem(id: string, prefix: string): string | undefined {
@@ -288,6 +192,7 @@ function hintTargetFindings(
     ...idsOf(collection(cards, 'puzzles')),
     ...idsOf(collection(cards, 'quizzes')),
     ...idsOf(collection(cards, 'rooms')),
+    ...declaredSceneryIds(cards),
   ]);
   return collection(cards, 'hintSequences').flatMap((hint) =>
     artefacts.size === 0
@@ -604,14 +509,12 @@ function variantConditionFindings(cards: ParsedCardSet): readonly Finding[] {
   return variantConditionProblems(
     bundle.rooms.all,
     bundle.items.all,
+    bundle.conversationTopics.all,
     targets,
   ).map((problem) => {
-    const key = problem.ownerKind === 'room' ? 'rooms' : 'items';
-    const owner = collection(cards, key).find(
-      (entry) => asText(entry.data['id']) === problem.ownerId,
-    );
+    const key = OWNER_COLLECTION[problem.ownerKind] ?? 'items';
     return finding(
-      owner?.path ?? cards.cards[0]?.path ?? '',
+      pathOfOwner(cards, key, problem.ownerId) || (cards.cards[0]?.path ?? ''),
       problem.ownerId,
       problem.message,
       'content-ids',
@@ -625,8 +528,10 @@ export function checkContentIds(
 ): readonly Finding[] {
   return [
     ...duplicateFindings(cards),
+    ...sceneryDuplicateFindings(cards),
     ...aliasFindings(cards),
     ...prefixFindings(cards),
+    ...sceneryPrefixFindings(cards),
     ...topicFindings(cards, options),
     ...registryFindings(cards, options),
     ...referenceFindings(cards),

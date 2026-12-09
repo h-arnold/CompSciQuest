@@ -7,6 +7,7 @@ import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import type { Command } from '../../src/core/commands/Command';
 import type { Effect } from '../../src/core/effects/Effect';
 import type { GameState } from '../../src/core/GameState';
+import { scopedAliases } from './aliases';
 import {
   loadVerbTable,
   makeParserBundle,
@@ -34,7 +35,7 @@ export function item(
   return {
     id,
     name,
-    aliases: [name.toLowerCase()],
+    aliases: scopedAliases(name.toLowerCase()),
     portable: false,
     description: `${name} stands here.`,
     initialRoom: ROOM,

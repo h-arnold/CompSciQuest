@@ -45,8 +45,10 @@ export function finding(
   entry: string,
   message: string,
   gate: string,
+  level?: 'error' | 'warning',
 ): Finding {
-  return { path, entry, message, gate };
+  // Omit an absent level so error findings keep their exact contract shape.
+  return { path, entry, message, gate, ...(level !== undefined && { level }) };
 }
 
 export function collection(
@@ -67,6 +69,37 @@ export function entriesWith(
   ...keys: readonly string[]
 ): readonly CardEntry[] {
   return keys.flatMap((key) => collection(cards, key));
+}
+
+// Card scenery as ordinary card entries. Scenery is nested in its room card,
+// so every rule that treats scenery as a card artifact walks it through this
+// one helper instead of repeating the rooms[].scenery traversal.
+export function sceneryEntries(cards: ParsedCardSet): readonly CardEntry[] {
+  return collection(cards, 'rooms').flatMap((room) =>
+    asObjectArray(room.data['scenery']).map((data) => ({
+      path: room.path,
+      entry: asText(data['id']) || room.entry,
+      data,
+    })),
+  );
+}
+
+// The card path declaring one ID in a collection, including nested scenery
+// entries; '' when no card owns it.
+export function pathOfOwner(
+  cards: ParsedCardSet,
+  key: string,
+  id: string,
+): string {
+  const direct = collection(cards, key).find(
+    (entry) => asText(entry.data['id']) === id,
+  );
+  return (
+    direct?.path ??
+    sceneryEntries(cards).find((entry) => asText(entry.data['id']) === id)
+      ?.path ??
+    ''
+  );
 }
 
 // An area is declared under `definition:` on a canonical area card. The
@@ -247,16 +280,17 @@ export function allEffects(
 
 // Authoring meaning checks for the generic `targetedUses` field. The schema
 // keeps each effect kind verbatim, so an out-of-union kind can be named here.
-// A row's target is a reference to an item declared in the same card set.
+// A row's target is a reference to an item or declared scenery entry in the
+// same card set.
 export function targetedUseFindings(cards: ParsedCardSet): readonly Finding[] {
   const items = collection(cards, 'items');
-  const itemIds = idsOf(items);
+  const targetIds = new Set([...idsOf(items), ...idsOf(sceneryEntries(cards))]);
   const found: Finding[] = [];
   for (const item of items) {
     const rows = asObjectArray(item.data['targetedUses']);
     for (const row of rows) {
       const targetId = asText(row['targetId']);
-      if (targetId.length > 0 && !itemIds.has(targetId)) {
+      if (targetId.length > 0 && !targetIds.has(targetId)) {
         found.push(
           finding(
             item.path,
@@ -441,9 +475,10 @@ function putMeaningFindings(
 }
 
 // Authoring meaning checks for the generic `targetedPuts` field, mirroring
-// targetedUseFindings. Rows are declared on the target item and `itemId` names
-// the put item, so the declaring item is the target and target existence is
-// inherent (targeted-puts.md §2.1). Item and room references may cross cards.
+// targetedUseFindings. Rows are declared on the target item or scenery entry
+// and `itemId` names the put item, so the declaring entry is the target and
+// target existence is inherent (targeted-puts.md §2.1). Item and room
+// references may cross cards.
 export function targetedPutFindings(cards: ParsedCardSet): readonly Finding[] {
   const items = collection(cards, 'items');
   const itemIds = idsOf(items);
@@ -453,7 +488,7 @@ export function targetedPutFindings(cards: ParsedCardSet): readonly Finding[] {
   // finding per repeated key, and a specific row and a wildcard row coexist.
   const seenKeys = new Set<string>();
   const reportedKeys = new Set<string>();
-  for (const item of items) {
+  for (const item of [...items, ...sceneryEntries(cards)]) {
     const declaringId = asText(item.data['id']);
     const rows = asObjectArray(item.data['targetedPuts']);
     for (const row of rows) {

@@ -35,7 +35,6 @@ worlds:
 rooms:
   - id: room-arrival
     title: The Arrival Bay
-    aliases: [arrival, landing, scan]
     description: |-
       You land on a floor that hums. The **attendance record** lies open on a
       lectern of coiled wire, a **mark** beside your name, and ${npc:npc-the-ai}
@@ -55,6 +54,11 @@ rooms:
           stateText: { open: Optional tutorial },
         }
     score: 0
+    scenery:
+      - id: scenery-arrival-register
+        aliases: [register, attendance record, record, mark]
+        description: >-
+          The attendance record lies open, a mark beside your name. The AI reads the mark aloud in a flat voice.
     authoring:
       interesting: >-
         The attendance record does its work: the register lies open and the mark

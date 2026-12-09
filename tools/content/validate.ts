@@ -96,5 +96,9 @@ export function validateCommand(
     ...parsed.findings,
     ...validateCards(parsedCards, settings),
   ];
-  return { findings, exitCode: findings.length === 0 ? 0 : 1 };
+  // Warnings stay in the list so the CLI prints them, but only an error blocks.
+  const hasErrors = findings.some(
+    (entry) => (entry.level ?? 'error') === 'error',
+  );
+  return { findings, exitCode: hasErrors ? 1 : 0 };
 }

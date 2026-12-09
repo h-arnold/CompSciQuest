@@ -15,6 +15,7 @@ import {
   loadSaveManager,
   type SaveManagerDependencies,
 } from '../fixtures/persistence';
+import { scopedAliases } from '../fixtures/aliases';
 import {
   applyEffects,
   BLOCK_ITEM_ID,
@@ -133,7 +134,11 @@ describe('fixture-keyed state (storage-schema.md §3.3)', () => {
     const bundle: ContentBundle = {
       ...fixtureBundle(),
       actors: catalogueOf([
-        { id: NPC_ID, aliases: ['helper'], initialStateId: 'idle' },
+        {
+          id: NPC_ID,
+          aliases: scopedAliases('helper'),
+          initialStateId: 'idle',
+        },
       ]),
     };
     const dto = makeStateDto({

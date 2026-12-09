@@ -20,7 +20,17 @@ authoring:
     - >-
       Every actor ID, quiz ID, item ID, fixture ID and spec topic ID is ratified in the accepted cards (D2). No retired Switchyard actor, alias, state or conversation topic ID is reused. Conversation topic IDs are authored here and listed as proposed for editor approval in the return.
     - >-
-      The short alias warden is already owned by an actor in docs/content/1-4-programming-constructs/npcs.yaml and stays unavailable here. The alias registrar was also owned there, but the editor has now approved registrar for npc-character-registrar under D2, and a parallel brief renames the Loomwright's conflicting alias to bureau registrar, so there is no collision. To keep the globally unique alias rule (D2, content-ids), the ratified forms of npc-character-registrar are character registrar and registrar, while the warden resident here uses its longer pinned alias only. Restoring the warden short form needs editor arbitration and is flagged in the return.
+      The short alias warden is owned at world scope by an actor in
+      docs/content/1-4-programming-constructs/npcs.yaml. The bin warden here
+      also declares `{ name: warden, scope: room-relay-hall }`, so the room
+      scope shadows the world name inside the Relay Hall while the global owner
+      still answers elsewhere (application-and-ui.md §5.2). The alias registrar
+      was also owned there, but the editor has now approved registrar for
+      npc-character-registrar under D2, and a parallel brief renames the
+      Loomwright's conflicting alias to bureau registrar, so there is no
+      collision. Under the scoped alias identity rule (D2, content-ids;
+      application-and-ui.md §5.2), the ratified forms of npc-character-registrar
+      are character registrar and registrar.
     - >-
       T5 proof: each teaching resident owns exactly one live non default askTell target, the teaching topic with the spec topic as its object ID. Quest invitations, clue topics and the duck handover are non default menu topics on the same actor. The catch alls are askTell topics with empty object IDs and are skipped by the overlap proof. Per task confirmation topics are askTell topics with empty object IDs gated on flag-set, quiz-passed or puzzle-solved and never compete with a teaching target. Topics group by actor in the gate, so the two residents sharing a room never compete (npcs.md 10.1).
     - >-
@@ -58,7 +68,7 @@ actors:
         recurringPhrase: 'Marvellous.'
 
   - id: npc-bin-warden
-    aliases: [bin warden, type warden]
+    aliases: [bin warden, type warden, { name: warden, scope: room-relay-hall }]
     initialStateId: actorstate-ready
     authoring:
       role: >-
@@ -458,8 +468,12 @@ conversationTopics:
     match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
-      - >-
-        She opens the frame's catch. 'The frame takes two marks.' She straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
+      - default: >-
+          She opens the frame's catch. 'The frame takes two marks.' She straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
+        variants:
+          - when: { kind: flag-set, flag: marks-done }
+            text: >-
+              She opens the frame's catch. 'Both slots hold a mark, and the frame has stopped complaining.' She straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the framer about the frame.)
@@ -588,8 +602,12 @@ conversationTopics:
     match: { kind: ask, objectIds: [] }
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
-      - >-
-        He opens the ledger at its two columns. 'A column for each result.' He closes it with a satisfied click. 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.'
+      - default: >-
+          He opens the ledger at its two columns. 'A column for each result.' He closes it with a satisfied click. 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.'
+        variants:
+          - when: { kind: flag-set, flag: signals-done }
+            text: >-
+              He opens the ledger at its two columns. 'Both columns hold their results, and the page is signed.' He closes it with a satisfied click. 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the auditor about the ledger.)

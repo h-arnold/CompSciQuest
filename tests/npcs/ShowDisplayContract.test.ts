@@ -11,6 +11,7 @@ import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import type { Effect } from '../../src/core/effects/Effect';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameState } from '../../src/core/GameState';
+import { scopedAliases } from '../fixtures/aliases';
 import { topic } from '../fixtures/npcs';
 import {
   FIRST_ACTOR_ID,
@@ -31,7 +32,7 @@ const UNCLEAR = "I don't understand that.";
 const LAMP: ItemDefinition = {
   id: ITEM_ID,
   name: 'Lamp',
-  aliases: ['lamp'],
+  aliases: scopedAliases('lamp'),
   portable: true,
   description: 'A small lamp.',
   initialRoom: 'room-stub-start',

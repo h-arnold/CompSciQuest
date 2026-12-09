@@ -5,6 +5,7 @@ import type { GameViewData } from '../../src/application/GameViewData';
 import type { LoadResult, SaveDto } from '../../src/application/SaveDto';
 import type { SaveManager } from '../../src/application/SaveManager';
 import type { ContentBundle } from '../../src/content/ContentBundle';
+import type { ContentProblem } from '../../src/content/validateContent';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import {
   FakeRandom,
@@ -40,7 +41,7 @@ export interface BootSetupOptions {
   readonly onNewGame?: () => void;
   readonly onRestart?: () => void;
   readonly appPresent?: boolean;
-  readonly validate?: (bundle: ContentBundle) => readonly string[];
+  readonly validate?: (bundle: ContentBundle) => readonly ContentProblem[];
 }
 
 export class FakeSaveManager implements SaveManager {

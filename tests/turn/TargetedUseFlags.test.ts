@@ -20,6 +20,7 @@ import {
   makeStateDto,
 } from '../fixtures/persistence';
 import { makeTurnContext } from '../fixtures/parser';
+import { scopedAliases } from '../fixtures/aliases';
 
 const TOOL_ID = 'item-tool';
 const TARGET_ID = 'item-fixture';
@@ -71,7 +72,7 @@ function syntheticBundle(rows: readonly TargetedUseRow[]): ContentBundle {
     {
       id: TOOL_ID,
       name: 'Synthetic tool',
-      aliases: ['tool'],
+      aliases: scopedAliases('tool'),
       portable: true,
       description: 'A synthetic tool.',
       initialRoom: MATCH_ROOM,
@@ -81,7 +82,7 @@ function syntheticBundle(rows: readonly TargetedUseRow[]): ContentBundle {
   const fixture: ItemDefinition = {
     id: TARGET_ID,
     name: 'Synthetic fixture',
-    aliases: ['fixture'],
+    aliases: scopedAliases('fixture'),
     portable: false,
     description: 'A synthetic fixture.',
     initialRoom: MATCH_ROOM,
@@ -89,7 +90,7 @@ function syntheticBundle(rows: readonly TargetedUseRow[]): ContentBundle {
   const spare: ItemDefinition = {
     id: SPARE_TARGET_ID,
     name: 'Synthetic spare',
-    aliases: ['spare'],
+    aliases: scopedAliases('spare'),
     portable: false,
     description: 'A synthetic spare.',
     initialRoom: MATCH_ROOM,

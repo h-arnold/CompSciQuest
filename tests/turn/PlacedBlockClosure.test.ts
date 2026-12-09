@@ -19,6 +19,7 @@ import {
   makeStateDto,
 } from '../fixtures/persistence';
 import type { EffectApplierLike } from '../fixtures/persistence';
+import { scopedAliases } from '../fixtures/aliases';
 import {
   CHEST_ID,
   KEY_A,
@@ -57,7 +58,7 @@ function practiceBundle(): ContentBundle {
   const block: ItemDefinition = {
     id: BLOCK_ID,
     name: 'Practice block',
-    aliases: ['practice block', 'block'],
+    aliases: scopedAliases('practice block', 'block'),
     portable: true,
     description: BLOCK_DESCRIPTION,
     initialRoom: DEMONSTRATION_ROOM,
@@ -65,7 +66,7 @@ function practiceBundle(): ContentBundle {
   const cabinet: ItemDefinition = {
     id: CABINET_ID,
     name: 'Practice cabinet',
-    aliases: ['practice cabinet', 'cabinet'],
+    aliases: scopedAliases('practice cabinet', 'cabinet'),
     portable: false,
     description: 'A chalk outline marks where the practice block belongs.',
     initialRoom: DEMONSTRATION_ROOM,
@@ -73,7 +74,7 @@ function practiceBundle(): ContentBundle {
   const key: ItemDefinition = {
     id: KEY_ID,
     name: 'Practice key',
-    aliases: ['practice key', 'key'],
+    aliases: scopedAliases('practice key', 'key'),
     portable: true,
     description: 'A small practice key.',
     initialRoom: DEMONSTRATION_ROOM,

@@ -19,6 +19,8 @@ import {
   makeRuntimeState,
   makeStateDto,
 } from '../fixtures/persistence';
+import { scopedAliases, type AliasInput } from '../fixtures/aliases';
+import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 
 const ROOM_ID = 'room-article-seam';
 const ARRIVAL_ROOM_ID = 'room-arrival';
@@ -37,13 +39,13 @@ const CHUTE_ID = 'item-article-chute';
 function item(
   id: string,
   name: string,
-  aliases: readonly string[],
+  aliases: readonly AliasInput[],
   isPortable = true,
 ): ItemDefinition {
   return {
     id,
     name,
-    aliases,
+    aliases: scopedAliases(...aliases),
     portable: isPortable,
     description: `${name} fixture.`,
     initialRoom: ROOM_ID,
@@ -52,7 +54,7 @@ function item(
 
 const ARCHIVIST: ActorDefinition = {
   id: ARCHIVIST_ID,
-  aliases: ['archivist'],
+  aliases: scopedAliases('archivist'),
   initialStateId: 'actorstate-idle',
 };
 
@@ -185,7 +187,11 @@ describe('P-21 article seam: a doubled article stays unknown (parser-prose-surfa
         rooms: { [ARRIVAL_ROOM_ID]: { inventory: [] } },
       }),
     );
-    const arrivalBundle = makeBundle({ emptyContent: true });
+    const arrivalBundle = withRoomScenery(
+      makeBundle({ emptyContent: true }),
+      ARRIVAL_ROOM_ID,
+      [generatedScenery('scenery-arrival-register')],
+    );
     const single = resolveGameCommand(
       'examine the register',
       arrivalState,

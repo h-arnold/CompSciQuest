@@ -10,6 +10,7 @@ import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { GameState } from '../../src/core/GameState';
 import type { NpcStateDto } from '../../src/core/NpcStateDto';
 import type { ConversationTopic } from '../../src/core/npcs/ConversationTopic';
+import { scopedAliases, type AliasInput } from './aliases';
 import { markedItem } from './ducks';
 import { always } from './npcs';
 import {
@@ -67,7 +68,7 @@ export type TransportActorDefinition = ActorDefinition & {
 
 export interface TransportActorOptions {
   readonly id: string;
-  readonly aliases: readonly string[];
+  readonly aliases: readonly AliasInput[];
   readonly displayName?: string;
 }
 
@@ -76,7 +77,7 @@ export function transportActor(
 ): TransportActorDefinition {
   return {
     id: options.id,
-    aliases: options.aliases,
+    aliases: scopedAliases(...options.aliases),
     initialStateId: 'talking',
     ...(options.displayName !== undefined && {
       displayName: options.displayName,
@@ -94,14 +95,14 @@ function transportItems(): readonly ItemDefinition[] {
     markedItem({
       id: CLIVE_ID,
       name: CLIVE_NAME,
-      aliases: ['clive'],
+      aliases: scopedAliases('clive'),
       initialRoom: CABINET_ID,
       description: 'A small yellow duckling.',
     }),
     {
       id: CABINET_ID,
       name: CABINET_NAME,
-      aliases: ['practice cabinet'],
+      aliases: scopedAliases('practice cabinet'),
       portable: false,
       description: 'A small practice cabinet.',
       initialRoom: ROOM_ID,
@@ -110,7 +111,7 @@ function transportItems(): readonly ItemDefinition[] {
     {
       id: BLOCK_ID,
       name: BLOCK_NAME,
-      aliases: ['practice block'],
+      aliases: scopedAliases('practice block'),
       portable: true,
       description: 'A practice block.',
       initialRoom: ROOM_ID,
@@ -118,7 +119,7 @@ function transportItems(): readonly ItemDefinition[] {
     {
       id: LEGEND_ID,
       name: LEGEND_NAME,
-      aliases: ['patch-bay legend'],
+      aliases: scopedAliases('patch-bay legend'),
       portable: true,
       description: 'A laminated legend.',
       initialRoom: ROOM_ID,

@@ -11,8 +11,11 @@ import { resolveScenery } from '../../src/core/commands/InteractionRules';
 import { createNameResolver } from '../../src/core/commands/NameResolver';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
+import type { SceneryDefinition } from '../../src/content/SceneryDefinition';
 import type { GameState } from '../../src/core/GameState';
+import { scopedAliases, type AliasInput } from '../fixtures/aliases';
 import { KEY_A, makeParserBundle, makeParserState } from '../fixtures/parser';
+import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 import {
   USE_SEAM_ROOM_ID,
   useSeamBundle,
@@ -26,12 +29,12 @@ const PLATE_FRAME = 'scenery-plate-frame';
 function fixtureItem(
   id: string,
   name: string,
-  aliases: readonly string[] = [],
+  aliases: readonly AliasInput[] = [],
 ): ItemDefinition {
   return {
     id,
     name,
-    aliases,
+    aliases: scopedAliases(...aliases),
     portable: true,
     description: `${name} fixture.`,
     initialRoom: USE_SEAM_ROOM_ID,
@@ -48,13 +51,14 @@ interface Scene {
 function scene(
   items: readonly ItemDefinition[],
   roomId: string = USE_SEAM_ROOM_ID,
+  roomScenery: readonly SceneryDefinition[] = [],
 ): Scene {
   return {
     state: useSeamState({
       roomId,
       roomInventory: items.map((entry) => entry.id),
     }),
-    bundle: useSeamBundle(items),
+    bundle: withRoomScenery(useSeamBundle(items), roomId, roomScenery),
   };
 }
 
@@ -208,21 +212,24 @@ describe('name resolution through the resolver and command seam', () => {
 });
 
 describe('name resolution across items and scenery', () => {
-  it('P-11: an item exact full beats a scenery exact full', () => {
+  it('P-11/NS-05: a room-tier scenery exact full is consulted before a world-tier item exact full', () => {
     const { state, bundle } = scene(
       [fixtureItem('item-frame', 'Frame')],
       COLOUR_COURT,
+      [generatedScenery(PLATE_FRAME)],
     );
 
     // Harness guard: the scenery alias resolves in this room on its own.
-    expect(resolveScenery('frame', state)).toBe(PLATE_FRAME);
+    expect(resolveScenery('frame', state, bundle)).toBe(PLATE_FRAME);
 
+    // NS-05: tiers are consulted room, then area, then world, so the
+    // room-scoped scenery wins even though the item's exact full matches too.
     expect(createNameResolver().resolve('frame', state, bundle)).toBe(
-      'item-frame',
+      PLATE_FRAME,
     );
     expect(resolveGameCommand('examine frame', state, bundle)).toEqual({
       kind: 'examine',
-      targetId: 'item-frame',
+      targetId: PLATE_FRAME,
     });
   });
 });

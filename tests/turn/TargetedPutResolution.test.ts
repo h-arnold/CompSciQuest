@@ -20,6 +20,7 @@ import {
   isMessage,
   putEffects,
 } from '../fixtures/putSeam';
+import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 import {
   CARD_TEXT,
   OTHER_ITEM_ID,
@@ -255,7 +256,16 @@ describe('targeted put resolution (TP-RES-01 to TP-RES-23)', () => {
       roomId: COLOUR_COURT_ID,
       roomInventory: { [SERVANTS_HALL_ID]: [], [COLOUR_COURT_ID]: [] },
     });
-    const sceneryEffects = runPut(sceneryScene, PUT_ITEM_ID, PLATE_FRAME_ID);
+    const sceneryBundle = withRoomScenery(
+      sceneryScene.bundle,
+      COLOUR_COURT_ID,
+      [generatedScenery(PLATE_FRAME_ID)],
+    );
+    const sceneryEffects = runPut(
+      { ...sceneryScene, bundle: sceneryBundle },
+      PUT_ITEM_ID,
+      PLATE_FRAME_ID,
+    );
     expect(
       sceneryEffects.filter((effect) => effect.kind === 'transfer-item'),
     ).toEqual([transferEffect(PUT_ITEM_ID, 'player', COLOUR_COURT_ID)]);

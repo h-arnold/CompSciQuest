@@ -66,7 +66,7 @@ function capitaliseFirst(text: string): string {
 function visibleName(kind: string, id: string): string | undefined {
   if (kind === 'npc') {
     const actor = actors.find((entry) => entry.id === id);
-    const name = actor?.displayName ?? actor?.aliases[0];
+    const name = actor?.displayName ?? actor?.aliases[0]?.name;
     return name === undefined || name === '' ? undefined : name;
   }
   const name = items.find((entry) => entry.id === id)?.name;

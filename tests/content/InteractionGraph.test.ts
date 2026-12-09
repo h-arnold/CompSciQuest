@@ -60,7 +60,7 @@ const EXPECTED_ITEMS_TEXT = [
   "import type { ItemDefinition } from '../ItemDefinition';",
   '',
   'export const items: readonly ItemDefinition[] = [',
-  '  {"id":"item-register-cache","name":"register cache","aliases":["cache"],"portable":true,"description":"A cache.","initialRoom":"room-binary-hall"}',
+  '  {"id":"item-register-cache","name":"register cache","aliases":[{"name":"cache","scope":{"kind":"world"}}],"areaId":"area-1-2-1-data-representation","portable":true,"description":"A cache.","initialRoom":"room-binary-hall"}',
   '];',
   '',
 ].join('\n');

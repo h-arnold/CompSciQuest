@@ -157,7 +157,7 @@ The brief names the exact `authoring:` block: an actor's `role`, `motivation`, `
 
 Card ownership follows the area that uses the entity ([content-toolchain.md §2](docs/developer/content-toolchain.md#2-authoring-format)). Never park a game-wide entity in an unrelated zone; split a shared actor's artefacts across the cards where it appears, since `npc-content` resolves `actorId` over the whole set. Every brief names the owning card for each artefact.
 
-IDs and aliases come from the brief and cards. The writer marks every new one `proposed — needs editor approval (D2)`; approve it before accepting the card, and record the approval in the brief or card and the commit history, not a central table. `content-ids` enforces the prefix set, unique artefact IDs and globally unique aliases, so a taken ID gets a different one, and puzzle IDs are ratified at design review, so the hints batch waits for that.
+IDs and aliases come from the brief and cards. The writer marks every new one `proposed — needs editor approval (D2)`; approve it before accepting the card, and record the approval in the brief or card and the commit history, not a central table. `content-ids` enforces the prefix set, unique artefact IDs and scoped alias identity ([application-and-ui.md §5.2](docs/developer/application-and-ui.md#52-verb-table-and-handler-signature)), so a taken ID gets a different one, and puzzle IDs are ratified at design review, so the hints batch waits for that.
 
 ## The content pipeline (W3–W7)
 

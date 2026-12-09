@@ -19,6 +19,7 @@ import {
   makeRuntimeState,
   makeStateDto,
 } from './persistence';
+import { scopedAliases } from './aliases';
 
 // Engine row ids from the AUTHORED_USES table (interactionTables.ts L75-92).
 export const BELL_ID = 'item-assistance-practice-bell';
@@ -68,7 +69,7 @@ export function bellItem(): ItemDefinition {
   return {
     id: BELL_ID,
     name: 'Practice bell',
-    aliases: ['practice bell', 'demo bell'],
+    aliases: scopedAliases('practice bell', 'demo bell'),
     portable: true,
     description: BELL_DESCRIPTION,
     initialRoom: BELL_ROOM_ID,
@@ -79,7 +80,7 @@ export function crystalItem(): ItemDefinition {
   return {
     id: CRYSTAL_ID,
     name: 'Practice crystal',
-    aliases: ['practice crystal', 'crystal'],
+    aliases: scopedAliases('practice crystal', 'crystal'),
     portable: true,
     description: 'A small practice crystal.',
     initialRoom: USE_SEAM_ROOM_ID,
@@ -96,7 +97,7 @@ export function prismItem(): ItemDefinition {
   return {
     id: PRISM_ID,
     name: 'Practice prism',
-    aliases: ['practice prism', 'prism'],
+    aliases: scopedAliases('practice prism', 'prism'),
     portable: true,
     description: 'A small practice prism.',
     initialRoom: USE_SEAM_ROOM_ID,
@@ -124,7 +125,7 @@ export function pebbleItem(): ItemDefinition {
   return {
     id: PEBBLE_ID,
     name: 'Plain pebble',
-    aliases: ['plain pebble', 'pebble'],
+    aliases: scopedAliases('plain pebble', 'pebble'),
     portable: true,
     description: 'A plain pebble.',
     initialRoom: USE_SEAM_ROOM_ID,
@@ -135,7 +136,7 @@ export function malletItem(): ItemDefinition {
   return {
     id: MALLET_ID,
     name: 'Practice mallet',
-    aliases: ['practice mallet', 'mallet'],
+    aliases: scopedAliases('practice mallet', 'mallet'),
     portable: true,
     description: 'A small practice mallet.',
     initialRoom: USE_SEAM_ROOM_ID,
@@ -146,7 +147,7 @@ export function orbItem(): ItemDefinition {
   return {
     id: ORB_ID,
     name: 'Orb',
-    aliases: ['orb'],
+    aliases: scopedAliases('orb'),
     portable: true,
     description: 'A small orb.',
     initialRoom: USE_SEAM_ROOM_ID,
@@ -157,7 +158,7 @@ export function lanternItem(): ItemDefinition {
   return {
     id: LANTERN_ID,
     name: 'Lantern',
-    aliases: ['lantern'],
+    aliases: scopedAliases('lantern'),
     portable: true,
     description: 'A small lantern.',
     initialRoom: USE_SEAM_ROOM_ID,
@@ -170,7 +171,7 @@ export function dialItem(useText: ItemDefinition['useText']): ItemDefinition {
   return {
     id: DIAL_ID,
     name: 'Calibration dial',
-    aliases: ['assistance dial', 'calibration dial'],
+    aliases: scopedAliases('assistance dial', 'calibration dial'),
     portable: true,
     description: 'The calibration dial sits beside the ward plate.',
     initialRoom: DIAL_ROOM_ID,
