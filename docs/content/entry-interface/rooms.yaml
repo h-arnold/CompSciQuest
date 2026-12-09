@@ -4,7 +4,7 @@
 # Applicable rules: D2, D3, D4, N6, V1
 kind: area
 areaId: entry-interface
-status: approved
+status: draft
 topicIds: [ai-ethics-and-implications]
 
 definition:
@@ -38,13 +38,13 @@ rooms:
     aliases: [arrival, landing, scan]
     description: |
       You land on a floor that hums. The **attendance record** lies open on a
-      lectern of coiled wire, a **mark** beside your name. ${npc:npc-the-ai}
-      reads the mark aloud in a flat voice. It has read that mark many times
-      before.
+      lectern of coiled wire, a **mark** beside your name, and ${npc:npc-the-ai}
+      reads it aloud in a flat voice. It has read that mark many times before.
+      One paper finger taps the mark. It has a great deal to explain.
 
-      The AI waits, a shape assembled from the record. Your name is written at
-      the top, and the pages go on. One paper finger taps the mark beside your
-      name. It has a great deal to explain.
+      - Type `talk-to ai` to meet the AI.
+      - Then type `south` to start the tutorial.
+      - Type `east` to skip the tutorial and go to the Network Hub.
     topicIds: [ai-ethics-and-implications]
     exits:
       - direction: east
@@ -96,6 +96,14 @@ rooms:
         scenery alias so the command still resolves. The prose says attendance
         record, the record's own name, so the processor sense of register is not
         primed before Unit 1 teaches it.
+
+        N8 length: one scene paragraph of about 60 words, below the usual
+        150-200, because this is the first screen a pupil sees. The pinned
+        first-steps guidance keeps the scene to one paragraph and gives the rest
+        of the screen to the guidance block, so the next command is visible
+        before it is needed. The block is a flat bullet list under N10's clarity
+        allowance, one step per bullet, and it is the last element of the
+        description.
 
 # items: id, name, aliases, portable, description, initialRoom (D2, D3)
 items: []
