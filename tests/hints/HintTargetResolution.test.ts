@@ -1,7 +1,8 @@
 // RT-03 guard for hints.md §3 step 1. An explicit ladder id takes precedence
 // over room context, including when a competing ladder for the same room has
-// already completed. This records behaviour that already conforms; it is not a
-// red test.
+// already completed. The explicit-target checks record behaviour that already
+// conforms; the bare-request check is red until the room fallback skips a
+// completed ladder.
 import { describe, expect, it } from 'vitest';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { HintLevel } from '../../src/core/hints/HintSequence';
@@ -65,11 +66,11 @@ describe('explicit hint targets (hints.md §3 step 1)', () => {
       text: expectedText,
     });
 
-    // In the same state a bare request falls through to the completed
-    // competing ladder, so the explicit id above is doing the work.
+    // In the same state a bare request no longer falls through to the
+    // completed competing ladder, so the explicit id above is doing the work.
     const contextual = authoredGame({ state: racksState() });
     const fallback = contextual.game.submit('hint');
-    expect(fallback).toContainEqual(
+    expect(fallback).not.toContainEqual(
       expect.objectContaining({
         type: 'hint-shown',
         hintId: 'hint-verify-glyphs',

@@ -55,18 +55,49 @@ describe('production quiz and hint wiring', () => {
     const hintBatch = hintFixture.game.submit('hint');
     const types = eventTypes(hintBatch);
     expect(types).toContain('puzzle-solved');
-    expect(types).toContain('hint-shown');
-    expect(types.indexOf('hint-shown')).toBeGreaterThan(
-      types.indexOf('puzzle-solved'),
+    // The flags solve the puzzle in phase 3, so phase 4 skips its ladder under
+    // the approved solved-puzzle skip. The phase-4 reply is still appended
+    // after the solve, which preserves the phase-ordering contract.
+    expect(hintBatch).not.toContainEqual(
+      expect.objectContaining({
+        type: 'hint-shown',
+        hintId: 'hint-bin-values',
+      }),
     );
-    expect(hintBatch).toContainEqual(
+    // The phase-4 reply is any hint event, or the message the puzzle's own
+    // onSolve effects did not author. Locating it proves the hint phase ran
+    // after the solve without pinning the reply's copy.
+    const solveMessages =
+      authoredBundle.puzzles
+        .getById('puzzle-bin-the-values')
+        ?.onSolve.flatMap((effect) =>
+          effect.kind === 'message' ? [effect.text] : [],
+        ) ?? [];
+    const phase4Index = hintBatch.findIndex(
+      (event) =>
+        event.type.startsWith('hint-') ||
+        (event.type === 'message' && !solveMessages.includes(event.text)),
+    );
+    expect(phase4Index).toBeGreaterThan(types.indexOf('puzzle-solved'));
+    expect(hintFixture.bus.batches).toEqual([hintBatch]);
+
+    // Positive control: same room and counter without the flags that solve the
+    // puzzle, so the ladder still resolves and its wiring is proven.
+    const controlState = authoredState({
+      roomId: 'room-relay-hall',
+      counters: { 'turns-since:puzzle-bin-the-values': 3 },
+      puzzles: { 'puzzle-bin-the-values': { phase: 'unsolved' } },
+      progress: [switchyardProgress()],
+    });
+    const controlFixture = authoredGame({ state: controlState });
+    const controlBatch = controlFixture.game.submit('hint');
+    expect(controlBatch).toContainEqual(
       expect.objectContaining({
         type: 'hint-shown',
         hintId: 'hint-bin-values',
         level: 1,
       }),
     );
-    expect(hintFixture.bus.batches).toEqual([hintBatch]);
 
     const quizState = authoredState({
       roomId: 'room-switch-gallery',

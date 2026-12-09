@@ -39,13 +39,21 @@ export function hintCooldownMessage(cooldownTurns: number): string {
   return `Think about it for a moment. That request used a turn, so ask this hint again after ${commands}.`;
 }
 
+// Resolution order: the ladder whose id is the target first, then ladders
+// naming it in `targets` in declaration order. `shouldAccept` lets a caller
+// skip a candidate without owning that order (hints.md §3).
 function sequenceForTarget(
   bundle: ContentBundle,
   targetId: string,
+  shouldAccept: (sequence: HintSequence) => boolean = () => true,
 ): HintSequence | undefined {
-  return (
-    bundle.hints.getById(targetId) ??
-    bundle.hints.all.find((sequence) => sequence.targets.includes(targetId))
+  const idMatch = bundle.hints.getById(targetId);
+  const candidates =
+    idMatch === undefined ? bundle.hints.all : [idMatch, ...bundle.hints.all];
+  return candidates.find(
+    (sequence) =>
+      (sequence.id === targetId || sequence.targets.includes(targetId)) &&
+      shouldAccept(sequence),
   );
 }
 
@@ -112,16 +120,35 @@ function isReachableFromRoom(
         .some((topic) => sequence.targets.includes(topic.id));
 }
 
+// A fallback ladder bound to a solved puzzle is skipped (hints.md §3). A
+// puzzle binds a ladder when its hintSequenceId is the ladder id or the
+// ladder targets the puzzle id; any one solved binding is enough. An
+// unsolved, active or absent puzzle record leaves the ladder eligible.
+function isBoundToSolvedPuzzle(
+  bundle: ContentBundle,
+  sequence: HintSequence,
+  state: GameState,
+): boolean {
+  return bundle.puzzles.all.some(
+    (puzzle) =>
+      (puzzle.hintSequenceId === sequence.id ||
+        sequence.targets.includes(puzzle.id)) &&
+      state.puzzles[puzzle.id]?.phase === 'solved',
+  );
+}
+
 // Within a topic the id-match ladder is tried first, as
 // sequenceForTarget resolved getById before targets, then
 // targets-matching ladders in declaration order excluding it. A
 // candidate failing the predicate does not end the topic; the next
 // candidate is tried, and only a topic with no passing candidate
-// moves on to the next topic.
+// moves on to the next topic. A candidate bound to a solved puzzle is
+// skipped like any other failure (hints.md §3).
 function sequenceForTopic(
   bundle: ContentBundle,
   topicId: string,
   roomId: string,
+  state: GameState,
 ): HintSequence | undefined {
   const idMatch = bundle.hints.getById(topicId);
   const targetsMatches = bundle.hints.all.filter(
@@ -130,8 +157,10 @@ function sequenceForTopic(
   );
   const candidates =
     idMatch === undefined ? targetsMatches : [idMatch, ...targetsMatches];
-  return candidates.find((candidate) =>
-    isReachableFromRoom(bundle, candidate, roomId),
+  return candidates.find(
+    (candidate) =>
+      isReachableFromRoom(bundle, candidate, roomId) &&
+      !isBoundToSolvedPuzzle(bundle, candidate, state),
   );
 }
 
@@ -167,10 +196,16 @@ function sequenceForRoom(
     if (shouldReplace(chosen, candidate)) chosen = candidate;
   }
   if (chosen !== undefined) return chosen.sequence;
-  const direct = sequenceForTarget(bundle, roomId);
+  // The direct fallback reuses sequenceForTarget's order and skips a ladder
+  // bound to a solved puzzle (hints.md §3).
+  const direct = sequenceForTarget(
+    bundle,
+    roomId,
+    (sequence) => !isBoundToSolvedPuzzle(bundle, sequence, state),
+  );
   if (direct !== undefined) return direct;
   for (const topic of bundle.specTopics.getByRoomId(roomId)) {
-    const sequence = sequenceForTopic(bundle, topic.id, roomId);
+    const sequence = sequenceForTopic(bundle, topic.id, roomId, state);
     if (sequence !== undefined) return sequence;
   }
   return undefined;

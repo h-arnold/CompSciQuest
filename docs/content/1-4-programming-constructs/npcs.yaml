@@ -28,7 +28,10 @@ authoring:
       T2 scoping: each of the five room-bound residents' catch-alls carries
       `in-room` on `isActive`; the four construct residents' first teaching
       beats and the give/stray delivery topics stay unscoped and so remain
-      globally reachable, while the Bobbin Lad's trade, average and prediction
+      globally reachable, apart from the Selvedge Warden's
+      `topic-selvedge-warden-until`, `topic-selvedge-warden-give` and
+      `topic-selvedge-warden-stray`, which are in-room scoped to the Endless
+      Selvedge, while the Bobbin Lad's trade, average and prediction
       beats are in-room scoped to the Bobbin Window (npcs.md T2), with the
       catch-all scoping being what T2 actually requires. The two Dierdre
       topics carry `in-room` on the Weft Counter:
@@ -1396,15 +1399,18 @@ conversationTopics:
     actorId: npc-the-selvedge-warden
     match: { kind: askTell, objectIds: [programming-constructs] }
     isActive:
-      {
-        kind: not,
-        of:
-          {
-            kind: npc-knows,
-            actorId: npc-the-selvedge-warden,
-            topicId: programming-constructs,
-          },
-      }
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-endless-selvedge }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-the-selvedge-warden,
+                topicId: programming-constructs,
+              },
+          }
     responses:
       - >-
         What you watch is the selvedge, the woven edge that should finish
@@ -1559,7 +1565,11 @@ conversationTopics:
   - id: topic-selvedge-warden-give
     actorId: npc-the-selvedge-warden
     match: { kind: give, itemIds: [item-pattern-card-condition-iteration] }
-    isActive: { kind: has-item, itemId: item-pattern-card-condition-iteration }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-endless-selvedge }
+        - { kind: has-item, itemId: item-pattern-card-condition-iteration }
     responses:
       - >-
         The condition card. Stamped at the Bureau. Delivered to the edge that
@@ -1594,11 +1604,14 @@ conversationTopics:
           item-pattern-card-count-iteration,
         ]
     isActive:
-      kind: any
+      kind: all
       of:
-        - { kind: has-item, itemId: item-pattern-card-sequence }
-        - { kind: has-item, itemId: item-pattern-card-selection }
-        - { kind: has-item, itemId: item-pattern-card-count-iteration }
+        - { kind: in-room, roomId: room-endless-selvedge }
+        - kind: any
+          of:
+            - { kind: has-item, itemId: item-pattern-card-sequence }
+            - { kind: has-item, itemId: item-pattern-card-selection }
+            - { kind: has-item, itemId: item-pattern-card-count-iteration }
     responses:
       - >-
         No. This edge files its own card only. The sequence card goes back

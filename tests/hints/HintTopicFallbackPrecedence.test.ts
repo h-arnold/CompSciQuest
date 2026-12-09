@@ -183,7 +183,9 @@ describe('topic fallback precedence within a topic (HRT-06 refinement)', () => {
       roomId: ROOM_A,
       puzzles: {
         'puzzle-earlier-targets': { phase: 'solved' },
-        'puzzle-id-match': { phase: 'solved' },
+        // Not solved: a solved id-match ladder would be skipped too, leaving
+        // the topic with no passing candidate.
+        'puzzle-id-match': { phase: 'unsolved' },
       },
     });
 
@@ -242,7 +244,10 @@ describe('topic fallback precedence within a topic (HRT-06 refinement)', () => {
       roomId: ROOM_A,
       puzzles: {
         'puzzle-id-match-elsewhere': { phase: 'solved' },
-        'puzzle-topic-one-targets': { phase: 'solved' },
+        // Not solved: the targets-match ladder is now the answer.
+        'puzzle-topic-one-targets': { phase: 'unsolved' },
+        // Guard: if the topic fallback did not stop at topic one, the solved
+        // topic-two ladder would be skipped and no hint shown at all.
         'puzzle-topic-two': { phase: 'solved' },
       },
     });

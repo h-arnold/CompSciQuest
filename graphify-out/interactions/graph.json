@@ -12636,7 +12636,7 @@
             "flag": "marks-done"
           }
         ],
-        "blockedText": "The south arch stays shut. Two mark results are still missing from the file."
+        "blockedText": "The south arch stays shut. The mark file is not complete."
       }
     },
     {
@@ -14047,10 +14047,6 @@
             "kind": "set-flag",
             "flag": "mosaic-framed",
             "value": true
-          },
-          {
-            "kind": "message",
-            "text": "You set the glyph tile into the frame. It settles into the first slot and holds."
           }
         ]
       }
@@ -23672,6 +23668,19 @@
     },
     {
       "source": "content_topic_selvedge_warden_until",
+      "target": "content_room_endless_selvedge",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L113",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-endless-selvedge"
+      }
+    },
+    {
+      "source": "content_topic_selvedge_warden_until",
       "target": "content_npc_the_selvedge_warden",
       "relation": "knows-topic",
       "confidence": "EXTRACTED",
@@ -23988,6 +23997,19 @@
       }
     },
     {
+      "source": "content_topic_selvedge_warden_give",
+      "target": "content_room_endless_selvedge",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L119",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-endless-selvedge"
+      }
+    },
+    {
       "source": "content_topic_selvedge_warden_stray",
       "target": "content_item_pattern_card_sequence",
       "relation": "references-item",
@@ -24042,6 +24064,19 @@
         ],
         "conditionKind": "has-item",
         "itemId": "item-pattern-card-count-iteration"
+      }
+    },
+    {
+      "source": "content_topic_selvedge_warden_stray",
+      "target": "content_room_endless_selvedge",
+      "relation": "requires-room",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L120",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "in-room",
+        "roomId": "room-endless-selvedge"
       }
     },
     {
@@ -30528,6 +30563,19 @@
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "mosaic-framed"
+      }
+    },
+    {
+      "source": "content_puzzle_file_the_marks",
+      "target": "content_pixel_colour_binary",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/puzzles.ts",
+      "source_location": "L9",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "pixel-colour-binary"
       }
     },
     {
@@ -37054,6 +37102,32 @@
       }
     },
     {
+      "source": "content_room_counting_deck",
+      "target": "content_counting_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L8",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "counting-done"
+      }
+    },
+    {
+      "source": "content_room_archive_loft",
+      "target": "content_archive_packed",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L11",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "archive-packed"
+      }
+    },
+    {
       "source": "content_room_servants_hall",
       "target": "content_or_burner_lit",
       "relation": "requires-flag",
@@ -37103,6 +37177,110 @@
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "study-settled"
+      }
+    },
+    {
+      "source": "content_item_carry_lamp",
+      "target": "content_counting_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L17",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "counting-done"
+      }
+    },
+    {
+      "source": "content_item_mosaic_frame",
+      "target": "content_marks_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L24",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "marks-done"
+      }
+    },
+    {
+      "source": "content_item_mosaic_frame",
+      "target": "content_mosaic_framed",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L24",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "mosaic-framed"
+      }
+    },
+    {
+      "source": "content_item_mark_file",
+      "target": "content_marks_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L25",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "marks-done"
+      }
+    },
+    {
+      "source": "content_item_sound_bench",
+      "target": "content_wave_sampled",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L31",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "wave-sampled"
+      }
+    },
+    {
+      "source": "content_item_signal_ledger",
+      "target": "content_signals_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L34",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "signals-done"
+      }
+    },
+    {
+      "source": "content_item_ratio_measure",
+      "target": "content_archive_packed",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L35",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "archive-packed"
+      }
+    },
+    {
+      "source": "content_item_bale_press",
+      "target": "content_archive_packed",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L37",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "archive-packed"
       }
     },
     {
