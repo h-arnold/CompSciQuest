@@ -361,19 +361,38 @@ function scopeKey(scope: NameScope, areaId = ''): string {
   }
 }
 
+// A malformed owner or entry is the schema's report, not this rule's: skip it
+// instead of throwing, so the identity rule stays total like variantsOf().
+function aliasEntryOf(entry: unknown): ScopedAlias | undefined {
+  const record = asRecord(entry);
+  if (
+    typeof entry !== 'string' &&
+    (record === undefined || typeof record['name'] !== 'string')
+  ) {
+    return undefined;
+  }
+  try {
+    return parseAliasEntry(entry, WORLD_SCOPE);
+  } catch {
+    // An invalid scope is also a schema finding; no alias identity exists.
+    return undefined;
+  }
+}
+
 function canonicalAliases(
   owners: readonly AliasOwner[],
 ): readonly CanonicalAlias[] {
-  return owners.flatMap((owner, ownerIndex) =>
-    owner.aliases.map((entry) => {
-      const alias = parseAliasEntry(entry, WORLD_SCOPE);
-      return {
+  return owners.flatMap((owner, ownerIndex) => {
+    const entries = Array.isArray(owner.aliases) ? owner.aliases : [];
+    return entries
+      .map((entry) => aliasEntryOf(entry))
+      .filter((alias): alias is ScopedAlias => alias !== undefined)
+      .map((alias) => ({
         alias,
         ownerIndex,
         scopeKey: scopeKey(alias.scope, owner.areaId),
-      };
-    }),
-  );
+      }));
+  });
 }
 
 function problemOf(

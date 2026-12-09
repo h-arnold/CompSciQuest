@@ -18,6 +18,7 @@ import {
 } from '../../src/core/commands/NameScoping.ts';
 import type { SpecTopic } from '../../src/core/scoring/SpecTopic.ts';
 import {
+  aliasOwners,
   interactionShapeProblems,
   validateContent,
 } from '../../src/content/validateContent.ts';
@@ -497,17 +498,12 @@ export function sharedFindings(
   const shapeProblemSet = new Set(shapeProblems);
   // The content-ids gate already reports every alias problem once, so the same
   // messages are subtracted from this boot copy exactly like shape problems.
-  const aliasOwners = [...bundle.items.all, ...bundle.actors.all].map(
-    (entry) => ({
-      id: entry.id,
-      aliases: entry.aliases,
-      ...(entry.areaId !== undefined && { areaId: entry.areaId }),
-    }),
-  );
+  // aliasOwners() is the shared owner list, scenery included.
   const declaredRoomIds = new Set(bundle.rooms.all.map((room) => room.id));
-  const aliasMessages = scopedAliasProblems(aliasOwners, declaredRoomIds).map(
-    (problem) => problem.message,
-  );
+  const aliasMessages = scopedAliasProblems(
+    aliasOwners(bundle),
+    declaredRoomIds,
+  ).map((problem) => problem.message);
   const aliasProblemSet = new Set(aliasMessages);
   return [
     ...problems

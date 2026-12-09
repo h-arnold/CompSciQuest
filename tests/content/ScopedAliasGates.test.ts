@@ -1,5 +1,5 @@
-// NS-11/NS-12/NS-13/NAME-SCOPE-05: one scope-aware alias rule shared by the
-// authoring content-ids gate and the boot mirror
+// NS-11/NS-12/NS-13/NAME-SCOPE-05/ROOM-SCENERY-04: one scope-aware alias rule
+// shared by the authoring content-ids gate and the boot mirror
 // (docs/feature-plans/scoped-names-and-variants.md §6, D3). Both consumers are
 // asserted side by side so authoring and boot cannot drift.
 // In-memory card and bundle literals only: no authored YAML is read and no real
@@ -21,6 +21,7 @@ import {
 import {
   NPCS_PATH,
   ROOMS_PATH,
+  loadAdapt,
   loadValidation,
   parsedCard,
   parsedSet,
@@ -337,6 +338,51 @@ describe('NAME-SCOPE-05: scope decides which names collide', () => {
 
     const gateLines = await gateAliasLines(cards);
     const bootLines = await bootAliasLines(bundle);
+    expect(gateLines).toEqual(bootLines);
+  });
+
+  it('ROOM-SCENERY-04: the gate and the boot mirror report the same scenery alias problems', async () => {
+    // One room declaring two scenery entries: the first alias is article-led
+    // and equivalent to the second, so the shared rule owns both messages.
+    const cards = parsedSet(
+      parsedCard(ROOMS_PATH, {
+        kind: 'area',
+        rooms: [
+          {
+            id: HALL,
+            title: 'Binary Hall',
+            description: 'A hall of type bins.',
+            exits: [],
+            entryEffects: [],
+            score: 0,
+            scenery: [
+              {
+                id: 'scenery-alpha-lens',
+                aliases: ['the lens'],
+                description: 'A brass lens.',
+              },
+              {
+                id: 'scenery-alpha-lenses',
+                aliases: ['lenses'],
+                description: 'A tray of lenses.',
+              },
+            ],
+          },
+        ],
+      }),
+    );
+    const { bundleOf } = await loadAdapt();
+
+    const gateLines = await gateAliasLines(cards);
+    const bootLines = await bootAliasLines(bundleOf(cards));
+
+    expect(
+      gateLines.length,
+      'the scenery alias problems must be reported at all',
+    ).toBeGreaterThan(0);
+    const reported = gateLines.join('\n');
+    expect(reported).toMatch(/leading article/iu);
+    expect(reported).toMatch(/equivalent/iu);
     expect(gateLines).toEqual(bootLines);
   });
 });

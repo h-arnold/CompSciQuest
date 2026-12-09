@@ -6,8 +6,6 @@ import type {
   ParsedCardSet,
   ValidationOptions,
 } from '../contracts.ts';
-import { hasLeadingArticle } from '../../../src/core/commands/NameMatching.ts';
-import { scopedAliasProblems } from '../../../src/core/commands/NameScoping.ts';
 import {
   auditedAreaLikes,
   asArray,
@@ -20,8 +18,13 @@ import {
   knownTopicIds,
   pathOfOwner,
   stringList,
-  type CardEntry,
 } from './common.ts';
+import { aliasFindings } from './aliases.ts';
+import {
+  declaredSceneryIds,
+  sceneryDuplicateFindings,
+  sceneryPrefixFindings,
+} from './scenery.ts';
 import { bundleOf } from '../adapt.ts';
 import { conditionTargetsOf } from '../../../src/core/rules/ConditionValidation.ts';
 import { variantConditionProblems } from '../../../src/content/VariantTextValidation.ts';
@@ -77,64 +80,6 @@ function duplicateFindings(cards: ParsedCardSet): readonly Finding[] {
     }
   }
   return found;
-}
-
-// Policy A (parser-prose-surface.md §2/§7): the command seam strips one leading
-// article, so an article-led item name can never match as written. Alias
-// article findings come from the shared scope-aware rule in NameScoping.
-function itemNameArticleFindings(
-  itemOwners: readonly CardEntry[],
-): readonly Finding[] {
-  return itemOwners.flatMap((item) => {
-    const name = asText(item.data['name']);
-    return hasLeadingArticle(name)
-      ? [
-          finding(
-            item.path,
-            item.entry,
-            `Item name '${name}' must not begin with an article`,
-            'content-ids',
-          ),
-        ]
-      : [];
-  });
-}
-
-// The alias identity rule has one owner in NameScoping.ts. This gate feeds it
-// the adapted aliases from bundleOf(cards), exactly as the boot mirror feeds it
-// the runtime bundle, so a `{ name, scope }` entry is never stringified away.
-function aliasFindings(cards: ParsedCardSet): readonly Finding[] {
-  const bundle = bundleOf(cards);
-  const roomIds = new Set(bundle.rooms.all.map((room) => room.id));
-  const adapted = [
-    ...bundle.items.all.map((entry) => ({
-      entry,
-      path: pathOfOwner(cards, 'items', entry.id),
-    })),
-    ...bundle.actors.all.map((entry) => ({
-      entry,
-      path: pathOfOwner(cards, 'actors', entry.id),
-    })),
-  ];
-  return [
-    ...itemNameArticleFindings(collection(cards, 'items')),
-    ...scopedAliasProblems(
-      adapted.map(({ entry }) => ({
-        id: entry.id,
-        aliases: entry.aliases,
-        ...(entry.areaId !== undefined && { areaId: entry.areaId }),
-      })),
-      roomIds,
-    ).map((problem) =>
-      finding(
-        adapted[problem.ownerIndex]?.path ?? '',
-        problem.name,
-        problem.message,
-        'content-ids',
-        problem.level,
-      ),
-    ),
-  ];
 }
 
 function prefixProblem(id: string, prefix: string): string | undefined {
@@ -247,6 +192,7 @@ function hintTargetFindings(
     ...idsOf(collection(cards, 'puzzles')),
     ...idsOf(collection(cards, 'quizzes')),
     ...idsOf(collection(cards, 'rooms')),
+    ...declaredSceneryIds(cards),
   ]);
   return collection(cards, 'hintSequences').flatMap((hint) =>
     artefacts.size === 0
@@ -582,8 +528,10 @@ export function checkContentIds(
 ): readonly Finding[] {
   return [
     ...duplicateFindings(cards),
+    ...sceneryDuplicateFindings(cards),
     ...aliasFindings(cards),
     ...prefixFindings(cards),
+    ...sceneryPrefixFindings(cards),
     ...topicFindings(cards, options),
     ...registryFindings(cards, options),
     ...referenceFindings(cards),

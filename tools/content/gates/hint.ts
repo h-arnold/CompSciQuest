@@ -13,6 +13,7 @@ import {
   stringList,
   type CardEntry,
 } from './common.ts';
+import { declaredSceneryIds } from './scenery.ts';
 
 const UNLOCK_PREFIXES: readonly string[] = [
   'failed-attempts:',
@@ -137,6 +138,9 @@ export function checkHint(cards: ParsedCardSet): readonly Finding[] {
     ...idsOf(collection(cards, 'quizzes')),
     ...idsOf(collection(cards, 'topics')),
     ...idsOf(collection(cards, 'rooms')),
+    // Card scenery is a fixture reference target too; the one scenery walk in
+    // gates/scenery.ts keeps it out of the room ID set.
+    ...declaredSceneryIds(cards),
   ]);
   return collection(cards, 'hintSequences').flatMap((hint) => [
     ...ladderFindings(hint),

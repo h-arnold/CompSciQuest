@@ -20,9 +20,16 @@ import {
   type GraphNode,
 } from './types.ts';
 
-function makeNode(context: Context, id: string, nodeType: string): GraphNode {
-  const location = context.index[id];
-  const path = context.build.cardPaths[id] ?? '';
+function makeNode(
+  context: Context,
+  id: string,
+  nodeType: string,
+  ownerId = id,
+): GraphNode {
+  // A nested entry cites the generated catalogue line of the entry that owns
+  // it; a catalogue entry is its own owner.
+  const location = context.index[ownerId];
+  const path = context.build.cardPaths[ownerId] ?? '';
   return {
     id: nodeId(id),
     label: id,
@@ -54,7 +61,26 @@ function emitCatalogueNodes(
   }
 }
 
-// One node per canonical catalogue id, in catalogue then declaration order.
+// Card scenery is nested in its room entry rather than a catalogue of its own,
+// but it is a canonical entity an interaction row may name, so it gets one node
+// per declared entry citing the room card that owns it.
+function emitSceneryNodes(context: Context): void {
+  for (const room of context.build.catalogues.rooms) {
+    const roomId = asText(room['id']);
+    const scenery = list(room['scenery']);
+    for (const entry of scenery) {
+      if (!isRecord(entry)) continue;
+      const id = asText(entry['id']);
+      if (id.length === 0 || context.nodesById.has(id)) continue;
+      const node = makeNode(context, id, 'scenery', roomId);
+      context.nodes.push(node);
+      context.nodesById.set(id, node);
+    }
+  }
+}
+
+// One node per canonical catalogue id, in catalogue then declaration order,
+// then one node per nested card scenery entry.
 export function emitNodes(context: Context): void {
   const outputs = context.build.outputs;
   for (const output of outputs) {
@@ -62,6 +88,7 @@ export function emitNodes(context: Context): void {
     if (nodeType === undefined) continue;
     emitCatalogueNodes(context, output.name, nodeType);
   }
+  emitSceneryNodes(context);
 }
 
 function collectUseFlags(

@@ -3,7 +3,12 @@
 // other problem an error. The optional coverage argument is a test-owned
 // injection seam: the declared spec-topic IDs are supplied as data. The
 // one-argument boot-time signature is unchanged.
-import { scopedAliasProblems } from '../core/commands/NameScoping.ts';
+import {
+  locationTiers,
+  scopedAliasProblems,
+  type AliasEntry,
+  type AliasOwner,
+} from '../core/commands/NameScoping.ts';
 import { hazardContentFindings } from '../core/hazards/HazardValidation.ts';
 import { isLocationState } from '../core/locations/LocationState.ts';
 import { puzzleGraphFindings } from '../core/puzzles/PuzzleGraph.ts';
@@ -387,6 +392,45 @@ function catalogueIds(bundle: ContentBundle): readonly string[] {
   );
 }
 
+// Every name owner the alias identity rule sees, in one place so the gate
+// (through bundleOf) and the boot mirror cannot drift. Scenery aliases are
+// room-scoped and carry the owning room's area, like items and actors carry
+// their declaring card's area. The rule itself is total over malformed owners
+// and entries, so the shape validator stays the only shape report.
+function aliasEntriesOf(value: unknown): readonly AliasEntry[] {
+  return Array.isArray(value) ? value : [];
+}
+
+export function aliasOwners(bundle: ContentBundle): readonly AliasOwner[] {
+  const owners: AliasOwner[] = [
+    ...bundle.items.all.map((entry) => ({
+      id: entry.id,
+      aliases: entry.aliases,
+      ...(entry.areaId !== undefined && { areaId: entry.areaId }),
+    })),
+    ...bundle.actors.all.map((entry) => ({
+      id: entry.id,
+      aliases: entry.aliases,
+      ...(entry.areaId !== undefined && { areaId: entry.areaId }),
+    })),
+  ];
+  for (const room of bundle.rooms.all) {
+    const areaId = locationTiers(bundle, room.id).areaId;
+    const scenery = Array.isArray(room.scenery) ? room.scenery : [];
+    for (const raw of scenery) {
+      const entry = asRecord(raw);
+      const id = typeof entry?.['id'] === 'string' ? entry['id'] : '';
+      if (id.length === 0) continue;
+      owners.push({
+        id,
+        aliases: aliasEntriesOf(entry?.['aliases']),
+        ...(areaId !== undefined && { areaId }),
+      });
+    }
+  }
+  return owners;
+}
+
 // Runtime mirror of the content-ids alias identity rule: article-led aliases
 // never match as written (policy A), exact repeats collide, symmetric full-name
 // equivalents collide within one scope, a room scope names declared rooms, and
@@ -394,14 +438,7 @@ function catalogueIds(bundle: ContentBundle): readonly string[] {
 // NameScoping.ts, so authoring and boot cannot drift.
 function aliasProblems(bundle: ContentBundle): readonly ContentProblem[] {
   const roomIds = new Set(bundle.rooms.all.map((room) => room.id));
-  return scopedAliasProblems(
-    [...bundle.items.all, ...bundle.actors.all].map((entry) => ({
-      id: entry.id,
-      aliases: entry.aliases,
-      ...(entry.areaId !== undefined && { areaId: entry.areaId }),
-    })),
-    roomIds,
-  ).map((problem) => ({
+  return scopedAliasProblems(aliasOwners(bundle), roomIds).map((problem) => ({
     level: problem.level ?? 'error',
     message: problem.message,
   }));
