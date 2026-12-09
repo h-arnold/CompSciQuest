@@ -1114,8 +1114,9 @@ generated in the same summary read the same snapshot. Authored cards cannot
 key a room's own description or exit preconditions on that room's visit
 (§3.3).
 
-A `message` carrying `roomDescription: true` is room-description text from
-`look`. `formatEvent()` resolves its `${npc:...}` and `${item:...}` markers to
+A `message` carrying `roomDescription: true` holds room-description text in the
+shape `look` emits; [§9](#9-effect-to-event-mapping) lists every effect that
+produces it. `formatEvent()` resolves its `${npc:...}` and `${item:...}` markers to
 visible bundle names per line before the Markdown lexer runs, with the existing
 sentence-initial capitalisation, and emits the same room-entry shape as
 `room-entered`. It uses the structured `lines` field when present, and falls
@@ -1861,12 +1862,13 @@ refresh `AreaProgress.maxScore`.
 
 ## 9. Effect to event mapping
 
-[shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier) promises one
-buffered event per effect. The complete mapping is:
+[shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier) owns the
+`Effect` union. Every effect emits at least one buffered event; some emit more.
+The complete mapping is:
 
 | Effect                                       | Event                                                                   |
 | -------------------------------------------- | ----------------------------------------------------------------------- |
-| `set-flag`                                   | `flag-changed`                                                          |
+| `set-flag`                                   | `flag-changed`, plus a conditional room-description `message` (below)   |
 | `message`                                    | `message`                                                               |
 | `change-lives`                               | `lives-changed`                                                         |
 | `complete-topic`                             | `topic-completed`                                                       |
@@ -1889,6 +1891,22 @@ buffered event per effect. The complete mapping is:
 A `message` effect may carry `roomDescription: true`; the emitted `message`
 event preserves it, so the formatter can tell re-read room text from other
 messages. The `message` row emits one event per effect.
+
+A `set-flag` effect always emits `flag-changed`. It also emits the room-text
+`message` `look` would produce for the post-effect state when the changed flag
+is consumed by a `when` condition of any description variant of the player's
+current room. A `flag-set` naming the flag counts at any depth in `all`, `any`
+and `not` ([shared-rules.md §3](shared-rules.md#3-condition)). A flag consumed
+only by another room's variants, or by no variant, adds no event. Every
+`set-flag` application follows this rule, whatever effect path produced it.
+The reprint goes through the canonical `look` builder (`lookHandler()` and
+`roomEntryLines()`, §6.1) and the existing `roomDescription: true`, `text` and
+`lines` fields, so it renders in the same room-entry shape as `look`.
+
+Effect order sets transcript order. In a conversation the authored reply is
+buffered before topic effects, so the reprint follows the reply. In an
+item-use turn the `set-flag` effect precedes the authored `message`, so the
+room text leads that message.
 
 `start-quiz` emits `quiz-started` and the first `question-asked` when it starts
 an attempt ([combat.md §3](combat.md#3-flow)); `end-quiz` emits `quiz-ended`,

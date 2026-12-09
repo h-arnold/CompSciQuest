@@ -19,6 +19,7 @@ import { createWorld } from '../World';
 import type { World } from '../World';
 import type { Effect } from './Effect';
 import { applyMovePlayer } from './MovePlayerEffect';
+import { roomVariantReprint } from './roomVariantReprint';
 
 export interface EffectApplierDependencies {
   readonly random: Random;
@@ -150,6 +151,7 @@ function applyStateEffect(
   state: GameState,
   effect: Effect,
   bundle: ContentBundle | undefined,
+  world: World | undefined,
 ): readonly GameEvent[] | undefined {
   if (effect.kind === 'change-lives') {
     const player = state.player as { lives: number };
@@ -158,7 +160,14 @@ function applyStateEffect(
   }
   if (effect.kind === 'set-flag') {
     (state.flags as Record<string, boolean>)[effect.flag] = effect.value;
-    return [{ type: 'flag-changed', flag: effect.flag, value: effect.value }];
+    const events: GameEvent[] = [
+      { type: 'flag-changed', flag: effect.flag, value: effect.value },
+    ];
+    const reprint = roomVariantReprint(state, effect.flag, bundle, world);
+    if (reprint !== undefined) {
+      events.push(...(applyStateEffect(state, reprint, bundle, world) ?? []));
+    }
+    return events;
   }
   if (effect.kind === 'message') {
     if (effect.roomDescription !== true)
@@ -204,6 +213,7 @@ function areaChangeEvents(
   bundle: ContentBundle | undefined,
   previous: { readonly worldId: string; readonly areaId: string },
   next: { readonly worldId: string; readonly areaId: string },
+  world: World | undefined,
 ): readonly GameEvent[] {
   if (previous.worldId === next.worldId && previous.areaId === next.areaId) {
     return [];
@@ -235,6 +245,7 @@ function areaChangeEvents(
         state,
         { kind: 'change-lives', delta, reason: 'area change' },
         bundle,
+        world,
       ) ?? []);
 }
 
@@ -251,7 +262,10 @@ function applyEntityEffect(
       bundle,
       world,
     );
-    return [roomEvent, ...areaChangeEvents(state, bundle, previous, pair)];
+    return [
+      roomEvent,
+      ...areaChangeEvents(state, bundle, previous, pair, world),
+    ];
   }
   if (effect.kind === 'set-actor-state') {
     const npc = state.npcs[effect.actorId] as { stateId: string } | undefined;
@@ -543,7 +557,7 @@ function applyEffect(
 ): readonly GameEvent[] {
   return (
     applyItemEffect(state, effect, bundle) ??
-    applyStateEffect(state, effect, bundle) ??
+    applyStateEffect(state, effect, bundle, world) ??
     applyEntityEffect(state, effect, bundle, world) ??
     applySystemEffect(state, effect, bundle, random) ??
     applyBookkeepingEffect(state, effect) ?? [{ type: 'message', text: '' }]

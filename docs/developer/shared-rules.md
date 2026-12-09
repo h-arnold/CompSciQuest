@@ -292,15 +292,18 @@ Conventions:
   ([storage-schema.md §3.3](storage-schema.md#33-invariants)).
 - `enter-node` requires a `nodeId`; `exit-node` has none. Optional properties are
   omitted, never assigned `undefined` (`exactOptionalPropertyTypes`).
-- Every effect produces at least one buffered event; the complete effect →
-  event mapping is canonical in [application-and-ui.md §9](application-and-ui.md#9-effect-to-event-mapping).
+- Every effect produces at least one buffered event; some produce more. The
+  complete effect → event mapping, including conditional extra events, is
+  canonical in [application-and-ui.md §9](application-and-ui.md#9-effect-to-event-mapping).
   `formatEvent` suppresses internal-state events from the player-facing
   transcript, with a real score gain as the sole exception; panels carry
   current state via view data ([application-and-ui.md §6.1](application-and-ui.md#61-event-to-view-mapping)).
 - `set-flag` emits exactly one `flag-changed` on every application, including a
-  re-set to the value already held. Quiz retry scoring compares the flag with
-  the value observed before the batch rather than treating the event as a score
-  trigger
+  re-set to the value already held. It may also emit a room-text `message`;
+  that conditional event and its ordering are owned by
+  [application-and-ui.md §9](application-and-ui.md#9-effect-to-event-mapping).
+  Quiz retry scoring compares the flag with the value observed before the batch
+  rather than treating the event as a score trigger
   ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)).
 - `Session` owns game-over. There is no score-carrying effect variant.
 - `change-lives` also drives the gated area-entry reset; its gate and content
