@@ -34,7 +34,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, `talk-to Priya` and choose "(Which font should the poster use, Priya?)". Then choose "You're a good person, Priya. …" from her menu. Then `take gill sans font`. Then `use gill sans font on poster`. Once the four pupil records are signed and the audit has not been passed, `talk-to ai` and choose "(How do I start the orientation audit now?)". If the audit is open, `answer N`, a bare `N`, or the exact option text for each question. Once the audit is passed, `use calibration dial`. Then `west` to leave.
+          If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, `talk-to Priya` and choose "(Which font should the poster use, Priya?)". Then choose "You're a good person, Priya. …" from her menu. Then `take gill sans font`. Then `use gill sans font on poster`. Once the four pupil records are signed and the audit has not been passed, `talk-to ai` starts the audit. If the audit is open, `answer N`, a bare `N`, or the exact option text for each question. Once the audit is passed, `use calibration dial`. Then `west` to leave.
         unlock:
           {
             kind: counter-at-least,
@@ -49,7 +49,9 @@ hintSequences:
         the connection, and level 3 gives the pinned procedure from the plan.
         Every level opens with the completion guard and then states the
         stalled step, so a completed player is told to stop before any
-        finished branch (H2, H2a).
+        finished branch (H2, H2a). Level 3 is the lost-player rescue and is
+        exempt from the two-steps-per-surface rule: it writes the full chain
+        one step to a sentence, and hint text cannot vary by game state.
       notes: |-
         Levels 1 and 2 are state aware (W7 round 9): a first hint after the
         quiz pass points to calibration rather than back to the finished
@@ -57,10 +59,13 @@ hintSequences:
         sources. Level 1 names the ward's five records with their sources,
         including the practice audit, and the calibration dial. Level 3
         carries the pinned sequence from the plan, including Priya's font
-        beat, the poster use, the audit handoff, the answer forms, the dial
-        command and the west exit. It quotes the opening of Priya's prompt,
-        marked with an ellipsis, whose full text is pinned in the npcs card,
-        to keep the hint free of answer-shaped wording (H2). Residual risk:
+        beat, the poster use, the audit start, the answer forms, the dial
+        command and the west exit. Priya's good-person line is quoted by its
+        opening with an ellipsis, because the full label contains "answer is"
+        and the hint-content gate treats that as a revealed answer. The menu
+        has only that one good-person line, so the pick is still findable.
+        `talk-to ai` starts the audit on that command alone, so no menu pick is
+        named for it. Residual risk:
         this ladder is one sequence over four targets, so the runtime shows
         the lowest unshown level whatever the player is stuck on. Level 1
         leads with the audit branch and then names the five records and their
@@ -107,7 +112,9 @@ hintSequences:
         procedure from the plan. Every level opens with the completion guard.
         Every level then states the stalled step or, once the OBSERVE record
         is written, the east way on, so no level talks past the player's
-        actual position (H2, H2a).
+        actual position (H2, H2a). Level 3 is the lost-player rescue and is
+        exempt from the two-steps-per-surface rule: it writes the full chain
+        one step to a sentence, and hint text cannot vary by game state.
       notes: |-
         State aware (W7 round 7 pin, implemented 2026-12-04): all three
         levels scope their blank-record help inside 'if the OBSERVE record is
@@ -158,6 +165,12 @@ hintSequences:
           }
     cooldownTurns: 2
     authoring:
+      withheld: |-
+        No level names a quiz answer or a flag. Level 1 names the stalled step,
+        level 2 points at the clue, and level 3 gives the pinned procedure.
+        Level 3 is the lost-player rescue and is exempt from the
+        two-steps-per-surface rule: it writes the full chain one step to a
+        sentence, and hint text cannot vary by game state.
       stalledStep: |-
         Goal: complete the Demonstration Ward's bench work: the READ record from Mateo and the computer screen, the OPERATE record from Kofi and the desktop, and the cabinet lesson that ends by showing the block to Mateo. Obstacle: each pupil record has its source in front of the pupil, and the cabinet stays locked until the key is taken and used. Misconception: the desktop and the cabinet must be done in a fixed order, and the block must be handed over rather than shown.
       notes: |-

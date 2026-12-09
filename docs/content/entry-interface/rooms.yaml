@@ -36,15 +36,25 @@ rooms:
   - id: room-arrival
     title: The Arrival Bay
     aliases: [arrival, landing, scan]
-    description: |
-      You land on a floor that hums. The **attendance record** lies open on a
-      lectern of coiled wire, a **mark** beside your name, and ${npc:npc-the-ai}
-      reads it aloud in a flat voice. It has read that mark many times before.
-      One paper finger taps the mark. It has a great deal to explain.
+    description:
+      default: |-
+        You land on a floor that hums. The **attendance record** lies open on a
+        lectern of coiled wire, a **mark** beside your name, and ${npc:npc-the-ai}
+        reads it aloud in a flat voice. It has read that mark many times before.
+        One paper finger taps the mark. It has a great deal to explain.
 
-      - Type `talk-to ai` to meet the AI.
-      - Then type `south` to start the tutorial.
-      - Type `east` to skip the tutorial and go to the Network Hub.
+        - Type `talk-to ai` to meet the AI.
+      variants:
+        - when: { kind: flag-set, flag: arrival-route-given }
+          text: |-
+            You land on a floor that hums. The **attendance record** lies open on a
+            lectern of coiled wire, a **mark** beside your name, and ${npc:npc-the-ai}
+            reads it aloud in a flat voice. It has read that mark many times before.
+            One paper finger taps the mark. It has a great deal to explain.
+
+            - Type `talk-to AI` to find out more. When done, type `bye` and:
+              - Type `south` to start the tutorial.
+              - Type `east` to skip the tutorial and go to the Network Hub.
     topicIds: [ai-ethics-and-implications]
     exits:
       - direction: east
@@ -62,7 +72,13 @@ rooms:
         routes: east to room-network-hub or south to room-assistance-intake, the
         tutorial.
       note: >-
-        Pinned design source world-design.md. Opening choice from room-arrival:
+        Pinned design source world-design.md. The guidance block switches on
+        arrival-route-given, an approved D2 flag set by topic-ai-why-here. The
+        user made a deliberate exception on 2026-12-09: the second variant
+        carries one parent bullet and two exit bullets so both routes are
+        visible at the first screen. It is the only surface above the two-step
+        cap. The AI's route line names both exits. Opening choice from
+        room-arrival:
         east to room-network-hub, the hub, which is not the tutorial, or south
         to room-assistance-intake in area-assistance-ward, a route labelled in
         world as the tutorial. The south tutorial route is optional. The
@@ -81,11 +97,12 @@ rooms:
         carries only the aftermath inside the machine: the landing, the register,
         the mark beside the pupil's name read aloud, the AI present as a shape
         assembled from the attendance record, and the paper finger tapping the
-        mark. The mastery rule and attention premise belong to topic-ai-why-here,
-        the route choice (east to the Network Hub, south to the optional
-        Assistance Ward tutorial) to topic-ai-default, and /dev/null to
-        topic-ai-failure. The room does not repeat the classroom folding, the
-        route choice or the mastery rule.
+        mark. The mastery rule, attention premise and route choice (east to the
+        Network Hub, south to the optional Assistance Ward tutorial) belong to
+        topic-ai-why-here, and /dev/null to topic-ai-failure. The room's first
+        guidance variant names only talk-to ai; once arrival-route-given is set
+        its second variant names both exits. The room does not repeat the
+        classroom folding or the mastery rule.
 
         Intent: An aftermath beat, not the opening story again: the pupil is
         inside the machine and the attendance record has already judged them.

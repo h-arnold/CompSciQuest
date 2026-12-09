@@ -60,15 +60,16 @@ and close with a next action. The one-takeaway rule is about the reply.
 | A5  | Comprehension     | Let a 12 year old reader restate the point, why it matters and the next action; use plain vocabulary before invented world terms. Never use parser-error phrasing.                                                          | Gloss the first technical term in apposition.                                                                                                   | Use engine or authoring vocabulary, parser phrases, or lists of lives, resets, progress costs, save behaviour or revision-game framing. | N9, T1, `PCK-DIALOGUE` |
 | A6  | Fallback value    | Give a default or catch-all reply a clue, reaction, useful next question or changed stance; repeats add information or change the response.                                                                                 | Change the character's stance when repetition is likely.                                                                                        | List lives, resets, progress costs, parser commands, save behaviour or revision-game framing.                                           | N9, T1                 |
 
-**Scoped controls tutorial exception.** The Assistance Ward is the game's
-controls tutorial, and its lesson topics are allowed to name the commands they
-teach and to list one command family across their replies. The commands are the
-subject of those topics, so A4, A5 and A6 are read with this exception inside
-that area. The ward default is not a lesson topic and keeps A4, A5 and A6
-unchanged. The authorised topic list and the scope are pinned in the ward npcs
+**Scoped controls tutorial exception.** The arrival interface and the
+Assistance Ward are the game's controls tutorial, and their lesson topics are
+allowed to name the commands they teach and to list one command family across
+their replies. The commands are the subject of those topics, so A4, A5 and A6
+are read with this exception in those two areas. The ward default and the
+arrival default are not lesson topics and keep A4, A5 and A6 unchanged, as does
+every other area. The authorised topic lists and scope are pinned in each
 card's `authoring.conventions`
-([npcs.yaml](../content/assistance-ward/npcs.yaml)). No other area inherits
-this exception.
+([entry-interface/npcs.yaml](../content/entry-interface/npcs.yaml),
+[assistance-ward/npcs.yaml](../content/assistance-ward/npcs.yaml)).
 
 **Examples.** Two voices on the same topic:
 
@@ -193,8 +194,9 @@ label unchanged (T6). When a card containing such a line is touched for any
 reason, delete the deprecated wording in that same change rather than carrying
 it forward or rewording it. New content must never introduce an "ask me about X"
 line. This does not remove genuine command teaching topics whose purpose is to
-explain a command used outside conversation, such as the Assistance Ward topics
-for the hint command or quiz answering
+explain a command used outside conversation, such as the arrival route topic for
+`south` and `east` or the Assistance Ward topics for the hint command or quiz
+answering
 ([narrative-principles.md §6](../content/narrative-principles.md#6-npcs-and-voice)).
 
 ### Choosing the mechanism
