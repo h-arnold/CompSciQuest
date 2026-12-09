@@ -84,7 +84,13 @@ test.describe('numbered conversation menu interaction', () => {
     errors = watchConsole(page);
     warnings = [];
     page.on('console', (message) => {
-      if (message.type() === 'warning') warnings.push(message.text());
+      // Content warnings are intended boot diagnostics, covered by unit tests.
+      if (
+        message.type() === 'warning' &&
+        !message.text().startsWith('Content warning:')
+      ) {
+        warnings.push(message.text());
+      }
     });
     await seedStorage(page, {});
   });

@@ -1,7 +1,7 @@
 # Graph Report - stellar-forest  (2026-12-09)
 
 ## Corpus Check
-- 1159 files · ~590,895 words
+- 1159 files · ~590,931 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: .toml 13, (none) 9, .jsonc 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5166b936`
+- Built from commit: `a197adc9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -737,16 +737,16 @@
 10. `makeStateDto()` - 95 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `6.5 Losing a life and winning` --references--> `Session`  [INFERRED]
-  docs/developer/architecture.md → src/core/lifecycle/Session.ts
-- `1. Purpose` --references--> `ContentBundle`  [INFERRED]
-  docs/developer/content-toolchain.md → src/content/ContentBundle.ts
-- `Authoring rules` --references--> `RoomDefinition`  [INFERRED]
-  docs/developer/content-toolchain.md → src/content/RoomDefinition.ts
 - `UI: menu chrome` --references--> `ConversationPanel`  [INFERRED]
   docs/feature-plans/first-steps-guidance.md → src/ui/ConversationPanel.ts
 - `12. Invariants the implementation must keep` --references--> `LoadFailureReason`  [INFERRED]
   docs/developer/storage-schema.md → src/application/SaveDto.ts
+- `4. Failure consequences` --references--> `AreaDefinition`  [INFERRED]
+  docs/developer/hazards.md → src/content/AreaDefinition.ts
+- `1. Purpose` --references--> `ContentBundle`  [INFERRED]
+  docs/developer/content-toolchain.md → src/content/ContentBundle.ts
+- `4. Reading and scoring` --references--> `RoomDefinition`  [INFERRED]
+  docs/developer/areas.md → src/content/RoomDefinition.ts
 
 ## Import Cycles
 - None detected.
@@ -3607,16 +3607,16 @@ Nodes (64): 4.1 Meta actions, 4. Game façade and meta actions, 5.1 Door and con
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vitest` connect `FakeElement` to `makeStateDto`, `ui.ts`, `catalogueOf`, `variantText.ts`, `targetedPuts.ts`, `protectionContext`, `TopicResponse.ts`, `validateContent.ts`, `contentToolchain.ts`, `locations/index.ts`, `ContentBundle`, `package.json`, `useSeamFixtures.ts`, `AuthoringKeyCoverage.test.ts`, `protectionContext`, `ducks.ts`, `BooleTrials.test.ts`, `loadSchema`, `transportNames.ts`, `GameViewData`, `ConditionalUseSeam.test.ts`, `zone1.ts`, `unifiedLocking.ts`, `ConversationSession.test.ts`, `ConversationMenuSelection.test.ts`, `ConversationView.test.ts`, `Q: Where do the scoped-name seams live: resolveName/PHASES, sceneryCandidates, areaPairForRoom, aliasProblems, aliasFindings, getByRoomId/getByAreaId, isEquivalentName, stripLeadingArticle?`, `Puzzles`, `catalogueOf`, `FakeElement`, `Autosave.test.ts`, `Hints`, `markdownTranscript.test.ts`, `GameWindow.ts`, `PlayerFacingPunctuation.test.ts`, `turn.ts`, `TopicResponse.ts`, `ItemDefinition`, `booleProducers.ts`, `SaveManager.ts`, `conversation-menu-index.spec.ts`, `GiveShowTopics.test.ts`, `makeBundle`, `shapes.ts`, `interactionGraph.ts`, `parsedCard`, `throwingSeam.ts`, `HintSystem.ts`, `Inventory.test.ts`, `SpecTopics.test.ts`, `WardItemShowGive.test.ts`, `adapt.ts`, `ShowDisplayContract.test.ts`, `GameState`, `hint.ts`, `putSeam.ts`, `TargetedUseFlags.test.ts`, `Coverage rules`, `BoolePortraits.test.ts`, `persistence.ts`, `BooleRoomScoping.test.ts`, `PuzzleItemProtection.test.ts`?**
-  _High betweenness centrality (0.095) - this node is a cross-community bridge._
+  _High betweenness centrality (0.103) - this node is a cross-community bridge._
 - **Are the 10 inferred relationships involving `ContentBundle` (e.g. with `11. Win check owner` and `2. Boot, title screen and session start`) actually correct?**
   _`ContentBundle` has 10 INFERRED edges - model-reasoned connections that need verification._
 - **Should `makeStateDto` be split into smaller, more focused modules?**
   _Cohesion score 0.08748615725359911 - nodes in this community are weakly interconnected._
 - **Why does `ContentBundle` connect `ContentBundle` to `makeStateDto`, `ui.ts`, `markdownRendering.test.ts`, `catalogueOf`, `targetedPuts.ts`, `protectionContext`, `TopicResponse.ts`, `locations/index.ts`, `validateContent.ts`, `contentToolchain.ts`, `turn.ts`, `useSeamFixtures.ts`, `protectionContext`, `ducks.ts`, `transportNames.ts`, `GameViewData`, `unifiedLocking.ts`, `ConversationSession.test.ts`, `selectText`, `FakeElement`, `ConversationView.test.ts`, `graph.ts`, `markdownTranscript.test.ts`, `Puzzles`, `catalogueOf`, `Hints`, `content/index.ts`, `generate.ts`, `EffectApplier.ts`, `GameWindow.ts`, `ConditionValidation.ts`, `GameWindow`, `booleProducers.ts`, `Gate definitions`, `Game`, `SaveManager.ts`, `GameEvent`, `GiveShowTopics.test.ts`, `makeBundle`, `shapes.ts`, `parsedCard`, `HintSystem.ts`, `Inventory.test.ts`, `adapt.ts`, `ShowDisplayContract.test.ts`, `GameState`, `GameState.ts`, `PuzzleGraph.ts`, `putSeam.ts`, `TargetedUseFlags.test.ts`, `Game.ts`, `persistence.ts`, `agents/code-reviewer.md`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `GameState` (e.g. with `4.1 Meta actions` and `4. Game façade and meta actions`) actually correct?**
   _`GameState` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **Should `ui.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.11538461538461539 - nodes in this community are weakly interconnected._
-- **Why does `playwright` connect `Q: Which src consumers read ScopedAlias as a string after the canonical DTO migration?` to `content/index.ts`, `WardItemShowGive.test.ts`, `terminal-theme.spec.ts`, `package.json`, `SaveManager`, `GameEvent`, `transcript`, `Hazards`, `transcript`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+- **Why does `isActive()` connect `agents/code-reviewer.md` to `markdownRendering.test.ts`, `7. Checks`, `NPC writing`, `ContentBundle`, `ScopedAliasShadows.test.ts`, `GameState`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
