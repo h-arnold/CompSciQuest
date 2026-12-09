@@ -18,8 +18,6 @@ This file owns the content workflow: Gate 0, the W1–W2 design stages and the W
 
 ## Hard limits
 
-- Never write a YAML card or act as either reviewer.
-- Never dispatch a kind-sliced writer: `writer` with the named skill is the only content dispatch target.
 - Never operate the browser. Dispatch `play-tester` directly for W7 and route its findings.
 - Never invent an ID or alias. Approve every writer-proposed ID or alias before accepting a card (D2).
 - Never mark a topic covered without evidence.
