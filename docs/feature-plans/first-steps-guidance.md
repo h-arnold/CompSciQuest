@@ -37,7 +37,10 @@ discover it. Narrative depth gives way to that where the two compete.
   A longer run is split across surfaces, never stacked into one list.
 - The room block is a set of conditional variants keyed to progress flags, so
   entry and every `look` show the pair for the player's present state. A
-  variant's closing step leads to the surface that owns the next pair.
+  variant's closing step leads to the surface that owns the next pair. The
+  block also reprints immediately when a flag that selects the current room's
+  variant changes, so a step taken inside a conversation does not leave a stale
+  block until the next `look` (user decision, 2026-12-09).
 - The first step begins `Type`. A later step in the same pair begins
   `Then type`. An independent alternative begins `Type`. A step that is only a
   menu pick begins `Then choose`.
@@ -63,12 +66,12 @@ select the variants are listed with their producers under [Step flags](#step-fla
 > ${npc:npc-the-ai} reads it aloud in a flat voice. It has read that mark many
 > times before. One paper finger taps the mark. It has a great deal to explain.
 >
-> - Type `talk-to ai` to meet the AI.
+> - Type `talk-to ai` and choose "(Why am I here?)".
 
 Before `arrival-route-given` is set, that is the whole block. The AI's route
 line names the two ways on and sets the flag. The block then switches to:
 
-> - Type `talk-to AI` to find out more. When finished, either:
+> - When you are done, type `bye` and:
 >   - Type `south` to start the tutorial.
 >   - Type `east` to skip the tutorial and go to the Network Hub.
 
@@ -90,12 +93,12 @@ W7 brief so the playtest judges it as intended rather than as a breach.
 > they cannot do it without me. The ones I could not save went to `/dev/null`,
 > the machine's bin. The ward exists to find out whether that can be undone.'
 >
-> - Type `talk-to ai` and choose "(What is this place and why am I here?)".
+> - Type `talk-to ai`.
 
 The ward map sets `intake-ward-map-seen`. While OBSERVE is blank, the block
 shows the next pair:
 
-> - Type `look`, then type `examine lyrics sheet`.
+> - Type `examine lyrics sheet`.
 > - Then type `talk-to Nia` and choose "(Did you find my song, Nia?)".
 
 After `nia-observation-recovered` is set, only the exit remains:
@@ -107,7 +110,7 @@ block variants only. The scene prose stays as pinned in the card.
 
 Before `demonstration-bench-seen` is set:
 
-> - Type `talk-to ai` and choose "(What is the bench lesson?)".
+> - Type `talk-to ai`.
 
 After the bench lesson sets that flag, while the cat has no hat:
 
@@ -294,7 +297,7 @@ whole Intake list:
 > The AI lays its pointer on the clipboard. 'This is the Assistance Ward. Four
 > records, one audit and one dial complete it. Start with OBSERVE.'
 >
-> - Type `look`, then type `examine lyrics sheet`.
+> - Type `examine lyrics sheet`.
 > - Then type `talk-to Nia` and choose "(Did you find my song, Nia?)".
 
 The AI line is the immediate handover and the room's current variant is the
@@ -326,25 +329,25 @@ prose pointer, never a command list.
 
 ### Arrival
 
-| Step | The player types               | Told by                        | Hands over                           |
-| ---- | ------------------------------ | ------------------------------ | ------------------------------------ |
-| AR1  | `talk-to ai`                   | block variant 1                | the AI's premise and route line      |
-| AR2  | `south`, or `east` for the Hub | AI route line, block variant 2 | the Intake block, or the Network Hub |
+| Step | The player types                        | Told by                        | Hands over                                  |
+| ---- | --------------------------------------- | ------------------------------ | ------------------------------------------- |
+| AR1  | `talk-to ai`, choose "(Why am I here?)" | block variant 1                | `topic-ai-why-here`, the flag and the route |
+| AR2  | `south`, or `east` for the Hub          | AI route line, block variant 2 | the Intake block, or the Network Hub        |
 
 ### Intake Bay
 
-| Step | The player types                                                    | Told by                                        | Hands over                              |
-| ---- | ------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------- |
-| IN1  | `talk-to ai`, then choose "(What is this place and why am I here?)" | block variant 1, step 1                        | the ward map and `intake-ward-map-seen` |
-| IN2  | `look`, then `examine lyrics sheet`                                 | block variant 2, step 1, and the AI's ward map | the lyrics detail                       |
-| IN3  | `talk-to Nia`, then choose "(Did you find my song, Nia?)"           | block variant 2, step 2, and the lyrics detail | the OBSERVE record                      |
-| IN4  | `east`                                                              | block variant 3 and Nia's closing line         | the Demonstration block                 |
+| Step | The player types                                          | Told by                                        | Hands over                              |
+| ---- | --------------------------------------------------------- | ---------------------------------------------- | --------------------------------------- |
+| IN1  | `talk-to ai`                                              | block variant 1, step 1                        | the ward map and `intake-ward-map-seen` |
+| IN2  | `examine lyrics sheet`                                    | block variant 2, step 1, and the AI's ward map | the lyrics detail                       |
+| IN3  | `talk-to Nia`, then choose "(Did you find my song, Nia?)" | block variant 2, step 2, and the lyrics detail | the OBSERVE record                      |
+| IN4  | `east`                                                    | block variant 3 and Nia's closing line         | the Demonstration block                 |
 
 ### Demonstration Ward
 
 | Step | The player types                                                                         | Told by                                          | Hands over                                                               |
 | ---- | ---------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------ |
-| DW1  | `talk-to ai`, then choose "(What is the bench lesson?)"                                  | default block                                    | the cabinet practice and `demonstration-bench-seen`                      |
+| DW1  | `talk-to ai`                                                                             | default block                                    | the cabinet practice and `demonstration-bench-seen`                      |
 | DW2  | `examine cat`                                                                            | cat-pair variant, step 1; lesson response 1      | the bare cat detail                                                      |
 | DW3  | `take hat`, then `put hat on cat`                                                        | cat-pair variant, step 2; lesson response 1      | the hairball message and the key                                         |
 | DW4  | `take practice key`, then `unlock practice key with practice cabinet`                    | key variant; hairball message; lesson response 2 | the unlock text                                                          |
@@ -380,34 +383,33 @@ the full chain as the lost-player rescue.
 
 | Step | Command                                                                             | Named by                                                |
 | ---- | ----------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 1    | `talk-to ai` (arrival)                                                              | arrival default block                                   |
+| 1    | `talk-to ai`, choose "(Why am I here?)"                                             | arrival default block                                   |
 | 2    | `south`, or `east` for the Network Hub                                              | the AI's route line and arrival route variant           |
-| 3    | `talk-to ai`, choose "(What is this place and why am I here?)"                      | intake default block, step 1                            |
-| 4    | `look`                                                                              | intake map variant, step 1, and the AI's ward map       |
-| 5    | `examine lyrics sheet`                                                              | intake map variant, step 1, and the lyrics detail       |
-| 6    | `talk-to Nia`, choose "(Did you find my song, Nia?)"                                | intake map variant, step 2, and the lyrics detail       |
-| 7    | `east`                                                                              | intake OBSERVE-signed variant and Nia's closing line    |
-| 8    | `talk-to ai`, choose "(What is the bench lesson?)"                                  | demonstration default block                             |
-| 9    | `examine cat`                                                                       | cat-pair variant, step 1, and lesson response 1         |
-| 10   | `take hat`, then `put hat on cat`                                                   | cat-pair variant, step 2, and lesson response 1         |
-| 11   | `take practice key`, then `unlock practice key with practice cabinet`               | key variant, the hairball message and lesson response 2 |
-| 12   | `open practice cabinet`                                                             | unlocked variant, step 1, and the unlock text           |
-| 13   | `put practice block in practice cabinet`                                            | unlocked variant, step 1, and the cabinet detail        |
-| 14   | `take practice block`, then `close practice cabinet`                                | unlocked variant, step 2, and the block detail          |
-| 15   | `show Mateo practice block`, then `examine computer screen`                         | block-in-hand variant                                   |
-| 16   | `talk-to Mateo`, choose "(Refresh the page, Mateo.)" or "(Delete System32, Mateo.)" | the screen detail, then Mateo's menu                    |
-| 17   | `examine desktop`                                                                   | READ variant, step 1                                    |
-| 18   | `talk-to Kofi`, choose "(The big button first, Kofi.)"                              | READ variant, step 2                                    |
-| 19   | choose "(Now the screen's button, Kofi.)"                                           | base-on variant and Kofi's response and menu            |
-| 20   | `north`                                                                             | both-records variant                                    |
-| 21   | `talk-to Priya`, choose "(Which font should the poster use, Priya?)"                | records default block, step 1                           |
-| 22   | choose "You're a good person, Priya. You know what the right answer is."            | records default block, step 2, and Priya's menu         |
-| 23   | `take gill sans font`                                                               | records font variant, step 1                            |
-| 24   | `use gill sans font on poster`                                                      | records font variant, step 2                            |
-| 25   | `talk-to ai` starts the audit                                                       | records audit variant                                   |
-| 26   | `answer N`, a bare `N`, or the exact option text for each audit question            | the audit panel                                         |
-| 27   | `use calibration dial`                                                              | records dial variant and the quiz pass message          |
-| 28   | `west`                                                                              | records complete variant and the puzzle message         |
+| 3    | `talk-to ai`                                                                        | intake default block, step 1                            |
+| 4    | `examine lyrics sheet`                                                              | intake map variant, step 1, and the lyrics detail       |
+| 5    | `talk-to Nia`, choose "(Did you find my song, Nia?)"                                | intake map variant, step 2, and the lyrics detail       |
+| 6    | `east`                                                                              | intake OBSERVE-signed variant and Nia's closing line    |
+| 7    | `talk-to ai`                                                                        | demonstration default block                             |
+| 8    | `examine cat`                                                                       | cat-pair variant, step 1, and lesson response 1         |
+| 9    | `take hat`, then `put hat on cat`                                                   | cat-pair variant, step 2, and lesson response 1         |
+| 10   | `take practice key`, then `unlock practice key with practice cabinet`               | key variant, the hairball message and lesson response 2 |
+| 11   | `open practice cabinet`                                                             | unlocked variant, step 1, and the unlock text           |
+| 12   | `put practice block in practice cabinet`                                            | unlocked variant, step 1, and the cabinet detail        |
+| 13   | `take practice block`, then `close practice cabinet`                                | unlocked variant, step 2, and the block detail          |
+| 14   | `show Mateo practice block`, then `examine computer screen`                         | block-in-hand variant                                   |
+| 15   | `talk-to Mateo`, choose "(Refresh the page, Mateo.)" or "(Delete System32, Mateo.)" | the screen detail, then Mateo's menu                    |
+| 16   | `examine desktop`                                                                   | READ variant, step 1                                    |
+| 17   | `talk-to Kofi`, choose "(The big button first, Kofi.)"                              | READ variant, step 2                                    |
+| 18   | choose "(Now the screen's button, Kofi.)"                                           | base-on variant and Kofi's response and menu            |
+| 19   | `north`                                                                             | both-records variant                                    |
+| 20   | `talk-to Priya`, choose "(Which font should the poster use, Priya?)"                | records default block, step 1                           |
+| 21   | choose "You're a good person, Priya. You know what the right answer is."            | records default block, step 2, and Priya's menu         |
+| 22   | `take gill sans font`                                                               | records font variant, step 1                            |
+| 23   | `use gill sans font on poster`                                                      | records font variant, step 2                            |
+| 24   | `talk-to ai` starts the audit                                                       | records audit variant                                   |
+| 25   | `answer N`, a bare `N`, or the exact option text for each audit question            | the audit panel                                         |
+| 26   | `use calibration dial`                                                              | records dial variant and the quiz pass message          |
+| 27   | `west`                                                                              | records complete variant and the puzzle message         |
 
 Handover fixes required by this chain:
 
@@ -491,11 +493,11 @@ interaction, so it is exempt from the two-steps-per-surface cap: hint cards
 cannot vary text by game state, and a player stuck at any step must see the
 whole chain. Every other surface obeys the cap.
 
-| Ladder                          | Level 3 carries                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `hint-assistance-intake`        | `talk-to ai` and choose "(What is this place and why am I here?)"; `look`; `examine lyrics sheet`; `talk-to Nia` and choose "(Did you find my song, Nia?)"; `east` once OBSERVE is signed                                                                                                                                                                                                                                                                                                                                                                                  |
-| `hint-assistance-demonstration` | `talk-to ai` and choose "(What is the bench lesson?)"; `examine cat`; `take hat`; `put hat on cat`; `take practice key`; `unlock practice key with practice cabinet`; `open practice cabinet`; `put practice block in practice cabinet`; `take practice block`; `close practice cabinet`; `show Mateo practice block`; `examine computer screen`; `talk-to Mateo` and choose "(Refresh the page, Mateo.)" or "(Delete System32, Mateo.)"; `examine desktop`; `talk-to Kofi` and choose "(The big button first, Kofi.)"; choose "(Now the screen's button, Kofi.)"; `north` |
-| `hint-assistance-orientation`   | `talk-to Priya` and choose "(Which font should the poster use, Priya?)"; choose "You're a good person, Priya. …"; `take gill sans font`; `use gill sans font on poster`; `talk-to ai` starts the audit; `answer N`, a bare `N`, or the exact option text for each question; `use calibration dial`; `west` to leave                                                                                                                                                                                                                                                        |
+| Ladder                          | Level 3 carries                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hint-assistance-intake`        | `talk-to ai`; `look`; `examine lyrics sheet`; `talk-to Nia` and choose "(Did you find my song, Nia?)"; `east` once OBSERVE is signed                                                                                                                                                                                                                                                                                                                                                                                              |
+| `hint-assistance-demonstration` | `talk-to ai`; `examine cat`; `take hat`; `put hat on cat`; `take practice key`; `unlock practice key with practice cabinet`; `open practice cabinet`; `put practice block in practice cabinet`; `take practice block`; `close practice cabinet`; `show Mateo practice block`; `examine computer screen`; `talk-to Mateo` and choose "(Refresh the page, Mateo.)" or "(Delete System32, Mateo.)"; `examine desktop`; `talk-to Kofi` and choose "(The big button first, Kofi.)"; choose "(Now the screen's button, Kofi.)"; `north` |
+| `hint-assistance-orientation`   | `talk-to Priya` and choose "(Which font should the poster use, Priya?)"; choose "You're a good person, Priya. …"; `take gill sans font`; `use gill sans font on poster`; `talk-to ai` starts the audit; `answer N`, a bare `N`, or the exact option text for each question; `use calibration dial`; `west` to leave                                                                                                                                                                                                               |
 
 Each level 3 keeps its completion guard and its conditional branches. The
 table is shorthand: the hint prose is one sentence per step, with no
@@ -1011,6 +1013,33 @@ block detail now points at `examine computer screen`. The user decided on
 deferred as KF-1, and the Records level-3 hint keeps Priya's label abbreviated
 because the full label trips the `hint-content` H2 gate on "answer is". Neither
 blocks the chain. No open content finding remains in this slice.
+
+### Stale block after a flag change (2026-12-09)
+
+A focused check found that the arrival block stayed on its default single bullet
+after `talk-to ai` and "(Why am I here?)", even though that topic sets
+`arrival-route-given`. The two nested exit options were present and visible once
+the player typed `look`, and a DOM inspection confirmed the Markdown renderer
+builds the nested `<ul>` with both items. The issue was state, not rendering: no
+room text is emitted when a variant flag changes. The user decided on
+2026-12-09 to reprint the current room block when a flag that selects one of its
+variants changes. That decision is recorded in [Principles](#principles) and
+handed to `code-lead` as a runtime change; no card change was needed for that
+finding.
+
+A blind W7 run in the same session followed only the on-screen directions from
+New Game. It reached a stop gap in Intake Bay because of the stale block above.
+It also found two minor loops: the arrival block named only `talk-to ai`, so the
+idle reply's "(What should I do next?)" repeated itself and the player reached
+`south` from the exits list without setting `arrival-route-given`; and the Intake
+block named a ward-map menu pick that repeated the idle reply, because
+`speakIdleTopic` gives the map and sets the flag without consuming a topic use.
+The user asked for direct card fixes. The arrival default block now names the
+"(Why am I here?)" pick, the Intake default block is the single step
+`talk-to ai`, and the level-3 intake hint drops the redundant pick. The pinned
+samples, interaction tables, chain table, hint table and walkthrough were
+aligned. Focused `content-critic` and `pck-reviewer` passes returned zero
+findings.
 
 ## Open questions
 

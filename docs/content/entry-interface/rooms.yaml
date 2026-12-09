@@ -43,7 +43,7 @@ rooms:
         reads it aloud in a flat voice. It has read that mark many times before.
         One paper finger taps the mark. It has a great deal to explain.
 
-        - Type `talk-to ai` to meet the AI.
+        - Type `talk-to ai` and choose "(Why am I here?)".
       variants:
         - when: { kind: flag-set, flag: arrival-route-given }
           text: |-
@@ -52,7 +52,7 @@ rooms:
             reads it aloud in a flat voice. It has read that mark many times before.
             One paper finger taps the mark. It has a great deal to explain.
 
-            - Type `talk-to AI` to find out more. When done, type `bye` and:
+            - When you are done, type `bye` and:
               - Type `south` to start the tutorial.
               - Type `east` to skip the tutorial and go to the Network Hub.
     topicIds: [ai-ethics-and-implications]
@@ -100,8 +100,9 @@ rooms:
         mark. The mastery rule, attention premise and route choice (east to the
         Network Hub, south to the optional Assistance Ward tutorial) belong to
         topic-ai-why-here, and /dev/null to topic-ai-failure. The room's first
-        guidance variant names only talk-to ai; once arrival-route-given is set
-        its second variant names both exits. The room does not repeat the
+        guidance variant names talk-to ai and the (Why am I here?) pick; once
+        arrival-route-given is set its second variant names both exits. The
+        room does not repeat the
         classroom folding or the mastery rule.
 
         Intent: An aftermath beat, not the opening story again: the pupil is

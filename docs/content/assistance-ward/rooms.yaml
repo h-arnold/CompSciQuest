@@ -22,7 +22,7 @@ rooms:
 
         'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to find out whether that can be undone.'
 
-        - Type `talk-to ai` and choose "(What is this place and why am I here?)".
+        - Type `talk-to ai`.
       variants:
         - when:
             kind: all
@@ -37,7 +37,7 @@ rooms:
 
             'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to find out whether that can be undone.'
 
-            - Type `look`, then type `examine lyrics sheet`.
+            - Type `examine lyrics sheet`.
             - Then type `talk-to Nia` and choose "(Did you find my song, Nia?)".
         - when: { kind: flag-set, flag: nia-observation-recovered }
           text: |-
@@ -80,7 +80,7 @@ rooms:
       default: |-
         The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A closet door hangs ajar, and a ${item:item-assistance-closet-cat} with no hat sits inside, watching a ${item:item-assistance-striped-hat} on a hook. ${npc:npc-mateo} frowns at the screen. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-        - Type `talk-to ai` and choose "(What is the bench lesson?)".
+        - Type `talk-to ai`.
       variants:
         - when:
             kind: all

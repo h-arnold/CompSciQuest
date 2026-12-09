@@ -204,8 +204,8 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-arrival }
     responses:
       - >-
-        `/dev/null` is a special file, used in the Linux Operating system. Write to it and the data disappears.
-        Read from it and nothing comes back. Programmers use it to silence a
+        You will be sent to `/dev/null`. It is a special file, used in the Linux Operating system. Write to it and the data disappears,
+        read from it and nothing comes back. Programmers use it to silence a
         command that won't stop talking, and I'd be sorry to see you there.
     strategy: { kind: once }
     effects: []

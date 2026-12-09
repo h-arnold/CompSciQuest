@@ -136,9 +136,9 @@ counterplay are noted where they matter.
 - **C — Opening route choice.** From `room-arrival`, east → `room-network-hub`
   starts without the tutorial, or south → `room-assistance-intake` enters the
   Assistance Ward tutorial, labelled in-world as the optional tutorial. The
-  arrival block first names only `talk-to ai`; `topic-ai-why-here` names both
-  exits and sets the approved D2 flag `arrival-route-given`, after which the
-  block shows `south` and `east` as two steps. The hub
+  arrival block names `talk-to ai` and the "(Why am I here?)" pick; that topic
+  names both exits and sets the approved D2 flag `arrival-route-given`, after
+  which the block shows `south` and `east` as two steps. The hub
   shows every route at once: south into the tutorial, east and north into the
   teaching areas, west back to arrival. Select `(Which route is open?)` from the
   numbered menu with `npc-the-ai`: `topic-ai-escape` is scoped to this room and
@@ -168,11 +168,12 @@ counterplay are noted where they matter.
   talk-to, answer-form, hint, failure and save lessons follow in the same menu,
   and `topic-ai-ward-default` is the area catch-all. The room description ends
   with a guidance block that shows at most two steps for the current state. It
-  opens with `talk-to ai` and choose the ward-map line. Once
-  `intake-ward-map-seen` is set it shows `look` with `examine lyrics sheet`,
-  then `talk-to Nia` with "(Did you find my song, Nia?)". Once
+  opens with `talk-to ai` alone; the idle reply gives the ward map. Once
+  `intake-ward-map-seen` is set it shows `examine lyrics sheet`, then
+  `talk-to Nia` with "(Did you find my song, Nia?)". Once
   `nia-observation-recovered` is set it shows only `east`. Every `look` reprints
-  the current pair, and the level-3 hint carries the full chain. Use `look`, `examine lyrics sheet`, `take` the tally
+  the current pair, and a flag that selects a variant reprints it on the same
+  turn. The level-3 hint carries the full chain. Use `look`, `examine lyrics sheet`, `take` the tally
   token, `drop` it, check `inventory`, `score` and `help`. Every ward score
   is 0. No hazard or life-loss trigger exists.
 - **C2.2 — Nia recovery.** The OBSERVE source is the folded `lyrics sheet` on
@@ -206,8 +207,8 @@ counterplay are noted where they matter.
   where the hatless `closet cat` watches the `striped hat` on its hook. Mateo
   frowns at the screen, Kofi crouches by the desktop and the AI waits with the
   lesson sheet. The room description ends with guidance variants of at most two
-  steps each. They progress from `talk-to ai` and choose "(What is the bench
-  lesson?)", through `examine cat` with `take hat` and `put hat on cat`, the key
+  steps each. They progress from `talk-to ai`, through `examine cat` with
+  `take hat` and `put hat on cat`, the key
   and unlock pair, the cabinet and block pair, and the show and screen pair, to
   `examine desktop` with the Kofi base line, the screen line, and `north` once
   both records are signed. The variants read

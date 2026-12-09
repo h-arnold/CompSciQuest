@@ -39,16 +39,17 @@ See `tsconfig.json` for the strictness and unreachable-code settings.
 `GRAPHIFY_BACKEND=none` in `.devcontainer/Dockerfile` disables headless LLM
 backends, so `graphify extract` and `graphify update` stay offline and nothing
 is sent off the machine. It does not describe the semantic coverage-graph
-build, which needs a backend. The repository keeps two graphs with separate
-build rules; see [Three separate graphs](../../AGENTS.md#three-separate-graphs)
+build, which needs a backend. The repository keeps three graphs with separate
+build rules; see [Graphs and build rules](../../AGENTS.md#graphs-and-build-rules)
 in the root `AGENTS.md`.
 
 The OpenCode integration is project-scoped in this repo:
-`.opencode/skills/graphify/`, `.opencode/plugins/graphify.js`, the `## graphify`
+`.opencode/skills/graphify/`, `.opencode/plugins/graphify.js`, the `## Graphify`
 section in `AGENTS.md`, and local stdio MCP servers in `opencode.json`:
-`graphify-local` and `coverage-local` point at their respective `graph.json`
-files, and `playwright` runs `playwright-mcp` for browser interactions. To
-refresh after a CLI upgrade, re-run `graphify opencode install --project`.
+`graphify-local`, `coverage-local` and `interactions-local` point at their
+respective `graph.json` files, and `playwright` runs `playwright-mcp` for browser
+interactions. To refresh after a CLI upgrade, re-run
+`graphify opencode install --project`.
 
 Refresh the code graph after code changes:
 
