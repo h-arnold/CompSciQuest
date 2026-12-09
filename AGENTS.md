@@ -15,10 +15,8 @@ must apply while acting.
 
 - **Static output only.** No runtime server and no server-side saves.
   Persistence is browser storage plus JSON import/export.
-- **All game content is authored in `docs/content/`.** Code holds only generated
-  catalogues, never hand-authored game content. If code must hold new content to
-  make something work, stop and hand back to the user to design a
-  content-generator extension.
+- **All game content is authored in `docs/content/`.** If code must hold new content to make something work, **you must** stop and hand back to the user to design a content-generator extension.
+- Code holds only generated catalogues, never hand-authored game content.
 - **Cap source and test files at 600 lines**, enforced by the `max-lines` ESLint
   rule. Split by domain or responsibility, never by line count, and never
   suppress the rule. If one domain needs more than two files, put them in a
