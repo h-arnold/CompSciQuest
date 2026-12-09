@@ -172,6 +172,13 @@ let it expand the assigned test.
 - The app is served at `http://localhost:5173/CompSciQuest/`; the
   `/CompSciQuest/` base path matters. Start it with `npm run dev` if nothing is
   listening.
+- Before testing, check for pre-existing Playwright browser instances or open
+  tabs and do not reuse them: close stale ones, or start a fresh browser and
+  page for this run. Navigate explicitly to the URL named in the brief, and
+  never assume an already-open tab is the app under test.
+- Confirm the served app matches the worktree or build the brief describes. If
+  the served content is stale or belongs to another checkout, report `BLOCKED`
+  with what is being served instead of testing it.
 - Use the Playwright MCP server for every interaction. If tools are exposed
   directly, call `browser_navigate`, `browser_snapshot`, `browser_click`,
   `browser_type`, `browser_evaluate`, `browser_take_screenshot`,

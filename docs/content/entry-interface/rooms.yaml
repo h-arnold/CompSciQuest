@@ -4,7 +4,7 @@
 # Applicable rules: D2, D3, D4, N6, V1
 kind: area
 areaId: entry-interface
-status: approved
+status: draft
 topicIds: [ai-ethics-and-implications]
 
 definition:
@@ -35,15 +35,15 @@ worlds:
 rooms:
   - id: room-arrival
     title: The Arrival Bay
-    description: |
+    description: |-
       You land on a floor that hums. The **attendance record** lies open on a
-      lectern of coiled wire, a **mark** beside your name. ${npc:npc-the-ai}
-      reads the mark aloud in a flat voice. It has read that mark many times
-      before.
+      lectern of coiled wire, a **mark** beside your name, and ${npc:npc-the-ai}
+      reads it aloud in a flat voice. It has read that mark many times before.
+      One paper finger taps the mark. It has a great deal to explain.
 
-      The AI waits, a shape assembled from the record. Your name is written at
-      the top, and the pages go on. One paper finger taps the mark beside your
-      name. It has a great deal to explain.
+      - Type `talk-to ai` and choose "(Why am I here?)".
+      - Then type `south` to start the tutorial.
+      - Type `east` to skip the tutorial and go to the Network Hub.
     topicIds: [ai-ethics-and-implications]
     exits:
       - direction: east
@@ -66,7 +66,15 @@ rooms:
         routes: east to room-network-hub or south to room-assistance-intake, the
         tutorial.
       note: >-
-        Pinned design source world-design.md. Opening choice from room-arrival:
+        Pinned design source world-design.md. The guidance block is a single
+        static block, not a variant, and it is not state-gated. The block is the
+        only surface above the two-step cap, the approved arrival exception, and
+        it carries the three original bullets, talk-to, south and east, from the
+        first screen (user decision 2026-12-09, reversing the variant decision).
+        The AI's route line names both exits. No effect reprints the room, and
+        the former route flag is retired; no guidance flag is set or consumed.
+        Opening choice from
+        room-arrival:
         east to room-network-hub, the hub, which is not the tutorial, or south
         to room-assistance-intake in area-assistance-ward, a route labelled in
         world as the tutorial. The south tutorial route is optional. The
@@ -85,21 +93,30 @@ rooms:
         carries only the aftermath inside the machine: the landing, the register,
         the mark beside the pupil's name read aloud, the AI present as a shape
         assembled from the attendance record, and the paper finger tapping the
-        mark. The mastery rule and attention premise belong to topic-ai-why-here,
-        the route choice (east to the Network Hub, south to the optional
-        Assistance Ward tutorial) to topic-ai-default, and /dev/null to
-        topic-ai-failure. The room does not repeat the classroom folding, the
-        route choice or the mastery rule.
+        mark. The mastery rule, attention premise and route choice (east to the
+        Network Hub, south to the optional Assistance Ward tutorial) belong to
+        topic-ai-why-here, and /dev/null to topic-ai-failure. The block names the
+        talk-to ai pick, then the south and east exits, and is not state-gated.
+        The room does not repeat the
+        classroom folding or the mastery rule.
 
         Intent: An aftermath beat, not the opening story again: the pupil is
         inside the machine and the attendance record has already judged them.
-        The room presents the register, the mark and the AI's presence, and
-        leaves wayfinding to the exits and the generated location line.
+        The room presents the register, the mark and the AI's presence, and the
+        static guidance block gives the first steps.
 
         Terminology: PCK-TERM: register is parser vocabulary only, kept as a
         scenery alias so the command still resolves. The prose says attendance
         record, the record's own name, so the processor sense of register is not
         primed before Unit 1 teaches it.
+
+        N8 length: one scene paragraph of about 60 words, below the usual
+        150-200, because this is the first screen a pupil sees. The pinned
+        first-steps guidance keeps the scene to one paragraph and gives the rest
+        of the screen to the guidance block, so the next command is visible
+        before it is needed. The block is a flat bullet list under N10's clarity
+        allowance, one step per bullet, and it is the last element of the
+        description.
 
 # items: id, name, aliases, portable, description, initialRoom (D2, D3)
 items: []

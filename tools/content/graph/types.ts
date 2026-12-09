@@ -90,6 +90,9 @@ export const FIELD_PRIORITY: Readonly<Record<string, number>> = {
   trigger: 6,
   targetedUses: 7,
   targetedPuts: 8,
+  // Declared on the target like a put row, so it ranks alongside it; ties are
+  // resolved by registration order (content-toolchain.md §8).
+  unlockKeys: 8,
   preconditions: 9,
   description: 10,
   useText: 11,

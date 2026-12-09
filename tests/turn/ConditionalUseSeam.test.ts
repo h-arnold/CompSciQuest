@@ -20,7 +20,10 @@ const RECORDS_ROOM = 'room-assistance-records';
 const DEMONSTRATION_ROOM = 'room-assistance-demonstration';
 const DIAL_ID = 'item-assistance-calibration-dial';
 const BELL_ID = 'item-assistance-practice-bell';
+const FONT_ID = 'item-assistance-gill-sans-font';
+const POSTER_ID = 'item-priya-poster';
 const DIAL_FLAG = 'assistance-dial-calibrated';
+const CHOICE_FLAG = 'priya-choice-taken';
 const WARD_PUZZLE = 'puzzle-calibrate-assistance';
 
 const DIAL_COMMAND = 'use assistance dial';
@@ -65,6 +68,21 @@ function authoredItem(id: string): ItemDefinition {
     throw new Error(`Authored item '${id}' is missing from the catalogue.`);
   }
   return item;
+}
+
+// The poster row's own message effect, read from the item card rather than
+// pinned here so approved wording can change without breaking the test.
+function posterTargetedUseMessage(): string {
+  const row = authoredBundle.items
+    .getById(FONT_ID)
+    ?.targetedUses?.find((entry) => entry.targetId === POSTER_ID);
+  const message = row?.effects.find((effect) => effect.kind === 'message');
+  if (message === undefined || message.kind !== 'message') {
+    throw new Error(
+      `Authored targeted use '${FONT_ID}' on '${POSTER_ID}' must carry a message effect.`,
+    );
+  }
+  return message.text;
 }
 
 interface AuthoredDialUseText {
@@ -268,82 +286,60 @@ describe('authored conditional use seam', () => {
 
   it('W6S-04: approved text comes from authored fields and the runtime message matches those fields', () => {
     const bell = authoredItem(BELL_ID);
-    const crank = authoredItem('item-assistance-practice-crank');
+    const font = authoredItem(FONT_ID);
+    const fontText = useTextOf(font);
+    if (
+      fontText === undefined ||
+      fontText.success === undefined ||
+      fontText.blocked === undefined ||
+      fontText.success === '' ||
+      fontText.blocked === ''
+    ) {
+      throw new Error(
+        `Authored item '${FONT_ID}' must declare non-empty useText success and blocked prose.`,
+      );
+    }
+    const posterMessage = posterTargetedUseMessage();
     const expected = authoredDialUseText();
 
-    // The crank declares top-level useText.success with no blocked prose and no
-    // effects (W6S-04); the bell's authored ring is the positive case in W6S-03.
-    expect(useTextOf(crank)).toEqual({
-      success:
-        'You turn the practice crank harmlessly. Nothing records it. Talk to Kofi and choose the line about the crank.',
-    });
-
-    // Bare `use practice crank` in room-assistance-demonstration matches no
-    // targeted row, no authored-use row and no fixed USE_INTERACTIONS row, so
-    // application-and-ui.md §5.2 emits one message from useText.success and
-    // changes no state; kofi-operation-recovered stays a conversation-only flag.
-    const crankUse = observeUse(
-      'use practice crank',
-      authoredState({ roomId: DEMONSTRATION_ROOM }),
+    // The font declares both useText fields and one targeted row on the poster
+    // (W6S-04). Bare `use gill sans font` matches no targeted row, authored-use
+    // row or fixed USE_INTERACTIONS row, so application-and-ui.md §5.2 speaks
+    // useText.success and changes no state.
+    const bareUse = observeUse(
+      'use gill sans font',
+      authoredState({ roomId: RECORDS_ROOM }),
     );
-    expect(messages(crankUse.batch)).toEqual([useTextOf(crank)?.success]);
-    expect(crankUse.batch).toEqual([
-      {
-        type: 'message',
-        text: 'You turn the practice crank harmlessly. Nothing records it. Talk to Kofi and choose the line about the crank.',
-      },
+    expect(bareUse.batch).toEqual([
+      { type: 'message', text: fontText.success },
     ]);
-    expect(crankUse.batch.filter((event) => event.type !== 'message')).toEqual(
-      [],
+    expect(gameplaySnapshot(bareUse.after)).toBe(
+      gameplaySnapshot(bareUse.before),
     );
-    expect(gameplaySnapshot(crankUse.after)).toBe(
-      gameplaySnapshot(crankUse.before),
+    expect(bareUse.published).toEqual([bareUse.batch]);
+
+    // With the choice taken, `use gill sans font on poster` matches the poster
+    // row: it sets both recovery flags, sets Priya's reasoning state and speaks
+    // the row's authored message.
+    const targeted = observeUse(
+      'use gill sans font on poster',
+      authoredState({
+        roomId: RECORDS_ROOM,
+        heldItems: [FONT_ID],
+        flags: { [CHOICE_FLAG]: true },
+      }),
     );
-    expect(crankUse.published).toEqual([crankUse.batch]);
-    expect(flagChanges(crankUse.batch)).toEqual([]);
-    expect(crankUse.after.flags['kofi-operation-recovered']).toBe(
-      crankUse.before.flags['kofi-operation-recovered'],
-    );
-    expect(crankUse.after.flags['kofi-operation-recovered']).not.toBe(true);
-    expect(
-      crankUse.batch.some(
-        (event) =>
-          event.type === 'flag-changed' &&
-          event.flag === 'kofi-operation-recovered',
-      ),
-    ).toBe(false);
-    expect(
-      crankUse.batch.some((event) => (event.type as string) === 'OPERATE'),
-    ).toBe(false);
-    expect(JSON.stringify(crankUse.batch).includes('OPERATE')).toBe(false);
-    expect(crankUse.batch.some((event) => event.type === 'flag-changed')).toBe(
-      false,
-    );
-    expect(crankUse.batch.some((event) => event.type === 'item-moved')).toBe(
-      false,
-    );
-    expect(crankUse.batch.some((event) => event.type === 'score-changed')).toBe(
-      false,
-    );
-    expect(crankUse.batch.some((event) => event.type === 'lives-changed')).toBe(
-      false,
-    );
-    expect(
-      crankUse.batch.some((event) => event.type === 'conversation-started'),
-    ).toBe(false);
-    expect(crankUse.batch.some((event) => event.type === 'npc-spoke')).toBe(
-      false,
-    );
-    expect(
-      crankUse.batch.some((event) => event.type === 'topic-completed'),
-    ).toBe(false);
-    expect(
-      crankUse.batch.some((event) => event.type === 'knowledge-gained'),
-    ).toBe(false);
-    expect(
-      crankUse.batch.some((event) => event.type === 'actor-state-changed'),
-    ).toBe(false);
-    expect(JSON.stringify(crankUse.batch).includes('set-flag')).toBe(false);
+    expect(messages(targeted.batch)).toEqual([posterMessage]);
+    expect(flagChanges(targeted.batch)).toEqual([
+      { flag: 'priya-poster-gill-sans', value: true },
+      { flag: 'priya-reasoning-recovered', value: true },
+    ]);
+    expect(targeted.batch).toContainEqual({
+      type: 'actor-state-changed',
+      actorId: 'npc-priya',
+      stateId: 'actorstate-priya-reasoning',
+    });
+    expect(targeted.published).toEqual([targeted.batch]);
 
     const success = observeUse(
       DIAL_COMMAND,

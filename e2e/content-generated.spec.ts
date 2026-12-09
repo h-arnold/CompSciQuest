@@ -89,17 +89,30 @@ function resolveMarkers(description: string): string {
   );
 }
 
-// The DOM-only renderer consumes Markdown emphasis markers and concatenates
-// paragraph nodes without a separator, so derive the expected transcript text
-// from the authored description in the same way before comparing. A
-// conditional-text block contributes its default, as in the Vitest readers.
+// The DOM-only renderer consumes emphasis markers and inline-code backticks,
+// turns list lines into list items and concatenates paragraph nodes without a
+// separator, so derive the expected transcript text from the authored
+// description in the same way before comparing. A conditional-text block
+// contributes its default, as in the Vitest readers.
 function renderedDescription(description: ConditionalText): string {
   const text =
     typeof description === 'string' ? description : description.default;
   return resolveMarkers(text)
-    .replaceAll(/\*{1,3}/gu, '')
+    .replaceAll(/\*{1,3}|`/gu, '')
     .split(/\n{2,}/u)
-    .map((paragraph) => paragraph.replaceAll(/\n+/gu, ' ').trim())
+    .map((block) => {
+      const lines = block
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => line !== '');
+      // A Markdown list renders one <li> per line, and textContent concatenates
+      // the items with no separator.
+      const isList =
+        lines.length > 0 && lines.every((line) => line.startsWith('- '));
+      return isList
+        ? lines.map((line) => line.slice(2).trim()).join('')
+        : lines.join(' ');
+    })
     .join('');
 }
 
@@ -291,9 +304,15 @@ test.describe('generated zone-1 content', () => {
       0,
     );
 
-    await submitCommand(page, 'examine observation card');
+    const lyricsSheet = items.find(
+      (entry) => entry.id === 'item-assistance-lyrics-sheet',
+    );
+    if (lyricsSheet === undefined) {
+      throw new Error('Generated lyrics sheet is missing');
+    }
+    await submitCommand(page, `examine ${lyricsSheet.name}`);
     await expect(page.locator('.output-log')).toContainText(
-      'The card is clipped flat',
+      renderedDescription(lyricsSheet.description),
     );
     await submitCommand(page, 'hint');
     await expect(page.locator('.output-log')).toContainText(

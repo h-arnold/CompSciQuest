@@ -76,6 +76,7 @@ const PRODUCER_CASES: readonly ProducerAcceptanceCase[] = [
     heldItems: ['item-stamp-pad', 'item-glyph-tile'],
     flag: 'glyphs-verified',
     puzzleId: 'puzzle-file-the-marks',
+    extraFlags: { 'mosaic-framed': true, 'pixel-colour-binary': true },
   },
   {
     raw: 'use tone wedge on sound bench',
@@ -99,6 +100,7 @@ const PRODUCER_CASES: readonly ProducerAcceptanceCase[] = [
     heldItems: ['item-tone-wedge'],
     flag: 'wave-sampled',
     puzzleId: 'puzzle-sign-the-signals',
+    extraFlags: { 'capacity-sealed': true },
   },
   {
     raw: 'use bale cord on bale press',

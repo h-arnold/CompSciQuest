@@ -10,12 +10,15 @@ import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import type { GameState } from '../../src/core/GameState';
 import {
   conversationOf,
+  eventTypesOf,
   FIRST_ACTOR_ID,
   FIRST_ALIAS,
   messagesOf,
+  seedConversation,
   sessionBundle,
   sessionGame,
   sessionState,
+  spokenOf,
 } from '../fixtures/conversationSession';
 import { scopedAliases } from '../fixtures/aliases';
 import { topic } from '../fixtures/npcs';
@@ -103,5 +106,37 @@ describe('talk-to presence and absence (npcs.md §3, §4 step 3)', () => {
     expect(snapshot(live), 'the absence branch changes no gameplay state').toBe(
       beforeTurn,
     );
+  });
+
+  it('NPC-PRESENCE-02: an idle talk-to with no active default emits one absence message and changes nothing', () => {
+    const bundle = outOfRoomBundle();
+    // The session is already open, so this turn is an idle `talk-to` and never
+    // runs conversation start (npcs.md §4 step 3).
+    const state = seedConversation(sessionState(), FIRST_ACTOR_ID);
+    const { game, state: live } = sessionGame({ bundle, state });
+    const beforeTurn = snapshot(live);
+    const usesBefore = JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses);
+
+    const events = game.submit(`talk ${FIRST_ALIAS}`);
+
+    expect(messagesOf(events)).toEqual([ABSENCE]);
+    expect(
+      eventTypesOf(events),
+      'the absence branch emits exactly one canonical message event',
+    ).toEqual(['message']);
+    expect(spokenOf(events), 'the absence branch speaks no npc-spoke').toEqual(
+      [],
+    );
+    expect(
+      JSON.stringify(live.npcs[FIRST_ACTOR_ID]?.topicUses),
+      'the absence branch counts no topic use',
+    ).toBe(usesBefore);
+    expect(snapshot(live), 'the absence branch changes no gameplay state').toBe(
+      beforeTurn,
+    );
+    expect(
+      conversationOf(live)?.actorId,
+      'the session still names the same actor',
+    ).toBe(FIRST_ACTOR_ID);
   });
 });

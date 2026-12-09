@@ -474,6 +474,103 @@ function putMeaningFindings(
   return found;
 }
 
+// Reference checks for one unlock row: the key id must be non-empty, declare
+// an item in the card set and not name the lock itself.
+function unlockKeyReferenceFindings(
+  item: CardEntry,
+  row: Record<string, unknown>,
+  itemIds: ReadonlySet<string>,
+  declaringId: string,
+): readonly Finding[] {
+  const found: Finding[] = [];
+  const push = (message: string): void => {
+    found.push(finding(item.path, item.entry, message, 'content-ids'));
+  };
+  const keyId = asText(row['itemId']);
+  if (keyId.length === 0) {
+    push('unlockKeys row itemId must be non-empty and name a declared item');
+    return found;
+  }
+  if (!itemIds.has(keyId)) {
+    push(`unlockKeys itemId '${keyId}' names no item in the card set`);
+  }
+  if (keyId === declaringId) {
+    push(
+      `unlockKeys row on '${declaringId}' names its declaring item as itemId`,
+    );
+  }
+  return found;
+}
+
+// Effect-kind and reply-source checks for one unlock row.
+function unlockKeyMeaningFindings(
+  item: CardEntry,
+  row: Record<string, unknown>,
+  effects: readonly Record<string, unknown>[],
+): readonly Finding[] {
+  const found: Finding[] = [];
+  const push = (message: string): void => {
+    found.push(finding(item.path, item.entry, message, 'content-ids'));
+  };
+  for (const effect of effects) {
+    const kind = asText(effect['kind']);
+    if (!EFFECT_KINDS.has(kind)) {
+      push(`unknown effect kind '${kind}' in unlockKeys`);
+    }
+  }
+  const replySources = [
+    asText(row['text']).length > 0,
+    effects.some((effect) => asText(effect['kind']) === 'message'),
+  ].filter(Boolean).length;
+  if (replySources > 1) {
+    push(
+      'unlockKeys row has more than one reply source: use text or a message effect, not both',
+    );
+  }
+  return found;
+}
+
+// Authoring meaning checks for the generic `unlockKeys` field, mirroring
+// targetedPutFindings. Rows are declared on the lock item and `itemId` names an
+// accepted key, so the declaring item is the target and naming it is a
+// self-reference (content-toolchain.md §4).
+export function unlockKeyFindings(cards: ParsedCardSet): readonly Finding[] {
+  const items = collection(cards, 'items');
+  const itemIds = idsOf(items);
+  const found: Finding[] = [];
+  const seenKeys = new Set<string>();
+  const reportedKeys = new Set<string>();
+  for (const item of items) {
+    const declaringId = asText(item.data['id']);
+    const rows = asObjectArray(item.data['unlockKeys']);
+    for (const row of rows) {
+      found.push(
+        ...unlockKeyReferenceFindings(item, row, itemIds, declaringId),
+      );
+      const keyId = asText(row['itemId']);
+      if (keyId.length > 0) {
+        const duplicateKey = `${declaringId}|${keyId}`;
+        if (seenKeys.has(duplicateKey) && !reportedKeys.has(duplicateKey)) {
+          reportedKeys.add(duplicateKey);
+          found.push(
+            finding(
+              item.path,
+              item.entry,
+              `duplicate unlockKeys row: item '${keyId}' on '${declaringId}'`,
+              'content-ids',
+            ),
+          );
+        }
+        seenKeys.add(duplicateKey);
+      }
+      found.push(
+        ...unlockKeyMeaningFindings(item, row, asObjectArray(row['effects'])),
+      );
+    }
+  }
+  return found;
+}
+
 // Authoring meaning checks for the generic `targetedPuts` field, mirroring
 // targetedUseFindings. Rows are declared on the target item or scenery entry
 // and `itemId` names the put item, so the declaring entry is the target and

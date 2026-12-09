@@ -28,13 +28,20 @@ test.describe('entity affordance markers', () => {
       'Intake Bay',
     );
 
+    // The helper reads the first span of each kind in the current room entry,
+    // so these lookups must name the first NPC and first item in Intake Bay.
     const actorName =
-      actors.find((entry) => entry.id === 'npc-nia')?.displayName ?? '';
+      actors.find((entry) => entry.id === 'npc-the-ai')?.displayName ?? '';
     const itemName =
-      items.find((entry) => entry.id === 'item-assistance-tally-token')?.name ??
-      '';
+      items.find((entry) => entry.id === 'item-assistance-lyrics-sheet')
+        ?.name ?? '';
     expect(actorName, 'generated actor name').not.toBe('');
     expect(itemName, 'generated item name').not.toBe('');
+    // The first NPC marker opens the room description, so formatEvent()
+    // sentence-capitalises the visible name; the item marker stays mid-sentence.
+    const renderedActorName = actorName.replace(/^./u, (letter) =>
+      letter.toUpperCase(),
+    );
 
     const light = await entityMarkerStyles(page);
     expect(light.map((style) => style.kind)).toEqual(['npc', 'item']);
@@ -49,7 +56,9 @@ test.describe('entity affordance markers', () => {
     }
     expect(light.find((style) => style.kind === 'npc')?.weight).toBe('700');
     expect(light.find((style) => style.kind === 'item')?.weight).toBe('400');
-    expect(light.find((style) => style.kind === 'npc')?.text).toBe(actorName);
+    expect(light.find((style) => style.kind === 'npc')?.text).toBe(
+      renderedActorName,
+    );
     expect(light.find((style) => style.kind === 'item')?.text).toBe(itemName);
 
     await page.getByRole('button', { name: 'Dark mode' }).click();

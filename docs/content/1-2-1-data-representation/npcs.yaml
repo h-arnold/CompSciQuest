@@ -64,7 +64,7 @@ actors:
       voiceSamples:
         toneMode: comic and whimsical, brash sarcastic
         addressForm: second person present, the pupil as a fellow mechanic
-        sampleLine: 'Marvellous. Another one who thinks a switch is just a switch. Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is scored.'
+        sampleLine: 'Marvellous. The record is flaking and you want to know how a switch becomes a bit. Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is scored.'
         recurringPhrase: 'Marvellous.'
 
   - id: npc-bin-warden
@@ -94,13 +94,13 @@ actors:
       motivation: >-
         They want to be proved right about the carry and would trade their swagger for a lamp that stops dripping. They believe a carry is obvious until it is not, and that muddling through is nearly understanding.
       relationship: >-
-        With npc-bin-warden, who waits for a tidy result. The surveyor wants the integer crate confirmed, the warden wants the finished sum.
+        With npc-bin-warden, who waits for a tidy result. The surveyor wants the integer bin confirmed, the warden wants the finished sum.
       voice: >-
         Breezy and over certain, occasionally caught out, with one confident sentence then the correction. Contractions are frequent. Truths they never say: a shift or overflow number, that guessing is a method, or that the lamp is an AI device.
       voiceSamples:
         toneMode: comic and whimsical, overconfident
         addressForm: second person present, the pupil as a witness to an easy sum
-        sampleLine: 'Easy. It is just a carry. Clear the lamp first. It keeps dripping spare ones until you do.'
+        sampleLine: 'Easy. It is just a carry. The carry token is what stops the lamp dripping.'
         recurringPhrase: 'It is just a carry.'
 
   - id: npc-character-registrar
@@ -154,7 +154,7 @@ actors:
       voiceSamples:
         toneMode: comic and whimsical, deadpan minimal
         addressForm: second person present, the pupil as someone taking a reading
-        sampleLine: 'Noted. Use the sampling wedge on the sound bench before you take a sample. Then name the rate you measured.'
+        sampleLine: 'Noted. Use the sampling wedge on the sound bench before you take a sample. Then answer for the rate you measured when the sampler asks.'
         recurringPhrase: 'Noted.'
 
   - id: npc-capacity-auditor
@@ -239,7 +239,7 @@ conversationTopics:
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-prologue } }
     responses:
       - >-
-        The brass cap of the lever is warm under your palm. 'Marvellous. Another one who thinks a switch is just a switch. A transistor is a tiny switch. The early ones replaced vacuum tubes and today they arrive packed onto chips. That is as far as you need to go with it. The lever waits for a clean tick, and the shaft above stays dark until the log holds one.'
+        The brass cap of the lever is warm under your palm. 'Marvellous. The record is flaking, the archive is at risk, and the last pupil left the log half done. I have kept this tower running, and I am not watching it forget itself. A transistor is a tiny switch. The early ones replaced vacuum tubes and today they arrive packed onto chips. That is as far as you need to go with it. The lever takes a clean tick, and the shaft above stays dark until the log holds one. Every clean tick is one line back on the record, so give me one.'
       - >-
         The clockwork tick advances one step and stops. 'Marvellous. Still here, then. The check costs you nothing and it does not touch your score. Take it, or choose the lever option.'
     strategy: { kind: sequence }
@@ -256,7 +256,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-switch-gallery }
     responses:
       - >-
-        He taps the brass cap with a fingernail. 'Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is scored.' He nods at the stair. 'The housing downstairs says SET EVERY SWITCH, THEN TAKE THE UP STAIR.'
+        He taps the brass cap with a fingernail. 'Use the winding key on the operating lever once to rehearse. The tick counts even when nothing is scored.' He nods at the stair. 'The housing up in the hall says SET EVERY SWITCH, THEN TAKE THE UP STAIR.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the engineer about the lever.)
@@ -297,7 +297,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
       - >-
-        She smooths the legend flat on the bench. 'The legend names five kinds. Match each sample to its kind.' She taps the first two bins. 'A switch is a Boolean, a whole number is an integer. Right bin, right sample.'
+        She smooths the legend flat on the bench. 'The legend names five kinds. Read it and the samples sort themselves.' She taps the first two bins. 'A switch is a Boolean, a whole number is an integer. Right bin, right sample.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the bin warden about the legend.)
@@ -307,7 +307,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
       - >-
-        She pats the first bin. 'Before you sort here, take the boolean type tag down to the training bit switch in the gallery. A transistor switch becomes the Boolean bin once you have linked them. It is a short hop and it gives the bins a proper standard.'
+        She pats the first bin. 'Before you sort here, take the boolean type tag down to the training bit switch in the gallery. Use the boolean type tag on the training bit switch. A transistor switch becomes the Boolean bin once it is tagged. It is a short hop and it gives the bins a proper standard.'
     strategy: { kind: once }
     effects:
       - { kind: grant-item, itemId: item-boolean-type-tag }
@@ -320,7 +320,7 @@ conversationTopics:
       - >-
         She folds a biscuit wrapper into a neat square. 'There are five bins and I keep them all.'
       - >-
-        She glances towards the counting deck. 'He means well with his carries. I want my samples typed first. A value without its type is a child without a coat, and five kinds are waiting on the legend.'
+        She glances towards the counting deck. 'He means well with his carries. I want my samples read against the legend first. A value without its type is a child without a coat, and five kinds are waiting on the legend.'
       - >-
         She gives the lids one last pat. 'The bins were made for samples, not by anyone upstairs.'
     strategy: { kind: rotating }
@@ -339,7 +339,7 @@ conversationTopics:
           }
     responses:
       - >-
-        The carry lamp drips a spare one into the tray with a soft plink. 'Easy. Denary is the counting you know, binary writes it in ones and zeros, and hexadecimal groups those ones and zeros in fours. Addition carries a one into the next column. An arithmetic shift moves the whole pattern along. Overflow pushes a bit past the end. Underflow is when a number gets too small to show accurately. No figures from me, thank you.'
+        The surveyor taps the tally rod. 'Easy. Denary is the counting you know, binary writes it in ones and zeros, and hexadecimal groups those ones and zeros in fours. Addition carries a one into the next column. A left shift multiplies the value by two for each place the pattern moves, and a right shift divides it by two for each place. Overflow pushes a bit past the end. Underflow is when a number gets too small to show accurately. No figures from me, thank you.'
       - >-
         He rights the lamp with one hand. 'It is just a carry. Muddling through is nearly understanding, as I always say. Take the check and prove me right. If it stings, ask again.'
     strategy: { kind: sequence }
@@ -356,7 +356,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-counting-deck }
     responses:
       - >-
-        He lifts the tally rod and shows you three marks. 'Marks run in threes. A carried one joins the next column.' A spare one plinks into the tray. 'Clear the lamp first. It keeps dripping spare ones until you do.'
+        He lifts the tally rod and shows you three marks. 'The rod's marks are a tally in threes. In binary addition, a carried one is added to the next column. The carry token is what stops the lamp dripping.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the surveyor about the lamp.)
@@ -366,7 +366,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-counting-deck }
     responses:
       - >-
-        He taps the small tag clipped to his sleeve. 'Take the integer type tag down to the type bins in the hall. Whole numbers become binary addition once you have linked them. I want the integer crate confirmed before I call this sum finished.'
+        He taps the small tag clipped to his sleeve. 'Take the integer type tag from my sleeve down to the type bins in the hall. Use the integer type tag on the type bins. Whole numbers become binary addition once the tag is on. I want the integer bin confirmed before I call this sum finished.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the surveyor about the integer tag.)
@@ -424,7 +424,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
-        She slides a character code slip across the desk. 'Take this to the tally rod on the deck. Binary values become character codes when you link them there. I shall accept the tile once the numbers agree. Lovely.'
+        She straightens a character code slip on the rack ledge. 'Take the character code slip from the rack ledge to the tally rod on the deck. Use the character code slip on the tally rod. Binary values become character codes there. I shall accept the tile once the numbers agree. Lovely.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the character registrar about the code slip.)
@@ -436,7 +436,7 @@ conversationTopics:
       - >-
         She smooths a form that was already smooth. 'Lovely. Every mark gets a number, and the agreed set decides which number. I keep the record tidy.'
       - >-
-        She glances at the framer. 'He apologises to the frame. I file the marks. Between us the storey signs itself.'
+        She glances at the framer. 'She apologises to the frame. I file the marks. Between us the storey signs itself.'
       - >-
         She taps the form. 'An untidy entry is a flaw in the record.'
     strategy: { kind: rotating }
@@ -452,9 +452,9 @@ conversationTopics:
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-graphics } }
     responses:
       - >-
-        He breathes on the frame and polishes it with his sleeve. 'Forgive the frame. A vector outline scales. A raster grid holds its pixels. Resolution is the number of pixels across and down. Bit depth is the bits used for each pixel, and colour depth here is measured in bits per channel. The channels are red, green and blue. Their bits combine into the bits per pixel that the storage calculation uses. Multiply the pixels by the bits per pixel and divide by eight for bytes, then by 1024 for kilobytes.'
+        She breathes on the frame and polishes it with her sleeve. 'Forgive the frame. A vector outline scales. A raster grid holds its pixels. Resolution is the number of pixels across and down. Bit depth is the bits used for each pixel, and colour depth here is measured in bits per channel. The channels are red, green and blue. Their bits combine into the bits per pixel that the storage calculation uses. Multiply the pixels by the bits per pixel and divide by eight for bytes, then by 1024 for kilobytes.'
       - >-
-        He lifts a chipped tile away from the frame. 'For a clean result the tile must be whole.'
+        She lifts a chipped tile away from the frame. 'For a clean result the tile must be whole.'
     strategy: { kind: sequence }
     effects:
       - {
@@ -469,11 +469,11 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - default: >-
-          He opens the frame's catch. 'The frame has two empty slots and refuses a chipped glyph.' He straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
+          She opens the frame's catch. 'The frame takes two marks.' She straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
         variants:
           - when: { kind: flag-set, flag: marks-done }
             text: >-
-              He opens the frame's catch. 'Both slots hold a mark, and the frame has stopped complaining.' He straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
+              She opens the frame's catch. 'Both slots hold a mark, and the frame has stopped complaining.' She straightens a corner that is already straight. 'A vector outline scales. A raster grid holds its pixels.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the framer about the frame.)
@@ -483,7 +483,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
-        He points to the two empty slots on the form. 'Two empty slots wait for two results.' He sets the form beside the frame. 'Use the stamp pad on the tile first. Then use the glyph tile on the frame. The form records both. The south arch opens on its own. There is no signing to do.'
+        She points to the two slots on the form. 'A result for each slot, and the form records both.' She sets the form beside the frame. 'Check the tile with the stamp pad. The frame takes it either way, but the mark only counts once it is checked. The form records both. The south arch opens on its own. There is no signing to do.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the framer about the mark file.)
@@ -493,7 +493,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
-        He offers a colour code chip with two fingers. 'Take this to the tally rod on the deck. Binary values become pixel colour when you link them there. I want a frame that stops rejecting my glyphs.'
+        She points to a colour code chip on the rack ledge. 'Take the colour code chip from the rack ledge to the tally rod on the deck. Use the colour code chip on the tally rod. Binary values become pixel colour there. I want a frame that stops rejecting my glyphs.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the framer about the colour chip.)
@@ -503,11 +503,11 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-mark-racks }
     responses:
       - >-
-        He dusts the frame's lower rail. 'Forgive the frame. It accepts only a tile I have checked. I agree with it completely.'
+        She dusts the frame's lower rail. 'Forgive the frame. It takes the tile either way, but I trust only a checked mark. I agree with it completely.'
       - >-
-        He regards the registrar's row with respect and worry. 'Her tiles are neat. My frame is particular.'
+        She regards the registrar's row with respect and worry. 'Her tiles are neat. My frame is particular.'
       - >-
-        He checks the corners again. 'I would not trust a quality score nobody defines. Give me a grid I can count.'
+        She checks the corners again. 'I would not trust a quality score nobody defines. Give me a grid I can count.'
     strategy: { kind: rotating }
     effects: []
     prompt: (You could ask the framer anything.)
@@ -538,7 +538,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
-        She nudges a loose wedge. 'The wedges are loose. A sample taken without one drifts.' She seats it square. 'Use the sampling wedge on the sound bench before you take a sample. Then name the rate you measured.'
+        She nudges a loose wedge. 'The wedges are loose. A sample taken without one drifts.' She seats it square. 'Use the sampling wedge on the sound bench before you take a sample. Then answer for the rate you measured when the sampler asks.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the sampler about the bench.)
@@ -548,7 +548,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
-        She passes a depth comparison card across the bench. 'Take this to the glyph tile on the racks. Pixel bit depth becomes sound bit depth when you link them. The shelves will not seal until that is said.'
+        She taps a depth comparison card on the bench. 'Take the depth comparison card from the bench to the glyph tile on the racks. Use the depth comparison card on the glyph tile. Pixel bit depth becomes sound bit depth when the two are compared. The shelves will not seal until that is said.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the sampler about the depth comparison card.)
@@ -603,11 +603,11 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - default: >-
-          He opens the ledger at two blank columns. 'Two empty columns wait for two signatures.' He closes it with a satisfied click. 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.'
+          He opens the ledger at its two columns. 'A column for each result.' He closes it with a satisfied click. 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.'
         variants:
           - when: { kind: flag-set, flag: signals-done }
             text: >-
-              He opens the ledger at two blank columns. 'Both columns hold their results, and the page is signed.' He closes it with a satisfied click. 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.'
+              He opens the ledger at its two columns. 'Both columns hold their results, and the page is signed.' He closes it with a satisfied click. 'Write both results in the two columns. The lift door opens on its own. There is no signing to do.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the auditor about the ledger.)
@@ -617,7 +617,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-signal-vault }
     responses:
       - >-
-        He hands over a capacity comparison slip. 'Take this to the mosaic frame on the racks. An image storage calculation becomes the capacity chain when you link them. I want both columns signed before I call it diligent.'
+        He points to a capacity comparison slip on the bench. 'Take the capacity comparison slip from the bench to the mosaic frame on the racks. Use the capacity comparison slip on the mosaic frame. An image storage calculation uses the same capacity chain. I want both columns signed before I call it diligent.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the auditor about the capacity comparison slip.)
@@ -665,7 +665,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-archive-loft }
     responses:
       - >-
-        He jams a loose file into the press and it stops. 'The press rejects loose files. Tie them first.' He ties the cord. 'Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.'
+        He jams a loose file into the press and it stops. 'The press rejects loose files. Use the cord on it first.' He ties the cord. 'Bale by a method that keeps the file usable and state the ratio. The press will not guess for you.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the packer about the press.)
@@ -675,7 +675,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-archive-loft }
     responses:
       - >-
-        He offers a ratio measure with a sigh. 'Take this to the capacity ladder in the vault. Storage units become a compression ratio when you link them. Without it this bale is only a bundle.'
+        He nods at a ratio measure beside the press with a sigh. 'Take the ratio measure from beside the press to the capacity ladder in the vault. Use the ratio measure on the capacity ladder. Storage units become a compression ratio there. Without it this bale is only a bundle.'
     strategy: { kind: once }
     effects: []
     prompt: (You could ask the packer about the ratio measure.)
@@ -699,7 +699,7 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
       - >-
-        He pulls a small yellow duck from behind the lever and holds it out. 'Ah, there you are. I saved this one. It has never settled on a single pond. Duck, definitely duck.' He presses it into your hand. 'It sits here and with you at the same time. The tag says QBIT and it has 0 and 1 on one line. Do not ask me what it means. Nobody who made me collected ducks.'
+        He pulls a small yellow duck from behind the lever and holds it out. 'Ah, there you are. I saved this one. It has never settled on a single pond. Duck, definitely duck.' He presses it into your hand. 'It sits here and with you at the same time. The tag says QBIT and it has 0 and 1 on one line. Do not ask me what it means. Nobody who made me collected ducks. The record, I left the record half done. Finish the storeys and the archive keeps what it holds. Leave it and the shelves rot. The tower loses what it kept. That is the part I... well.'
     strategy: { kind: once }
     effects:
       - { kind: grant-item, itemId: item-superposition-duck }
@@ -808,7 +808,7 @@ conversationTopics:
         - { kind: flag-set, flag: pixel-colour-binary }
     responses:
       - >-
-        He dusts a tile with extreme care. 'Forgive the frame. The link is filed. The grid is sound.'
+        She dusts a tile with extreme care. 'Forgive the frame. The link is filed. The grid is sound.'
     strategy: { kind: once }
     effects: []
     prompt: (Is my pixel colour linked?)
@@ -892,7 +892,7 @@ conversationTopics:
         - { kind: quiz-passed, quizId: quiz-relay-characters }
     responses:
       - >-
-        She stamps a tiny tick on a blank form. 'Lovely. The character check is passed. The record is neat.'
+        She stamps a tiny tick on the form. 'Lovely. The character check is passed. The record is neat.'
     strategy: { kind: once }
     effects: []
     prompt: (Did I pass the character check?)
@@ -906,7 +906,7 @@ conversationTopics:
         - { kind: quiz-passed, quizId: quiz-relay-graphics }
     responses:
       - >-
-        He breathes on the frame, which does not help. 'Forgive the frame. The graphics check is passed. Your tiles are clean.'
+        She breathes on the frame, which does not help. 'Forgive the frame. The graphics check is passed. Your tiles are clean.'
     strategy: { kind: once }
     effects: []
     prompt: (Did I pass the graphics check?)
@@ -934,7 +934,7 @@ conversationTopics:
         - { kind: quiz-passed, quizId: quiz-relay-capacity }
     responses:
       - >-
-        He runs a finger down a fresh blank column. 'I already checked. The capacity check is passed.'
+        He runs a finger down a column. 'I already checked. The capacity check is passed.'
     strategy: { kind: once }
     effects: []
     prompt: (Did I pass the capacity check?)
@@ -1004,7 +1004,7 @@ conversationTopics:
         - { kind: puzzle-solved, puzzleId: puzzle-frame-the-mosaic }
     responses:
       - >-
-        He breathes on the last tile, which does not help. 'Forgive the frame. The setting holds. Your picture is whole.'
+        She breathes on the last tile, which does not help. 'Forgive the frame. The setting holds. Your picture is whole.'
     strategy: { kind: once }
     effects: []
     prompt: (Is my mosaic framed?)
@@ -1018,7 +1018,7 @@ conversationTopics:
         - { kind: puzzle-solved, puzzleId: puzzle-file-the-marks }
     responses:
       - >-
-        He pats the mark file. 'Forgive the form. Both results are in the two slots.'
+        She pats the mark file. 'Forgive the form. Both results are on record.'
     strategy: { kind: once }
     effects: []
     prompt: (Are both results filed?)

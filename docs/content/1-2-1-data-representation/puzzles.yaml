@@ -46,7 +46,8 @@ puzzles:
         text: >-
           The warden checks each lid in turn and ticks the last sample into place.
           Five values now sit in five matching bins, each filed under its own type.
-          The way on opens.
+          She sets the line in the record and smooths the tape flat. The tower can
+          keep this storey now. The way on opens.
     topicId: data-types
     score: 1
     hintSequenceId: hint-bin-values
@@ -80,7 +81,7 @@ puzzles:
         is required. This root node names no other puzzle.
       clues:
         - >-
-          `item-type-legend` text: "The legend names five kinds. Match each sample to its kind."
+          `item-type-legend` text: "The legend names five kinds, one for every sample."
         - >-
           `npc-bin-warden` line: "A switch is a Boolean, a whole number is an integer. Right bin, right sample."
 
@@ -94,7 +95,7 @@ puzzles:
         text: >-
           The lamp gives one last click and settles. You have carried the one into
           the next column and cleared the spare ones, so the sum now balances. The
-          tower advances.
+          record takes the sum and the line sits level. The tower advances.
     topicId: number-conversion
     score: 1
     hintSequenceId: hint-tally-carries
@@ -105,8 +106,9 @@ puzzles:
         P-b, P-c, P-d. Binary addition is a track with moving parts, and a lamp
         that leaks spare ones is a problem you can see.
       task: >-
-        You work the addition on the carry track and clear the lamp. The tally rod
-        marks runs in threes, and a carried one joins the next column. The lamp
+        You work the addition on the carry track and clear the lamp. The rod's
+        marks are a tally in threes. In binary addition, a carried one is added
+        to the next column. The lamp
         keeps dripping spare ones until you clear it, so the sum cannot balance
         while it leaks. You have already sorted the five types in the hall, and
         the integer type is the one that carries into binary addition. You
@@ -129,9 +131,9 @@ puzzles:
         byte identical across the rooms, NPC and puzzle cards. No answer string is required.
       clues:
         - >-
-          `item-tally-rod` text: "Marks run in threes. A carried one joins the next column."
+          `item-tally-rod` text: "The rod's marks are a tally in threes. In binary addition, a carried one is added to the next column."
         - >-
-          `npc-carry-surveyor` line: "Clear the lamp first. It keeps dripping spare ones until you do."
+          `npc-carry-surveyor` line: "The carry token is what stops the lamp dripping."
 
   - id: puzzle-verify-the-glyphs
     requirements:
@@ -203,9 +205,8 @@ puzzles:
         P-b, P-c. Stored pixels become an image you can set in a frame, and the
         storage model decides how the setting behaves.
       task: >-
-        You set the tiles in the frame and name the storage model. The frame has
-        two empty slots and refuses a chipped glyph, so the setting only holds for
-        clean marks. A vector outline scales cleanly while a raster grid holds its
+        You set the tiles in the frame and name the storage model. The frame takes
+        two marks, so the setting only holds for clean marks. A vector outline scales cleanly while a raster grid holds its
         pixels, and colour depth is measured in bits per channel rather than bits
         per pixel. You have already read binary patterns on the deck, and each
         pixel colour is one of those patterns. You demonstrate the difference
@@ -228,7 +229,7 @@ puzzles:
         No answer string is required.
       clues:
         - >-
-          `item-mosaic-frame` text: "The frame has two empty slots and refuses a chipped glyph."
+          `item-mosaic-frame` text: "The frame takes two marks."
         - >-
           `npc-mosaic-framer` line: "A vector outline scales. A raster grid holds its pixels."
 
@@ -236,13 +237,14 @@ puzzles:
     requirements:
       - { kind: flag-set, flag: glyphs-verified }
       - { kind: flag-set, flag: mosaic-framed }
+      - { kind: flag-set, flag: pixel-colour-binary }
     onSolve:
       - { kind: set-flag, flag: marks-done, value: true }
       - { kind: complete-topic, topicId: character-representation }
       - kind: message
         text: >-
-          The character result and the image result are both on record. The form
-          shows two filled slots. The south arch opens by itself.
+          The character result and the image result are both on record. The south
+          arch opens by itself.
     topicId: character-representation
     score: 1
     hintSequenceId: hint-file-marks
@@ -260,22 +262,27 @@ puzzles:
         the frame, so you know what each result records. You demonstrate that the
         storey is complete only when both results are on record.
       producedBy: >-
-        This card writes `marks-done` in its own onSolve. The two consumed flags
-        are written by the rooms.yaml `targetedUses` rows on `item-glyph-tile` and
-        `item-mosaic-frame`. The mark file is the fixture that displays the two
-        results, and the flags come from the two sibling actions. No item card
-        writes `marks-done`.
+        This card writes `marks-done` in its own onSolve. Of the three consumed
+        flags, `glyphs-verified` is written by the rooms.yaml `targetedUses` row
+        on `item-glyph-tile`: use `item-stamp-pad` on the glyph tile.
+        `mosaic-framed` is written by the row on `item-mosaic-frame`: use
+        `item-glyph-tile` on the mosaic frame. `pixel-colour-binary` is written
+        by the row for quest C4: use `item-colour-code-chip` on `item-tally-rod`
+        in `room-counting-deck`. The mark file is the fixture that displays the
+        character and image results. No item card writes `marks-done`.
       notes: >-
-        It names no later storey. This puzzle completes automatically when both
-        sibling flags hold. A player who stalls is missing one of those siblings.
-        The topic choice is flagged as an assumption in the writer report. The
-        two pinned strings below are byte identical across the rooms, NPC and
-        puzzle cards. No answer string is required.
+        It names no later storey. The image result is required as well as the
+        character result, so the south arch cannot open on the character storey
+        alone. This puzzle completes automatically when all three flags hold. A
+        player who stalls is missing one of those actions. The topic choice is
+        flagged as an assumption in the writer report. The two pinned strings
+        below are byte identical across the rooms, NPC and puzzle cards. No
+        answer string is required.
       clues:
         - >-
-          `item-mark-file` text: "Two empty slots wait for two results. The form records both results. Nothing is put into it."
+          `item-mark-file` text: "The form takes a result in each of its two slots and records both."
         - >-
-          `npc-mosaic-framer` line: "Use the stamp pad on the tile first. Then use the glyph tile on the frame. The form records both. The south arch opens on its own. There is no signing to do."
+          `npc-mosaic-framer` line: "Check the tile with the stamp pad. The frame takes it either way, but the mark only counts once it is checked. The form records both. The south arch opens on its own. There is no signing to do."
 
   - id: puzzle-sample-the-wave
     requirements:
@@ -325,7 +332,7 @@ puzzles:
         - >-
           `item-sound-bench` text: "The wedges are loose. A sample taken without one drifts."
         - >-
-          `npc-wave-sampler` line: "Use the sampling wedge on the sound bench before you take a sample. Then name the rate you measured."
+          `npc-wave-sampler` line: "Use the sampling wedge on the sound bench before you take a sample. Then answer for the rate you measured when the sampler asks."
 
   - id: puzzle-climb-the-ladder
     requirements:
@@ -388,8 +395,8 @@ puzzles:
       - { kind: complete-topic, topicId: sound-representation }
       - kind: message
         text: >-
-          The sound result and the capacity result are both on record. The ledger
-          shows two filled columns. The lift door opens by itself.
+          The sound result and the capacity result are both on record. The lift
+          door opens by itself.
     topicId: sound-representation
     score: 1
     hintSequenceId: hint-sign-signals
@@ -420,7 +427,7 @@ puzzles:
         cards. No answer string is required.
       clues:
         - >-
-          `item-signal-ledger` text: "Two empty columns wait for two signatures."
+          `item-signal-ledger` text: "A column for each result, and the auditor points to each in turn."
         - >-
           `npc-capacity-auditor` line: "Write both results in the two columns. The lift door opens on its own. There is no signing to do."
 
@@ -434,7 +441,8 @@ puzzles:
         text: >-
           The packer ties the last cord and watches the press take the bale. You
           have kept the file usable and stated the ratio, so the press accepts the
-          archive. The way out opens.
+          archive. He knots the line into the record and mutters that it will never
+          fit. The way out opens.
     topicId: data-compression
     score: 1
     hintSequenceId: hint-bale-archive
@@ -471,6 +479,6 @@ puzzles:
         cards. No answer string is required.
       clues:
         - >-
-          `item-bale-press` text: "The press rejects loose files. Tie them first."
+          `item-bale-press` text: "The press rejects loose files. Use the cord on it first."
         - >-
           `npc-archive-packer` line: "Bale by a method that keeps the file usable and state the ratio. The press will not guess for you."

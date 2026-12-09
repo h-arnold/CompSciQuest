@@ -32,7 +32,7 @@ hintSequences:
               value: 2
       - level: 2
         text: |-
-          The warden strokes the rim of one bin and nods at the switch on the wall. A switch settles into a True or False condition, and that kind has its own bin. The legend sorts the rest by the same idea. Match each sample to the description that fits it.
+          The warden strokes the rim of one bin and nods at the switch on the wall. A switch settles into a True or False condition, and that kind has its own bin. The legend sorts the rest by the same idea. Name the kind that fits each sample.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 1 }
       - level: 3
@@ -42,7 +42,7 @@ hintSequences:
           { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 2 }
       - level: 4
         text: |-
-          The warden folds her arms and waits. Right bin, right sample. Take one sample at a time and read the five kinds on the legend. Ask which one describes the value in your hand. Set it down where that description points. Repeat with the next sample. If a bin refuses it, read the legend again and try another description. You do the matching.
+          The warden folds her arms and waits. Right bin, right sample. Take one sample at a time and read the five kinds on the legend. Ask which one describes the value in your hand. If a kind does not fit, read the legend again and try another description. When the kinds are clear, hold the legend against the bins and they sort.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-bin-values, value: 3 }
     autoOfferAfter: 12
@@ -79,7 +79,7 @@ hintSequences:
     levels:
       - level: 1
         text: |-
-          The surveyor taps the lamp and watches a drop fall into the tray. The tally rod by his elbow and his own remark about the lamp both tell you how the marks behave. Read them before you work the columns. He sounds certain. The lamp keeps disagreeing with him.
+          The surveyor taps the lamp and looks at the tray. The tally rod by his elbow and his own remark about the lamp both tell you how the marks behave. Read them before you work the columns. He sounds certain.
         unlock:
           kind: any
           of:
@@ -219,7 +219,7 @@ hintSequences:
     levels:
       - level: 1
         text: |-
-          The framer tilts the frame until its empty spaces catch the light. The frame's own notice and her remark beside it both explain why a damaged mark cannot go in. Read the two surfaces before you choose a tile. She apologises to the frame. It stays stubborn.
+          The framer tilts the frame until its slots catch the light. The frame's own notice and her remark beside it both explain what the frame wants from a mark. Read the two surfaces before you choose a tile. She apologises to the frame. It stays stubborn.
         unlock:
           kind: any
           of:
@@ -261,7 +261,7 @@ hintSequences:
     authoring:
       stalledStep: >-
         Goal: set verified tiles in the frame and name the storage model.
-        Obstacle: the frame rejects a chipped glyph. Misconception: any tile that
+        Obstacle: the frame takes two marks. Misconception: any tile that
         looks right can be set, and image storage needs no reason.
       deliverer: npc-mosaic-framer
       fairness: >-
@@ -296,35 +296,37 @@ hintSequences:
           }
       - level: 2
         text: |-
-          The framer straightens the form and reads the two notices again. One result comes from a tile you checked at the type rack. The other comes from the frame once it accepted a checked glyph. The storey opens by itself when both results exist. Work out which of the two has not happened yet.
+          The framer straightens the form and reads the two notices again. One result comes from a tile you checked at the type rack. Another comes from the frame once it accepted a checked glyph. The third comes from the colour chip and the tally rod on the deck below. The storey opens by itself when all three results exist. Work out which of the three has not happened yet.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 1 }
       - level: 3
         text: |-
-          The framer smooths a corner of the form and steps back. Forgive the frame. Return to the mark racks and work both results at their source. Use the stamp pad on the glyph tile. Use the glyph tile on the mosaic frame. The form records both, and the storey will settle itself.
+          The framer smooths a corner of the form and steps back. Forgive the frame. Work all three results at their source. Use the stamp pad on the glyph tile. Use the glyph tile on the mosaic frame. Use the colour code chip on the tally rod on the deck below. The form records all three, and the storey will settle itself.
         unlock:
           { kind: counter-at-least, key: hints-shown:hint-file-marks, value: 2 }
     autoOfferAfter: 10
     cooldownTurns: 2
     authoring:
       stalledStep: >-
-        Goal: open the south arch by having both mark storey results in place.
-        Obstacle: one of the two sibling actions is still missing, so the sign off
-        never fires and the arch stays shut. Misconception: both results are
-        already in place. The player must check that the stamp pad was used on the
-        glyph tile and that the glyph tile was used on the frame.
+        Goal: open the south arch by having all three mark storey results in
+        place. Obstacle: one of the three actions is still missing, so the sign
+        off never fires and the arch stays shut. Misconception: all three results
+        are already in place. The player must check that the stamp pad was used on
+        the glyph tile, that the glyph tile was used on the frame and that the
+        colour code chip was used on the tally rod on the ancestor counting deck.
       deliverer: npc-mosaic-framer
       fairness: >-
         The form notice and the framer line are the two N6 surfaces and neither is
         quoted. Level 3 names the supported use actions so the player does not
         have to guess the verb, without naming an order: the player still works
         out which result is missing and which action produces it. A stall there
-        means the action behind one of the two results is
-        still missing. Level 2 joins the two results without assuming
-        either is done. Level 1 uses turns-since alone and its
-        autoOfferAfter of 10 is genuine stuck evidence. The rungs add no paperwork
-        step and state no course fact; the top rung names the supported actions
-        and restates the framer's two-result clue without giving the order.
+        means the action behind one of the three results is still missing. Level 2
+        joins the three results without assuming any is done. Level 1 uses
+        turns-since alone and its autoOfferAfter of 10 is genuine stuck evidence.
+        The rungs add no paperwork step and state no course fact; the top rung
+        names the supported actions and restates that the form records the results
+        without giving the order. The colour chip action on the counting deck is
+        named only as an ancestor of this storey, never as a later storey.
         The raised autoOfferAfter threshold is genuine stuck evidence under
         difficulty-and-fairness.md §2.4 / H3. The owning room ID target restricts
         this ladder to its room under the restrictive rule in hints.md §3: while a
@@ -371,7 +373,7 @@ hintSequences:
           }
       - level: 4
         text: |-
-          The sampler writes one line in her notebook. Use the sampling wedge on the sound bench. Take one measurement at a chosen moment and note when you took it. Take a second measurement a little later and compare the two. Decide what the gap between them does to the quality of the result. Then name the rate that produced them. The figures are yours.
+          The sampler writes one line in her notebook. Use the sampling wedge on the sound bench. Take one measurement at a chosen moment and note when you took it. Take a second measurement a little later and compare the two. Decide what the gap between them does to the quality of the result. Then answer for the rate that produced them when the sampler asks. The figures are yours.
         unlock:
           {
             kind: counter-at-least,
@@ -382,7 +384,7 @@ hintSequences:
     cooldownTurns: 2
     authoring:
       stalledStep: >-
-        Goal: take a clean sample and name the rate effect. Obstacle: the wedge is
+        Goal: take a clean sample and answer for the rate effect. Obstacle: the wedge is
         not seated and an unseated sample drifts. Misconception: the wedge can be
         skipped, or the bit rate and the bit depth are the same thing.
       deliverer: npc-wave-sampler
@@ -479,7 +481,7 @@ hintSequences:
     levels:
       - level: 1
         text: |-
-          The auditor draws a finger down the ledger's two empty columns and hums. Its own notice describes two results the vault expects, and his remark at the ladder tells you what opens when both are present. Read them together. The lift door answers to the results themselves, and one of the two may still be outstanding.
+          The auditor draws a finger down the ledger's two columns and hums. Its own notice describes two results the vault expects, and his remark beside the ledger tells you what opens when both are present. Read them together. The lift door answers to the results themselves, and one of the two may still be outstanding.
         unlock:
           {
             kind: counter-at-least,

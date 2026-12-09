@@ -112,9 +112,10 @@ function addItemEffectLink(
   sourceId: string,
   effect: Data,
   kind: string,
+  relation: string,
 ): void {
   const itemId = asText(effect['itemId']);
-  addLink(context, sourceId, itemId, 'references-item', {
+  addLink(context, sourceId, itemId, relation, {
     effectKind: kind,
     itemId,
   });
@@ -159,15 +160,15 @@ export function linksForEffect(
       break;
     }
     case 'grant-item': {
-      addItemEffectLink(context, sourceId, effect, kind);
+      addItemEffectLink(context, sourceId, effect, kind, 'grants-item');
       break;
     }
     case 'remove-item': {
-      addItemEffectLink(context, sourceId, effect, kind);
+      addItemEffectLink(context, sourceId, effect, kind, 'removes-item');
       break;
     }
     case 'transfer-item': {
-      addItemEffectLink(context, sourceId, effect, kind);
+      addItemEffectLink(context, sourceId, effect, kind, 'transfers-item');
       break;
     }
     case 'move-player': {

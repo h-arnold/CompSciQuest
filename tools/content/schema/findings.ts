@@ -16,6 +16,7 @@ const TODO_PLACEHOLDER = /(?:^|[-_])todo(?:[-_]|$)/iu;
 // `authoring:` block; a stray occurrence is a finding.
 // `topics` is deliberately absent: it is a legal card-level collection.
 const AUTHORING_KEYS: ReadonlySet<string> = new Set([
+  'arc',
   'interesting',
   'pillar',
   'useNotes',

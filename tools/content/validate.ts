@@ -15,6 +15,7 @@ import {
   normalisedCards,
   targetedPutFindings,
   targetedUseFindings,
+  unlockKeyFindings,
 } from './gates/common.ts';
 import { checkContentIds } from './gates/contentIds.ts';
 import { checkQuiz } from './gates/quiz.ts';
@@ -71,6 +72,7 @@ export function validateCards(
     ...checkFlagGraph(normalised),
     ...targetedUseFindings(normalised),
     ...targetedPutFindings(normalised),
+    ...unlockKeyFindings(normalised),
     ...sharedFindings(normalised, options),
     ...uncheckedFindings(normalised, options),
   ];

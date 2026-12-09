@@ -264,8 +264,43 @@ describe('targeted-put interaction graph producers (targeted-puts plan §4 Slice
         },
       ]),
     );
-    const edge = edgeBetween(graph, TARGET_ID, PUT_ITEM_ID, 'references-item');
+    const edge = edgeBetween(graph, TARGET_ID, PUT_ITEM_ID, 'grants-item');
     expect(edge.metadata['effectKind']).toBe('grant-item');
+    expect(edge.metadata['itemId']).toBe(PUT_ITEM_ID);
+  });
+
+  it('a transfer-item effect is a transfers-item edge keeping its effectKind', async () => {
+    const graph = await graphFrom(
+      putRows([
+        {
+          roomId: ROOM_ID,
+          effects: [
+            {
+              kind: 'transfer-item',
+              itemId: PUT_ITEM_ID,
+              fromOwnerId: TARGET_ID,
+              toOwnerId: ROOM_ID,
+            },
+          ],
+        },
+      ]),
+    );
+    const edge = edgeBetween(graph, TARGET_ID, PUT_ITEM_ID, 'transfers-item');
+    expect(edge.metadata['effectKind']).toBe('transfer-item');
+    expect(edge.metadata['itemId']).toBe(PUT_ITEM_ID);
+  });
+
+  it('a remove-item effect is a removes-item edge keeping its effectKind', async () => {
+    const graph = await graphFrom(
+      putRows([
+        {
+          roomId: ROOM_ID,
+          effects: [{ kind: 'remove-item', itemId: PUT_ITEM_ID }],
+        },
+      ]),
+    );
+    const edge = edgeBetween(graph, TARGET_ID, PUT_ITEM_ID, 'removes-item');
+    expect(edge.metadata['effectKind']).toBe('remove-item');
     expect(edge.metadata['itemId']).toBe(PUT_ITEM_ID);
   });
 });

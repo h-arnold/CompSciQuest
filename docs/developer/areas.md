@@ -28,7 +28,8 @@ Resolve a conflict in favour of the rule earlier in that order.
 A brief must supply the area premise at this depth: physical logic, pillars
 served, the room cluster and each room's purpose, the resident cast or its
 absence, the sensory palette, the spec topics or the statement that it teaches
-none, the area's problem and its first signpost (N11,
+none, the area's problem and its first signpost, the arc statement and each
+room's beat (N11,
 [world-design.md](../content/world-design.md#area-narrative-arcs-n11)), and the
 hazard selection. A one-line index purpose is not enough to brief a writer.
 
@@ -42,7 +43,7 @@ of the place. See the
 | --- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------- |
 | N4  | Voice                  | Write in second person, present tense and the shared register. Failure text, refusals and unmatched commands stay in voice.                                                                    | Give each room one concrete image rather than a stack of adjectives; bind each exit to a named landmark and keep a room's description stable across state changes, with a variant only where the base prose would otherwise assert something false. | Use first person, past tense, or a labelled inventory in place of a scene. | N5, A1  |
 | N5  | Feedback for every act | Give every submitted command text with new information: a clue, a sensory detail or a character reaction.                                                                                      | Make a wrong-target `use` answer in world and point back to a clue.                                                                                                                                                                                 | Write a bare "you can't", "nothing happens" or parser-style refusal.       | N4      |
-| N8  | Prose length           | Keep each room description to at most two paragraphs.                                                                                                                                          | Aim for 200–300 words as the usual case; go longer only where extra detail is warranted to describe the area accurately and enjoyably.                                                                                                              | Pad a room to hit a word count or write a wall of text in a key node.      | N4      |
+| N8  | Prose length           | Keep each room description to at most two paragraphs.                                                                                                                                          | Aim for 150–200 words as the usual case. Add extra detail and texture through items and NPC comments, not by lengthening the room description.                                                                                                      | Pad a room to hit a word count or write a wall of text in a key node.      | N4      |
 | N6  | Fair gates             | Give each locked exit an in-fiction justification and at least two clues discoverable before the gate is needed, placed in room, item or NPC text. Use only agreed verbs and registered nouns. | Put a clue where the player naturally looks next to the blocker.                                                                                                                                                                                    | Build a maze, a guess-the-verb trap or a guess-the-noun trap.              | N7, D2  |
 | D2  | IDs and aliases        | Take every ID and alias from the brief and authored cards; propose new ones for editor approval; `content-ids` enforces unique IDs, scoped aliases and the fixed prefix set.                   | Group aliases with the artefact they name; [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature) owns alias identity.                                                                                             | Reuse an alias from another area or invent an id outside the brief.        | D1      |
 | D3  | Runtime shape          | Use the exact field names from [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions); omit optional fields. Prose uses block scalars.                    | Set `portable` from real-world plausibility.                                                                                                                                                                                                        | Set `null` or `undefined` on an optional field, or author `roomIds`.       | D4      |
@@ -60,6 +61,50 @@ player has two things to try without a menu label.
 **Non-example — a labelled inventory.** "Items here: switch gauge, foreman. You
 can talk to the foreman." That names interactables out of character and breaks
 N3. Give the gauge a physical clause and the foreman an action instead.
+
+### Plan the area arc (N11)
+
+[N11 in world-design.md](../content/world-design.md#area-narrative-arcs-n11)
+owns the arc requirement and the hook test. This section owns the plan that
+turns the arc into rooms.
+
+Before writing prose, record the briefed arc as a short statement and map every
+room to its briefed beat. A brief missing either is `BLOCKED` (§9.2).
+
+> **`<resident or place>` wants `<goal>`, but `<problem>`. The player `<decisive action>`, and the area ends `<changed state>`.**
+>
+> An area with no resident makes the place the subject.
+
+A complete arc has these beats. A small area may combine them in one room, but
+none is omitted: **wrongness** (the N11 signpost), **pressure** (a complication
+that raises the cost or narrows the choice), **turn** (what the player comes to
+understand), **confrontation** (the player acts on the turn) and **aftermath**
+(the changed place or resident shown after the gate).
+
+- **Every room is a beat.** A room changes at least one of: what the player
+  knows, what they can reach, how a resident treats them, or how urgent the
+  problem is. A room that only holds an exit or a gate is a corridor. Report it
+  to the editor for a merge, or give it one change: a sight, a sound, a blocked
+  view or a resident passing through. Never delete a briefed room or rewire its
+  exits.
+- **Escalate, do not repeat.** Two rooms with the same pressure are one beat
+  told twice.
+- **Plant before you pay off.** The item, clue, NPC or image that resolves the
+  arc appears or is foreshadowed in an earlier beat.
+- **The player turns the arc.** An NPC may set up the problem or react to the
+  solution, never resolve it for the player.
+- **Resolve in a scene, not a flag.** After the final gate, one prose line or
+  NPC reaction shows the after-state.
+- **Keep arc and gate separate (N11).** Do not let an arc line do a gate clue's
+  work, or a gate clue carry the arc.
+
+Retell the plan as a chain. Each beat happens **because of** the last or **in
+spite of** it, never merely after it. If the rooms can be reordered without
+changing the story, the arc is a gate list with scenery.
+
+MUST NOT: introduce the real problem at the climax; resolve with a score line
+or a congratulation; escalate by adding rooms rather than pressure; signpost one
+problem and resolve another.
 
 ### World richness and examinables
 
@@ -201,6 +246,9 @@ definition:
   name: Computer Architecture
   startRoomId: room-cpu-lab # runtime level start for hazards and quiz failures
   lives: 3
+  authoring:
+    arc: >-
+      The problem, the stakes, the key NPC or place, and the signpost.
 
 worlds:
   - id: world-1-computer-architecture
@@ -213,7 +261,7 @@ rooms:
   - id: room-cpu-lab
     title: The CPU Lab
     description: >-
-      ... # at most two paragraphs, usually 200–300 words, second person present (N4, N8)
+      ... # at most two paragraphs, usually 150–200 words, second person present (N4, N8)
     topicIds: [cpu-components]
     exits:
       - direction: north
@@ -320,15 +368,38 @@ resolution and precedence are owned by
 [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)
 and item protection by [§5.1](application-and-ui.md#51-door-and-container-verbs).
 
+An item may also carry an optional `unlockKeys` array on the target of an
+`unlock <item> <target>`, declaring the key or keys its lock accepts. Each row
+names an accepted key `itemId` and may carry `effects` from the pinned `Effect`
+union and one `text` success line; an explicit empty array declares a lock that
+accepts nothing. The schema fixes the shape
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)); the
+handler and reply contract are owned by
+[application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature).
+
+```yaml
+unlockKeys:
+  - itemId: <accepted-key-item-id>
+    text: <success line for this key>
+  - itemId: <another-key-item-id>
+    effects:
+      - { kind: set-flag, flag: <flag-name>, value: true }
+```
+
 ## 8. Reviewer and playtest checks
 
 `content-critic` applies the table above, checks that every gate has two clues
 placed where the player can find them, that the start room or first cluster
 signposts the area's problem (N11), and verifies the V4 trace names every room
-and exit. `pck-reviewer` checks course facts and flags prose that garbles or
-truncates the teaching; sentence-level readability is `content-critic`'s.
-`play-tester` confirms in W7 that clue locations are discoverable and that no
-room relies on a label or a guess-the-noun trap.
+and exit. It also retells the arc from `definition.authoring.arc` and the rooms:
+every room changes something, the pressure escalates rather than repeats, the
+problem signposted is the one resolved, the payoff was planted, and the ending
+is a scene rather than a flag. `pck-reviewer` checks course facts and flags prose
+that garbles or truncates the teaching; sentence-level readability is
+`content-critic`'s. `play-tester` confirms in W7 that clue locations are
+discoverable, that no room relies on a label or a guess-the-noun trap, that the
+problem is understood before the first gate and that the ending reads as a
+changed place.
 
 ## 9. Agent acceptance
 
@@ -338,7 +409,7 @@ room relies on a label or a guess-the-noun trap.
   an entry in `definition`, `rooms` or `items` (and `worlds` where the area owns
   the world).
 - Each room has an id, title, second-person present-tense block-scalar
-  description of at most two paragraphs, usually 200–300 words unless extra
+  description of at most two paragraphs, usually 150–200 words unless extra
   detail is warranted, `authoring.interesting`, at least one
   `topicIds` entry (or `navigation-only`), and exits whose directions and
   targets exist; optional fields are omitted.
@@ -349,6 +420,11 @@ room relies on a label or a guess-the-noun trap.
   passes: after that room or cluster and any key NPC met there, a player can
   say what is wrong and why they should care, without being told what the first
   gate wants.
+- `definition.authoring.arc` records the arc statement: the problem, the
+  stakes, the key NPC or place, and the signpost. The rooms deliver the briefed
+  beat map (a small area may combine beats in one room), the pressure escalates,
+  the problem signposted is the one resolved, the player causes the turn, and the
+  aftermath is a scene rather than a flag.
 - `definition.startRoomId` is declared once and names an existing room; there is
   no `levelStart` key.
 - Every item sets `portable` by real-world plausibility and records in
@@ -361,7 +437,7 @@ room relies on a label or a guess-the-noun trap.
 
 Return `BLOCKED: <reason> — needs <owner>` rather than guessing when a gate needs
 a door or exit absent from the brief or the approved design, a clue belongs in another writer's card,
-an exit target is missing, a topic ID is not declared in `spec-topics.yaml`, or an extra item
-needs an unratified ID or alias. After a review round, revise only your own card
+an exit target is missing, a topic ID is not declared in `spec-topics.yaml`, an extra item
+needs an unratified ID or alias, or the brief omits the arc or a room's beat. After a review round, revise only your own card
 for at most two rounds; then return `BLOCKED: <finding> requires <owner>` and
 let the editor resolve it.

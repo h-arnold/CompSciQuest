@@ -132,7 +132,7 @@ describe('repeated interaction feedback (RT-07)', () => {
     const repeat = fixture.game.submit('use carry token on carry lamp');
 
     expect(messageTexts(repeat)).toEqual([
-      'the carry token has already been used on the carry lamp. Nothing changes. Try another action or look around.',
+      'The carry token has already been used on the carry lamp. Nothing changes. Try another action or look around.',
     ]);
   });
 });

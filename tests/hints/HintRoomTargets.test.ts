@@ -52,7 +52,7 @@ function ladder(options: {
   readonly targets: readonly string[];
   readonly puzzleId: string;
   readonly text: string;
-  readonly autoOfferAfter?: number | undefined;
+  readonly autoOfferAfter?: number;
 }): HintSequence {
   const sequence: HintSequence = {
     id: options.id,
@@ -164,14 +164,14 @@ function sharedRoomBundle(autoOfferAfter?: number): ContentBundle {
     targets: [TOPIC, ROOM_A, 'puzzle-a'],
     puzzleId: 'puzzle-a',
     text: 'Room A ladder clue.',
-    autoOfferAfter,
+    ...(autoOfferAfter !== undefined && { autoOfferAfter }),
   });
   const roomB = ladder({
     id: 'hint-room-b',
     targets: [TOPIC, ROOM_B, 'puzzle-b'],
     puzzleId: 'puzzle-b',
     text: 'Room B ladder clue.',
-    autoOfferAfter,
+    ...(autoOfferAfter !== undefined && { autoOfferAfter }),
   });
   return fixtureBundle({
     topics: [makeTopic({ id: TOPIC, roomIds: [ROOM_A, ROOM_B] })],
@@ -225,7 +225,10 @@ describe('restrictive room targets for hint ladders (plan §§2-3, 6)', () => {
         'turns-since:puzzle-b': 9,
       },
       puzzles: {
-        'puzzle-a': { phase: 'solved' },
+        // Not started rather than solved: a solved puzzle-a would now skip the
+        // room A ladder in the direct fallback, so this case would no longer
+        // exercise that fallback.
+        'puzzle-a': { phase: 'unsolved' },
         'puzzle-b': { phase: 'active' },
       },
     });
@@ -244,7 +247,7 @@ describe('restrictive room targets for hint ladders (plan §§2-3, 6)', () => {
     expect(state.counters['hints-shown:hint-room-b']).toBeUndefined();
   });
 
-  it('HRT-03: with no active puzzle, direct fallback returns first declared ladder naming the room', () => {
+  it('HRT-03: direct fallback skips a room ladder whose puzzle is solved and returns the next declared ladder', () => {
     const bundle = fixtureBundle({
       topics: [makeTopic({ id: TOPIC, roomIds: [ROOM_A] })],
       rooms: [ROOM_A],
@@ -271,7 +274,7 @@ describe('restrictive room targets for hint ladders (plan §§2-3, 6)', () => {
       roomId: ROOM_A,
       puzzles: {
         'puzzle-first': { phase: 'solved' },
-        'puzzle-second': { phase: 'solved' },
+        'puzzle-second': { phase: 'unsolved' },
       },
     });
 
@@ -280,12 +283,12 @@ describe('restrictive room targets for hint ladders (plan §§2-3, 6)', () => {
     expect(shownHints(events)).toEqual([
       {
         type: 'hint-shown',
-        hintId: 'hint-first-room',
+        hintId: 'hint-second-room',
         level: 1,
-        text: 'First room ladder clue.',
+        text: 'Second room ladder clue.',
       },
     ]);
-    expect(state.hints['hint-second-room']).toBeUndefined();
+    expect(state.hints['hint-first-room']).toBeUndefined();
   });
 
   it('HRT-04: unregistered ghost room target does not restrict topic reachability', () => {
@@ -386,9 +389,10 @@ describe('restrictive room targets for hint ladders (plan §§2-3, 6)', () => {
       puzzleFor('puzzle-topic-one', 'hint-topic-one-room-b'),
       puzzleFor('puzzle-topic-two', 'hint-topic-two'),
     ];
-    const solved = {
+    const phases = {
       'puzzle-topic-one': { phase: 'solved' },
-      'puzzle-topic-two': { phase: 'solved' },
+      // Not solved, so the topic-two ladder stays eligible in the fallback.
+      'puzzle-topic-two': { phase: 'unsolved' },
     } as const;
     const bundle = fixtureBundle({
       topics,
@@ -396,7 +400,7 @@ describe('restrictive room targets for hint ladders (plan §§2-3, 6)', () => {
       hints: [roomBOnly, topicTwo],
       puzzles,
     });
-    const state = roomState({ roomId: ROOM_A, puzzles: solved });
+    const state = roomState({ roomId: ROOM_A, puzzles: phases });
 
     const events = react(state, bundle, hintCommand);
 
@@ -417,7 +421,7 @@ describe('restrictive room targets for hint ladders (plan §§2-3, 6)', () => {
       hints: [roomBOnly],
       puzzles,
     });
-    const lonelyState = roomState({ roomId: ROOM_A, puzzles: solved });
+    const lonelyState = roomState({ roomId: ROOM_A, puzzles: phases });
     const lonelyEvents = react(lonelyState, bundleWithoutTopicTwo, hintCommand);
     expectNoHintsAvailable(lonelyEvents);
     expect(lonelyState.hints['hint-topic-one-room-b']).toBeUndefined();

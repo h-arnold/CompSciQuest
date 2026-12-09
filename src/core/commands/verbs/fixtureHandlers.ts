@@ -74,6 +74,32 @@ export function openOrClose(
   ];
 }
 
+// application-and-ui.md §5.2: a declared key list that does not accept the
+// typed key answers with one in-world line naming the declared key or keys.
+// An empty declaration, or rows with no usable key, says the target has no
+// lock. The line goes through the shared display helper and sets nothing.
+function unlockKeysRefusal(
+  context: TurnContext,
+  targetId: string,
+  rows: readonly { readonly itemId?: string }[],
+): readonly Effect[] {
+  const target = withArticleSentence(targetDisplayName(context, targetId));
+  const keyNames: string[] = [];
+  for (const row of rows) {
+    const keyId = row?.itemId;
+    if (typeof keyId === 'string' && keyId.length > 0) {
+      keyNames.push(withArticle(targetDisplayName(context, keyId)));
+    }
+  }
+  return [
+    message(
+      keyNames.length === 0
+        ? `${target} has no lock to turn.`
+        : `${target} only turns for ${keyNames.join(' or ')}.`,
+    ),
+  ];
+}
+
 export function unlockHandler(
   command: Command,
   context: TurnContext,
@@ -121,6 +147,31 @@ export function unlockHandler(
     targetDefinition === undefined
       ? undefined
       : resolveItemText(targetDefinition, context).unlockText;
+  const declaredKeys = targetDefinition?.unlockKeys;
+  if (declaredKeys !== undefined) {
+    // §5.2: a declared list narrows which keys turn the lock. Only a row whose
+    // itemId equals the typed item is accepted; a non-match changes nothing.
+    const row = declaredKeys.find(
+      (entry) =>
+        typeof entry?.itemId === 'string' &&
+        entry.itemId.length > 0 &&
+        entry.itemId === command.itemId,
+    );
+    if (row === undefined) {
+      return unlockKeysRefusal(context, command.targetId, declaredKeys);
+    }
+    const rowEffects = Array.isArray(row.effects) ? row.effects : [];
+    return [
+      {
+        kind: 'set-flag',
+        flag: `${prefix}-unlocked:${command.targetId}`,
+        value: true,
+      },
+      ...rowEffects,
+      // The row text outranks the target's unlockText; the fallback is exact.
+      message(row.text ?? unlockText ?? 'You unlock it.'),
+    ];
+  }
   return [
     {
       kind: 'set-flag',

@@ -159,8 +159,8 @@ hazards:
         exit to room-signal-vault, the trigger room. The notice continues with the
         imperative to take the capacity rule from the mark racks before going
         south and now also names the cost (bit rot will cost a life if ignored),
-        and the south exit's open location-line note reads "Flaking labels:
-        carry the capacity rule". The same line in the room-signal-vault
+        and the south exit's open location-line note now reads "Flaking labels",
+        while the notice still carries the full warning. The same line in the room-signal-vault
         description is reinforcement read only after entry, with the auditor
         line about sealing shelves with the rule. The sensory line itself says
         what is wrong, not what to do, while the notice's following sentences

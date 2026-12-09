@@ -171,8 +171,10 @@ function requirementFlags(puzzle: Puzzle): string[] {
 }
 
 // Satisfy every earlier authored puzzle while leaving the requested producer's
-// puzzle unsolved. This isolates one trace-pinned action without inventing a
-// producer catalogue or bypassing the canonical PuzzleSystem.
+// puzzle unsolved. The target's own requirements are never seeded: they must
+// come from the action under test plus explicit extraFlags. This isolates one
+// trace-pinned action without inventing a producer catalogue or bypassing the
+// canonical PuzzleSystem.
 export interface ProducerStateOptions {
   readonly targetPuzzleId?: string;
   readonly extraFlags?: Readonly<Record<string, boolean>>;
@@ -184,6 +186,12 @@ export function producerState(
   options: ProducerStateOptions = {},
 ): RuntimeGameState {
   const { targetPuzzleId, extraFlags = {} } = options;
+  const target = authoredBundle.puzzles.all.find(
+    (puzzle) => puzzle.id === targetPuzzleId,
+  );
+  const targetRequirements = new Set(
+    target === undefined ? [] : requirementFlags(target),
+  );
   const flags: Record<string, boolean> = {
     'switch-cooled': true,
     'carry-cleared': true,
@@ -194,7 +202,9 @@ export function producerState(
   const puzzles: Record<string, GameStateDto['puzzles'][string]> = {};
   for (const puzzle of authoredBundle.puzzles.all) {
     if (puzzle.id === targetPuzzleId) continue;
-    for (const flag of requirementFlags(puzzle)) flags[flag] = true;
+    for (const flag of requirementFlags(puzzle)) {
+      if (!targetRequirements.has(flag)) flags[flag] = true;
+    }
     puzzles[puzzle.id] = { phase: 'solved' };
   }
   return authoredState({

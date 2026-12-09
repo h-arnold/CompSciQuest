@@ -117,6 +117,31 @@ function emitPutEdges(
   }
 }
 
+// An unlock row is declared on its target and names the accepted key. A row
+// emits `acts-on` from the key to the target and anchors its effect edges on
+// the key, so the target never draws a self-loop (content-toolchain.md §8).
+function emitUnlockKeyEdges(
+  context: Context,
+  id: string,
+  keys: readonly unknown[],
+): void {
+  for (const key of keys) {
+    if (!isRecord(key)) continue;
+    const keyItemId = asText(key['itemId']);
+    if (keyItemId.length > 0) {
+      addLink(context, keyItemId, id, 'acts-on', {
+        targetId: id,
+        effects: list(key['effects']),
+      });
+    }
+    const anchor = keyItemId.length > 0 ? keyItemId : id;
+    const effects = list(key['effects']);
+    for (const effect of effects) {
+      if (isRecord(effect)) linksForEffect(context, anchor, effect);
+    }
+  }
+}
+
 export function emitItemEdges(context: Context): void {
   const items = context.build.catalogues.items;
   for (const entry of items) {
@@ -124,6 +149,7 @@ export function emitItemEdges(context: Context): void {
     emitOwnership(context, entry, id);
     emitUseEdges(context, id, list(entry['targetedUses']));
     emitPutEdges(context, id, list(entry['targetedPuts']));
+    emitUnlockKeyEdges(context, id, list(entry['unlockKeys']));
   }
 }
 

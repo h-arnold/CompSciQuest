@@ -349,6 +349,22 @@ function respondToTopic(
   }
 }
 
+// npcs.md §4 step 3: when no topic or default answers, an actor outside the
+// room gets the one canonical absence line through the message effect path.
+function speakAbsence(
+  context: TurnContext,
+  actorId: string,
+  dependencies: NpcDependencies,
+  events: GameEvent[],
+): void {
+  if (!isActorOutOfRoom(context, dependencies.evaluator, actorId)) return;
+  applyAll(
+    [{ kind: 'message', text: 'You cannot see that here.' }],
+    dependencies.applier,
+    events,
+  );
+}
+
 export function handleConversationTopic(
   context: TurnContext,
   actorId: string,
@@ -420,13 +436,7 @@ export function handleConversationTopic(
     speakIdleTopic(npc, fallback, actorId, dependencies, events, context);
     return;
   }
-  if (isActorOutOfRoom(context, dependencies.evaluator, actorId)) {
-    applyAll(
-      [{ kind: 'message', text: 'You cannot see that here.' }],
-      dependencies.applier,
-      events,
-    );
-  }
+  speakAbsence(context, actorId, dependencies, events);
 }
 
 // `talk-to` on the session actor is an idle conversational turn: the actor
@@ -445,7 +455,10 @@ export function handleIdleTopic(
     actorId,
     node,
   );
-  if (fallback === undefined) return;
+  if (fallback === undefined) {
+    speakAbsence(context, actorId, dependencies, events);
+    return;
+  }
   const npc = mutableNpc(context.state, actorId);
   if (npc === undefined) return;
   speakIdleTopic(npc, fallback, actorId, dependencies, events, context);

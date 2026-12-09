@@ -349,11 +349,13 @@ describe('room hint ranking (hints.md §3)', () => {
   });
 
   it('w7-hint-room-ranking control: with no active puzzle evidence, declaration order still breaks the room tie', () => {
+    // Both puzzles not started: a solved ladder would be skipped in the direct
+    // fallback, so the declaration-order tie would never be reached.
     const state = hintState({
       counters: {},
       puzzles: {
-        'puzzle-first': { phase: 'solved' },
-        'puzzle-second': { phase: 'solved' },
+        'puzzle-first': { phase: 'unsolved' },
+        'puzzle-second': { phase: 'unsolved' },
       },
     });
     const events = requestHint(state);

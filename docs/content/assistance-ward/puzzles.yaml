@@ -24,7 +24,7 @@ puzzles:
       - kind: message
         text: >-
           Calibration recorded. Ward orientation complete. Orientation is
-          optional.
+          optional. Type `west` to return to the Network Hub.
     topicId: tutorial-mechanics
     score: 0
     hintSequenceId: hint-assistance-orientation
@@ -38,40 +38,41 @@ puzzles:
         You work from the recovery board, the dial labels, the pupils' fixed
         practice fixtures and the AI's audit.
       producedBy: >-
-        Examining `item-assistance-observation-card` is the guided route; the
-        topic does not gate on it. Asking Nia about the observation card
-        completes `topic-nia-observation`, which sets `nia-observation-recovered`.
-        Examining `item-assistance-instruction-card` is the guided route; the
-        topic does not gate on it. Asking Mateo about the instruction card
-        completes `topic-mateo-instruction`, which sets
-        `mateo-reading-recovered`. Priya's guided route is talking to her and
-        choosing the audit card line; no examined item is tracked for her.
-        Completing Priya's choose-then-justify exchange through
-        `topic-priya-choice-start`, `topic-priya-choice-made` and
-        `topic-priya-choice-reason` sets `priya-reasoning-recovered` at the final
-        topic. Examining `item-assistance-practice-crank` is the guided route;
-        the topic does not gate on it. Asking Kofi about the practice crank
-        completes `topic-kofi-practice-cycle`, which sets
-        `kofi-operation-recovered`. The `onPass` effects of
+        OBSERVE: in the Intake, after the lyrics sheet, `topic-nia-observation`
+        sets `nia-observation-recovered`. READ: in the Demonstration Ward, at the
+        computer screen, `topic-mateo-refresh` or `topic-mateo-delete` sets
+        `mateo-reading-recovered`. REASON: in Records, `topic-priya-choice-start`
+        and `topic-priya-choice-made` take Priya through her choice, then the Gill
+        Sans font's `targetedUses` row on Priya's poster sets
+        `priya-reasoning-recovered`. OPERATE: in the Demonstration Ward,
+        `node-kofi-desktop`'s base and screen topics set
+        `kofi-operation-recovered`. ORIENTATION PASS: the `onPass` effects of
         `quiz-assistance-orientation` set
-        `quiz-passed:quiz-assistance-orientation`. The approved conditional
-        `use assistance dial` producer is implemented in code and sets this
-        card's ratified `assistance-dial-calibrated` flag.
+        `quiz-passed:quiz-assistance-orientation`. Calibration: `use calibration
+        dial` sets `assistance-dial-calibrated` once the other five hold.
       notes: >-
         The composite `all` prevents premature activation and keeps
         `turns-since:puzzle-calibrate-assistance` from starting during unrelated
         tour turns; all six child flags must hold before the puzzle can solve. The
-        successful `use assistance dial` producer landed in W6 as an approved
-        content-declared action. This card does not author an interaction or claim
-        to implement the runtime itself. The examine is the guided route, not a
-        condition; the recovery topics do not gate on it.
+        `use calibration dial` producer is an approved content-declared action
+        implemented in code. This card does not author an interaction or claim to
+        implement the runtime itself. Every child flag is action-set: the four
+        pupil records, the orientation quiz pass and the dial calibration. The
+        records come from conversation topics and the poster's targeted use, not
+        from examining items.
       clues:
         - >-
-          `room-assistance-records`, `item-assistance-recovery-board` text:
-          "OBSERVE — Nia. READ — Mateo. REASON — Priya. OPERATE — Kofi.
-          ORIENTATION PASS — the AI's practice audit. All five records are
-          required."
+          `room-assistance-records`, `item-assistance-recovery-board` text: "Four
+          name a classmate: OBSERVE is Nia, READ is Mateo, REASON is Priya,
+          OPERATE is Kofi. The fifth slot is marked ORIENTATION PASS for the
+          audit. All five records are required before the dial calibrates."
         - >-
           `room-assistance-records`, `item-assistance-calibration-dial` labels:
-          "OBSERVE, READ, REASON, OPERATE, ORIENTATION PASS. The sockets light as
-          records arrive."
+          "OBSERVE, READ, REASON, OPERATE, ORIENTATION PASS", with the sockets
+          labelled with the records they wait for.
+        - >-
+          `room-assistance-records`, `item-assistance-calibration-dial` blocked
+          use text: "Each printed label names its source: OBSERVE comes from Nia
+          and the lyrics sheet, READ from Mateo and the computer screen, REASON
+          from Priya and the poster, OPERATE from Kofi and the desktop, and
+          ORIENTATION PASS from the practice quiz."

@@ -5,7 +5,7 @@ import type { ContentBundle } from '../../content/ContentBundle';
 import type { Effect } from '../effects/Effect';
 import type { GameState } from '../GameState';
 import type { TurnContext } from '../TurnContext';
-import { withArticle } from '../displayNames';
+import { withArticle, withArticleSentence } from '../displayNames';
 import { selectText } from '../rules/TextSelection';
 import { resolveItemText } from './ItemText';
 import { type NameCandidate, resolveName } from './NameMatching';
@@ -317,7 +317,7 @@ function repeatedUseReply(
   return [
     {
       kind: 'message',
-      text: `${withArticle(itemName)} has already been used on ${withArticle(targetName)}. Nothing changes. Try another action or look around.`,
+      text: `${withArticleSentence(itemName)} has already been used on ${withArticle(targetName)}. Nothing changes. Try another action or look around.`,
     },
   ];
 }

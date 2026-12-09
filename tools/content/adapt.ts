@@ -350,6 +350,11 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
             ...(Array.isArray(item['targetedPuts']) && {
               targetedPuts: item['targetedPuts'],
             }),
+            // Copy the authored unlock rows verbatim, including an explicit [];
+            // omit the field when the card has none (application-and-ui.md §3.2).
+            ...(Array.isArray(item['unlockKeys']) && {
+              unlockKeys: item['unlockKeys'],
+            }),
             // The top-level marker is copied to the canonical item; a key under
             // authoring: never reaches this field (content-toolchain.md §5).
             ...(item['collection'] === 'duck' && {

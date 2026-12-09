@@ -77,6 +77,13 @@ const targetedPutShape = z.object({
   speaksTargetText: z.boolean().optional(),
   destroysItem: z.boolean().optional(),
 });
+// The unlock row keeps the same effect shape so an out-of-union kind reaches
+// the authoring gate verbatim; the key id is required and non-empty.
+const unlockKeyShape = z.object({
+  itemId: z.string().min(1),
+  effects: z.array(targetedUseEffectShape).optional(),
+  text: z.string().optional(),
+});
 const itemShape = entryShape.extend({
   description: variantTextShape.optional(),
   refusalText: variantTextShape.optional(),
@@ -86,6 +93,7 @@ const itemShape = entryShape.extend({
   aliases: aliasesShape,
   targetedUses: z.array(targetedUseShape).optional(),
   targetedPuts: z.array(targetedPutShape).optional(),
+  unlockKeys: z.array(unlockKeyShape).optional(),
   // D3: only the literal `duck` marks an optional collectible; any other
   // value fails this shape (content-toolchain.md §2).
   collection: z.literal('duck').optional(),

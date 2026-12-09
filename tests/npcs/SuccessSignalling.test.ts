@@ -1,17 +1,20 @@
 // Regression pins for success signalling (matrix E-02). The generic pins use a
-// purpose-built fixture topic that authors `complete-topic`; the Priya card
-// pins at the foot of the file use the real authored topics and node from the
-// generated assistance ward bundle. No Category B fixture is used.
+// purpose-built fixture topic that authors `complete-topic`; the Priya pins at
+// the foot of the file drive the authored poster use and the confirmation
+// topic from the generated assistance ward bundle. No Category B fixture is
+// used.
 import { expect, it } from 'vitest';
 import { menuLabel, type Game } from '../../src/application/Game';
-import { conversationTopics } from '../../src/content/authored/conversation-topics';
-import { nodes } from '../../src/content/authored/nodes';
-import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameState } from '../../src/core/GameState';
-import type { ConversationNode } from '../../src/core/npcs/ConversationNode';
-import type { ConversationTopic } from '../../src/core/npcs/ConversationTopic';
 import { activeTopicsFor } from '../../src/core/npcs/TopicMenu';
+import {
+  authoredBundle,
+  authoredGame,
+  authoredState,
+  changedFlags,
+  messageTexts,
+} from '../fixtures/authored';
 import {
   AFTER_PROMPT,
   AFTER_REPLY,
@@ -21,14 +24,13 @@ import {
   DEFAULT_TOPIC_ID,
   FIRST_ACTOR_ID,
   FIRST_ALIAS,
-  seedConversation,
   sessionBundle,
   sessionGame,
   sessionState,
   spokenOf,
 } from '../fixtures/conversationSession';
 import { COMPLETE_FLAG } from '../fixtures/conversationSession';
-import { npcDto, topic } from '../fixtures/npcs';
+import { topic } from '../fixtures/npcs';
 
 const FINAL_REPLY = 'You have lit the fixture record.';
 
@@ -137,90 +139,76 @@ it('E-02: the next menu offers the flag gated after topic with a prompt label', 
 
 // Priya card pins. Every id, prompt and reply below is read from the generated
 // assistance ward bundle, so the tests exercise the real authored wiring.
+const RECORDS_ROOM = 'room-assistance-records';
 const PRIYA_ID = 'npc-priya';
-const CHOICE_NODE_ID = 'node-priya-choice';
+const PRIYA_ALIAS = 'priya';
 const CHOICE_FLAG = 'priya-choice-taken';
 const REASON_FLAG = 'priya-reasoning-recovered';
-const REASON_TOPIC_ID = 'topic-priya-choice-reason';
+const POSTER_FLAG = 'priya-poster-gill-sans';
+const POSTER_ID = 'item-priya-poster';
+const FONT_ID = 'item-assistance-gill-sans-font';
+const REASONING_STATE_ID = 'actorstate-priya-reasoning';
 const CONFIRM_TOPIC_ID = 'topic-priya-recovered-default';
 const TUTORIAL_MECHANICS = 'tutorial-mechanics';
-const CONFIRM_LABEL = 'What did you write down, Priya?';
+const POSTER_USE = 'use gill sans font on poster';
 
-function authoredTopic(id: string): ConversationTopic {
-  const found = conversationTopics.find((entry) => entry.id === id);
-  if (found === undefined) throw new Error(`missing authored topic ${id}`);
-  return found;
-}
-
-function authoredNode(id: string): ConversationNode {
-  const found = nodes.find((entry) => entry.id === id);
-  if (found === undefined) throw new Error(`missing authored node ${id}`);
-  return found;
-}
-
-function authoredReply(id: string): string {
-  const found = authoredTopic(id).responses[0];
-  if (found === undefined) throw new Error(`missing authored reply for ${id}`);
-  if (typeof found !== 'string') {
-    throw new TypeError(
-      `authored reply for ${id} is conditional text, not prose`,
-    );
-  }
-  return found;
-}
-
-function priyaBundle(): ContentBundle {
-  return sessionBundle({
-    actorIds: [PRIYA_ID],
-    topics: [authoredTopic(REASON_TOPIC_ID), authoredTopic(CONFIRM_TOPIC_ID)],
-    nodes: [authoredNode(CHOICE_NODE_ID)],
-  });
-}
-
-// The player is mid node: the choice is taken, the reason is not yet written.
-function priyaSetup(): { game: Game; state: GameState; bundle: ContentBundle } {
-  const bundle = priyaBundle();
-  const state = sessionState({
-    actorIds: [PRIYA_ID],
+function posterUseState(): GameState {
+  return authoredState({
+    roomId: RECORDS_ROOM,
+    heldItems: [FONT_ID],
     flags: { [CHOICE_FLAG]: true },
-    dtoOverrides: {
-      player: {
-        position: {
-          worldId: 'world-wjec-gcse-computer-science-2025-spec',
-          areaId: 'area-assistance-ward',
-          roomId: 'room-assistance-records',
-        },
-        inventory: [],
-        lives: 3,
-      },
-      npcs: { [PRIYA_ID]: npcDto({ activeNodeId: CHOICE_NODE_ID }) },
-    },
   });
-  seedConversation(state, PRIYA_ID);
-  const { game, state: live } = sessionGame({ bundle, state });
-  return { game, state: live, bundle };
+}
+
+function posterUseGame(): { game: Game; state: GameState } {
+  const state = posterUseState();
+  const { game } = authoredGame({ state });
+  return { game, state };
+}
+
+function posterUseEvents(): readonly GameEvent[] {
+  const { game } = posterUseGame();
+  return game.submit(POSTER_USE);
+}
+
+function posterUseMessage(): string {
+  const row = authoredBundle.items
+    .getById(FONT_ID)
+    ?.targetedUses?.find((entry) => entry.targetId === POSTER_ID);
+  const message = row?.effects.find((effect) => effect.kind === 'message');
+  if (message === undefined || message.kind !== 'message') {
+    throw new Error(`missing authored poster message for ${POSTER_ID}`);
+  }
+  return message.text;
+}
+
+function confirmPrompt(): string {
+  const prompt =
+    authoredBundle.conversationTopics.getById(CONFIRM_TOPIC_ID)?.prompt;
+  if (prompt === undefined) {
+    throw new Error(`missing authored prompt for ${CONFIRM_TOPIC_ID}`);
+  }
+  return prompt;
+}
+
+function talkToPriya(game: Game): void {
+  game.submit(`talk to ${PRIYA_ALIAS}`);
 }
 
 function selectTopicId(
   game: Game,
   state: GameState,
-  bundle: ContentBundle,
   topicId: string,
 ): readonly GameEvent[] {
   const index =
-    activeTopicsFor(bundle, state, PRIYA_ID).findIndex(
+    activeTopicsFor(authoredBundle, state, PRIYA_ID).findIndex(
       (entry) => entry.id === topicId,
     ) + 1;
   return game.submit(String(index));
 }
 
-function completingPriyaTurn(): readonly GameEvent[] {
-  const { game, state, bundle } = priyaSetup();
-  return selectTopicId(game, state, bundle, REASON_TOPIC_ID);
-}
-
-it('E-02: the authored Priya reason topic records the REASON recovery without completing tutorial-mechanics', () => {
-  const events = completingPriyaTurn();
+it('E-02: the authored Priya poster use records the REASON recovery without completing tutorial-mechanics', () => {
+  const events = posterUseEvents();
 
   expect(events).toContainEqual({
     type: 'flag-changed',
@@ -233,45 +221,44 @@ it('E-02: the authored Priya reason topic records the REASON recovery without co
   });
 });
 
-it('E-02: the authored Priya final reply is spoken before its flag lands in the same turn', () => {
-  const events = completingPriyaTurn();
+it('E-02: the authored Priya success message is spoken and its flag lands in the same turn', () => {
+  const events = posterUseEvents();
 
-  expect(spokenOf(events)).toContain(authoredReply(REASON_TOPIC_ID));
+  expect(messageTexts(events)).toEqual([posterUseMessage()]);
+  expect(changedFlags(events)).toEqual([POSTER_FLAG, REASON_FLAG]);
   expect(events).toContainEqual({
-    type: 'flag-changed',
-    flag: REASON_FLAG,
-    value: true,
+    type: 'actor-state-changed',
+    actorId: PRIYA_ID,
+    stateId: REASONING_STATE_ID,
   });
-  expect(indexOfType(events, 'npc-spoke')).toBeLessThan(
-    indexOfType(events, 'flag-changed'),
-  );
 });
 
 it('E-02: the next Priya menu offers the flag gated confirmation topic with its authored label while the session stays open', () => {
-  const { game, state, bundle } = priyaSetup();
+  const { game, state } = posterUseGame();
 
-  selectTopicId(game, state, bundle, REASON_TOPIC_ID);
+  game.submit(POSTER_USE);
+  talkToPriya(game);
 
+  expect(game.getViewData().conversation?.actorId).toBe(PRIYA_ID);
   expect(
-    activeTopicsFor(bundle, state, PRIYA_ID).map((entry) => entry.id),
+    activeTopicsFor(authoredBundle, state, PRIYA_ID).map((entry) => entry.id),
   ).toContain(CONFIRM_TOPIC_ID);
   const labels =
     game.getViewData().conversation?.options.map((entry) => entry.label) ?? [];
-  expect(labels).toContain(CONFIRM_LABEL);
-  expect(game.getViewData().conversation?.actorId).toBe(PRIYA_ID);
+  expect(labels).toContain(menuLabel(confirmPrompt()));
 });
 
-it('E-02: the authored Priya confirmation states the REASON record, the help and the ward moving on', () => {
-  const { game, state, bundle } = priyaSetup();
+it('E-02: the authored Priya confirmation states the REASON record, the choice and the reason', () => {
+  const { game, state } = posterUseGame();
 
-  selectTopicId(game, state, bundle, REASON_TOPIC_ID);
-  const events = selectTopicId(game, state, bundle, CONFIRM_TOPIC_ID);
+  game.submit(POSTER_USE);
+  talkToPriya(game);
+  const events = selectTopicId(game, state, CONFIRM_TOPIC_ID);
 
   const spoken = spokenOf(events).join(' ');
   expect(spoken).toContain('The REASON record is lit');
+  expect(spoken).toContain('I chose, you set the choice where it shows');
   expect(spoken).toContain(
-    'You helped me choose, and I said why the choice holds',
+    'even strokes, a straight heading, margins that agree',
   );
-  expect(spoken).toContain('I can say the reason back without guessing');
-  expect(spoken).toContain('The ward can move on');
 });

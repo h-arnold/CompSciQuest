@@ -101,7 +101,7 @@ describe('authored room-entry summaries', () => {
     const description = allRoomText(hall.description);
     for (const clue of [
       'SET EVERY SWITCH, THEN TAKE THE UP STAIR',
-      'A route diagram painted on the floor shows five arches',
+      'A floor diagram shows five arches, one for each way out, the names beneath written in a careful hand.',
       'The paper tape says every arch is earned.',
     ]) {
       expect(
