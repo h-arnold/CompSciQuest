@@ -3,6 +3,7 @@
 // other documented effect its canonical event without inventing mechanics.
 import type { ContentBundle } from '../../content/ContentBundle';
 import { collectionTally } from '../collection/CollectionTally';
+import { areaPairForTopic, ensureProgressRow } from '../AreaProgress';
 import type { GameState, RoomStateDto } from '../GameState';
 import type { QuizQuestion } from '../combat/QuizQuestion';
 import type { PuzzleStateDto } from '../PuzzleStateDto';
@@ -16,11 +17,8 @@ import {
 import { createConditionEvaluator } from '../rules/ConditionEvaluator';
 import { createWorld } from '../World';
 import type { World } from '../World';
-import { applyStateEffect, reprintForFact } from './applyStateEffect';
 import type { Effect } from './Effect';
 import { applyMovePlayer } from './MovePlayerEffect';
-import { quizPassedFlagFor } from './roomVariantReprint';
-import { showHint } from './showHint';
 
 export interface EffectApplierDependencies {
   readonly random: Random;
@@ -96,17 +94,13 @@ function applyItemEffect(
   state: GameState,
   effect: Effect,
   bundle: ContentBundle | undefined,
-  world: World | undefined,
 ): readonly GameEvent[] | undefined {
   if (effect.kind === 'transfer-item') {
     const wasHeld = state.player.inventory.includes(effect.itemId);
-    const fact = { kind: 'has-item', itemId: effect.itemId } as const;
     const events: readonly GameEvent[] = [transferItem(state, effect)];
-    const moved =
-      effect.toOwnerId === 'player'
-        ? acquisitionEvents(state, bundle, effect.itemId, wasHeld, events)
-        : events;
-    return reprintForFact(moved, fact, state, bundle, world);
+    return effect.toOwnerId === 'player'
+      ? acquisitionEvents(state, bundle, effect.itemId, wasHeld, events)
+      : events;
   }
   if (effect.kind !== 'grant-item' && effect.kind !== 'remove-item')
     return undefined;
@@ -139,17 +133,10 @@ function applyItemEffect(
         toOwnerId: 'player',
       },
     ];
-    return reprintForFact(
-      acquisitionEvents(state, bundle, effect.itemId, wasHeld, events),
-      { kind: 'has-item', itemId: effect.itemId },
-      state,
-      bundle,
-      world,
-    );
+    return acquisitionEvents(state, bundle, effect.itemId, wasHeld, events);
   }
   if (index !== -1) player.inventory.splice(index, 1);
-  const fact = { kind: 'has-item', itemId: effect.itemId } as const;
-  const events: GameEvent[] = [
+  return [
     {
       type: 'item-moved',
       itemId: effect.itemId,
@@ -157,9 +144,54 @@ function applyItemEffect(
       toOwnerId: 'world',
     },
   ];
-  return reprintForFact(events, fact, state, bundle, world);
 }
 
+function applyStateEffect(
+  state: GameState,
+  effect: Effect,
+  bundle: ContentBundle | undefined,
+): readonly GameEvent[] | undefined {
+  if (effect.kind === 'change-lives') {
+    const player = state.player as { lives: number };
+    player.lives = Math.max(0, player.lives + effect.delta);
+    return [{ type: 'lives-changed', lives: player.lives }];
+  }
+  if (effect.kind === 'set-flag') {
+    (state.flags as Record<string, boolean>)[effect.flag] = effect.value;
+    return [{ type: 'flag-changed', flag: effect.flag, value: effect.value }];
+  }
+  if (effect.kind === 'message') {
+    if (effect.roomDescription !== true)
+      return [{ type: 'message', text: effect.text }];
+    if (effect.lines === undefined)
+      return [{ type: 'message', text: effect.text, roomDescription: true }];
+    // prettier-ignore
+    return [{ type: 'message', text: effect.text, roomDescription: true, lines: effect.lines }];
+  }
+  if (effect.kind === 'complete-topic') {
+    const pair = areaPairForTopic(bundle, effect.topicId) ?? {
+      worldId: state.player.position.worldId,
+      areaId: state.player.position.areaId,
+    };
+    const current = ensureProgressRow(state, bundle, pair.worldId, pair.areaId);
+    if (!current.completedTopics.includes(effect.topicId)) {
+      current.completedTopics.push(effect.topicId);
+    }
+    return [{ type: 'topic-completed', topicId: effect.topicId }];
+  }
+  if (effect.kind === 'schedule') {
+    (state.schedule as unknown[]).push(effect.event);
+    return [
+      {
+        type: 'scheduled',
+        eventId: effect.event.id,
+        kind: effect.event.kind,
+        remainingTurns: effect.event.remainingTurns,
+      },
+    ];
+  }
+  return undefined;
+}
 // application-and-ui.md §3.2 (canonical owner): entering a new area resets
 // lives to the destination's declared value only when every quiz and puzzle of
 // the DEPARTED area is solved;
@@ -172,7 +204,6 @@ function areaChangeEvents(
   bundle: ContentBundle | undefined,
   previous: { readonly worldId: string; readonly areaId: string },
   next: { readonly worldId: string; readonly areaId: string },
-  world: World | undefined,
 ): readonly GameEvent[] {
   if (previous.worldId === next.worldId && previous.areaId === next.areaId) {
     return [];
@@ -204,7 +235,6 @@ function areaChangeEvents(
         state,
         { kind: 'change-lives', delta, reason: 'area change' },
         bundle,
-        world,
       ) ?? []);
 }
 
@@ -221,10 +251,7 @@ function applyEntityEffect(
       bundle,
       world,
     );
-    return [
-      roomEvent,
-      ...areaChangeEvents(state, bundle, previous, pair, world),
-    ];
+    return [roomEvent, ...areaChangeEvents(state, bundle, previous, pair)];
   }
   if (effect.kind === 'set-actor-state') {
     const npc = state.npcs[effect.actorId] as { stateId: string } | undefined;
@@ -385,7 +412,6 @@ function endQuiz(
   state: GameState,
   effect: Extract<Effect, { kind: 'end-quiz' }>,
   bundle: ContentBundle | undefined,
-  world: World | undefined,
 ): readonly GameEvent[] {
   resetQuiz(state);
   const events: GameEvent[] = [
@@ -397,33 +423,55 @@ function endQuiz(
     },
   ];
   const actorId = bundle?.quizzes.getById(effect.quizId)?.actorId;
-  if (actorId !== undefined) {
-    const npc = state.npcs[actorId] as { stateId: string } | undefined;
-    if (npc !== undefined) {
-      const ready = bundle?.actors.getById(actorId)?.initialStateId ?? 'ready';
-      npc.stateId = ready;
-      events.push({ type: 'actor-state-changed', actorId, stateId: ready });
-      // The documented reset applies to the quiz actor. The session closes only
-      // when that actor owns it; another actor's conversation stays open.
-      if (conversationOf(state)?.actorId === actorId) {
-        setConversation(state, undefined);
-        events.push({
-          type: 'conversation-ended',
-          actorId,
-          reason: 'quiz ended',
-        });
-      }
-    }
+  if (actorId === undefined) return events;
+  const npc = state.npcs[actorId] as { stateId: string } | undefined;
+  if (npc === undefined) return events;
+  const ready = bundle?.actors.getById(actorId)?.initialStateId ?? 'ready';
+  npc.stateId = ready;
+  events.push({ type: 'actor-state-changed', actorId, stateId: ready });
+  // The documented reset applies to the quiz actor. The session closes only
+  // when that actor owns it; another actor's conversation stays open.
+  if (conversationOf(state)?.actorId === actorId) {
+    setConversation(state, undefined);
+    events.push({
+      type: 'conversation-ended',
+      actorId,
+      reason: 'quiz ended',
+    });
   }
-  const fact = { kind: 'quiz-passed', quizId: effect.quizId } as const;
-  // QuizSystem buffers `end-quiz` before onPass writes the flag (QuizSystem.ts
-  // L89-99). Reprint here only when the flag is already set, so the ordinary
-  // pass flow supplies the post-pass text once through the `set-flag` write.
-  // A direct end-quiz on an already-set flag keeps its reprint.
-  return effect.passed === true &&
-    state.flags[quizPassedFlagFor(effect.quizId)] === true
-    ? reprintForFact(events, fact, state, bundle, world)
-    : events;
+  return events;
+}
+
+function showHint(
+  state: GameState,
+  effect: Extract<Effect, { kind: 'show-hint' }>,
+  bundle: ContentBundle | undefined,
+): readonly GameEvent[] {
+  const hints = state.hints as Record<
+    string,
+    { levelsShown: readonly number[]; lastShownTurn?: number }
+  >;
+  const previous = hints[effect.hintId];
+  const levelsShown = previous?.levelsShown.includes(effect.level)
+    ? [...previous.levelsShown]
+    : [...(previous?.levelsShown ?? []), effect.level];
+  hints[effect.hintId] = { levelsShown, lastShownTurn: state.turn };
+  const key = `hints-shown:${effect.hintId}`;
+  const counters = state.counters as Record<string, number>;
+  counters[key] = (counters[key] ?? 0) + 1;
+  const penalty =
+    bundle?.hints
+      .getById(effect.hintId)
+      ?.levels.find((level) => level.level === effect.level)?.scorePenalty ?? 0;
+  return [
+    {
+      type: 'hint-shown',
+      hintId: effect.hintId,
+      level: effect.level,
+      text: effect.text,
+    },
+    { type: 'hint-penalty-applied', hintId: effect.hintId, delta: penalty },
+  ];
 }
 
 function applySystemEffect(
@@ -431,7 +479,6 @@ function applySystemEffect(
   effect: Effect,
   bundle: ContentBundle | undefined,
   random: Random,
-  world: World | undefined,
 ): readonly GameEvent[] | undefined {
   if (
     effect.kind === 'set-puzzle-active' ||
@@ -447,10 +494,7 @@ function applySystemEffect(
       type: isActive ? 'puzzle-activated' : 'puzzle-solved',
       puzzleId: effect.puzzleId,
     };
-    const fact = { kind: 'puzzle-solved', puzzleId: effect.puzzleId } as const;
-    return effect.kind === 'set-puzzle-solved'
-      ? reprintForFact([event], fact, state, bundle, world)
-      : [event];
+    return [event];
   }
   if (effect.kind === 'start-quiz')
     return startQuiz(state, effect, bundle, random);
@@ -466,7 +510,7 @@ function applySystemEffect(
     ];
   }
   if (effect.kind === 'evaluate-answer') return evaluateAnswer(state, effect);
-  if (effect.kind === 'end-quiz') return endQuiz(state, effect, bundle, world);
+  if (effect.kind === 'end-quiz') return endQuiz(state, effect, bundle);
   if (effect.kind === 'show-hint') return showHint(state, effect, bundle);
   return undefined;
 }
@@ -498,10 +542,10 @@ function applyEffect(
   world: World | undefined,
 ): readonly GameEvent[] {
   return (
-    applyItemEffect(state, effect, bundle, world) ??
-    applyStateEffect(state, effect, bundle, world) ??
+    applyItemEffect(state, effect, bundle) ??
+    applyStateEffect(state, effect, bundle) ??
     applyEntityEffect(state, effect, bundle, world) ??
-    applySystemEffect(state, effect, bundle, random, world) ??
+    applySystemEffect(state, effect, bundle, random) ??
     applyBookkeepingEffect(state, effect) ?? [{ type: 'message', text: '' }]
   );
 }

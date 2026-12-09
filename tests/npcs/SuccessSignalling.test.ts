@@ -5,14 +5,9 @@
 // used.
 import { expect, it } from 'vitest';
 import { menuLabel, type Game } from '../../src/application/Game';
-import { lookHandler } from '../../src/core/commands/verbs/worldHandlers';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameState } from '../../src/core/GameState';
 import { activeTopicsFor } from '../../src/core/npcs/TopicMenu';
-import { neutralContext } from '../../src/core/rules/ConditionContext';
-import { createConditionEvaluator } from '../../src/core/rules/ConditionEvaluator';
-import type { TurnContext } from '../../src/core/TurnContext';
-import { createWorld } from '../../src/core/World';
 import {
   authoredBundle,
   authoredGame,
@@ -36,39 +31,6 @@ import {
 } from '../fixtures/conversationSession';
 import { COMPLETE_FLAG } from '../fixtures/conversationSession';
 import { topic } from '../fixtures/npcs';
-import { FakeRandom } from '../fixtures/persistence';
-
-type RoomMessage = Extract<GameEvent, { type: 'message' }>;
-
-// The approved reprint is the room-description effect `look` emits for the
-// post-effect state. Derive it from that seam rather than pinning prose.
-function expectedRoomText(state: GameState): RoomMessage {
-  const context: TurnContext = {
-    ...neutralContext(authoredBundle, state),
-    world: createWorld({
-      bundle: authoredBundle,
-      evaluator: createConditionEvaluator(),
-      random: new FakeRandom([0]),
-    }),
-  };
-  const [effect] = lookHandler({ kind: 'look' }, context);
-  if (
-    effect === undefined ||
-    effect.kind !== 'message' ||
-    effect.roomDescription !== true ||
-    effect.lines === undefined
-  ) {
-    throw new Error(
-      'Fixture: look must produce a room-description effect with lines.',
-    );
-  }
-  return {
-    type: 'message',
-    text: effect.text,
-    roomDescription: true,
-    lines: effect.lines,
-  };
-}
 
 const FINAL_REPLY = 'You have lit the fixture record.';
 
@@ -260,22 +222,9 @@ it('E-02: the authored Priya poster use records the REASON recovery without comp
 });
 
 it('E-02: the authored Priya success message is spoken and its flag lands in the same turn', () => {
-  const { game, state } = posterUseGame();
-  const events = game.submit(POSTER_USE);
-  const roomText = expectedRoomText(state);
+  const events = posterUseEvents();
 
-  expect(messageTexts(events)).toEqual([roomText.text, posterUseMessage()]);
-  const reprints = events.filter(
-    (event): event is RoomMessage =>
-      event.type === 'message' && event.roomDescription === true,
-  );
-  expect(reprints).toEqual([roomText]);
-  const reprint = reprints[0];
-  if (reprint === undefined) {
-    throw new Error('Fixture: the room-text reprint is missing.');
-  }
-  expect(reprint.lines).toEqual(roomText.lines);
-  expect(reprint.lines?.length).toBeGreaterThan(0);
+  expect(messageTexts(events)).toEqual([posterUseMessage()]);
   expect(changedFlags(events)).toEqual([POSTER_FLAG, REASON_FLAG]);
   expect(events).toContainEqual({
     type: 'actor-state-changed',

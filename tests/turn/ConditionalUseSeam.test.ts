@@ -6,13 +6,8 @@
 
 import { describe, expect, it } from 'vitest';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
-import { lookHandler } from '../../src/core/commands/verbs/worldHandlers';
 import type { GameEvent } from '../../src/core/events/GameEvent';
-import type { GameState, GameStateDto } from '../../src/core/GameState';
-import { neutralContext } from '../../src/core/rules/ConditionContext';
-import { createConditionEvaluator } from '../../src/core/rules/ConditionEvaluator';
-import type { TurnContext } from '../../src/core/TurnContext';
-import { createWorld } from '../../src/core/World';
+import type { GameStateDto } from '../../src/core/GameState';
 import {
   authoredBundle,
   authoredGame,
@@ -20,39 +15,6 @@ import {
   gameplaySnapshot,
   readSave,
 } from '../fixtures/authored';
-import { FakeRandom } from '../fixtures/persistence';
-
-type RoomMessage = Extract<GameEvent, { type: 'message' }>;
-
-// The approved reprint is the room-description effect `look` emits for the
-// post-effect state. Derive it from that seam rather than pinning prose.
-function expectedRoomText(state: GameState): RoomMessage {
-  const context: TurnContext = {
-    ...neutralContext(authoredBundle, state),
-    world: createWorld({
-      bundle: authoredBundle,
-      evaluator: createConditionEvaluator(),
-      random: new FakeRandom([0]),
-    }),
-  };
-  const [effect] = lookHandler({ kind: 'look' }, context);
-  if (
-    effect === undefined ||
-    effect.kind !== 'message' ||
-    effect.roomDescription !== true ||
-    effect.lines === undefined
-  ) {
-    throw new Error(
-      'Fixture: look must produce a room-description effect with lines.',
-    );
-  }
-  return {
-    type: 'message',
-    text: effect.text,
-    roomDescription: true,
-    lines: effect.lines,
-  };
-}
 
 const RECORDS_ROOM = 'room-assistance-records';
 const DEMONSTRATION_ROOM = 'room-assistance-demonstration';
@@ -367,21 +329,7 @@ describe('authored conditional use seam', () => {
         flags: { [CHOICE_FLAG]: true },
       }),
     );
-    const roomText = expectedRoomText(
-      authoredState({ ...targeted.after, roomId: RECORDS_ROOM }),
-    );
-    expect(messages(targeted.batch)).toEqual([roomText.text, posterMessage]);
-    const reprints = targeted.batch.filter(
-      (event): event is RoomMessage =>
-        event.type === 'message' && event.roomDescription === true,
-    );
-    expect(reprints).toEqual([roomText]);
-    const reprint = reprints[0];
-    if (reprint === undefined) {
-      throw new Error('Fixture: the room-text reprint is missing.');
-    }
-    expect(reprint.lines).toEqual(roomText.lines);
-    expect(reprint.lines?.length).toBeGreaterThan(0);
+    expect(messages(targeted.batch)).toEqual([posterMessage]);
     expect(flagChanges(targeted.batch)).toEqual([
       { flag: 'priya-poster-gill-sans', value: true },
       { flag: 'priya-reasoning-recovered', value: true },
