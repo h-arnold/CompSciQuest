@@ -68,6 +68,8 @@ the current turn context. It is a superset of the existing `Precondition`.
 export type Condition =
   | { readonly kind: 'flag-set'; readonly flag: string }
   | { readonly kind: 'has-item'; readonly itemId: string }
+  | { readonly kind: 'item-open'; readonly itemId: string }
+  | { readonly kind: 'item-unlocked'; readonly itemId: string }
   | { readonly kind: 'visited-room'; readonly roomId: string }
   | { readonly kind: 'in-room'; readonly roomId: string }
   | {
@@ -126,6 +128,12 @@ increments are owned by
 `quiz-passed` reads the flag `quiz-passed:<quizId>`, which the quiz's `onPass`
 effects must set with `set-flag`. There is no other writer.
 
+`item-open` reads `open:<itemId>` and `item-unlocked` reads `unlocked:<itemId>`
+from `state.flags`
+([storage-schema.md §3.3](storage-schema.md#33-invariants)). Both are literal
+conditions: the entailment key is `<kind>:<itemId>`, so one entails only the
+same kind and item ID.
+
 Rules: conditions are pure; missing flags/IDs evaluate to `false`, never throw
 (`noUncheckedIndexedAccess`); the same evaluator powers pre-turn validation and
 post-turn reaction checks.
@@ -141,19 +149,20 @@ fields are admitted), recurses through `all`, `any` and `not`, requires a
 non-empty `of` array for `all`/`any` and a single condition object for `not`,
 and rejects an empty `counter-at-least` key. Per kind it checks:
 
-| Kind                      | Checked                                                                                                                                                       |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `flag-set`                | `flag` a non-empty string; a producer is `flag-graph`'s concern ([content-toolchain.md §4](content-toolchain.md#4-validation))                                |
-| `has-item`                | `itemId` is a declared item                                                                                                                                   |
-| `visited-room`, `in-room` | `roomId` is a declared room                                                                                                                                   |
-| `in-area`                 | `worldId` is a declared world and `areaId` an area in that world                                                                                              |
-| `topic-complete`          | `topicId` is a declared spec topic (catalogue membership, so an unreferenced declared topic resolves)                                                         |
-| `npc-knows`               | `actorId` is a declared actor; `topicId` a non-empty string only — `knownTopics` is an open namespace ([npcs.md §4](npcs.md#4-conversation-flow))             |
-| `actor-state`             | `actorId` is a declared actor and `stateId` a declared actor state; the flat catalogue declares no actor ownership                                            |
-| `in-node`                 | `actorId` is a declared actor and `nodeId` a declared conversation node                                                                                       |
-| `puzzle-solved`           | `puzzleId` is a declared puzzle                                                                                                                               |
-| `quiz-passed`             | `quizId` is a declared quiz                                                                                                                                   |
-| `counter-at-least`        | `key` a non-empty string and `value` a finite number; the counter namespace is unchecked ([storage-schema.md §4](storage-schema.md#4-counters-and-stuckness)) |
+| Kind                         | Checked                                                                                                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `flag-set`                   | `flag` a non-empty string; a producer is `flag-graph`'s concern ([content-toolchain.md §4](content-toolchain.md#4-validation))                                |
+| `has-item`                   | `itemId` is a declared item                                                                                                                                   |
+| `item-open`, `item-unlocked` | `itemId` is a declared item                                                                                                                                   |
+| `visited-room`, `in-room`    | `roomId` is a declared room                                                                                                                                   |
+| `in-area`                    | `worldId` is a declared world and `areaId` an area in that world                                                                                              |
+| `topic-complete`             | `topicId` is a declared spec topic (catalogue membership, so an unreferenced declared topic resolves)                                                         |
+| `npc-knows`                  | `actorId` is a declared actor; `topicId` a non-empty string only — `knownTopics` is an open namespace ([npcs.md §4](npcs.md#4-conversation-flow))             |
+| `actor-state`                | `actorId` is a declared actor and `stateId` a declared actor state; the flat catalogue declares no actor ownership                                            |
+| `in-node`                    | `actorId` is a declared actor and `nodeId` a declared conversation node                                                                                       |
+| `puzzle-solved`              | `puzzleId` is a declared puzzle                                                                                                                               |
+| `quiz-passed`                | `quizId` is a declared quiz                                                                                                                                   |
+| `counter-at-least`           | `key` a non-empty string and `value` a finite number; the counter namespace is unchecked ([storage-schema.md §4](storage-schema.md#4-counters-and-stuckness)) |
 
 ## 4. Trigger
 

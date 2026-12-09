@@ -234,7 +234,7 @@ describe('targeted put resolution (TP-RES-01 to TP-RES-23)', () => {
     // and the named line needs an open container target.
     const scene = putScene({
       target: targetItem([]),
-      flags: { [`container-open:${TARGET_ID}`]: true },
+      flags: { [`open:${TARGET_ID}`]: true },
     });
 
     const effects = runPut(scene);

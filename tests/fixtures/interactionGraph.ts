@@ -380,7 +380,7 @@ export function tableSources(): GraphSources {
       {
         itemId: 'item-register-cache',
         roomId: 'room-binary-hall',
-        requires: ['container-unlocked:item-plate-mount'],
+        requires: ['unlocked:item-plate-mount'],
         setsFlag: 'cache-calibrated',
       },
     ],

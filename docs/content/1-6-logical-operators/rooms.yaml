@@ -537,6 +537,7 @@ items:
     name: ornament box
     aliases: [ornament box, mantelpiece box]
     portable: false
+    fixture: container
     description: >-
       A rosewood box on the mantelpiece, its lid inlaid with interlocking rings
       and its little brass keyhole empty. Something inside shifts when you lift
@@ -545,7 +546,7 @@ items:
     initialRoom: room-boole-study
     authoring:
       useNotes: >-
-        OPEN sets container-open:item-ornament-box and reveals item-wooden-goose
+        OPEN sets open:item-ornament-box and reveals item-wooden-goose
         with the engine's generated reveal line. Sets no other flag.
 
   - id: item-wooden-goose
@@ -1257,6 +1258,7 @@ items:
     name: door
     aliases: [door, bolted door, back door]
     portable: false
+    fixture: door
     refusalText: >-
       The door stays in its frame. The bolt is the only part of it that moves,
       and it is not moving for you.
@@ -1703,6 +1705,7 @@ items:
     name: prompt press
     aliases: [prompt press, printing press]
     portable: false
+    fixture: container
     description:
       default: >-
         An iron printing press, taller than you, with a platen that lowers like a

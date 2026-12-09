@@ -58,6 +58,11 @@ export function emitRoomEdges(context: Context): void {
         preconditions: list(exit['preconditions']),
         ...(typeof blocked === 'string' && { blockedText: blocked }),
       });
+      // Exit preconditions enter the same condition hub as every other
+      // canonical condition, so a kind the hub knows links from the room.
+      visitCondition(exit['preconditions'], (condition) =>
+        linksForCondition(context, id, condition),
+      );
     }
   }
 }
@@ -117,27 +122,18 @@ function emitPutEdges(
   }
 }
 
-// An unlock row is declared on its target and names the accepted key. A row
-// emits `acts-on` from the key to the target and anchors its effect edges on
-// the key, so the target never draws a self-loop (content-toolchain.md §8).
-function emitUnlockKeyEdges(
+// `unlockedBy` is declared on its target and names the accepted keys. Each key
+// emits `acts-on` from the key to the target; the list carries no effects, so
+// there is nothing to anchor on the key (content-toolchain.md §8).
+function emitUnlockedByEdges(
   context: Context,
   id: string,
   keys: readonly unknown[],
 ): void {
   for (const key of keys) {
-    if (!isRecord(key)) continue;
-    const keyItemId = asText(key['itemId']);
+    const keyItemId = asText(key);
     if (keyItemId.length > 0) {
-      addLink(context, keyItemId, id, 'acts-on', {
-        targetId: id,
-        effects: list(key['effects']),
-      });
-    }
-    const anchor = keyItemId.length > 0 ? keyItemId : id;
-    const effects = list(key['effects']);
-    for (const effect of effects) {
-      if (isRecord(effect)) linksForEffect(context, anchor, effect);
+      addLink(context, keyItemId, id, 'acts-on', { targetId: id });
     }
   }
 }
@@ -149,7 +145,7 @@ export function emitItemEdges(context: Context): void {
     emitOwnership(context, entry, id);
     emitUseEdges(context, id, list(entry['targetedUses']));
     emitPutEdges(context, id, list(entry['targetedPuts']));
-    emitUnlockKeyEdges(context, id, list(entry['unlockKeys']));
+    emitUnlockedByEdges(context, id, list(entry['unlockedBy']));
   }
 }
 

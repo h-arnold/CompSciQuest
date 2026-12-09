@@ -225,7 +225,7 @@ counterplay are noted where they matter.
   cat, the practice key moves from the closed cabinet to the room, and the hat
   leaves play. Then
   `take practice key` and `unlock practice key with practice cabinet`; the
-  cabinet declares the practice key through `unlockKeys`, so a wrong carried
+  cabinet declares the practice key through `unlockedBy`, so a wrong carried
   key refuses in world and changes nothing. The unlock accepts the item-first
   form and the same command with `with`, does not consume the key, and prints
   the cabinet's authored `unlockText`, the AI's faint compliment.

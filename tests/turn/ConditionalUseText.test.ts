@@ -546,7 +546,7 @@ describe('conditional item text — handler-time timing (CT-ITEM-19)', () => {
 
     const keyId = 'item-ct-key';
     const cabinetId = 'item-ct-cabinet';
-    const unlockFlag = `container-unlocked:${cabinetId}`;
+    const unlockFlag = `unlocked:${cabinetId}`;
     const cabinet = ctItem({
       id: cabinetId,
       name: 'ct cabinet',

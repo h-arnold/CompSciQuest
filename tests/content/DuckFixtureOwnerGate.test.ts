@@ -69,7 +69,7 @@ describe('fixture owners at the content-ids gate (content-toolchain.md §4)', ()
   it('DUCK-08: a declared non-portable item fixture is accepted as the initial owner', async () => {
     const { validateCards } = await loadValidation();
     const input = cards([
-      item(FIXTURE_ITEM_ID, { portable: false }),
+      item(FIXTURE_ITEM_ID, { portable: false, fixture: 'container' }),
       item(DUCK_ITEM_ID, { initialRoom: FIXTURE_ITEM_ID }),
     ]);
 

@@ -170,7 +170,7 @@ describe('targeted-put row validation (targeted-puts plan §2, Slice 3)', () => 
     // The engine lock flag keeps the flag-graph gate silent so the only
     // finding is the unsupported-key one.
     const findings = await findingsFor(
-      row(`roomId: ${ROOM_ID}, requires: [door-unlocked:${PUT_ITEM_ID}]`),
+      row(`roomId: ${ROOM_ID}, requires: [unlocked:${PUT_ITEM_ID}]`),
     );
     expect(onlyFinding(findings).message).toContain('requires');
   });

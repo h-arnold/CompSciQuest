@@ -106,6 +106,7 @@ function transportItems(): readonly ItemDefinition[] {
       portable: false,
       description: 'A small practice cabinet.',
       initialRoom: ROOM_ID,
+      fixture: 'container',
     },
     {
       id: BLOCK_ID,
@@ -220,10 +221,10 @@ export function transportState(options: TransportStateOptions = {}): GameState {
       ],
       flags: {
         ...(options.open === true && {
-          [`container-open:${CABINET_ID}`]: true,
+          [`open:${CABINET_ID}`]: true,
         }),
         ...(options.unlocked === true && {
-          [`container-unlocked:${CABINET_ID}`]: true,
+          [`unlocked:${CABINET_ID}`]: true,
         }),
       },
     }),

@@ -11483,8 +11483,8 @@
       }
     },
     {
-      "id": "content_container_unlocked_item_assistance_practice_cabinet",
-      "label": "container-unlocked:item-assistance-practice-cabinet",
+      "id": "content_unlocked_item_assistance_practice_cabinet",
+      "label": "unlocked:item-assistance-practice-cabinet",
       "source_file": "src/content/authored/rooms.ts",
       "source_location": "L31",
       "file_type": "code",
@@ -12357,7 +12357,7 @@
     },
     {
       "source": "content_item_assistance_practice_cabinet",
-      "target": "content_container_unlocked_item_assistance_practice_cabinet",
+      "target": "content_unlocked_item_assistance_practice_cabinet",
       "relation": "sets-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/items.ts",
@@ -12365,7 +12365,7 @@
       "_origin": "derived",
       "metadata": {
         "producer": "engine-unlock-verb",
-        "flag": "container-unlocked:item-assistance-practice-cabinet",
+        "flag": "unlocked:item-assistance-practice-cabinet",
         "itemId": "item-assistance-practice-cabinet"
       }
     },
@@ -13175,6 +13175,19 @@
       }
     },
     {
+      "source": "content_room_switch_gallery",
+      "target": "content_master_set",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L6",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "master-set"
+      }
+    },
+    {
       "source": "content_room_relay_hall",
       "target": "content_room_switch_gallery",
       "relation": "exits-to",
@@ -13224,6 +13237,19 @@
     },
     {
       "source": "content_room_relay_hall",
+      "target": "content_counting_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L7",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "counting-done"
+      }
+    },
+    {
+      "source": "content_room_relay_hall",
       "target": "content_room_signal_vault",
       "relation": "exits-to",
       "confidence": "EXTRACTED",
@@ -13244,6 +13270,19 @@
     },
     {
       "source": "content_room_relay_hall",
+      "target": "content_marks_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L7",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "marks-done"
+      }
+    },
+    {
+      "source": "content_room_relay_hall",
       "target": "content_room_archive_loft",
       "relation": "exits-to",
       "confidence": "EXTRACTED",
@@ -13260,6 +13299,19 @@
           }
         ],
         "blockedText": "The lift door stays shut. The vault has not been signed off."
+      }
+    },
+    {
+      "source": "content_room_relay_hall",
+      "target": "content_signals_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L7",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "signals-done"
       }
     },
     {
@@ -13336,6 +13388,19 @@
           }
         ],
         "blockedText": "The west port stays dark. The archive is not packed."
+      }
+    },
+    {
+      "source": "content_room_archive_loft",
+      "target": "content_archive_packed",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L11",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "archive-packed"
       }
     },
     {
@@ -13425,6 +13490,19 @@
             "flag": "demo-on-record"
           }
         ]
+      }
+    },
+    {
+      "source": "content_room_pattern_bureau",
+      "target": "content_demo_on_record",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L14",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "demo-on-record"
       }
     },
     {
@@ -13544,6 +13622,71 @@
             "flag": "rogue-thread-filed"
           }
         ]
+      }
+    },
+    {
+      "source": "content_room_warp_walk",
+      "target": "content_threading_ordered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "threading-ordered"
+      }
+    },
+    {
+      "source": "content_room_warp_walk",
+      "target": "content_colours_lifted",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "colours-lifted"
+      }
+    },
+    {
+      "source": "content_room_warp_walk",
+      "target": "content_weft_counted",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "weft-counted"
+      }
+    },
+    {
+      "source": "content_room_warp_walk",
+      "target": "content_condition_plate_set",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "condition-plate-set"
+      }
+    },
+    {
+      "source": "content_room_warp_walk",
+      "target": "content_rogue_thread_filed",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L15",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "rogue-thread-filed"
       }
     },
     {
@@ -13828,6 +13971,58 @@
       }
     },
     {
+      "source": "content_room_boole_study",
+      "target": "content_item_sigil_dot",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L24",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-dot"
+      }
+    },
+    {
+      "source": "content_room_boole_study",
+      "target": "content_item_sigil_plus",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L24",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-plus"
+      }
+    },
+    {
+      "source": "content_room_boole_study",
+      "target": "content_item_sigil_negation",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L24",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-negation"
+      }
+    },
+    {
+      "source": "content_room_boole_study",
+      "target": "content_item_sigil_xor",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L24",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-xor"
+      }
+    },
+    {
       "source": "content_room_servants_hall",
       "target": "content_room_entrance_hall",
       "relation": "exits-to",
@@ -13927,6 +14122,58 @@
           }
         ],
         "blockedText": "The north door is shut. Its brass studs are cold, and something behind it is not ready to be seen."
+      }
+    },
+    {
+      "source": "content_room_notation_cabinet",
+      "target": "content_item_sigil_dot",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L28",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-dot"
+      }
+    },
+    {
+      "source": "content_room_notation_cabinet",
+      "target": "content_item_sigil_plus",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L28",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-plus"
+      }
+    },
+    {
+      "source": "content_room_notation_cabinet",
+      "target": "content_item_sigil_negation",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L28",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-negation"
+      }
+    },
+    {
+      "source": "content_room_notation_cabinet",
+      "target": "content_item_sigil_xor",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L28",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-sigil-xor"
       }
     },
     {
@@ -17153,8 +17400,7 @@
       "source_location": "L150",
       "_origin": "derived",
       "metadata": {
-        "targetId": "item-assistance-practice-cabinet",
-        "effects": []
+        "targetId": "item-assistance-practice-cabinet"
       }
     },
     {
@@ -38274,19 +38520,6 @@
       }
     },
     {
-      "source": "content_room_archive_loft",
-      "target": "content_archive_packed",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/rooms.ts",
-      "source_location": "L11",
-      "_origin": "derived",
-      "metadata": {
-        "conditionKind": "flag-set",
-        "flag": "archive-packed"
-      }
-    },
-    {
       "source": "content_room_servants_hall",
       "target": "content_or_burner_lit",
       "relation": "requires-flag",
@@ -38418,7 +38651,7 @@
     },
     {
       "source": "content_room_assistance_demonstration",
-      "target": "content_container_unlocked_item_assistance_practice_cabinet",
+      "target": "content_unlocked_item_assistance_practice_cabinet",
       "relation": "requires-flag",
       "confidence": "EXTRACTED",
       "source_file": "src/content/authored/rooms.ts",
@@ -38426,7 +38659,7 @@
       "_origin": "derived",
       "metadata": {
         "conditionKind": "flag-set",
-        "flag": "container-unlocked:item-assistance-practice-cabinet"
+        "flag": "unlocked:item-assistance-practice-cabinet"
       }
     },
     {

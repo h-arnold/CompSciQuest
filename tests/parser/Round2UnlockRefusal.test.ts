@@ -200,7 +200,7 @@ describe('WR2-B2 — item-first unlock preservation contract (application-and-ui
 
     expect(effects).toContainEqual({
       kind: 'set-flag',
-      flag: `container-unlocked:${W7_CABINET_ID}`,
+      flag: `unlocked:${W7_CABINET_ID}`,
       value: true,
     });
     expect(messageTexts(effects)).toEqual(['You unlock it.']);

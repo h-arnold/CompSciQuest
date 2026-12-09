@@ -32,7 +32,9 @@ export interface InteractionGraphSources {
   readonly interactionTablesText?: string;
 }
 
-const ENGINE_PRODUCED_PREFIXES = ['door-unlocked:', 'container-unlocked:'];
+// Set by the unlock verb in src/core/commands/verbs, not by any card. Shared
+// with the flag-graph gate, which accepts these flags as produced.
+export const ENGINE_PRODUCED_PREFIXES = ['unlocked:'];
 const TABLES_FILE = 'src/core/commands/interactionTables.ts';
 
 type TableName =
@@ -236,8 +238,8 @@ export function emitTableEdges(
   }
 }
 
-// The unlock verbs set '<prefix>-unlocked:<itemId>' at runtime; a flag a card
-// or table names gets its producer edge from the container item node.
+// The unlock verb sets 'unlocked:<itemId>' at runtime; a flag a card or table
+// names gets its producer edge from the fixture item node.
 export function emitEngineVerbEdges(context: Context): void {
   for (const node of context.nodes) {
     if (node.metadata['node_type'] !== 'flag') continue;

@@ -384,7 +384,7 @@ describe('SaveManager persistence contracts', () => {
     const newerVersion = JSON.stringify({ ...makeEnvelope(), version: 2 });
     const wrongType = envelopeText({ ...makeStateDto(), turn: 'four' });
     const missingContent = envelopeText(
-      makeStateDto({ flags: { 'door-open:missing-door': true } }),
+      makeStateDto({ flags: { 'open:missing-door': true } }),
     );
 
     expect(manager.validate(newerVersion)).toEqual({

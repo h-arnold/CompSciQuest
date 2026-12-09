@@ -91,7 +91,7 @@ const PUZZLE_SOLVED_EVENTS: readonly GameEvent[] = [
 // Bookkeeping/internal-state arms from the canonical GameEvent union. Their
 // state reaches panels through GameViewData, never the transcript.
 const INTERNAL_STATE_EVENTS: readonly GameEvent[] = [
-  { type: 'flag-changed', flag: 'door-open:door-1', value: true },
+  { type: 'flag-changed', flag: 'open:door-1', value: true },
   {
     type: 'item-moved',
     itemId: 'lamp',

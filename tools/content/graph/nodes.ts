@@ -122,27 +122,12 @@ function collectPutFlags(
   }
 }
 
-// An unlock row is declared on its target and its effects belong to the key's
-// action, but the row is authored on the target, so the declaring item owns the
-// flag entry (content-toolchain.md §8).
-function collectUnlockKeyFlags(
-  context: Context,
-  id: string,
-  keys: readonly unknown[],
-): void {
-  for (const key of keys) {
-    if (!isRecord(key)) continue;
-    registerEffectFlags(context, key['effects'], 'unlockKeys', id);
-  }
-}
-
 export function collectFlagsFromItems(context: Context): void {
   const items = context.build.catalogues.items;
   for (const entry of items) {
     const id = asText(entry['id']);
     collectUseFlags(context, id, list(entry['targetedUses']));
     collectPutFlags(context, id, list(entry['targetedPuts']));
-    collectUnlockKeyFlags(context, id, list(entry['unlockKeys']));
   }
 }
 
