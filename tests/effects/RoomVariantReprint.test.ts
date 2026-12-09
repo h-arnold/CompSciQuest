@@ -11,10 +11,14 @@ import { describe, expect, it } from 'vitest';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import type { RoomDefinition } from '../../src/content/RoomDefinition';
+import type { Quiz } from '../../src/core/combat/Quiz';
 import { lookHandler } from '../../src/core/commands/verbs/worldHandlers';
+import { createEffectApplier } from '../../src/core/effects/EffectApplier';
+import type { Effect } from '../../src/core/effects/Effect';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameState } from '../../src/core/GameState';
 import { activeTopicsFor } from '../../src/core/npcs/TopicMenu';
+import type { Puzzle } from '../../src/core/puzzles/Puzzle';
 import type { Condition } from '../../src/core/rules/Condition';
 import type { TurnContext } from '../../src/core/TurnContext';
 import { formatEvent } from '../../src/ui/formatEvent';
@@ -60,6 +64,14 @@ const VARIANT_DESCRIPTION = `The registry counter carries the \${item:${LEDGER_I
 const OTHER_DEFAULT_DESCRIPTION = 'The store is empty.';
 const OTHER_VARIANT_DESCRIPTION = `The store opens with a \${item:${LEDGER_ID}} inside.`;
 
+// ROOM-VARIANT-REPRINT-02 fixture facts. None matches an authored arrival or
+// ward ID, so a reprint cannot pass by recognising a content ID.
+const WEIGHT_ID = 'rvr-counter-weight';
+const STAMP_ID = 'rvr-spare-stamp';
+const QUIZ_ID = 'rvr-check-one';
+const PUZZLE_ID = 'rvr-latch-one';
+const QUIZ_FLAG = `quiz-passed:${QUIZ_ID}`;
+
 const LEDGER: ItemDefinition = {
   id: LEDGER_ID,
   name: 'Ledger',
@@ -69,11 +81,44 @@ const LEDGER: ItemDefinition = {
   initialRoom: CURRENT_ROOM,
 };
 
+function factItem(id: string): ItemDefinition {
+  return {
+    id,
+    name: id,
+    aliases: [],
+    portable: true,
+    description: id,
+    initialRoom: CURRENT_ROOM,
+  };
+}
+const WEIGHT = factItem(WEIGHT_ID);
+const STAMP = factItem(STAMP_ID);
+const PASSED_QUIZ: Quiz = {
+  id: QUIZ_ID,
+  actorId: FIRST_ACTOR_ID,
+  topicId: TOPIC_ID,
+  score: 0,
+  questionIds: [],
+  passMark: 1,
+  onPass: [],
+  onFail: [],
+};
+const LATCH_PUZZLE: Puzzle = {
+  id: PUZZLE_ID,
+  requirements: [],
+  onSolve: [],
+  score: 0,
+  dependsOn: [],
+};
+
 function flagSetWhen(flag: string): Condition {
   return { kind: 'flag-set', flag };
 }
 
-function reprintRooms(currentWhen: Condition): readonly RoomDefinition[] {
+function reprintRooms(
+  currentWhen: Condition,
+  otherWhen: Condition = flagSetWhen(OTHER_FLAG),
+): readonly RoomDefinition[] {
   return [
     {
       id: CURRENT_ROOM,
@@ -93,9 +138,7 @@ function reprintRooms(currentWhen: Condition): readonly RoomDefinition[] {
       title: 'Store',
       description: {
         default: OTHER_DEFAULT_DESCRIPTION,
-        variants: [
-          { when: flagSetWhen(OTHER_FLAG), text: OTHER_VARIANT_DESCRIPTION },
-        ],
+        variants: [{ when: otherWhen, text: OTHER_VARIANT_DESCRIPTION }],
       },
       exits: [
         { direction: 'south', targetRoomId: CURRENT_ROOM, preconditions: [] },
@@ -188,6 +231,46 @@ function reprintState(
       ],
     },
   });
+}
+
+interface FactOptions {
+  readonly items?: readonly ItemDefinition[];
+  readonly otherWhen?: Condition;
+  readonly quizzes?: readonly Quiz[];
+  readonly puzzles?: readonly Puzzle[];
+}
+
+// The smallest real seam: apply one fact-changing effect to a fixture state
+// and read the emitted stream. No turn, storage or clock is involved.
+function factBundle(
+  currentWhen: Condition,
+  options: FactOptions = {},
+): ContentBundle {
+  return {
+    ...reprintBundle(currentWhen, OTHER_FLAG),
+    rooms: catalogueOf(reprintRooms(currentWhen, options.otherWhen)),
+    items: catalogueOf(options.items ?? [LEDGER]),
+    quizzes: catalogueOf(options.quizzes ?? []),
+    puzzles: catalogueOf(options.puzzles ?? []),
+  };
+}
+
+function factEvents(bundle: ContentBundle, state: GameState, effect: Effect) {
+  return createEffectApplier(state, {
+    bundle,
+    random: new FakeRandom([0]),
+  }).apply(effect);
+}
+
+function expectFactReprint(
+  events: readonly GameEvent[],
+  expected: RoomMessage,
+): RoomMessage {
+  expect(roomMessagesOf(events)).toEqual([expected]);
+  const reprint = roomMessagesOf(events)[0];
+  if (reprint === undefined) throw new Error('Fixture: no room message.');
+  expect(reprint.lines?.length).toBeGreaterThan(0);
+  return reprint;
 }
 
 // A full conversation turn is the ordering seam: respondToTopic() pushes
@@ -409,5 +492,109 @@ describe('ROOM-VARIANT-REPRINT-01 — current-room block reprint on a variant fl
     const formatted = formatEvent(reprint, bundle).join('\n');
     expect(formatted).toContain(`\${entity-item:${LEDGER.name}}`);
     expect(formatted).not.toContain('${item:');
+  });
+});
+
+// The primary event keeps its count and owner fields; its position anchors the
+// reprint ordering assertion in each row below.
+function expectSoleEvent<T extends GameEvent['type']>(
+  events: readonly GameEvent[],
+  type: T,
+  fields: Partial<Extract<GameEvent, { type: T }>>,
+): number {
+  const found = events.filter((event) => event.type === type);
+  expect(found).toHaveLength(1);
+  expect(found[0]).toMatchObject(fields);
+  return events.findIndex((event) => event.type === type);
+}
+
+describe('ROOM-VARIANT-REPRINT-02 — reprint on any consumed fact kind change', () => {
+  it('ROOM-VARIANT-REPRINT-02-01: a consumed has-item fact reprints after its item-moved event', () => {
+    const when: Condition = {
+      kind: 'all',
+      of: [
+        { kind: 'not', of: flagSetWhen(UNRELATED_FLAG) },
+        { kind: 'has-item', itemId: WEIGHT_ID },
+      ],
+    };
+    const bundle = factBundle(when, { items: [LEDGER, WEIGHT] });
+    const state = reprintState(CURRENT_ROOM);
+    const effect: Effect = { kind: 'grant-item', itemId: WEIGHT_ID };
+    const events = factEvents(bundle, state, effect);
+    const expected = lookMessageEventFor(bundle, state);
+    const primary = expectSoleEvent(events, 'item-moved', {
+      itemId: WEIGHT_ID,
+      fromOwnerId: 'world',
+      toOwnerId: 'player',
+    });
+    const reprint = expectFactReprint(events, expected);
+    expect(events.indexOf(reprint)).toBe(primary + 1);
+  });
+
+  it('ROOM-VARIANT-REPRINT-02-02: a consumed quiz-passed fact reprints after quiz-ended', () => {
+    const when: Condition = { kind: 'quiz-passed', quizId: QUIZ_ID };
+    const bundle = factBundle(when, { quizzes: [PASSED_QUIZ] });
+    const state = reprintState(CURRENT_ROOM, { [QUIZ_FLAG]: true });
+    const effect: Effect = {
+      kind: 'end-quiz',
+      quizId: QUIZ_ID,
+      passed: true,
+      reason: 'pass mark met',
+    };
+    const events = factEvents(bundle, state, effect);
+    const expected = lookMessageEventFor(bundle, state);
+    const primary = expectSoleEvent(events, 'quiz-ended', {
+      quizId: QUIZ_ID,
+      passed: true,
+      reason: 'pass mark met',
+    });
+    const buffered = events.filter(
+      (event) => event.type === 'actor-state-changed',
+    );
+    expect(buffered).toHaveLength(1);
+    const reprint = expectFactReprint(events, expected);
+    expect(events.indexOf(reprint)).toBeGreaterThan(primary);
+  });
+
+  it('ROOM-VARIANT-REPRINT-02-03: a consumed puzzle-solved fact reprints after puzzle-solved', () => {
+    const when: Condition = { kind: 'puzzle-solved', puzzleId: PUZZLE_ID };
+    const bundle = factBundle(when, { puzzles: [LATCH_PUZZLE] });
+    const state = reprintState(CURRENT_ROOM);
+    const effect: Effect = { kind: 'set-puzzle-solved', puzzleId: PUZZLE_ID };
+    const events = factEvents(bundle, state, effect);
+    const expected = lookMessageEventFor(bundle, state);
+    const primary = expectSoleEvent(events, 'puzzle-solved', {
+      puzzleId: PUZZLE_ID,
+    });
+    const reprint = expectFactReprint(events, expected);
+    expect(events.indexOf(reprint)).toBeGreaterThan(primary);
+  });
+
+  it('ROOM-VARIANT-REPRINT-02-04: a fact no current-room variant consumes emits no reprint', () => {
+    const currentWhen: Condition = { kind: 'has-item', itemId: WEIGHT_ID };
+    const otherWhen: Condition = { kind: 'has-item', itemId: STAMP_ID };
+    const bundle = factBundle(currentWhen, {
+      items: [LEDGER, STAMP],
+      otherWhen,
+      quizzes: [PASSED_QUIZ],
+      puzzles: [LATCH_PUZZLE],
+    });
+    const state = reprintState(CURRENT_ROOM, { [QUIZ_FLAG]: true });
+    const before = lookMessageEventFor(bundle, state);
+    const cases: readonly Effect[] = [
+      { kind: 'grant-item', itemId: STAMP_ID },
+      { kind: 'end-quiz', quizId: QUIZ_ID, passed: true, reason: 'done' },
+      { kind: 'set-puzzle-solved', puzzleId: PUZZLE_ID },
+    ];
+    const primaryTypes = ['item-moved', 'quiz-ended', 'puzzle-solved'] as const;
+    for (const [index, effect] of cases.entries()) {
+      const events = factEvents(bundle, state, effect);
+      expect(roomMessagesOf(events)).toEqual([]);
+      expect(lookMessageEventFor(bundle, state)).toEqual(before);
+      const primary = events.filter(
+        (event) => event.type === primaryTypes[index],
+      );
+      expect(primary).toHaveLength(1);
+    }
   });
 });
