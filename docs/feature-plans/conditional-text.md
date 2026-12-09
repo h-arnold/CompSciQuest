@@ -98,9 +98,9 @@ export type ConditionalText =
     };
 ```
 
-`RoomDefinition.description` and the item fields above become
-`ConditionalText`, as does each `ConversationTopic.responses` entry
-([npcs.md §2](../developer/npcs.md#2-model) owns the topic shape).
+`RoomDefinition.description`, `SceneryDefinition.description` and the item
+fields above become `ConditionalText`, as does each `ConversationTopic.responses`
+entry ([npcs.md §2](../developer/npcs.md#2-model) owns the topic shape).
 
 Item text has one resolved view:
 
@@ -405,8 +405,8 @@ exit['conditions']`, because raw cards use `conditions` until `bundleOf()`
   links the actor and the node. `counter-at-least` has no counter node kind, so
   it records a `counter-threshold` self-edge with its key and value, following
   the `change-lives` precedent. Variant field names added to `FIELD_PRIORITY`
-  are `description`, `useText`, `interactionText`, `refusalText` and
-  `unlockText`.
+  are `description`, `useText`, `interactionText`, `refusalText`, `unlockText`
+  and `responses`.
 
 ## Documentation
 

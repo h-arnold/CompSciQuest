@@ -54,8 +54,10 @@ owns the invocation.
 3. Draft each room description with the clue placements for its gates, then
    apply [§7 card format](../../../docs/developer/areas.md#7-card-format).
 4. Run `npm run content:validate` and fix every finding in this card.
-5. On a re-brief, keep clue and telegraph strings byte-identical and aliases
-   globally unique.
+5. On a re-brief, keep clue and telegraph strings byte-identical and keep alias
+   identity scoped: world-scope names globally unique, equivalence within one
+   scope
+   ([application-and-ui.md §5.2](../../../docs/developer/application-and-ui.md#52-verb-table-and-handler-signature)).
 
 ## Definition of done
 

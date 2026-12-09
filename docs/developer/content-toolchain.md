@@ -45,10 +45,18 @@ Cross-artefact meaning belongs to the gates in §4, not the schema.
 An item, actor or scenery `aliases` entry is a plain string or
 `{ name, scope }`; a plain string means world scope for items and actors and the
 owning room's scope for scenery. `scope` is `world`, `area`, a room ID or a list
-of room IDs; `area` means the area of the declaring card. The adapter parses each
-entry once through `parseAliasEntry` into the canonical `ScopedAlias`
+of room IDs; `area` means the area of the declaring card. `aliasEntryShape` in
+`tools/content/schema/shapes.ts` owns this authored shape and is reused for all
+three owners. The adapter parses each entry once through `parseAliasEntry` into
+the canonical `ScopedAlias`
 ([application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions)),
 so runtime and gates never re-parse an authored form.
+
+A room card carries no `aliases`: the key is retired and movement is by
+direction. `roomShape` is passthrough, so `retiredAliasFindings()` in
+`tools/content/schema/findings.ts` reports it as a finding beside the
+`blockedText` walk rather than letting it return silently
+([application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)).
 
 `rooms[].scenery` is optional and omitted when a room declares none. Each entry
 is `{ id, aliases, description }`: `id` identifies the fixture, `aliases` is the
@@ -534,6 +542,7 @@ flag named by `targetedPuts` carries `namedBy: targetedPuts`. When several
 fields name one flag the strongest wins, ranked in `FIELD_PRIORITY`
 (`tools/content/graph/types.ts`): `targetedUses` outranks `targetedPuts`, which
 outranks `preconditions`. The variant text fields rank `description` 10,
-`useText` 11, `interactionText` 12, `refusalText` 13 and `unlockText` 14. A state that no edge enters and no condition requires
+`useText` 11, `interactionText` 12, `refusalText` 13, `unlockText` 14 and
+`responses` 15, the conversation-topic response field. A state that no edge enters and no condition requires
 is a dead card, and a required flag with no setter is a soft-lock candidate —
 both are graph checks every writer runs before finishing a card set.

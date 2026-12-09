@@ -688,11 +688,14 @@ nothing and never falls through, so there is **no disambiguation prompt**. Every
 tier keeps the availability filters: items visible in the current room, actors
 seeded in the current state, scenery of the current room.
 
-A plain-string alias takes its owner's default scope: world for items and
-actors, the owning room for scenery. Alias identity is scoped: world-scope
-names stay globally unique, equivalence is checked within one scope, and a
-same-owner same-scope exact repeat fails while a cross-scope repeat is allowed.
-An article-led alias is rejected, because the command seam strips one article
+An alias entry is a plain string or `{ name, scope }`, where `scope` is
+`world`, `area`, a room ID or a list of room IDs. A plain string takes its
+owner's default scope: world for items and actors, the owning room for scenery.
+Alias identity is scoped: world-scope names stay globally unique, equivalence is
+checked within one scope, and a same-owner same-scope exact repeat fails while a
+cross-scope repeat is allowed. A scoped name equivalent to a world-scope name is
+allowed and warns once per (alias entry, world-scope name) pair (§3.3). An
+article-led alias is rejected, because the command seam strips one article
 before matching. A room scope's identity is set equality after de-duplication,
 so room order and repetition never split one scope into two. The command seam in
 `resolveGameCommand()` strips exactly one leading article (`the`, `a`, `an`)
@@ -717,9 +720,10 @@ resolves to an item. An unresolved phrase, an actor or a scenery name keeps the
 plain `look`. `look at` stays the `examine` alias.
 
 The verb and alias tables are engine constants (not content), but individual
-item/actor aliases come from content.
-A room card may declare `aliases`, but they are authoring-only: the generator
-drops them and `NameResolver` never resolves a room name.
+item/actor aliases come from content. Room `aliases` are retired: the schema
+reports `rooms[].aliases` as a retired key
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)), movement is
+by direction, and `NameResolver` never resolves a room name.
 
 `use <item> [on <target>]` is the canonical syntax and help line, and
 `turn`, `calibrate` and `ring` are its aliases. It resolves the whole noun phrase
@@ -1805,7 +1809,19 @@ export function createComposedReaction(
 ): ComposedReaction;
 ```
 
-`NameResolver.resolve` delegates to `resolveScopedName()` in `src/core/commands/NameScoping.ts`, which owns tier precedence, candidate filtering and the alias identity rule (§5.2).
+`NameResolver.resolve` delegates to `resolveScopedName()` in
+`src/core/commands/NameScoping.ts`, which owns tier precedence, candidate
+filtering and the alias identity rule (§5.2). It tries the room tier, then the
+area tier, then the world tier: an empty tier falls through, an ambiguous tier
+resolves nothing and never falls through, and a winning tier returns its owner.
+`resolveNameDetailed()` in `src/core/commands/NameMatching.ts` reports those
+three outcomes, and `resolveName()` wraps it for callers with a flat candidate
+list.
+
+An alias entry is a plain string or `{ name, scope }`; `NameScope` and
+`ScopedAlias` (§3.2) are its canonical DTO. A scoped name equivalent to a
+world-scope name is allowed and warns once per (alias entry, world-scope name)
+pair at the gate and at boot (§3.3).
 
 `RuleEngine.check` gates `go` through exit preconditions only (§5.1). When a
 precondition fails it emits one player-facing string: the exit's authored

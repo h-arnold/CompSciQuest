@@ -212,7 +212,6 @@ worlds:
 rooms:
   - id: room-cpu-lab
     title: The CPU Lab
-    aliases: [lab, cpu lab] # authoring-only; the generator drops room aliases
     description: >-
       ... # at most two paragraphs, usually 200–300 words, second person present (N4, N8)
     topicIds: [cpu-components]
@@ -245,13 +244,13 @@ items:
       useNotes: Which action sets which flag.
 ```
 
-`scenery` is optional and omitted when a room declares none. Each entry carries
-an `id`, an `aliases` array and a `description`. The first alias is the display
-name used in engine replies, so the player-facing name goes first. Alias entries
-use the same form as items and actors, except that a plain string defaults to the
-owning room's scope; an explicit `scope` overrides it. `description` is a
-covered text field, so it accepts a variant block; because one description is
-shown at a time, its variants must be pairwise exclusive
+`scenery` is a room-card field, optional and omitted when a room declares none.
+Each entry carries an `id`, an `aliases` array and a `description`. The first
+alias is the display name used in engine replies, so the player-facing name goes
+first. Alias entries use the same form as items and actors, except that a plain
+string defaults to the owning room's scope; an explicit `scope` overrides it.
+`description` is a covered text field, so it accepts a variant block; because
+one description is shown at a time, its variants must be pairwise exclusive
 ([content-toolchain.md §4](content-toolchain.md#4-validation)).
 
 A covered text field may be a plain string or a block with a required
@@ -340,7 +339,7 @@ room relies on a label or a guess-the-noun trap.
   the world).
 - Each room has an id, title, second-person present-tense block-scalar
   description of at most two paragraphs, usually 200–300 words unless extra
-  detail is warranted, aliases from the brief, `authoring.interesting`, at least one
+  detail is warranted, `authoring.interesting`, at least one
   `topicIds` entry (or `navigation-only`), and exits whose directions and
   targets exist; optional fields are omitted.
 - Every gate names at least two discoverable clue placements; no maze and no
