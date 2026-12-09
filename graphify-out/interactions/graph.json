@@ -10491,6 +10491,34 @@
       }
     },
     {
+      "id": "content_intake_ward_map_seen",
+      "label": "intake-ward-map-seen",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L201",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "assistance-ward/npcs.yaml",
+        "area_id": "assistance-ward",
+        "namedBy": "effects"
+      }
+    },
+    {
+      "id": "content_demonstration_bench_seen",
+      "label": "demonstration-bench-seen",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L208",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "assistance-ward/npcs.yaml",
+        "area_id": "assistance-ward",
+        "namedBy": "effects"
+      }
+    },
+    {
       "id": "content_mateo_system32_deleted",
       "label": "mateo-system32-deleted",
       "source_file": "src/content/authored/conversation-topics.ts",
@@ -11247,6 +11275,20 @@
       }
     },
     {
+      "id": "content_unlocked_item_assistance_practice_cabinet",
+      "label": "unlocked:item-assistance-practice-cabinet",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L31",
+      "file_type": "code",
+      "_origin": "derived",
+      "metadata": {
+        "node_type": "flag",
+        "card_path": "assistance-ward/rooms.yaml",
+        "area_id": "assistance-ward",
+        "namedBy": "description"
+      }
+    },
+    {
       "id": "content_lever_b_set",
       "label": "lever-b-set",
       "source_file": "src/core/commands/interactionTables.ts",
@@ -11924,6 +11966,20 @@
         "producer": "interaction-table",
         "table": "TAKE_INTERACTIONS",
         "roomId": "room-back-stairs"
+      }
+    },
+    {
+      "source": "content_item_assistance_practice_cabinet",
+      "target": "content_unlocked_item_assistance_practice_cabinet",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L151",
+      "_origin": "derived",
+      "metadata": {
+        "producer": "engine-unlock-verb",
+        "flag": "unlocked:item-assistance-practice-cabinet",
+        "itemId": "item-assistance-practice-cabinet"
       }
     },
     {
@@ -16914,6 +16970,41 @@
       }
     },
     {
+      "source": "content_item_assistance_practice_block",
+      "target": "content_item_assistance_practice_cabinet",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L152",
+      "_origin": "derived",
+      "metadata": {
+        "targetId": "item-assistance-practice-cabinet",
+        "roomId": "room-assistance-demonstration",
+        "requires": [],
+        "effects": [
+          {
+            "kind": "transfer-item",
+            "itemId": "item-assistance-practice-block",
+            "fromOwnerId": "room-assistance-demonstration",
+            "toOwnerId": "item-assistance-practice-cabinet"
+          }
+        ]
+      }
+    },
+    {
+      "source": "content_item_assistance_practice_block",
+      "target": "content_item_assistance_practice_block",
+      "relation": "transfers-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L152",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "transfer-item",
+        "itemId": "item-assistance-practice-block"
+      }
+    },
+    {
       "source": "content_item_assistance_practice_key",
       "target": "content_item_assistance_practice_cabinet",
       "relation": "acts-on",
@@ -17015,7 +17106,7 @@
           },
           {
             "kind": "message",
-            "text": "The cat coughs up a hairball with the practice key in it. It looks pleased with itself, and the key lies on the mat."
+            "text": "The cat coughs up a hairball with the practice key in it. It looks pleased with itself, and the key lies on the mat. Type `take practice key`, then `unlock practice key with practice cabinet`."
           }
         ]
       }
@@ -17128,7 +17219,7 @@
           },
           {
             "kind": "message",
-            "text": "The heading sits straight and the margins agree. Priya looks from the poster to the font in your hand. 'Gill Sans. Of course.' The REASON record is signed by the poster itself."
+            "text": "The heading sits straight and the margins agree. Priya looks from the poster to the font in your hand. 'Gill Sans. Of course.' The REASON record is signed by the poster itself. If the other three pupil records are also signed, type `talk-to ai` to start the orientation audit."
           }
         ]
       }
@@ -29439,6 +29530,20 @@
     },
     {
       "source": "content_topic_ai_ward_records",
+      "target": "content_intake_ward_map_seen",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L201",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "intake-ward-map-seen",
+        "value": true
+      }
+    },
+    {
+      "source": "content_topic_ai_ward_records",
       "target": "content_room_assistance_intake",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -29624,6 +29729,20 @@
         "effectKind": "set-actor-state",
         "actorId": "npc-the-ai",
         "stateId": "actorstate-ai-reluctant-guide"
+      }
+    },
+    {
+      "source": "content_topic_ai_ward_demonstration",
+      "target": "content_demonstration_bench_seen",
+      "relation": "sets-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L208",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "set-flag",
+        "flag": "demonstration-bench-seen",
+        "value": true
       }
     },
     {
@@ -38066,6 +38185,45 @@
       }
     },
     {
+      "source": "content_room_assistance_intake",
+      "target": "content_intake_ward_map_seen",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L30",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "intake-ward-map-seen"
+      }
+    },
+    {
+      "source": "content_room_assistance_intake",
+      "target": "content_nia_observation_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L30",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "nia-observation-recovered"
+      }
+    },
+    {
+      "source": "content_room_assistance_demonstration",
+      "target": "content_demonstration_bench_seen",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L31",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "demonstration-bench-seen"
+      }
+    },
+    {
       "source": "content_room_assistance_demonstration",
       "target": "content_cat_hatted",
       "relation": "requires-flag",
@@ -38076,6 +38234,175 @@
       "metadata": {
         "conditionKind": "flag-set",
         "flag": "cat-hatted"
+      }
+    },
+    {
+      "source": "content_room_assistance_demonstration",
+      "target": "content_mateo_reading_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L31",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "mateo-reading-recovered"
+      }
+    },
+    {
+      "source": "content_room_assistance_demonstration",
+      "target": "content_item_assistance_practice_key",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L31",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-assistance-practice-key"
+      }
+    },
+    {
+      "source": "content_room_assistance_demonstration",
+      "target": "content_unlocked_item_assistance_practice_cabinet",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L31",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "unlocked:item-assistance-practice-cabinet"
+      }
+    },
+    {
+      "source": "content_room_assistance_demonstration",
+      "target": "content_item_assistance_practice_block",
+      "relation": "references-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L31",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "has-item",
+        "itemId": "item-assistance-practice-block"
+      }
+    },
+    {
+      "source": "content_room_assistance_demonstration",
+      "target": "content_kofi_operation_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L31",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "kofi-operation-recovered"
+      }
+    },
+    {
+      "source": "content_room_assistance_demonstration",
+      "target": "content_kofi_base_on",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L31",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "kofi-base-on"
+      }
+    },
+    {
+      "source": "content_room_assistance_records",
+      "target": "content_priya_choice_taken",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L32",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "priya-choice-taken"
+      }
+    },
+    {
+      "source": "content_room_assistance_records",
+      "target": "content_priya_reasoning_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L32",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "priya-reasoning-recovered"
+      }
+    },
+    {
+      "source": "content_room_assistance_records",
+      "target": "content_nia_observation_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L32",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "nia-observation-recovered"
+      }
+    },
+    {
+      "source": "content_room_assistance_records",
+      "target": "content_mateo_reading_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L32",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "mateo-reading-recovered"
+      }
+    },
+    {
+      "source": "content_room_assistance_records",
+      "target": "content_kofi_operation_recovered",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L32",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "kofi-operation-recovered"
+      }
+    },
+    {
+      "source": "content_room_assistance_records",
+      "target": "content_quiz_assistance_orientation",
+      "relation": "references-quiz",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L32",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "quiz-passed",
+        "quizId": "quiz-assistance-orientation"
+      }
+    },
+    {
+      "source": "content_room_assistance_records",
+      "target": "content_puzzle_calibrate_assistance",
+      "relation": "depends-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/rooms.ts",
+      "source_location": "L32",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "puzzle-solved",
+        "puzzleId": "puzzle-calibrate-assistance"
       }
     },
     {

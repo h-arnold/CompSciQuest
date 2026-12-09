@@ -11,7 +11,7 @@ and ownership rules.
 
 | Layer         | Location                                                                                                         | Owns                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | ------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Writer skill  | `.agents/skills/<kind>-writing/SKILL.md`                                                                         | The kind's workflow mapped onto the thin, playable and enrich passes, the mandatory-reading pointer, the graph queries the kind needs, a short operational checklist of rules that bear repeating, and the definition-of-done pointer.                                                                                                                                                                                                |
+| Writer skill  | `.agents/skills/<kind>-writing/SKILL.md`                                                                         | The kind's workflow mapped onto the thin, playable and enrichment passes, the mandatory-reading pointer, the graph queries the kind needs, a short operational checklist of rules that bear repeating, and the definition-of-done pointer.                                                                                                                                                                                            |
 | Contract doc  | `docs/developer/<kind>.md`                                                                                       | Every authoring and technical rule for the kind, card format, gates, reviewer checks, definition of done and hard constraints. The single source of truth.                                                                                                                                                                                                                                                                            |
 | Cross-cutting | `narrative-principles.md`, `pattern-log.md`, `teachable-interactions.md`, `world-design.md`, `coverage-rules.md` | Rules and guidance for all writing: the prime directive, the harm floor, the register, the tonal modes and the shared N rules in the narrative principles; prose patterns and their status in `pattern-log.md`; the teaching contract in `teachable-interactions.md`; the game-wide frame (premise, pillars, spine, topology) in `world-design.md`; the shared P1/P2 rules in `coverage-rules.md`; and P6 in `application-and-ui.md`. |
 
@@ -48,12 +48,17 @@ Each skill maps the area-level passes onto its kind:
 
 - **Thin.** Write a structurally valid card with real IDs and real
   dependencies: every gate passes, flags have producers, puzzles carry two
-  discoverable clues, quizzes carry AO1 and AO2, hints carry 2–4 levels. Terse,
+  discoverable clues, quizzes carry AO1 and AO2, hints carry 2–4 levels. Prove
+  the game logic works and the right elements happen in the right order. Terse,
   never draft.
-- **Playable.** Expand the prose to finished quality without changing IDs,
-  flags, edges, clue placements, topic IDs, scores or coverage claims.
-- **Enrich.** Add texture only: incidental detail that introduces no new flag,
-  puzzle, quiz content, topic ID, score or coverage claim.
+- **Playable.** Expand prose to finished quality for quest and task content
+  only: NPCs, items, rooms, narrative and flair. Establish each actor's voice
+  here. Add no incidental content, and change no IDs, flags, edges, clue
+  placements, topic IDs, scores or coverage claims.
+- **Enrichment.** After acceptance, add incidental scenery, conversations and
+  interactive items not tied to the main quest, and check new dialogue stays
+  in the voice established in playable. Add no flag, puzzle, quiz content,
+  topic ID, score or coverage claim.
 
 ## Ideation briefs
 
@@ -101,11 +106,15 @@ generated TypeScript.
 **The passes.** The brief names the pass:
 
 - Thin — write a structurally valid card with real IDs and real dependencies;
-  every gate passes. Terse, never draft.
-- Playable — expand the prose to finished quality without changing IDs, flags,
-  edges or coverage claims.
-- Enrich — texture only; no new flags, puzzles, quiz content, topic IDs, scores
-  or coverage claims.
+  every gate passes. Prove the logic works and the right elements happen in
+  the right order. Terse, never draft.
+- Playable — expand prose to finished quality for quest and task content only;
+  establish NPC voice and narrative flair. Add no incidental content and change
+  no IDs, flags, edges or coverage claims.
+- Enrichment — after acceptance, add incidental scenery, conversations and
+  interactive items not tied to the main quest; check new dialogue stays in
+  the established voice. Add no flags, puzzles, quiz content, topic IDs,
+  scores or coverage claims.
 
 **Ideation briefs.** When the brief asks for options and names no output path,
 this is a design stage, not a card job. Return two or three options in your

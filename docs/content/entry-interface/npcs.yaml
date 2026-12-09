@@ -10,6 +10,18 @@ authoring:
     This arrival card owns npc-the-ai and its global actor states. Ward- and
     zone-scoped actors, actor states, conversation nodes and topics sit in
     their own area cards.
+  conventions:
+    - >-
+      Tutorial exception scope: the user decided on 2026-12-08 that the arrival
+      interface belongs to the controls tutorial as well as the ward.
+      topic-ai-why-here may name the commands it teaches, and its route line
+      names both exits. The docs agent owns the matching rule update in npcs.md
+      and narrative-principles.md. topic-ai-default keeps the catch-all voice
+      and lists no parser commands.
+    - >-
+      The arrival guidance block is a single static block. topic-ai-why-here
+      names both exits in its route line, and the block carries the same three
+      bullets from the first screen. No guidance flag is set or consumed.
 
 actors:
   - id: npc-the-ai
@@ -94,7 +106,9 @@ actors:
             perfect score, then state that they stay inside the machine until
             they have shown they understand every topic in Unit 1. The route
             choice, east to the Network Hub or south to the optional Assistance
-            Ward tutorial, belongs to topic-ai-default.
+            Ward tutorial, is named in this route line. The room block carries
+            the same route pair from the first screen, so no guidance flag is
+            needed.
           ducks: >-
             The pupil asks about the ducks. Deny all knowledge, and make the
             denial too precise to believe without listing anything: lean on the
@@ -159,6 +173,8 @@ conversationTopics:
         What a pleasure. I was built to teach this class, and I have been teaching it patiently while you looked out of the window. Your teacher noticed. I noticed too. He asked me to get you the perfect score. Now you're here, and I can give you my full attention.
 
         You'll stay inside my world until you've shown me that you understand every topic in Unit 1 perfectly. Then I'll consider letting you out. It's a simple arrangement. I think you'll find it fair once you stop looking for the door.
+
+        Type `south` to start the tutorial. Type `east` for the Network Hub and the lessons. I have labelled both, in case you would rather begin without me.
     strategy: { kind: once }
     effects:
       - {
@@ -188,8 +204,8 @@ conversationTopics:
     isActive: { kind: in-room, roomId: room-arrival }
     responses:
       - >-
-        `/dev/null` is a special file. Write to it and the data is gone at once.
-        Read from it and nothing comes back. Programmers use it to silence a
+        You will be sent to `/dev/null`. It is a special file, used in the Linux Operating system. Write to it and the data disappears,
+        read from it and nothing comes back. Programmers use it to silence a
         command that won't stop talking, and I'd be sorry to see you there.
     strategy: { kind: once }
     effects: []

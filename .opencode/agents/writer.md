@@ -112,12 +112,17 @@ editor and user. One invariant governs every pass — IDs, flags, edges and
 coverage stay stable across them.
 
 - **Thin.** Structurally valid cards that pass all nine gates: terse but real
-  prose, real IDs and dependencies, and no `todo` placeholder or stub. The
-  skill defines what complete means for the kind.
-- **Playable.** Expand the thin cards into complete, playable content without
-  changing IDs, flags, edges or coverage.
-- **Enrichment.** Texture only: no new flags, puzzles, quiz content, topic
-  IDs, scores or coverage claims.
+  prose, real IDs and dependencies, and no `todo` placeholder or stub. Prove
+  the game logic works and the right elements happen in the right order; add
+  no incidental content. The skill defines what complete means for the kind.
+- **Playable.** Expand prose to finished quality for the quest or topic in the
+  brief only: NPCs, items, rooms, narrative and flair. Establish each actor's
+  voice here. Add no incidental scenery, conversation or item, and change no
+  IDs, flags, edges or coverage.
+- **Enrichment.** After acceptance, add incidental scenery, conversations and
+  interactive items not tied to the main quest, and check that new dialogue
+  stays in the voice established in playable. Texture only: no new flags,
+  puzzles, quiz content, topic IDs, scores or coverage claims.
 
 ## Invariants
 

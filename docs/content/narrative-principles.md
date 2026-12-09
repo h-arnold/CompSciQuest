@@ -259,15 +259,20 @@ without parentheses. The authoring rule is
 - This sits alongside T1 and A5: no "parser error" phrasing and no
   out-of-character defaults.
 
-**Scoped tutorial exception.** The Assistance Ward is the game's controls
-tutorial, and its lesson topics may name the controls they teach, including the
-save, load, download, import and restart commands and the lives and score terms
-tied to them. Those controls are the subject of the lesson, so this section is read
-with that exception inside the ward. The ward default and every other area keep
-this section unchanged. The authorised topics and scope are pinned in the ward
-npcs card's `authoring.conventions` ([npcs.yaml](assistance-ward/npcs.yaml)): the
-authorised lesson-topic list, including the quiz handoff and the calibration
-checklist, and the pinned menu order.
+**Scoped tutorial exception.** The arrival interface and the Assistance Ward
+are the game's controls tutorial, and their lesson topics may name the controls
+they teach, including the save, load, download, import and restart commands and
+the lives and score terms tied to them. Those controls are the subject of the
+lesson, so this section is read with that exception in those two areas. The ward
+default, the arrival default and every other area keep this section unchanged.
+One static arrival block sits above the two-step guidance cap and shows the
+`talk-to ai` step, `south` and `east` together at the first screen. The scoped
+exception also covers the ward's six recovery handover replies and the item
+success, unlock and use texts that name only the next command. The authorised
+topics and scope are pinned in the two cards' `authoring.conventions`
+([entry-interface/npcs.yaml](entry-interface/npcs.yaml),
+[assistance-ward/npcs.yaml](assistance-ward/npcs.yaml)), including the ward's
+quiz handoff, calibration checklist and menu order.
 
 **Non-example:** "Nice try, the author never planned for that." Fun in a different
 game; forbidden here.
