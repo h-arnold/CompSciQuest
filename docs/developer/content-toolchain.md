@@ -42,12 +42,19 @@ an item's `targetedUses` and `targetedPuts`; the schema enforces their shape at
 parse time and §5 maps them into the bundle.
 Cross-artefact meaning belongs to the gates in §4, not the schema.
 
-An item or actor `aliases` entry is a plain string or `{ name, scope }`, and a
-plain string means world scope. `scope` is `world`, `area`, a room ID or a list
+An item, actor or scenery `aliases` entry is a plain string or
+`{ name, scope }`; a plain string means world scope for items and actors and the
+owning room's scope for scenery. `scope` is `world`, `area`, a room ID or a list
 of room IDs; `area` means the area of the declaring card. The adapter parses each
 entry once through `parseAliasEntry` into the canonical `ScopedAlias`
 ([application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions)),
 so runtime and gates never re-parse an authored form.
+
+`rooms[].scenery` is optional and omitted when a room declares none. Each entry
+is `{ id, aliases, description }`: `id` identifies the fixture, `aliases` is the
+same scoped entry list as items and actors, and `description` is a covered text
+field. `sceneryShape` checks the entry types, and the shared
+`interactionShapeProblems()` (§4) owns identity and description presence.
 
 A covered text field ([areas.md §7](areas.md#7-card-format)) takes either a
 plain string or a variant block. The schema's `variantTextShape` is the union
@@ -57,9 +64,9 @@ non-empty `variants` array of strict `{ when, text }` objects with string
 stringness, known-ness and ID resolution belong solely to
 `conditionProblems()` in `ConditionValidation` (§4), so a missing or
 non-string `kind` passes the schema and reports through `content-ids`. The
-shape applies to a room `description`; an item `description`,
-`refusalText` (in `itemShape`) and `unlockText`; each conversation-topic
-`responses[]` element ([npcs.md §2](npcs.md#2-model)); and to
+shape applies to a room `description` and to `scenery[].description`; an item
+`description`, `refusalText` (in `itemShape`) and `unlockText`; each
+conversation-topic `responses[]` element ([npcs.md §2](npcs.md#2-model)); and to
 `useText.success`, `useText.blocked`, `interactionText.success` and
 `interactionText.blocked`, not to the `useText`/`interactionText` objects
 themselves. `success` stays required and `blocked` optional in both holders.
@@ -285,8 +292,9 @@ substitutes for a missing target.
 
 Variant text findings have one report each, routed by owner.
 `variantTextProblems()` (block blankness, duplicate variants, shadowed
-variants and the room-description self-visit rule) reports under gate `shape`,
-with the path and entry of the owning room, item or conversation-topic card;
+variants, scenery exclusivity and the room-description self-visit rule)
+reports under gate `shape`, with the path and entry of the owning room, item
+or conversation-topic card;
 `sharedFindings()` subtracts the same messages from the boot copy, so no
 second `world-graph` finding appears. Variant `when` defects report through
 `variantConditionProblems()` under `content-ids` only, likewise subtracted
@@ -298,6 +306,14 @@ is shadowed when `doesEntail(later.when, earlier.when)` holds in
 T5 proof reuses. Shadowing is reported only within `doesEntail` reach —
 literal, `all`/`any`/`not` and `counter-at-least` entailment — and deeper
 logical reachability is not proved by the gate; it stays a review question.
+Scenery description blocks also get a pairwise exclusivity check through
+`isExclusive()`: a pair is skipped when the reasoner proves the conditions
+disjoint. An exact duplicate or a shadowed pair is also skipped because another
+finding already owns it. Every other overlapping pair is a shape finding
+labelled `Scenery '<id>'`, including an earlier variant that entails a later
+one, because both can still match and at most one variant may match any flag
+state. The proof is conservative, so a disjoint pair it cannot prove is still
+reported.
 Every `flag-set` in a variant `when` is already walked by `flag-graph`, so an
 unproduced flag fails with no variant-specific rule. The self-visit walk
 ([application-and-ui.md §3.3](application-and-ui.md#33-loading-and-validation))

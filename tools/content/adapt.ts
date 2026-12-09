@@ -6,7 +6,9 @@ import type { AreaDefinition } from '../../src/content/AreaDefinition.ts';
 import { catalogueOf } from '../../src/content/Catalogue.ts';
 import type { ContentBundle } from '../../src/content/ContentBundle.ts';
 import type { ItemDefinition } from '../../src/content/ItemDefinition.ts';
+import type { NameScope } from '../../src/content/NameScope.ts';
 import type { RoomDefinition } from '../../src/content/RoomDefinition.ts';
+import type { SceneryDefinition } from '../../src/content/SceneryDefinition.ts';
 import type { WorldDefinition } from '../../src/content/WorldDefinition.ts';
 import type { ScopedAlias } from '../../src/content/NameScope.ts';
 import { areaPairForRoom } from '../../src/core/AreaProgress.ts';
@@ -113,11 +115,14 @@ function unpack(value: unknown): readonly Record<string, unknown>[] {
 
 // The adapter parses every alias entry once through the one parser in
 // NameScoping.ts. A plain string takes the owner default (world for items and
-// actors), so the returned DTO is canonical and no downstream reader re-parses
-// an authored form. Malformed entries are skipped like variantTextOf()'s
-// malformed blocks: the schema and content-ids own the report, and the adapter
-// never throws.
-function aliasEntries(value: unknown): readonly ScopedAlias[] {
+// actors, the owning room for scenery), so the returned DTO is canonical and no
+// downstream reader re-parses an authored form. Malformed entries are skipped
+// like variantTextOf()'s malformed blocks: the schema and content-ids own the
+// report, and the adapter never throws.
+function aliasEntries(
+  value: unknown,
+  defaultScope: NameScope,
+): readonly ScopedAlias[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap((entry) => {
     const record = asRecord(entry);
@@ -128,10 +133,36 @@ function aliasEntries(value: unknown): readonly ScopedAlias[] {
       return [];
     }
     try {
-      return [parseAliasEntry(entry, { kind: 'world' })];
+      return parseAliasEntry(entry, defaultScope);
     } catch {
       return [];
     }
+  });
+}
+
+const WORLD_SCOPE: NameScope = { kind: 'world' };
+
+// Card scenery is canonical room data: aliases are parsed once with the owning
+// room as the default scope, and a malformed description falls back to '' like
+// a room description, so the schema finding stays the only report. The
+// transitional card shape identifies an entry by `name`; it is adapted under
+// that identity until the content migration rewrites the cards, so no entry
+// that passed the shared shape check is dropped. An entry with neither field
+// fails that check and is not adapted.
+function sceneryOf(room: {
+  readonly id: string;
+  readonly scenery?: unknown;
+}): readonly SceneryDefinition[] {
+  const roomScope: NameScope = { kind: 'room', roomIds: [text(room.id)] };
+  return unpack(room.scenery).flatMap((entry) => {
+    const id = text(entry['id'] ?? entry['name']);
+    return id.length === 0
+      ? []
+      : {
+          id,
+          aliases: aliasEntries(entry['aliases'], roomScope),
+          description: descriptionOf(entry['description']),
+        };
   });
 }
 
@@ -268,6 +299,9 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
           room['entryEffects'],
         ) as unknown as RoomDefinition['entryEffects'],
         score: number(room['score']),
+        // Omit the field when the card declares no scenery, so generated room
+        // entries stay unchanged until a card opts in.
+        ...(Array.isArray(room['scenery']) && { scenery: sceneryOf(room) }),
       })) as unknown as readonly RoomDefinition[],
     ),
     items: catalogueOf(
@@ -280,7 +314,7 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
           return {
             id: text(item['id']),
             name: text(item['name']),
-            aliases: aliasEntries(item['aliases']),
+            aliases: aliasEntries(item['aliases'], WORLD_SCOPE),
             ...(areaId !== undefined && { areaId }),
             portable: isTrue(item['portable']),
             description: descriptionOf(item['description']),
@@ -325,7 +359,7 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
         ({ entry: actor, areaId }) => {
           return {
             id: text(actor['id']),
-            aliases: aliasEntries(actor['aliases']),
+            aliases: aliasEntries(actor['aliases'], WORLD_SCOPE),
             initialStateId: text(actor['initialStateId']),
             ...(areaId !== undefined && { areaId }),
             // Copy the authored form verbatim and omit it when the card has none;
@@ -388,11 +422,12 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
 }
 
 // Owner label prefix to the card collection that declares it, so a generic
-// variant finding names its owning card. Scenery joins in S3.
+// variant finding names its owning card. Scenery lives inside its room card.
 const OWNER_COLLECTIONS: Readonly<Record<string, string>> = {
   Room: 'rooms',
   Item: 'items',
   Topic: 'conversationTopics',
+  Scenery: 'rooms',
 };
 
 function gateOf(problem: string): string {
@@ -450,7 +485,9 @@ export function sharedFindings(
   const pathOf = (collectionKey: string, id: string): string | undefined =>
     cards.cards.find((card) =>
       unpack(card.data[collectionKey]).some(
-        (entry) => asText(entry['id']) === id,
+        (entry) =>
+          asText(entry['id']) === id ||
+          unpack(entry['scenery']).some((child) => asText(child['id']) === id),
       ),
     )?.path;
   const shapeProblemSet = new Set(shapeProblems);
@@ -470,7 +507,7 @@ export function sharedFindings(
         return { path, entry: id, message: problem, gate: gateOf(problem) };
       }),
     ...shapeProblems.map((problem) => {
-      const match = /^(Room|Item|Topic) '([^']+)'/u.exec(problem);
+      const match = /^(Room|Item|Topic|Scenery) '([^']+)'/u.exec(problem);
       const id = match?.[2] ?? 'bundle';
       const ownerPath = pathOf(
         OWNER_COLLECTIONS[match?.[1] ?? ''] ?? 'rooms',

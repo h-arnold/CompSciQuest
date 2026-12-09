@@ -6,6 +6,7 @@ import type { Effect } from '../effects/Effect';
 import type { GameState } from '../GameState';
 import type { TurnContext } from '../TurnContext';
 import { withArticle } from '../displayNames';
+import { selectText } from '../rules/TextSelection';
 import { resolveItemText } from './ItemText';
 import { type NameCandidate, resolveName } from './NameMatching';
 import {
@@ -90,13 +91,23 @@ export function interactionFlagsForItem(
   return flags;
 }
 
+// The scenery a room offers, read from the one name index in NameScoping:
+// card entries plus the transitional code table, merged by ID (plan §5). The
+// matrix names this helper, so every other scenery read delegates here.
+export function sceneryInRoom(
+  bundle: ContentBundle,
+  roomId: string,
+): readonly SceneryOwner[] {
+  return sceneryOwnersIn(buildNameIndex(bundle), roomId);
+}
+
 // The scenery candidates a room offers to the shared matcher, read from the
-// one name index in NameScoping so the SCENERY table has a single reader.
+// one index so the SCENERY table and the card field have a single reader.
 export function sceneryCandidates(
   bundle: ContentBundle,
   roomId: string,
 ): readonly NameCandidate[] {
-  return sceneryOwnersIn(buildNameIndex(bundle), roomId).map((entry) => ({
+  return sceneryInRoom(bundle, roomId).map((entry) => ({
     id: entry.id,
     kind: 'scenery',
     names: entry.aliases.map((alias) => alias.name),
@@ -118,8 +129,8 @@ function sceneryOwner(
   context: TurnContext,
   targetId: string,
 ): SceneryOwner | undefined {
-  return sceneryOwnersIn(
-    buildNameIndex(context.bundle),
+  return sceneryInRoom(
+    context.bundle,
     context.state.player.position.roomId,
   ).find((entry) => entry.id === targetId);
 }
@@ -131,12 +142,21 @@ export function isSceneryVisible(
   return sceneryOwner(context, targetId) !== undefined;
 }
 
+// Card descriptions are conditional text, so selection is the shared
+// selectText. The transitional table keeps its describe callback, and a static
+// legacy description is the last fallback.
 export function describeScenery(
   context: TurnContext,
   targetId: string,
 ): string | undefined {
-  const entry = sceneryOwner(context, targetId)?.definition;
-  return entry?.describe?.(context.state) ?? entry?.description;
+  const entry = sceneryOwner(context, targetId);
+  if (entry?.legacyEntry?.describe !== undefined) {
+    return entry.legacyEntry.describe(context.state);
+  }
+  if (entry?.description !== undefined) {
+    return selectText(entry.description, context);
+  }
+  return entry?.legacyEntry?.description;
 }
 
 // The first registered alias is the player-facing name for a scenery target.

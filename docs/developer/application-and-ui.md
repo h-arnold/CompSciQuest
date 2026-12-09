@@ -96,8 +96,9 @@ export interface ContentBundle {
 The per-artefact interfaces (`ActorState`, `ConversationTopic`,
 `ConversationNode`, `Quiz`, `QuizQuestion`, `Puzzle`, `Hazard`, `HintSequence`)
 are defined in the subsystem documents and are not redeclared here.
-`WorldDefinition`, `AreaDefinition`, `RoomDefinition` and `ItemDefinition` are
-defined in §3.2; `SpecTopic` and `SpecTopicCatalogue` are defined in §8.
+`WorldDefinition`, `AreaDefinition`, `RoomDefinition`, `SceneryDefinition`
+and `ItemDefinition` are defined in §3.2; `SpecTopic` and `SpecTopicCatalogue`
+are defined in §8.
 
 ### 3.2 World, area, room and item definitions
 
@@ -130,6 +131,13 @@ export type ConditionalText =
       readonly variants: readonly TextVariant[];
     };
 
+// src/content/SceneryDefinition.ts
+export interface SceneryDefinition {
+  readonly id: string;
+  readonly aliases: readonly ScopedAlias[]; // parsed once by the adapter; a plain string defaults to the owning room
+  readonly description: ConditionalText;
+}
+
 // src/content/RoomDefinition.ts
 export interface RoomDefinition {
   readonly id: string;
@@ -138,6 +146,7 @@ export interface RoomDefinition {
   readonly exits: readonly ExitDefinition[];
   readonly entryEffects: readonly Effect[];
   readonly score: number; // first-visit award, 0 when not scoreable
+  readonly scenery?: readonly SceneryDefinition[]; // omit when the room declares none
 }
 
 // src/content/ExitDefinition.ts
@@ -200,7 +209,7 @@ export interface ItemDefinition {
 }
 ```
 
-`ActorDefinition.aliases` has the same `readonly ScopedAlias[]` shape, and its optional `areaId` is stamped the same way; [npcs.md §2](npcs.md#2-model) owns the actor definition.
+`ActorDefinition.aliases` has the same `readonly ScopedAlias[]` shape, and its optional `areaId` is stamped the same way; [npcs.md §2](npcs.md#2-model) owns the actor definition. `SceneryDefinition.aliases` uses the same entry form, with the owning room as the default scope; [areas.md §7](areas.md#7-card-format) owns the scenery authoring rule.
 
 **Conditional text contract.** `selectText()` in `src/core/rules/TextSelection.ts`
 owns selection: a plain string returns itself; otherwise variants from
@@ -292,8 +301,9 @@ the interaction and scenery shape checks shared with authoring:
 - conditional-text block semantics hold, through `variantTextProblems()` in
   `src/content/VariantTextValidation.ts`: a block `default` and every variant
   `text` are non-blank, no two variants in one field carry the same `when`,
-  no variant is shadowed by an earlier one, and no room description variant
-  keys on `visited-room` of its own room (see the next paragraph).
+  no variant is shadowed by an earlier one, a scenery description's variants
+  are pairwise exclusive, and no room description variant keys on
+  `visited-room` of its own room (see the next paragraph).
 - every variant `when` holds, through `conditionProblems()` in
   `src/core/rules/ConditionValidation.ts` against `conditionTargetsOf(bundle)`:
   the same checker the `content-ids` gate runs at authoring time

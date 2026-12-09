@@ -45,6 +45,7 @@ The covered fields are:
 | Artefact           | Field                                                   |
 | ------------------ | ------------------------------------------------------- |
 | Room               | `description`                                           |
+| Scenery            | `description`                                           |
 | Item               | `description`                                           |
 | Item               | `refusalText`                                           |
 | Item               | `unlockText`                                            |

@@ -224,6 +224,11 @@ rooms:
         conditions:
           - { kind: flag-set, flag: bus-mapped }
     score: 0 # first-visit award; 0 when not scoreable
+    scenery:
+      - id: scenery-cpu-rack
+        aliases: [rack, server rack]
+        description: >-
+          A rack of server units, their status lights blinking in the dark.
     authoring:
       interesting: The sensory and affordance hook.
 
@@ -239,6 +244,15 @@ items:
     authoring:
       useNotes: Which action sets which flag.
 ```
+
+`scenery` is optional and omitted when a room declares none. Each entry carries
+an `id`, an `aliases` array and a `description`. The first alias is the display
+name used in engine replies, so the player-facing name goes first. Alias entries
+use the same form as items and actors, except that a plain string defaults to the
+owning room's scope; an explicit `scope` overrides it. `description` is a
+covered text field, so it accepts a variant block; because one description is
+shown at a time, its variants must be pairwise exclusive
+([content-toolchain.md §4](content-toolchain.md#4-validation)).
 
 A covered text field may be a plain string or a block with a required
 `default` and an ordered `variants` array. Each variant carries only `when`
@@ -266,6 +280,7 @@ rooms:
 | Artefact | Covered field                                        |
 | -------- | ---------------------------------------------------- |
 | Room     | `description`                                        |
+| Scenery  | `description`                                        |
 | Item     | `description`, `refusalText`, `unlockText`           |
 | Item     | `useText.success`, `useText.blocked`                 |
 | Item     | `interactionText.success`, `interactionText.blocked` |

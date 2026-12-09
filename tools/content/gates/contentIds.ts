@@ -47,11 +47,12 @@ const COLLECTIONS: readonly string[] = [
 ];
 
 // Variant owner kind to the card collection that declares it, so a finding
-// names the owning card. Scenery joins in S3.
+// names the owning card. Scenery is nested in its room card.
 const OWNER_COLLECTION: Readonly<Record<string, string>> = {
   room: 'rooms',
   item: 'items',
   topic: 'conversationTopics',
+  scenery: 'rooms',
 };
 
 function duplicateFindings(cards: ParsedCardSet): readonly Finding[] {
@@ -99,10 +100,12 @@ function itemNameArticleFindings(
 }
 
 function pathOfOwner(cards: ParsedCardSet, key: string, id: string): string {
-  return (
-    collection(cards, key).find((entry) => asText(entry.data['id']) === id)
-      ?.path ?? ''
+  const owner = collection(cards, key).find((entry) =>
+    [entry.data, ...asObjectArray(entry.data['scenery'])].some(
+      (record) => asText(record['id']) === id,
+    ),
   );
+  return owner?.path ?? '';
 }
 
 // The alias identity rule has one owner in NameScoping.ts. This gate feeds it
@@ -568,11 +571,8 @@ function variantConditionFindings(cards: ParsedCardSet): readonly Finding[] {
     targets,
   ).map((problem) => {
     const key = OWNER_COLLECTION[problem.ownerKind] ?? 'items';
-    const owner = collection(cards, key).find(
-      (entry) => asText(entry.data['id']) === problem.ownerId,
-    );
     return finding(
-      owner?.path ?? cards.cards[0]?.path ?? '',
+      pathOfOwner(cards, key, problem.ownerId) || (cards.cards[0]?.path ?? ''),
       problem.ownerId,
       problem.message,
       'content-ids',

@@ -51,6 +51,14 @@ const nonBlankTextShape = z
 const variantTextShape = z.union([nonBlankTextShape, variantBlockShape], {
   message: 'must be a string or a variant block object',
 });
+// One alias entry shape for every owner: a plain string or an object with a
+// name and an optional scope shorthand. The adapter parses it once through
+// parseAliasEntry, so no gate re-reads an authored form (plan §4.3).
+const aliasScopeShape = z.union([z.string(), z.array(z.string())]);
+const aliasEntryShape = z.union([
+  z.string(),
+  z.object({ name: z.string(), scope: aliasScopeShape.optional() }),
+]);
 const useTextShape = z.object({
   success: variantTextShape,
   blocked: variantTextShape.optional(),
@@ -101,9 +109,21 @@ const exitShape = z
     stateText: z.record(z.string(), z.string()).optional(),
   })
   .passthrough();
+// Room scenery: the canonical entry carries `id`, scoped `aliases` and a
+// conditional `description`. `name` is still read for the pre-migration card
+// shape, and presence of an identity is owned by interactionShapeProblems.
+const sceneryShape = z
+  .object({
+    id: z.string().optional(),
+    name: z.string().optional(),
+    aliases: z.array(aliasEntryShape).optional(),
+    description: variantTextShape.optional(),
+  })
+  .passthrough();
 const roomShape = entryShape.extend({
   description: variantTextShape.optional(),
   exits: z.array(exitShape).optional(),
+  scenery: z.array(sceneryShape).optional(),
 });
 const roomsShape = z.array(roomShape).optional();
 // A topic response element is a covered text field, so the same variant shape

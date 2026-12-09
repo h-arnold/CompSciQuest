@@ -52,12 +52,38 @@ function isNonBlank(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-function aliasProblemsOf(label: string, aliases: unknown): readonly string[] {
-  if (!Array.isArray(aliases))
-    return [`${label} scenery aliases must be an array`];
-  return aliases.every(isNonBlank)
+// One alias entry: a plain string or an object with a non-blank name. Scope
+// meaning is owned by the one parser in NameScoping.
+function aliasEntryProblems(label: string, value: unknown): readonly string[] {
+  if (typeof value === 'string') {
+    return value.trim().length > 0
+      ? []
+      : [`${label} scenery alias must be a non-empty string`];
+  }
+  const entry = asRecord(value);
+  return entry !== undefined && isNonBlank(entry['name'])
     ? []
-    : [`${label} scenery aliases must be non-empty strings`];
+    : [
+        `${label} scenery alias must be a non-empty string or an object with a name`,
+      ];
+}
+
+function aliasProblemsOf(label: string, aliases: unknown): readonly string[] {
+  return Array.isArray(aliases)
+    ? aliases.flatMap((entry) => aliasEntryProblems(label, entry))
+    : [`${label} scenery aliases must be an array`];
+}
+
+// A covered text field is a plain string or a block carrying a string default
+// and a variants array; block blankness stays with VariantTextValidation.
+function isConditionalTextValue(value: unknown): boolean {
+  if (typeof value === 'string') return value.trim().length > 0;
+  const block = asRecord(value);
+  return (
+    block !== undefined &&
+    typeof block['default'] === 'string' &&
+    Array.isArray(block['variants'])
+  );
 }
 
 function sceneryEntryProblems(
@@ -67,11 +93,15 @@ function sceneryEntryProblems(
   const entry = asRecord(value);
   if (entry === undefined) return [`${label} scenery entry must be an object`];
   const problems: string[] = [];
-  if (!isNonBlank(entry['name'])) {
-    problems.push(`${label} scenery name must be a non-blank string`);
+  // The canonical entry is identified by `id`; the pre-migration card shape
+  // used `name`, still accepted until the content migration lands.
+  if (!isNonBlank(entry['id'] ?? entry['name'])) {
+    problems.push(`${label} scenery id or name must be a non-blank string`);
   }
-  if (!isNonBlank(entry['description'])) {
-    problems.push(`${label} scenery description must be a non-blank string`);
+  if (!isConditionalTextValue(entry['description'])) {
+    problems.push(
+      `${label} scenery description must be a non-blank string or a variant block`,
+    );
   }
   problems.push(
     ...(entry['aliases'] === undefined

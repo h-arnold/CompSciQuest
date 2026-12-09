@@ -1,10 +1,13 @@
-// The room-scoped scenery catalogue: code-owned targets that have no item card
-// of their own (walkthrough.md §8.6). Data only; InteractionRules.ts owns the
-// resolution and description functions that read it.
+// The transitional room-scoped scenery catalogue: code-owned targets that have
+// no item card of their own (walkthrough.md §8.6). Data only; InteractionRules.ts
+// owns the resolution and description functions that read it. The canonical
+// SceneryDefinition lives in src/content/SceneryDefinition.ts; this entry shape
+// keeps `roomId` and the `describe` callback until the content migration
+// deletes the table.
 import type { GameState } from '../GameState';
 import { sectionLightsText } from './SectionLights.ts';
 
-export interface SceneryDefinition {
+export interface LegacySceneryEntry {
   readonly id: string;
   readonly roomId: string;
   readonly aliases: readonly string[];
@@ -12,7 +15,7 @@ export interface SceneryDefinition {
   readonly describe?: (state: GameState) => string;
 }
 
-export const SCENERY: readonly SceneryDefinition[] = [
+export const SCENERY: readonly LegacySceneryEntry[] = [
   {
     // walkthrough.md §8.6: code-owned scenery reusing the accepted room-arrival
     // prose, with no new item ID or authored card edit.

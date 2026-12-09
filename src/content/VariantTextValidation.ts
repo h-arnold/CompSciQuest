@@ -1,20 +1,21 @@
 // Boot-time variant-text semantics from conditional-text.md §Validation.
-// textVariantsOf() is the one enumerator over every covered room, item and
-// topic text field, driven by the VARIANT_TEXT_FIELDS registry; a new
-// variant-bearing field is one registry line. variantTextProblems() is the
-// only owner of block blankness and also owns duplicate and shadowed variants
-// plus the room-description self-visit rule. Condition references are checked
-// separately through conditionProblems() in src/core/rules/ConditionValidation.ts.
+// textVariantsOf() is the one enumerator over every covered room, item,
+// scenery and topic text field, driven by the VARIANT_TEXT_FIELDS registry; a
+// new variant-bearing field is one registry line. variantTextProblems() is the
+// only owner of block blankness and also owns duplicate and shadowed variants,
+// the pairwise exclusivity rule for scenery variants, and the room-description
+// self-visit rule. Condition references are checked separately through
+// conditionProblems() in src/core/rules/ConditionValidation.ts.
 import type { Condition } from '../core/rules/Condition';
 import {
   conditionProblems,
   type ConditionTargets,
 } from '../core/rules/ConditionValidation.ts';
-import { doesEntail } from '../core/rules/ConditionEntailment.ts';
+import { doesEntail, isExclusive } from '../core/rules/ConditionEntailment.ts';
 import { variantsOf } from './ConditionalText.ts';
 import { selfVisitProblems } from './SelfVisit.ts';
 
-type VariantOwnerKind = 'room' | 'item' | 'topic';
+type VariantOwnerKind = 'room' | 'item' | 'scenery' | 'topic';
 
 export type TextVariantEntry =
   | {
@@ -35,8 +36,8 @@ export type TextVariantEntry =
       readonly text: string;
     };
 
-// One condition defect found in a variant, with its owning room, item or topic
-// so the content-ids gate can name the owning card and entry.
+// One condition defect found in a variant, with its owning room, item, scenery
+// or topic so the content-ids gate can name the owning card and entry.
 export interface VariantConditionProblem {
   readonly message: string;
   readonly ownerId: string;
@@ -54,9 +55,10 @@ interface VariantField {
   readonly each?: boolean;
 }
 
-// The single enumerator registry, keyed by owner kind (plan §4.1). Scenery
-// joins in S3. Adding a variant-bearing field anywhere is one line here; every
-// reader goes through textVariantsOf() so no second walk exists.
+// The single enumerator registry, keyed by owner kind (plan §4.1). A nested
+// collection such as rooms[].scenery is walked by its own row. Adding a
+// variant-bearing field anywhere is one line here; every reader goes through
+// textVariantsOf() so no second walk exists.
 const VARIANT_TEXT_FIELDS: Readonly<
   Record<VariantOwnerKind, readonly VariantField[]>
 > = {
@@ -70,6 +72,7 @@ const VARIANT_TEXT_FIELDS: Readonly<
     { field: 'interactionText.success' },
     { field: 'interactionText.blocked' },
   ],
+  scenery: [{ field: 'description' }],
   topic: [{ field: 'responses', each: true }],
 };
 
@@ -80,6 +83,7 @@ const OWNER_LABELS: Readonly<
 > = {
   room: (ownerId) => `Room '${ownerId}'`,
   item: (ownerId) => `Item '${ownerId}'`,
+  scenery: (ownerId) => `Scenery '${ownerId}'`,
   topic: (ownerId) => `Topic '${ownerId}'`,
 };
 
@@ -186,6 +190,21 @@ function collectOwners(
   }
 }
 
+// A nested collection such as rooms[].scenery holds owners of a different kind
+// than the record that declares them, so each element gets its own registry row
+// and label.
+function collectNestedOwners(
+  entries: TextVariantEntry[],
+  ownerKind: VariantOwnerKind,
+  owners: readonly unknown[],
+  key: string,
+): void {
+  for (const value of owners) {
+    const nested = asRecord(value)?.[key];
+    if (Array.isArray(nested)) collectOwners(entries, ownerKind, nested);
+  }
+}
+
 // Total over malformed owner records: a non-record room, item or topic is
 // skipped, a non-record holder is skipped, a plain string yields no entry,
 // and a block yields its default followed by one entry per usable variant.
@@ -196,6 +215,7 @@ export function textVariantsOf(
 ): readonly TextVariantEntry[] {
   const entries: TextVariantEntry[] = [];
   collectOwners(entries, 'room', rooms);
+  collectNestedOwners(entries, 'scenery', rooms, 'scenery');
   collectOwners(entries, 'item', items);
   collectOwners(entries, 'topic', conversationTopics);
   return entries;
@@ -326,6 +346,37 @@ function groupConditionProblems(
   return problems;
 }
 
+// D2: scenery variants must be pairwise exclusive, so at most one can match
+// any flag state. A duplicate or a later variant shadowed by an earlier one is
+// already reported above, so it is skipped here and one mistake yields one
+// finding. An earlier variant that entails a later one is not skipped: nothing
+// else reports it, and the pair can still both match.
+function groupExclusivityProblems(
+  group: readonly VariantEntry[],
+): readonly string[] {
+  if (group[0]?.ownerKind !== 'scenery') return [];
+  const problems: string[] = [];
+  for (let index = 0; index < group.length; index += 1) {
+    for (let other = index + 1; other < group.length; other += 1) {
+      const left = group[index];
+      const right = group[other];
+      if (
+        left === undefined ||
+        right === undefined ||
+        isExclusive(left.when, right.when) ||
+        isDeepEqual(left.when, right.when) ||
+        doesEntail(right.when, left.when)
+      ) {
+        continue;
+      }
+      problems.push(
+        `${left.owner} ${left.field} variants are not exclusive: at most one variant may match any flag state`,
+      );
+    }
+  }
+  return problems;
+}
+
 // The single block-blankness, duplicate, shadowing and room-description
 // self-visit owner. A plain string yields no entry, so the adapter's ''
 // default is never re-checked here.
@@ -338,6 +389,9 @@ export function variantTextProblems(
   return [
     ...blankTextProblems(entries),
     ...descriptionSelfVisitProblems(entries),
-    ...variantGroups(entries).flatMap((group) => groupConditionProblems(group)),
+    ...variantGroups(entries).flatMap((group) => [
+      ...groupConditionProblems(group),
+      ...groupExclusivityProblems(group),
+    ]),
   ];
 }
