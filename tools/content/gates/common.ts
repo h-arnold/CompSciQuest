@@ -45,8 +45,10 @@ export function finding(
   entry: string,
   message: string,
   gate: string,
+  level?: 'error' | 'warning',
 ): Finding {
-  return { path, entry, message, gate };
+  // Omit an absent level so error findings keep their exact contract shape.
+  return { path, entry, message, gate, ...(level !== undefined && { level }) };
 }
 
 export function collection(
@@ -67,6 +69,21 @@ export function entriesWith(
   ...keys: readonly string[]
 ): readonly CardEntry[] {
   return keys.flatMap((key) => collection(cards, key));
+}
+
+// The card path declaring one ID in a collection, including nested scenery
+// entries; '' when no card owns it.
+export function pathOfOwner(
+  cards: ParsedCardSet,
+  key: string,
+  id: string,
+): string {
+  const owner = collection(cards, key).find((entry) =>
+    [entry.data, ...asObjectArray(entry.data['scenery'])].some(
+      (record) => asText(record['id']) === id,
+    ),
+  );
+  return owner?.path ?? '';
 }
 
 // An area is declared under `definition:` on a canonical area card. The

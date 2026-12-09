@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   LOCAL_FIXTURE_COVERAGE_TOPIC_IDS,
   loadValidator,
+  problemText,
 } from '../fixtures/content';
 import {
   loadValidation,
@@ -49,7 +50,7 @@ describe('puzzle dependency graph (puzzles.md §4)', () => {
     const before = snapshot(bundle);
 
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
-    const text = problems.join(' ').toLowerCase();
+    const text = problemText(problems).toLowerCase();
 
     expect(text).toContain('cycle');
     expect(text).toContain('puzzle-does-not-exist');
@@ -66,7 +67,7 @@ describe('puzzle dependency graph (puzzles.md §4)', () => {
 
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
-    expect(problems.join(' ')).toContain('topic-does-not-exist');
+    expect(problemText(problems)).toContain('topic-does-not-exist');
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -83,7 +84,7 @@ describe('puzzle dependency graph (puzzles.md §4)', () => {
     const before = snapshot(bundle);
 
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
-    const text = problems.join(' ').toLowerCase();
+    const text = problemText(problems).toLowerCase();
 
     expect(text).toContain('unreachable');
     expect(text).toContain('puzzle-orphan');
@@ -95,9 +96,9 @@ describe('puzzle dependency graph (puzzles.md §4)', () => {
         puzzle({ id: SECOND_PUZZLE_ID, dependsOn: [PUZZLE_ID] }),
       ],
     );
-    const clean = validate(reachable, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS)
-      .join(' ')
-      .toLowerCase();
+    const clean = problemText(
+      validate(reachable, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS),
+    ).toLowerCase();
     expect(clean).not.toContain('unreachable');
     expect(snapshot(bundle)).toBe(before);
   });

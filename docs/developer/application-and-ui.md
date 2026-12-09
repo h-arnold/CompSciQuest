@@ -276,13 +276,24 @@ lives, and the reset still runs through `change-lives` (§9).
 export function loadContent(): ContentBundle;
 
 // src/content/validateContent.ts
-export function validateContent(bundle: ContentBundle): readonly string[];
+export interface ContentProblem {
+  readonly level: 'error' | 'warning';
+  readonly message: string;
+}
+export function validateContent(
+  bundle: ContentBundle,
+): readonly ContentProblem[];
 ```
 
 `loadContent()` returns the `ContentBundle` assembled from the committed generated
 files in `src/content/authored/`; it never reads or parses YAML.
-`validateContent` returns a list of human-readable problems; an empty array
-means valid. At boot it re-runs these checks against the bundle: the runtime
+`validateContent` returns levelled, human-readable problems. Boot logs each
+`warning` with `console.warn` and continues, and throws a readable
+`Invalid content bundle` error only when an `error` remains. A scoped name
+equivalent to a world-scope name is allowed and warns, while every other
+problem, including a room scope naming an undeclared room, is an error.
+
+At boot it re-runs these checks against the bundle: the runtime
 mirrors of `content-ids`, `puzzle-graph`, `hazard-content` and `score-content`
 ([content-toolchain.md §4](content-toolchain.md#4-validation)), plus
 the interaction and scenery shape checks shared with authoring:

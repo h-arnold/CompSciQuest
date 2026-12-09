@@ -1,16 +1,18 @@
-// Canonical signature from application-and-ui.md §3.3. The optional coverage
-// argument is a test-owned injection seam: the declared spec-topic IDs are
-// supplied as data. The one-argument boot-time signature is unchanged.
+// Canonical signature from application-and-ui.md §3.3, levelled per
+// scoped-names-and-variants.md §6: an alias shadow pair is a warning, every
+// other problem an error. The optional coverage argument is a test-owned
+// injection seam: the declared spec-topic IDs are supplied as data. The
+// one-argument boot-time signature is unchanged.
 import { scopedAliasProblems } from '../core/commands/NameScoping.ts';
 import { hazardContentFindings } from '../core/hazards/HazardValidation.ts';
 import { isLocationState } from '../core/locations/LocationState.ts';
 import { puzzleGraphFindings } from '../core/puzzles/PuzzleGraph.ts';
 import { conditionTargetsOf } from '../core/rules/ConditionValidation.ts';
-import type { SpecTopic } from '../core/scoring/SpecTopic';
 import type { Direction } from '../types/domain';
 import type { Catalogue } from './Catalogue';
 import { variantsOf } from './ConditionalText.ts';
 import type { ContentBundle } from './ContentBundle';
+import { scoreAndCoverageProblems } from './ScoreCoverageValidation.ts';
 import { selfVisitProblems } from './SelfVisit.ts';
 import {
   variantConditionProblems,
@@ -37,6 +39,17 @@ export const DEFERRED_GATES = [
   'hint-content',
   'npc-content',
 ] as const;
+
+// One boot problem: an explicit level lets boot log a warning and continue,
+// while an error still stops it (application-and-ui.md §3.3, plan §6).
+export interface ContentProblem {
+  readonly level: 'error' | 'warning';
+  readonly message: string;
+}
+
+function errorProblem(message: string): ContentProblem {
+  return { level: 'error', message };
+}
 
 interface Identified {
   readonly id: string;
@@ -375,16 +388,23 @@ function catalogueIds(bundle: ContentBundle): readonly string[] {
 }
 
 // Runtime mirror of the content-ids alias identity rule: article-led aliases
-// never match as written (policy A), exact repeats collide, and symmetric
-// full-name equivalents collide within one scope. The rule itself lives in
+// never match as written (policy A), exact repeats collide, symmetric full-name
+// equivalents collide within one scope, a room scope names declared rooms, and
+// a scoped name shadowing a world name is a warning. The rule itself lives in
 // NameScoping.ts, so authoring and boot cannot drift.
-function aliasProblems(bundle: ContentBundle): readonly string[] {
+function aliasProblems(bundle: ContentBundle): readonly ContentProblem[] {
+  const roomIds = new Set(bundle.rooms.all.map((room) => room.id));
   return scopedAliasProblems(
     [...bundle.items.all, ...bundle.actors.all].map((entry) => ({
+      id: entry.id,
       aliases: entry.aliases,
       ...(entry.areaId !== undefined && { areaId: entry.areaId }),
     })),
-  ).map((problem) => problem.message);
+    roomIds,
+  ).map((problem) => ({
+    level: problem.level ?? 'error',
+    message: problem.message,
+  }));
 }
 
 function roomReferenceProblems(
@@ -456,137 +476,32 @@ function referenceProblems(bundle: ContentBundle): readonly string[] {
   ];
 }
 
-// SpecTopicCatalogue has no `all`, so topics are enumerated through the rooms
-// and areas that index them, plus any IDs supplied by the injected coverage
-// list, and deduplicated by canonical ID.
-function specTopicsOf(
-  bundle: ContentBundle,
-  coverage?: readonly string[],
-): readonly SpecTopic[] {
-  const found: SpecTopic[] = [];
-  const collect = (topics: readonly SpecTopic[]): void => {
-    for (const topic of topics) {
-      if (found.every((known) => known.id !== topic.id)) {
-        found.push(topic);
-      }
-    }
-  };
-  for (const room of bundle.rooms.all) {
-    collect(bundle.specTopics.getByRoomId(room.id));
-  }
-  for (const area of bundle.areas.all) {
-    collect(bundle.specTopics.getByAreaId(area.worldId, area.id));
-  }
-  if (coverage !== undefined) {
-    for (const id of coverage) {
-      const topic = bundle.specTopics.getById(id);
-      if (topic !== undefined) {
-        collect([topic]);
-      }
-    }
-  }
-  return found;
-}
-
-function scoreValidityProblems(bundle: ContentBundle): readonly string[] {
-  const problems: string[] = [];
-  const checkScore = (kind: string, id: string, score: number): void => {
-    if (!Number.isSafeInteger(score) || score < 0) {
-      problems.push(
-        `${kind} '${id}' declares an invalid score ${String(score)}`,
-      );
-    }
-  };
-  for (const room of bundle.rooms.all) {
-    checkScore('Room', room.id, room.score);
-  }
-  for (const puzzle of bundle.puzzles.all) {
-    checkScore('Puzzle', puzzle.id, puzzle.score);
-  }
-  for (const quiz of bundle.quizzes.all) {
-    checkScore('Quiz', quiz.id, quiz.score);
-  }
-  return problems;
-}
-
-function budgetProblems(
-  bundle: ContentBundle,
-  topics: readonly SpecTopic[],
-): readonly string[] {
-  const problems: string[] = [];
-  for (const topic of topics) {
-    let total = 0;
-    for (const roomId of topic.roomIds) {
-      total += bundle.rooms.getById(roomId)?.score ?? 0;
-    }
-    for (const puzzle of bundle.puzzles.all) {
-      if (puzzle.topicId === topic.id) {
-        total += puzzle.score;
-      }
-    }
-    for (const quiz of bundle.quizzes.all) {
-      if (quiz.topicId === topic.id) {
-        total += quiz.score;
-      }
-    }
-    if (total > topic.maxScore) {
-      problems.push(
-        `Spec topic '${topic.id}' score total ${total} exceeds its maxScore ${topic.maxScore}`,
-      );
-    }
-  }
-  return problems;
-}
-
-function coverageProblems(
-  topics: readonly SpecTopic[],
-  coverage: readonly string[],
-): readonly string[] {
-  const problems: string[] = [];
-  for (const topic of topics) {
-    if (!coverage.includes(topic.id)) {
-      problems.push(
-        `Spec topic '${topic.id}' is absent from the coverage index`,
-      );
-    }
-    if (topic.specReference.trim().length === 0) {
-      problems.push(`Spec topic '${topic.id}' has no specReference`);
-    }
-    if (topic.evidence.trim().length === 0) {
-      problems.push(`Spec topic '${topic.id}' has no evidence note`);
-    }
-  }
-  return problems;
-}
-
 export function validateContent(
   bundle: ContentBundle,
   coverage?: readonly string[],
-): readonly string[] {
-  const topics = specTopicsOf(bundle, coverage);
-  // An omitted list falls back to the IDs this validator can enumerate, so the
-  // coverage gate still checks references and evidence in the one-arg boot form.
-  const coverageIds = coverage ?? topics.map((topic) => topic.id);
+): readonly ContentProblem[] {
   return [
-    ...catalogueIds(bundle),
+    ...catalogueIds(bundle).map((message) => errorProblem(message)),
     ...aliasProblems(bundle),
-    ...referenceProblems(bundle),
-    ...scoreValidityProblems(bundle),
-    ...budgetProblems(bundle, topics),
-    ...coverageProblems(topics, coverageIds),
-    ...hazardContentFindings(bundle),
-    ...puzzleGraphFindings(bundle),
-    ...interactionShapeProblems(bundle.rooms.all),
+    ...referenceProblems(bundle).map((message) => errorProblem(message)),
+    ...scoreAndCoverageProblems(bundle, coverage).map((message) =>
+      errorProblem(message),
+    ),
+    ...hazardContentFindings(bundle).map((message) => errorProblem(message)),
+    ...puzzleGraphFindings(bundle).map((message) => errorProblem(message)),
+    ...interactionShapeProblems(bundle.rooms.all).map((message) =>
+      errorProblem(message),
+    ),
     ...variantTextProblems(
       bundle.rooms.all,
       bundle.items.all,
       bundle.conversationTopics.all,
-    ),
+    ).map((message) => errorProblem(message)),
     ...variantConditionProblems(
       bundle.rooms.all,
       bundle.items.all,
       bundle.conversationTopics.all,
       conditionTargetsOf(bundle),
-    ).map((problem) => problem.message),
+    ).map((problem) => errorProblem(problem.message)),
   ];
 }

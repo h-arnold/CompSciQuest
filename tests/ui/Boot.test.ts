@@ -14,7 +14,12 @@ import {
   type BootstrapDependencies,
 } from '../fixtures/ui';
 import { makeBootSetup } from '../fixtures/uiSetup';
-import { loadValidator, makeRoom, withRooms } from '../fixtures/content';
+import {
+  loadValidator,
+  makeRoom,
+  withRooms,
+  type ContentProblem,
+} from '../fixtures/content';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 
 afterEach(() => {
@@ -51,7 +56,9 @@ describe('boot sequence (application-and-ui.md §2)', () => {
   });
 
   it('UI-BOOT-03: a bundle that fails validation stops boot with a readable error', async () => {
-    const problems = ['duplicate room id: room-stub-start'];
+    const problems: readonly ContentProblem[] = [
+      { level: 'error', message: 'duplicate room id: room-stub-start' },
+    ];
     let validateCalls = 0;
     const setup = makeBootSetup({
       validate: () => {
@@ -196,7 +203,7 @@ describe('boot sequence (application-and-ui.md §2)', () => {
         bundle: invalidBundle,
         validate: (bundle: ContentBundle) => validate(bundle),
       }),
-    ).rejects.toThrow(problems[0] ?? 'duplicate');
+    ).rejects.toThrow(problems[0]?.message ?? 'duplicate');
     expect(setup.page.body.querySelector('.window')).toBeNull();
   });
 

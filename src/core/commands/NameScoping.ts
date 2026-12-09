@@ -342,6 +342,8 @@ export function resolveScopedName(
 export type AliasEntry = string | ScopedAlias;
 
 export interface AliasOwner {
+  // The declaring entity ID, used to locate the entry in a message.
+  readonly id: string;
   readonly aliases: readonly AliasEntry[];
   // The declaring area, needed to give `area` scope its identity.
   readonly areaId?: string;
@@ -353,6 +355,8 @@ export interface ScopedAliasProblem {
   readonly ownerIndex: number;
   // The alias entry the message is about.
   readonly name: string;
+  // Absent means error, mirroring Finding.level in the toolchain contracts.
+  readonly level?: 'error' | 'warning';
 }
 
 interface CanonicalAlias {
@@ -395,18 +399,70 @@ function canonicalAliases(
   );
 }
 
-function problemOf(entry: CanonicalAlias, message: string): ScopedAliasProblem {
-  return { message, ownerIndex: entry.ownerIndex, name: entry.alias.name };
+function problemOf(
+  entry: CanonicalAlias,
+  message: string,
+  level?: 'error' | 'warning',
+): ScopedAliasProblem {
+  return {
+    message,
+    ownerIndex: entry.ownerIndex,
+    name: entry.alias.name,
+    ...(level !== undefined && { level }),
+  };
 }
 
 // World-scope names stay globally unique, a same-owner same-scope exact repeat
 // fails, and equivalence is checked within one scope only. Cross-scope repeats
-// are allowed, so one name may live in two rooms or two areas (plan §6).
+// are allowed, so one name may live in two rooms or two areas (plan §6). A room
+// scope must name declared rooms, and a scoped name equivalent to a world-scope
+// name is allowed but warned once per pair (D3).
 export function scopedAliasProblems(
   owners: readonly AliasOwner[],
+  roomIds: ReadonlySet<string>,
 ): readonly ScopedAliasProblem[] {
   const aliases = canonicalAliases(owners);
   const groups = Map.groupBy(aliases, (entry) => entry.scopeKey);
+
+  // An undeclared room makes the scope unresolvable. The message names the
+  // declaring entity so the problem is attributable to one card entry.
+  const roomProblems = aliases.flatMap((entry) => {
+    if (entry.alias.scope.kind !== 'room') return [];
+    const undeclared = [
+      ...new Set(
+        entry.alias.scope.roomIds.filter((roomId) => !roomIds.has(roomId)),
+      ),
+    ];
+    return undeclared.length === 0
+      ? []
+      : [
+          problemOf(
+            entry,
+            `Object or NPC '${owners[entry.ownerIndex]?.id ?? ''}' is scoped to undeclared room(s) '${undeclared.join("', '")}'`,
+          ),
+        ];
+  });
+
+  // One warning per (alias entry, shadowed world-scope name) pair; the room
+  // count of the scope never multiplies the pair.
+  const worldNames = new Set(
+    aliases
+      .filter((entry) => entry.alias.scope.kind === 'world')
+      .map((entry) => entry.alias.name),
+  );
+  const shadowProblems = aliases.flatMap((entry) =>
+    entry.alias.scope.kind === 'world'
+      ? []
+      : [...worldNames]
+          .filter((worldName) => isEquivalentName(entry.alias.name, worldName))
+          .map((worldName) =>
+            problemOf(
+              entry,
+              `Scoped alias '${entry.alias.name}' shadows world-scope name '${worldName}'`,
+              'warning',
+            ),
+          ),
+  );
 
   const articleProblems = aliases.flatMap((entry) =>
     hasLeadingArticle(entry.alias.name)
@@ -462,5 +518,11 @@ export function scopedAliasProblems(
     )
     .toArray();
 
-  return [...articleProblems, ...repeatProblems, ...equivalenceProblems];
+  return [
+    ...roomProblems,
+    ...articleProblems,
+    ...repeatProblems,
+    ...equivalenceProblems,
+    ...shadowProblems,
+  ];
 }

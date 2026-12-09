@@ -12,7 +12,10 @@ import type { SceneryDefinition } from '../../src/content/SceneryDefinition.ts';
 import type { WorldDefinition } from '../../src/content/WorldDefinition.ts';
 import type { ScopedAlias } from '../../src/content/NameScope.ts';
 import { areaPairForRoom } from '../../src/core/AreaProgress.ts';
-import { parseAliasEntry } from '../../src/core/commands/NameScoping.ts';
+import {
+  parseAliasEntry,
+  scopedAliasProblems,
+} from '../../src/core/commands/NameScoping.ts';
 import type { SpecTopic } from '../../src/core/scoring/SpecTopic.ts';
 import {
   interactionShapeProblems,
@@ -29,6 +32,7 @@ import {
   auditedAreaLikes,
   asText,
   coverageIds,
+  finding,
 } from './gates/common.ts';
 
 function strings(value: unknown): readonly string[] {
@@ -491,20 +495,38 @@ export function sharedFindings(
       ),
     )?.path;
   const shapeProblemSet = new Set(shapeProblems);
+  // The content-ids gate already reports every alias problem once, so the same
+  // messages are subtracted from this boot copy exactly like shape problems.
+  const aliasOwners = [...bundle.items.all, ...bundle.actors.all].map(
+    (entry) => ({
+      id: entry.id,
+      aliases: entry.aliases,
+      ...(entry.areaId !== undefined && { areaId: entry.areaId }),
+    }),
+  );
+  const declaredRoomIds = new Set(bundle.rooms.all.map((room) => room.id));
+  const aliasMessages = scopedAliasProblems(aliasOwners, declaredRoomIds).map(
+    (problem) => problem.message,
+  );
+  const aliasProblemSet = new Set(aliasMessages);
   return [
     ...problems
-      .filter((problem) => !problem.includes('declares no rooms'))
-      .filter((problem) => !shapeProblemSet.has(problem))
-      .filter((problem) => !conditionProblemSet.has(problem))
+      // The alias gate is the single report of its warnings; this boot copy
+      // mirrors errors only, so a warning is neither duplicated nor promoted.
+      .filter((problem) => problem.level !== 'warning')
+      .filter((problem) => !aliasProblemSet.has(problem.message))
+      .filter((problem) => !problem.message.includes('declares no rooms'))
+      .filter((problem) => !shapeProblemSet.has(problem.message))
+      .filter((problem) => !conditionProblemSet.has(problem.message))
       .filter((problem) => {
         const id = /^Area '([^']+)' has a missing startRoomId/u.exec(
-          problem,
+          problem.message,
         )?.[1];
         return id === undefined || audited.has(id);
       })
       .map((problem) => {
-        const id = /'([^']+)'/u.exec(problem)?.[1] ?? 'bundle';
-        return { path, entry: id, message: problem, gate: gateOf(problem) };
+        const id = /'([^']+)'/u.exec(problem.message)?.[1] ?? 'bundle';
+        return finding(path, id, problem.message, gateOf(problem.message));
       }),
     ...shapeProblems.map((problem) => {
       const match = /^(Room|Item|Topic|Scenery) '([^']+)'/u.exec(problem);
@@ -513,12 +535,7 @@ export function sharedFindings(
         OWNER_COLLECTIONS[match?.[1] ?? ''] ?? 'rooms',
         id,
       );
-      return {
-        path: ownerPath ?? path,
-        entry: id,
-        message: problem,
-        gate: 'shape',
-      };
+      return finding(ownerPath ?? path, id, problem, 'shape');
     }),
   ];
 }

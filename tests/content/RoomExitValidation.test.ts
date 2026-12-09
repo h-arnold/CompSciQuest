@@ -11,6 +11,7 @@ import {
   loadValidator,
   makeBundle,
   makeRoom,
+  problemMessages,
   withRooms,
 } from '../fixtures/content';
 import type {
@@ -281,7 +282,7 @@ describe('C-GLO-70..76 roomExitProblems() (feature plan S3, content-toolchain.md
     ]);
 
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
-    const matching = problems.filter((problem) =>
+    const matching = problemMessages(problems).filter((problem) =>
       problem.toLowerCase().includes('north'),
     );
 
@@ -299,7 +300,7 @@ describe('C-GLO-70..76 roomExitProblems() (feature plan S3, content-toolchain.md
     const bundle = bundleOf(cards);
 
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
-    const matching = problems.filter((problem) =>
+    const matching = problemMessages(problems).filter((problem) =>
       problem.toLowerCase().includes('statetext'),
     );
 

@@ -11,6 +11,8 @@ import {
   bundleWithTopic,
   loadValidator,
   makeSpecTopic,
+  problemMessages,
+  problemText,
   snapshot,
 } from '../fixtures/content';
 
@@ -41,7 +43,7 @@ describe('coverage topic IDs', () => {
     const problems = validate(bundle, ['stub-topic']);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain('topic-1');
+    expect(problemText(problems)).toContain('topic-1');
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -53,7 +55,7 @@ describe('coverage topic IDs', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain('topic-1');
+    expect(problemText(problems)).toContain('topic-1');
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -65,7 +67,7 @@ describe('coverage topic IDs', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain('topic-1');
+    expect(problemText(problems)).toContain('topic-1');
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -86,7 +88,9 @@ describe('coverage topic IDs', () => {
     expect(problems.length).toBeGreaterThan(0);
     for (const id of ZONE1_SPEC_TOPIC_IDS) {
       expect(
-        problems.some((problem) => problem.includes(`'${id}'`)),
+        problemMessages(problems).some((problem) =>
+          problem.includes(`'${id}'`),
+        ),
         `stale index must report generated topic '${id}' as absent`,
       ).toBe(true);
     }

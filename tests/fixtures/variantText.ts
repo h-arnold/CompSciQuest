@@ -10,6 +10,7 @@ import {
   type Finding,
   type ParsedCardSet,
 } from './contentToolchain';
+import type { ContentProblem } from './content';
 
 export type Data = Record<string, unknown>;
 
@@ -311,8 +312,10 @@ export function mentions(
 }
 
 export function problemsMention(
-  problems: readonly string[],
+  problems: readonly ContentProblem[],
   token: string,
 ): readonly string[] {
-  return problems.filter((problem) => problem.includes(token));
+  return problems
+    .map((problem) => problem.message)
+    .filter((message) => message.includes(token));
 }

@@ -14,6 +14,7 @@ import {
   makeItem,
   makeRoom,
   makeWorld,
+  problemText,
   snapshot,
   withActors,
   withAreas,
@@ -35,8 +36,10 @@ describe('content-ids validation gates', () => {
       LOCAL_FIXTURE_COVERAGE_TOPIC_IDS,
     );
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.every((problem) => typeof problem === 'string')).toBe(true);
-    expect(problems.every((problem) => problem.length > 0)).toBe(true);
+    expect(
+      problems.every((problem) => typeof problem.message === 'string'),
+    ).toBe(true);
+    expect(problems.every((problem) => problem.message.length > 0)).toBe(true);
   });
 
   it('C-CONTENT-06: duplicate artifact IDs are reported and bundle unchanged', async () => {
@@ -47,7 +50,7 @@ describe('content-ids validation gates', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain('world-stub');
+    expect(problemText(problems)).toContain('world-stub');
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -62,7 +65,7 @@ describe('content-ids validation gates', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain(ITEM_ALIAS);
+    expect(problemText(problems)).toContain(ITEM_ALIAS);
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -77,7 +80,7 @@ describe('content-ids validation gates', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain(NPC_ALIAS);
+    expect(problemText(problems)).toContain(NPC_ALIAS);
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -95,7 +98,7 @@ describe('content-ids validation gates', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain(MISSING_ID);
+    expect(problemText(problems)).toContain(MISSING_ID);
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -109,7 +112,7 @@ describe('content-ids validation gates', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain(MISSING_ID);
+    expect(problemText(problems)).toContain(MISSING_ID);
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -123,7 +126,7 @@ describe('content-ids validation gates', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain(MISSING_ID);
+    expect(problemText(problems)).toContain(MISSING_ID);
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -141,7 +144,7 @@ describe('content-ids validation gates', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ')).toContain(MISSING_ID);
+    expect(problemText(problems)).toContain(MISSING_ID);
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -155,7 +158,7 @@ describe('content-ids validation gates', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ').toLowerCase()).toContain('direction');
+    expect(problemText(problems).toLowerCase()).toContain('direction');
     expect(snapshot(bundle)).toBe(before);
   });
 
@@ -167,7 +170,7 @@ describe('content-ids validation gates', () => {
     const problems = validate(bundle, LOCAL_FIXTURE_COVERAGE_TOPIC_IDS);
 
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(' ').toLowerCase()).toContain('rooms');
+    expect(problemText(problems).toLowerCase()).toContain('rooms');
     expect(snapshot(bundle)).toBe(before);
   });
 });

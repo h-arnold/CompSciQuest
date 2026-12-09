@@ -295,7 +295,8 @@ export function buildCatalogues(
     OUTPUTS.map((output) => [output.name, outputs.get(output.name) ?? []]),
   ) as unknown as Record<CatalogueName, readonly Data[]>;
   return {
-    ok: findings.length === 0,
+    // A warning never blocks generation; only an error does (plan §6, D3).
+    ok: findings.every((entry) => (entry.level ?? 'error') !== 'error'),
     findings,
     bundle: canonical,
     outputs: OUTPUTS,

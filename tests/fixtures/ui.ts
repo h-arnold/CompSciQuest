@@ -8,6 +8,7 @@ import type { GameViewData } from '../../src/application/GameViewData';
 import type { LoadResult, SaveDto } from '../../src/application/SaveDto';
 import type { SaveManager } from '../../src/application/SaveManager';
 import type { ContentBundle } from '../../src/content/ContentBundle';
+import type { ContentProblem } from '../../src/content/validateContent';
 import type { EventBus } from '../../src/core/events/EventBus';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { Random } from '../../src/core/Random';
@@ -436,6 +437,8 @@ export function makeViewData(
 // Boot seam — src/main.ts is named by application-and-ui.md §2 / architecture.md §6.1
 // ---------------------------------------------------------------------------
 
+// One boot problem is the canonical levelled ContentProblem
+// (application-and-ui.md §3.3): the seam takes the documented shape directly.
 export interface BootstrapDependencies {
   readonly clock: Clock;
   readonly storage: StorageAdapter;
@@ -446,7 +449,7 @@ export interface BootstrapDependencies {
   readonly game: Game;
   readonly downloadFile: (filename: string, text: string) => void;
   readonly openSaveFile: () => Promise<string>;
-  readonly validate?: (bundle: ContentBundle) => readonly string[];
+  readonly validate?: (bundle: ContentBundle) => readonly ContentProblem[];
 }
 
 export interface BootResult {

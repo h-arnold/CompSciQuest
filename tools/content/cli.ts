@@ -124,7 +124,7 @@ function cardFilesOf(io: ContentIo): readonly CardFile[] {
 function findingLines(findings: readonly Finding[]): readonly string[] {
   return findings.map(
     (finding) =>
-      `${finding.path}:${finding.entry} — ${finding.message} — ${finding.gate}`,
+      `${finding.path}:${finding.entry} — ${finding.level === 'warning' ? 'warning: ' : ''}${finding.message} — ${finding.gate}`,
   );
 }
 

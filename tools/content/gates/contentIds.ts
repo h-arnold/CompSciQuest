@@ -18,6 +18,7 @@ import {
   finding,
   idsOf,
   knownTopicIds,
+  pathOfOwner,
   stringList,
   type CardEntry,
 } from './common.ts';
@@ -99,20 +100,12 @@ function itemNameArticleFindings(
   });
 }
 
-function pathOfOwner(cards: ParsedCardSet, key: string, id: string): string {
-  const owner = collection(cards, key).find((entry) =>
-    [entry.data, ...asObjectArray(entry.data['scenery'])].some(
-      (record) => asText(record['id']) === id,
-    ),
-  );
-  return owner?.path ?? '';
-}
-
 // The alias identity rule has one owner in NameScoping.ts. This gate feeds it
 // the adapted aliases from bundleOf(cards), exactly as the boot mirror feeds it
 // the runtime bundle, so a `{ name, scope }` entry is never stringified away.
 function aliasFindings(cards: ParsedCardSet): readonly Finding[] {
   const bundle = bundleOf(cards);
+  const roomIds = new Set(bundle.rooms.all.map((room) => room.id));
   const adapted = [
     ...bundle.items.all.map((entry) => ({
       entry,
@@ -127,15 +120,18 @@ function aliasFindings(cards: ParsedCardSet): readonly Finding[] {
     ...itemNameArticleFindings(collection(cards, 'items')),
     ...scopedAliasProblems(
       adapted.map(({ entry }) => ({
+        id: entry.id,
         aliases: entry.aliases,
         ...(entry.areaId !== undefined && { areaId: entry.areaId }),
       })),
+      roomIds,
     ).map((problem) =>
       finding(
         adapted[problem.ownerIndex]?.path ?? '',
         problem.name,
         problem.message,
         'content-ids',
+        problem.level,
       ),
     ),
   ];

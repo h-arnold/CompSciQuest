@@ -14,6 +14,7 @@ import { bundleOf, sharedFindings } from '../../tools/content/adapt';
 import {
   LOCAL_FIXTURE_COVERAGE_TOPIC_IDS,
   loadValidator,
+  problemMessages,
 } from '../fixtures/content';
 import {
   findingText,
@@ -326,9 +327,8 @@ describe('one registry-driven variant enumerator (plan §4.1)', () => {
       block([variant({ kind: 'has-item', itemId: missing })]),
     ]);
     const validate = await loadValidator();
-    const bootMessages = validate(
-      bundleOf(cards),
-      LOCAL_FIXTURE_COVERAGE_TOPIC_IDS,
+    const bootMessages = problemMessages(
+      validate(bundleOf(cards), LOCAL_FIXTURE_COVERAGE_TOPIC_IDS),
     ).filter((problem) => problem.includes(missing));
 
     const { validateCards } = await loadValidation();

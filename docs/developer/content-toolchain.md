@@ -237,12 +237,21 @@ the rule: `--world` defaults to `world-<area-id>` and `--start-area` to
 Zod shapes and runs the nine cross-artefact gates below as plain TypeScript:
 `content-ids`, `quiz-content`, `puzzle-graph`, `world-graph`, `hint-content`,
 `hazard-content`, `npc-content`, `score-content` and `flag-graph`. Findings
-print as `path/to/file.yaml:entry — what is wrong — gate ID`, and any finding
-fails the command with a non-zero exit code.
+print as `path/to/file.yaml:entry — what is wrong — gate ID`, with a `warning:`
+marker before the message on a warning line. Only an error-level finding fails
+the command with a non-zero exit code.
+
+`Finding` carries an optional `level` of `'error'` or `'warning'`; an absent
+level means error, and `finding()` in `tools/content/gates/common.ts` accepts
+it. A warning stays in the findings list and `content:validate` prints it, but
+`validateCommand`'s `exitCode`, `buildCatalogues`' `ok` and therefore the CLI's
+exit code count error-level findings only, so a warning never blocks
+`content:validate` or `content:generate`. The scoped alias shadow rule is the
+only warning source.
 
 A card set is not ready for review or generation until validation passes with no
-findings (D5). These nine gates with their boot and test mirrors are the V1
-structural-gate rule. Validation is a structural gate before `content-critic`
+error-level findings (D5). These nine gates with their boot and test mirrors are
+the V1 structural-gate rule. Validation is a structural gate before `content-critic`
 and `pck-reviewer`, never a replacement for either. `content-critic` checks rule
 conformance, voice, fairness, data shape, evidence-note presence and walkthrough
 reachability against the rules in their owning documents; `pck-reviewer` checks
@@ -319,6 +328,15 @@ unproduced flag fails with no variant-specific rule. The self-visit walk
 ([application-and-ui.md §3.3](application-and-ui.md#33-loading-and-validation))
 covers room description variants and exit preconditions, the latter read as
 `preconditions` or the raw-card `conditions`.
+
+The scoped alias rule for items and actors has one owner in `NameScoping.ts`,
+run by the `content-ids` gate and the boot mirror
+([application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)).
+A room-ID scope must name declared rooms; an undeclared room is an error.
+Scope identity is set equality after de-duplication, so room order and
+repetition never split one scope into two while `[a]` and `[a, b]` differ. A
+scoped name equivalent to a world-scope name is allowed and warns once per
+(alias entry, shadowed world name) pair, however many rooms the scope names.
 
 | Gate             | Checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
