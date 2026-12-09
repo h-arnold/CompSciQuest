@@ -77,6 +77,9 @@ export const NODE_TYPE_OF: Readonly<Record<string, string>> = {
 // Literal generated field keys that may name a flag, ranked by preference
 // (lower is stronger). A flag named in several fields advances to the entry of
 // the strongest field, so its namedBy key is present in its cited entry line.
+// The variant prose fields rank 10-15 in documented order: description,
+// useText, interactionText, refusalText, unlockText, then responses, the
+// conversation-topic response field (content-toolchain.md §8).
 export const FIELD_PRIORITY: Readonly<Record<string, number>> = {
   requirements: 0,
   onSolve: 1,
@@ -93,6 +96,7 @@ export const FIELD_PRIORITY: Readonly<Record<string, number>> = {
   interactionText: 12,
   refusalText: 13,
   unlockText: 14,
+  responses: 15,
   onPass: 3,
   onFail: 3,
   onEnterEffects: 3,

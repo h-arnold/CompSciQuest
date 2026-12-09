@@ -125,7 +125,8 @@ interface IndexedOwner {
   // Which availability filter applies to this owner (plan §3.3).
   readonly ownerKind: 'item' | 'actor' | 'scenery';
   readonly names: readonly IndexedName[];
-  // The area that declares an item or actor, used by `area` scope.
+  // The area that declares an item, actor or scenery entry, used by `area`
+  // scope.
   readonly areaId?: string;
   // The room that owns a scenery entry, used by the scenery filter.
   readonly roomId?: string;
@@ -182,12 +183,16 @@ export function buildNameIndex(bundle: ContentBundle): NameIndex {
     });
   }
   for (const room of bundle.rooms.all) {
+    // Scenery is declared on a room card, so its `area` scope identity is the
+    // owning room's area, from the same locationTiers source as the tiers.
+    const { areaId } = locationTiers(bundle, room.id);
     for (const entry of roomSceneryOf(room)) {
       owners.push({
         id: entry.id,
         kind: 'scenery',
         ownerKind: 'scenery',
         names: scopedNames(entry.aliases, roomScope([room.id])),
+        ...(areaId !== undefined && { areaId }),
         roomId: room.id,
         scenery: entry,
       });
