@@ -109,14 +109,20 @@ reachability test compete. A ladder with a level left to show outranks an
 exhausted one; between equally available ladders, a room-targeted ladder
 outranks a topic-only ladder, then the larger stuck counter wins, and
 declaration order breaks ties. If no active-puzzle ladder is chosen, the
-direct room fallback returns the first declared ladder naming the room,
-regardless of its puzzle's phase and subject to that ladder's level unlocks.
-If no ladder names the room, the topic fallback takes the room's topics in
-order. Within a topic, it tries the ladder whose ID equals the topic ID
-first, then ladders targeting that topic in declaration order, each tested
-against the reachability test. A candidate that fails does not end the
-topic: the next candidate in that topic is tried, and the fallback moves to
-the next topic only when no candidate in the current topic passes.
+direct room fallback returns the first declared ladder naming the room that
+is not bound to a solved puzzle, whether its puzzle is unsolved or active,
+subject to that ladder's level unlocks.
+If no eligible ladder names the room, the topic fallback takes the room's
+topics in order. Within a topic, it tries the ladder whose ID equals the
+topic ID first, then ladders targeting that topic in declaration order, each
+tested against the reachability test and skipped when bound to a solved
+puzzle. A candidate that fails does not end the topic: the next candidate in
+that topic is tried, and the fallback moves to the next topic only when no
+candidate in the current topic passes.
+
+A ladder is bound to a puzzle when the puzzle's `hintSequenceId` equals the
+ladder ID or the ladder's `targets` includes the puzzle ID. A ladder with no
+bound puzzle is never skipped.
 
 A typed argument may name a puzzle ID or a hint sequence ID and resolves to that
 ladder. An unrecognised word acts as a bare `hint` and follows the order above,

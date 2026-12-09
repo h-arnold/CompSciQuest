@@ -387,8 +387,9 @@ lamp drips spare ones into a tray.` No life is lost. Talk to
    `puzzle-frame-the-mosaic` (`mosaic-framed` plus `pixel-colour-binary`) with
    `complete-topic graphics-representation`.
 9. **South → hall. East → racks.** Solve `puzzle-file-the-marks`, which requires
-   both `glyphs-verified` and `mosaic-framed`, writing `marks-done`. This opens
-   the hall's south arch.
+   `glyphs-verified`, `mosaic-framed` and `pixel-colour-binary`, so both the
+   character mark and the image mark are on record, writing `marks-done`. This
+   opens the hall's south arch.
 10. **South → `room-signal-vault`** (gate `marks-done`). Carrying the capacity
     rule prevents `hazard-bit-rot`, whose hall notice telegraph is `Flaking
  labels and a dry smell.` No life is lost. Take `item-tone-wedge`,
@@ -901,10 +902,9 @@ bold. The gate conditions, action rows and reachable set are unchanged.
 
 A separate prose-quality pass then removed the cryptic flourishes and unclear
 phrasing the review found across the Pattern Mill cards and the Signal Vault
-sampler line. Instructions name the supported actions throughout, `hint-file-marks`
-names its two actions without fixing their order, and the sampler now says `Then
-name the rate you measured` instead of `The rate is the point.` No gate, flag,
-score or reachability change follows.
+sampler line. Instructions name the supported actions throughout and
+`hint-file-marks` names its three actions without fixing their order. No gate,
+flag, score or reachability change follows.
 
 A final focused pass made the Endless Selvedge carry its rogue thread, signing
 board, dye vat, whist cards and weft kettle in prose, moved the compound `AND`
