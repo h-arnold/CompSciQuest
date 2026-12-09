@@ -10,10 +10,8 @@ import {
   TAKE_INTERACTIONS,
   USE_INTERACTIONS,
 } from '../../../src/core/commands/interactionTables.ts';
+import { ENGINE_PRODUCED_PREFIXES } from '../graph/tables.ts';
 import { asRecord, asText, finding } from './common.ts';
-
-// Set by the unlock verb in src/core/commands/verbs, not by any card.
-const ENGINE_PRODUCED_PREFIXES = ['unlocked:'];
 
 interface Usage {
   readonly flag: string;

@@ -32,7 +32,9 @@ export interface InteractionGraphSources {
   readonly interactionTablesText?: string;
 }
 
-const ENGINE_PRODUCED_PREFIXES = ['unlocked:'];
+// Set by the unlock verb in src/core/commands/verbs, not by any card. Shared
+// with the flag-graph gate, which accepts these flags as produced.
+export const ENGINE_PRODUCED_PREFIXES = ['unlocked:'];
 const TABLES_FILE = 'src/core/commands/interactionTables.ts';
 
 type TableName =

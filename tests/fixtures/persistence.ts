@@ -3,8 +3,11 @@
 import { expect } from 'vitest';
 import type { Clock } from '../../src/application/Clock';
 import type { Game } from '../../src/application/Game';
-import type { SaveDto } from '../../src/application/SaveDto';
-import type { SaveManager } from '../../src/application/SaveManager';
+import type { LoadResult, SaveDto } from '../../src/application/SaveDto';
+import type {
+  SaveManager,
+  SlotSummary,
+} from '../../src/application/SaveManager';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { Catalogue } from '../../src/content/Catalogue';
 import type {
@@ -21,7 +24,6 @@ import type { SpecTopic } from '../../src/core/scoring/SpecTopic';
 import type { SpecTopicCatalogue } from '../../src/core/scoring/SpecTopicCatalogue';
 import type { StorageAdapter } from '../../src/storage/StorageAdapter';
 import { localBundle } from './localBundle';
-import { noOpSlotStubs } from './slots';
 
 export const FIXED_ISO = '2026-11-24T12:06:00.000Z';
 export const IMPORTED_ISO = '2026-11-20T09:30:00.000Z';
@@ -125,6 +127,30 @@ export class RecordingBus implements EventBus {
     };
   }
 }
+
+// The SaveManager port includes the slot API, so the game dependency factory
+// below needs no-op slot methods. They live here, beside the other injected
+// fakes, so this base fixture never imports slots.ts; slots.ts re-exports them
+// to keep its public API stable.
+export const FAILED_SLOT_LOAD: LoadResult = {
+  ok: false,
+  reason: 'invalid-json',
+};
+
+export const EMPTY_SLOT_SUMMARIES: readonly SlotSummary[] = [];
+
+function ignoreSlotWrite(): void {
+  // Intentionally empty.
+}
+
+export const noOpSlotStubs: Pick<
+  SaveManager,
+  'saveSlot' | 'loadSlot' | 'slotSummaries'
+> = {
+  saveSlot: ignoreSlotWrite,
+  loadSlot: () => FAILED_SLOT_LOAD,
+  slotSummaries: () => EMPTY_SLOT_SUMMARIES,
+};
 
 // ---------------------------------------------------------------------------
 // Deterministic DTO / content fixtures
