@@ -59,6 +59,12 @@ export interface ItemDefinition {
   // §5.1/§5.2: carried items the lock accepts; omit to accept any carried item
   // and declare [] to accept none (areas.md §7).
   readonly unlockedBy?: readonly string[];
+  // §5.1: nudge for the bare `unlock <target>` form, read from the resolved
+  // target item. A plain string, not `ConditionalText`, because it is chosen
+  // at parse time before a `TurnContext` exists (§3.2). Omit when absent; the
+  // content gate reports a blank value and the runtime then speaks the static
+  // fallback.
+  readonly unlockNudge?: string;
   // Optional targeted `use <item> on <target>` rows; omit when absent (§5.2,
   // areas.md §7). The card author supplies every identifier and effect.
   readonly targetedUses?: readonly {

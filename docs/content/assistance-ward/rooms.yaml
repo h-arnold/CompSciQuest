@@ -406,6 +406,9 @@ items:
       practice cabinet`.
     fixture: container
     unlockedBy: [item-assistance-practice-key]
+    unlockNudge: >-
+      The practice cabinet's lock wants the practice key in your hand. Type
+      `unlock practice key with practice cabinet`.
     initialRoom: room-assistance-demonstration
     targetedPuts:
       - itemId: item-assistance-practice-block

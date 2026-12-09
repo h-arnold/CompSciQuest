@@ -181,6 +181,7 @@ export interface ItemDefinition {
   readonly lockable?: boolean; // default true when `fixture` is present; `open` requires an unlock first (§5.1)
   readonly locked?: boolean; // default true when lockable; `locked: false` seeds `unlocked:<id>` at new game (§5.1)
   readonly unlockedBy?: readonly string[]; // carried items the lock accepts; omit to accept any carried item, `[]` accepts none (§5.1, §5.2, areas.md §7)
+  readonly unlockNudge?: string; // authored reply for a bare `unlock <target>`, read from the resolved target item; a plain string, not ConditionalText, because it is chosen at parse time before a TurnContext exists (§5.1, §5.2); omit when absent
   readonly targetedUses?: readonly {
     readonly targetId: string;
     readonly roomId: string;
@@ -506,10 +507,15 @@ Doors and containers have dedicated verbs in v1 rather than relying solely on
 | `unlock <item> <target>` / `unlock <item> with <target>` | Use a key-like item; sets the action flag but does not open | `unlocked:<targetId>` = `true`                                                                 |
 | `put <item> <target>` / `place <item> <target>`          | Place a visible item or scenery on a visible target         | `transfer-item` (room for a matched row or scenery, else target); `remove-item` if destructive |
 
-A bare `unlock <target>` with one resolvable visible target and no acting item
-gets a friendly in-voice reply pointing at the needed key and the item-first
-order instead of the generic unparsed message; that reply is feedback only and
-leaves every flag, item and lock as it was.
+A bare `unlock <target>` that resolves to exactly one visible object and names
+no acting item gets an in-voice nudge instead of the generic unparsed message.
+The resolved target item's `unlockNudge` (§3.2) supplies the reply verbatim when
+it is non-blank. A resolved target that is not an item, an item without the
+field and a blank value all speak the static nudge, which points at the needed
+key and the item-first order. An unresolved or ambiguous name, a preposition
+form without a resolvable item and target, and a bare `unlock` with no target
+keep the plain unknown reply. The nudge is feedback only: it changes no flag,
+item or lock.
 
 A target's declared `unlockedBy` (§3.2) narrows which keys its lock accepts; a
 key outside the list is refused in world and changes nothing. §5.2 owns the
@@ -724,8 +730,8 @@ trace, whose rows act on room items and scenery without an intervening `take`
 A successful `unlock <item> <target>` sets `unlocked:<targetId>` and emits one
 `message` effect: the target's resolved `unlockText` when present, otherwise the
 exact fallback "You unlock it." The field is read from the item being unlocked,
-not from the key; the failure paths keep their fixed nudges. An `unlock` of a
-target that is already unlocked emits exactly one fixed `message`, "It is
+not from the key. The other failure paths keep their fixed lines. An `unlock` of
+a target that is already unlocked emits exactly one fixed `message`, "It is
 already unlocked.", and writes no flag: the authored `unlockText` is not
 repeated and no state changes. A target is already unlocked when
 `unlocked:<targetId>` is `true`, or when its card declares `lockable: false`:
@@ -749,6 +755,12 @@ in-world message, for example `The practice cabinet has no lock to turn.`, with
 no flag written. A target with no `unlockedBy` keeps the generic behaviour
 above, so any carried item turns it. No path throws, including a missing item or
 target definition, an empty ID or an empty list.
+
+The bare-unlock nudge is resolved during command resolution, before a
+`TurnContext` exists: the resolver reads the target item's `unlockNudge` as a
+plain string and selects no variant text (§3.2, §5.1). A pair form, with or
+without a preposition, never speaks the nudge and follows the unlock handler
+paths above. The nudge is carried as the reply of an `unknown` command.
 
 A small authored-use table handles bare `use <item>` with no target: the
 calibration dial in `room-assistance-records`, the practice bell in

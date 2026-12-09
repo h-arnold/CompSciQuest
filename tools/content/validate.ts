@@ -12,11 +12,11 @@ import { parseCardSet } from './schema.ts';
 import { sharedFindings } from './adapt.ts';
 import {
   finding,
-  lockFieldFindings,
   normalisedCards,
   targetedPutFindings,
   targetedUseFindings,
 } from './gates/common.ts';
+import { lockFieldFindings } from './gates/lockFields.ts';
 import { checkContentIds } from './gates/contentIds.ts';
 import { checkQuiz } from './gates/quiz.ts';
 import { checkPuzzle } from './gates/puzzle.ts';

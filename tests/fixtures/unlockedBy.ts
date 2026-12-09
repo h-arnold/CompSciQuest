@@ -110,7 +110,7 @@ export function sceneState(options: SceneOptions = {}): GameState {
   );
 }
 
-export function unlockCommand(
+export function makeUnlockCommand(
   itemId: string,
   targetId: string = UK_TARGET_ID,
 ): Command {

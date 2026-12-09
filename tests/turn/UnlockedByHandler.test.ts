@@ -26,7 +26,7 @@ import {
   UK_TARGET_ID,
   UK_TARGET_NAME,
   UK_UNLOCK_FLAG,
-  unlockCommand,
+  makeUnlockCommand,
   withFields,
   withUnlockedBy,
 } from '../fixtures/unlockedBy';
@@ -70,7 +70,7 @@ async function runUnlock(options: UnlockCase): Promise<UnlockResult> {
   });
   const effects = await handleCommand(
     table,
-    unlockCommand(options.keyId ?? UK_KEY_A_ID),
+    makeUnlockCommand(options.keyId ?? UK_KEY_A_ID),
     state,
     bundle,
   );
@@ -241,7 +241,7 @@ describe('unlockedBy handler no-throw guards', () => {
         });
         const effects = await handleCommand(
           table,
-          unlockCommand(
+          makeUnlockCommand(
             'itemId' in entry.options ? entry.options.itemId : UK_KEY_A_ID,
             'targetId' in entry.options ? entry.options.targetId : UK_TARGET_ID,
           ),

@@ -361,7 +361,8 @@ the lock and wins over `locked: true`; `locked: false` starts it unlocked at new
 game. `unlockedBy` lists the carried items that turn the lock: omit it and any
 carried item unlocks, declare `[]` and the lock accepts nothing. Every listed ID
 names a declared item other than the declaring item, with no duplicates.
-`unlockText` is the success line.
+`unlockText` is the success line. `unlockNudge` is the reply for a bare
+`unlock <target>` and is valid only on an item that declares `unlockedBy`.
 
 ```yaml
 fixture: container

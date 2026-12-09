@@ -265,6 +265,12 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
           ...(Array.isArray(item['unlockedBy']) && {
             unlockedBy: item['unlockedBy'],
           }),
+          // §5.1: copy the authored bare-unlock nudge verbatim and omit the
+          // field when the card has none; never materialise an explicit
+          // `undefined` under exactOptionalPropertyTypes.
+          ...(typeof item['unlockNudge'] === 'string' && {
+            unlockNudge: item['unlockNudge'],
+          }),
           // The top-level marker is copied to the canonical item; a key under
           // authoring: never reaches this field (content-toolchain.md §5).
           ...(item['collection'] === 'duck' && { collection: 'duck' as const }),

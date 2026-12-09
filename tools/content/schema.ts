@@ -92,6 +92,10 @@ const itemShape = entryShape.extend({
   lockable: z.boolean().optional(),
   locked: z.boolean().optional(),
   unlockedBy: z.array(z.string().min(1)).optional(),
+  // §5.1/§3.2: bare-unlock nudge, a plain string (not variant text) because it
+  // is resolved at parse time. Any string passes here, including a blank one:
+  // blankness and the `unlockedBy` scope belong to the content-ids gate.
+  unlockNudge: z.string().optional(),
   // D3: only the literal `duck` marks an optional collectible; any other
   // value fails this shape (content-toolchain.md §2).
   collection: z.literal('duck').optional(),
