@@ -148,7 +148,7 @@ test.describe('production composition through the real browser', () => {
 
     // The full authored alias resolves the carried stamp pad. Repeatable
     // hazards were retired by accepted design, so one use is the whole run.
-    const alias = item.aliases[0] ?? item.name;
+    const alias = item.aliases[0]?.name ?? item.name;
     await submit(page, `use ${alias}`);
 
     const lines = await transcript(page);

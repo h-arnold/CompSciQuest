@@ -25,6 +25,7 @@ import {
   makeGameDependencies,
   type GameDependencies,
 } from './persistence';
+import { scopedAliases } from './aliases';
 import { actorState, npcBundle, npcDto, npcState } from './npcs';
 
 export const FIRST_ACTOR_ID = 'npc-1';
@@ -83,7 +84,7 @@ export function sessionBundle(
   const ids = options.actorIds ?? [FIRST_ACTOR_ID, SECOND_ACTOR_ID];
   const actors: readonly ActorDefinition[] = ids.map((id) => ({
     id,
-    aliases: [id === FIRST_ACTOR_ID ? FIRST_ALIAS : SECOND_ALIAS],
+    aliases: scopedAliases(id === FIRST_ACTOR_ID ? FIRST_ALIAS : SECOND_ALIAS),
     initialStateId: INITIAL_STATE_ID,
   }));
   const base = npcBundle({

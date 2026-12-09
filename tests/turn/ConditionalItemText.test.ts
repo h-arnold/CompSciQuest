@@ -28,6 +28,7 @@ import {
   messagesOf,
   stateSnapshot,
 } from '../fixtures/conditionalItems';
+import { scopedAliases } from '../fixtures/aliases';
 
 // The resolved view shape from conditional-text.md §Runtime contract,
 // mirroring `ResolvedItemText` in src/core/commands/ItemText.ts. Declared
@@ -412,7 +413,11 @@ describe('conditional item text — out-of-scope fields stay literal (CT-ITEM-18
 
     const actorBundle = ctBundle([], {
       actors: [
-        { id: GUIDE_ID, aliases: ['guide'], initialStateId: GUIDE_STATE },
+        {
+          id: GUIDE_ID,
+          aliases: scopedAliases('guide'),
+          initialStateId: GUIDE_STATE,
+        },
       ],
       actorStates: [
         {

@@ -534,7 +534,10 @@ export function createGame(dependencies: GameDependencies): Game {
           ? undefined
           : {
               actorId,
-              actorName: displayNameOf(actor, actor?.aliases[0] ?? actorId),
+              actorName: displayNameOf(
+                actor,
+                actor?.aliases[0]?.name ?? actorId,
+              ),
               ...(conversationPrompt && { prompt: conversationPrompt }),
               options:
                 state.quiz.activeQuizId === undefined

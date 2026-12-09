@@ -547,9 +547,11 @@ These cross-artefact rules hold across the accepted cards and this trace.
    Later rungs use `hints-shown` sequence counters that increment by one.
 4. Sign off ladders target the same topic IDs as their puzzles and open on
    `turns-since` only.
-5. IDs and aliases are globally unique. The short form `warden` is not used in
-   this area. The bare form `registrar` belongs to `npc-character-registrar`
-   here, while the Loomwright uses `bureau registrar`.
+5. IDs are unique and aliases follow the scoped identity rule
+   ([application-and-ui.md §5.2](../developer/application-and-ui.md#52-verb-table-and-handler-signature)).
+   The short form `warden` is not used in this area. The bare form `registrar`
+   belongs to `npc-character-registrar` here, while the Loomwright uses
+   `bureau registrar`.
 6. The capacity mnemonic is a pinned string. The 1024 multiplier is taught only
    from the byte upward.
 7. Shift and underflow effects stay qualitative.

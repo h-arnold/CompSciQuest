@@ -57,7 +57,7 @@ export function hasItem(context: TurnContext, itemId: string): boolean {
 export function flagPrefix(context: TurnContext, targetId: string): string {
   const item = context.bundle.items.getById(targetId);
   const names: readonly string[] = item
-    ? [item.name, ...item.aliases]
+    ? [item.name, ...item.aliases.map((alias) => alias.name)]
     : [targetId];
   return names.some((name) => name.toLowerCase().includes('door'))
     ? 'door'
@@ -103,7 +103,7 @@ export function describeTarget(context: TurnContext, targetId: string): Effect {
   }
   const description =
     item === undefined
-      ? (actor?.aliases[0] ?? describeScenery(context, targetId))
+      ? (actor?.aliases[0]?.name ?? describeScenery(context, targetId))
       : resolveItemText(item, context).description;
   const text = description ?? 'You see nothing special.';
   const container = visibleContainerOwner(context, targetId);

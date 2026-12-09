@@ -98,7 +98,9 @@ describe('transport display-name authoring (application-and-ui.md §5.3)', () =>
       bundle.actors.getById(ARCHIVIST_ID),
       'the canonical actor must carry the authored form verbatim',
     ).toHaveProperty('displayName', DISPLAY_NAME);
-    expect(bundle.actors.getById(ARCHIVIST_ID)?.aliases).toEqual(['archivist']);
+    expect(bundle.actors.getById(ARCHIVIST_ID)?.aliases).toEqual([
+      { name: 'archivist', scope: { kind: 'world' } },
+    ]);
     expect(
       bundle.actors.getById(SCRIBE_ID),
       'an absent optional field must not be materialised',
@@ -142,7 +144,9 @@ describe('transport display-name authoring (application-and-ui.md §5.3)', () =>
       DISPLAY_NAME,
     );
     expect(mirrored.actors.getById(TUTOR_ID)).not.toHaveProperty('displayName');
-    expect(mirrored.actors.getById(TUTOR_ID)?.aliases).toEqual(['the tutor']);
+    expect(mirrored.actors.getById(TUTOR_ID)?.aliases).toEqual([
+      { name: 'the tutor', scope: { kind: 'world' } },
+    ]);
     expect(npcBundle().actors.all[0]).not.toHaveProperty('displayName');
 
     const harness = transportBundle();

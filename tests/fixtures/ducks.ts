@@ -19,6 +19,7 @@ import type {
   RuntimeGameState,
 } from '../../src/core/GameState';
 import type { TurnContext } from '../../src/core/TurnContext';
+import { scopedAliases } from './aliases';
 import { LOCAL_START_ROOM_ID, localBundle } from './localBundle';
 import {
   catalogueOf,
@@ -88,7 +89,7 @@ export function markedItem(
   return {
     id: DUCK_ITEM_ID,
     name: DUCK_NAME,
-    aliases: [...DUCK_ALIASES],
+    aliases: scopedAliases(...DUCK_ALIASES),
     portable: true,
     description: 'A tiny yellow resin duckling with a name inked underneath.',
     initialRoom: START_ROOM_ID,
@@ -103,7 +104,7 @@ export function unmarkedItem(
   return {
     id: DUCK_ITEM_ID,
     name: 'Unmarked item',
-    aliases: ['unmarked'],
+    aliases: scopedAliases('unmarked'),
     portable: true,
     description: 'An ordinary item with no collection marker.',
     initialRoom: START_ROOM_ID,
@@ -117,7 +118,7 @@ export function fixtureItem(
   return {
     id: FIXTURE_ITEM_ID,
     name: FIXTURE_NAME,
-    aliases: ['cabinet', 'demo cabinet'],
+    aliases: scopedAliases('cabinet', 'demo cabinet'),
     portable: false,
     description: 'A small practice cabinet with a stubborn lock.',
     initialRoom: START_ROOM_ID,
@@ -129,7 +130,7 @@ function plainItem(id: string, name: string): ItemDefinition {
   return {
     id,
     name,
-    aliases: [name.toLowerCase().replaceAll(' ', '-')],
+    aliases: scopedAliases(name.toLowerCase().replaceAll(' ', '-')),
     portable: true,
     description: `A ${name.toLowerCase()} used for practice.`,
     initialRoom: START_ROOM_ID,

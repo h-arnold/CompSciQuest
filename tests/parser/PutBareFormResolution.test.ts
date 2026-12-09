@@ -15,6 +15,7 @@ import {
   makeRuntimeState,
   makeStateDto,
 } from '../fixtures/persistence';
+import { scopedAliases } from '../fixtures/aliases';
 
 const PORTRAIT_ID = 'item-and-portrait';
 const FRAME_ID = 'item-and-frame';
@@ -37,7 +38,7 @@ function conjunctionBundle(): ContentBundle {
       {
         id: PORTRAIT_ID,
         name: 'and portrait',
-        aliases: ['and portrait'],
+        aliases: scopedAliases('and portrait'),
         portable: true,
         description: 'A portrait joined by a conjunction.',
         initialRoom: START_ROOM,
@@ -45,7 +46,7 @@ function conjunctionBundle(): ContentBundle {
       {
         id: FRAME_ID,
         name: 'and frame',
-        aliases: ['and frame'],
+        aliases: scopedAliases('and frame'),
         portable: false,
         description: 'A frame joined by a conjunction.',
         initialRoom: START_ROOM,

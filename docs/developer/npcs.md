@@ -365,8 +365,10 @@ numbered option can be picked by clicking its button or by typing its number;
 both take the same one-based index through `select-topic`
 ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)).
 
-Object and NPC aliases must be **globally unique**, validated when content is
-loaded. This keeps `NameResolver` unambiguous without a disambiguation prompt.
+Object and NPC alias identity is **scoped**, validated when content is loaded
+([application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)).
+Tiered resolution keeps `NameResolver` unambiguous without a disambiguation
+prompt.
 
 ## 4. Conversation flow
 

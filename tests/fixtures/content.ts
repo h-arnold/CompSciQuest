@@ -10,6 +10,7 @@ import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import type { RoomDefinition } from '../../src/content/RoomDefinition';
 import type { WorldDefinition } from '../../src/content/WorldDefinition';
 import type { SpecTopic } from '../../src/core/scoring/SpecTopic';
+import { scopedAliases, type AliasInput } from './aliases';
 import { localBundle } from './localBundle';
 import { catalogueOf, importModule, makeBundle } from './persistence';
 
@@ -117,10 +118,17 @@ export function makeRoom(
   return { ...BASE_ROOM, ...overrides };
 }
 
-export function makeItem(
-  overrides: Partial<ItemDefinition> = {},
-): ItemDefinition {
-  return { ...BASE_ITEM, ...overrides };
+export type ItemOverrides = Partial<Omit<ItemDefinition, 'aliases'>> & {
+  readonly aliases?: readonly AliasInput[];
+};
+
+export type ActorOverrides = Partial<Omit<ActorDefinition, 'aliases'>> & {
+  readonly aliases?: readonly AliasInput[];
+};
+
+export function makeItem(overrides: ItemOverrides = {}): ItemDefinition {
+  const { aliases = [], ...rest } = overrides;
+  return { ...BASE_ITEM, ...rest, aliases: scopedAliases(...aliases) };
 }
 
 export function makeArea(
@@ -135,10 +143,14 @@ export function makeWorld(
   return { ...BASE_WORLD, ...overrides };
 }
 
-export function makeActor(
-  overrides: Partial<ActorDefinition> = {},
-): ActorDefinition {
-  return { id: 'npc-1', aliases: [], initialStateId: 'idle', ...overrides };
+export function makeActor(overrides: ActorOverrides = {}): ActorDefinition {
+  const { aliases = [], ...rest } = overrides;
+  return {
+    id: 'npc-1',
+    aliases: scopedAliases(...aliases),
+    initialStateId: 'idle',
+    ...rest,
+  };
 }
 
 export function makeSpecTopic(overrides: Partial<SpecTopic> = {}): SpecTopic {

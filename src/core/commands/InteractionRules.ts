@@ -1,13 +1,18 @@
 // Trace-pinned authored interactions from walkthrough.md §2 and §8.6. The generator
 // intentionally drops authoring.useNotes, so the runtime keeps this small,
 // declarative action table separate from content definitions and prose.
+import type { ContentBundle } from '../../content/ContentBundle';
 import type { Effect } from '../effects/Effect';
 import type { GameState } from '../GameState';
 import type { TurnContext } from '../TurnContext';
 import { withArticle } from '../displayNames';
 import { resolveItemText } from './ItemText';
 import { type NameCandidate, resolveName } from './NameMatching';
-import { SCENERY, type SceneryDefinition } from './Scenery';
+import {
+  buildNameIndex,
+  sceneryOwnersIn,
+  type SceneryOwner,
+} from './NameScoping';
 import {
   doesTopicMatchItem,
   flagsSetBy,
@@ -85,43 +90,52 @@ export function interactionFlagsForItem(
   return flags;
 }
 
-function sceneryInRoom(roomId: string): readonly SceneryDefinition[] {
-  return SCENERY.filter((entry) => entry.roomId === roomId);
-}
-
-// The scenery candidates a room offers to the shared matcher. NameResolver
-// composes them with items and actors so cross-kind phases apply.
-export function sceneryCandidates(roomId: string): readonly NameCandidate[] {
-  return sceneryInRoom(roomId).map((entry) => ({
+// The scenery candidates a room offers to the shared matcher, read from the
+// one name index in NameScoping so the SCENERY table has a single reader.
+export function sceneryCandidates(
+  bundle: ContentBundle,
+  roomId: string,
+): readonly NameCandidate[] {
+  return sceneryOwnersIn(buildNameIndex(bundle), roomId).map((entry) => ({
     id: entry.id,
     kind: 'scenery',
-    names: entry.aliases,
+    names: entry.aliases.map((alias) => alias.name),
   }));
 }
 
 export function resolveScenery(
   phrase: string,
   state: GameState,
+  bundle: ContentBundle,
 ): string | undefined {
-  return resolveName(phrase, sceneryCandidates(state.player.position.roomId));
+  return resolveName(
+    phrase,
+    sceneryCandidates(bundle, state.player.position.roomId),
+  );
+}
+
+function sceneryOwner(
+  context: TurnContext,
+  targetId: string,
+): SceneryOwner | undefined {
+  return sceneryOwnersIn(
+    buildNameIndex(context.bundle),
+    context.state.player.position.roomId,
+  ).find((entry) => entry.id === targetId);
 }
 
 export function isSceneryVisible(
   context: TurnContext,
   targetId: string,
 ): boolean {
-  return sceneryInRoom(context.state.player.position.roomId).some(
-    (entry) => entry.id === targetId,
-  );
+  return sceneryOwner(context, targetId) !== undefined;
 }
 
 export function describeScenery(
   context: TurnContext,
   targetId: string,
 ): string | undefined {
-  const entry = sceneryInRoom(context.state.player.position.roomId).find(
-    (candidate) => candidate.id === targetId,
-  );
+  const entry = sceneryOwner(context, targetId)?.definition;
   return entry?.describe?.(context.state) ?? entry?.description;
 }
 
@@ -132,10 +146,7 @@ export function sceneryDisplayName(
   context: TurnContext,
   targetId: string,
 ): string | undefined {
-  const entry = sceneryInRoom(context.state.player.position.roomId).find(
-    (candidate) => candidate.id === targetId,
-  );
-  return entry?.aliases[0];
+  return sceneryOwner(context, targetId)?.aliases[0]?.name;
 }
 
 // The player-facing name for an item or scenery ID: the item card first, then

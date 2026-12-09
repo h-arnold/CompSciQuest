@@ -19,6 +19,7 @@ import {
   makeTurnContext,
 } from '../fixtures/parser';
 import { catalogueOf } from '../fixtures/persistence';
+import { scopedAliases } from '../fixtures/aliases';
 
 function stateSnapshot(state: GameState): string {
   return JSON.stringify({
@@ -281,7 +282,7 @@ describe('P-TAKE-01: portable item handling', () => {
     const plaque: ItemDefinition = {
       id: PLAQUE_ID,
       name: 'Brass plaque',
-      aliases: ['plaque'],
+      aliases: scopedAliases('plaque'),
       portable: false,
       description: PLAQUE_DESCRIPTION,
       initialRoom: START_ROOM,
@@ -299,7 +300,7 @@ describe('P-TAKE-01: portable item handling', () => {
         {
           id: KEY_B,
           name: 'Silver key',
-          aliases: ['silver key'],
+          aliases: scopedAliases('silver key'),
           portable: true,
           description: 'A small silver key.',
           initialRoom: START_ROOM,
@@ -480,7 +481,7 @@ describe('parser prose surface slice 3: nudge preconditions', () => {
         {
           id: CARTRIDGE_ID,
           name: 'comic sans cartridge',
-          aliases: ['cursed cartridge'],
+          aliases: scopedAliases('cursed cartridge'),
           portable: true,
           description: 'A warm, humming cartridge in a paper sleeve.',
           initialRoom: SERVANTS_HALL,
@@ -488,7 +489,7 @@ describe('parser prose surface slice 3: nudge preconditions', () => {
         {
           id: CHUTE_ID,
           name: 'rubbish chute',
-          aliases: ['chute'],
+          aliases: scopedAliases('chute'),
           portable: false,
           description: 'A square hatch in the far wall.',
           initialRoom: SERVANTS_HALL,

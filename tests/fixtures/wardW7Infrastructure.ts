@@ -14,6 +14,7 @@ import {
   makeRuntimeState,
   makeStateDto,
 } from './persistence';
+import { scopedAliases } from './aliases';
 
 export const W7_WORLD_ID = 'world-fixture-ward';
 export const W7_AREA_ID = 'area-fixture-ward';
@@ -40,7 +41,7 @@ export function w7UnlockBundle(): ContentBundle {
       {
         id: W7_KEY_ID,
         name: W7_KEY_NAME,
-        aliases: W7_KEY_ALIASES,
+        aliases: scopedAliases(...W7_KEY_ALIASES),
         portable: true,
         description: 'A small practice key.',
         initialRoom: W7_ROOM_ID,
@@ -48,7 +49,7 @@ export function w7UnlockBundle(): ContentBundle {
       {
         id: W7_CABINET_ID,
         name: W7_CABINET_NAME,
-        aliases: W7_CABINET_ALIASES,
+        aliases: scopedAliases(...W7_CABINET_ALIASES),
         portable: false,
         description: 'A locked practice cabinet.',
         initialRoom: W7_ROOM_ID,

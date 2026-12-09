@@ -8,6 +8,9 @@ import type { ContentBundle } from '../../src/content/ContentBundle.ts';
 import type { ItemDefinition } from '../../src/content/ItemDefinition.ts';
 import type { RoomDefinition } from '../../src/content/RoomDefinition.ts';
 import type { WorldDefinition } from '../../src/content/WorldDefinition.ts';
+import type { ScopedAlias } from '../../src/content/NameScope.ts';
+import { areaPairForRoom } from '../../src/core/AreaProgress.ts';
+import { parseAliasEntry } from '../../src/core/commands/NameScoping.ts';
 import type { SpecTopic } from '../../src/core/scoring/SpecTopic.ts';
 import {
   interactionShapeProblems,
@@ -108,6 +111,68 @@ function unpack(value: unknown): readonly Record<string, unknown>[] {
     : [];
 }
 
+// The adapter parses every alias entry once through the one parser in
+// NameScoping.ts. A plain string takes the owner default (world for items and
+// actors), so the returned DTO is canonical and no downstream reader re-parses
+// an authored form. Malformed entries are skipped like variantTextOf()'s
+// malformed blocks: the schema and content-ids own the report, and the adapter
+// never throws.
+function aliasEntries(value: unknown): readonly ScopedAlias[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    const record = asRecord(entry);
+    if (
+      typeof entry !== 'string' &&
+      (record === undefined || typeof record['name'] !== 'string')
+    ) {
+      return [];
+    }
+    try {
+      return [parseAliasEntry(entry, { kind: 'world' })];
+    } catch {
+      return [];
+    }
+  });
+}
+
+// The area that declares a card: the area definition for rooms.yaml, the
+// card-level areaId for every other card kind. A card-level areaId is the short
+// area key, so it is resolved against the declared area IDs. Stamped onto items
+// and actors so `area`-scoped aliases know their home area
+// (scoped-names-and-variants.md §3.1).
+function declarationAreaIdOf(
+  card: ParsedCardSet['cards'][number],
+  declaredAreaIds: readonly string[],
+): string | undefined {
+  const definition = asRecord(card.data['definition']);
+  const definitionId = definition?.['id'];
+  if (typeof definitionId === 'string' && definitionId.length > 0) {
+    return definitionId;
+  }
+  const areaId = card.data['areaId'];
+  if (typeof areaId !== 'string' || areaId.length === 0) return undefined;
+  if (declaredAreaIds.includes(areaId)) return areaId;
+  const prefixed = `area-${areaId}`;
+  return declaredAreaIds.includes(prefixed) ? prefixed : areaId;
+}
+
+function entriesOf(
+  cards: ParsedCardSet,
+  key: string,
+  declaredAreaIds: readonly string[],
+): readonly {
+  readonly entry: Record<string, unknown>;
+  readonly areaId?: string;
+}[] {
+  return cards.cards.flatMap((card) => {
+    const areaId = declarationAreaIdOf(card, declaredAreaIds);
+    return unpack(card.data[key]).map((entry) => ({
+      entry,
+      ...(areaId !== undefined && { areaId }),
+    }));
+  });
+}
+
 export function bundleOf(cards: ParsedCardSet): ContentBundle {
   const of = (key: string): readonly Record<string, unknown>[] =>
     cards.cards.flatMap((card) => unpack(card.data[key]));
@@ -126,6 +191,7 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
       };
     }),
   ] as unknown as readonly AreaDefinition[];
+  const declaredAreaIds = areas.map((area) => area.id);
 
   const specTopics: readonly SpecTopic[] = of('topics').map((topic) => ({
     id: text(topic['id']),
@@ -144,17 +210,11 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
     getByRoomId(roomId: string): readonly SpecTopic[] {
       return specTopics.filter((topic) => topic.roomIds.includes(roomId));
     },
-    getByAreaId(worldId: string, areaId: string): readonly SpecTopic[] {
-      const area = areas.find((entry) => entry.id === areaId);
-      return area === undefined || area.worldId !== worldId
-        ? []
-        : specTopics.filter((topic) =>
-            topic.roomIds.some((roomId) => area.roomIds.includes(roomId)),
-          );
-    },
   };
 
-  return {
+  // The one room-to-area mapping is areaPairForRoom, so the inverse lookup goes
+  // through it instead of re-deriving area membership from roomIds.
+  const bundle: ContentBundle = {
     worlds: catalogueOf(
       of('worlds')
         .map((world) => ({
@@ -211,61 +271,71 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
       })) as unknown as readonly RoomDefinition[],
     ),
     items: catalogueOf(
-      of('items').map((item) => {
-        const useText = useTextOf(item['useText']);
-        const interactionText = useTextOf(item['interactionText']);
-        const refusalText = variantTextOf(item['refusalText']);
-        const unlockText = variantTextOf(item['unlockText']);
-        return {
-          id: text(item['id']),
-          name: text(item['name']),
-          aliases: strings(item['aliases']),
-          portable: isTrue(item['portable']),
-          description: descriptionOf(item['description']),
-          initialRoom: text(item['initialRoom']),
-          // Preserve the optional §5.2 refusal only when the card supplies a
-          // plain string or a well-formed variant block; never materialise an
-          // explicit `undefined` under exactOptionalPropertyTypes.
-          ...(refusalText !== undefined && {
-            refusalText: refusalText as string,
-          }),
-          ...(useText && { useText }),
-          ...(interactionText && { interactionText }),
-          // Preserve the optional §5.2 unlock success prose only when the card
-          // supplies a plain string or a well-formed variant block; never
-          // materialise an explicit `undefined` under
-          // exactOptionalPropertyTypes.
-          ...(unlockText !== undefined && {
-            unlockText: unlockText as string,
-          }),
-          // Copy the authored rows verbatim; omit the field when the card has
-          // none so no value is invented under exactOptionalPropertyTypes.
-          ...(Array.isArray(item['targetedUses']) && {
-            targetedUses: item['targetedUses'],
-          }),
-          // Copy the authored put rows verbatim too; omit the field when the
-          // card has none so no value is invented under
-          // exactOptionalPropertyTypes (targeted-puts plan §4 Slice 1).
-          ...(Array.isArray(item['targetedPuts']) && {
-            targetedPuts: item['targetedPuts'],
-          }),
-          // The top-level marker is copied to the canonical item; a key under
-          // authoring: never reaches this field (content-toolchain.md §5).
-          ...(item['collection'] === 'duck' && { collection: 'duck' as const }),
-        };
-      }) as unknown as readonly ItemDefinition[],
+      entriesOf(cards, 'items', declaredAreaIds).map(
+        ({ entry: item, areaId }) => {
+          const useText = useTextOf(item['useText']);
+          const interactionText = useTextOf(item['interactionText']);
+          const refusalText = variantTextOf(item['refusalText']);
+          const unlockText = variantTextOf(item['unlockText']);
+          return {
+            id: text(item['id']),
+            name: text(item['name']),
+            aliases: aliasEntries(item['aliases']),
+            ...(areaId !== undefined && { areaId }),
+            portable: isTrue(item['portable']),
+            description: descriptionOf(item['description']),
+            initialRoom: text(item['initialRoom']),
+            // Preserve the optional §5.2 refusal only when the card supplies a
+            // plain string or a well-formed variant block; never materialise an
+            // explicit `undefined` under exactOptionalPropertyTypes.
+            ...(refusalText !== undefined && {
+              refusalText: refusalText as string,
+            }),
+            ...(useText && { useText }),
+            ...(interactionText && { interactionText }),
+            // Preserve the optional §5.2 unlock success prose only when the card
+            // supplies a plain string or a well-formed variant block; never
+            // materialise an explicit `undefined` under
+            // exactOptionalPropertyTypes.
+            ...(unlockText !== undefined && {
+              unlockText: unlockText as string,
+            }),
+            // Copy the authored rows verbatim; omit the field when the card has
+            // none so no value is invented under exactOptionalPropertyTypes.
+            ...(Array.isArray(item['targetedUses']) && {
+              targetedUses: item['targetedUses'],
+            }),
+            // Copy the authored put rows verbatim too; omit the field when the
+            // card has none so no value is invented under
+            // exactOptionalPropertyTypes (targeted-puts plan §4 Slice 1).
+            ...(Array.isArray(item['targetedPuts']) && {
+              targetedPuts: item['targetedPuts'],
+            }),
+            // The top-level marker is copied to the canonical item; a key under
+            // authoring: never reaches this field (content-toolchain.md §5).
+            ...(item['collection'] === 'duck' && {
+              collection: 'duck' as const,
+            }),
+          };
+        },
+      ) as unknown as readonly ItemDefinition[],
     ),
     actors: catalogueOf(
-      of('actors').map((actor) => ({
-        id: text(actor['id']),
-        aliases: strings(actor['aliases']),
-        initialStateId: text(actor['initialStateId']),
-        // Copy the authored form verbatim and omit it when the card has none;
-        // an authoring-only key never reaches this field (§2/§5).
-        ...(typeof actor['displayName'] === 'string' && {
-          displayName: actor['displayName'],
-        }),
-      })) as unknown as ContentBundle['actors']['all'],
+      entriesOf(cards, 'actors', declaredAreaIds).map(
+        ({ entry: actor, areaId }) => {
+          return {
+            id: text(actor['id']),
+            aliases: aliasEntries(actor['aliases']),
+            initialStateId: text(actor['initialStateId']),
+            ...(areaId !== undefined && { areaId }),
+            // Copy the authored form verbatim and omit it when the card has none;
+            // an authoring-only key never reaches this field (§2/§5).
+            ...(typeof actor['displayName'] === 'string' && {
+              displayName: actor['displayName'],
+            }),
+          };
+        },
+      ) as unknown as ContentBundle['actors']['all'],
     ),
     actorStates: catalogueOf(
       of('actorStates') as unknown as ContentBundle['actorStates']['all'],
@@ -304,9 +374,17 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
     specTopics: {
       getById: specTopicCatalogue.getById,
       getByRoomId: specTopicCatalogue.getByRoomId,
-      getByAreaId: specTopicCatalogue.getByAreaId,
+      getByAreaId(worldId: string, areaId: string): readonly SpecTopic[] {
+        return specTopics.filter((topic) =>
+          topic.roomIds.some((roomId) => {
+            const pair = areaPairForRoom(bundle, roomId);
+            return pair?.worldId === worldId && pair?.areaId === areaId;
+          }),
+        );
+      },
     },
   };
+  return bundle;
 }
 
 function gateOf(problem: string): string {

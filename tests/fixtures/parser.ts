@@ -15,6 +15,7 @@ import {
   makeRuntimeState,
   makeStateDto,
 } from './persistence';
+import { scopedAliases } from './aliases';
 import { loadSeam } from './seams';
 
 export const KEY_A = 'brass-key';
@@ -96,7 +97,7 @@ export function makeParserBundle(): ContentBundle {
       {
         id: KEY_A,
         name: 'Brass key',
-        aliases: ['key', 'brass key'],
+        aliases: scopedAliases('key', 'brass key'),
         portable: true,
         description: 'A small brass key.',
         initialRoom: START_ROOM,
@@ -104,7 +105,7 @@ export function makeParserBundle(): ContentBundle {
       {
         id: KEY_B,
         name: 'Silver key',
-        aliases: ['key', 'silver key'],
+        aliases: scopedAliases('key', 'silver key'),
         portable: true,
         description: 'A small silver key.',
         initialRoom: START_ROOM,
@@ -112,7 +113,7 @@ export function makeParserBundle(): ContentBundle {
       {
         id: DOOR_ID,
         name: 'Door',
-        aliases: ['door'],
+        aliases: scopedAliases('door'),
         portable: false,
         description: 'A closed door.',
         initialRoom: START_ROOM,
@@ -120,14 +121,14 @@ export function makeParserBundle(): ContentBundle {
       {
         id: CHEST_ID,
         name: 'Chest',
-        aliases: ['chest'],
+        aliases: scopedAliases('chest'),
         portable: false,
         description: 'A wooden chest.',
         initialRoom: START_ROOM,
       },
     ]),
     actors: catalogueOf([
-      { id: 'npc-1', aliases: ['guide'], initialStateId: 'idle' },
+      { id: 'npc-1', aliases: scopedAliases('guide'), initialStateId: 'idle' },
     ]),
   };
 }
@@ -175,7 +176,7 @@ export function makePutFixture(): PutFixture {
       {
         id: KEY_A,
         name: 'Brass key',
-        aliases: ['brass key'],
+        aliases: scopedAliases('brass key'),
         portable: true,
         description: 'A small brass key.',
         initialRoom: START_ROOM,
@@ -183,7 +184,7 @@ export function makePutFixture(): PutFixture {
       {
         id: CHEST_ID,
         name: 'Chest',
-        aliases: ['chest'],
+        aliases: scopedAliases('chest'),
         portable: false,
         description: 'A wooden chest.',
         initialRoom: START_ROOM,

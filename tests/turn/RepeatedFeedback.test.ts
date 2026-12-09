@@ -24,6 +24,7 @@ import {
   makeRuntimeState,
   makeStateDto,
 } from '../fixtures/persistence';
+import { scopedAliases } from '../fixtures/aliases';
 
 const COUNTING_DONE = 'counting-done';
 const DECK = 'room-counting-deck';
@@ -170,7 +171,7 @@ function messageOnlyTaperGame() {
       {
         id: TAPER,
         name: 'taper',
-        aliases: ['taper'],
+        aliases: scopedAliases('taper'),
         portable: true,
         description: 'A short taper, dry and unlit.',
         initialRoom: STUB_START,

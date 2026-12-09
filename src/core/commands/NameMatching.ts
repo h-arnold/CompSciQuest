@@ -160,14 +160,22 @@ function phaseOf(kind: NameKind, strength: MatchStrength): number {
   return phase;
 }
 
-// Resolve a typed phrase to the unique winning owner ID, or undefined when no
-// owner matches or the strongest matching phase holds more than one.
-export function resolveName(
+// The three outcomes the scoped resolver needs: no owner matches, the
+// strongest matching phase holds more than one, or exactly one winner.
+export type NameResolution =
+  | { readonly kind: 'none' }
+  | { readonly kind: 'ambiguous' }
+  | { readonly kind: 'winner'; readonly id: string };
+
+// Resolve a typed phrase against one candidate list through the PHASES table.
+// An ambiguous strongest phase is reported as such, never replaced by a weaker
+// one, so a caller can stop instead of falling through.
+export function resolveNameDetailed(
   phrase: string,
   candidates: readonly NameCandidate[],
-): string | undefined {
+): NameResolution {
   const typed = wordsOf(phrase);
-  if (typed.length === 0) return undefined;
+  if (typed.length === 0) return { kind: 'none' };
 
   let bestPhase = Infinity;
   let winner: string | undefined;
@@ -186,5 +194,19 @@ export function resolveName(
     }
   }
 
-  return isAmbiguous ? undefined : winner;
+  if (isAmbiguous) return { kind: 'ambiguous' };
+  return winner === undefined
+    ? { kind: 'none' }
+    : { kind: 'winner', id: winner };
+}
+
+// Resolve a typed phrase to the unique winning owner ID, or undefined when no
+// owner matches or the strongest matching phase holds more than one. Thin
+// wrapper so the phase table is written once in resolveNameDetailed.
+export function resolveName(
+  phrase: string,
+  candidates: readonly NameCandidate[],
+): string | undefined {
+  const resolution = resolveNameDetailed(phrase, candidates);
+  return resolution.kind === 'winner' ? resolution.id : undefined;
 }

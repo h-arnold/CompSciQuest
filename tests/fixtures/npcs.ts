@@ -31,6 +31,7 @@ import {
   makeStateDto,
   type GameDependencies,
 } from './persistence';
+import { scopedAliases } from './aliases';
 import { loadSeam } from './seams';
 import {
   loadConditionEvaluatorFactory,
@@ -195,7 +196,11 @@ export function npcBundle(options: NpcBundleOptions = {}): ContentBundle {
     ...base,
     actors: catalogueOf(
       options.actors ?? [
-        { id: ACTOR_ID, aliases: [ACTOR_ALIAS], initialStateId: READY },
+        {
+          id: ACTOR_ID,
+          aliases: scopedAliases(ACTOR_ALIAS),
+          initialStateId: READY,
+        },
       ],
     ),
     actorStates: catalogueOf(

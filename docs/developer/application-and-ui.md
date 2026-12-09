@@ -149,6 +149,17 @@ export interface ExitDefinition {
   readonly stateText?: Readonly<Partial<Record<LocationState, string>>>; // optional note per location state (`open`/`shut`) for the generated location line; omit when absent
 }
 
+// src/content/NameScope.ts
+export type NameScope =
+  | { readonly kind: 'world' }
+  | { readonly kind: 'area' }
+  | { readonly kind: 'room'; readonly roomIds: readonly string[] };
+
+export interface ScopedAlias {
+  readonly name: string;
+  readonly scope: NameScope;
+}
+
 // src/content/ItemDefinition.ts
 export interface TargetedPut {
   readonly itemId?: string; // the put item; omit to match any item
@@ -163,7 +174,8 @@ export interface TargetedPut {
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
-  readonly aliases: readonly string[];
+  readonly aliases: readonly ScopedAlias[]; // parsed once by the adapter (§5.2)
+  readonly areaId?: string; // declaring area, stamped by the adapter so `area`-scoped aliases know their home
   readonly portable: boolean;
   readonly description: ConditionalText;
   readonly initialRoom: string; // a declared room or non-portable item fixture
@@ -187,6 +199,8 @@ export interface ItemDefinition {
   readonly collection?: 'duck'; // a collectible duck; omit otherwise
 }
 ```
+
+`ActorDefinition.aliases` has the same `readonly ScopedAlias[]` shape, and its optional `areaId` is stamped the same way; [npcs.md §2](npcs.md#2-model) owns the actor definition.
 
 **Conditional text contract.** `selectText()` in `src/core/rules/TextSelection.ts`
 owns selection: a plain string returns itself; otherwise variants from
@@ -264,7 +278,7 @@ mirrors of `content-ids`, `puzzle-graph`, `hazard-content` and `score-content`
 ([content-toolchain.md §4](content-toolchain.md#4-validation)), plus
 the interaction and scenery shape checks shared with authoring:
 
-- unique artefact IDs and globally unique object/NPC aliases;
+- unique artefact IDs and scoped object/NPC alias identity (§5.2);
 - every exit target, `area.startRoomId` and `move-player` target names a declared
   room, every item `initialRoom` names a declared room or non-portable fixture,
   and exit directions are valid;
@@ -646,9 +660,20 @@ export type CommandHandler = (
 Handlers **return** effects and emit no events directly; `EffectApplier` is the
 only state mutator. `TurnContext` carries the read-only state, the injected
 `Random`, the content bundle, the turn number and the `Command` being handled
-(§8). Ambiguity is avoided by
-globally unique object/NPC aliases ([npcs.md §3](npcs.md#3-commands-and-topic-resolution));
-there is **no disambiguation prompt**. The command seam in
+(§8). Name resolution is tiered: room scope first, then area, then world, with
+the eight-phase `PHASES` table of `NameMatching.ts` applied unchanged inside
+each tier. An empty tier falls through to the next; an ambiguous tier resolves
+nothing and never falls through, so there is **no disambiguation prompt**. Every
+tier keeps the availability filters: items visible in the current room, actors
+seeded in the current state, scenery of the current room.
+
+A plain-string alias takes its owner's default scope: world for items and
+actors, the owning room for scenery. Alias identity is scoped: world-scope
+names stay globally unique, equivalence is checked within one scope, and a
+same-owner same-scope exact repeat fails while a cross-scope repeat is allowed.
+An article-led alias is rejected, because the command seam strips one article
+before matching. A room scope's identity is set equality after de-duplication,
+so room order and repetition never split one scope into two. The command seam in
 `resolveGameCommand()` strips exactly one leading article (`the`, `a`, `an`)
 from each noun phrase before name resolution. `NameResolver` and the scenery
 fallback never strip, so a typed article is removed exactly once. The article
@@ -1758,6 +1783,8 @@ export function createComposedReaction(
   dependencies: ComposedReactionDependencies,
 ): ComposedReaction;
 ```
+
+`NameResolver.resolve` delegates to `resolveScopedName()` in `src/core/commands/NameScoping.ts`, which owns tier precedence, candidate filtering and the alias identity rule (§5.2).
 
 `RuleEngine.check` gates `go` through exit preconditions only (§5.1). When a
 precondition fails it emits one player-facing string: the exit's authored

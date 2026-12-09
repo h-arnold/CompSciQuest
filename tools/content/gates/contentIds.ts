@@ -6,10 +6,8 @@ import type {
   ParsedCardSet,
   ValidationOptions,
 } from '../contracts.ts';
-import {
-  hasLeadingArticle,
-  isEquivalentName,
-} from '../../../src/core/commands/NameMatching.ts';
+import { hasLeadingArticle } from '../../../src/core/commands/NameMatching.ts';
+import { scopedAliasProblems } from '../../../src/core/commands/NameScoping.ts';
 import {
   auditedAreaLikes,
   asArray,
@@ -48,16 +46,6 @@ const COLLECTIONS: readonly string[] = [
   'topics',
 ];
 
-function repeats(values: readonly string[]): readonly string[] {
-  const seen = new Set<string>();
-  const repeated = new Set<string>();
-  for (const value of values) {
-    if (seen.has(value)) repeated.add(value);
-    seen.add(value);
-  }
-  return [...repeated];
-}
-
 function duplicateFindings(cards: ParsedCardSet): readonly Finding[] {
   const found: Finding[] = [];
   for (const key of COLLECTIONS) {
@@ -81,100 +69,64 @@ function duplicateFindings(cards: ParsedCardSet): readonly Finding[] {
   return found;
 }
 
-// One declared name on the resolution surface, tagged with its owner so
-// equivalence is only ever reported between different owners.
-interface AliasOwner {
-  readonly alias: string;
-  readonly ownerIndex: number;
-  readonly path: string;
-}
-
 // Policy A (parser-prose-surface.md §2/§7): the command seam strips one leading
-// article, so an article-led name can never match as written.
-function articleFindings(
+// article, so an article-led item name can never match as written. Alias
+// article findings come from the shared scope-aware rule in NameScoping.
+function itemNameArticleFindings(
   itemOwners: readonly CardEntry[],
-  aliases: readonly AliasOwner[],
 ): readonly Finding[] {
-  return [
-    ...itemOwners.flatMap((item) => {
-      const name = asText(item.data['name']);
-      return hasLeadingArticle(name)
-        ? [
-            finding(
-              item.path,
-              item.entry,
-              `Item name '${name}' must not begin with an article`,
-              'content-ids',
-            ),
-          ]
-        : [];
-    }),
-    ...aliases.flatMap((entry) =>
-      hasLeadingArticle(entry.alias)
-        ? [
-            finding(
-              entry.path,
-              entry.alias,
-              // The existing alias-identity wording keeps the boot adapter
-              // (tools/content/adapt.ts gateOf) classifying the mirrored
-              // problem under content-ids.
-              `Duplicate object or NPC alias '${entry.alias}': a leading article never matches as written`,
-              'content-ids',
-            ),
-          ]
-        : [],
-    ),
-  ];
+  return itemOwners.flatMap((item) => {
+    const name = asText(item.data['name']);
+    return hasLeadingArticle(name)
+      ? [
+          finding(
+            item.path,
+            item.entry,
+            `Item name '${name}' must not begin with an article`,
+            'content-ids',
+          ),
+        ]
+      : [];
+  });
 }
 
-// §7: symmetric full-name equivalence after normalisation (article stripped,
-// regular plural on the final word only). Head-noun overlap is excluded by the
-// owner in NameMatching.ts. Exact repeats are reported separately and skipped.
-function equivalenceFindings(
-  aliases: readonly AliasOwner[],
-): readonly Finding[] {
-  return aliases.flatMap((left, index) =>
-    aliases
-      .slice(index + 1)
-      .flatMap((right) =>
-        left.ownerIndex !== right.ownerIndex &&
-        left.alias !== right.alias &&
-        isEquivalentName(left.alias, right.alias)
-          ? [
-              finding(
-                left.path,
-                left.alias,
-                `Duplicate object or NPC alias '${left.alias}': equivalent to '${right.alias}'`,
-                'content-ids',
-              ),
-            ]
-          : [],
-      ),
+function pathOfOwner(cards: ParsedCardSet, key: string, id: string): string {
+  return (
+    collection(cards, key).find((entry) => asText(entry.data['id']) === id)
+      ?.path ?? ''
   );
 }
 
+// The alias identity rule has one owner in NameScoping.ts. This gate feeds it
+// the adapted aliases from bundleOf(cards), exactly as the boot mirror feeds it
+// the runtime bundle, so a `{ name, scope }` entry is never stringified away.
 function aliasFindings(cards: ParsedCardSet): readonly Finding[] {
-  const itemOwners = collection(cards, 'items');
-  const owners = [...itemOwners, ...collection(cards, 'actors')];
-  const aliases: readonly AliasOwner[] = owners.flatMap((item, ownerIndex) =>
-    stringList(item.data['aliases']).map((alias) => ({
-      alias,
-      ownerIndex,
-      path: item.path,
+  const bundle = bundleOf(cards);
+  const adapted = [
+    ...bundle.items.all.map((entry) => ({
+      entry,
+      path: pathOfOwner(cards, 'items', entry.id),
     })),
-  );
+    ...bundle.actors.all.map((entry) => ({
+      entry,
+      path: pathOfOwner(cards, 'actors', entry.id),
+    })),
+  ];
   return [
-    ...articleFindings(itemOwners, aliases),
-    ...repeats(aliases.map((entry) => entry.alias)).map((alias) => {
-      const owner = aliases.find((entry) => entry.alias === alias);
-      return finding(
-        owner?.path ?? '',
-        alias,
-        `Duplicate object or NPC alias '${alias}'`,
+    ...itemNameArticleFindings(collection(cards, 'items')),
+    ...scopedAliasProblems(
+      adapted.map(({ entry }) => ({
+        aliases: entry.aliases,
+        ...(entry.areaId !== undefined && { areaId: entry.areaId }),
+      })),
+    ).map((problem) =>
+      finding(
+        adapted[problem.ownerIndex]?.path ?? '',
+        problem.name,
+        problem.message,
         'content-ids',
-      );
-    }),
-    ...equivalenceFindings(aliases),
+      ),
+    ),
   ];
 }
 

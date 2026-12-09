@@ -2,7 +2,7 @@
 // of their own (walkthrough.md §8.6). Data only; InteractionRules.ts owns the
 // resolution and description functions that read it.
 import type { GameState } from '../GameState';
-import { sectionLightsText } from './SectionLights';
+import { sectionLightsText } from './SectionLights.ts';
 
 export interface SceneryDefinition {
   readonly id: string;

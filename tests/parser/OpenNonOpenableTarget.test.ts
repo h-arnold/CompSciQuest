@@ -17,6 +17,7 @@ import {
   makeParserState,
   makeTurnContext,
 } from '../fixtures/parser';
+import { scopedAliases } from '../fixtures/aliases';
 import { catalogueOf } from '../fixtures/persistence';
 
 const KETTLE_ID = 'item-kettle';
@@ -28,7 +29,7 @@ const BLOCK_ID = 'item-practice-block';
 const KETTLE: ItemDefinition = {
   id: KETTLE_ID,
   name: 'kettle',
-  aliases: ['kettle', 'brass kettle'],
+  aliases: scopedAliases('kettle', 'brass kettle'),
   portable: false,
   description: KETTLE_DESCRIPTION,
   initialRoom: START_ROOM,
@@ -37,7 +38,7 @@ const KETTLE: ItemDefinition = {
 const DOOR: ItemDefinition = {
   id: DOOR_ID,
   name: 'practice door',
-  aliases: ['practice door'],
+  aliases: scopedAliases('practice door'),
   portable: false,
   description: 'A practice door.',
   initialRoom: START_ROOM,
@@ -46,7 +47,7 @@ const DOOR: ItemDefinition = {
 const CABINET: ItemDefinition = {
   id: CABINET_ID,
   name: 'practice cabinet',
-  aliases: ['practice cabinet'],
+  aliases: scopedAliases('practice cabinet'),
   portable: false,
   description: 'A practice cabinet.',
   initialRoom: START_ROOM,
@@ -55,7 +56,7 @@ const CABINET: ItemDefinition = {
 const BLOCK: ItemDefinition = {
   id: BLOCK_ID,
   name: 'practice block',
-  aliases: ['practice block'],
+  aliases: scopedAliases('practice block'),
   portable: true,
   description: 'A practice block.',
   initialRoom: CABINET_ID,

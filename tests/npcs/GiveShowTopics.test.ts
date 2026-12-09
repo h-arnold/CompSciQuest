@@ -8,6 +8,7 @@ import type { Effect } from '../../src/core/effects/Effect';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
+import { scopedAliases } from '../fixtures/aliases';
 import { topic } from '../fixtures/npcs';
 import {
   conversationOf,
@@ -28,7 +29,7 @@ const ABSENCE = 'You cannot see that here.';
 const LAMP: ItemDefinition = {
   id: 'lamp',
   name: 'Lamp',
-  aliases: ['lamp'],
+  aliases: scopedAliases('lamp'),
   portable: true,
   description: 'A small lamp.',
   initialRoom: 'room-stub-start',

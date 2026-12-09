@@ -113,8 +113,9 @@ describe('VERIFICATION — bare record and mark aliases resolve to the same arri
 describe('P-10 / P-31 — every arrival alias resolves to the single scenery entry', () => {
   it('P-10 / P-31: the four aliases all resolve to scenery-arrival-register', () => {
     const state = arrivalState();
+    const bundle = makeBundle({ emptyContent: true });
     for (const alias of ARRIVAL_ALIASES) {
-      expect(resolveScenery(alias, state), alias).toBe(
+      expect(resolveScenery(alias, state, bundle), alias).toBe(
         'scenery-arrival-register',
       );
     }

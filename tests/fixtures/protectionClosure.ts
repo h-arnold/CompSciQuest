@@ -16,6 +16,7 @@ import type { TopicMatch } from '../../src/core/npcs/TopicMatch';
 import type { Puzzle } from '../../src/core/puzzles/Puzzle';
 import type { Condition } from '../../src/core/rules/Condition';
 import type { TurnContext } from '../../src/core/TurnContext';
+import { scopedAliases } from './aliases';
 import { booleBundle, ROOM_BACK_STAIRS } from './booleProducers';
 import { FakeRandom, makeRuntimeState, makeStateDto } from './persistence';
 
@@ -36,7 +37,7 @@ export function plainItem(id: string): ItemDefinition {
   return {
     id,
     name: id,
-    aliases: [id],
+    aliases: scopedAliases(id),
     portable: true,
     description: `A ${id} fixture.`,
     initialRoom: ROOM_BACK_STAIRS,
@@ -49,7 +50,7 @@ export function spillFixtureItem(): ItemDefinition {
   return {
     ...plainItem(SPILL_FIXTURE_ID),
     name: 'spill',
-    aliases: ['spill'],
+    aliases: scopedAliases('spill'),
     targetedUses: [
       {
         targetId: 'item-candle-00',

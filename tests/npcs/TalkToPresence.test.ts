@@ -17,6 +17,7 @@ import {
   sessionGame,
   sessionState,
 } from '../fixtures/conversationSession';
+import { scopedAliases } from '../fixtures/aliases';
 import { topic } from '../fixtures/npcs';
 
 const ABSENCE = 'You cannot see that here.';
@@ -29,7 +30,7 @@ const LAMP_ID = 'lamp';
 const LAMP: ItemDefinition = {
   id: LAMP_ID,
   name: 'lamp',
-  aliases: ['lamp'],
+  aliases: scopedAliases('lamp'),
   portable: true,
   description: 'A small lamp.',
   initialRoom: 'room-stub-start',

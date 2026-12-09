@@ -14,6 +14,7 @@ import { createEffectApplier } from '../../src/core/effects/EffectApplier';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameState } from '../../src/core/GameState';
 import type { TurnContext } from '../../src/core/TurnContext';
+import { scopedAliases } from './aliases';
 import type { VerbTableLike } from './parser';
 import {
   catalogueOf,
@@ -146,7 +147,7 @@ function fixtureItem(spec: FixtureItemSpec): ItemDefinition {
   return {
     id: spec.id,
     name: spec.name,
-    aliases: spec.aliases,
+    aliases: scopedAliases(...spec.aliases),
     portable: spec.portable ?? true,
     description: spec.description,
     initialRoom: spec.roomId,

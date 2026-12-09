@@ -21,6 +21,7 @@ import { rooms } from './authored/rooms';
 import { specTopics as authoredSpecTopics } from './authored/spec-topics';
 import { areas } from './authored/areas';
 import { worlds } from './authored/worlds';
+import { areaPairForRoom } from '../core/AreaProgress';
 import type { SpecTopic } from '../core/scoring/SpecTopic';
 import type { SpecTopicCatalogue } from '../core/scoring/SpecTopicCatalogue';
 
@@ -33,14 +34,12 @@ const specTopics: SpecTopicCatalogue = {
     return authoredSpecTopics.filter((topic) => topic.roomIds.includes(roomId));
   },
   getByAreaId(worldId: string, areaId: string): readonly SpecTopic[] {
-    const area = areas.find(
-      (entry) => entry.id === areaId && entry.worldId === worldId,
+    return authoredSpecTopics.filter((topic) =>
+      topic.roomIds.some((roomId) => {
+        const pair = areaPairForRoom(assembled, roomId);
+        return pair?.worldId === worldId && pair?.areaId === areaId;
+      }),
     );
-    return area === undefined
-      ? []
-      : authoredSpecTopics.filter((topic) =>
-          topic.roomIds.some((roomId) => area.roomIds.includes(roomId)),
-        );
   },
 };
 

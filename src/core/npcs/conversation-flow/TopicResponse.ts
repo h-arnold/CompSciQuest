@@ -184,7 +184,10 @@ function announceItemInteraction(
   const itemName =
     context.bundle.items.getById(command.itemId)?.name ?? command.itemId;
   const actor = context.bundle.actors.getById(command.actorId);
-  const actorName = displayNameOf(actor, actor?.aliases[0] ?? command.actorId);
+  const actorName = displayNameOf(
+    actor,
+    actor?.aliases[0]?.name ?? command.actorId,
+  );
   if (command.kind === 'show') {
     const text = `You show ${withArticle(itemName)} to ${actorName}.`;
     if (

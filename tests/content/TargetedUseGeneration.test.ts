@@ -158,8 +158,17 @@ describe('targeted-use generation (TUF-05)', () => {
     expect(targetedUsesOf(plain)).toBeUndefined();
     expect(Object.keys(plain ?? {})).not.toContain('targetedUses');
     expect(items).toEqual([
-      { ...baseItem(TOOL_ID), targetedUses: [TARGETED_ROW] },
-      baseItem(PLAIN_ID),
+      {
+        ...baseItem(TOOL_ID),
+        aliases: [{ name: 'tool', scope: { kind: 'world' } }],
+        areaId: `area-${AREA_ID}`,
+        targetedUses: [TARGETED_ROW],
+      },
+      {
+        ...baseItem(PLAIN_ID),
+        aliases: [{ name: 'plain', scope: { kind: 'world' } }],
+        areaId: `area-${AREA_ID}`,
+      },
     ]);
     expect(
       itemsText,

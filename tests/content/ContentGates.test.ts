@@ -161,7 +161,7 @@ describe('structural gates at authoring time (content-toolchain.md §4)', () => 
     const aliasFindings = validateCards(aliasClash);
     expect(
       hasFinding(aliasFindings, 'content-ids', 'cache'),
-      'aliases must be globally unique across objects and NPCs',
+      'the same alias in the same scope across objects and NPCs is a duplicate',
     ).toBe(true);
     expect(JSON.stringify(aliasClash)).toBe(aliasBefore);
 

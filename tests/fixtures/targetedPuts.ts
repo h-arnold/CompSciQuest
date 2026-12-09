@@ -11,6 +11,7 @@ import type {
 import type { Effect } from '../../src/core/effects/Effect';
 import type { GameState, GameStateDto } from '../../src/core/GameState';
 import type { Puzzle } from '../../src/core/puzzles/Puzzle';
+import { scopedAliases } from './aliases';
 import { SERVANTS_HALL_ID, chuteBundle, chuteState } from './rubbishChute';
 
 export const TARGET_ID = 'item-offering-bin';
@@ -71,7 +72,7 @@ export function targetItem(
   return {
     id: TARGET_ID,
     name: 'offering bin',
-    aliases: ['bin', 'offering bin'],
+    aliases: scopedAliases('bin', 'offering bin'),
     portable: false,
     description: TARGET_DESCRIPTION,
     initialRoom: SERVANTS_HALL_ID,
@@ -86,7 +87,7 @@ export function putItem(
   return {
     id: PUT_ITEM_ID,
     name: 'put object',
-    aliases: ['object', 'put object'],
+    aliases: scopedAliases('object', 'put object'),
     portable: true,
     description: PUT_DESCRIPTION,
     initialRoom: SERVANTS_HALL_ID,
@@ -100,7 +101,7 @@ export function otherItem(
   return {
     id: OTHER_ITEM_ID,
     name: 'spare object',
-    aliases: ['spare', 'spare object'],
+    aliases: scopedAliases('spare', 'spare object'),
     portable: true,
     description: 'A spare object.',
     initialRoom: SERVANTS_HALL_ID,
@@ -114,7 +115,7 @@ export function thirdItem(
   return {
     id: THIRD_ITEM_ID,
     name: 'third object',
-    aliases: ['third', 'third object'],
+    aliases: scopedAliases('third', 'third object'),
     portable: true,
     description: 'A third object.',
     initialRoom: SERVANTS_HALL_ID,
@@ -129,7 +130,7 @@ export function protectedItem(
   return putItem({
     id: PROTECTED_ITEM_ID,
     name: 'protected object',
-    aliases: ['protected', 'protected object'],
+    aliases: scopedAliases('protected', 'protected object'),
     targetedUses: [
       {
         targetId: TARGET_ID,

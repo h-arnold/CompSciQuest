@@ -24,6 +24,7 @@ import {
   markedItem,
   unmarkedItem,
 } from '../fixtures/ducks';
+import { scopedAliases } from '../fixtures/aliases';
 
 const ITEMS_PATH = 'src/content/authored/items.ts';
 const OWNER_ANCHOR = '    initialRoom: room-binary-hall';
@@ -184,9 +185,11 @@ describe('duck collection authoring (content-toolchain.md §2/§4/§5, areas.md 
     expect(item, 'the ordinary item must still be adapted').toBeDefined();
     expect(item).not.toHaveProperty('collection');
 
-    const game = await makeDuckGame(
-      duckBundle([unmarkedItem({ name: 'CLIVE', aliases: ['clive'] })]),
-    );
+    const clive = unmarkedItem({
+      name: 'CLIVE',
+      aliases: scopedAliases('clive'),
+    });
+    const game = await makeDuckGame(duckBundle([clive]));
     game.submit('take clive');
     expect(
       game.savedStates.at(-1)?.flags,

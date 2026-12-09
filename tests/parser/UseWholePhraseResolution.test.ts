@@ -15,6 +15,7 @@ import {
   makeRuntimeState,
   makeStateDto,
 } from '../fixtures/persistence';
+import { scopedAliases } from '../fixtures/aliases';
 
 const SIGIL_ID = 'item-sigil-dot';
 const AND_OPERATOR_ID = 'npc-and-operator';
@@ -40,7 +41,7 @@ function booleBundle(): ContentBundle {
       {
         id: SIGIL_ID,
         name: 'dot sigil',
-        aliases: ['dot sigil', 'conjunction sigil'],
+        aliases: scopedAliases('dot sigil', 'conjunction sigil'),
         portable: false,
         description: 'A sigil stamped with a single dot.',
         initialRoom: START_ROOM,
@@ -49,7 +50,12 @@ function booleBundle(): ContentBundle {
     actors: catalogueOf([
       {
         id: AND_OPERATOR_ID,
-        aliases: ['and gate', 'conjunction', 'dot', 'under-butler'],
+        aliases: scopedAliases(
+          'and gate',
+          'conjunction',
+          'dot',
+          'under-butler',
+        ),
         initialStateId: 'actorstate-and',
       },
     ]),
@@ -86,7 +92,7 @@ function pairBundle(): ContentBundle {
       {
         id: VALVE_KEY_ID,
         name: 'valve key',
-        aliases: ['valve key'],
+        aliases: scopedAliases('valve key'),
         portable: true,
         description: 'A small valve key.',
         initialRoom: START_ROOM,
@@ -94,7 +100,7 @@ function pairBundle(): ContentBundle {
       {
         id: BRASS_VALVE_ID,
         name: 'brass valve',
-        aliases: ['brass valve'],
+        aliases: scopedAliases('brass valve'),
         portable: false,
         description: 'A brass valve.',
         initialRoom: START_ROOM,

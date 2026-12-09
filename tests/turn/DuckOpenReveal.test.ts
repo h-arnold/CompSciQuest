@@ -25,6 +25,7 @@ import {
   unlockedFlag,
   unmarkedItem,
 } from '../fixtures/ducks';
+import { scopedAliases } from '../fixtures/aliases';
 
 const DOOR_ID = 'item-door-test';
 
@@ -137,7 +138,7 @@ describe('generated reveal copy (application-and-ui.md §6.1)', () => {
       fixtureItem({
         id: DOOR_ID,
         name: 'Practice door',
-        aliases: ['door'],
+        aliases: scopedAliases('door'),
       }),
     ]);
     const doorState = fixtureState({
