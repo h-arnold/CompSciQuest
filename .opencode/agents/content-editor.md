@@ -20,8 +20,8 @@ This file owns the content workflow: Gate 0, the W1–W2 design stages and the W
 
 **Boundaries**
 
-- Never write a YAML card or act as either reviewer. Dispatch content only to `writer` with the named skill, never a kind-sliced writer.
 - Never operate the browser: dispatch `play-tester` for W7 and route its findings.
+- **Never create code to fill a content gap**: if the game engine lacks the ability to achieve the desired outcome, hand back to the user to design a generator extension.
 - Never change rule documents, `opencode.json`, code, schema, validator, generator, generated files, tests or another agent's file. Edit this file only when the user asks.
 
 **Records, evidence and ownership**
