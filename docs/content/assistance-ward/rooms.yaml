@@ -15,7 +15,6 @@ definition:
 rooms:
   - id: room-assistance-intake
     title: Intake Bay
-    aliases: [intake, intake bay]
     description: |-
       Cold air moves down a school corridor wiped until the lino shines. Nine waiting chairs face the counter, and a radiator ticks under a bench. On the counter, a brass ${item:item-assistance-tally-token} sits in a shallow tray, three scratches across its face. A ticket tray beside it is labelled Nesaf, the school's word for next. The ${item:item-assistance-observation-card} lies clipped next to the token, one corner chipped, and a pencil question mark sits beside the chip. ${npc:npc-nia} holds the pencil. She keeps its point above the chip and watches ${npc:npc-the-ai}. It rests one hand on a clipboard, a stamp already inked. The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT has been laminated until the last two words bulge.
 
@@ -50,7 +49,6 @@ rooms:
 
   - id: room-assistance-demonstration
     title: Demonstration Ward
-    aliases: [demonstration, demonstration ward]
     description: |-
       The corridor opens into a former science bay. A rubber mat takes your weight at
       the door. A long bench runs under a window painted over with white emulsion, so
@@ -105,7 +103,6 @@ rooms:
 
   - id: room-assistance-records
     title: Records Office
-    aliases: [records, records office]
     description: |-
       The staff room has been turned into an office by the simple method of adding more paper. Pigeonholes cover one wall, each labelled with a pupil's name and none of them full. A filing drawer beneath them is labelled Cofnodion. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits at the desk with the ${item:item-assistance-audit-card} under a sheet of glass, a pencil in each hand, one for the choice and one for the reason. She has written a choice and crossed it out, and is already doubting the next. The ${item:item-assistance-calibration-dial} is set into a console at her elbow, five sockets around its rim and one small red power light that stays on while the sockets light as records arrive. The desk lamp has a green shade, a crack that has been taped, and a light that throws your shadow across the desk.
 

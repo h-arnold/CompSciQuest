@@ -37221,6 +37221,32 @@
         "conditionKind": "flag-set",
         "flag": "study-settled"
       }
+    },
+    {
+      "source": "content_topic_framer_frame_clue",
+      "target": "content_marks_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L21",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "marks-done"
+      }
+    },
+    {
+      "source": "content_topic_auditor_ledger_clue",
+      "target": "content_signals_done",
+      "relation": "requires-flag",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/conversation-topics.ts",
+      "source_location": "L31",
+      "_origin": "derived",
+      "metadata": {
+        "conditionKind": "flag-set",
+        "flag": "signals-done"
+      }
     }
   ]
 }

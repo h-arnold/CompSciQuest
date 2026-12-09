@@ -66,7 +66,6 @@ definition:
 rooms:
   - id: room-pattern-bureau
     title: The Pattern Bureau
-    aliases: [pattern bureau, bureau]
     description: |-
       ${npc:npc-the-loomwright} rules a line in the ${item:item-demonstration-book} and stamps it,
       one thump of brass on oak that you feel through the floor. Five
@@ -103,7 +102,6 @@ rooms:
 
   - id: room-warp-walk
     title: The Warp Walk
-    aliases: [warp walk, warp]
     description: |-
       A corridor-loom runs the length of the junction, the mill's warp
       stretched overhead like a road for moths. Every door of the mill shows
@@ -138,6 +136,490 @@ rooms:
           - { kind: flag-set, flag: condition-plate-set }
           - { kind: flag-set, flag: rogue-thread-filed }
     score: 0
+    scenery:
+      - id: scenery-section-lights
+        aliases: [section lights, lights, glass section lights]
+        description:
+          default: >-
+            All four are dark. The glass sections wait for the loom to be put right.
+
+          variants:
+            # ORDER=false COLOURS=false COUNTS=false WICK1=false WICK2=true
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                END holds only one wick. ORDER, COLOURS, COUNTS, END remains dark.
+            # ORDER=false COLOURS=false COUNTS=false WICK1=true WICK2=false
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                END holds only one wick. ORDER, COLOURS, COUNTS, END remains dark.
+            # ORDER=false COLOURS=false COUNTS=false WICK1=true WICK2=true
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                END burns with both wicks, the first wick and the second wick. ORDER, COLOURS, COUNTS remains dark.
+            # ORDER=false COLOURS=false COUNTS=true WICK1=false WICK2=false
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: flag-set, flag: weft-counted }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                COUNTS burns steady. ORDER, COLOURS, END remains dark.
+            # ORDER=false COLOURS=false COUNTS=true WICK1=false WICK2=true
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: flag-set, flag: weft-counted }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                COUNTS burns steady, END holds only one wick. ORDER, COLOURS, END remains dark.
+            # ORDER=false COLOURS=false COUNTS=true WICK1=true WICK2=false
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: flag-set, flag: weft-counted }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                COUNTS burns steady, END holds only one wick. ORDER, COLOURS, END remains dark.
+            # ORDER=false COLOURS=false COUNTS=true WICK1=true WICK2=true
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: flag-set, flag: weft-counted }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                COUNTS burns steady, END burns with both wicks, the first wick and the second wick. ORDER, COLOURS remains dark.
+            # ORDER=false COLOURS=true COUNTS=false WICK1=false WICK2=false
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                COLOURS burns steady. ORDER, COUNTS, END remains dark.
+            # ORDER=false COLOURS=true COUNTS=false WICK1=false WICK2=true
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                COLOURS burns steady, END holds only one wick. ORDER, COUNTS, END remains dark.
+            # ORDER=false COLOURS=true COUNTS=false WICK1=true WICK2=false
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                COLOURS burns steady, END holds only one wick. ORDER, COUNTS, END remains dark.
+            # ORDER=false COLOURS=true COUNTS=false WICK1=true WICK2=true
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                COLOURS burns steady, END burns with both wicks, the first wick and the second wick. ORDER, COUNTS remains dark.
+            # ORDER=false COLOURS=true COUNTS=true WICK1=false WICK2=false
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: flag-set, flag: weft-counted }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                COLOURS burns steady, COUNTS burns steady. ORDER, END remains dark.
+            # ORDER=false COLOURS=true COUNTS=true WICK1=false WICK2=true
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: flag-set, flag: weft-counted }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                COLOURS burns steady, COUNTS burns steady, END holds only one wick. ORDER, END remains dark.
+            # ORDER=false COLOURS=true COUNTS=true WICK1=true WICK2=false
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: flag-set, flag: weft-counted }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                COLOURS burns steady, COUNTS burns steady, END holds only one wick. ORDER, END remains dark.
+            # ORDER=false COLOURS=true COUNTS=true WICK1=true WICK2=true
+            - when:
+                kind: all
+                of:
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: threading-ordered },
+                    }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: flag-set, flag: weft-counted }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                COLOURS burns steady, COUNTS burns steady, END burns with both wicks, the first wick and the second wick. ORDER remains dark.
+            # ORDER=true COLOURS=false COUNTS=false WICK1=false WICK2=false
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                ORDER burns steady. COLOURS, COUNTS, END remains dark.
+            # ORDER=true COLOURS=false COUNTS=false WICK1=false WICK2=true
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                ORDER burns steady, END holds only one wick. COLOURS, COUNTS, END remains dark.
+            # ORDER=true COLOURS=false COUNTS=false WICK1=true WICK2=false
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                ORDER burns steady, END holds only one wick. COLOURS, COUNTS, END remains dark.
+            # ORDER=true COLOURS=false COUNTS=false WICK1=true WICK2=true
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                ORDER burns steady, END burns with both wicks, the first wick and the second wick. COLOURS, COUNTS remains dark.
+            # ORDER=true COLOURS=false COUNTS=true WICK1=false WICK2=false
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: flag-set, flag: weft-counted }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                ORDER burns steady, COUNTS burns steady. COLOURS, END remains dark.
+            # ORDER=true COLOURS=false COUNTS=true WICK1=false WICK2=true
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: flag-set, flag: weft-counted }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                ORDER burns steady, COUNTS burns steady, END holds only one wick. COLOURS, END remains dark.
+            # ORDER=true COLOURS=false COUNTS=true WICK1=true WICK2=false
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: flag-set, flag: weft-counted }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                ORDER burns steady, COUNTS burns steady, END holds only one wick. COLOURS, END remains dark.
+            # ORDER=true COLOURS=false COUNTS=true WICK1=true WICK2=true
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: not, of: { kind: flag-set, flag: colours-lifted } }
+                  - { kind: flag-set, flag: weft-counted }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                ORDER burns steady, COUNTS burns steady, END burns with both wicks, the first wick and the second wick. COLOURS remains dark.
+            # ORDER=true COLOURS=true COUNTS=false WICK1=false WICK2=false
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                ORDER burns steady, COLOURS burns steady. COUNTS, END remains dark.
+            # ORDER=true COLOURS=true COUNTS=false WICK1=false WICK2=true
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                ORDER burns steady, COLOURS burns steady, END holds only one wick. COUNTS, END remains dark.
+            # ORDER=true COLOURS=true COUNTS=false WICK1=true WICK2=false
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                ORDER burns steady, COLOURS burns steady, END holds only one wick. COUNTS, END remains dark.
+            # ORDER=true COLOURS=true COUNTS=false WICK1=true WICK2=true
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: not, of: { kind: flag-set, flag: weft-counted } }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                ORDER burns steady, COLOURS burns steady, END burns with both wicks, the first wick and the second wick. COUNTS remains dark.
+            # ORDER=true COLOURS=true COUNTS=true WICK1=false WICK2=false
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: flag-set, flag: weft-counted }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                ORDER burns steady, COLOURS burns steady, COUNTS burns steady. END remains dark.
+            # ORDER=true COLOURS=true COUNTS=true WICK1=false WICK2=true
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: flag-set, flag: weft-counted }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: condition-plate-set },
+                    }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                ORDER burns steady, COLOURS burns steady, COUNTS burns steady, END holds only one wick. END remains dark.
+            # ORDER=true COLOURS=true COUNTS=true WICK1=true WICK2=false
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: flag-set, flag: weft-counted }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - {
+                      kind: not,
+                      of: { kind: flag-set, flag: rogue-thread-filed },
+                    }
+              text: >-
+                ORDER burns steady, COLOURS burns steady, COUNTS burns steady, END holds only one wick. END remains dark.
+            # ORDER=true COLOURS=true COUNTS=true WICK1=true WICK2=true
+            - when:
+                kind: all
+                of:
+                  - { kind: flag-set, flag: threading-ordered }
+                  - { kind: flag-set, flag: colours-lifted }
+                  - { kind: flag-set, flag: weft-counted }
+                  - { kind: flag-set, flag: condition-plate-set }
+                  - { kind: flag-set, flag: rogue-thread-filed }
+              text: >-
+                ORDER burns steady, COLOURS burns steady, COUNTS burns steady, END burns with both wicks, the first wick and the second wick.
     authoring:
       interesting: >-
         Every door visible under the warp; four dark section lights over RUNS
@@ -163,7 +645,6 @@ rooms:
 
   - id: room-threading-order
     title: The Threading Order
-    aliases: [threading order]
     description: |-
       The warp runs this room's length, thread over thread, waiting to be
       dressed. ${npc:npc-the-warp-dresser} works along it, dressing the heddles one
@@ -183,6 +664,15 @@ rooms:
     exits:
       - { direction: south, to: room-warp-walk }
     score: 0
+    scenery:
+      - id: scenery-shade-cards
+        aliases: [shade cards, cards]
+        description: >-
+          The shade cards hang in somebody else's sequence.
+      - id: scenery-step-hangers
+        aliases: [step hangers, hangers]
+        description: >-
+          The step hangers carry the five steps of the pattern.
     authoring:
       interesting: >-
         Every step present, the order wrong; shade cards hung in somebody else's
@@ -198,7 +688,6 @@ rooms:
 
   - id: room-colour-court
     title: The Colour Court
-    aliases: [colour court, court]
     description: |-
       A loom here opens its shed. That is the gap made when some threads lift
       and others stay down. The **diamond slot** decides which colour fills the
@@ -220,6 +709,22 @@ rooms:
     exits:
       - { direction: out, to: room-warp-walk }
     score: 0
+    scenery:
+      - id: scenery-plate-frame
+        aliases:
+          - plate frame
+          - frame
+          - diamond slot
+          - plain slot
+          - plain rectangular slot
+          - rectangular slot
+          - plate slots
+        description: >-
+          The plate frame holds a diamond slot and a plain slot.
+      - id: scenery-case-rail
+        aliases: [case rail]
+        description: >-
+          Her case rail runs the loom's length with one labelled case after another. This is case select, for the patterns that say pick one from many.
     authoring:
       interesting: >-
         A shed with no plate, a pile one sheet from going over, and a book that
@@ -237,7 +742,6 @@ rooms:
 
   - id: room-weft-counter
     title: The Weft Counter
-    aliases: [weft counter, counter]
     description: |-
       The shuttle taps its way across the loom. Each pass lays one row of
       weft, the thread that crosses the warp. ${npc:npc-the-weft-tally} counts everything
@@ -276,7 +780,6 @@ rooms:
 
   - id: room-endless-selvedge
     title: The Endless Selvedge
-    aliases: [endless selvedge, selvedge, undercroft]
     description: |-
       The undercroft keeps its own weather. Mineral damp creeps up your
       sleeves on the stair down. The first thing you hear is the **whist table**'s
@@ -305,6 +808,15 @@ rooms:
     exits:
       - { direction: up, to: room-warp-walk }
     score: 0
+    scenery:
+      - id: scenery-whist-table
+        aliases: [whist table]
+        description: >-
+          The plate that carries the condition lies on the whist table's felt instead.
+      - id: scenery-exit-frame
+        aliases: [exit frame, plate frame]
+        description: >-
+          The exit frame waits for the plate that reads until.
     authoring:
       interesting: >-
         The oldest loom in the mill, a warden who plays both hands against the
@@ -338,7 +850,6 @@ rooms:
 
   - id: room-bobbin-window
     title: The Bobbin Window
-    aliases: [bobbin window, window]
     description: |-
       The mill's trade happens at this window, and the first thing you hear is
       the **intake bell**, which refuses to ring. Intake bobbins are signed in on one side and
@@ -361,6 +872,11 @@ rooms:
     exits:
       - { direction: in, to: room-warp-walk }
     score: 0
+    scenery:
+      - id: scenery-intake-bell
+        aliases: [intake bell, bell]
+        description: >-
+          The intake bell hangs short, its hook empty.
     authoring:
       interesting: >-
         An average of nothing, a bell silenced for focus, and a village renamed
@@ -371,7 +887,6 @@ rooms:
 
   - id: room-finished-rail
     title: The Finished Rail
-    aliases: [finished rail, rail]
     description: |-
       One rail runs the length of this room. On it hangs the master cloth,
       the mill's answer to every room below. Its selvedge is true at last.

@@ -14,7 +14,17 @@ import {
   problemMessages,
   problemText,
   snapshot,
+  type ContentProblem,
 } from '../fixtures/content';
+
+// The one intended D3 warning after the content migration: npc-bin-warden
+// declares a room-scoped `warden` that shadows the world-scope name in
+// room-relay-hall. A warning is logged and boot continues, so it changes no
+// exit code; every error-level problem must still fail these tests.
+const WARDEN_SHADOW_WARNING: ContentProblem = {
+  level: 'warning',
+  message: "Scoped alias 'warden' shadows world-scope name 'warden'",
+};
 
 describe('shared boot/test validation', () => {
   it('C-CONTENT-11: validateContent accepts the stub fixture', async () => {
@@ -29,8 +39,10 @@ describe('shared boot/test validation', () => {
 
     const problems = validate(bootBundle, COVERAGE_TOPIC_IDS);
 
-    expect(problems).toEqual([]);
-    expect(problems).toEqual(validate(localBundle, COVERAGE_TOPIC_IDS));
+    // The generated bundle carries exactly the one named migration warning and
+    // no error; the stub fixture stays clean.
+    expect(problems).toEqual([WARDEN_SHADOW_WARNING]);
+    expect(validate(localBundle, COVERAGE_TOPIC_IDS)).toEqual([]);
   });
 });
 
@@ -108,8 +120,11 @@ describe('deferred mechanics gates', () => {
     // quiz-content, puzzle-graph, hint-content, hazard-content and npc-content
     // are declared but have no behaviour yet, so the local fixture and the real
     // generated bundle must both pass the one shared boot/Vitest validator when
-    // the canonical eleven-heading coverage index is injected.
+    // the canonical eleven-heading coverage index is injected. The generated
+    // bundle's one warning is the named D3 shadow notice; it is not a rejection.
     expect(validate(localBundle, COVERAGE_TOPIC_IDS)).toEqual([]);
-    expect(validate(loadContent(), COVERAGE_TOPIC_IDS)).toEqual([]);
+    expect(validate(loadContent(), COVERAGE_TOPIC_IDS)).toEqual([
+      WARDEN_SHADOW_WARNING,
+    ]);
   });
 });

@@ -21,7 +21,6 @@ definition:
 rooms:
   - id: room-network-hub
     title: The Network Hub
-    aliases: [patch bay, broadcast bay]
     description: |
       Around you, brass sockets crowd the hub, each with a little label, all
       humming one low note. A yellowed card reads 'since the 1990s' in fading

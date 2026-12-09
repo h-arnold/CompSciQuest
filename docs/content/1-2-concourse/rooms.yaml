@@ -14,7 +14,6 @@ definition:
 rooms:
   - id: room-1-2-concourse
     title: The Lexicon Dome
-    aliases: [lexicon dome, word dome]
     description: |-
       Words crowd the inside of the dome, inked large on the curve from floor to crown, each tied by a thread to others that mean nearly the same thing. The mind map has no centre and no bottom. A knot of synonyms sits above your head, three words arriving at the same meaning. A strand runs from 'near' to 'far' and doubles back, and the threads thicken wherever the sense sits close. ${npc:npc-the-ai} calls this the cleanest picture of the world it has ever been given. It means the world as it reads it, which is not quite the same thing.
 

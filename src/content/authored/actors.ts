@@ -3,7 +3,7 @@ import type { ActorDefinition } from '../ActorDefinition';
 
 export const actors: readonly ActorDefinition[] = [
   {"id":"npc-relay-engineer","aliases":[{"name":"engineer","scope":{"kind":"world"}},{"name":"relay engineer","scope":{"kind":"world"}},{"name":"switch engineer","scope":{"kind":"world"}}],"initialStateId":"actorstate-ready","areaId":"area-1-2-1-data-representation"},
-  {"id":"npc-bin-warden","aliases":[{"name":"bin warden","scope":{"kind":"world"}},{"name":"type warden","scope":{"kind":"world"}}],"initialStateId":"actorstate-ready","areaId":"area-1-2-1-data-representation"},
+  {"id":"npc-bin-warden","aliases":[{"name":"bin warden","scope":{"kind":"world"}},{"name":"type warden","scope":{"kind":"world"}},{"name":"warden","scope":{"kind":"room","roomIds":["room-relay-hall"]}}],"initialStateId":"actorstate-ready","areaId":"area-1-2-1-data-representation"},
   {"id":"npc-carry-surveyor","aliases":[{"name":"surveyor","scope":{"kind":"world"}},{"name":"carry surveyor","scope":{"kind":"world"}}],"initialStateId":"actorstate-ready","areaId":"area-1-2-1-data-representation"},
   {"id":"npc-character-registrar","aliases":[{"name":"character registrar","scope":{"kind":"world"}},{"name":"registrar","scope":{"kind":"world"}}],"initialStateId":"actorstate-ready","areaId":"area-1-2-1-data-representation"},
   {"id":"npc-mosaic-framer","aliases":[{"name":"framer","scope":{"kind":"world"}},{"name":"mosaic framer","scope":{"kind":"world"}}],"initialStateId":"actorstate-ready","areaId":"area-1-2-1-data-representation"},
