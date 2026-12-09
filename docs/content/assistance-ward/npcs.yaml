@@ -49,7 +49,12 @@ authoring:
       topic-ai-ward-conversation, topic-ai-ward-answers, topic-ai-ward-hints,
       topic-ai-ward-failure and topic-ai-ward-save, plus the quiz handoff
       (topic-ai-ward-quiz) and the calibration checklist
-      (topic-ai-ward-calibration). topic-ai-ward-default is not authorised: it
+      (topic-ai-ward-calibration). The six recovery handover topics may also
+      name the next command only: topic-nia-observation, topic-mateo-refresh,
+      topic-mateo-delete, topic-priya-choice-made, topic-kofi-desktop-base and
+      topic-kofi-desktop-screen. The early Kofi retry,
+      topic-kofi-desktop-screen-early, may name the retry pick.
+      topic-ai-ward-default is not authorised: it
       keeps the catch-all voice, gives a clue and does not list parser commands.
       Outside the ward, A4, A5 and A6 apply unchanged.
     - >-
@@ -339,11 +344,13 @@ conversationTopics:
         the lyrics sheet, Mateo signs READ at the computer screen, Priya signs
         REASON at the poster and Kofi signs OPERATE at the desktop. Then
         ORIENTATION PASS from the practice audit, and the calibration dial after
-        that. The board in the Records Office carries all five entries.'
+        that. The board in the Records Office carries all five entries.' Start
+        with OBSERVE. Type `examine lyrics sheet`, then `talk-to Nia` and choose
+        "(Did you find my song, Nia?)".
       - |-
         The AI lays its pointer on the clipboard. 'This is the Assistance Ward. Four records, one audit and one dial complete it. Start with OBSERVE.'
 
-        - Type `look`, then type `examine lyrics sheet`.
+        - Type `examine lyrics sheet`.
         - Then type `talk-to Nia` and choose "(Did you find my song, Nia?)".
     strategy: { kind: rotating }
     effects:
@@ -746,7 +753,8 @@ conversationTopics:
         stop. 'A 1987 pop single, identified unaided. I shall alert the press,
         and the form.' Nia writes on the record, small and careful. 'I stopped
         saying what I saw. It said it first, and it sounded better.' She glances
-        at the east doorway. 'The bench is next, inspector.'
+        at the east doorway. 'The bench is next, inspector.' Type `east` when you
+        are ready.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: nia-observation-recovered, value: true }
@@ -814,8 +822,9 @@ conversationTopics:
         clears, the desk light returns, and he lets out a long breath. 'It only
         wanted a second look,' he says. 'I read it. Nobody read it to me.' The AI
         writes without looking up. 'READ record signed. The screen recovered, and
-        the pupil did it.' Mateo sets the screen straight. 'Kofi is next,' he
-        says, and he does not look away from it.
+        the pupil did it.' Mateo sets the screen straight. 'Kofi is next. Type
+        `examine desktop`, then `talk-to Kofi`. Base first.' He does not look
+        away from the screen.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: mateo-reading-recovered, value: true }
@@ -843,8 +852,8 @@ conversationTopics:
         screen goes black, the fan stops, and for a moment nobody speaks. 'That
         was not the page,' he says, flat. 'That was the machine.' The AI's pen
         keeps moving. 'READ record signed. The instruction was read, and followed
-        exactly.' Mateo sits back. 'Kofi's desktop is next. Do not let him press
-        both buttons at once.'
+        exactly.' Mateo sits back. 'Kofi's desktop is next. Type `examine
+        desktop`, then `talk-to Kofi`. Base first.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: mateo-system32-deleted, value: true }
@@ -951,7 +960,8 @@ conversationTopics:
         second, and it will not.' The AI does not turn. 'No. I will not choose
         for you. The poster has a heading and a wall, and a choice needs a
         reason.' Priya turns to you. 'I can name every font on the desk. I still
-        cannot pick. Help me pick, and then I will say why.'
+        cannot pick. Help me pick, and then I will say why. Choose the
+        good-person line from my menu.'
     strategy: { kind: rotating }
     effects:
       - kind: enter-node
@@ -974,8 +984,9 @@ conversationTopics:
         people never use Comic Sans. I choose Gill Sans. Gill Sans keeps its
         strokes even, and this heading has to read from the back of the queue.'
         She taps the heading. 'Straight heading, margins agreeing. The poster
-        will show you.' She slides the font across the desk. 'Use it on the
-        poster, before I change my mind.'
+        will show you.' She slides the font across the desk. 'Type `take gill
+        sans font`, then `use gill sans font on poster`, before I change my
+        mind.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: priya-choice-taken, value: true }
@@ -1048,6 +1059,8 @@ conversationTopics:
         one button and everything wakes. This thing has two, and the base is the
         one with the power. The screen is a separate switch, and it is waiting for
         me.' The AI does not look up. 'Two switches. I have every confidence.'
+        Kofi's hand moves to the smaller button. Choose "(Now the screen's
+        button, Kofi.)" when you are ready.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: kofi-base-on, value: true }
@@ -1071,7 +1084,8 @@ conversationTopics:
         Kofi presses the smaller button on the screen. Nothing. The screen stays
         dark, the fan still. 'It wants the big one first,' he says, hand dropping.
         'On a laptop I would have pressed this one and been done. This box is two
-        machines pretending to be one.'
+        machines pretending to be one.' Choose "(The big button first, Kofi.)"
+        when you are ready.
     strategy: { kind: once }
     effects: []
     prompt: >-
@@ -1091,7 +1105,7 @@ conversationTopics:
         Kofi presses the screen's button. The screen lights, the desktop appears,
         and the fan settles. 'Base, then screen,' he says. 'Two buttons, one
         start. I will remember that.' He nods at the north door. 'Records next.
-        I can find it.'
+        Type `north` when you are ready.'
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: kofi-operation-recovered, value: true }

@@ -1890,6 +1890,11 @@ A `message` effect may carry `roomDescription: true`; the emitted `message`
 event preserves it, so the formatter can tell re-read room text from other
 messages. The `message` row emits one event per effect.
 
+A state-changing effect never emits room-entry text. Room entry and `look` are
+the only producers of a room description. A dialogue reply, item success text or
+quiz message that changes state includes its own `message` and names the next
+command. Decision 2026-12-09.
+
 `start-quiz` emits `quiz-started` and the first `question-asked` when it starts
 an attempt ([combat.md §3](combat.md#3-flow)); `end-quiz` emits `quiz-ended`,
 plus `actor-state-changed` when the quiz names a known

@@ -81,8 +81,9 @@ counterplay are noted where they matter.
   record** lies open on a lectern of coiled wire, a **mark** beside your name.
   `${npc:npc-the-ai}` reads it aloud in a flat voice. The AI waits, a shape
   assembled from the record, and one paper finger taps the mark. The room names
-  no rule and no route: the exits are east to `room-network-hub` and south to
-  `room-assistance-intake`, the latter labelled in-world as the optional tutorial.
+  no rule: the exits are east to `room-network-hub` and south to
+  `room-assistance-intake`, the latter labelled in-world as the optional tutorial,
+  and the static block names the route.
   The classroom story is on the title screen, so the room does not repeat the
   folding or the absorption.
 - **B — Conversation with `npc-the-ai` in `room-arrival`.** The standing topic
@@ -92,11 +93,11 @@ counterplay are noted where they matter.
   perfect score, and that the pupil stays inside the machine until every Unit 1
   topic is understood. It sets `npc-knows ai-ethics-and-implications` and enters
   `node-ai-verdict`, which declares no topics of its own, so the menu goes on with
-  the AI's standing topics. The reply prints no attendance readout. It now ends
-  with the route line naming `south` and `east`, which sets
-  `arrival-route-given`; the topic is scoped to `room-arrival`, so it cannot swallow the other
-  scoped questions (T5); its menu label is the pupil's own question and no typed
-  keyword selects it.
+  the AI's standing topics. The reply prints no attendance readout. It ends with
+  the route line naming `south` and `east`, the same two exits the static room
+  block shows. The topic is scoped to `room-arrival`, so it cannot swallow the
+  other scoped questions (T5); its menu label is the pupil's own question and no
+  typed keyword selects it.
   The new `topic-ai-ducks`, offered as "(Do you know anything about the ducks?)",
   is once-only with no effects: the AI denies all knowledge, too precisely to
   believe, without naming duck kinds, materials, counts or features. It makes no
@@ -136,9 +137,9 @@ counterplay are noted where they matter.
 - **C — Opening route choice.** From `room-arrival`, east → `room-network-hub`
   starts without the tutorial, or south → `room-assistance-intake` enters the
   Assistance Ward tutorial, labelled in-world as the optional tutorial. The
-  arrival block names `talk-to ai` and the "(Why am I here?)" pick; that topic
-  names both exits and sets the approved D2 flag `arrival-route-given`, after
-  which the block shows `south` and `east` as two steps. The hub
+  arrival block is one static three-bullet block that names `talk-to ai` and the
+  "(Why am I here?)" pick, then `south` and `east`; the topic names both exits.
+  No arrival flag is set. The hub
   shows every route at once: south into the tutorial, east and north into the
   teaching areas, west back to arrival. Select `(Which route is open?)` from the
   numbered menu with `npc-the-ai`: `topic-ai-escape` is scoped to this room and
@@ -168,12 +169,13 @@ counterplay are noted where they matter.
   talk-to, answer-form, hint, failure and save lessons follow in the same menu,
   and `topic-ai-ward-default` is the area catch-all. The room description ends
   with a guidance block that shows at most two steps for the current state. It
-  opens with `talk-to ai` alone; the idle reply gives the ward map. Once
-  `intake-ward-map-seen` is set it shows `examine lyrics sheet`, then
-  `talk-to Nia` with "(Did you find my song, Nia?)". Once
-  `nia-observation-recovered` is set it shows only `east`. Every `look` reprints
-  the current pair, and a flag that selects a variant reprints it on the same
-  turn. The level-3 hint carries the full chain. Use `look`, `examine lyrics sheet`, `take` the tally
+  opens with `talk-to ai` alone; the idle reply gives the ward map and both of
+  its responses name the lyrics pair. Once `intake-ward-map-seen` is set it
+  shows `examine lyrics sheet`, then `talk-to Nia` with "(Did you find my song,
+  Nia?)". Once `nia-observation-recovered` is set it shows only `east`. The block
+  refreshes on `look`; the AI's ward map, the lyrics detail and Nia's closing
+  line name the next command in their own messages. The level-3 hint carries the
+  full chain. Use `look`, `examine lyrics sheet`, `take` the tally
   token, `drop` it, check `inventory`, `score` and `help`. Every ward score
   is 0. No hazard or life-loss trigger exists.
 - **C2.2 — Nia recovery.** The OBSERVE source is the folded `lyrics sheet` on
@@ -183,9 +185,9 @@ counterplay are noted where they matter.
   numbered menu to select `topic-nia-observation`. Nia names the song and the
   singer in her own words and writes the OBSERVE record herself. The topic sets
   `nia-observation-recovered`, applies `actorstate-nia-observant` and prints
-  `OBSERVE record signed: Nia found her song.` `topic-nia-default` nudges
-  before recovery and `topic-nia-recovered-default` confirms after it. No gate
-  depends on carrying the sheet.
+  `OBSERVE record signed: Nia found her song.` Her closing line names `east`.
+  `topic-nia-default` nudges before recovery and `topic-nia-recovered-default`
+  confirms after it. No gate depends on carrying the sheet.
 - **C2.2a — Intake interface lessons and guidance.** The Intake menu carries
   the opening explanation and the command tour in C2.1, then five further
   interface topics: `topic-ai-ward-conversation` with "How do I talk to someone
@@ -214,24 +216,30 @@ counterplay are noted where they matter.
   both records are signed. The variants read
   `demonstration-bench-seen`, `cat-hatted`, `container-unlocked:item-assistance-practice-cabinet`,
   `has-item` on the practice key and block, and the two pupil records. Every
-  `look` reprints the current pair, and the level-3 hint carries the full chain.
-  `topic-ai-ward-demonstration` owns the bench lesson. `put hat on cat`
-  matches the cat's `targetedPuts` row: the hat goes on the cat, the practice
-  key moves from the closed cabinet to the room, and the hat leaves play. Then
+  `look` refreshes the current pair, and the level-3 hint carries the full chain.
+  The lesson replies and authored messages name the next command: the hairball
+  message names the key pair, the unlock text names the open and put pair, the
+  cabinet put message names the take and show pair, and Mateo and Kofi
+  name the next step. `topic-ai-ward-demonstration` owns the bench lesson.
+  `put hat on cat` matches the cat's `targetedPuts` row: the hat goes on the
+  cat, the practice key moves from the closed cabinet to the room, and the hat
+  leaves play. Then
   `take practice key` and `unlock practice key with practice cabinet`; the
   cabinet declares the practice key through `unlockKeys`, so a wrong carried
   key refuses in world and changes nothing. The unlock accepts the item-first
   form and the same command with `with`, does not consume the key, and prints
   the cabinet's authored `unlockText`, the AI's faint compliment.
   `open practice cabinet` follows; OPEN, CLOSE, PUT and TAKE give reversible
-  practice, and `use practice bell` is harmless. Finish with
+  practice, and `use practice bell` is harmless. The cabinet's authored put
+  message speaks the take and show handover, and closing the cabinet is
+  optional. Finish with
   `show Mateo practice block`; `show` displays the item and leaves it in your
   hand. `give Mateo practice block` is optional and moves it to Mateo for good;
   if the block is given away, the cabinet put/take practice is optional and the
   ward still completes through the four records, the audit and the dial. Keep
-  the hat until the cat put and the key until the cabinet is open: showing the
-  key is safe, and giving either away forfeits only the optional cabinet
-  contents.
+  the hat until the cat put and the key until the cabinet is open: `show` is
+  safe and leaves the key in your hand, and giving either away forfeits only
+  the optional cabinet contents.
 - **C2.3a — Optional CLIVE collection.** Inside the closed practice cabinet is
   `item-duck-clive`, a tiny yellow resin duckling. It is not visible or nameable
   before the cabinet opens. Examining the cabinet gives the only in-world
@@ -253,7 +261,9 @@ counterplay are noted where they matter.
   `computer screen`: examine it to read the error message and its two replies,
   then `talk-to mateo` and choose "(Refresh the page, Mateo.)"
   (`topic-mateo-refresh`) or "(Delete System32, Mateo.)" (`topic-mateo-delete`).
-  Either signs READ and prints the record message; the delete also sets
+  Either signs READ and prints the record message. Mateo's reply names
+  `examine desktop`, then `talk-to Kofi`, and the delete reply ends
+  `Base first.` The delete also sets
   `mateo-system32-deleted`, blacks the screen and makes the AI's
   `topic-ai-sadistic-streak` (`(I broke Mateo's computer.)`, once) active in
   this room. `topic-mateo-default` nudges before,
@@ -265,7 +275,8 @@ counterplay are noted where they matter.
   `node-kofi-desktop`. The screen line "(Now the screen's button, Kofi.)"
   (`topic-kofi-desktop-screen`) is gated on the base; choosing it sets
   `kofi-operation-recovered`, applies `actorstate-kofi-cycling` and prints the
-  record message. Choosing the screen first (`topic-kofi-desktop-screen-early`)
+  record message. His base reply names the screen pick and his screen reply names
+  `north`. Choosing the screen first (`topic-kofi-desktop-screen-early`)
   answers that nothing happens and signs nothing. `topic-kofi-default` nudges
   before and `topic-kofi-recovered-default` confirms after. The two recoveries
   are order-independent.
@@ -280,23 +291,32 @@ counterplay are noted where they matter.
   After `priya-choice-taken` the pair is `take gill sans font` with
   `use gill sans font on poster`. Once the four pupil records are signed the
   audit block is one step, `talk-to ai`, which starts the quiz directly with no
-  menu pick. After the quiz it is `use calibration dial`, and after the puzzle it is
-  `west`. Every `look` reprints the current pair, and the level-3 hint carries
-  the full chain. The board names the five records and their sources, and the
-  dial repeats the five labels.
+  menu pick. While the REASON record is signed and the audit is not passed, the
+  early-return variant shows only while another record is blank: it says the
+  REASON record is signed and names `south` back to the Demonstration Ward or
+  `talk-to ai` to ask which records are still blank. After the quiz it is
+  `use calibration dial`, and after the puzzle it is
+  `west`. The block refreshes on `look`, and the level-3 hint carries the full
+  chain. Priya's choice reply names `take gill sans font` then
+  `use gill sans font on poster`; the poster success names `talk-to ai` when the
+  other three records are signed; the quiz pass names `use calibration dial`;
+  the puzzle message names `west`. The board names the five records and their
+  sources, and the dial repeats the five labels.
 - **C2.6 — Priya recovery.** `talk-to priya` and choose "(Which font should
   the poster use, Priya?)" (`topic-priya-choice-start`) enters sticky
   `node-priya-choice`. Its menu carries the player's line "(You're a good
   person, Priya. You know what the right answer is.)"; choosing it through
   `topic-priya-choice-made` sets `priya-choice-taken` and Priya chooses Gill
   Sans, stating a checkable reason: even strokes, and a heading that has to
-  read from the back of the queue. `topic-priya-default` is the node's
-  fallback. Then `take gill sans font` and `use gill sans font on poster`: the
-  font's `targetedUses` row on the poster (requires `priya-choice-taken`) is the
-  only producer of `priya-reasoning-recovered`. The same row sets
+  read from the back of the queue. Her reply names `take gill sans font`, then
+  `use gill sans font on poster`. `topic-priya-default` is the node's fallback.
+  Then `take gill sans font` and `use gill sans font on poster`: the font's
+  `targetedUses` row on the poster (requires `priya-choice-taken`) is the only
+  producer of `priya-reasoning-recovered`. The same row sets
   `priya-poster-gill-sans`, applies `actorstate-priya-reasoning`, prints its
-  success message, which confirms the straight heading and agreeing margins,
-  and turns the poster's variant to Gill Sans.
+  success message, which confirms the straight heading and agreeing margins and
+  names `talk-to ai` when the other three records are signed, and turns the
+  poster's variant to Gill Sans.
   `topic-priya-recovered-default` repeats the reason afterwards. An idle
   `talk-to priya` reaches the default and grants no recovery.
 - **C2.7 — Help practice and hint ladders.** Covered by C2.2a before the player
@@ -342,7 +362,9 @@ counterplay are noted where they matter.
   engine derives the `tutorial-mechanics` completion from the puzzle's topic,
   and a code guard emits a completion notice only on the first transition, so
   the quiz pass at C2.8 is the single notice. The AI then answers "Is the ward
-  finished?" through `topic-ai-ward-complete` after `talk-to AI`. The first
+  finished?" through `topic-ai-ward-complete` after `talk-to AI`. The topic is
+  `in-area` and keeps the prose pointer 'Leave by the usual exits.' It names no
+  exit, and the Records block and the puzzle message own `west`. The first
   reply confirms the ward is complete and the east and north routes are live;
   the second adds the stamp.
 - **C2.11 — West → `room-network-hub`.** Hub east and north are ungated. The

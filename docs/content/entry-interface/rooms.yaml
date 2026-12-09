@@ -36,25 +36,15 @@ rooms:
   - id: room-arrival
     title: The Arrival Bay
     aliases: [arrival, landing, scan]
-    description:
-      default: |-
-        You land on a floor that hums. The **attendance record** lies open on a
-        lectern of coiled wire, a **mark** beside your name, and ${npc:npc-the-ai}
-        reads it aloud in a flat voice. It has read that mark many times before.
-        One paper finger taps the mark. It has a great deal to explain.
+    description: |-
+      You land on a floor that hums. The **attendance record** lies open on a
+      lectern of coiled wire, a **mark** beside your name, and ${npc:npc-the-ai}
+      reads it aloud in a flat voice. It has read that mark many times before.
+      One paper finger taps the mark. It has a great deal to explain.
 
-        - Type `talk-to ai` and choose "(Why am I here?)".
-      variants:
-        - when: { kind: flag-set, flag: arrival-route-given }
-          text: |-
-            You land on a floor that hums. The **attendance record** lies open on a
-            lectern of coiled wire, a **mark** beside your name, and ${npc:npc-the-ai}
-            reads it aloud in a flat voice. It has read that mark many times before.
-            One paper finger taps the mark. It has a great deal to explain.
-
-            - When you are done, type `bye` and:
-              - Type `south` to start the tutorial.
-              - Type `east` to skip the tutorial and go to the Network Hub.
+      - Type `talk-to ai` and choose "(Why am I here?)".
+      - Then type `south` to start the tutorial.
+      - Type `east` to skip the tutorial and go to the Network Hub.
     topicIds: [ai-ethics-and-implications]
     exits:
       - direction: east
@@ -72,12 +62,14 @@ rooms:
         routes: east to room-network-hub or south to room-assistance-intake, the
         tutorial.
       note: >-
-        Pinned design source world-design.md. The guidance block switches on
-        arrival-route-given, an approved D2 flag set by topic-ai-why-here. The
-        user made a deliberate exception on 2026-12-09: the second variant
-        carries one parent bullet and two exit bullets so both routes are
-        visible at the first screen. It is the only surface above the two-step
-        cap. The AI's route line names both exits. Opening choice from
+        Pinned design source world-design.md. The guidance block is a single
+        static block, not a variant, and it is not state-gated. The block is the
+        only surface above the two-step cap, the approved arrival exception, and
+        it carries the three original bullets, talk-to, south and east, from the
+        first screen (user decision 2026-12-09, reversing the variant decision).
+        The AI's route line names both exits. No effect reprints the room, and
+        the former route flag is retired; no guidance flag is set or consumed.
+        Opening choice from
         room-arrival:
         east to room-network-hub, the hub, which is not the tutorial, or south
         to room-assistance-intake in area-assistance-ward, a route labelled in
@@ -99,16 +91,15 @@ rooms:
         assembled from the attendance record, and the paper finger tapping the
         mark. The mastery rule, attention premise and route choice (east to the
         Network Hub, south to the optional Assistance Ward tutorial) belong to
-        topic-ai-why-here, and /dev/null to topic-ai-failure. The room's first
-        guidance variant names talk-to ai and the (Why am I here?) pick; once
-        arrival-route-given is set its second variant names both exits. The
-        room does not repeat the
+        topic-ai-why-here, and /dev/null to topic-ai-failure. The block names the
+        talk-to ai pick, then the south and east exits, and is not state-gated.
+        The room does not repeat the
         classroom folding or the mastery rule.
 
         Intent: An aftermath beat, not the opening story again: the pupil is
         inside the machine and the attendance record has already judged them.
-        The room presents the register, the mark and the AI's presence, and
-        leaves wayfinding to the exits and the generated location line.
+        The room presents the register, the mark and the AI's presence, and the
+        static guidance block gives the first steps.
 
         Terminology: PCK-TERM: register is parser vocabulary only, kept as a
         scenery alias so the command still resolves. The prose says attendance

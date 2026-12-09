@@ -10589,20 +10589,6 @@
       }
     },
     {
-      "id": "content_arrival_route_given",
-      "label": "arrival-route-given",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L232",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "flag",
-        "card_path": "entry-interface/npcs.yaml",
-        "area_id": "entry-interface",
-        "namedBy": "effects"
-      }
-    },
-    {
       "id": "content_quiz_passed_quiz_relay_prologue",
       "label": "quiz-passed:quiz-relay-prologue",
       "source_file": "src/content/authored/quizzes.ts",
@@ -16737,6 +16723,41 @@
       }
     },
     {
+      "source": "content_item_assistance_practice_block",
+      "target": "content_item_assistance_practice_cabinet",
+      "relation": "acts-on",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L152",
+      "_origin": "derived",
+      "metadata": {
+        "targetId": "item-assistance-practice-cabinet",
+        "roomId": "room-assistance-demonstration",
+        "requires": [],
+        "effects": [
+          {
+            "kind": "transfer-item",
+            "itemId": "item-assistance-practice-block",
+            "fromOwnerId": "room-assistance-demonstration",
+            "toOwnerId": "item-assistance-practice-cabinet"
+          }
+        ]
+      }
+    },
+    {
+      "source": "content_item_assistance_practice_block",
+      "target": "content_item_assistance_practice_block",
+      "relation": "transfers-item",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/items.ts",
+      "source_location": "L152",
+      "_origin": "derived",
+      "metadata": {
+        "effectKind": "transfer-item",
+        "itemId": "item-assistance-practice-block"
+      }
+    },
+    {
       "source": "content_item_assistance_practice_key",
       "target": "content_item_assistance_practice_cabinet",
       "relation": "acts-on",
@@ -16952,7 +16973,7 @@
           },
           {
             "kind": "message",
-            "text": "The heading sits straight and the margins agree. Priya looks from the poster to the font in your hand. 'Gill Sans. Of course.' The REASON record is signed by the poster itself."
+            "text": "The heading sits straight and the margins agree. Priya looks from the poster to the font in your hand. 'Gill Sans. Of course.' The REASON record is signed by the poster itself. If the other three pupil records are also signed, type `talk-to ai` to start the orientation audit."
           }
         ]
       }
@@ -30683,20 +30704,6 @@
     },
     {
       "source": "content_topic_ai_why_here",
-      "target": "content_arrival_route_given",
-      "relation": "sets-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/conversation-topics.ts",
-      "source_location": "L232",
-      "_origin": "derived",
-      "metadata": {
-        "effectKind": "set-flag",
-        "flag": "arrival-route-given",
-        "value": true
-      }
-    },
-    {
-      "source": "content_topic_ai_why_here",
       "target": "content_room_arrival",
       "relation": "requires-room",
       "confidence": "EXTRACTED",
@@ -38163,19 +38170,6 @@
       "metadata": {
         "conditionKind": "puzzle-solved",
         "puzzleId": "puzzle-calibrate-assistance"
-      }
-    },
-    {
-      "source": "content_room_arrival",
-      "target": "content_arrival_route_given",
-      "relation": "requires-flag",
-      "confidence": "EXTRACTED",
-      "source_file": "src/content/authored/rooms.ts",
-      "source_location": "L33",
-      "_origin": "derived",
-      "metadata": {
-        "conditionKind": "flag-set",
-        "flag": "arrival-route-given"
       }
     },
     {

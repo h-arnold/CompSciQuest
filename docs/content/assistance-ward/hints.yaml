@@ -96,7 +96,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if the OBSERVE record is still blank, `talk-to ai`. Then `look`. Then `examine lyrics sheet`. Then `talk-to Nia` and choose "(Did you find my song, Nia?)". Once the OBSERVE record is signed, `east` leads to the Demonstration Ward when you are ready.
+          If the ward is complete, you can stop reading. Otherwise, if the OBSERVE record is still blank, `talk-to ai`. Then `examine lyrics sheet`. Then `talk-to Nia` and choose "(Did you find my song, Nia?)". Once the OBSERVE record is signed, `east` leads to the Demonstration Ward when you are ready.
         unlock:
           {
             kind: counter-at-least,
@@ -125,7 +125,7 @@ hintSequences:
         stays open). Level 1 keeps the completion guard, the stalled step and
         the east branch. Level 2's tally-token aside is unconditional, as
         implemented. Level 3 carries the pinned sequence from the plan: the
-        AI's ward map, `look`, the lyrics sheet, Nia, then `east` once OBSERVE
+        AI's ward map, the lyrics sheet, Nia, then `east` once OBSERVE
         is signed. Residual risk: the runtime shows the lowest unshown level
         whatever the player is stuck on, so a player whose OBSERVE record is
         written but who calls a first hint receives level 1, whose
@@ -156,7 +156,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, `talk-to ai`. Then `examine cat`. Then `take hat`, then `put hat on cat`. Then `take practice key`, then `unlock practice key with practice cabinet`. Then `open practice cabinet`, then `put practice block in practice cabinet`. Then `take practice block`, then `close practice cabinet`. Then `show Mateo practice block`. Then `examine computer screen`. Then `talk-to Mateo` and choose "(Refresh the page, Mateo.)" or "(Delete System32, Mateo.)". Then `examine desktop`. Then `talk-to Kofi` and choose "(The big button first, Kofi.)". Then choose "(Now the screen's button, Kofi.)". Then `north` once the READ and OPERATE records are signed. `show` is safe and keeps the block in your hand. If you have given the block away, skip the cabinet put and take and the `show`. The four records, the audit and the dial still complete the ward.
+          If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, `talk-to ai`. Then `examine cat`. Then `take hat`, then `put hat on cat`. Then `take practice key`, then `unlock practice key with practice cabinet`. Then `open practice cabinet`, then `put practice block in practice cabinet`. Then `take practice block`, then `show Mateo practice block`. Closing the cabinet is optional. Then `examine computer screen`. Then `talk-to Mateo` and choose "(Refresh the page, Mateo.)" or "(Delete System32, Mateo.)". Then `examine desktop`. Then `talk-to Kofi` and choose "(The big button first, Kofi.)". Then choose "(Now the screen's button, Kofi.)". Then `north` once the READ and OPERATE records are signed. `show` is safe and keeps the block in your hand. If you have given the block away, skip the cabinet put and take and the `show`. The four records, the audit and the dial still complete the ward.
         unlock:
           {
             kind: counter-at-least,

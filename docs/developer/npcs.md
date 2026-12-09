@@ -63,11 +63,15 @@ and close with a next action. The one-takeaway rule is about the reply.
 **Scoped controls tutorial exception.** The arrival interface and the
 Assistance Ward are the game's controls tutorial, and their lesson topics are
 allowed to name the commands they teach and to list one command family across
-their replies. The commands are the subject of those topics, so A4, A5 and A6
-are read with this exception in those two areas. The ward default and the
-arrival default are not lesson topics and keep A4, A5 and A6 unchanged, as does
-every other area. The authorised topic lists and scope are pinned in each
-card's `authoring.conventions`
+their replies. The exception also covers the ward's six recovery handover
+replies, `topic-nia-observation`, `topic-mateo-refresh`, `topic-mateo-delete`,
+`topic-priya-choice-made`, `topic-kofi-desktop-base` and
+`topic-kofi-desktop-screen`, and the item success, unlock and use texts that
+name only the next command. The commands are the subject of those topics, so
+A4, A5 and A6 are read with this exception in those two areas. The ward default
+and the arrival default are not lesson topics and keep A4, A5 and A6 unchanged,
+as does every other area. The authorised topic lists and scope are pinned in
+each card's `authoring.conventions`
 ([entry-interface/npcs.yaml](../content/entry-interface/npcs.yaml),
 [assistance-ward/npcs.yaml](../content/assistance-ward/npcs.yaml)).
 

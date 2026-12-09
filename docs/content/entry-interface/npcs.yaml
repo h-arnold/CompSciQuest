@@ -19,9 +19,9 @@ authoring:
       and narrative-principles.md. topic-ai-default keeps the catch-all voice
       and lists no parser commands.
     - >-
-      The arrival guidance block shows only the first command until
-      arrival-route-given is set. That approved D2 flag is produced by
-      topic-ai-why-here and consumed by room-arrival's description variant.
+      The arrival guidance block is a single static block. topic-ai-why-here
+      names both exits in its route line, and the block carries the same three
+      bullets from the first screen. No guidance flag is set or consumed.
 
 actors:
   - id: npc-the-ai
@@ -106,8 +106,9 @@ actors:
             perfect score, then state that they stay inside the machine until
             they have shown they understand every topic in Unit 1. The route
             choice, east to the Network Hub or south to the optional Assistance
-            Ward tutorial, is named in this route line, which sets
-            arrival-route-given so room-arrival's guidance variant can take over.
+            Ward tutorial, is named in this route line. The room block carries
+            the same route pair from the first screen, so no guidance flag is
+            needed.
           ducks: >-
             The pupil asks about the ducks. Deny all knowledge, and make the
             denial too precise to believe without listing anything: lean on the
@@ -182,7 +183,6 @@ conversationTopics:
           topicId: ai-ethics-and-implications,
         }
       - { kind: enter-node, actorId: npc-the-ai, nodeId: node-ai-verdict }
-      - { kind: set-flag, flag: arrival-route-given, value: true }
     prompt: >-
       (Why am I here?)
   - id: topic-ai-ducks

@@ -265,9 +265,11 @@ they teach, including the save, load, download, import and restart commands and
 the lives and score terms tied to them. Those controls are the subject of the
 lesson, so this section is read with that exception in those two areas. The ward
 default, the arrival default and every other area keep this section unchanged.
-One approved arrival route variant sits above the two-step guidance cap and
-shows `south` and `east` together at the first screen. The authorised topics and
-scope are pinned in the two cards' `authoring.conventions`
+One static arrival block sits above the two-step guidance cap and shows the
+`talk-to ai` step, `south` and `east` together at the first screen. The scoped
+exception also covers the ward's six recovery handover replies and the item
+success, unlock and use texts that name only the next command. The authorised
+topics and scope are pinned in the two cards' `authoring.conventions`
 ([entry-interface/npcs.yaml](entry-interface/npcs.yaml),
 [assistance-ward/npcs.yaml](assistance-ward/npcs.yaml)), including the ward's
 quiz handoff, calibration checklist and menu order.
