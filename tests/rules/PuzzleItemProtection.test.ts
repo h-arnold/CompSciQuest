@@ -31,7 +31,6 @@ import {
 import { catalogueOf, FakeRandom } from '../fixtures/persistence';
 import {
   CLOSURE_FLAG,
-  COUNTING_RATCHET_ID,
   flagUseItem,
   NEVER_FLAG,
   plainItem,
@@ -43,7 +42,6 @@ import {
   QUIZ_FLAG,
   QUIZ_ID,
   setFlag,
-  SLIP_TOOTH_ID,
   SPILL_FIXTURE_ID,
   spillFixtureItem,
   topicMatching,
@@ -147,20 +145,6 @@ describe('puzzle item protection transitive closure (BSP-PROTECT-02..09)', () =>
     expect(isItemRequiredByUnsolvedPuzzle(context, SPILL_FIXTURE_ID)).toBe(
       true,
     );
-  });
-
-  it('BSP-PROTECT-05: an item feeding a fixed USE row required flag is protected through the closure', () => {
-    const context = protectionContext({
-      items: [plainItem(SLIP_TOOTH_ID), plainItem(COUNTING_RATCHET_ID)],
-      puzzles: [
-        protectionPuzzle('puzzle-ratchet', 'counting-ratchet-reseated'),
-      ],
-    });
-
-    expect(interactionFlagsForItem(context, SLIP_TOOTH_ID)).toContain(
-      'slip-tooth-pried',
-    );
-    expect(isItemRequiredByUnsolvedPuzzle(context, SLIP_TOOTH_ID)).toBe(true);
   });
 
   it('BSP-PROTECT-06: a topic-started quiz onPass flag protects the matched item', () => {

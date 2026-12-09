@@ -255,42 +255,42 @@ describe('inventory reply — display article rule (glo-s5-direction-retirement)
 // parser-prose-surface.md §5: take and drop cannot act on scenery. The guard
 // answers one fixed in-voice line and moves nothing.
 describe('scenery take and drop guard - P-28', () => {
-  const THREADING_ROOM = 'room-threading-order';
-  const SHADE_CARDS = 'scenery-shade-cards';
+  const ARRIVAL_ROOM = 'room-arrival';
+  const REGISTER = 'scenery-arrival-register';
   const SCENERY_REFUSAL = 'That is part of the room. It stays where it is.';
 
-  function threadingContext(): TurnContext {
+  function arrivalContext(): TurnContext {
     const state: GameState = makeParserState({
       player: {
         position: {
           worldId: 'world-stub',
           areaId: 'area-stub',
-          roomId: THREADING_ROOM,
+          roomId: ARRIVAL_ROOM,
         },
         inventory: [],
         lives: 3,
       },
-      rooms: { [THREADING_ROOM]: { inventory: [] } },
+      rooms: { [ARRIVAL_ROOM]: { inventory: [] } },
       flags: {},
     });
     return makeTurnContext({
       state,
-      bundle: withRoomScenery(makeBundle(), THREADING_ROOM, [
-        generatedScenery(SHADE_CARDS),
+      bundle: withRoomScenery(makeBundle(), ARRIVAL_ROOM, [
+        generatedScenery(REGISTER),
       ]),
     });
   }
 
   it('P-28: take of scenery emits exactly the fixed line with no transfer and no flag change', () => {
-    const context = threadingContext();
+    const context = arrivalContext();
     const before = stateSnapshot(context.state);
     const command = resolveGameCommand(
-      'take shade cards',
+      'take register',
       context.state,
       context.bundle,
     );
 
-    expect(command).toEqual({ kind: 'take', itemId: SHADE_CARDS });
+    expect(command).toEqual({ kind: 'take', itemId: REGISTER });
     expect(handlerFor(command)(command, context)).toEqual([
       { kind: 'message', text: SCENERY_REFUSAL },
     ]);
@@ -298,15 +298,15 @@ describe('scenery take and drop guard - P-28', () => {
   });
 
   it('P-28: drop of scenery emits exactly the fixed line with no transfer and no flag change', () => {
-    const context = threadingContext();
+    const context = arrivalContext();
     const before = stateSnapshot(context.state);
     const command = resolveGameCommand(
-      'drop shade cards',
+      'drop register',
       context.state,
       context.bundle,
     );
 
-    expect(command).toEqual({ kind: 'drop', itemId: SHADE_CARDS });
+    expect(command).toEqual({ kind: 'drop', itemId: REGISTER });
     expect(handlerFor(command)(command, context)).toEqual([
       { kind: 'message', text: SCENERY_REFUSAL },
     ]);

@@ -30,7 +30,6 @@ const SEALED_ARCHWAYS = 'item-1-4-sealed-archways';
 const WOODEN_GOOSE = 'item-wooden-goose';
 const CLIVE = 'item-duck-clive';
 const SIGN = 'item-sign';
-const WOVEN_LABEL = 'item-woven-door-label';
 
 type Data = Record<string, unknown>;
 
@@ -119,23 +118,6 @@ describe('authored card migration (UL-62..UL-69)', () => {
     );
 
     expect(messages).toEqual([descriptionOf(SIGN)]);
-    expect(messages).not.toContain('It is locked.');
-  });
-
-  it('UL-68: item-woven-door-label has no fixture, so open answers its description, not "It is locked."', () => {
-    const label = authoredBundle.items.getById(WOVEN_LABEL);
-    expect(label?.['fixture']).toBeUndefined();
-    const state = authoredState({ roomId: 'room-warp-walk' });
-
-    const messages = effectMessages(
-      runHandler(
-        { kind: 'open', targetId: WOVEN_LABEL },
-        state,
-        authoredBundle,
-      ),
-    );
-
-    expect(messages).toEqual([descriptionOf(WOVEN_LABEL)]);
     expect(messages).not.toContain('It is locked.');
   });
 

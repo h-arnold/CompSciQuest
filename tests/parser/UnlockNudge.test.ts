@@ -342,12 +342,12 @@ describe('bare unlock nudge (application-and-ui.md §5.1/§5.2; areas.md N5)', (
       resolveGameCommand('unlock mateo', actorState, authoredBundle),
     ).toEqual({ kind: 'unknown', raw: 'unlock mateo', reply: STATIC_NUDGE });
 
-    const sceneryState = authoredState({ roomId: 'room-threading-order' });
+    const sceneryState = authoredState({ roomId: 'room-arrival' });
     expect(
-      resolveGameCommand('unlock shade cards', sceneryState, authoredBundle),
+      resolveGameCommand('unlock register', sceneryState, authoredBundle),
     ).toEqual({
       kind: 'unknown',
-      raw: 'unlock shade cards',
+      raw: 'unlock register',
       reply: STATIC_NUDGE,
     });
   });

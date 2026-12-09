@@ -16,8 +16,8 @@ import { loadFormatEvent } from '../fixtures/turn';
 
 // Real authored IDs from src/content/authored/puzzles.ts.
 const ACTIVATED_PUZZLE_IDS = [
-  'puzzle-lift-the-shed',
-  'puzzle-close-the-selvedge',
+  'puzzle-example',
+  'puzzle-second-example',
 ] as const;
 
 // An internal-ID shape must never appear in player-facing transcript text.
@@ -47,7 +47,7 @@ const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
     type: 'room-entered',
     room: {
       id: 'room-stub-start',
-      title: 'Pattern Bureau',
+      title: 'Example Room',
       description: 'A room of ticking switches.',
       locations: [
         {
@@ -164,7 +164,7 @@ describe('formatEvent — ENG28-ACTIVATION-01', () => {
     // The notice can appear after unrelated commands and during a quiz.
     const batch: readonly GameEvent[] = [
       { type: 'message', text: 'The corridor loom clatters on.' },
-      { type: 'puzzle-activated', puzzleId: 'puzzle-lift-the-shed' },
+      { type: 'puzzle-activated', puzzleId: 'puzzle-example' },
       {
         type: 'question-asked',
         quizId: 'quiz-1',
@@ -172,7 +172,7 @@ describe('formatEvent — ENG28-ACTIVATION-01', () => {
         prompt: 'Which structure repeats?',
         options: ['A loop', 'A list'],
       },
-      { type: 'puzzle-activated', puzzleId: 'puzzle-close-the-selvedge' },
+      { type: 'puzzle-activated', puzzleId: 'puzzle-second-example' },
       {
         type: 'answer-evaluated',
         quizId: 'quiz-1',
@@ -182,14 +182,14 @@ describe('formatEvent — ENG28-ACTIVATION-01', () => {
       },
       {
         type: 'puzzle-solved',
-        puzzleId: 'puzzle-lift-the-shed',
+        puzzleId: 'puzzle-example',
         topicId: 'topic-1',
       },
       {
         type: 'score-changed',
         delta: 2,
         total: 5,
-        reason: 'puzzle:puzzle-lift-the-shed',
+        reason: 'puzzle:puzzle-example',
       },
       { type: 'topic-completed', topicId: 'topic-1' },
       { type: 'message', text: 'The loom stops.' },
@@ -234,13 +234,13 @@ describe('formatEvent — ENG28-ACTIVATION-01', () => {
 
     const events = applier.apply({
       kind: 'set-puzzle-active',
-      puzzleId: 'puzzle-lift-the-shed',
+      puzzleId: 'puzzle-example',
     });
 
     expect(events).toEqual([
-      { type: 'puzzle-activated', puzzleId: 'puzzle-lift-the-shed' },
+      { type: 'puzzle-activated', puzzleId: 'puzzle-example' },
     ]);
-    expect(state.puzzles['puzzle-lift-the-shed']?.phase).toBe('active');
+    expect(state.puzzles['puzzle-example']?.phase).toBe('active');
   });
 
   it('ENG28-ACTIVATION-01: inherited player-facing arms still render their genuine text', async () => {
@@ -263,7 +263,7 @@ describe('formatEvent — ENG28-ACTIVATION-01', () => {
       'Ask about loops.',
       'Try the switch.',
       'A loop repeats.',
-      'Pattern Bureau',
+      'Example Room',
       'A room of ticking switches.',
       'Exits:',
       'Which structure repeats?',

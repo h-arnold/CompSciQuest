@@ -9,7 +9,6 @@ import { createNameResolver } from '../../src/core/commands/NameResolver';
 import {
   CHUTE_ID,
   MAID_ID,
-  WARP_WALK_ID,
   chuteBundle,
   chuteState,
   maidActor,
@@ -17,9 +16,9 @@ import {
 } from '../fixtures/rubbishChute';
 import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 
-// The warp-walk card carries the section lights the deleted code-owned table
-// used to supply; the real generated entry keeps its ID, aliases and prose.
-const SECTION_LIGHTS_ID = 'scenery-section-lights';
+// The arrival card carries the register; the real generated entry keeps its
+// ID, aliases and prose.
+const REGISTER_ID = 'scenery-arrival-register';
 
 describe('look in resolves to use only for a visible item (application-and-ui.md §5.2)', () => {
   it('RC-CMD-01: "look in chute" resolves to use with the chute itemId and no target', () => {
@@ -80,19 +79,17 @@ describe('look in resolves to use only for a visible item (application-and-ui.md
     });
   });
 
-  it('RC-CMD-10: "look in section lights" stays look when the remainder resolves to scenery', () => {
-    const state = chuteState({ roomId: WARP_WALK_ID });
-    const bundle = withRoomScenery(chuteBundle(), WARP_WALK_ID, [
-      generatedScenery(SECTION_LIGHTS_ID),
+  it('RC-CMD-10: "look in register" stays look when the remainder resolves to scenery', () => {
+    const state = chuteState({ roomId: 'room-arrival' });
+    const bundle = withRoomScenery(chuteBundle(), 'room-arrival', [
+      generatedScenery(REGISTER_ID),
     ]);
     // Harness guard: the phrase really resolves, to a scenery ID.
-    expect(createNameResolver().resolve('section lights', state, bundle)).toBe(
-      SECTION_LIGHTS_ID,
+    expect(createNameResolver().resolve('register', state, bundle)).toBe(
+      REGISTER_ID,
     );
-    expect(resolveGameCommand('look in section lights', state, bundle)).toEqual(
-      {
-        kind: 'look',
-      },
-    );
+    expect(resolveGameCommand('look in register', state, bundle)).toEqual({
+      kind: 'look',
+    });
   });
 });

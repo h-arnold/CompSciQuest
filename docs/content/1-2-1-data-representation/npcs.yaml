@@ -20,17 +20,13 @@ authoring:
     - >-
       Every actor ID, quiz ID, item ID, fixture ID and spec topic ID is ratified in the accepted cards (D2). No retired Switchyard actor, alias, state or conversation topic ID is reused. Conversation topic IDs are authored here and listed as proposed for editor approval in the return.
     - >-
-      The short alias warden is owned at world scope by an actor in
-      docs/content/1-4-programming-constructs/npcs.yaml. The bin warden here
-      also declares `{ name: warden, scope: room-relay-hall }`, so the room
-      scope shadows the world name inside the Relay Hall while the global owner
-      still answers elsewhere (application-and-ui.md §5.2). The alias registrar
-      was also owned there, but the editor has now approved registrar for
-      npc-character-registrar under D2, and a parallel brief renames the
-      Loomwright's conflicting alias to bureau registrar, so there is no
-      collision. Under the scoped alias identity rule (D2, content-ids;
-      application-and-ui.md §5.2), the ratified forms of npc-character-registrar
-      are character registrar and registrar.
+      The short alias warden is declared here at room scope
+      (`{ name: warden, scope: room-relay-hall }`), so it answers inside the
+      Relay Hall (application-and-ui.md §5.2). The alias registrar is owned
+      here by npc-character-registrar under D2. Under the scoped alias
+      identity rule (D2, content-ids; application-and-ui.md §5.2), the
+      ratified forms of npc-character-registrar are character registrar and
+      registrar.
     - >-
       T5 proof: each teaching resident owns exactly one live non default askTell target, the teaching topic with the spec topic as its object ID. Quest invitations, clue topics and the duck handover are non default menu topics on the same actor. The catch alls are askTell topics with empty object IDs and are skipped by the overlap proof. Per task confirmation topics are askTell topics with empty object IDs gated on flag-set, quiz-passed or puzzle-solved and never compete with a teaching target. Topics group by actor in the gate, so the two residents sharing a room never compete (npcs.md 10.1).
     - >-

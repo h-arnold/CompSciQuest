@@ -96,7 +96,7 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
       [
         {
           type: 'npc-spoke',
-          actorId: 'npc-loomwright',
+          actorId: 'npc-example',
           text: 'The pattern repeats.',
         },
         ['The pattern repeats.'],
@@ -104,7 +104,7 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
       [
         {
           type: 'topic-suggested',
-          actorId: 'npc-loomwright',
+          actorId: 'npc-example',
           text: 'Ask about loops.',
         },
         ['Ask about loops.'],
@@ -112,7 +112,7 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
       [
         {
           type: 'hint-shown',
-          hintId: 'hint-pattern',
+          hintId: 'hint-example',
           level: 1,
           text: 'Try the switch.',
         },
@@ -123,7 +123,7 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
       [
         {
           type: 'answer-evaluated',
-          quizId: 'quiz-pattern-bureau',
+          quizId: 'quiz-example',
           questionId: 'question-loops',
           correct: true,
           explanation: 'A loop repeats.',
@@ -145,8 +145,8 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
     const room: GameEvent = {
       type: 'room-entered',
       room: {
-        id: 'room-pattern-bureau',
-        title: 'Pattern Bureau',
+        id: 'room-example',
+        title: 'Example Room',
         description: 'A room of ticking switches.',
         locations: [
           {
@@ -166,14 +166,14 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
     };
     const question: GameEvent = {
       type: 'question-asked',
-      quizId: 'quiz-pattern-bureau',
+      quizId: 'quiz-example',
       questionId: 'question-loops',
       prompt: 'Which structure repeats?',
       options: ['A loop', 'A list'],
     };
 
     expect(formatEvent(room, BUNDLE)).toEqual([
-      '## Pattern Bureau',
+      '## Example Room',
       '',
       'A room of ticking switches.',
       'Exits:',
@@ -193,7 +193,7 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
       type: 'score-changed',
       delta: 2,
       total: 5,
-      reason: 'room:room-pattern-bureau',
+      reason: 'room:room-example',
     };
 
     expect(formatEvent(gain, BUNDLE)).toEqual(['You earned **2** points.']);
@@ -203,7 +203,7 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
         type: 'score-changed',
         delta,
         total: 5,
-        reason: 'hint:hint-pattern',
+        reason: 'hint:hint-example',
       };
       expect(
         formatEvent(noGain, BUNDLE),
@@ -243,10 +243,10 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
   it('ENG22-SUCCESSIDS-01: internal-state and bookkeeping arms remain suppressed', async () => {
     const formatEvent = await loadFormatEvent();
     const suppressedEvents: readonly GameEvent[] = [
-      { type: 'quiz-started', quizId: 'quiz-pattern-bureau', actorId: 'npc-1' },
+      { type: 'quiz-started', quizId: 'quiz-example', actorId: 'npc-1' },
       {
         type: 'quiz-ended',
-        quizId: 'quiz-pattern-bureau',
+        quizId: 'quiz-example',
         passed: true,
         reason: 'pass mark reached',
       },
@@ -255,13 +255,13 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
         hazardId: 'hazard-overheated',
         reason: 'overheated',
       },
-      { type: 'conversation-started', actorId: 'npc-loomwright' },
+      { type: 'conversation-started', actorId: 'npc-example' },
       {
         type: 'conversation-ended',
-        actorId: 'npc-loomwright',
+        actorId: 'npc-example',
         reason: 'left room',
       },
-      { type: 'hint-penalty-applied', hintId: 'hint-pattern', delta: -1 },
+      { type: 'hint-penalty-applied', hintId: 'hint-example', delta: -1 },
       { type: 'flag-changed', flag: 'open:door-1', value: true },
       {
         type: 'item-moved',
@@ -271,20 +271,20 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
       },
       {
         type: 'actor-state-changed',
-        actorId: 'npc-loomwright',
+        actorId: 'npc-example',
         stateId: 'idle',
       },
       {
         type: 'knowledge-gained',
-        actorId: 'npc-loomwright',
+        actorId: 'npc-example',
         topicId: TOPIC_ID,
       },
       {
         type: 'node-entered',
-        actorId: 'npc-loomwright',
-        nodeId: 'node-loomwright-demonstration',
+        actorId: 'npc-example',
+        nodeId: 'node-example-demonstration',
       },
-      { type: 'node-exited', actorId: 'npc-loomwright' },
+      { type: 'node-exited', actorId: 'npc-example' },
       {
         type: 'scheduled',
         eventId: 'fuse-1',

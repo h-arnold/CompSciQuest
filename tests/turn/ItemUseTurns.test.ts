@@ -1,7 +1,6 @@
 // Turn accounting and browser-facing authored producer acceptance for ITEM-USE-11
 // and E2E-3. Every collaborator is injected; no browser or real storage is used.
-// The accepted Relay Tower set has nine puzzles; the retired SHOW beats are
-// represented by accepted give handoffs from the Zone A cards.
+// The accepted Relay Tower set has nine puzzles.
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import {
@@ -12,8 +11,6 @@ import {
   readSave,
 } from '../fixtures/authored';
 import { makePutFixture } from '../fixtures/parser';
-
-const WARP_DRESSER_ID = 'npc-the-warp-dresser';
 
 interface ProducerAcceptanceCase {
   readonly raw: string;
@@ -32,7 +29,6 @@ const EXPECTED_FLAGS: readonly string[] = [
   'wave-sampled',
   'capacity-sealed',
   'archive-packed',
-  'card-sequence-given',
   'marks-done',
   'signals-done',
 ];
@@ -143,34 +139,6 @@ function observeProducer(testCase: ProducerAcceptanceCase) {
   return { batch, failures };
 }
 
-function observeGive() {
-  const fixture = authoredGame({
-    state: producerState(
-      'room-threading-order',
-      ['item-pattern-card-sequence'],
-      {
-        targetPuzzleId: 'puzzle-dress-the-warp',
-      },
-    ),
-  });
-  const batch = fixture.game.submit('give warp dresser sequence card');
-  const failures: string[] = [];
-  if (!changedFlags(batch).includes('card-sequence-given')) {
-    failures.push('give did not set card-sequence-given');
-  }
-  const moves = batch.filter((event) => event.type === 'item-moved');
-  if (
-    moves.length !== 1 ||
-    moves[0]?.fromOwnerId !== 'player' ||
-    moves[0]?.toOwnerId !== WARP_DRESSER_ID
-  ) {
-    failures.push(
-      'give did not transfer the sequence card once to the dresser',
-    );
-  }
-  return { batch, failures };
-}
-
 function solvedPuzzles(batch: readonly GameEvent[]): string[] {
   return batch.flatMap((event) =>
     event.type === 'puzzle-solved' ? [event.puzzleId] : [],
@@ -178,7 +146,7 @@ function solvedPuzzles(batch: readonly GameEvent[]): string[] {
 }
 
 describe('authored item-command turns', () => {
-  it('ITEM-USE-11: USE, PUT and GIVE advance exactly one turn and blocked attempts emit friendly text with gameplay state unchanged', () => {
+  it('ITEM-USE-11: USE and PUT advance exactly one turn and blocked attempts emit friendly text with gameplay state unchanged', () => {
     const validUse = authoredGame({
       state: producerState('room-switch-gallery', ['item-clock-key']),
     });
@@ -202,23 +170,6 @@ describe('authored item-command turns', () => {
       putBatch.filter((event) => event.type === 'item-moved'),
     ).toHaveLength(1);
     expect(validPut.bus.batches).toEqual([putBatch]);
-
-    const validGive = authoredGame({
-      state: producerState('room-threading-order', [
-        'item-pattern-card-sequence',
-      ]),
-    });
-    const giveBefore = readSave(validGive.game, validGive.storage).dto.state;
-    validGive.bus.batches.length = 0;
-    const giveBatch = validGive.game.submit('give warp dresser sequence card');
-    expect(validGive.game.getViewData().turn).toBe(giveBefore.turn + 1);
-    expect(giveBatch).toContainEqual({
-      type: 'item-moved',
-      itemId: 'item-pattern-card-sequence',
-      fromOwnerId: 'player',
-      toOwnerId: WARP_DRESSER_ID,
-    });
-    expect(validGive.bus.batches).toEqual([giveBatch]);
 
     for (const testCase of [
       {
@@ -264,12 +215,8 @@ describe('authored producer acceptance', () => {
     const observations = PRODUCER_CASES.map((testCase) =>
       observeProducer(testCase),
     );
-    const give = observeGive();
-    const batches = [...observations.map((entry) => entry.batch), give.batch];
-    const failures = [
-      ...observations.flatMap((entry) => entry.failures),
-      ...give.failures,
-    ];
+    const batches = observations.map((entry) => entry.batch);
+    const failures = observations.flatMap((entry) => entry.failures);
     expect(failures).toEqual([]);
     expect(new Set(batches.flatMap((batch) => changedFlags(batch)))).toEqual(
       new Set(EXPECTED_FLAGS),

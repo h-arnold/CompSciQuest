@@ -262,7 +262,7 @@ describe('NS-02: the eight phases apply unchanged inside one tier', () => {
       phrase: 'frame',
       entries: [
         { kind: 'scenery', id: 'scenery-frame', names: ['frame'] },
-        { kind: 'scenery', id: 'scenery-plate-frame', names: ['plate frame'] },
+        { kind: 'scenery', id: 'scenery-sample-frame', names: ['plate frame'] },
       ],
       expected: 'scenery-frame',
     },
@@ -270,10 +270,10 @@ describe('NS-02: the eight phases apply unchanged inside one tier', () => {
       label: 'scenery exact-head beats object exact-head',
       phrase: 'frame',
       entries: [
-        { kind: 'scenery', id: 'scenery-plate-frame', names: ['plate frame'] },
+        { kind: 'scenery', id: 'scenery-sample-frame', names: ['plate frame'] },
         { kind: 'item', id: 'item-exit-frame', names: ['exit frame'] },
       ],
-      expected: 'scenery-plate-frame',
+      expected: 'scenery-sample-frame',
     },
     {
       label: 'object exact-head beats object plural-full',
@@ -300,7 +300,7 @@ describe('NS-02: the eight phases apply unchanged inside one tier', () => {
         { kind: 'scenery', id: 'scenery-card', names: ['card'] },
         {
           kind: 'scenery',
-          id: 'scenery-shade-card',
+          id: 'scenery-sample-card',
           names: ['shade card'],
         },
       ],
@@ -312,12 +312,12 @@ describe('NS-02: the eight phases apply unchanged inside one tier', () => {
       entries: [
         {
           kind: 'scenery',
-          id: 'scenery-shade-card',
+          id: 'scenery-sample-card',
           names: ['shade card'],
         },
         { kind: 'item', id: 'item-step-card', names: ['step card'] },
       ],
-      expected: 'scenery-shade-card',
+      expected: 'scenery-sample-card',
     },
   ];
 

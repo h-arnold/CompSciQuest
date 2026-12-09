@@ -270,9 +270,8 @@ conversationTopics:
         - { kind: in-room, roomId: room-1-4-concourse }
     responses:
       - >-
-        South returns to the Network Hub. East goes to the Pattern Mill, where
-        the algorithms are taught. The three archways go nowhere yet. I would
-        not stand there waiting.
+        South returns to the Network Hub. The three archways go nowhere yet. I
+        would not stand there waiting.
     strategy: { kind: once }
     effects: []
     prompt: (Where do the doors lead?)

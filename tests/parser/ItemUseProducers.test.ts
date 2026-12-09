@@ -26,10 +26,6 @@ import {
 } from '../fixtures/parser';
 
 const ENGINEER_ID = 'npc-relay-engineer';
-const WARP_DRESSER_ID = 'npc-the-warp-dresser';
-const SHED_OPENER_ID = 'npc-the-shed-opener';
-const WEFT_TALLY_ID = 'npc-the-weft-tally';
-const SELVEDGE_WARDEN_ID = 'npc-the-selvedge-warden';
 
 interface ProducerCase {
   readonly raw: string;
@@ -361,7 +357,7 @@ describe('authored USE producers', () => {
 });
 
 describe('authored PUT and SHOW producers', () => {
-  it('ITEM-USE-08: the type legend sets type-sorted and the accepted give handoff moves its card once', () => {
+  it('ITEM-USE-08: the type legend sets type-sorted', () => {
     const legend = authoredBundle.items.all.find((item) =>
       item.name.toLowerCase().includes('type legend'),
     );
@@ -382,100 +378,5 @@ describe('authored PUT and SHOW producers', () => {
     expectProducer(batch, 'type-sorted', 'puzzle-bin-the-values', 'data-types');
     expect(itemOwners(state, legend.id)).toEqual(['player']);
     expect(game.getViewData().turn).toBe(1);
-
-    const handoff = submitCase({
-      raw: 'give warp dresser sequence card',
-      roomId: 'room-threading-order',
-      heldItems: ['item-pattern-card-sequence'],
-      flag: 'card-sequence-given',
-      puzzleId: 'puzzle-dress-the-warp',
-      extraFlags: { 'dressing-re-ordered': true },
-    });
-    expectProducer(
-      handoff.batch,
-      'card-sequence-given',
-      'puzzle-dress-the-warp',
-    );
-    const moves = handoff.batch.filter((event) => event.type === 'item-moved');
-    expect(moves).toEqual([
-      {
-        type: 'item-moved',
-        itemId: 'item-pattern-card-sequence',
-        fromOwnerId: 'player',
-        toOwnerId: WARP_DRESSER_ID,
-      },
-    ]);
-    expect(itemOwners(handoff.state, 'item-pattern-card-sequence')).toEqual([
-      WARP_DRESSER_ID,
-    ]);
-  });
-
-  it('ITEM-USE-09: each accepted give handoff sets its leaf flag and transfers the card exactly once', () => {
-    const cases: readonly {
-      readonly actorId: string;
-      readonly raw: string;
-      readonly roomId: string;
-      readonly itemId: string;
-      readonly flag: string;
-      readonly puzzleId: string;
-      readonly extraFlags: Readonly<Record<string, boolean>>;
-    }[] = [
-      {
-        actorId: SHED_OPENER_ID,
-        raw: 'give shed opener selection card',
-        roomId: 'room-colour-court',
-        itemId: 'item-pattern-card-selection',
-        flag: 'card-selection-given',
-        puzzleId: 'puzzle-lift-the-shed',
-        extraFlags: {
-          'shed-plate-returned': true,
-          'else-plate-restored': true,
-          'tray-routed-by-condition': true,
-        },
-      },
-      {
-        actorId: WEFT_TALLY_ID,
-        raw: 'give weft tally count card',
-        roomId: 'room-weft-counter',
-        itemId: 'item-pattern-card-count-iteration',
-        flag: 'card-count-given',
-        puzzleId: 'puzzle-seat-the-ratchet',
-        extraFlags: {
-          'slip-tooth-pried': true,
-          'counting-ratchet-reseated': true,
-          'pass-count-predicted': true,
-        },
-      },
-      {
-        actorId: SELVEDGE_WARDEN_ID,
-        raw: 'give selvedge warden condition card',
-        roomId: 'room-endless-selvedge',
-        itemId: 'item-pattern-card-condition-iteration',
-        flag: 'card-condition-given',
-        puzzleId: 'puzzle-file-the-rogue-thread',
-        extraFlags: { 'rogue-thread-in-drawer': true },
-      },
-    ];
-    for (const testCase of cases) {
-      const { batch, state } = submitCase({
-        raw: testCase.raw,
-        roomId: testCase.roomId,
-        heldItems: [testCase.itemId],
-        flag: testCase.flag,
-        puzzleId: testCase.puzzleId,
-        extraFlags: testCase.extraFlags,
-      });
-      expectProducer(batch, testCase.flag, testCase.puzzleId);
-      const moves = batch.filter((event) => event.type === 'item-moved');
-      expect(moves).toEqual([
-        {
-          type: 'item-moved',
-          itemId: testCase.itemId,
-          fromOwnerId: 'player',
-          toOwnerId: testCase.actorId,
-        },
-      ]);
-      expect(itemOwners(state, testCase.itemId)).toEqual([testCase.actorId]);
-    }
   });
 });

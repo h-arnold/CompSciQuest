@@ -12,12 +12,12 @@ import { loadFormatEvent } from '../fixtures/turn';
 const INTERNAL_STATE_EVENTS: readonly GameEvent[] = [
   {
     type: 'quiz-started',
-    quizId: 'quiz-pattern-bureau',
-    actorId: 'npc-loomwright',
+    quizId: 'quiz-example',
+    actorId: 'npc-example',
   },
   {
     type: 'quiz-ended',
-    quizId: 'quiz-pattern-bureau',
+    quizId: 'quiz-example',
     passed: false,
     reason: 'the quiz was failed',
   },
@@ -26,13 +26,13 @@ const INTERNAL_STATE_EVENTS: readonly GameEvent[] = [
     hazardId: 'hazard-overheated',
     reason: 'overheated',
   },
-  { type: 'conversation-started', actorId: 'npc-loomwright' },
+  { type: 'conversation-started', actorId: 'npc-example' },
   {
     type: 'conversation-ended',
-    actorId: 'npc-loomwright',
+    actorId: 'npc-example',
     reason: 'left room',
   },
-  { type: 'hint-penalty-applied', hintId: 'hint-pattern', delta: -1 },
+  { type: 'hint-penalty-applied', hintId: 'hint-example', delta: -1 },
 ];
 
 // Player-facing controls retained by the settled decision. Wording owned by
@@ -43,23 +43,23 @@ const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
   { type: 'message', text: 'A narrow corridor hums.' },
   {
     type: 'npc-spoke',
-    actorId: 'npc-loomwright',
+    actorId: 'npc-example',
     text: 'The pattern repeats.',
   },
   {
     type: 'topic-suggested',
-    actorId: 'npc-loomwright',
+    actorId: 'npc-example',
     text: 'Ask about loops.',
   },
   {
     type: 'hint-shown',
-    hintId: 'hint-pattern',
+    hintId: 'hint-example',
     level: 1,
     text: 'Try the switch.',
   },
   {
     type: 'answer-evaluated',
-    quizId: 'quiz-pattern-bureau',
+    quizId: 'quiz-example',
     questionId: 'question-loops',
     correct: true,
     explanation: 'A loop repeats.',
@@ -67,8 +67,8 @@ const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
   {
     type: 'room-entered',
     room: {
-      id: 'room-pattern-bureau',
-      title: 'Pattern Bureau',
+      id: 'room-example',
+      title: 'Example Room',
       description: 'A room of ticking switches.',
       locations: [
         {
@@ -82,7 +82,7 @@ const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
   },
   {
     type: 'question-asked',
-    quizId: 'quiz-pattern-bureau',
+    quizId: 'quiz-example',
     questionId: 'question-loops',
     prompt: 'Which structure repeats?',
     options: ['A loop', 'A list'],
@@ -91,7 +91,7 @@ const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
     type: 'score-changed',
     delta: 2,
     total: 5,
-    reason: 'room:room-pattern-bureau',
+    reason: 'room:room-example',
   },
   { type: 'topic-completed', topicId: 'topic-1' },
   { type: 'lives-changed', lives: 2 },
@@ -103,13 +103,13 @@ const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
 const LEAKED_BOOKKEEPING_EVENTS: readonly GameEvent[] = [
   {
     type: 'node-entered',
-    actorId: 'npc-loomwright',
-    nodeId: 'node-loomwright-demonstration',
+    actorId: 'npc-example',
+    nodeId: 'node-example-demonstration',
   },
   {
     type: 'actor-state-changed',
-    actorId: 'npc-loomwright',
-    stateId: 'actorstate-loomwright-witnessing',
+    actorId: 'npc-example',
+    stateId: 'actorstate-example-witnessing',
   },
 ];
 
@@ -150,7 +150,7 @@ describe('formatEvent — ENG8-LOGID-01', () => {
       'Ask about loops.',
       'Try the switch.',
       'A loop repeats.',
-      'Pattern Bureau',
+      'Example Room',
       'A room of ticking switches.',
       'Exits:',
       'Which structure repeats?',
@@ -194,10 +194,10 @@ describe('formatEvent — ENG8-LOGID-01', () => {
     }
     expect(allLines).not.toMatch(INTERNAL_ID);
     for (const leak of [
-      'Quiz quiz-pattern-bureau started.',
-      'Quiz quiz-pattern-bureau failed:',
-      'node-loomwright-demonstration',
-      'actorstate-loomwright-witnessing',
+      'Quiz quiz-example started.',
+      'Quiz quiz-example failed:',
+      'node-example-demonstration',
+      'actorstate-example-witnessing',
     ]) {
       expect(allLines, `${leak} must not reach the log`).not.toContain(leak);
     }
@@ -205,7 +205,7 @@ describe('formatEvent — ENG8-LOGID-01', () => {
       'A narrow corridor hums.',
       'The pattern repeats.',
       'Ask about loops.',
-      'Pattern Bureau',
+      'Example Room',
       'Which structure repeats?',
     ]) {
       expect(allLines, `${text} must remain in the log`).toContain(text);

@@ -94,62 +94,6 @@
           "item-1-4-sealed-archways"
         ]
       },
-      "room-pattern-bureau": {
-        "inventory": [
-          "item-pattern-card-sequence",
-          "item-pattern-card-selection",
-          "item-pattern-card-count-iteration",
-          "item-pattern-card-condition-iteration",
-          "item-carthen",
-          "item-paned-mug",
-          "item-pattern-leaflet",
-          "item-demonstration-book"
-        ]
-      },
-      "room-warp-walk": {
-        "inventory": [
-          "item-mill-clock",
-          "item-woven-door-label",
-          "item-mill-board"
-        ]
-      },
-      "room-threading-order": {
-        "inventory": ["item-else-plate", "item-slop-worksheet"]
-      },
-      "room-colour-court": {
-        "inventory": ["item-pick-trolley", "item-quality-book"]
-      },
-      "room-weft-counter": {
-        "inventory": [
-          "item-bell-wire",
-          "item-slip-tooth",
-          "item-dierdre",
-          "item-counting-ratchet",
-          "item-dye-pad"
-        ]
-      },
-      "room-endless-selvedge": {
-        "inventory": [
-          "item-condition-plate",
-          "item-rogue-thread",
-          "item-counterfoil-drawer",
-          "item-signing-board",
-          "item-dye-vat",
-          "item-whist-cards",
-          "item-weft-kettle"
-        ]
-      },
-      "room-bobbin-window": {
-        "inventory": [
-          "item-shed-plate",
-          "item-postmark-album",
-          "item-postmark-pad",
-          "item-addressing-plate"
-        ]
-      },
-      "room-finished-rail": {
-        "inventory": ["item-rota-board"]
-      },
       "room-1-6-concourse": {
         "inventory": []
       },
@@ -340,48 +284,6 @@
       },
       "npc-predecessor": {
         "stateId": "actorstate-ready",
-        "knownTopics": [],
-        "inventory": [],
-        "topicUses": {}
-      },
-      "npc-the-loomwright": {
-        "stateId": "actorstate-loomwright-witnessing",
-        "knownTopics": [],
-        "inventory": [],
-        "topicUses": {}
-      },
-      "npc-the-warp-dresser": {
-        "stateId": "actorstate-warp-dresser-flustered",
-        "knownTopics": [],
-        "inventory": [],
-        "topicUses": {}
-      },
-      "npc-the-shed-opener": {
-        "stateId": "actorstate-shed-opener-dithering",
-        "knownTopics": [],
-        "inventory": [],
-        "topicUses": {}
-      },
-      "npc-the-weft-tally": {
-        "stateId": "actorstate-weft-tally-counting",
-        "knownTopics": [],
-        "inventory": [],
-        "topicUses": {}
-      },
-      "npc-the-selvedge-warden": {
-        "stateId": "actorstate-selvedge-warden-looping",
-        "knownTopics": [],
-        "inventory": [],
-        "topicUses": {}
-      },
-      "npc-the-bobbin-lad": {
-        "stateId": "actorstate-ready",
-        "knownTopics": [],
-        "inventory": [],
-        "topicUses": {}
-      },
-      "npc-the-slop-cousin": {
-        "stateId": "actorstate-slop-cousin-beaming",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}

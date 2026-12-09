@@ -137,7 +137,7 @@ describe('phase precedence and ambiguity (parser-prose-surface.md §1)', () => {
 
     expect(
       resolveName('frame', [
-        scenery('scenery-plate-frame', 'plate frame'),
+        scenery('scenery-sample-frame', 'plate frame'),
         scenery('scenery-frame', 'frame'),
       ]),
     ).toBe('scenery-frame');
@@ -149,9 +149,9 @@ describe('phase precedence and ambiguity (parser-prose-surface.md §1)', () => {
     expect(
       resolveName('frame', [
         object('item-exit-frame', 'exit frame'),
-        scenery('scenery-plate-frame', 'plate frame'),
+        scenery('scenery-sample-frame', 'plate frame'),
       ]),
-    ).toBe('scenery-plate-frame');
+    ).toBe('scenery-sample-frame');
   });
 
   it('P-14: object exact head beats object plural full', async () => {
@@ -181,7 +181,7 @@ describe('phase precedence and ambiguity (parser-prose-surface.md §1)', () => {
 
     expect(
       resolveName('cards', [
-        scenery('scenery-shade-card', 'shade card'),
+        scenery('scenery-sample-card', 'shade card'),
         scenery('scenery-card', 'card'),
       ]),
     ).toBe('scenery-card');
@@ -193,9 +193,9 @@ describe('phase precedence and ambiguity (parser-prose-surface.md §1)', () => {
     expect(
       resolveName('cards', [
         object('item-step-card', 'step card'),
-        scenery('scenery-shade-card', 'shade card'),
+        scenery('scenery-sample-card', 'shade card'),
       ]),
-    ).toBe('scenery-shade-card');
+    ).toBe('scenery-sample-card');
   });
 
   it('P-18: an ambiguous scenery phase does not fall through to an object head match', async () => {

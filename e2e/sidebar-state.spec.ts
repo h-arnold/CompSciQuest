@@ -99,7 +99,7 @@ async function submit(page: Page, raw: string): Promise<void> {
   ).toBeVisible();
 }
 
-// Five authored areas in one valid v1 save: only the current one may render.
+// Six authored areas in one valid v1 save: only the current one may render.
 // Scores/totals are deliberately distinct so a stale card cannot pass by
 // coincidence with the current card.
 const PROGRESS = [
@@ -133,11 +133,18 @@ const PROGRESS = [
     completedTopics: [],
   },
   {
-    areaId: 'area-1-4-programming-constructs',
-    roomIds: ['room-pattern-bureau'],
+    areaId: 'area-1-6-concourse',
+    roomIds: ['room-1-6-concourse'],
+    earnedScore: 0,
+    maxScore: 0,
+    completedTopics: [],
+  },
+  {
+    areaId: 'area-1-6-logical-operators',
+    roomIds: ['room-entrance-hall'],
     earnedScore: 5,
     maxScore: 19,
-    completedTopics: ['algorithms-and-pseudocode'],
+    completedTopics: ['logical-operators'],
   },
 ] as const;
 
@@ -199,27 +206,24 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
   const errors = consoleErrors(page);
   await seed(
     page,
-    saveWithCurrentArea(
-      'area-1-4-programming-constructs',
-      'room-pattern-bureau',
-    ),
+    saveWithCurrentArea('area-1-6-logical-operators', 'room-entrance-hall'),
   );
   await page.goto('./');
   await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled();
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.locator('.workspace')).toBeVisible();
 
-  const mill = authoredArea('area-1-4-programming-constructs');
+  const boole = authoredArea('area-1-6-logical-operators');
   await expectCurrentCard(
     page,
-    mill.id,
+    boole.id,
     5,
     19,
-    mill.roomIds.length,
+    boole.roomIds.length,
     TOTAL_SCORE,
   );
   const topic = specTopics.find(
-    (candidate) => candidate.id === 'algorithms-and-pseudocode',
+    (candidate) => candidate.id === 'logical-operators',
   );
   expect(topic).toBeDefined();
   const lines = await panelLines(page);
@@ -231,17 +235,17 @@ test('ENG11-SIDEBAR-STATE-01: a multi-area save renders one current card with re
   await page.screenshot({ path: `${SHOTS}/17-spec-one-current-card.png` });
 
   // Moving area replaces the card; old rows must not linger in the sidebar.
-  await submit(page, 'west');
-  await expectCurrentCard(page, 'area-1-4-concourse', 0, 0, 1, TOTAL_SCORE);
+  await submit(page, 'south');
+  await expectCurrentCard(page, 'area-1-6-concourse', 0, 0, 1, TOTAL_SCORE);
   await page.screenshot({ path: `${SHOTS}/18-spec-after-moving-area.png` });
 
-  await submit(page, 'east');
+  await submit(page, 'north');
   await expectCurrentCard(
     page,
-    mill.id,
+    boole.id,
     5,
     19,
-    mill.roomIds.length,
+    boole.roomIds.length,
     TOTAL_SCORE,
   );
   expect(errors).toEqual([]);
@@ -302,20 +306,7 @@ test('ENG11-SIDEBAR-STATE-01: ordinary play across five areas keeps only the cur
     0,
   );
 
-  await submit(page, 'east');
-  const mill = authoredArea('area-1-4-programming-constructs');
-  await expectCurrentCard(page, mill.id, 0, 19, mill.roomIds.length, 0);
-
-  // Five previous areas have progress rows now; none may produce a card.
-  await submit(page, 'west');
-  await expectCurrentCard(
-    page,
-    concourse.id,
-    0,
-    0,
-    concourse.roomIds.length,
-    0,
-  );
+  // Four previous areas have progress rows now; none may produce a card.
   await submit(page, 'save');
   const raw = await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY);
   expect(raw).not.toBeNull();

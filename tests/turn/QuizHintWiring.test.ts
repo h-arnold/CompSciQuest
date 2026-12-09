@@ -31,8 +31,8 @@ describe('production quiz and hint wiring', () => {
     // docs/content/1-2-1-data-representation/hints.yaml, the Boole Study quiz
     // and hint cards under docs/content/1-6-logical-operators/ and
     // walkthrough.md.
-    expect(authoredBundle.quizzes.all).toHaveLength(22);
-    expect(authoredBundle.hints.all).toHaveLength(29);
+    expect(authoredBundle.quizzes.all).toHaveLength(16);
+    expect(authoredBundle.hints.all).toHaveLength(22);
     for (const quiz of authoredBundle.quizzes.all) {
       expect(authoredBundle.quizzes.getById(quiz.id)).toBe(quiz);
     }

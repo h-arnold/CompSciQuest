@@ -356,7 +356,7 @@ const TABLES_TEXT = [
   '];',
   'export const PUT_INTERACTIONS: readonly FlagInteraction[] = [',
   '  {',
-  "    itemId: 'scenery-shade-hangers',",
+  "    itemId: 'scenery-sample-hangers',",
   '  },',
   '  {',
   "    itemId: 'item-unknown-table-item',",
@@ -386,7 +386,7 @@ export function tableSources(): GraphSources {
     ],
     putInteractions: [
       {
-        itemId: 'scenery-shade-hangers',
+        itemId: 'scenery-sample-hangers',
         roomId: 'room-sort-bay',
         flags: ['dressing-ordered'],
       },

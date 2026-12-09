@@ -19,8 +19,6 @@ export const CARTRIDGE_ID = 'item-comic-sans-cartridge';
 export const PEBBLE_ID = 'item-pebble';
 export const BELL_BOARD_ID = 'item-bell-board';
 export const FLOOR_PLATE_ID = 'item-floor-plate';
-export const SHED_PLATE_ID = 'item-shed-plate';
-export const PLATE_FRAME_ID = 'scenery-plate-frame';
 export const MAID_ID = 'npc-maid';
 export const CHUTE_HAZARD_ID = 'hazard-rubbish-chute';
 export const PROTECTED_FLAG = 'relic-wanted';
@@ -29,8 +27,6 @@ export const RELIC_PUZZLE_ID = 'puzzle-protected-relic';
 
 export const SERVANTS_HALL_ID = 'room-servants-hall';
 export const ENTRANCE_HALL_ID = 'room-entrance-hall';
-export const WARP_WALK_ID = 'room-warp-walk';
-export const COLOUR_COURT_ID = 'room-colour-court';
 
 function room(id: string, title: string, description: string): RoomDefinition {
   return { id, title, description, exits: [], entryEffects: [], score: 0 };
@@ -48,8 +44,6 @@ export function chuteRooms(): readonly RoomDefinition[] {
       'Entrance Hall',
       'The front door waits at the end of the hall.',
     ),
-    room(WARP_WALK_ID, 'Warp Walk', 'The glass sections line the walk.'),
-    room(COLOUR_COURT_ID, 'Colour Court', 'The plate frame stands here.'),
   ];
 }
 
@@ -145,17 +139,6 @@ export function floorPlateItem(): ItemDefinition {
   };
 }
 
-export function shedPlateItem(): ItemDefinition {
-  return {
-    id: SHED_PLATE_ID,
-    name: 'shed plate',
-    aliases: scopedAliases('shed plate'),
-    portable: true,
-    description: 'A shed plate cut for a diamond slot.',
-    initialRoom: COLOUR_COURT_ID,
-  };
-}
-
 // The relic is wanted by an unsolved puzzle through the flag its targeted use
 // writes, so PuzzleItemProtection can derive the protection from live state.
 export function protectedRelicItem(): ItemDefinition {
@@ -239,8 +222,6 @@ export interface ChuteStateOptions {
 const BASE_ROOM_INVENTORY: Readonly<Record<string, readonly string[]>> = {
   [SERVANTS_HALL_ID]: [CHUTE_ID],
   [ENTRANCE_HALL_ID]: [],
-  [WARP_WALK_ID]: [],
-  [COLOUR_COURT_ID]: [],
   'room-stub-start': [],
   'room-stub-north': [],
 };

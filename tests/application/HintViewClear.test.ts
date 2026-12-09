@@ -146,65 +146,6 @@ describe('GameViewData.hints clears (application-and-ui.md §7.2)', () => {
     ]);
   });
 
-  it('RT-05: passing one quiz for a shared spec topic keeps the other ladder visible', () => {
-    const quiz = authoredBundle.quizzes.getById('quiz-colour-court');
-    if (quiz === undefined) {
-      throw new Error('The authored quiz-colour-court is missing.');
-    }
-    const { game, storage } = authoredGame({
-      state: authoredState({
-        roomId: 'room-warp-walk',
-        hints: {
-          'hint-weft-tally': { levelsShown: [1], lastShownTurn: 1 },
-          'hint-colour-court': { levelsShown: [1], lastShownTurn: 2 },
-        },
-        counters: {
-          'hints-shown:hint-weft-tally': 1,
-          'hints-shown:hint-colour-court': 1,
-        },
-        quiz: {
-          activeQuizId: quiz.id,
-          questionIds: [...quiz.questionIds],
-          index: 0,
-          correctCount: 0,
-          answers: [],
-        },
-        progress: [switchyardProgress()],
-      }),
-    });
-    expect(game.getViewData().hints.map((view) => view.hintId)).toEqual([
-      'hint-weft-tally',
-      'hint-colour-court',
-    ]);
-    const before = readSave(game, storage).dto.state;
-
-    // Only quiz-colour-court is answered; the other ladder's quiz stays unpassed.
-    for (let guard = 0; guard < quiz.questionIds.length; guard += 1) {
-      const live = readSave(game, storage).dto.state.quiz;
-      if (live.activeQuizId === undefined) break;
-      const questionId = live.questionIds[live.index];
-      const option =
-        questionId === undefined
-          ? undefined
-          : authoredBundle.questions.getById(questionId)?.correctOptionIds[0];
-      if (option === undefined) {
-        throw new Error(`Question '${questionId}' has no correct option.`);
-      }
-      game.submit(`answer ${option + 1}`);
-    }
-
-    const after = readSave(game, storage).dto.state;
-    expect(after.flags['quiz-passed:quiz-colour-court']).toBe(true);
-    expect(after.flags['quiz-passed:quiz-weft-tally']).not.toBe(true);
-    expect(after.hints).toEqual(before.hints);
-    expect(after.counters['hints-shown:hint-weft-tally']).toBe(1);
-    expect(after.counters['hints-shown:hint-colour-court']).toBe(1);
-
-    expect(game.getViewData().hints.map((view) => view.hintId)).toEqual([
-      'hint-weft-tally',
-    ]);
-  });
-
   it('RT-06: load clears the hint view, a later hint restores it and the next room change clears it again', () => {
     const { game, storage } = authoredGame({
       state: authoredState({ roomId: 'room-assistance-intake' }),

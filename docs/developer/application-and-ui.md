@@ -614,7 +614,7 @@ an item that is still required ([puzzles.md §2](puzzles.md#2-model)).
 An untargeted `use` that supplies only one half of a compound action must not
 emit a success line while a requirement is unmet. It refuses in world and leaves
 state unchanged. The accepted card owns the mechanic and the refusal wording
-([puzzles.yaml](../content/1-4-programming-constructs/puzzles.yaml)).
+([puzzles.yaml](../content/1-6-logical-operators/puzzles.yaml)).
 
 ### 5.2 Verb table and handler signature
 
@@ -1184,11 +1184,9 @@ as given and gains no entity span. Markers are authored only in
 `rooms[].description`; item descriptions, dialogue, hints, quiz text and Help
 keep their Markdown rules. The DOM classes are owned by [§7.1](#71-dom-layout).
 
-Code owned scenery can answer `examine` with text derived from live flags. At
-the Warp Walk, `examine section lights` reports ORDER from `threading-ordered`,
-COLOURS from `colours-lifted`, COUNTS from `weft-counted` and END from both
-`condition-plate-set` and `rogue-thread-filed`. Room entry prose stays authored
-on the room card.
+Room-card scenery can answer `examine` with conditional text derived from live
+flags: the scenery description's variants select on game state. Room entry
+prose stays authored on the room card.
 
 | Event(s)                                                                                                                                 | Transcript                                                                                                                               | Panel update                |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |

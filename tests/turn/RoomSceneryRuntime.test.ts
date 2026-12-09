@@ -91,24 +91,23 @@ describe('room scenery reads the bundle (plan §5)', () => {
   });
 
   it('RS-03: sceneryDisplayName comes from the card entry, not the code-owned table', () => {
-    // The card entry is the only owner of scenery-section-lights; the fixture
-    // below gives it the display alias 'glass lights'.
-    const legacyId = 'scenery-section-lights';
+    // The fixture below gives the card entry the display alias 'glass lights'.
+    const legacyId = 'scenery-glass-lights';
     const bundle = sceneryBundle([
       {
-        id: 'room-warp-walk',
+        id: 'room-arrival',
         scenery: [
           {
             id: legacyId,
-            aliases: [scopedAlias('glass lights', roomScope('room-warp-walk'))],
-            description: 'The glass sections catch the loom light.',
+            aliases: [scopedAlias('glass lights', roomScope('room-arrival'))],
+            description: 'The glass sections catch the light.',
           },
         ],
       },
     ]);
     const context = sceneryContext({
       bundle,
-      state: sceneryState('room-warp-walk'),
+      state: sceneryState('room-arrival'),
     });
 
     expect(sceneryDisplayName(context, legacyId)).toBe('glass lights');

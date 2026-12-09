@@ -21,7 +21,7 @@ import { XOR_ONE_DISH } from '../fixtures/booleProducers';
 
 type Graph = InteractionGraph;
 
-const INSTRUMENT_ID = 'scenery-shade-hangers';
+const INSTRUMENT_ID = 'scenery-sample-hangers';
 
 // The shared graph fixture with the PUT row's scenery instrument declared on
 // its room card; the fixture itself is not changed.
@@ -163,7 +163,7 @@ describe('code-owned flag producers in the interaction graph', () => {
       expect(wildcard.source_location).toBe('L1');
     }
     expect(
-      ['item-sort-plate', 'item-register-cache', 'scenery-shade-hangers'].map(
+      ['item-sort-plate', 'item-register-cache', 'scenery-sample-hangers'].map(
         (itemId) => lineOf(itemId),
       ),
     ).not.toContain(wildcard?.source_location);
@@ -247,7 +247,7 @@ describe('code-owned flag producers in the interaction graph', () => {
       'sets-flag',
     );
     expect(edge.metadata['producer']).toBe('interaction-table');
-    expect(edge.metadata['instrumentId']).toBe('scenery-shade-hangers');
+    expect(edge.metadata['instrumentId']).toBe('scenery-sample-hangers');
     expect(edge.metadata['roomId']).toBe('room-sort-bay');
   });
 

@@ -446,15 +446,15 @@ describe('conditional item text — out-of-scope fields stay literal (CT-ITEM-18
     ).toEqual({ kind: 'message', text: GUIDE_LINE });
     expect(stateSnapshot(actorState)).toBe(actorBefore);
 
-    const scenery = generatedScenery('scenery-plate-frame');
+    const scenery = generatedScenery('scenery-arrival-register');
     const sceneryState = ctState({
-      roomId: 'room-colour-court',
+      roomId: 'room-arrival',
       flags: { [LIT_FLAG]: true },
     });
     const sceneryBefore = stateSnapshot(sceneryState);
     const sceneryContext = ctContext(
       sceneryState,
-      withRoomScenery(ctBundle([]), 'room-colour-court', [scenery]),
+      withRoomScenery(ctBundle([]), 'room-arrival', [scenery]),
       { kind: 'look' },
     );
     expect(describeTarget(sceneryContext, scenery.id)).toEqual({

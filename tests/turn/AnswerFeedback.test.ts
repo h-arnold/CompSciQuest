@@ -10,7 +10,7 @@ import { loadFormatEvent } from '../fixtures/turn';
 
 const EXPLANATION =
   'A loop repeats the same block while its condition holds — not just the header.';
-const QUIZ_ID = 'quiz-pattern-bureau';
+const QUIZ_ID = 'quiz-example';
 const QUESTION_ID = 'question-loops-repeat';
 
 function answerEvent(isCorrect: boolean): GameEvent {
@@ -73,13 +73,13 @@ describe('ENG10-FEEDBACK-01: quiz answer feedback in formatEvent', () => {
     ).toEqual(['You earned **2** points.']);
     expect(
       formatEvent(
-        { type: 'puzzle-activated', puzzleId: 'puzzle-lift-the-shed' },
+        { type: 'puzzle-activated', puzzleId: 'puzzle-example' },
         bundle,
       ),
     ).toEqual([]);
     expect(
       formatEvent(
-        { type: 'puzzle-solved', puzzleId: 'puzzle-lift-the-shed' },
+        { type: 'puzzle-solved', puzzleId: 'puzzle-example' },
         bundle,
       ),
     ).toEqual([]);

@@ -26,7 +26,6 @@ worlds:
         area-assistance-ward,
         area-1-2-1-data-representation,
         area-1-4-concourse,
-        area-1-4-programming-constructs,
       ]
     startAreaId: area-entry-interface
     lives: 3

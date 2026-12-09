@@ -1,4 +1,4 @@
-// Trace-pinned authored interactions from walkthrough.md §2 and §8.6. The generator
+// Trace-pinned authored interactions from walkthrough.md §2. The generator
 // intentionally drops authoring.useNotes, so the runtime keeps this small,
 // declarative action table separate from content definitions and prose.
 import type { ContentBundle } from '../../content/ContentBundle';

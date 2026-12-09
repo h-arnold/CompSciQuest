@@ -21,8 +21,8 @@ death" as the price of failure.
 You play one of the pupils the AI judged not to be paying attention. Your
 journey runs from the classroom where the AI catches you out, through the
 machine's onboarding ward, out into teaching zones such as **The Relay Tower**
-(data representation) and **The Pattern Mill** (programming constructs), and
-ends at a final demonstration the AI cannot refuse. Along the way you can also
+(data representation), and ends at a final demonstration the AI cannot
+refuse. Along the way you can also
 recover the teacher's hoarded rubber duck collection, which the AI scattered
 through the machine.
 

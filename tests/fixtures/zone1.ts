@@ -21,7 +21,7 @@ const CARD_PREFIX = '../../docs/content/';
 export const GENERATED_HEADER =
   '// GENERATED FILE — do not edit. Regenerate with npm run content:generate.';
 
-// The thirteen room-backed spec topics declared by
+// The eleven room-backed spec topics declared by
 // docs/content/spec-topics.yaml, in card declaration order.
 // `ai-ethics-and-implications` is `in progress` but
 // room-backed (`room-arrival`) and canonical. `tutorial-mechanics` is the
@@ -39,8 +39,6 @@ export const ZONE1_SPEC_TOPIC_IDS: readonly string[] = [
   'data-storage-units',
   'data-compression',
   'ai-ethics-and-implications',
-  'algorithms-and-pseudocode',
-  'programming-constructs',
   'tutorial-mechanics',
   'logical-operators',
 ];
@@ -103,12 +101,6 @@ export function zone1CardSet(): CardSet {
     '1-2-concourse/rooms.yaml',
     '1-4-concourse/npcs.yaml',
     '1-4-concourse/rooms.yaml',
-    '1-4-programming-constructs/hazards.yaml',
-    '1-4-programming-constructs/hints.yaml',
-    '1-4-programming-constructs/npcs.yaml',
-    '1-4-programming-constructs/puzzles.yaml',
-    '1-4-programming-constructs/quizzes.yaml',
-    '1-4-programming-constructs/rooms.yaml',
     '1-6-concourse/rooms.yaml',
     '1-6-logical-operators/hazards.yaml',
     '1-6-logical-operators/hints.yaml',
@@ -153,9 +145,9 @@ function allIds(cards: ParsedCardSet, key: string): readonly string[] {
   return cards.cards.flatMap((card) => idsOf(card.data[key]));
 }
 
-// Zone A adds a second quizzes, puzzles, hazards and hints card, so these
-// collections must be merged across every matching card in declaration order
-// exactly as generateContent() merges them (content-toolchain.md §5).
+// Several areas add their own quizzes, puzzles, hazards and hints cards, so
+// these collections must be merged across every matching card in declaration
+// order exactly as generateContent() merges them (content-toolchain.md §5).
 function cardDataAll(
   cards: ParsedCardSet,
   suffix: string,
@@ -249,8 +241,7 @@ export function expectedZone1Counts(
 }
 
 // Dates that survive the handoff belong to the accepted card prose: authoring
-// notes are stripped before emission (content-toolchain.md §5). The Zone A
-// spec-topic evidence quotes its acceptance date twice; nothing else is dated.
+// notes are stripped before emission (content-toolchain.md §5).
 export function acceptedEmittedDates(cards: ParsedCardSet): readonly string[] {
   const datePattern = /\b20\d{2}-\d{2}-\d{2}\b/gu;
   const withoutAuthoring = (value: unknown): unknown => {

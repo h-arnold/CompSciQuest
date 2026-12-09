@@ -192,8 +192,7 @@ rooms:
         A = 1, B = 0 for the study sheet. The kettle is OR's warmable object and
         is not evidence. The pop-quiz hazard's telegraph is the hand bell and
         the red notice. W7 2026-12-06 finding 11, resolved by the user: the hand
-        bell and red notice stand on a long scrubbed table, not a dresser,
-        because npc-the-warp-dresser owns the global alias dresser in 1-4. No
+        bell and red notice stand on a long scrubbed table, not a dresser. No
         ID, alias, flag or mechanic changes. Variant when or-burner-lit: the
         base range gone cold, the waiting burners and cold ash become false
         once a burner is lit. F3 neutralisation: placement claims for the
@@ -998,8 +997,7 @@ items:
         through the towel's targetedUses.
       note: >-
         W7 2026-12-06 finding 11, resolved by the user: the bell stands on the
-        long scrubbed table, not a dresser. The 1-4 alias dresser is kept, and
-        this card no longer names furniture that alias would answer for.
+        long scrubbed table, not a dresser.
         Variants when pop-quiz-muffled on useText.success and refusalText,
         and when carrying item-tea-towel on refusalText: the base note's
         outcome and the towel in hand are named in those states.
@@ -1019,8 +1017,7 @@ items:
         counterplay. Sets no flag.
       note: >-
         W7 2026-12-06 finding 11, resolved by the user: the notice is pinned
-        above the long scrubbed table, not a dresser, so the 1-4 dresser alias
-        is not invited here.
+        above the long scrubbed table, not a dresser.
 
   - id: item-rubbish-chute
     name: rubbish chute

@@ -40,18 +40,10 @@ interface MigratedScenery {
   readonly roomId: string;
 }
 
-// The nine legacy entries after the content migration, each on its owning
-// room card (plan §5).
+// The legacy entry after the content migration, on its owning room card
+// (plan §5).
 const MIGRATED_SCENERY: readonly MigratedScenery[] = [
   { id: 'scenery-arrival-register', roomId: 'room-arrival' },
-  { id: 'scenery-shade-cards', roomId: 'room-threading-order' },
-  { id: 'scenery-step-hangers', roomId: 'room-threading-order' },
-  { id: 'scenery-intake-bell', roomId: 'room-bobbin-window' },
-  { id: 'scenery-plate-frame', roomId: 'room-colour-court' },
-  { id: 'scenery-section-lights', roomId: 'room-warp-walk' },
-  { id: 'scenery-case-rail', roomId: 'room-colour-court' },
-  { id: 'scenery-whist-table', roomId: 'room-endless-selvedge' },
-  { id: 'scenery-exit-frame', roomId: 'room-endless-selvedge' },
 ];
 
 function cardScenery(id: string, roomId: string): SceneryDefinition {
@@ -79,66 +71,6 @@ describe('the migrated scenery lives on the room cards (RS-07)', () => {
       expect(describeScenery(context, id)).toBe(
         selectText(cardScenery(id, roomId).description, context),
       );
-    },
-  );
-});
-
-interface SectionLightCase {
-  readonly name: string;
-  readonly flags: Readonly<Record<string, boolean>>;
-  readonly text: string;
-}
-
-// Expected text is derived by hand from the light rules (five independent
-// repairs, END naming its wicks), not copied from the card, so a card variant
-// that drifts from the retired code text fails here.
-const SECTION_LIGHT_CASES: readonly SectionLightCase[] = [
-  {
-    name: 'all dark',
-    flags: {},
-    text: 'All four are dark. The glass sections wait for the loom to be put right.',
-  },
-  {
-    name: 'one section lit',
-    flags: { 'threading-ordered': true },
-    text: 'ORDER burns steady. COLOURS, COUNTS, END remains dark.',
-  },
-  {
-    name: 'one wick only',
-    flags: { 'condition-plate-set': true },
-    text: 'END holds only one wick. ORDER, COLOURS, COUNTS, END remains dark.',
-  },
-  {
-    name: 'both wicks',
-    flags: { 'condition-plate-set': true, 'rogue-thread-filed': true },
-    text: 'END burns with both wicks, the first wick and the second wick. ORDER, COLOURS, COUNTS remains dark.',
-  },
-  {
-    name: 'all five set',
-    flags: {
-      'threading-ordered': true,
-      'colours-lifted': true,
-      'weft-counted': true,
-      'condition-plate-set': true,
-      'rogue-thread-filed': true,
-    },
-    text: 'ORDER burns steady, COLOURS burns steady, COUNTS burns steady, END burns with both wicks, the first wick and the second wick.',
-  },
-];
-
-describe('section lights read from the card, not SectionLights.ts (RS-07)', () => {
-  it.each(SECTION_LIGHT_CASES)(
-    'RS-07: section lights with $name match the retired code text',
-    ({ flags, text }) => {
-      const context = sceneryContext({
-        bundle: authoredBundle,
-        state: authoredState({
-          roomId: 'room-warp-walk',
-          flags: { ...flags },
-        }),
-      });
-
-      expect(describeScenery(context, 'scenery-section-lights')).toBe(text);
     },
   );
 });

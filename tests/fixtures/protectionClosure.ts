@@ -25,8 +25,6 @@ export const QUIZ_FLAG = 'quiz-passed:quiz-protection';
 export const QUIZ_ID = 'quiz-protection';
 export const NEVER_FLAG = 'never-set';
 
-export const SLIP_TOOTH_ID = 'item-slip-tooth';
-export const COUNTING_RATCHET_ID = 'item-counting-ratchet';
 export const SPILL_FIXTURE_ID = 'item-spill-fixture';
 
 export function setFlag(flag: string): Effect {

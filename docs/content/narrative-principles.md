@@ -82,17 +82,13 @@ full rule.
   as "It's not X, it's Y". Use a statement of what something is not at most once
   per area, and never twice in one passage.
 - **A world term rides with the formal term.** On first use, pair the world's name
-  with the technical term: "the rogue thread, the mill's name for the **rogue
-  value**, reads −1". After the pairing either may lead, but quizzes, hint targets
-  and coverage evidence always use the formal term, so the world is never the only
-  route to the marks.
+  with the technical term, giving the formal term in bold. After the pairing
+  either may lead, but quizzes, hint targets and coverage evidence always use
+  the formal term, so the world is never the only route to the marks.
 - **Explain craft and cultural vocabulary in passing.** Where a pupil may not know
-  a word (warp, weft, shed, selvedge, heddle, carthen, paned), the area, items or
-  NPC conversation gives a one-clause, deadpan explanation on first use, never a
-  lesson (N8 discipline applies). It never displaces a technical term or becomes
-  the joke. The Zone A glossary in
-  [rooms.yaml](1-4-programming-constructs/rooms.yaml)
-  (`definition.authoring.glossary`) is the mill's working list.
+  a word, the area, items or NPC conversation gives a one-clause, deadpan
+  explanation on first use, never a lesson (N8 discipline applies). It never
+  displaces a technical term or becomes the joke.
 
 **Example:** "The fetch-decode-execute cycle, which fetches an instruction, decodes
 it and then carries it out, has stalled mid-step. The control unit is still

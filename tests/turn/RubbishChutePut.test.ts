@@ -3,16 +3,14 @@
 // wildcard rows, row effects, the expanded `destroysItem` removal and the
 // destructive-row refusals. The chute rows come from the fixture mirror of the
 // migrated card (targeted-puts plan §4 Slice 4) and run through the real put
-// handler; only the non-migrating shed-plate row still reads PUT_INTERACTIONS.
+// handler.
 // No row is injected into the runtime and no production file is edited here.
 // The real-card protection rows (RC-PUT-12..19) live in
 // RubbishChuteProtection.test.ts. Every collaborator is injected: no authored
 // YAML, storage, clock, Math.random or network is used.
 import { describe, expect, it } from 'vitest';
-import { PUT_INTERACTIONS } from '../../src/core/commands/interactionTables';
 import { PROTECTED_ITEM_REFUSAL } from '../../src/core/commands/PuzzleItemProtection';
 import { CARRYING_PUT_REFUSAL } from '../../src/core/commands/verbs/index';
-import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { TargetedPut } from '../../src/content/ItemDefinition';
 import { LOCAL_AREA_ID } from '../fixtures/localBundle';
 import {
@@ -22,18 +20,14 @@ import {
   plainTextOf,
   putEffects,
 } from '../fixtures/putSeam';
-import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 import {
   BELL_BOARD_ID,
   CARTRIDGE_ID,
   CHUTE_ID,
-  COLOUR_COURT_ID,
   FLOOR_PLATE_ID,
   PEBBLE_ID,
-  PLATE_FRAME_ID,
   RELIC_ID,
   SERVANTS_HALL_ID,
-  SHED_PLATE_ID,
   bellBoardItem,
   cartridgeItem,
   chuteBundle,
@@ -43,11 +37,10 @@ import {
   pebbleItem,
   protectedRelicItem,
   relicPuzzle,
-  shedPlateItem,
 } from '../fixtures/rubbishChute';
 
 // The chute's put rows live on the migrated card, mirrored by the fixture
-// (targeted-puts plan §4 Slice 4); the shed-plate row is still table-owned.
+// (targeted-puts plan §4 Slice 4).
 type ChuteRow = Pick<
   TargetedPut,
   'itemId' | 'roomId' | 'text' | 'speaksTargetText' | 'speaksItemText'
@@ -77,41 +70,6 @@ function requireRow<T>(row: T | undefined, label: string): T {
     throw new Error(`the ${label} row must be present`);
   }
   return row;
-}
-
-// The reply a row speaks: its literal text, else the card line of the item the
-// row speaks for (`speaksTargetText` for a put target, `speaksItemText` for the
-// put item), in the amended contract's preference order.
-interface ReplyRow {
-  readonly text?: string;
-  readonly speaksTargetText?: boolean;
-  readonly speaksItemText?: boolean;
-}
-
-function rowText(
-  row: ReplyRow,
-  command: { readonly itemId: string; readonly targetId: string },
-  bundle: ContentBundle,
-): string {
-  if (row.text !== undefined) return row.text;
-  let spokenId: string | undefined;
-  if (row.speaksTargetText === true) {
-    spokenId = command.targetId;
-  } else if (row.speaksItemText === true) {
-    spokenId = command.itemId;
-  }
-  const item =
-    spokenId === undefined ? undefined : bundle.items.getById(spokenId);
-  // CT-ITEM type flip: card fields become ConditionalText in S4; extract
-  // plain-or-default so the expected line stays the plain string today.
-  const line =
-    plainTextOf(item?.interactionText?.success) ??
-    plainTextOf(item?.useText?.success) ??
-    plainTextOf(item?.description);
-  if (line === undefined) {
-    throw new Error('the matched put row must resolve a reply line');
-  }
-  return line;
 }
 
 describe('put seam extension (application-and-ui.md §5.1/§5.2)', () => {
@@ -316,45 +274,5 @@ describe('put seam extension (application-and-ui.md §5.1/§5.2)', () => {
           effect.kind === 'remove-item' || effect.kind === 'change-lives',
       ),
     ).toEqual([]);
-  });
-
-  it('RC-PUT-10: the existing shed-plate row still transfers to the room, sets its flag and speaks its text', () => {
-    const state = chuteState({
-      roomId: COLOUR_COURT_ID,
-      inventory: [SHED_PLATE_ID],
-      roomInventory: { [COLOUR_COURT_ID]: [] },
-    });
-    const bundle = withRoomScenery(
-      chuteBundle({ items: [chuteItem(), shedPlateItem()] }),
-      COLOUR_COURT_ID,
-      [generatedScenery(PLATE_FRAME_ID)],
-    );
-
-    const effects = putEffects(state, bundle, SHED_PLATE_ID, PLATE_FRAME_ID);
-
-    expect(effects).toContainEqual({
-      kind: 'transfer-item',
-      itemId: SHED_PLATE_ID,
-      fromOwnerId: 'player',
-      toOwnerId: COLOUR_COURT_ID,
-    });
-    expect(effects).toContainEqual({
-      kind: 'set-flag',
-      flag: 'shed-plate-returned',
-      value: true,
-    });
-    const row = requireRow(
-      PUT_INTERACTIONS.find(
-        (entry) =>
-          entry.itemId === SHED_PLATE_ID && entry.targetId === PLATE_FRAME_ID,
-      ),
-      'shed plate',
-    );
-    expect(effects.filter(isMessage).map((message) => message.text)).toEqual([
-      rowText(row, { itemId: SHED_PLATE_ID, targetId: PLATE_FRAME_ID }, bundle),
-    ]);
-    applyEffects(state, bundle, effects);
-    expect(state.rooms[COLOUR_COURT_ID]?.inventory).toContain(SHED_PLATE_ID);
-    expect(state.flags['shed-plate-returned']).toBe(true);
   });
 });

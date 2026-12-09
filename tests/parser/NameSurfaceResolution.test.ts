@@ -22,9 +22,9 @@ import {
   useSeamState,
 } from '../fixtures/useSeamFixtures';
 
-// The colour court carries the code-owned plate frame and its `frame` alias.
-const COLOUR_COURT = 'room-colour-court';
-const PLATE_FRAME = 'scenery-plate-frame';
+// The switch gallery carries the brass rail and its `rail` alias.
+const GALLERY = 'room-switch-gallery';
+const GALLERY_RAIL = 'scenery-switch-gallery-rail';
 
 function fixtureItem(
   id: string,
@@ -214,22 +214,22 @@ describe('name resolution through the resolver and command seam', () => {
 describe('name resolution across items and scenery', () => {
   it('P-11/NS-05: a room-tier scenery exact full is consulted before a world-tier item exact full', () => {
     const { state, bundle } = scene(
-      [fixtureItem('item-frame', 'Frame')],
-      COLOUR_COURT,
-      [generatedScenery(PLATE_FRAME)],
+      [fixtureItem('item-rail', 'Rail')],
+      GALLERY,
+      [generatedScenery(GALLERY_RAIL)],
     );
 
     // Harness guard: the scenery alias resolves in this room on its own.
-    expect(resolveScenery('frame', state, bundle)).toBe(PLATE_FRAME);
+    expect(resolveScenery('rail', state, bundle)).toBe(GALLERY_RAIL);
 
     // NS-05: tiers are consulted room, then area, then world, so the
     // room-scoped scenery wins even though the item's exact full matches too.
-    expect(createNameResolver().resolve('frame', state, bundle)).toBe(
-      PLATE_FRAME,
+    expect(createNameResolver().resolve('rail', state, bundle)).toBe(
+      GALLERY_RAIL,
     );
-    expect(resolveGameCommand('examine frame', state, bundle)).toEqual({
+    expect(resolveGameCommand('examine rail', state, bundle)).toEqual({
       kind: 'examine',
-      targetId: PLATE_FRAME,
+      targetId: GALLERY_RAIL,
     });
   });
 });

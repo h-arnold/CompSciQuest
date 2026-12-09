@@ -1,11 +1,10 @@
 # Topic capture: 1.4 Algorithms — The Rule Machine (working title, super-region)
 
 **Status: ideation — not approved.** This file holds the idea pool for the
-UNBUILT zones of 1.4 (B, C and D) so that no idea lives only in conversation.
-Zone A (programming constructs) is BUILT as The Pattern Mill: its design lives
-in the accepted cards under `docs/content/1-4-programming-constructs/` (the
-cards' `authoring:` records) and its coverage facts in
-`docs/content/spec-topics.yaml`. Never brief the Pattern Mill from this file.
+UNBUILT zones of 1.4 (A, B, C and D) so that no idea lives only in conversation.
+No zone of 1.4 is built: the former Zone A area was removed, and its two spec
+topics (`algorithms-and-pseudocode`, `programming-constructs`) are recorded as
+not started in `docs/content/spec-topics.yaml`.
 When one of the zones below is fleshed out in detail, its section splits into
 its own `docs/content/topics/<zone>.md` and goes to the user for approval; only
 then does that zone's Gate 1 begin. Every ID below is a working name:
@@ -14,14 +13,14 @@ then does that zone's Gate 1 begin. Every ID below is a working name:
 
 ## 0. Settled decisions (user, 2026-11-25, via interview)
 
-- Unit 1.4 is split into **four areas (zones)**: programming constructs
-  (BUILT — The Pattern Mill); searching and sorting; maintainable programs;
-  validation and verification.
+- Unit 1.4 is split into **four areas (zones)**: programming constructs;
+  searching and sorting; maintainable programs; validation and verification.
 - **1.5.1 Principles of programming is folded into the maintainable-programs
   zone** (readability, extensibility, maintainability, modularity, L1520–1557,
   taught alongside 1.4.1's self-documenting identifiers and subroutines). That
   zone's design record cites both 1.4.1 and 1.5.1.
-- Zone A (constructs) was **designed first** and is built; Zones B–D follow.
+- Zone A (constructs) was **designed first**; it is not built, and Zones B–D
+  follow the same order.
 
 ## 1. Region arc — the slop agent thread
 
@@ -30,19 +29,17 @@ The unifying antagonist of the 1.4 super-region is a **cousin of the main AI**
 gushing, tireless, endlessly confident and reliably wrong — in-world slop. Where
 `npc-the-ai` is rule-obsessed bureaucracy, the cousin is the rule-void mirror:
 fluency without correctness. Working name `npc-slop-cousin` (allocated and
-ratified for Zone A; the built profile is in the Pattern Mill `npcs.yaml`,
-`npc-the-slop-cousin`, with `authoring.ownership` recording the region-wide
-recurrence).
+ratified for Zone A; the actor was removed with that area and must be
+re-authored on whichever later card it appears in, with
+`authoring.ownership` recording the region-wide recurrence).
 
 - **Role:** anti-teacher; has left one broken "optimisation" in every zone.
 - **Voice (A1):** warm, sycophantic, run-on; one recurring phrase — "Great
   question!" — delivered before each wrong answer. It adores the pupil and
-  targets the situation and itself only. (As implemented in the Pattern Mill
-  card's `authoring.voice`.)
+  targets the situation and itself only.
 - **Relationships:** the AI regards it as an embarrassment ("a cousin from the
   marketing side of the family"); the zone keepers resent its "help" — opposing
-  motivations preferred (A1). (As implemented in the mill card's
-  `authoring.relationship` and `authoring.characterNotes`.)
+  motivations preferred (A1).
 - **Harm floor note:** slop artefacts fail in cartoon ways only; no Welsh
   references as joke targets.
 - **Arc shape (no new spine key nodes — N2):** each zone ends with one mended
@@ -56,19 +53,18 @@ recurrence).
   `spec-topics.yaml`): confident-but-wrong machine output is the oversight
   theme embodied.
 - **Anchoring — settled 2026-11-25:** the user proposed it "for programming
-  techniques" and it is anchored in Zone A (the Pattern Mill card owns the
-  actor and records the recurrence) with recurrences in B, C and D (artefacts
-  on whichever area card it appears in; content-toolchain.md §2). The user may
-  still move it when Zones B–D are scoped.
+  techniques" and it was anchored in Zone A, which has been removed, with
+  recurrences in B, C and D unsettled (artefacts on whichever area card it
+  appears in; content-toolchain.md §2). The user may still move it when Zones
+  B–D are scoped.
 
-## 2. Zone A — Programming constructs (BUILT — no design content here)
+## 2. Zone A — Programming constructs (not built)
 
-Zone A is The Pattern Mill, built and accepted. Its spec references, room
-cluster, cast, puzzles, quizzes, hazards, hints, glossary, flag scheme and
-scoring live in the accepted cards under `docs/content/1-4-programming-constructs/`
-and in `docs/content/spec-topics.yaml` (`algorithms-and-pseudocode`,
-`programming-constructs`). There is no design record for Zone A outside those
-cards; do not brief or revise Zone A from this file.
+Zone A has no cards and no design record in this file. Its two spec topics
+(`algorithms-and-pseudocode`, `programming-constructs`) are recorded as not
+started in `docs/content/spec-topics.yaml`. When Zone A is scoped again, its
+section splits into its own `docs/content/topics/<zone>.md` and goes to the
+user for approval before any card is briefed.
 
 ## 3. Zone B — Searching and sorting (draft)
 
@@ -108,11 +104,10 @@ The "write, correct, test and interpret" verbs land hardest here.
 - **Puzzle shapes:** rename-and-refactor the grey box (`calcAverage`, L1247);
   assemble subroutines from modules; dry-run tables; the 1.5.1 principles as
   yard standards.
-- **Inherited from the built Zone A:** when this zone is scoped it inherits the
-  Pattern Mill's anti-leak rules (teaching gives the concept; the room's
-  application carries the in-world instance) and the two-conventions arrays
-  beat (loop counting from one, array positions from zero, stated together
-  once) — see the accepted mill cards' `authoring:` records.
+- **Inherited anti-leak rule:** when this zone is scoped, teaching gives the
+  concept and the room's application carries the in-world instance. The
+  two-conventions arrays beat (loop counting from one, array positions from
+  zero, stated together once) applies here too.
 
 ## 5. Zone D — Validation and verification (draft, own area per user)
 

@@ -12,23 +12,23 @@ import { resolveScenery } from '../../src/core/commands/InteractionRules';
 import { makeParserBundle, makeParserState } from '../fixtures/parser';
 import { generatedScenery, withRoomScenery } from '../fixtures/scenery';
 
-const COLOUR_COURT = 'room-colour-court';
+const GALLERY = 'room-switch-gallery';
 
-// The colour-court card carries the case rail the deleted code-owned table
-// used to supply; the real generated entry keeps its ID, aliases and prose.
-function colourCourtBundle(): ContentBundle {
-  return withRoomScenery(makeParserBundle(), COLOUR_COURT, [
-    generatedScenery('scenery-case-rail'),
+// The switch-gallery card carries the brass rail; the real generated entry
+// keeps its ID, aliases and prose.
+function galleryBundle(): ContentBundle {
+  return withRoomScenery(makeParserBundle(), GALLERY, [
+    generatedScenery('scenery-switch-gallery-rail'),
   ]);
 }
 
-function colourCourtState(): ReturnType<typeof makeParserState> {
+function galleryState(): ReturnType<typeof makeParserState> {
   return makeParserState({
     player: {
       position: {
         worldId: 'world-stub',
         areaId: 'area-stub',
-        roomId: COLOUR_COURT,
+        roomId: GALLERY,
       },
       inventory: [],
       lives: 3,
@@ -38,12 +38,14 @@ function colourCourtState(): ReturnType<typeof makeParserState> {
 
 describe('NS-18: a scenery name never opens a conversation', () => {
   it('NS-18: talk to rail keeps the standard unknown reply when rail is scenery', () => {
-    const state = colourCourtState();
-    const bundle = colourCourtBundle();
+    const state = galleryState();
+    const bundle = galleryBundle();
 
-    // Harness guard: `rail` is an exact-head match for the room's case rail,
+    // Harness guard: `rail` is an exact-head match for the room's brass rail,
     // so the unknown reply below is the actor check, not a plain miss.
-    expect(resolveScenery('rail', state, bundle)).toBe('scenery-case-rail');
+    expect(resolveScenery('rail', state, bundle)).toBe(
+      'scenery-switch-gallery-rail',
+    );
     expect(resolveGameCommand('talk to rail', state, bundle)).toEqual({
       kind: 'unknown',
       raw: 'talk to rail',
@@ -53,7 +55,7 @@ describe('NS-18: a scenery name never opens a conversation', () => {
 
 describe('NS-19: exactly one leading article is stripped', () => {
   it('NS-19: talk to the warden strips one article and neither resolver strips again', () => {
-    const bundle = colourCourtBundle();
+    const bundle = galleryBundle();
     const state = makeParserState({
       npcs: {
         'npc-1': {
@@ -82,15 +84,17 @@ describe('NS-19: exactly one leading article is stripped', () => {
       'NameResolver never strips',
     ).toBeUndefined();
 
-    const court = colourCourtState();
-    expect(resolveScenery('rail', court, bundle)).toBe('scenery-case-rail');
+    const gallery = galleryState();
+    expect(resolveScenery('rail', gallery, bundle)).toBe(
+      'scenery-switch-gallery-rail',
+    );
     expect(
-      resolveScenery('the rail', court, bundle),
+      resolveScenery('the rail', gallery, bundle),
       'the scenery fallback never strips',
     ).toBeUndefined();
-    expect(resolveGameCommand('examine the rail', court, bundle)).toEqual({
+    expect(resolveGameCommand('examine the rail', gallery, bundle)).toEqual({
       kind: 'examine',
-      targetId: 'scenery-case-rail',
+      targetId: 'scenery-switch-gallery-rail',
     });
   });
 });

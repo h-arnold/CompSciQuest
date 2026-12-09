@@ -69,7 +69,7 @@ export function putHandler(
 ): readonly Effect[] {
   if (command.kind !== 'put') return [];
   // Fixtures and items in the room are reachable sources as well as carried
-  // ones (walkthrough.md §8.6 P1/P5/P9/P10).
+  // ones.
   const item = context.bundle.items.getById(command.itemId);
   const canReach =
     item === undefined
