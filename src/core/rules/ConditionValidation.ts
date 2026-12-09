@@ -234,6 +234,21 @@ function checkCondition(
       );
       return;
     }
+    case 'item-open':
+    case 'item-unlocked': {
+      // Same target check as has-item: the item ID must be declared.
+      extraKeyProblems(record, kind, ['itemId'], owner, problems);
+      memberProblems(
+        record,
+        'itemId',
+        targets.items,
+        `${kind} itemId`,
+        'is not a declared item',
+        owner,
+        problems,
+      );
+      return;
+    }
     case 'visited-room':
     case 'in-room': {
       extraKeyProblems(record, kind, ['roomId'], owner, problems);

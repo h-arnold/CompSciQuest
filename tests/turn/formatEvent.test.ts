@@ -70,7 +70,7 @@ const EVENTS: readonly GameEvent[] = [
   },
   { type: 'hint-shown', hintId: 'hint-1', level: 1, text: 'Try the door.' },
   { type: 'hint-penalty-applied', hintId: 'hint-1', delta: -1 },
-  { type: 'flag-changed', flag: 'door-open:door-1', value: true },
+  { type: 'flag-changed', flag: 'open:door-1', value: true },
   {
     type: 'item-moved',
     itemId: 'lamp',

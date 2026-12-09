@@ -1,13 +1,10 @@
-// Deterministic in-memory fixture for the unlock-key gate rows (UK-*). Every
-// object is a test literal: no authored YAML, real storage, wall clock,
-// Math.random, network or file system is used. Rows use the canonical
-// `UnlockKey` shape from ItemDefinition; `EmptyUnlockKeyRow` exists only for the
-// malformed empty row the handler must survive.
+// Deterministic in-memory fixture for the `unlockedBy` gate and unlock-handler
+// rows (UL-03..UL-05, UL-12, UL-13, UL-23..UL-27). Every object is a test
+// literal: no authored YAML, real storage, wall clock, Math.random, network or
+// file system is used. `unlockedBy` is the canonical ItemDefinition field that
+// replaced the removed per-key `unlockKeys` rows; `unlockText` stays.
 import type { ContentBundle } from '../../src/content/ContentBundle';
-import type {
-  ItemDefinition,
-  UnlockKey,
-} from '../../src/content/ItemDefinition';
+import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import type { Command } from '../../src/core/commands/Command';
 import type { Effect } from '../../src/core/effects/Effect';
 import type { GameState } from '../../src/core/GameState';
@@ -34,15 +31,18 @@ export const UK_KEY_B_NAME = 'Silver key';
 export const UK_KEY_C_ID = 'item-fixture-iron-key';
 export const UK_KEY_C_NAME = 'Iron key';
 
-export const UK_UNLOCK_FLAG = `container-unlocked:${UK_TARGET_ID}`;
-export const UK_OPEN_FLAG = `container-open:${UK_TARGET_ID}`;
+export const UK_UNLOCK_FLAG = `unlocked:${UK_TARGET_ID}`;
+export const UK_OPEN_FLAG = `open:${UK_TARGET_ID}`;
 
-// A deliberately malformed row: the empty row an unlock handler must survive
-// without throwing and without setting a flag (UK-31).
-export type EmptyUnlockKeyRow = Readonly<Record<string, never>>;
-// Valid rows are the canonical `UnlockKey`; only the empty-row survival case
-// widens the type.
-export type AuthoredUnlockKeyRow = UnlockKey | EmptyUnlockKeyRow;
+// The fixture fields the unified-locking plan adds to an item card. They are
+// attached through a spread so each test declares only the fields it needs and
+// an absent field stays absent at runtime instead of becoming an `undefined` key.
+export interface FixtureFields {
+  readonly fixture?: 'door' | 'container';
+  readonly lockable?: boolean;
+  readonly locked?: boolean;
+  readonly unlockedBy?: readonly string[];
+}
 
 export function fixtureItem(
   id: string,
@@ -60,13 +60,23 @@ export function fixtureItem(
   } as ItemDefinition;
 }
 
-export function withUnlockKeys(
+export function withFields(
   item: ItemDefinition,
-  rows: readonly AuthoredUnlockKeyRow[] | undefined,
+  fields: FixtureFields,
 ): ItemDefinition {
-  const candidate: unknown =
-    rows === undefined ? item : { ...item, unlockKeys: rows };
-  return candidate as ItemDefinition;
+  const extra: Record<string, unknown> = {};
+  if (fields.fixture !== undefined) extra['fixture'] = fields.fixture;
+  if (fields.lockable !== undefined) extra['lockable'] = fields.lockable;
+  if (fields.locked !== undefined) extra['locked'] = fields.locked;
+  if (fields.unlockedBy !== undefined) extra['unlockedBy'] = fields.unlockedBy;
+  return { ...item, ...extra };
+}
+
+export function withUnlockedBy(
+  item: ItemDefinition,
+  keys: readonly string[] | undefined,
+): ItemDefinition {
+  return keys === undefined ? item : withFields(item, { unlockedBy: keys });
 }
 
 export function itemsBundle(items: readonly ItemDefinition[]): ContentBundle {
@@ -100,7 +110,7 @@ export function sceneState(options: SceneOptions = {}): GameState {
   );
 }
 
-export function unlockCommand(
+export function makeUnlockCommand(
   itemId: string,
   targetId: string = UK_TARGET_ID,
 ): Command {

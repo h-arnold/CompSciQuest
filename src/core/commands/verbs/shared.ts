@@ -14,16 +14,16 @@ function visibleOwners(context: TurnContext): ReadonlySet<string> {
 }
 
 // A visible, open, non-portable item is a fixture holding other items. The
-// open flag is the canonical container state (§5.1); a closed or scenery
-// target still gets the generic put line. Its bundle name is the only source
-// for player-facing wording (§5.1/§5.2).
+// open flag is the canonical fixture state (§5.1); a closed or scenery target
+// still gets the generic put line. Its bundle name is the only source for
+// player-facing wording (§5.1/§5.2).
 export function visibleContainerName(
   context: TurnContext,
   targetId: string,
 ): string | undefined {
   const item = context.bundle.items.getById(targetId);
   return item?.portable === false &&
-    context.state.flags[`container-open:${targetId}`] === true &&
+    context.state.flags[`open:${targetId}`] === true &&
     visibleOwners(context).has(targetId)
     ? item.name
     : undefined;
@@ -52,41 +52,32 @@ export function hasItem(context: TurnContext, itemId: string): boolean {
   return context.state.player.inventory.includes(itemId);
 }
 
-// Doors and containers use the documented kebab-case flag prefixes. The choice
-// is derived from the content definition, never from a hard-coded object ID.
-export function flagPrefix(context: TurnContext, targetId: string): string {
-  const item = context.bundle.items.getById(targetId);
-  const names: readonly string[] = item
-    ? [item.name, ...item.aliases]
-    : [targetId];
-  return names.some((name) => name.toLowerCase().includes('door'))
-    ? 'door'
-    : 'container';
+// §5.1: the fixture kind comes from the item card, never from a name or alias.
+export function fixtureOf(
+  context: TurnContext,
+  targetId: string,
+): 'door' | 'container' | undefined {
+  return context.bundle.items.getById(targetId)?.fixture;
 }
 
+// §5.1/§2.2: a non-lockable fixture is always unlocked, even when authored
+// `locked: true`; otherwise the unified `unlocked:<id>` flag decides.
 export function isUnlocked(context: TurnContext, targetId: string): boolean {
-  const prefix = flagPrefix(context, targetId);
-  return context.state.flags[`${prefix}-unlocked:${targetId}`] === true;
+  return (
+    context.bundle.items.getById(targetId)?.lockable === false ||
+    context.state.flags[`unlocked:${targetId}`] === true
+  );
 }
 
-// §5.1: only a door or container answers to open/close. A door is named as
-// one; a container is known by its documented flags or by the items it owns
-// (a non-portable fixture holding contents, or another item's declared start).
-// A plain fixture is not openable, so it answers with its ordinary description
-// instead of a false lock. No content ID is hard-coded here.
+// §5.1: only an explicit fixture or a live contents owner answers to
+// open/close. A door-named item with neither is not openable and answers with
+// its ordinary description instead of a false lock; an authored `initialRoom`
+// is a start, not current ownership, so it never makes an item openable. No
+// content ID is hard-coded here.
 export function isOpenable(context: TurnContext, targetId: string): boolean {
-  if (flagPrefix(context, targetId) === 'door') return true;
-  const flags = context.state.flags;
-  if (
-    flags[`container-open:${targetId}`] !== undefined ||
-    flags[`container-unlocked:${targetId}`] !== undefined
-  ) {
-    return true;
-  }
-  if (context.bundle.items.getById(targetId)?.portable !== false) return false;
-  if ((context.state.rooms[targetId]?.inventory.length ?? 0) > 0) return true;
-  return context.bundle.items.all.some(
-    (candidate) => candidate.initialRoom === targetId,
+  return (
+    fixtureOf(context, targetId) !== undefined ||
+    (context.state.rooms[targetId]?.inventory.length ?? 0) > 0
   );
 }
 

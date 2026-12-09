@@ -121,7 +121,7 @@ rooms:
                   of:
                     {
                       kind: flag-set,
-                      flag: container-unlocked:item-assistance-practice-cabinet,
+                      flag: unlocked:item-assistance-practice-cabinet,
                     },
                 }
               - {
@@ -138,7 +138,7 @@ rooms:
             of:
               - {
                   kind: flag-set,
-                  flag: container-unlocked:item-assistance-practice-cabinet,
+                  flag: unlocked:item-assistance-practice-cabinet,
                 }
               - {
                   kind: not,
@@ -375,13 +375,13 @@ items:
         The key starts inside the closed practice cabinet, so it is hidden from
         name resolution and take until the closet cat's `put hat on cat` row
         transfers it to the room. The command unlock practice key with practice
-        cabinet sets container-unlocked:item-assistance-practice-cabinet. It
+        cabinet sets unlocked:item-assistance-practice-cabinet. It
         does not open the cabinet or consume the key. The key is not the handover
         prop. `show` is the safe presentation and leaves the key in your hand.
         `give` is permanent and optional, but do not give the key away before the
         unlock, because the lesson uses it and both commands are available
         early. The practice block is the handover prop, because no gate depends
-        on it and losing it strands nothing. The cabinet's unlockKeys declares
+        on it and losing it strands nothing. The cabinet's unlockedBy declares
         this key as its only accepted key, so a wrong carried key refuses in
         world and changes nothing: no flag and no effects. The key is not
         consumed by the unlock. No route flag is set.
@@ -404,9 +404,12 @@ items:
       'The lock turned for you,' says the AI. 'I made sure it would.' The door is
       still shut. Type `open practice cabinet`, then `put practice block in
       practice cabinet`.
+    fixture: container
+    unlockedBy: [item-assistance-practice-key]
+    unlockNudge: >-
+      The practice cabinet's lock wants the practice key in your hand. Type
+      `unlock practice key with practice cabinet`.
     initialRoom: room-assistance-demonstration
-    unlockKeys:
-      - itemId: item-assistance-practice-key
     targetedPuts:
       - itemId: item-assistance-practice-block
         roomId: room-assistance-demonstration
@@ -425,13 +428,13 @@ items:
         practice key, open the cabinet, put the practice block in, take it out
         again, then the optional SHOW presentation or GIVE handover of the block.
         The command unlock practice key with practice cabinet sets
-        container-unlocked:item-assistance-practice-cabinet. The cabinet's
-        unlockText names the open and put pair. OPEN practice cabinet
-        sets container-open:item-assistance-practice-cabinet to true. CLOSE sets
-        the same flag to false. PUT practice block in practice cabinet transfers
-        ownership. The cabinet's targetedPuts row speaks the take and show
-        handover, then moves the block into the cabinet after the generic
-        transfer. The cabinet's unlockKeys declares item-assistance-practice-key
+        unlocked:item-assistance-practice-cabinet. The cabinet's unlockText
+        names the open and put pair. OPEN practice cabinet sets
+        open:item-assistance-practice-cabinet to true. CLOSE sets the same flag
+        to false. PUT practice block in practice cabinet transfers ownership.
+        The cabinet's targetedPuts row speaks the take and show handover, then
+        moves the block into the cabinet after the generic transfer. The
+        cabinet's unlockedBy declares item-assistance-practice-key
         as its only accepted key, and the key is not consumed by the unlock and
         remains in your hand. A wrong carried key refuses in world and changes
         nothing: no flag and no effects. It is not the handover prop. No route or

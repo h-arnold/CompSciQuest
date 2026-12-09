@@ -40,26 +40,13 @@ export interface SlotsSaveManager extends SaveManager {
 
 // Structural scaffolding for the hand built SaveManager fakes in tests/**. The
 // stubs keep those fakes assignable to the slot API and leave every existing
-// assertion untouched.
-export const FAILED_SLOT_LOAD: LoadResult = {
-  ok: false,
-  reason: 'invalid-json',
-};
-
-export const EMPTY_SLOT_SUMMARIES: readonly SlotSummary[] = [];
-
-function ignoreSlotWrite(): void {
-  // Intentionally empty.
-}
-
-export const noOpSlotStubs: Pick<
-  SlotsSaveManager,
-  'saveSlot' | 'loadSlot' | 'slotSummaries'
-> = {
-  saveSlot: ignoreSlotWrite,
-  loadSlot: () => FAILED_SLOT_LOAD,
-  slotSummaries: () => EMPTY_SLOT_SUMMARIES,
-};
+// assertion untouched. They are defined in persistence.ts so that module never
+// imports this one; re-exported here to keep the slot fixture API stable.
+export {
+  EMPTY_SLOT_SUMMARIES,
+  FAILED_SLOT_LOAD,
+  noOpSlotStubs,
+} from './persistence';
 
 export function slotDependencies(
   storage: MemoryStorage = new MemoryStorage(),

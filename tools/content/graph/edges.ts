@@ -263,7 +263,11 @@ export function linksForCondition(
       });
       break;
     }
-    case 'has-item': {
+    case 'has-item':
+    case 'item-open':
+    case 'item-unlocked': {
+      // Every one of these names one declared item; the lock kinds join the
+      // same hub (shared-rules.md §3).
       const itemId = asText(condition['itemId']);
       addLink(context, sourceId, itemId, 'references-item', {
         conditionKind: kind,

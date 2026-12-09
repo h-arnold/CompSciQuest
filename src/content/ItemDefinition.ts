@@ -16,16 +16,6 @@ export interface TargetedPut {
   readonly destroysItem?: boolean;
 }
 
-// One authored unlock row on the target item's card (§3.2). The declaring item
-// is the lock; `itemId` names an accepted key and the optional effects run in
-// order after the unlock flag. `text` is this key's success line and outranks
-// the target's `unlockText`.
-export interface UnlockKey {
-  readonly itemId: string;
-  readonly effects?: readonly Effect[];
-  readonly text?: string;
-}
-
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
@@ -57,6 +47,24 @@ export interface ItemDefinition {
   // §5.2: authored success line for a successful unlock, read from the unlock's
   // target item; card shape in content-toolchain.md §2; omit when absent.
   readonly unlockText?: ConditionalText;
+  // §5.1: an openable fixture; a `container` reveals held contents when opened
+  // and a `door` speaks the plain open line. Omit when the item is no fixture.
+  readonly fixture?: 'door' | 'container';
+  // §5.1: default true when `fixture` is present; `open` then needs an unlock.
+  // `false` removes the lock and wins over `locked: true`.
+  readonly lockable?: boolean;
+  // §5.1: default true when lockable; `locked: false` seeds `unlocked:<id>`
+  // at new game. It never seeds `open:<id>`.
+  readonly locked?: boolean;
+  // §5.1/§5.2: carried items the lock accepts; omit to accept any carried item
+  // and declare [] to accept none (areas.md §7).
+  readonly unlockedBy?: readonly string[];
+  // §5.1: nudge for the bare `unlock <target>` form, read from the resolved
+  // target item. A plain string, not `ConditionalText`, because it is chosen
+  // at parse time before a `TurnContext` exists (§3.2). Omit when absent; the
+  // content gate reports a blank value and the runtime then speaks the static
+  // fallback.
+  readonly unlockNudge?: string;
   // Optional targeted `use <item> on <target>` rows; omit when absent (§5.2,
   // areas.md §7). The card author supplies every identifier and effect.
   readonly targetedUses?: readonly {
@@ -69,9 +77,6 @@ export interface ItemDefinition {
   // item; omit when absent (targeted-puts plan §2.1, §3). The card author
   // supplies every identifier, effect and prose flag.
   readonly targetedPuts?: readonly TargetedPut[];
-  // Optional key rows the lock accepts, declared on the target item; `[]`
-  // accepts nothing; omit for the generic unlock (§5.1, §5.2, areas.md §7).
-  readonly unlockKeys?: readonly UnlockKey[];
   // areas.md §3: an optional collectible duck; omit otherwise.
   readonly collection?: 'duck';
 }

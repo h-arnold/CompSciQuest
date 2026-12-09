@@ -65,10 +65,10 @@ export function collectedFlag(itemId: string): string {
   return `collected:${itemId}`;
 }
 export function openedFlag(fixtureId: string): string {
-  return `container-open:${fixtureId}`;
+  return `open:${fixtureId}`;
 }
 export function unlockedFlag(fixtureId: string): string {
-  return `container-unlocked:${fixtureId}`;
+  return `unlocked:${fixtureId}`;
 }
 
 // Contract-only extension: `collection?: 'duck'` is not on ItemDefinition at
@@ -121,6 +121,7 @@ export function fixtureItem(
     portable: false,
     description: 'A small practice cabinet with a stubborn lock.',
     initialRoom: START_ROOM_ID,
+    fixture: 'container',
     ...overrides,
   };
 }

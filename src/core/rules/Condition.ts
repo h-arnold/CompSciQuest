@@ -2,6 +2,8 @@
 export type Condition =
   | { readonly kind: 'flag-set'; readonly flag: string }
   | { readonly kind: 'has-item'; readonly itemId: string }
+  | { readonly kind: 'item-open'; readonly itemId: string }
+  | { readonly kind: 'item-unlocked'; readonly itemId: string }
   | { readonly kind: 'visited-room'; readonly roomId: string }
   | { readonly kind: 'in-room'; readonly roomId: string }
   | {

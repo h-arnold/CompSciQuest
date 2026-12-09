@@ -88,7 +88,7 @@ describe('code-owned flag producers in the interaction graph', () => {
     edgeBetween(
       graph,
       'item-register-cache',
-      'container-unlocked:item-plate-mount',
+      'unlocked:item-plate-mount',
       'requires-flag',
     );
   });
@@ -158,12 +158,12 @@ describe('code-owned flag producers in the interaction graph', () => {
 
   it('IG-29: engine unlock flags get a producer edge from the item', async () => {
     const graph = await graphFrom(graphCardSet(), tableSources());
-    const flag = nodeOf(graph, 'container-unlocked:item-plate-mount');
+    const flag = nodeOf(graph, 'unlocked:item-plate-mount');
     expect(flag.metadata['node_type']).toBe('flag');
     const edge = edgeBetween(
       graph,
       'item-plate-mount',
-      'container-unlocked:item-plate-mount',
+      'unlocked:item-plate-mount',
       'sets-flag',
     );
     expect(edge.metadata['producer']).toBe('engine-unlock-verb');

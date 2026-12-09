@@ -24,6 +24,18 @@ function isConditionMet(
     case 'has-item': {
       return state.player.inventory.includes(condition.itemId);
     }
+    case 'item-open': {
+      return (
+        context.bundle.items.getById(condition.itemId) !== undefined &&
+        state.flags[`open:${condition.itemId}`] === true
+      );
+    }
+    case 'item-unlocked': {
+      return (
+        context.bundle.items.getById(condition.itemId) !== undefined &&
+        state.flags[`unlocked:${condition.itemId}`] === true
+      );
+    }
     case 'visited-room': {
       return state.progress.some((entry) =>
         entry.visitedRooms.includes(condition.roomId),

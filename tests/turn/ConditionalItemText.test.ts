@@ -192,7 +192,7 @@ describe('conditional item text — resolved view and examine paths (CT-ITEM-01�
     });
     const heldBundle = ctBundle([lampItem(), cabinet]);
     const heldState = ctState({
-      flags: { [LIT_FLAG]: true, [`container-open:${CABINET_ID}`]: true },
+      flags: { [LIT_FLAG]: true, [`open:${CABINET_ID}`]: true },
       roomInventory: {
         [CT_ROOM]: [CABINET_ID],
         [CABINET_ID]: [LAMP_ID],
@@ -282,7 +282,7 @@ describe('conditional item text — take refusals and unlock (CT-ITEM-12…14)',
     expect(effects).toEqual([
       {
         kind: 'set-flag',
-        flag: `container-unlocked:${CABINET_ID}`,
+        flag: `unlocked:${CABINET_ID}`,
         value: true,
       },
       {
@@ -298,7 +298,7 @@ describe('conditional item text — take refusals and unlock (CT-ITEM-12…14)',
     const state = ctState({
       flags: {
         [LIT_FLAG]: true,
-        [`container-unlocked:${CABINET_ID}`]: true,
+        [`unlocked:${CABINET_ID}`]: true,
       },
       inventory: [KEY_ID],
       roomInventory: { [CT_ROOM]: [CABINET_ID] },

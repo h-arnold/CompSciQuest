@@ -36,14 +36,24 @@ function openState(held: readonly string[]): GameState {
   return state;
 }
 
-function openMessages(held: readonly string[]): string[] {
+function openMessages(
+  held: readonly string[],
+  bundle = fixtureBundle(),
+): string[] {
   return effectMessages(
     runHandler(
       { kind: 'open', targetId: FIXTURE_ITEM_ID },
       openState(held),
-      fixtureBundle(),
+      bundle,
     ),
   );
+}
+
+// A fixture with no authored contents: fixtureBundle() always declares the
+// marked duck as starting inside the cabinet, so an "empty fixture" needs a
+// bundle that declares no held item at all.
+function emptyFixtureBundle() {
+  return duckBundle([fixtureItem()]);
 }
 
 describe('generated reveal copy (application-and-ui.md §6.1)', () => {
@@ -123,7 +133,7 @@ describe('generated reveal copy (application-and-ui.md §6.1)', () => {
   });
 
   it('DUCK-32: empty fixtures, close, doors and non-containers emit no contents line', () => {
-    expect(openMessages([])).toEqual(['You open it.']);
+    expect(openMessages([], emptyFixtureBundle())).toEqual(['You open it.']);
 
     const closeState = openState([DUCK_ITEM_ID]);
     const closeEffects = runHandler(
@@ -138,10 +148,11 @@ describe('generated reveal copy (application-and-ui.md §6.1)', () => {
         id: DOOR_ID,
         name: 'Practice door',
         aliases: ['door'],
+        fixture: 'door',
       }),
     ]);
     const doorState = fixtureState({
-      [`door-unlocked:${DOOR_ID}`]: true,
+      [`unlocked:${DOOR_ID}`]: true,
     });
     (doorState.rooms[START_ROOM_ID] as { inventory: string[] }).inventory = [
       DOOR_ID,
@@ -194,7 +205,7 @@ describe('generated reveal copy (application-and-ui.md §6.1)', () => {
     expect(messages.join('\n')).not.toContain(revealLine([DUCK_NAME]));
   });
 
-  it('DUCK-28 (flag seam): the reveal accompanies the container-open flag', () => {
+  it('DUCK-28 (flag seam): the reveal accompanies the open flag', () => {
     const state = openState([DUCK_ITEM_ID]);
     const effects = runHandler(
       { kind: 'open', targetId: FIXTURE_ITEM_ID },
@@ -259,7 +270,7 @@ describe('engine-authored bold reveal (narrative-principles.md N10)', () => {
   });
 
   it('CLIVE-BOLD-03: empty fixtures and close stay plain with no bold markers', () => {
-    const openLines = openMessages([]);
+    const openLines = openMessages([], emptyFixtureBundle());
     expect(openLines).toEqual([revealLine([])]);
     expect(openLines.join('\n')).not.toContain('**');
 

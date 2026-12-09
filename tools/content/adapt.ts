@@ -249,10 +249,27 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
           ...(Array.isArray(item['targetedPuts']) && {
             targetedPuts: item['targetedPuts'],
           }),
-          // Copy the authored unlock rows verbatim, including an explicit [];
-          // omit the field when the card has none (application-and-ui.md §3.2).
-          ...(Array.isArray(item['unlockKeys']) && {
-            unlockKeys: item['unlockKeys'],
+          // §5.1 lock fields are copied only when the card supplies them;
+          // never materialise undefined. The unlock key list keeps an explicit
+          // [] because it declares a lock that accepts no key.
+          ...((item['fixture'] === 'door' ||
+            item['fixture'] === 'container') && {
+            fixture: item['fixture'],
+          }),
+          ...(typeof item['lockable'] === 'boolean' && {
+            lockable: item['lockable'],
+          }),
+          ...(typeof item['locked'] === 'boolean' && {
+            locked: item['locked'],
+          }),
+          ...(Array.isArray(item['unlockedBy']) && {
+            unlockedBy: item['unlockedBy'],
+          }),
+          // §5.1: copy the authored bare-unlock nudge verbatim and omit the
+          // field when the card has none; never materialise an explicit
+          // `undefined` under exactOptionalPropertyTypes.
+          ...(typeof item['unlockNudge'] === 'string' && {
+            unlockNudge: item['unlockNudge'],
           }),
           // The top-level marker is copied to the canonical item; a key under
           // authoring: never reaches this field (content-toolchain.md §5).

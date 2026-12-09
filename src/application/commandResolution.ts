@@ -270,6 +270,7 @@ function resolveTokenPair(
 function unlockCommand(
   tokens: readonly string[],
   resolve: (phrase: string) => string | undefined,
+  bundle: ContentBundle,
   unknown: (reply?: string) => Command,
 ): Command {
   const separated = splitAt(tokens, UNLOCK_PREPOSITIONS);
@@ -286,12 +287,16 @@ function unlockCommand(
   // in-voice nudge; a preposition, bare unlock or unresolvable phrase keeps the
   // fixed unknown reply. The name resolver returns an ID only for one visible
   // candidate, so this never guesses between several objects.
-  if (
-    separated === undefined &&
-    tokens.length > 0 &&
-    resolve(tokens.join(' ')) !== undefined
-  ) {
-    return unknown(UNLOCK_NUDGE);
+  if (separated === undefined && tokens.length > 0) {
+    const targetId = resolve(tokens.join(' '));
+    if (targetId !== undefined) {
+      // §5.1: an item card may supply the nudge; a non-item target, an absent
+      // field and a blank value all keep the static fallback.
+      const nudge = bundle.items.getById(targetId)?.unlockNudge;
+      return unknown(
+        nudge !== undefined && nudge.trim().length > 0 ? nudge : UNLOCK_NUDGE,
+      );
+    }
   }
   return unknown();
 }
@@ -337,7 +342,7 @@ function targetedCommand(
       return putCommand(tokens, resolve, unknown);
     }
     case 'unlock': {
-      return unlockCommand(tokens, resolve, unknown);
+      return unlockCommand(tokens, resolve, bundle, unknown);
     }
     default: {
       const id = resolve(tokens.join(' '));

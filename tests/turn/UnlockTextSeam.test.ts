@@ -34,7 +34,7 @@ const AUTHORED_UNLOCK_TEXT =
 // Pinned once: the additive-only fallback line that W7UN-02, W7UN-03 and
 // WR2-B2 pin byte-exactly and that must keep passing unchanged.
 const FALLBACK = 'You unlock it.';
-const UNLOCK_FLAG = `container-unlocked:${W7_CABINET_ID}`;
+const UNLOCK_FLAG = `unlocked:${W7_CABINET_ID}`;
 const UNLOCK_PHRASE = 'unlock practice key practice cabinet';
 
 // Build the variant bundle locally: ItemDefinition does not declare

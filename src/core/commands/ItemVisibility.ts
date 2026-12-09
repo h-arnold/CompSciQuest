@@ -35,7 +35,7 @@ export const itemVisibility: ItemVisibility = {
     // Contents declared as starting there stay hidden until that fixture is
     // opened; items placed there in play keep their established nameable and
     // retrievable behaviour (the ward practice-block lesson). Each nested
-    // fixture carries its own container-open flag. A pending list, not
+    // fixture carries its own unified open flag. A pending list, not
     // recursion, prevents loops.
     const pending = [...visible];
     for (let index = 0; index < pending.length; index += 1) {
@@ -43,7 +43,9 @@ export const itemVisibility: ItemVisibility = {
       if (id === undefined || bundle.items.getById(id)?.portable !== false) {
         continue;
       }
-      const isOpen = state.flags[`container-open:${id}`] === true;
+      const isOpen = state.flags[`open:${id}`] === true;
+      // Only live ownership is current: an authored `initialRoom` is a start,
+      // never proof that the fixture still holds the item.
       const heldItems = state.rooms[id]?.inventory ?? [];
       for (const held of heldItems) {
         if (visible.has(held)) continue;

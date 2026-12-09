@@ -6,7 +6,7 @@ import { targetDisplayName } from '../InteractionRules';
 import { resolveItemText } from '../ItemText';
 import {
   describeTarget,
-  flagPrefix,
+  fixtureOf,
   hasItem,
   isOpenable,
   isUnlocked,
@@ -15,18 +15,15 @@ import {
 } from './shared';
 
 // §5.1: opening a container fixture reveals its held item names, in stored
-// order, on the canonical open line. Each resolved bundle name is wrapped in
-// engine-authored Markdown bold; an ID with no definition, or with a blank
-// name, is dropped so no internal ID can reach the player-facing line.
-function openResultText(
-  context: TurnContext,
-  targetId: string,
-  prefix: string,
-): string {
+// order, on the canonical open line. The live room inventory is the only
+// ownership record; an authored `initialRoom` is a start, not current
+// ownership, so it is never listed here. Each resolved bundle name is wrapped
+// in engine-authored Markdown bold; an ID with no definition, or with a blank
+// name, is dropped so no internal ID can reach the player-facing line. A door
+// fixture, or a contents owner with no fixture, keeps the plain line.
+function openResultText(context: TurnContext, targetId: string): string {
   const line = 'You open it.';
-  if (prefix !== 'container') return line;
-  const item = context.bundle.items.getById(targetId);
-  if (item?.portable !== false) return line;
+  if (fixtureOf(context, targetId) !== 'container') return line;
   const names = (context.state.rooms[targetId]?.inventory ?? []).flatMap(
     (heldId) => {
       const name = context.bundle.items.getById(heldId)?.name;
@@ -55,8 +52,7 @@ export function openOrClose(
   if (!isUnlocked(context, targetId)) {
     return [message('It is locked.')];
   }
-  const prefix = flagPrefix(context, targetId);
-  const actionFlag = `${prefix}-open:${targetId}`;
+  const actionFlag = `open:${targetId}`;
   const current = context.state.flags[actionFlag];
   // §5.1: the target must not already be in the requested state. An absent
   // flag records no state, so only an explicit value counts as already done.
@@ -68,29 +64,23 @@ export function openOrClose(
   }
   return [
     { kind: 'set-flag', flag: actionFlag, value: shouldOpen },
-    message(
-      shouldOpen ? openResultText(context, targetId, prefix) : 'You close it.',
-    ),
+    message(shouldOpen ? openResultText(context, targetId) : 'You close it.'),
   ];
 }
 
 // application-and-ui.md §5.2: a declared key list that does not accept the
 // typed key answers with one in-world line naming the declared key or keys.
-// An empty declaration, or rows with no usable key, says the target has no
-// lock. The line goes through the shared display helper and sets nothing.
-function unlockKeysRefusal(
+// An empty declaration says the target has no lock. The line goes through the
+// shared display helper and sets nothing.
+function unlockedByRefusal(
   context: TurnContext,
   targetId: string,
-  rows: readonly { readonly itemId?: string }[],
+  keys: readonly string[],
 ): readonly Effect[] {
   const target = withArticleSentence(targetDisplayName(context, targetId));
-  const keyNames: string[] = [];
-  for (const row of rows) {
-    const keyId = row?.itemId;
-    if (typeof keyId === 'string' && keyId.length > 0) {
-      keyNames.push(withArticle(targetDisplayName(context, keyId)));
-    }
-  }
+  const keyNames = keys
+    .filter((keyId) => keyId.length > 0)
+    .map((keyId) => withArticle(targetDisplayName(context, keyId)));
   return [
     message(
       keyNames.length === 0
@@ -142,40 +132,30 @@ export function unlockHandler(
     // no-op — one fixed already-unlocked line, no flag write, no state change.
     return [message('It is already unlocked.')];
   }
-  const prefix = flagPrefix(context, command.targetId);
   const unlockText =
     targetDefinition === undefined
       ? undefined
       : resolveItemText(targetDefinition, context).unlockText;
-  const declaredKeys = targetDefinition?.unlockKeys;
+  const declaredKeys = targetDefinition?.unlockedBy;
   if (declaredKeys !== undefined) {
-    // §5.2: a declared list narrows which keys turn the lock. Only a row whose
-    // itemId equals the typed item is accepted; a non-match changes nothing.
-    const row = declaredKeys.find(
-      (entry) =>
-        typeof entry?.itemId === 'string' &&
-        entry.itemId.length > 0 &&
-        entry.itemId === command.itemId,
-    );
-    if (row === undefined) {
-      return unlockKeysRefusal(context, command.targetId, declaredKeys);
+    // §5.2: a declared list narrows which keys turn the lock. Only a listed key
+    // is accepted; a non-match changes nothing and names the declared keys.
+    if (!declaredKeys.includes(command.itemId)) {
+      return unlockedByRefusal(context, command.targetId, declaredKeys);
     }
-    const rowEffects = Array.isArray(row.effects) ? row.effects : [];
     return [
       {
         kind: 'set-flag',
-        flag: `${prefix}-unlocked:${command.targetId}`,
+        flag: `unlocked:${command.targetId}`,
         value: true,
       },
-      ...rowEffects,
-      // The row text outranks the target's unlockText; the fallback is exact.
-      message(row.text ?? unlockText ?? 'You unlock it.'),
+      message(unlockText ?? 'You unlock it.'),
     ];
   }
   return [
     {
       kind: 'set-flag',
-      flag: `${prefix}-unlocked:${command.targetId}`,
+      flag: `unlocked:${command.targetId}`,
       value: true,
     },
     // application-and-ui.md §5.2: the success line is the unlock TARGET's

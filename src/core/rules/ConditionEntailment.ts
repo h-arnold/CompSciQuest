@@ -96,6 +96,12 @@ export function literalKey(condition: unknown): string | undefined {
     case 'has-item': {
       return `has-item:${textOf(record['itemId'])}`;
     }
+    case 'item-open': {
+      return `item-open:${textOf(record['itemId'])}`;
+    }
+    case 'item-unlocked': {
+      return `item-unlocked:${textOf(record['itemId'])}`;
+    }
     case 'visited-room': {
       return `visited-room:${textOf(record['roomId'])}`;
     }

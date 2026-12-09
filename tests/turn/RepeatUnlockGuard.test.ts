@@ -47,7 +47,7 @@ const CABINET_UNLOCK_TEXT =
 // Pinned once: the fixed already-unlocked line the guard must emit. Locked
 // code-lead design (branch matrix W7F-01); no doc states it yet.
 const ALREADY_UNLOCKED = 'It is already unlocked.';
-const UNLOCK_FLAG = `container-unlocked:${W7_CABINET_ID}`;
+const UNLOCK_FLAG = `unlocked:${W7_CABINET_ID}`;
 const BARE_PHRASE = 'unlock practice key practice cabinet';
 const PREPOSITION_PHRASE = 'unlock practice key with practice cabinet';
 

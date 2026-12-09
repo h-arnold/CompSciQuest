@@ -164,10 +164,13 @@ export interface AreaProgress {
    `position.roomId` must be a room ID. A key naming neither a declared room
    nor a declared item fails validation as `invalid-content` (§8) and is
    quarantined when it is the live save at boot (§9).
-2. Mutable door/container/item state uses a kebab-case `flags` convention:
-   `door-open:<itemId>`, `container-open:<itemId>`, `door-unlocked:<itemId>`,
-   `container-unlocked:<itemId>`, `item-used:<itemId>` and
-   `collected:<itemId>`. `collected:<itemId>` is set on first acquisition of a
+2. Mutable fixture and item state uses a kebab-case `flags` convention:
+   `open:<itemId>`, `unlocked:<itemId>`, `item-used:<itemId>` and
+   `collected:<itemId>`. `open:` and `unlocked:` are the one state pair for
+   every openable fixture, door or container alike
+   ([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs));
+   save validation checks both prefixes against declared item IDs (§8.1).
+   `collected:<itemId>` is set on first acquisition of a
    duck ([areas.md §The duck collectible](areas.md#the-duck-collectible)) and
    stays true through drops, gifts and transfers: dropping a duck, giving it to
    an NPC, putting it in a container or leaving it behind never reduces the
@@ -270,7 +273,8 @@ only derives and never emits.
   `wrong-version`, higher as `newer-version`. No migration is attempted.
 - Content validation checks: unique `(worldId, areaId)`; every room, item,
   actor, quiz, topic and schedule ID referenced by the save exists in the
-  catalogues; every item appears in exactly one owner list.
+  catalogues; every `open:` or `unlocked:` flag key names a declared item; every
+  item appears in exactly one owner list.
 
 ### 8.2 Result type
 

@@ -23,7 +23,7 @@ const NON_GAIN_EVENTS: readonly ScoreChanged[] = [
 // covered by their own test files (LogIds, AnswerFeedback, Activation,
 // SuccessIds), so puzzle/quiz/inventory text is deliberately not asserted.
 const INTERNAL_STATE_EVENTS: readonly GameEvent[] = [
-  { type: 'flag-changed', flag: 'door-open:door-1', value: true },
+  { type: 'flag-changed', flag: 'open:door-1', value: true },
   {
     type: 'item-moved',
     itemId: 'lamp',

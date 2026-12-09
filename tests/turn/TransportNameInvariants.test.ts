@@ -54,7 +54,7 @@ describe('transport display-name invariants (application-and-ui.md §5.3)', () =
     expect(messagesOf(game.submit('open practice cabinet'))).toContain(
       revealLine([CLIVE_NAME]),
     );
-    expect(state.flags[`container-open:${CABINET_ID}`]).toBe(true);
+    expect(state.flags[`open:${CABINET_ID}`]).toBe(true);
 
     expect(messagesOf(game.submit('take clive'))).toContain(TAKE_CLIVE_LINE);
     expect(ownerCount(state, CLIVE_ID)).toBe(1);

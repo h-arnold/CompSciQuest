@@ -116,6 +116,7 @@ export function makeParserBundle(): ContentBundle {
         portable: false,
         description: 'A closed door.',
         initialRoom: START_ROOM,
+        fixture: 'door',
       },
       {
         id: CHEST_ID,
@@ -124,6 +125,7 @@ export function makeParserBundle(): ContentBundle {
         portable: false,
         description: 'A wooden chest.',
         initialRoom: START_ROOM,
+        fixture: 'container',
       },
     ]),
     actors: catalogueOf([
@@ -187,6 +189,7 @@ export function makePutFixture(): PutFixture {
         portable: false,
         description: 'A wooden chest.',
         initialRoom: START_ROOM,
+        fixture: 'container',
       },
     ]),
   };

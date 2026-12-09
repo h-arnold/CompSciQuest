@@ -41,6 +41,7 @@ const DOOR: ItemDefinition = {
   portable: false,
   description: 'A practice door.',
   initialRoom: START_ROOM,
+  fixture: 'door',
 };
 
 const CABINET: ItemDefinition = {
@@ -137,7 +138,7 @@ describe('open on a target that is not openable (application-and-ui.md §5.1)', 
   it('W7-10 control: a locked door-shaped target still answers "It is locked." and writes no flag', async () => {
     const state = stateFor({
       roomInventory: [DOOR_ID],
-      flags: { [`door-unlocked:${DOOR_ID}`]: false },
+      flags: { [`unlocked:${DOOR_ID}`]: false },
     });
 
     const effects = await runVerb(
@@ -150,10 +151,10 @@ describe('open on a target that is not openable (application-and-ui.md §5.1)', 
     expect(effects.some((effect) => effect.kind === 'set-flag')).toBe(false);
   });
 
-  it('W7-10 control: an unlocked container fixture still opens and writes container-open true', async () => {
+  it('W7-10 control: an unlocked container fixture still opens and writes open true', async () => {
     const state = stateFor({
       roomInventory: [CABINET_ID],
-      flags: { [`container-unlocked:${CABINET_ID}`]: true },
+      flags: { [`unlocked:${CABINET_ID}`]: true },
       contents: { [CABINET_ID]: [BLOCK_ID] },
     });
 
@@ -165,7 +166,7 @@ describe('open on a target that is not openable (application-and-ui.md §5.1)', 
 
     expect(effects).toContainEqual({
       kind: 'set-flag',
-      flag: `container-open:${CABINET_ID}`,
+      flag: `open:${CABINET_ID}`,
       value: true,
     });
     expect(messageTexts(effects)).not.toContain('It is locked.');

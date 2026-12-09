@@ -76,13 +76,6 @@ const targetedPutShape = z.object({
   speaksTargetText: z.boolean().optional(),
   destroysItem: z.boolean().optional(),
 });
-// The unlock row keeps the same effect shape so an out-of-union kind reaches
-// the authoring gate verbatim; the key id is required and non-empty.
-const unlockKeyShape = z.object({
-  itemId: z.string().min(1),
-  effects: z.array(targetedUseEffectShape).optional(),
-  text: z.string().optional(),
-});
 const itemShape = entryShape.extend({
   description: variantTextShape.optional(),
   refusalText: variantTextShape.optional(),
@@ -91,7 +84,18 @@ const itemShape = entryShape.extend({
   unlockText: variantTextShape.optional(),
   targetedUses: z.array(targetedUseShape).optional(),
   targetedPuts: z.array(targetedPutShape).optional(),
-  unlockKeys: z.array(unlockKeyShape).optional(),
+  // §5.1 lock fields: the fixture kind, its optional lock state and the key
+  // list. `unlockedBy` holds non-empty key IDs; whether each names a declared
+  // item, and every other cross-field meaning (lock fields need a fixture),
+  // belongs to the content-ids gate in common.ts, not to this shape.
+  fixture: z.enum(['door', 'container']).optional(),
+  lockable: z.boolean().optional(),
+  locked: z.boolean().optional(),
+  unlockedBy: z.array(z.string().min(1)).optional(),
+  // §5.1/§3.2: bare-unlock nudge, a plain string (not variant text) because it
+  // is resolved at parse time. Any string passes here, including a blank one:
+  // blankness and the `unlockedBy` scope belong to the content-ids gate.
+  unlockNudge: z.string().optional(),
   // D3: only the literal `duck` marks an optional collectible; any other
   // value fails this shape (content-toolchain.md §2).
   collection: z.literal('duck').optional(),
