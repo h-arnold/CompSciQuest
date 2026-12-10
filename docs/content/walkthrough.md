@@ -309,7 +309,7 @@ counterplay are noted where they matter.
 - **C2.6 — Priya recovery.** `talk-to priya` and choose "Which font should
   the poster use, Priya?" (`topic-priya-choice-start`) enters sticky
   `node-priya-choice`. Its menu carries the player's line "You're a good
-  person, Priya. You know what the right answer is."; choosing it through
+  person, Priya. You know what the right answer…"; choosing it through
   `topic-priya-choice-made` sets `priya-choice-taken` and Priya chooses Gill
   Sans, stating a checkable reason: even strokes, and a heading that has to
   read from the back of the queue. Her reply names `take gill sans font`, then
