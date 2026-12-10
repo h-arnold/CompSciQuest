@@ -56,7 +56,7 @@ test.describe('title screen and session boot', () => {
     expect(lines.join('\n')).toContain(START_ROOM_TITLE);
     expect(lines.join('\n')).toContain('Exits:');
     await expect(scorePanel(page)).toBeVisible();
-    await expect(scorePanel(page)).toContainText('Score: 0');
+    await expect(scorePanel(page)).toContainText('Total score: 0');
     await expect(scorePanel(page)).toContainText('Lives: 3');
   });
 
@@ -73,7 +73,7 @@ test.describe('title screen and session boot', () => {
     }, seeded);
     await page.goto('./');
     await page.getByRole('button', { name: 'New Game' }).click();
-    await expect(scorePanel(page)).toContainText('Score: 0');
+    await expect(scorePanel(page)).toContainText('Total score: 0');
     await page.evaluate(({ key, text }) => localStorage.setItem(key, text), {
       key: SAVE_KEY,
       text: seeded,
@@ -82,7 +82,7 @@ test.describe('title screen and session boot', () => {
     await submit(page, 'load');
 
     expect(await transcript(page)).toContain('> load');
-    await expect(scorePanel(page)).toContainText('Score: 7');
+    await expect(scorePanel(page)).toContainText('Total score: 7');
 
     const input = page.getByRole('textbox', { name: 'Command' });
     await submit(page, 'look');
@@ -120,7 +120,7 @@ test.describe('title screen and session boot', () => {
     await expect(page.locator('.workspace')).toBeVisible();
     const continuedLines = await transcript(page);
     expect(continuedLines.join('\n')).toContain('Exits:');
-    await expect(scorePanel(page)).toContainText('Score: 0');
+    await expect(scorePanel(page)).toContainText('Total score: 0');
   });
 
   test('E2E-BOOT-04 — a crafted valid save restores exact state through Continue', async ({
@@ -132,7 +132,7 @@ test.describe('title screen and session boot', () => {
 
     await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled();
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(scorePanel(page)).toContainText('Score: 3');
+    await expect(scorePanel(page)).toContainText('Total score: 3');
     // No documented contract pins a save-success status message on Continue
     // (§4/§4.1/§7.2). `.save-status` is an empty span, so assert the element's
     // presence rather than visibility; the score and preserved savedAt above

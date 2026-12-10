@@ -378,11 +378,10 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
         description: `talk to ${displayNameOf(aiActor(), 'ai')}`,
       },
     ]);
-    // look already sits in Talking, so Here starts at inventory; its
-    // descriptions are pinned once in the plain-room scene below.
+    // look already sits in Talking, so Here starts at inventory. The help
+    // entry is no longer offered here; the Help tab owns the full manual.
     expect(talking.groups[1]?.entries.map((entry) => entry.command)).toEqual([
       'inventory',
-      'help',
     ]);
 
     const here = await buildReference(
@@ -396,7 +395,6 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
     expect(here.groups[0]?.entries).toEqual([
       { command: 'look', description: 'see the room again' },
       { command: 'inventory', description: 'see what you are carrying' },
-      { command: 'help', description: 'open the full manual' },
       {
         command: 'examine brass lamp',
         description: `look closely at ${withArticle('brass lamp')}`,

@@ -29,7 +29,12 @@ import {
 } from '../fixtures/ducks';
 
 function renderedLines(panel: ScorePanel): string[] {
-  return Array.from(panel.element.children, (child) => child.textContent ?? '');
+  const details = panel.element.querySelector('.score-panel-details');
+  expect(details, 'the score panel must expose its detail lines').toBeTruthy();
+  return Array.from(
+    details?.children ?? [],
+    (child) => child.textContent ?? '',
+  );
 }
 
 function viewWith(

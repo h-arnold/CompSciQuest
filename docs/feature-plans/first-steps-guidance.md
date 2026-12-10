@@ -823,14 +823,16 @@ Entries are target-specific. A bare verb is never offered.
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Conversation   | `1-<n>` select a line, `bye` end the conversation, `look` see the room                                                                                       |
 | Quiz           | a bare `1-<n>` or `answer <n>` answers the current question; the topic menu is suppressed then                                                               |
-| Room           | `look`, `inventory`, `help`                                                                                                                                  |
+| Room           | `look`, `inventory`, plus `examine <scenery name>` for examinable room scenery                                                                               |
 | Visible actor  | `talk-to <name>`                                                                                                                                             |
 | Visible item   | `examine <name>`, plus `take <name>` when portable, not carried and not take-blocked, `open`/`close <name>` when openable, `use <name>` when it has use text |
 | Carried item   | `drop <name>`                                                                                                                                                |
 | Container pair | `put <item> in <container>` only when exactly one carried item and one open container make the command real and the put gates allow it                       |
 
-- Cap the list at six entries, then `Type help for more.`
-- Group headings are short: `Talking`, `Here`, `Carrying`.
+- Cap the list at six entries. No truncation note is rendered; the Help tab and
+  the `help` command own the full manual.
+- Group headings stay `Talking`, `Here`, `Carrying` in the view model but are not
+  rendered in the panel.
 - Visibility and ownership come from the same single-owner core predicates the
   parser and handlers use, never re-derived from definition fields in the view
   layer: `itemVisibility.visibleInRoom(state, bundle)` and
@@ -878,11 +880,11 @@ context)` (`src/core/commands/InteractionRules.ts`) plus
 
 ### Accessibility
 
-- The panel is a labelled region with a heading, rendered as a `<ul>` of
-  `<li>` entries.
-- Commands are `<code>` elements and descriptions are plain text.
-- No `aria-live`. The list changes with state, and announcing every change would
-  interrupt play.
+- The panel is a labelled region with a heading. Entries are buttons holding
+  only their command in `<code>`; there are no bullets, descriptions or group
+  headings.
+- No `aria-live`. The buttons change with state, and announcing every change
+  would interrupt play.
 - Phase one renders text only.
 - Phase two makes each entry a `<button type="button">` that inserts its command
   into the terminal input through a new `Terminal.setText(command)` API and

@@ -141,7 +141,9 @@ div.transcript-toolbar  role="group" aria-label="Read aloud"
   the accessible name lives on the button.
 - The play button is an action, not a toggle. Its name changes between
   `Read last response aloud` and `Stop reading aloud`, and it carries no
-  `aria-pressed`.
+  `aria-pressed`. While speech is playing it carries the `is-speaking` class,
+  which gives the button the accent border and text colour so the icon glows
+  with the accent.
 - The auto-read button is a toggle. It keeps the fixed name `Auto-read` and
   carries `aria-pressed` mirroring the stored preference.
 - The toolbar inherits the global focus ring and native button behaviour. It
