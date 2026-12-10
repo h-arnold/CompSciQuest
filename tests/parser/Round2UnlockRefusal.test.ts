@@ -30,7 +30,7 @@ const WRONG_ORDER_COMMAND: Command = {
   targetId: W7_KEY_ID,
 };
 
-const WRONG_ORDER_TEXT = `The ${W7_CABINET_NAME} stays in place. Turn its lock with the ${W7_KEY_NAME} instead.`;
+const WRONG_ORDER_TEXT = `The ${W7_CABINET_NAME} stays in place. Turn its lock with the ${W7_KEY_NAME} instead. Try: unlock ${W7_KEY_NAME} with ${W7_CABINET_NAME}.`;
 const MISSING_KEY_TEXT = `You need the ${W7_KEY_NAME} in hand before it will turn in the ${W7_CABINET_NAME}.`;
 
 describe('WR2-B1 — wrong-order unlock refusal (application-and-ui.md §5.1)', () => {
@@ -140,7 +140,7 @@ describe('GLO-S5 — proper names print verbatim in the unlock refusals', () => 
       handler?.(WRONG_ORDER_COMMAND, context) ?? [];
 
     expect(messageTexts(effects)).toEqual([
-      `${BLOCK_CAPITAL_NAME} stays in place. Turn its lock with the ${W7_KEY_NAME} instead.`,
+      `${BLOCK_CAPITAL_NAME} stays in place. Turn its lock with the ${W7_KEY_NAME} instead. Take the ${W7_KEY_NAME} first, then type: unlock ${W7_KEY_NAME} with ${BLOCK_CAPITAL_NAME}.`,
     ]);
     expect(stateSnapshot(state)).toBe(before);
   });

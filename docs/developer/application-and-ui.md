@@ -571,9 +571,11 @@ field and the command target equals its `targetId`.
 
 With every flag in `requires` true, the handler returns the row's `effects` and
 the existing `EffectApplier` writer applies them. A `set-flag` effect writes an
-arbitrary flag name. A matching row with an unmet prerequisite contributes no
-effects. A wrong target contributes no authored effects. Every effect comes from
-the pinned `Effect` union ([shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier)).
+arbitrary flag name. A matching row with an unmet prerequisite runs none of its
+effects and speaks the used item's resolved `useText.blocked` when it has one,
+staying silent otherwise. A wrong target contributes no authored effects. Every
+effect comes from the pinned `Effect` union
+([shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier)).
 
 A row that has run is remembered for the life of the live state, keyed by item,
 target and room; the record is not persisted. A repeat runs again only when at
@@ -599,10 +601,13 @@ its flags and item transfers as described above.
 An item still required by an unsolved puzzle is protected from the generic
 transfer paths. The same protection covers gate items for exits the player
 still needs, including exits into rooms not yet visited
-([puzzles.md §2](puzzles.md#2-model)). For a `put`, the guard covers every item
-the row removes or transfers away from the player, not only the put item. A
-specific `targetedPuts` row's produced flags protect its `itemId`; a wildcard
-row's protect no item. Put rows protect items through those flags but are not
+([puzzles.md §2](puzzles.md#2-model)). Protection also has two live-ownership
+seeds: a not-unlocked fixture owned by a visited room protects its declared
+`unlockedBy` keys, and a specific `targetedPuts` row protects its `itemId` while
+any set-flag effect would still change state (an absent flag counts as false),
+except the exact put it intends. A wildcard row
+protects no item. For a `put`, the guard covers every item the row removes or
+transfers away from the player, not only the put item. Put rows are not
 exit-gate producers; [puzzles.md §2](puzzles.md#2-model) owns both sets. An
 unmatched `put`, a destructive `put` row and a `give` without an authored
 `transfer-item` effect refuse in world and leave state unchanged, so the actor

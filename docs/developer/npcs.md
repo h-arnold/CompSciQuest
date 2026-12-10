@@ -450,10 +450,14 @@ prompt.
    built-in transfer: it presents the carried item, leaves it in the player's
    inventory and emits a display line. An authored `transfer-item` effect on a
    `show` topic still applies and still moves the item; the same authored path is
-   not blocked on a `give` topic, and the puzzle refusal blocks only the built-in
-   `give` transfer. A `give` or `show` topic must therefore not carry a
-   `transfer-item` effect for an item still required by an unsolved puzzle. The
-   display line is emitted either way. Both commands require the item in the
+   not blocked on a `give` topic, and the protected-item refusal blocks only the
+   built-in `give` transfer. A `give` or `show` topic must therefore not carry a
+   `transfer-item` effect for a protected item: one still required by an unsolved
+   puzzle, an unpassed win-gating quiz, an exit gate, a lock key of a
+   not-unlocked fixture owned by a visited room, or a `targetedPuts` row item
+   while any set-flag effect would still change state (an absent flag counts as
+   false), except the intended put. The display line is
+   emitted either way. Both commands require the item in the
    player's inventory and the addressed actor in the room.
 7. A `start-quiz` effect hands the player to a quiz while the session stays open
    and the menu is suppressed. `end-quiz` closes the session only when its actor

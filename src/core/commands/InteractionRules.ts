@@ -339,7 +339,8 @@ function willChangeFlagState(
 
 // Card-authored targeted uses are read from the used item itself, so the item
 // match is inherent and no content identifier is embedded here. A matching row
-// with an unmet prerequisite contributes nothing, not even a partial effect.
+// with an unmet prerequisite runs none of its effects: it speaks the used
+// item's authored blocked line when it has one, and is silent otherwise.
 function targetedUseEffects(
   command: Extract<TurnContext['command'], { kind: 'use' }>,
   context: TurnContext,
@@ -355,7 +356,15 @@ function targetedUseEffects(
   const allFlagsSet = (row.requires ?? []).every(
     (flag) => context.state.flags[flag] === true,
   );
-  if (!allFlagsSet) return [];
+  if (!allFlagsSet) {
+    const blocked =
+      item === undefined
+        ? undefined
+        : resolveItemText(item, context).useText?.blocked;
+    return blocked === undefined || blocked.trim().length === 0
+      ? []
+      : [{ kind: 'message', text: blocked }];
+  }
   const key = `${command.itemId}:${command.targetId}:${context.state.player.position.roomId}`;
   if (
     hasSpoken(context.state, key) &&
