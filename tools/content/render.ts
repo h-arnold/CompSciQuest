@@ -15,9 +15,27 @@ import {
   roomName,
   specTopicName,
   REF_SLOTS,
+  type ReferenceSlot,
   type RenderIndex,
 } from './render/index.ts';
-import { heading, referenceLine, traceLine } from './render/markdown.ts';
+import { artefactLines } from './render/artefacts/rooms-items.ts';
+import {
+  annotationFacts,
+  buildFactsWalk,
+  exitStateLines,
+  isVariantSelected,
+  type FactsWalk,
+} from './render/facts.ts';
+import { entryStateLines } from './render/entryState.ts';
+import {
+  createDedupeRegistry,
+  heading,
+  plainHeading,
+  referenceLine,
+  SLOT_LABELS,
+  traceLine,
+  type DedupeRegistry,
+} from './render/markdown.ts';
 import {
   walkQuestModel,
   type ChainNode,
@@ -27,6 +45,7 @@ import {
   type StepNode,
 } from './render/model.ts';
 import { parseCardSet } from './schema.ts';
+import type { Condition } from '../../src/core/rules/Condition';
 
 export const RENDER_USAGE =
   'usage: content:render <area-id> [--step <id> | --group <id>] [--refs-only | --outline-only] [--out <path>]';
@@ -184,42 +203,114 @@ function rootLines(
   return lines;
 }
 
-function referenceLines(step: StepNode): readonly string[] {
+// Slots whose artefact printer exists in this slice. A full render expands
+// them, so the refs-only ID list only covers the remaining slots until R2b
+// (P §5.10).
+const SLOTS_WITH_PRINTERS: ReadonlySet<ReferenceSlot> = new Set([
+  'rooms',
+  'items',
+  'scenery',
+]);
+
+function referenceLines(step: StepNode, mode: RenderMode): readonly string[] {
   return REF_SLOTS.flatMap((slot) => {
+    if (mode === 'full' && SLOTS_WITH_PRINTERS.has(slot)) return [];
     const line = referenceLine(slot, step.refs[slot]);
     return line === undefined ? [] : [line];
   });
 }
 
+interface QuestRenderContext {
+  readonly index: RenderIndex;
+  readonly dedupe: DedupeRegistry;
+  readonly isSlice: boolean;
+  readonly facts: FactsWalk;
+}
+
+function uniqueIds(ids: readonly string[]): readonly string[] {
+  return [...new Set(ids)];
+}
+
+function artefactBlock(
+  step: StepNode,
+  context: QuestRenderContext,
+  blockLevel: number,
+  isSelected: (when: Condition) => boolean,
+): readonly string[] {
+  const lines: string[] = [];
+  for (const slot of REF_SLOTS) {
+    const ids =
+      slot === 'rooms'
+        ? uniqueIds([step.effectiveRoom, ...step.refs.rooms])
+        : step.refs[slot];
+    if (ids.length === 0) continue;
+    lines.push(plainHeading(blockLevel, SLOT_LABELS[slot]));
+    for (const id of ids) {
+      lines.push(
+        ...artefactLines(slot, id, blockLevel + 1, {
+          index: context.index,
+          dedupe: context.dedupe,
+          isSlice: context.isSlice,
+          isSelected,
+        }),
+      );
+    }
+  }
+  return lines;
+}
+
+function expandedStepLines(
+  step: StepNode,
+  context: QuestRenderContext,
+  level: number,
+): readonly string[] {
+  const atoms = annotationFacts(step, context.index, context.facts);
+  const isSelected = (when: Condition): boolean =>
+    isVariantSelected(atoms, when);
+  const blockLevel = level + 1;
+  const lines: string[] = [];
+  const entry = entryStateLines(step, context.index, context.facts);
+  if (entry.length > 0) {
+    lines.push(plainHeading(blockLevel, 'Entry state'), ...entry);
+  }
+  lines.push(...artefactBlock(step, context, blockLevel, isSelected));
+  const exit = exitStateLines(step, context.index);
+  if (exit.length > 0) {
+    lines.push(plainHeading(blockLevel, 'Exit state'), ...exit);
+  }
+  return lines;
+}
+
 function renderStep(
   step: StepNode,
-  index: RenderIndex,
+  context: QuestRenderContext,
   mode: RenderMode,
   level: number,
 ): readonly string[] {
   const lines = [
     heading(level, labelOf(step.title, step.outline), step.id),
     traceLine(
-      roomName(index, step.effectiveRoom),
+      roomName(context.index, step.effectiveRoom),
       step.effectiveRoom,
       step.effectiveNarrativePoint ?? '',
       step.outline,
     ),
   ];
-  if (mode !== 'outline-only') lines.push(...referenceLines(step));
+  if (mode !== 'outline-only') lines.push(...referenceLines(step, mode));
+  if (mode === 'full') lines.push(...expandedStepLines(step, context, level));
   return lines;
 }
 
 function renderChain(
   chain: ChainNode,
-  index: RenderIndex,
+  context: QuestRenderContext,
   mode: RenderMode,
 ): readonly string[] {
   const lines = [heading(3, labelOf(chain.title, chain.outline), chain.id)];
   if (mode === 'outline-only') {
     lines.push(
       traceLine(
-        roomName(index, chain.effectiveRoom),
+        roomName(context.index, chain.effectiveRoom),
         chain.effectiveRoom,
         chain.effectiveNarrativePoint ?? '',
         chain.outline,
@@ -227,21 +318,21 @@ function renderChain(
     );
   }
   for (const step of chain.steps) {
-    lines.push(...renderStep(step, index, mode, 4));
+    lines.push(...renderStep(step, context, mode, 4));
   }
   return lines;
 }
 
 function renderGroup(
   group: GroupNode,
-  index: RenderIndex,
+  context: QuestRenderContext,
   mode: RenderMode,
 ): readonly string[] {
   const lines = [heading(2, labelOf(group.title, group.outline), group.id)];
   if (mode === 'outline-only') {
     lines.push(
       traceLine(
-        roomName(index, group.effectiveRoom),
+        roomName(context.index, group.effectiveRoom),
         group.effectiveRoom,
         group.effectiveNarrativePoint ?? '',
         group.outline,
@@ -249,30 +340,42 @@ function renderGroup(
     );
   }
   for (const chain of group.chains) {
-    lines.push(...renderChain(chain, index, mode));
+    lines.push(...renderChain(chain, context, mode));
   }
   return lines;
 }
 
 function renderEntry(
   entry: EntryNode,
-  index: RenderIndex,
+  context: QuestRenderContext,
   mode: RenderMode,
 ): readonly string[] {
   return entry.kind === 'group'
-    ? renderGroup(entry, index, mode)
-    : renderStep(entry, index, mode, 2);
+    ? renderGroup(entry, context, mode)
+    : renderStep(entry, context, mode, 2);
+}
+
+function contextFor(
+  quest: QuestNode,
+  index: RenderIndex,
+  dedupe: DedupeRegistry,
+  isSlice: boolean,
+): QuestRenderContext {
+  return { index, dedupe, isSlice, facts: buildFactsWalk(quest, index) };
 }
 
 function renderQuest(
   quest: QuestNode,
   index: RenderIndex,
   mode: RenderMode,
+  dedupe: DedupeRegistry,
+  isSlice: boolean,
 ): readonly string[] {
+  const context = contextFor(quest, index, dedupe, isSlice);
   return [
     heading(1, quest.title, quest.id),
     ...rootLines(quest, index, mode),
-    ...quest.entries.flatMap((entry) => renderEntry(entry, index, mode)),
+    ...quest.entries.flatMap((entry) => renderEntry(entry, context, mode)),
   ];
 }
 
@@ -329,7 +432,12 @@ function unknownSlice(arguments_: RenderArguments): Finding {
   );
 }
 
-function stepSlice(found: StepLocation, index: RenderIndex): readonly string[] {
+function stepSlice(
+  found: StepLocation,
+  index: RenderIndex,
+  dedupe: DedupeRegistry,
+): readonly string[] {
+  const context = contextFor(found.quest, index, dedupe, true);
   return [
     heading(1, found.quest.title, found.quest.id),
     ...rootLines(found.quest, index, 'full'),
@@ -351,18 +459,25 @@ function stepSlice(found: StepLocation, index: RenderIndex): readonly string[] {
             found.chain.id,
           ),
         ]),
-    ...renderStep(found.step, index, 'full', found.group === undefined ? 2 : 4),
+    ...renderStep(
+      found.step,
+      context,
+      'full',
+      found.group === undefined ? 2 : 4,
+    ),
   ];
 }
 
 function groupSlice(
   found: GroupLocation,
   index: RenderIndex,
+  dedupe: DedupeRegistry,
 ): readonly string[] {
+  const context = contextFor(found.quest, index, dedupe, true);
   return [
     heading(1, found.quest.title, found.quest.id),
     ...rootLines(found.quest, index, 'full'),
-    ...renderGroup(found.group, index, 'full'),
+    ...renderGroup(found.group, context, 'full'),
   ];
 }
 
@@ -370,11 +485,12 @@ function renderSlice(
   arguments_: RenderArguments,
   quests: readonly QuestNode[],
   index: RenderIndex,
+  dedupe: DedupeRegistry,
 ): DocumentResult {
   if (arguments_.mode !== 'full') {
     return {
       lines: quests.flatMap((quest) =>
-        renderQuest(quest, index, arguments_.mode),
+        renderQuest(quest, index, arguments_.mode, dedupe, true),
       ),
       findings: [],
     };
@@ -383,12 +499,12 @@ function renderSlice(
     const found = findStep(quests, arguments_.step);
     return found === undefined
       ? { lines: [], findings: [unknownSlice(arguments_)] }
-      : { lines: stepSlice(found, index), findings: [] };
+      : { lines: stepSlice(found, index, dedupe), findings: [] };
   }
   const found = findGroup(quests, arguments_.group ?? '');
   return found === undefined
     ? { lines: [], findings: [unknownSlice(arguments_)] }
-    : { lines: groupSlice(found, index), findings: [] };
+    : { lines: groupSlice(found, index, dedupe), findings: [] };
 }
 
 function renderDocument(
@@ -405,12 +521,13 @@ function renderDocument(
       findings: [],
     };
   }
+  const dedupe = createDedupeRegistry();
   if (arguments_.step !== undefined || arguments_.group !== undefined) {
-    return renderSlice(arguments_, quests, index);
+    return renderSlice(arguments_, quests, index, dedupe);
   }
   return {
     lines: quests.flatMap((quest) =>
-      renderQuest(quest, index, arguments_.mode),
+      renderQuest(quest, index, arguments_.mode, dedupe, false),
     ),
     findings: [],
   };

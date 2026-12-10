@@ -1,0 +1,251 @@
+// Producer extraction for the quest renderer fact trace (quests.md §6, §8;
+// quests-renderer plan §5.5). Each producer artefact contributes only the
+// effect kinds the plan's producer table lists, so the tracer never claims a
+// fact the documented table does not. Split from facts.ts by responsibility to
+// stay under the line cap; the register and the walk live there.
+
+import {
+  asObjectArray,
+  asRecord,
+  asText,
+  isPutDestructive,
+} from '../gates/common.ts';
+import type { Atom } from './facts.ts';
+import type { IndexEntry, RenderIndex } from './index.ts';
+import type { StepNode } from './model.ts';
+
+// The P §5.5 producer table: the effect kinds each producer artefact may
+// contribute. A kind outside its producer's row is not traced.
+type ProducerKind = 'puzzle' | 'quiz' | 'topic' | 'room' | 'node' | 'row';
+
+const PRODUCER_EFFECTS: Readonly<Record<ProducerKind, ReadonlySet<string>>> = {
+  puzzle: new Set([
+    'set-flag',
+    'grant-item',
+    'complete-topic',
+    'set-actor-state',
+  ]),
+  quiz: new Set(['set-flag', 'complete-topic', 'set-actor-state']),
+  topic: new Set(['set-flag', 'set-actor-state', 'learn-topic']),
+  room: new Set(['set-flag', 'grant-item', 'complete-topic']),
+  node: new Set(['set-flag', 'learn-topic']),
+  row: new Set(['set-flag', 'grant-item', 'remove-item']),
+};
+
+// One extracted fact and its source artefact. A removal retracts an atom the
+// register already holds; an addition records a producer.
+export interface FactChange {
+  readonly atom: Atom;
+  readonly sourceId: string;
+  readonly isRemoval: boolean;
+}
+
+function added(atom: Atom, sourceId: string): FactChange {
+  return { atom, sourceId, isRemoval: false };
+}
+
+function removed(atom: Atom, sourceId: string): FactChange {
+  return { atom, sourceId, isRemoval: true };
+}
+
+export function effectRecords(
+  value: unknown,
+): readonly Record<string, unknown>[] {
+  return Array.isArray(value)
+    ? value.flatMap((effect) => {
+        const record = asRecord(effect);
+        return record === undefined ? [] : [record];
+      })
+    : [];
+}
+
+function atomOfEffect(
+  effect: Record<string, unknown>,
+  kind: string,
+): Atom | undefined {
+  switch (kind) {
+    case 'set-flag': {
+      // A clear is still a flag atom: the register retracts it like a
+      // removal, so the atom must survive extraction for the retraction.
+      return { kind: 'flag', flag: asText(effect['flag']) };
+    }
+    case 'grant-item':
+    case 'remove-item': {
+      return { kind: 'has-item', itemId: asText(effect['itemId']) };
+    }
+    case 'complete-topic': {
+      return { kind: 'topic-complete', topicId: asText(effect['topicId']) };
+    }
+    case 'learn-topic': {
+      return {
+        kind: 'npc-knows',
+        actorId: asText(effect['actorId']),
+        topicId: asText(effect['topicId']),
+      };
+    }
+    case 'set-actor-state': {
+      return {
+        kind: 'actor-state',
+        actorId: asText(effect['actorId']),
+        stateId: asText(effect['stateId']),
+      };
+    }
+    default: {
+      return undefined;
+    }
+  }
+}
+
+function atomsOfEffects(
+  value: unknown,
+  producer: ProducerKind,
+  sourceId: string,
+): readonly FactChange[] {
+  const allowed = PRODUCER_EFFECTS[producer];
+  return effectRecords(value).flatMap((effect): readonly FactChange[] => {
+    const kind = asText(effect['kind']);
+    if (!allowed.has(kind)) return [];
+    const atom = atomOfEffect(effect, kind);
+    if (atom === undefined) return [];
+    // The runtime writes `value` for `set-flag`, so `false` clears the flag.
+    // Item facts stay conservative: only a traced `remove-item` retracts one.
+    const isRemoval =
+      kind === 'remove-item' ||
+      (kind === 'set-flag' && effect['value'] === false);
+    return [isRemoval ? removed(atom, sourceId) : added(atom, sourceId)];
+  });
+}
+
+// One targeted row's changes, gated by the step's effective room (P §5.5,
+// §5.7). A destructive put retracts the put item; a wildcard row names no item
+// and so retracts nothing.
+function rowChanges(
+  row: Record<string, unknown>,
+  roomId: string,
+  sourceId: string,
+  isPut: boolean,
+): readonly FactChange[] {
+  if (asText(row['roomId']) !== roomId) return [];
+  const changes = atomsOfEffects(row['effects'], 'row', sourceId);
+  if (!isPut) return changes;
+  const effects = asObjectArray(row['effects']);
+  if (!isPutDestructive(row, effects)) return changes;
+  const putItemId = asText(row['itemId']);
+  return putItemId.length === 0
+    ? changes
+    : [...changes, removed({ kind: 'has-item', itemId: putItemId }, sourceId)];
+}
+
+function rowChangesOf(
+  rows: unknown,
+  roomId: string,
+  sourceId: string,
+  isPut: boolean,
+): readonly FactChange[] {
+  return asObjectArray(rows).flatMap((row) =>
+    rowChanges(row, roomId, sourceId, isPut),
+  );
+}
+
+function targetedRowChanges(
+  step: StepNode,
+  index: RenderIndex,
+): readonly FactChange[] {
+  const changes: FactChange[] = [];
+  const refedItems = new Set(step.refs.items);
+  const refedScenery = new Set(step.refs.scenery);
+  for (const itemId of step.refs.items) {
+    const entry = index.items.get(itemId);
+    if (entry === undefined) continue;
+    changes.push(
+      ...rowChangesOf(
+        entry.data['targetedUses'],
+        step.effectiveRoom,
+        itemId,
+        false,
+      ),
+      ...rowChangesOf(
+        entry.data['targetedPuts'],
+        step.effectiveRoom,
+        itemId,
+        true,
+      ),
+    );
+  }
+  for (const sceneryId of step.refs.scenery) {
+    const entry = index.scenery.get(sceneryId);
+    if (entry === undefined) continue;
+    changes.push(
+      ...rowChangesOf(
+        entry.data['targetedPuts'],
+        step.effectiveRoom,
+        sceneryId,
+        true,
+      ),
+    );
+  }
+  // A put row declared on an unrefed target still counts when it names a
+  // refed put item (P §5.5, §5.7), so every declaring target is walked and
+  // the room gate stays in rowChanges.
+  const declaringTargets = [...index.items, ...index.scenery];
+  for (const [declaringId, entry] of declaringTargets) {
+    if (refedItems.has(declaringId) || refedScenery.has(declaringId)) continue;
+    const rows = asObjectArray(entry.data['targetedPuts']).filter((row) =>
+      refedItems.has(asText(row['itemId'])),
+    );
+    changes.push(...rowChangesOf(rows, step.effectiveRoom, declaringId, true));
+  }
+  return changes;
+}
+
+function changesOfEntry(
+  entry: IndexEntry | undefined,
+  field: string,
+  producer: ProducerKind,
+  sourceId: string,
+): readonly FactChange[] {
+  return entry === undefined
+    ? []
+    : atomsOfEffects(entry.data[field], producer, sourceId);
+}
+
+export function stepFactChanges(
+  step: StepNode,
+  index: RenderIndex,
+): readonly FactChange[] {
+  const changes: FactChange[] = [];
+  for (const id of step.refs.puzzles) {
+    changes.push(
+      added({ kind: 'puzzle-solved', puzzleId: id }, id),
+      ...changesOfEntry(index.puzzles.get(id), 'onSolve', 'puzzle', id),
+    );
+  }
+  for (const id of step.refs.quizzes) {
+    changes.push(
+      added({ kind: 'quiz-passed', quizId: id }, id),
+      ...changesOfEntry(index.quizzes.get(id), 'onPass', 'quiz', id),
+    );
+  }
+  for (const id of step.refs.topics) {
+    changes.push(
+      ...changesOfEntry(index.topics.get(id), 'effects', 'topic', id),
+    );
+  }
+  for (const id of step.refs.nodes) {
+    changes.push(
+      ...changesOfEntry(index.nodes.get(id), 'onEnterEffects', 'node', id),
+    );
+  }
+  changes.push(...targetedRowChanges(step, index));
+  return changes;
+}
+
+export function roomEntryChanges(
+  index: RenderIndex,
+  roomId: string,
+): readonly FactChange[] {
+  const entry = index.rooms.get(roomId);
+  return entry === undefined
+    ? []
+    : atomsOfEffects(entry.data['entryEffects'], 'room', roomId);
+}

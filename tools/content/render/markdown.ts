@@ -5,7 +5,7 @@ import type { ReferenceSlot } from './index.ts';
 
 // One label per ref slot; typing by ReferenceSlot makes the compiler reject a
 // slot added to REF_SLOTS without a label here.
-const SLOT_LABELS: Readonly<Record<ReferenceSlot, string>> = {
+export const SLOT_LABELS: Readonly<Record<ReferenceSlot, string>> = {
   rooms: 'Rooms',
   items: 'Items',
   scenery: 'Scenery',
@@ -21,6 +21,12 @@ const SLOT_LABELS: Readonly<Record<ReferenceSlot, string>> = {
 
 export function heading(level: number, label: string, id: string): string {
   return `${'#'.repeat(level)} ${label} (${id})`;
+}
+
+// A block heading carries no ID: entry state, exit state and the per-kind
+// sub-headings are structural labels, not addressable artefacts.
+export function plainHeading(level: number, label: string): string {
+  return `${'#'.repeat(level)} ${label}`;
 }
 
 export function traceLine(
@@ -49,4 +55,27 @@ export function anchorOf(headingText: string): string {
     .toLowerCase()
     .replaceAll(/[^\p{L}\p{N} -]/gu, '')
     .replaceAll(' ', '-');
+}
+
+// First-appearance reduction (quests.md §8, plan §5.10): the registry remembers
+// the first heading text per artefact ID, so a later appearance can point at it
+// by anchor. A slice render never registers or reduces.
+export interface DedupeRegistry {
+  // Returns the first heading text when this ID was already seen.
+  visit(id: string, headingText: string): string | undefined;
+}
+
+export function createDedupeRegistry(): DedupeRegistry {
+  const seen = new Map<string, string>();
+  return {
+    visit(id, headingText) {
+      const first = seen.get(id);
+      if (first === undefined) seen.set(id, headingText);
+      return first;
+    },
+  };
+}
+
+export function seenEarlierLine(firstHeadingText: string): string {
+  return `Seen earlier under [${firstHeadingText}](#${anchorOf(firstHeadingText)})`;
 }

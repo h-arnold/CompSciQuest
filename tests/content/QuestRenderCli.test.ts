@@ -57,12 +57,18 @@ describe('content:render CLI (quests.md §8, P §5.1)', () => {
     expect(out).toContain('# The Binary Hall (quest-binary-hall)');
     expect(out).toContain('Premise: The bins are unsorted.');
     expect(out).toContain(`Room: Binary Hall (${ROOM_HALL})`);
-    expect(out).toContain('Items: item-sort-plate, item-register-cache');
-    // R1 prints refs as ID lists only: no card prose, actions or entry state.
-    expect(out).not.toContain('A hall of five type bins.');
-    expect(out).not.toContain('Entry state');
+    // R2 prints the item artefact section in full mode and drops the
+    // refs-only ID list for slots with printers (P §5.10, quests.md §8).
+    expect(out).toContain('###### sort plate (item-sort-plate)');
+    expect(out).toContain('A plate that sorts samples.');
+    expect(out).not.toContain('Items: item-sort-plate, item-register-cache');
+    // R2 expands card prose and prints the entry/exit state blocks; the
+    // Actions block is R3 and stays absent.
+    expect(out).toContain('A hall of five type bins.');
+    expect(out).toContain('A bay of sorting plates.');
+    expect(out).toContain('Entry state');
     expect(out).not.toContain('Actions');
-    expect(out).not.toContain('Exit state');
+    expect(out).toContain('Exit state');
   });
 
   const grammarCases: [string, string[]][] = [

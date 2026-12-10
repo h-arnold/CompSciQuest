@@ -202,7 +202,10 @@ describe('content:render modes (quests.md §8, P §5.10)', () => {
     expect(out).toContain(
       '#### Put the whole number in its bin. (step-integer-sample)',
     );
-    expect(out).toContain('Items: item-sort-plate, item-register-cache');
+    // A full slice render prints the item artefact section, not the ID list.
+    expect(out).toContain('###### sort plate (item-sort-plate)');
+    expect(out).toContain('A plate that sorts samples.');
+    expect(out).not.toContain('Items: item-sort-plate, item-register-cache');
     expect(out).not.toContain(
       '#### Pass the integer quiz. (step-integer-quiz)',
     );
