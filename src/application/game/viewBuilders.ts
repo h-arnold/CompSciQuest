@@ -5,7 +5,11 @@ import type { ItemDefinition } from '../../content/ItemDefinition';
 import type { GameState } from '../../core/GameState';
 import type { World } from '../../core/World';
 import { itemVisibility } from '../../core/commands/ItemVisibility';
-import { takeInteraction } from '../../core/commands/InteractionRules';
+import {
+  sceneryDisplayName,
+  sceneryInRoom,
+  takeInteraction,
+} from '../../core/commands/InteractionRules';
 import { resolveItemText } from '../../core/commands/ItemText';
 import { isPutAllowed } from '../../core/commands/verbs/itemHandlers';
 import {
@@ -217,10 +221,7 @@ function hereCoreEntries(shouldIncludeLook: boolean): CommandReferenceEntry[] {
   if (shouldIncludeLook) {
     entries.push(referenceEntry('look', 'see the room again'));
   }
-  entries.push(
-    referenceEntry('inventory', 'see what you are carrying'),
-    referenceEntry('help', 'open the full manual'),
-  );
+  entries.push(referenceEntry('inventory', 'see what you are carrying'));
   return entries;
 }
 
@@ -452,6 +453,25 @@ function roomItemReferenceEntries(
   return entries;
 }
 
+// Room scenery is examinable through the same first alias that engine replies
+// use, so the preview offers the exact command the parser accepts here.
+function sceneryReferenceEntries(
+  context: TurnContext,
+): CommandReferenceEntry[] {
+  const roomId = context.state.player.position.roomId;
+  return sceneryInRoom(context.bundle, roomId).flatMap((entry) => {
+    const name = sceneryDisplayName(context, entry.id);
+    return name === undefined
+      ? []
+      : [
+          referenceEntry(
+            `examine ${name}`,
+            `look closely at ${withArticle(name)}`,
+          ),
+        ];
+  });
+}
+
 // The open/close entries of the visible room items, as their own cap
 // priority tier. The same entries also sit inside roomItemReferenceEntries()
 // so Here rendering keeps its original order; cappedReferenceView() counts
@@ -477,6 +497,7 @@ interface ReferenceCandidateGroups {
   readonly carried: readonly CommandReferenceEntry[];
   readonly core: readonly CommandReferenceEntry[];
   readonly roomItems: readonly CommandReferenceEntry[];
+  readonly scenery: readonly CommandReferenceEntry[];
 }
 
 // Cap priority v3: Talking, then put pairs, then open/close entries, then
@@ -496,6 +517,7 @@ function cappedReferenceView(
     ...candidates.openClose,
     ...candidates.carried,
     ...candidates.roomItems,
+    ...candidates.scenery,
     ...candidates.core,
   ]) {
     if (seenCommands.has(entry.command)) continue;
@@ -511,7 +533,11 @@ function cappedReferenceView(
     { heading: 'Talking', entries: keep(candidates.talking) },
     {
       heading: 'Here',
-      entries: keep([...candidates.core, ...candidates.roomItems]),
+      entries: keep([
+        ...candidates.core,
+        ...candidates.roomItems,
+        ...candidates.scenery,
+      ]),
     },
     {
       heading: 'Carrying',
@@ -560,5 +586,6 @@ export function commandReferenceView(
     carried: carriedReferenceEntries(context),
     core: hereCoreEntries(options.conversationActorId === undefined),
     roomItems: roomItemReferenceEntries(context, visible),
+    scenery: sceneryReferenceEntries(context),
   });
 }

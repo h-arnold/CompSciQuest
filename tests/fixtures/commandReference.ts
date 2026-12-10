@@ -466,4 +466,4 @@ export function entryOf(view: CommandReferenceView, command: string) {
 }
 
 // The room core offered in every live plain-room context (FS8-04).
-export const REF_CORE = ['look', 'inventory', 'help'] as const;
+export const REF_CORE = ['look', 'inventory'] as const;

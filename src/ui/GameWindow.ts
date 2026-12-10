@@ -9,6 +9,7 @@ import type { ContentBundle } from '../content/ContentBundle';
 import type { EventBus } from '../core/events/EventBus';
 import type { GameEvent } from '../core/events/GameEvent';
 import type { StorageAdapter } from '../storage/StorageAdapter';
+import logoUrl from '../assets/favicon.svg';
 import { appendMarkdownInline } from './appendMarkdown';
 import { CommandReferencePanel } from './CommandReferencePanel';
 import { ConversationPanel } from './ConversationPanel';
@@ -101,11 +102,20 @@ export class GameWindow {
 
     const titlebar = document.createElement('div');
     titlebar.className = 'titlebar';
+    const home = document.createElement('a');
+    home.className = 'app-home';
+    home.href = './';
+    const logo = document.createElement('img');
+    logo.className = 'app-logo';
+    logo.src = logoUrl;
+    logo.alt = '';
     const title = document.createElement('span');
+    title.className = 'app-title';
     title.textContent = 'CompSciQuest';
+    home.append(logo, title);
     this.statusElement = document.createElement('span');
     this.statusElement.className = 'save-status';
-    titlebar.append(title, this.statusElement);
+    titlebar.append(home, this.statusElement);
     if (dependencies.themeToggle !== undefined) {
       titlebar.append(dependencies.themeToggle);
     }

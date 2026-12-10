@@ -101,10 +101,15 @@ function makeMultiAreaViewData(): GameViewData {
   });
 }
 
-// appendLine writes one div per visible line, so the panel's child elements
-// expose the rendered output without reaching into private state.
+// Every visible line is a div inside the details wrapper, so the wrapper's
+// children expose the rendered output without reaching into private state.
 function renderedLines(panel: ScorePanel): string[] {
-  return Array.from(panel.element.children, (child) => child.textContent ?? '');
+  const details = panel.element.querySelector('.score-panel-details');
+  expect(details, 'the score panel must expose its detail lines').toBeTruthy();
+  return Array.from(
+    details?.children ?? [],
+    (child) => child.textContent ?? '',
+  );
 }
 
 afterEach(() => {
@@ -118,17 +123,19 @@ it('W7C-17 (ENG11-SIDEBAR-STATE-01): renders exactly one area card — the one m
   const panel = new ScorePanel(game);
   panel.refresh();
 
-  const currentHeading = `${CURRENT_WORLD}: ${CURRENT_AREA}`;
-  const areaNames = new Set([
-    `${OLD_WORLD}: ${OLD_AREA}`,
-    `${EARLIER_WORLD}: ${EARLIER_AREA}`,
+  // The panel now shows the true area name on a bold-labelled line rather
+  // than a world-and-area card heading.
+  const currentHeading = `Area: ${CURRENT_AREA}`;
+  const lines = renderedLines(panel);
+
+  expect(lines.filter((line) => line === currentHeading)).toEqual([
     currentHeading,
   ]);
-  const areaHeadings = renderedLines(panel).filter((line) =>
-    areaNames.has(line),
-  );
-
-  expect(areaHeadings).toEqual([currentHeading]);
+  expect(lines).not.toContain(`Area: ${OLD_AREA}`);
+  expect(lines).not.toContain(`Area: ${EARLIER_AREA}`);
+  expect(panel.element.textContent ?? '').not.toContain(CURRENT_WORLD);
+  expect(panel.element.textContent ?? '').not.toContain(OLD_WORLD);
+  expect(panel.element.textContent ?? '').not.toContain(EARLIER_WORLD);
   expect(game.viewDataCalls).toHaveLength(1);
 });
 
@@ -140,17 +147,17 @@ it('ENG11-SIDEBAR-STATE-01: reconciles the current card totals with the headline
   panel.refresh();
 
   const lines = renderedLines(panel);
-  expect(lines).toContain(`Score: ${CURRENT_EARNED} / ${CURRENT_MAX}`);
+  expect(lines).toContain(`Area score: ${CURRENT_EARNED} / ${CURRENT_MAX}`);
   expect(lines).toContain(
     `Rooms visited: ${CURRENT_VISITED} / ${CURRENT_ROOMS}`,
   );
-  expect(lines).toContain(`Score: ${HEADLINE_SCORE}`);
+  expect(lines).toContain(`Total score: ${HEADLINE_SCORE}`);
   expect(lines).toContain(`Lives: ${HEADLINE_LIVES}`);
 
-  // No stale per-area totals may remain alongside the current card.
-  expect(lines).not.toContain('Score: 3 / 99');
+  // No stale per-area totals may remain alongside the current area.
+  expect(lines).not.toContain('Area score: 3 / 99');
   expect(lines).not.toContain('Rooms visited: 4 / 5');
-  expect(lines).not.toContain('Score: 6 / 40');
+  expect(lines).not.toContain('Area score: 6 / 40');
   expect(lines).not.toContain('Rooms visited: 7 / 9');
 });
 

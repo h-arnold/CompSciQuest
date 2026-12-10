@@ -18,8 +18,11 @@ const STOP_LABEL = 'Stop reading aloud';
 const BUTTON_TAG = 'button';
 const BUTTON_TYPE = 'button';
 const TYPE_ATTRIBUTE = 'type';
+const CLASS_ATTRIBUTE = 'class';
 const ARIA_LABEL = 'aria-label';
 const ARIA_PRESSED = 'aria-pressed';
+const PLAY_CLASS = 'read-aloud-play';
+const SPEAKING_CLASS = 'is-speaking';
 
 export interface ReadAloudDependencies {
   readonly speech: SpeechPort;
@@ -66,7 +69,7 @@ export class ReadAloud {
   private createPlayButton(): HTMLButtonElement {
     const button = document.createElement(BUTTON_TAG);
     button.setAttribute(TYPE_ATTRIBUTE, BUTTON_TYPE);
-    button.className = 'read-aloud-play';
+    button.setAttribute(CLASS_ATTRIBUTE, PLAY_CLASS);
     button.setAttribute(ARIA_LABEL, PLAY_LABEL);
     button.append(this.createSpeakerIcon());
     button.addEventListener('click', () => {
@@ -118,6 +121,10 @@ export class ReadAloud {
     this.playButton.setAttribute(
       ARIA_LABEL,
       isSpeaking ? STOP_LABEL : PLAY_LABEL,
+    );
+    this.playButton.setAttribute(
+      CLASS_ATTRIBUTE,
+      isSpeaking ? `${PLAY_CLASS} ${SPEAKING_CLASS}` : PLAY_CLASS,
     );
   }
 

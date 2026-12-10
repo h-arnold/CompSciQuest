@@ -78,7 +78,7 @@ test.describe('save, import and quarantine', () => {
     await importText(page, text);
     expect(await statusText(page)).toBe('Game imported.');
     expect(await transcript(page)).toContain('Game imported.');
-    await expect(scorePanel(page)).toContainText('Score: 0');
+    await expect(scorePanel(page)).toContainText('Total score: 0');
     await expect(scorePanel(page)).toContainText('Lives: 3');
   });
 
@@ -89,13 +89,13 @@ test.describe('save, import and quarantine', () => {
     await seedStorage(page, { save: live });
     await page.goto('./');
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(scorePanel(page)).toContainText('Score: 5');
+    await expect(scorePanel(page)).toContainText('Total score: 5');
 
     await importText(page, '{ not json');
 
     expect(await statusText(page)).toBe('That save file is not valid JSON.');
     expect(await readStorage(page, SAVE_KEY)).toBe(live);
-    await expect(scorePanel(page)).toContainText('Score: 5');
+    await expect(scorePanel(page)).toContainText('Total score: 5');
   });
 
   test('E2E-BOOT-07 — a corrupt live save is quarantined, disables Continue and keeps the raw text in storage', async ({
@@ -185,8 +185,11 @@ test.describe('save, import and quarantine', () => {
     await importText(page, text);
 
     expect(await statusText(page)).toBe('Game imported.');
-    await expect(scorePanel(page)).toContainText('Score: 4');
-    await expect(page.locator('img')).toHaveCount(0);
+    await expect(scorePanel(page)).toContainText('Total score: 4');
+    // The titlebar logo is the only legitimate image. Imported text must not
+    // create any other image elements.
+    await expect(page.locator('#app img')).toHaveCount(1);
+    await expect(page.locator('#app img.app-logo')).toHaveCount(1);
     // Vite injects its own module scripts, so scope the assertion to markup
     // mounted under #app and to script text derived from the imported string.
     await expect(page.locator('#app script')).toHaveCount(0);

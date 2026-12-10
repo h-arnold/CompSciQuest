@@ -186,7 +186,7 @@ test.describe('Relay Tower browser behaviour', () => {
     expect(joined).not.toContain('Pass mark:');
     expect(countLines(afterAnswer, failureFragment)).toBe(1);
     expect(countLines(afterAnswer, 'Lives: 2.')).toBe(1);
-    await expect(scorePanel(page)).toContainText('Score: 0');
+    await expect(scorePanel(page)).toContainText('Total score: 0');
     await expect(scorePanel(page)).toContainText('Lives: 2');
 
     // A later turn must not re-run the end event or the authored onFail.
@@ -271,7 +271,7 @@ test.describe('Relay Tower browser behaviour', () => {
     expect(lines.join('\n')).toContain('> answer 3');
     expect(lines.join('\n')).toContain('Correct.');
     expect(countLines(lines, 'Lives:')).toBe(0);
-    await expect(scorePanel(page)).toContainText('Score: 1');
+    await expect(scorePanel(page)).toContainText('Total score: 1');
     await expect(scorePanel(page)).toContainText('Lives: 3');
   });
 });

@@ -126,7 +126,7 @@ describe('FS8 command reference builder: items and room (first-steps-guidance#da
     expect(referenceSnapshot(state)).toBe(before);
   });
 
-  it('FS8-04: an empty room offers only look, inventory and help in Here', async () => {
+  it('FS8-04: an empty room offers only look and inventory in Here', async () => {
     const view = await buildReference(
       referenceState({ npcs: {} }),
       referenceBundle({ items: [], actors: [], topics: [] }),

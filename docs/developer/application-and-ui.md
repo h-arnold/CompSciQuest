@@ -1363,7 +1363,7 @@ The app uses plain DOM and one stylesheet (`src/ui/style.css`). No UI framework.
 ```
 #app
 └─ .window
-   ├─ .titlebar                  title, save status, theme toggle
+   ├─ .titlebar                  home link with logo and title, save status, theme toggle
    ├─ .tab-bar                   role="tablist": Game, Help, Saves
    ├─ #help-panel                role="tabpanel", hidden by default
    ├─ .workspace                 hidden until the first published batch
@@ -1389,6 +1389,13 @@ the wide layout the `aside` holds `ScorePanel`, `CommandReferencePanel` below
 it and `#saves-panel`; at a narrow viewport the command reference sits in
 `main` after `Terminal` instead. `.title-overlay` offers Continue and New
 Game.
+
+On desktop widths from 48.0625rem the `.window` fills the viewport height with
+`calc(100vh - 4rem)`, using the 2rem margin above and below set by `#app`. The
+workspace and transcript absorb the spare height. While a dialogue, quiz or
+hint panel is open that panel keeps its natural height and the transcript gives
+up space, so the titlebar stays visible without page scroll. Narrow viewports
+keep the stacked, scrollable layout and the transcript keeps a `20rem` minimum.
 
 While `.title-overlay` is visible, every chrome element behind it is inert for
 pointer and keyboard: the titlebar (including the theme toggle), the tab bar,
@@ -1428,6 +1435,10 @@ string the `help` command emits, through the allowlisted Markdown boundary
 described below. `#saves-panel` owns the five save controls, Save, Load,
 Download, Import and Restart, and the slot list. Those buttons produce the same
 meta actions as the typed aliases (§4.1).
+
+The titlebar's home link wraps the favicon and the `CompSciQuest` title. Its
+`href` is `./`, so either element returns to the title overlay. The title is
+1pt larger than the room heading in the transcript.
 
 The titlebar theme toggle switches between a light and a dark palette. Both
 palettes are CSS custom properties on a `data-theme` attribute on the document
@@ -1496,15 +1507,15 @@ and press Enter, or click a line.` The hint is absent with no options,
 including while a quiz is active, and it carries no `aria-live`.
 
 `CommandReferencePanel` is a labelled region: `role="region"` with
-`aria-labelledby` naming its `Commands` `<h2>`. Each non-empty group renders
-as an `<h3>` and a `<ul>`; each entry is an `<li>` holding one
-`<button type="button">` with the command in `<code>` and its description as
-plain text after it. The panel carries no `aria-live`.
+`aria-labelledby` naming its `Commands` `<h2>`. Each entry renders as one
+`<button type="button">` holding only its command in `<code>`. Group data stays
+in the view model, but group headings, bullets, descriptions and the truncation
+note are not rendered. The panel carries no `aria-live`.
 
 Clicking an entry only fills the terminal input through
 `Terminal.setText(command)`; it submits nothing. The panel hides itself when
-`commandReference` is omitted or every group is empty, and a truncated view
-adds the line `Type help for more.` below the groups.
+`commandReference` is omitted or every group is empty. The full manual lives in
+the Help tab and the `help` command, not in this panel.
 
 `Terminal` owns its Enter button: a `<button type="button"
 class="terminal-enter">` after the input inside `.terminal`. The button and
@@ -1526,7 +1537,9 @@ plain ([§6.1](#61-event-to-view-mapping)).
 is a `role="group"` labelled `Read aloud` with two native buttons. The speaker
 button is an action, not a toggle: its accessible name changes between
 `Read last response aloud` and `Stop reading aloud`, and it carries no
-`aria-pressed`. It reads the latest turn, including a meta-action confirmation,
+`aria-pressed`. While speech is playing the button carries the `is-speaking`
+class, which gives the accent border and text colour so the icon glows with the
+accent. It reads the latest turn, including a meta-action confirmation,
 never the `> command` echo or an earlier turn. The `Auto-read` toggle keeps the
 fixed name `Auto-read` and mirrors the preference in `aria-pressed`.
 
@@ -1663,6 +1676,8 @@ export interface GameViewData {
   readonly lives: number;
   readonly score: number;
   readonly areas: readonly AreaProgressView[];
+  // Optional so hand-built views can omit it; Game.getViewData() supplies it every call.
+  readonly roomName?: string;
   readonly activeQuiz?: QuizView;
   readonly conversation?: ConversationView;
   readonly hints: readonly HintView[];
@@ -1688,8 +1703,11 @@ The `Talking with ...` chrome names the actor through the shared display rule in
 
 The rule is: **transcript and transient panels read events; ScorePanel reads
 `GameViewData`.** No panel computes scores, resolves aliases or decides game
-rules. `ScorePanel` presents `earnedScore`/`maxScore`, visited counts and the
-linked spec topics using `SpecTopicCatalogue` labels. `Game.getViewData()` caps
+rules. `ScorePanel` presents the current area's true `areaName`, the current
+`roomName` from the room card title, the headline `score` and `lives`, the
+current area's `earnedScore`/`maxScore`, visited counts and the linked spec
+topics using `SpecTopicCatalogue` labels. Field names are bold and the values
+follow a colon. Other visited areas are not shown. `Game.getViewData()` caps
 `visitedRoomCount` at the area's declared `roomIds.length`, so the panel never
 shows more visits than the area has rooms.
 
@@ -1766,25 +1784,28 @@ and `displayNameOf` (§5.3).
 The context decides the candidate set. While a quiz is active the view holds
 only the answer forms, `1-<n>` and `answer <n>`, so a bare number is never
 offered as a topic pick. In `won`/`lost` status it holds only the Here core:
-`look`, `inventory` and `help`. Otherwise an open conversation adds `1-<n>`
+`look` and `inventory`. Otherwise an open conversation adds `1-<n>`
 when topics exist, `bye` and `look` in Talking; visible actors add
 `talk-to <alias>`; carried and visible room items add target-specific entries
 (`examine <name>` always, `take <name>` only for an eligible visible
 non-carried portable item, `drop <name>` only when carried, `open`/`close
 <name>` only for an openable unlocked fixture according to `open:<id>`, and
 `use <name>` only when resolved `useText` has non-blank success or blocked
-text); gated `put` rows add `put <item> in|on <target>` (a container target only
-when the container is open), including the one-carried-item and
-one-open-container pair when that pair is unique.
+text); examinable room scenery adds `examine <scenery name>` using the same
+first alias the parser accepts; gated `put` rows add `put <item> in|on <target>`
+(a container target only when the container is open), including the
+one-carried-item and one-open-container pair when that pair is unique. The
+`help` command and the Help tab own the full manual, so no `help` entry is
+offered here.
 
 Candidates are deduplicated by command string and capped at six in priority
 order Talking, puts, open/close entries, carried items, remaining visible
-room items, then the Here core (`inventory` and `help`, plus `look` when no
-conversation is open), so the remaining visible-item entries outrank the
-core; `truncated` is set when the deduplicated list exceeds six. Groups
-render as Talking, Here and Carrying, with empty groups omitted.
-`CommandReferencePanel` renders the supplied groups and `truncated` flag
-verbatim and derives no entry, name or eligibility itself (§7.1).
+room items, then the Here core (`inventory` plus `look` when no conversation is
+open), so the remaining visible-item entries outrank the
+core; `truncated` is set when the deduplicated list exceeds six. Groups stay
+Talking, Here and Carrying in the view model, with empty groups omitted, but
+`CommandReferencePanel` renders only their entries as buttons. It derives no
+entry, name or eligibility itself and renders no truncation note (§7.1).
 
 `QuizView.passMark` is the authored `quiz.passMark` count.
 `QuizView.remainingWrong` is the wrong answers still affordable in the active

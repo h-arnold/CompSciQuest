@@ -129,12 +129,14 @@ test.describe('first-steps guidance surfaces', () => {
     expect(placement.inAside).toBe(true);
     expect(placement.scoreBeforePanel).toBe(true);
 
-    // FS8-41/44 rendered structure: a <ul> of <li> entries, every entry
-    // a button carrying its command in <code> plus its description text.
+    // FS8-41/44 rendered structure: one button per entry, each carrying only
+    // its command in <code>. Bullets, descriptions, group headings and the
+    // truncation note are no longer rendered in the sidebar.
     const buttons = panel.locator('button');
     const entryCount = await buttons.count();
     expect(entryCount).toBeGreaterThan(0);
-    await expect(panel.locator('ul > li')).toHaveCount(entryCount);
+    await expect(panel.locator('ul, li, p, h3')).toHaveCount(0);
+    expect(await panel.textContent()).not.toContain('Type help for more.');
     for (let index = 0; index < entryCount; index += 1) {
       const button = buttons.nth(index);
       await expect(button).toHaveAttribute('type', 'button');
@@ -142,9 +144,7 @@ test.describe('first-steps guidance surfaces', () => {
       const buttonText = await button.textContent();
       const codeText = await button.locator('code').textContent();
       const code = (codeText ?? '').trim();
-      const rendered = (buttonText ?? '').trim();
-      expect(rendered.startsWith(code)).toBe(true);
-      expect(rendered.slice(code.length).trim().length).toBeGreaterThan(0);
+      expect((buttonText ?? '').trim()).toBe(code);
     }
 
     // FS7-11: the Enter button sits inside .terminal after the input and

@@ -194,7 +194,7 @@ describe('W7R-SCORE-01 real ScoreTracker totals', () => {
       progressTotal: expectedTotal,
       announcedTotals: [9, 9],
       viewScore: expectedTotal,
-      panelHeadline: `Score: ${expectedTotal}`,
+      panelHeadline: `Total score: ${expectedTotal}`,
       finalScore: expectedTotal,
     });
   });

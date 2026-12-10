@@ -62,7 +62,7 @@ test.describe('production composition through the real browser', () => {
     // The room description is produced by the verb handler, not by the echo.
     expect(lines.slice(echoAt + 1).join('\n')).toContain(START_ROOM_TITLE);
     await expect(scorePanel(page)).toBeVisible();
-    await expect(scorePanel(page)).toContainText('Score:');
+    await expect(scorePanel(page)).toContainText('Total score:');
   });
 
   test('E2E-BOOT-18 — consecutive ordinary commands yield one coherent batch each', async ({

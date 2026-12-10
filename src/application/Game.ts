@@ -528,6 +528,9 @@ export function createGame(dependencies: GameDependencies): Game {
           ? []
           : activeTopicsFor(dependencies.bundle, state, actorId);
       const activeQuiz = quizView(state, dependencies.bundle);
+      const roomName = dependencies.bundle.rooms.getById(
+        state.player.position.roomId,
+      )?.title;
       // While a quiz runs a bare number is read as an answer, so the numbered
       // conversation menu is hidden. The talking chrome and quiz view stay.
       const conversation =
@@ -551,6 +554,7 @@ export function createGame(dependencies: GameDependencies): Game {
       return {
         status: state.status,
         position: state.player.position,
+        ...(roomName !== undefined && { roomName }),
         turn: state.turn,
         lives: state.player.lives,
         score: state.score,
