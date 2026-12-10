@@ -29,6 +29,13 @@ export function plainHeading(level: number, label: string): string {
   return `${'#'.repeat(level)} ${label}`;
 }
 
+// A nested entry under an artefact heading is not a heading. CommonMark parses
+// at most six levels, so the entry prints as a bold label that still carries
+// its ID, keeping the text visible instead of a literal `#######` line.
+export function boldLabel(label: string, id: string, suffix = ''): string {
+  return `**${label} (${id})${suffix}**`;
+}
+
 export function traceLine(
   room: string,
   roomId: string,

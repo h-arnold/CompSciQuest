@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { runCli } from '../../tools/content/cli';
 import {
   AREA_ID,
+  ROOM_HALL,
   stdoutOf,
   type Data,
   type RenderRun,
@@ -15,9 +16,19 @@ import {
   r2Io,
   sectionOf,
 } from '../fixtures/questRenderR2';
+import {
+  ACTOR,
+  STATE_READY,
+  duplicateActorQuest,
+  r2bIo,
+} from '../fixtures/questRenderR2b';
 
 function render(quests: readonly Data[], flags: readonly string[] = []) {
   return runCli(['render', AREA_ID, ...flags], r2Io(quests));
+}
+
+function renderR2b(quests: readonly Data[], flags: readonly string[] = []) {
+  return runCli(['render', AREA_ID, ...flags], r2bIo(quests));
 }
 
 function expectOk(run: RenderRun): string {
@@ -74,6 +85,27 @@ describe('quest render dedupe (quests.md §6, §8, P §5.10)', () => {
     // Authored step order: discovery first, puzzle step after.
     expect(out.indexOf('(step-dup-first)')).toBeLessThan(
       out.indexOf('(step-dup-puzzle)'),
+    );
+  });
+
+  it('QR-DUP-03: an actor refed in two steps prints its short entry in full at both appearances', () => {
+    const out = expectOk(renderR2b([duplicateActorQuest()]));
+    const first = sectionOf(out, 'step-actor-first');
+    const second = sectionOf(out, 'step-actor-second');
+
+    for (const appearance of [first, second]) {
+      const actorEntry = sectionOf(appearance, ACTOR);
+      expect(actorEntry).toContain(`the archivist (${ACTOR})`);
+      expect(actorEntry).toContain('Aliases: archivist');
+      expect(actorEntry).toContain(STATE_READY);
+      // The actor short entry is exempt from pointer reduction entirely.
+      expect(actorEntry).not.toContain('Seen earlier under');
+    }
+    // The effective room is not exempt: its second appearance reduces to a
+    // pointer at the first. That pointer is expected and belongs to the room,
+    // never to the actor entry.
+    expect(second).toContain(
+      `Seen earlier under [Binary Hall (${ROOM_HALL})](#binary-hall-room-binary-hall)`,
     );
   });
 });

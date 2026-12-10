@@ -279,7 +279,7 @@ describe('content:render CLI (quests.md §8, P §5.1)', () => {
     expect(positions).toEqual(positions.toSorted((a, b) => a - b));
     expect(lines[positions[6] ?? -1]).toBe(`Room: Binary Hall (${ROOM_HALL})`);
     expect(lines[positions[7] ?? -1]).toBe(
-      `Spec topic: Data types (${SPEC_TOPIC})`,
+      `Spec topic: Data types (${SPEC_TOPIC}) · §1.2.1 · covered`,
     );
     expect(lines[positions[8] ?? -1]).toBe(
       'Teaching: data-types, AO1 taught, AO2 assessed.',

@@ -5,7 +5,12 @@
 // degrades to the kind plus compact JSON rather than dropping silently.
 
 import { asRecord, asText } from '../gates/common.ts';
-import { roomName, type IndexEntry, type RenderIndex } from './index.ts';
+import {
+  roomName,
+  specTopicName,
+  type IndexEntry,
+  type RenderIndex,
+} from './index.ts';
 
 function entryName(
   entry: IndexEntry | undefined,
@@ -48,19 +53,29 @@ function quizLabel(index: RenderIndex, id: string): string {
   return named(entryName(index.quizzes.get(id), id, ['title', 'name']), id);
 }
 
-function stateLabel(index: RenderIndex, id: string): string {
-  return named(
-    entryName(index.actorStates.get(id), id, ['stateDesc', 'specialDesc']),
-    id,
-  );
-}
-
 function nodeLabel(index: RenderIndex, id: string): string {
   return named(entryName(index.nodes.get(id), id, ['title']), id);
 }
 
 function roomLabel(index: RenderIndex, id: string): string {
   return named(roomName(index, id), id);
+}
+
+// The one reference label shared by topic menus, hint targets and quiz actors:
+// every catalogue kind resolves to its name plus ID, or the bare ID when the
+// index has no entry that differs from it. An actor state falls through to its
+// ID: stateDesc and specialDesc are presentation prose owned by the actorStates
+// artefact entry.
+export function referenceLabel(index: RenderIndex, id: string): string {
+  if (index.rooms.has(id)) return roomLabel(index, id);
+  if (index.items.has(id)) return itemLabel(index, id);
+  if (index.actors.has(id)) return actorLabel(index, id);
+  if (index.topics.has(id)) return topicLabel(index, id);
+  if (index.nodes.has(id)) return nodeLabel(index, id);
+  if (index.puzzles.has(id)) return puzzleLabel(index, id);
+  if (index.quizzes.has(id)) return quizLabel(index, id);
+  if (index.specTopics.has(id)) return named(specTopicName(index, id), id);
+  return id;
 }
 
 function compactJson(value: unknown): string {
@@ -120,7 +135,7 @@ export function conditionText(index: RenderIndex, value: unknown): string {
       return `${actorLabel(index, asText(record['actorId']))} knows topic ${topicLabel(index, asText(record['topicId']))}`;
     }
     case 'actor-state': {
-      return `${actorLabel(index, asText(record['actorId']))} in state ${stateLabel(index, asText(record['stateId']))}`;
+      return `${actorLabel(index, asText(record['actorId']))} in state ${asText(record['stateId'])}`;
     }
     case 'in-node': {
       return `${actorLabel(index, asText(record['actorId']))} in node ${nodeLabel(index, asText(record['nodeId']))}`;
@@ -191,7 +206,7 @@ export function effectText(index: RenderIndex, value: unknown): string {
       return `moves the player to ${roomLabel(index, asText(record['roomId']))}: ${asText(record['reason'])}`;
     }
     case 'set-actor-state': {
-      return `sets ${actorLabel(index, asText(record['actorId']))} to state ${stateLabel(index, asText(record['stateId']))}`;
+      return `sets ${actorLabel(index, asText(record['actorId']))} to state ${asText(record['stateId'])}`;
     }
     case 'learn-topic': {
       return `${actorLabel(index, asText(record['actorId']))} learns topic ${topicLabel(index, asText(record['topicId']))}`;

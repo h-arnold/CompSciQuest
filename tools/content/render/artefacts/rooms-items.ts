@@ -1,10 +1,10 @@
-// Room, exit, scenery and item printers for the quest renderer
-// (quests.md §6, §8; quests-renderer plan §5.6, §5.9, §5.10). Every printer is
-// total over malformed catalogue data: a missing field prints the heading with
-// whatever is available and never throws. Covered text fields are driven by the
-// exported VARIANT_TEXT_FIELDS registry, so a new covered field needs no edit.
+// Room, exit, scenery and item printers plus the artefact entry point for the
+// quest renderer (quests.md §6, §8; quests-renderer plan §5.6, §5.9, §5.10).
+// Every printer is total over malformed catalogue data: a missing field prints
+// the heading with whatever is available and never throws. The other domains'
+// printers are dispatched from here so one wrapper owns heading text, first-
+// appearance reduction and the actor exemption.
 
-import type { Condition } from '../../../../src/core/rules/Condition';
 import type { VariantOwnerKind } from '../../../../src/content/VariantTextValidation';
 import {
   asObjectArray,
@@ -13,72 +13,23 @@ import {
   stringList,
 } from '../../gates/common.ts';
 import { conditionText, effectList, itemLabel } from '../conditions.ts';
-import { heading, seenEarlierLine, type DedupeRegistry } from '../markdown.ts';
+import { heading, seenEarlierLine } from '../markdown.ts';
+import { referenceMap, roomName, type ReferenceSlot } from '../index.ts';
 import {
-  referenceMap,
-  roomName,
-  type IndexEntry,
-  type ReferenceSlot,
-  type RenderIndex,
-} from '../index.ts';
-import {
-  coveredFields,
-  variantLines,
+  coveredTextLines,
   variantOnlyLines,
   type VariantTextOptions,
 } from '../variants.ts';
-
-export interface ArtefactRenderOptions {
-  readonly index: RenderIndex;
-  readonly dedupe: DedupeRegistry;
-  readonly isSlice: boolean;
-  readonly isSelected: (when: Condition) => boolean;
-}
-
-function textOr(value: unknown, fallback: string): string {
-  const text = asText(value);
-  return text.length === 0 ? fallback : text;
-}
-
-function aliasName(value: unknown): string {
-  if (typeof value === 'string') return value;
-  const record = asRecord(value);
-  return record === undefined ? '' : asText(record['name']);
-}
-
-function aliasNames(value: unknown): readonly string[] {
-  return Array.isArray(value)
-    ? value.map((entry) => aliasName(entry)).filter((name) => name.length > 0)
-    : [];
-}
-
-function labelOf(
-  slot: ReferenceSlot,
-  id: string,
-  entry: IndexEntry | undefined,
-): string {
-  const data = entry?.data ?? {};
-  switch (slot) {
-    case 'rooms': {
-      return textOr(data['title'], id);
-    }
-    case 'items': {
-      return textOr(data['name'], id);
-    }
-    case 'scenery': {
-      return aliasNames(data['aliases'])[0] ?? id;
-    }
-    case 'actors': {
-      return textOr(data['displayName'], textOr(data['name'], id));
-    }
-    case 'topics': {
-      return textOr(data['prompt'], id);
-    }
-    default: {
-      return textOr(data['title'], textOr(data['name'], id));
-    }
-  }
-}
+import {
+  actorEntryLines,
+  actorStateLines,
+  nodeLines,
+  topicBodyLines,
+} from './actors-topics.ts';
+import { hazardLines, hintLines } from './hazards-hints.ts';
+import { aliasNames, slotLabel } from './labels.ts';
+import type { ArtefactRenderOptions } from './options.ts';
+import { puzzleLines, quizLines } from './puzzles-quizzes.ts';
 
 function ownerKindOf(slot: ReferenceSlot): VariantOwnerKind | undefined {
   switch (slot) {
@@ -109,19 +60,6 @@ function variantOptions(
     isSelected: options.isSelected,
     ...(shouldResolveMarkers && { resolveMarkers: true }),
   };
-}
-
-// Every covered text field for one owner kind through the VARIANT_TEXT_FIELDS
-// registry, so a new covered field prints with no edit here (P §5.6).
-function coveredTextLines(
-  ownerKind: VariantOwnerKind,
-  data: Readonly<Record<string, unknown>>,
-  options: ArtefactRenderOptions,
-  shouldResolveMarkers: boolean,
-): readonly string[] {
-  return coveredFields(ownerKind, data).flatMap((covered) =>
-    variantLines(covered.value, variantOptions(options, shouldResolveMarkers)),
-  );
 }
 
 // --- Exits and rooms -------------------------------------------------------
@@ -160,7 +98,9 @@ function roomLines(
   data: Readonly<Record<string, unknown>>,
   options: ArtefactRenderOptions,
 ): readonly string[] {
-  const lines: string[] = [...coveredTextLines('room', data, options, true)];
+  const lines: string[] = [
+    ...coveredTextLines('room', data, variantOptions(options, true)),
+  ];
   const exits = asObjectArray(data['exits']);
   for (const exit of exits) {
     lines.push(...exitLines(exit, options));
@@ -228,7 +168,7 @@ function itemLines(
   return [
     ...(aliases.length === 0 ? [] : [`Aliases: ${aliases.join(', ')}`]),
     ...(summary.length === 0 ? [] : [`Item: ${summary.join(' · ')}`]),
-    ...coveredTextLines('item', data, options, false),
+    ...coveredTextLines('item', data, variantOptions(options, false)),
     ...targetedUseLines(data, options),
     ...targetedPutLines(data, options),
   ];
@@ -246,7 +186,9 @@ function sceneryLines(
   ];
   const aliases = aliasNames(data['aliases']);
   if (aliases.length > 0) lines.push(`Aliases: ${aliases.join(', ')}`);
-  lines.push(...coveredTextLines('scenery', data, options, false));
+  lines.push(
+    ...coveredTextLines('scenery', data, variantOptions(options, false)),
+  );
   return lines;
 }
 
@@ -277,6 +219,48 @@ function repeatedLines(
   return lines;
 }
 
+function bodyLines(
+  slot: ReferenceSlot,
+  data: Readonly<Record<string, unknown>>,
+  options: ArtefactRenderOptions,
+): readonly string[] {
+  switch (slot) {
+    case 'rooms': {
+      return roomLines(data, options);
+    }
+    case 'items': {
+      return itemLines(data, options);
+    }
+    case 'scenery': {
+      return sceneryLines(data, options);
+    }
+    case 'actors': {
+      return actorEntryLines(data);
+    }
+    case 'actorStates': {
+      return actorStateLines(data);
+    }
+    case 'topics': {
+      return topicBodyLines(data, options);
+    }
+    case 'nodes': {
+      return nodeLines(data, options);
+    }
+    case 'puzzles': {
+      return puzzleLines(data, options);
+    }
+    case 'quizzes': {
+      return quizLines(data, options);
+    }
+    case 'hazards': {
+      return hazardLines(data, options);
+    }
+    case 'hints': {
+      return hintLines(data, options);
+    }
+  }
+}
+
 export function artefactLines(
   slot: ReferenceSlot,
   id: string,
@@ -284,7 +268,7 @@ export function artefactLines(
   options: ArtefactRenderOptions,
 ): readonly string[] {
   const entry = referenceMap(options.index, slot).get(id);
-  const label = labelOf(slot, id, entry);
+  const label = slotLabel(slot, id, entry);
   const headingText = `${label} (${id})`;
   const lines: string[] = [heading(level, label, id)];
   const first =
@@ -295,23 +279,6 @@ export function artefactLines(
     lines.push(...repeatedLines(slot, id, first, options));
     return lines;
   }
-  const data = entry?.data ?? {};
-  switch (slot) {
-    case 'rooms': {
-      lines.push(...roomLines(data, options));
-      break;
-    }
-    case 'items': {
-      lines.push(...itemLines(data, options));
-      break;
-    }
-    case 'scenery': {
-      lines.push(...sceneryLines(data, options));
-      break;
-    }
-    default: {
-      break;
-    }
-  }
+  lines.push(...bodyLines(slot, entry?.data ?? {}, options));
   return lines;
 }

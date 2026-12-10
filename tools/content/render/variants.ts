@@ -80,6 +80,18 @@ export function substituteMarkers(index: RenderIndex, text: string): string {
   );
 }
 
+// Every covered text field for one owner kind through the VARIANT_TEXT_FIELDS
+// registry, so a new covered field prints with no printer edit (P §5.6).
+export function coveredTextLines(
+  ownerKind: VariantOwnerKind,
+  owner: Readonly<Record<string, unknown>>,
+  options: VariantTextOptions,
+): readonly string[] {
+  return coveredFields(ownerKind, owner).flatMap((covered) =>
+    variantLines(covered.value, options),
+  );
+}
+
 // A covered text field: plain string verbatim, block as variants in authored
 // order then the default under `Default`, malformed value as nothing.
 export function variantLines(

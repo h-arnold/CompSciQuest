@@ -57,6 +57,7 @@ export interface GroupNode {
   readonly outline: string;
   readonly effectiveRoom: string;
   readonly effectiveNarrativePoint?: NarrativePoint;
+  readonly hazards: readonly string[];
   readonly chains: readonly ChainNode[];
 }
 
@@ -76,6 +77,7 @@ export interface QuestNode {
   readonly teaching?: string;
   readonly completesWith: string;
   readonly notYetRefed: boolean;
+  readonly hazards: readonly string[];
   readonly entries: readonly EntryNode[];
 }
 
@@ -178,6 +180,22 @@ function referencesOf(
     references[slot] = ids;
   }
   return references as References;
+}
+
+// Quest- and group-charged hazards are primary homes like step refs, so an
+// unresolved ID is reported the same way (quests.md §6).
+function hazardsOf(
+  context: Context,
+  raw: Record<string, unknown>,
+  entry: string,
+): readonly string[] {
+  const hazards = stringList(raw['hazards']);
+  for (const hazard of hazards) {
+    if (!context.index.hazards.has(hazard)) {
+      report(context, entry, `hazard '${hazard}' does not resolve`);
+    }
+  }
+  return hazards;
 }
 
 function finalCandidates(entries: readonly EntryNode[]): readonly StepNode[] {
@@ -329,6 +347,7 @@ function walkGroup(
     outline,
     effectiveRoom: room,
     ...(point !== undefined && { effectiveNarrativePoint: point }),
+    hazards: hazardsOf(context, raw, entry),
     chains,
   };
 }
@@ -472,6 +491,7 @@ function walkQuest(
     ...(teaching !== undefined && { teaching }),
     completesWith,
     notYetRefed: !hasCompletingReference,
+    hazards: hazardsOf(context, raw, entry),
     entries,
   };
 }
