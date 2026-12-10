@@ -50,5 +50,8 @@ export class ConversationPanel {
       list.append(item);
     }
     this.element.append(list);
+    const hint = document.createElement('p');
+    hint.textContent = 'Type a number and press Enter, or click a line.';
+    this.element.append(hint);
   }
 }
