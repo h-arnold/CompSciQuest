@@ -7,12 +7,11 @@ or reviewer can see how rooms, items, scenery, actors, topics, puzzles,
 quizzes, hazards and hints combine before relying on any one card in
 isolation.
 
-**Status:** Draft contract. The `quest` schema kind, the scaffold file, the
-`quest-content` validation gate and the Markdown renderer specified here are
-not yet implemented. Until the implementing slice lands, no `quests.yaml`
-exists in the card set and nothing in this document describes running
-behaviour. The shape, field rules and renderer specification below are the
-settled design the slice must implement.
+**Status:** Draft contract. The `quest` schema kind and the scaffold file are
+implemented. The `quest-content` validation gate and the Markdown renderer
+specified here are still outstanding, and no `quests.yaml` exists in the card
+set yet. The shape, field rules and renderer specification below are the
+settled design the remaining slices must implement.
 
 Rule map: [purpose and limits](#1-purpose-and-limits), [model](#2-model),
 [card envelope](#3-card-envelope), [root narrative fields](#4-root-narrative-fields),

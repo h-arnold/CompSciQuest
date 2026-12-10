@@ -11,6 +11,7 @@ const KINDS = [
   'puzzle',
   'hazard',
   'hint',
+  'quest',
   'spec-topics',
 ] as const;
 
@@ -163,6 +164,7 @@ export const cardShape = z
     puzzles: entriesShape,
     hazards: entriesShape,
     hintSequences: entriesShape,
+    quests: entriesShape,
     topics: entriesShape,
   })
   .passthrough();

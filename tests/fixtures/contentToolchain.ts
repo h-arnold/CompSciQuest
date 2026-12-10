@@ -286,6 +286,7 @@ export const QUIZZES_PATH = `${AREA_ID}/quizzes.yaml`;
 export const PUZZLES_PATH = `${AREA_ID}/puzzles.yaml`;
 export const HAZARDS_PATH = `${AREA_ID}/hazards.yaml`;
 export const HINTS_PATH = `${AREA_ID}/hints.yaml`;
+export const QUESTS_PATH = `${AREA_ID}/quests.yaml`;
 export const SPEC_TOPICS_PATH = 'spec-topics.yaml';
 
 const ROOMS_YAML = `kind: area
@@ -463,6 +464,33 @@ hintSequences:
         unlock:
           { kind: counter-at-least, key: turns-since:puzzle-sort-types, value: 3 }
     cooldownTurns: 2
+`;
+
+// A quest card exercising the passthrough entry shape: a group with chains, a
+// chain with steps and a step with refs. quests.md §3-§4 owns the envelope.
+export const QUESTS_YAML = `kind: quest
+areaId: ${AREA_ID}
+status: draft
+
+quests:
+  - id: quest-binary-hall
+    room: room-binary-hall
+    specTopics: [data-types]
+    completesWith: puzzle-sort-types
+    steps:
+      - id: group-bins
+        narrativePoint: startingPoint
+        outline: Read each bin and its sample.
+        chains:
+          - id: chain-integers
+            room: room-binary-hall
+            outline: Sort the whole-number samples.
+            steps:
+              - id: step-integer-sample
+                outline: Put the whole number in its bin.
+                refs:
+                  items: [item-register-cache]
+                  puzzles: [puzzle-sort-types]
 `;
 
 const SPEC_TOPICS_YAML = `kind: spec-topics

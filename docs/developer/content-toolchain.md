@@ -10,7 +10,7 @@ narrative principles own voice and frame, and
 
 | Command                              | Does                                                               |
 | ------------------------------------ | ------------------------------------------------------------------ |
-| `npm run content:scaffold -- <area>` | Write the six YAML cards for an area (§3).                         |
+| `npm run content:scaffold -- <area>` | Write the seven YAML cards for an area (§3).                       |
 | `npm run content:validate`           | Parse every card and run the schema checks and nine gates (§4).    |
 | `npm run content:generate`           | Validate, then emit the committed TypeScript catalogues (§5).      |
 | `npm run content:graph`              | Validate, then emit only the interaction graph (§8).               |
@@ -29,8 +29,8 @@ recorded on its card; writers propose new IDs and aliases for editor approval
 [shared-rules.md](shared-rules.md). Each kind's card shape is owned by its
 contract doc: [areas](areas.md#7-card-format),
 [npcs](npcs.md#8-npc-card-format), [combat](combat.md#6-card-format),
-[puzzles](puzzles.md#7-card-format), [hazards](hazards.md#7-card-format) and
-[hints](hints.md#6-card-format).
+[puzzles](puzzles.md#7-card-format), [hazards](hazards.md#7-card-format),
+[hints](hints.md#6-card-format) and [quests](quests.md#3-card-envelope).
 
 `tools/content/schema.ts` parses each card with the `yaml` package and applies
 the Zod envelope in `tools/content/schema/shapes.ts`: `kind` enum, optional
@@ -162,12 +162,12 @@ generation before validation passes) is stated in §4.
 
 ## 3. Scaffolds
 
-`npm run content:scaffold -- <area-id>` writes the six cards (`rooms`,
-`npcs`, `quizzes`, `puzzles`, `hazards`, `hints`) for that area. Refusal is
-all-or-nothing: if any target exists, nothing is written and the refused files
-are listed, unless `--force` is given. The rooms card seeds `todo`
-placeholders for names, descriptions and a start room; the other five are
-empty collections annotated with their required fields and rule IDs.
+`npm run content:scaffold -- <area-id>` writes the seven cards (`rooms`,
+`npcs`, `quizzes`, `puzzles`, `hazards`, `hints`, `quests`) for that area.
+Refusal is all-or-nothing: if any target exists, nothing is written and the
+refused files are listed, unless `--force` is given. The rooms card seeds
+`todo` placeholders for names, descriptions and a start room; the other six
+are empty collections annotated with their required fields and rule IDs.
 
 Two optional flags describe a world explicitly:
 

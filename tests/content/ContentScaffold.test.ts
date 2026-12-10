@@ -9,6 +9,7 @@ import {
   NPCS_PATH,
   PUZZLES_PATH,
   expectSameMembers,
+  QUESTS_PATH,
   QUIZZES_PATH,
   ROOMS_PATH,
   SPEC_TOPICS_PATH,
@@ -23,6 +24,7 @@ const PER_AREA_PATHS = [
   PUZZLES_PATH,
   HAZARDS_PATH,
   HINTS_PATH,
+  QUESTS_PATH,
 ] as const;
 
 async function expectScaffoldKind(path: string, kind: string): Promise<void> {
@@ -150,6 +152,45 @@ describe('content:scaffold (content-toolchain.md §3)', () => {
     expect(otherRooms).toContain(`worldId: ${world.id}`);
   });
 
+  it('QR-R0-03: quests scaffold carries its envelope, contract pointer and D2/D4 rules; one present target refuses all', async () => {
+    const { scaffoldArea } = await loadScaffolder();
+    const { parseCardSet } = await loadSchema();
+    const io = new MemoryContentIo();
+
+    const first = scaffoldArea(AREA_ID, {}, io);
+    expectSameMembers(first.written, [...PER_AREA_PATHS]);
+
+    const text = io.contentOf(QUESTS_PATH);
+    expect(
+      text,
+      'the quests scaffold header must print the singular kind quest',
+    ).toContain('kind: quest');
+    expect(
+      /^#.*docs\/developer\/quests\.md/mu.test(text),
+      'the quests scaffold must carry a contract pointer comment',
+    ).toBe(true);
+    expect(text, 'the quests scaffold must name rule D2').toMatch(/\bD2\b/u);
+    expect(text, 'the quests scaffold must name rule D4').toMatch(/\bD4\b/u);
+
+    const parsed = parseCardSet({ files: io.writes });
+    const questsCard = parsed.parsed[QUESTS_PATH];
+    expect(questsCard?.['kind']).toBe('quest');
+    expect(questsCard?.['areaId']).toBe(AREA_ID);
+    expect(questsCard?.['status']).toBe('draft');
+    expect(questsCard?.['quests']).toEqual([]);
+
+    // A later run with one target present must write nothing and list the
+    // refused files, leaving every existing file byte-identical.
+    const onePresent = new MemoryContentIo([{ path: QUESTS_PATH, text }]);
+    const before = onePresent.snapshot();
+    const second = scaffoldArea(AREA_ID, {}, onePresent);
+    expect(second.written, 'an existing target must block every write').toEqual(
+      [],
+    );
+    expect(second.refused).toContain(QUESTS_PATH);
+    expect(onePresent.snapshot(), 'refusal must change no file').toBe(before);
+  });
+
   it('CT-SCAFFOLD-KIND-01: rooms scaffold emits the area kind and no kind shape finding', async () => {
     await expectScaffoldKind(ROOMS_PATH, 'area');
   });
@@ -172,5 +213,9 @@ describe('content:scaffold (content-toolchain.md §3)', () => {
 
   it('CT-SCAFFOLD-KIND-06: hints scaffold emits the hint kind and no kind shape finding', async () => {
     await expectScaffoldKind(HINTS_PATH, 'hint');
+  });
+
+  it('CT-SCAFFOLD-KIND-07: quests scaffold emits the quest kind and no kind shape finding', async () => {
+    await expectScaffoldKind(QUESTS_PATH, 'quest');
   });
 });
