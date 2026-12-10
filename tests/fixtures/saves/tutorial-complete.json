@@ -235,55 +235,55 @@
     },
     "npcs": {
       "npc-relay-engineer": {
-        "stateId": "actorstate-ready",
+        "stateId": "actorstate-engineer-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}
       },
       "npc-bin-warden": {
-        "stateId": "actorstate-ready",
+        "stateId": "actorstate-warden-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}
       },
       "npc-carry-surveyor": {
-        "stateId": "actorstate-ready",
+        "stateId": "actorstate-surveyor-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}
       },
       "npc-character-registrar": {
-        "stateId": "actorstate-ready",
+        "stateId": "actorstate-registrar-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}
       },
       "npc-mosaic-framer": {
-        "stateId": "actorstate-ready",
+        "stateId": "actorstate-framer-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}
       },
       "npc-wave-sampler": {
-        "stateId": "actorstate-ready",
+        "stateId": "actorstate-sampler-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}
       },
       "npc-capacity-auditor": {
-        "stateId": "actorstate-ready",
+        "stateId": "actorstate-auditor-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}
       },
       "npc-archive-packer": {
-        "stateId": "actorstate-ready",
+        "stateId": "actorstate-packer-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}
       },
       "npc-predecessor": {
-        "stateId": "actorstate-ready",
+        "stateId": "actorstate-predecessor-ready",
         "knownTopics": [],
         "inventory": [],
         "topicUses": {}

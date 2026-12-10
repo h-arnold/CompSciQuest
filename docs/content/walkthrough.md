@@ -45,6 +45,13 @@ still needs its completion source.
 | `data-compression`               | `quiz-relay-compression` onPass and `puzzle-bale-the-archive` onSolve (steps 13 to 15)                             |
 | `logical-operators` (Zone B, W5) | every Boole puzzle onSolve and every Boole quiz onPass (§8 steps 21–29)                                            |
 
+Where both a quiz `onPass` and a puzzle `onSolve` carry `complete-topic` for the
+same Relay Tower topic, the quiz pass normally lands first in play, so the topic
+completion notice fires there. Scoring is per achievement
+(`application-and-ui.md` §10): the quiz pass awards its point at the pass and
+the puzzle awards its point at completion, with no second completion notice.
+The gate flags are unaffected by that ordering.
+
 With the Zone B row the authored win set is **nine `covered`
 topics**. The end state is §8 step 33, because the win check also requires
 every covered-topic quiz with questions to have been passed, and Zone B's seven
@@ -437,8 +444,8 @@ switch-to-bit`. `topic-engineer-lever-clue` carries the stamped line. The
 3. **USE the clock key on the operating lever here.** The matched `targetedUses`
    row writes `master-set` and `gallery-cooled` in one unscored rehearsal with an
    in-world message. This opens the gallery's `up` arch to the hall.
-4. **Up → `room-relay-hall`** (gate `master-set`). Read the painted route diagram
-   and five arches. Take `item-type-legend`, `item-carry-token` and
+4. **Up → `room-relay-hall`** (gate `master-set`). Read the floor diagram
+   showing five ways out. Take `item-type-legend`, `item-carry-token` and
    `item-boolean-type-tag`. Ask `npc-predecessor` for
    `topic-predecessor-duck-handover`, transferring `item-superposition-duck` as a
    delighted comic beat with no lesson, score or gate. Talk to
@@ -449,11 +456,13 @@ switch-to-bit`. `topic-engineer-lever-clue` carries the stamped line. The
 5. **Down → gallery. USE `item-boolean-type-tag` on `item-training-bit-switch`**
    → `boolean-bit-linked`, the C1 quest action in the ancestor room. Solve
    `puzzle-bin-the-values`, which requires both `type-sorted` and
-   `boolean-bit-linked`, with `complete-topic data-types`. Return `up` to the
-   hall.
+   `boolean-bit-linked`, with `complete-topic data-types` (the quiz pass at
+   step 4 already completed the topic and awarded its point there, so the
+   puzzle awards its own point without a second completion notice). Return
+   `up` to the hall.
 6. **North → `room-counting-deck`** (ungated). Carrying the carry token taken in
    the hall prevents `hazard-carry-surge`, whose hall tape telegraph is `A stuck
-lamp drips spare ones into a tray.` No life is lost. Talk to
+lamp drips carried ones into a tray.` No life is lost. Talk to
    `npc-carry-surveyor`: `topic-surveyor-conversion-lesson` starts
    `quiz-relay-conversion` with `complete-topic number-conversion`;
    `topic-surveyor-lamp-clue` and `topic-surveyor-quest-c2` explain the integer
@@ -479,14 +488,18 @@ lamp drips spare ones into a tray.` No life is lost. Talk to
    Solve `puzzle-verify-the-glyphs` (`glyphs-verified` plus
    `character-code-binary`) with `complete-topic character-representation`, then
    `puzzle-frame-the-mosaic` (`mosaic-framed` plus `pixel-colour-binary`) with
-   `complete-topic graphics-representation`.
+   `complete-topic graphics-representation` (both topics already completed and
+   scored by their quiz passes at step 7, so each puzzle awards its own
+   point). If the tile was framed at step 7, the colour
+   chip action here completes the frame puzzle and the file-marks puzzle in the
+   same turn, awarding the two puzzles' points together.
 9. **South → hall. East → racks.** Solve `puzzle-file-the-marks`, which requires
-   `glyphs-verified`, `mosaic-framed` and `pixel-colour-binary`, so both the
-   character mark and the image mark are on record, writing `marks-done`. This
+   `glyphs-verified`, `mosaic-framed` and `pixel-colour-binary`, so all three
+   mark-racks actions are done, writing `marks-done`. This
    opens the hall's south arch.
 10. **South → `room-signal-vault`** (gate `marks-done`). Carrying the capacity
-    rule prevents `hazard-bit-rot`, whose hall notice telegraph is `Flaking
- labels and a dry smell.` No life is lost. Take `item-tone-wedge`,
+    rule prevents `hazard-bit-rot`, whose hall notice telegraph is `Labels
+ flake. Shelf labels must be sealed with the capacity rule.` No life is lost. Take `item-tone-wedge`,
     `item-depth-comparison-card` and `item-capacity-comparison-slip`. Talk to
     `npc-wave-sampler` and `npc-capacity-auditor`: their teaching topics start
     `quiz-relay-sound` and `quiz-relay-capacity`, and their clue topics send the
@@ -501,11 +514,17 @@ lamp drips spare ones into a tray.` No life is lost. Talk to
     `puzzle-sample-the-wave` (`wave-sampled` plus `bit-depth-sound-image`)
     completes with `complete-topic sound-representation`, and
     `puzzle-climb-the-ladder` (`capacity-sealed` plus `storage-units-image`)
-    completes with `complete-topic data-storage-units`. The byte-upward
-    multiplier is taught before either is attempted. Return west to the hall.
+    completes with `complete-topic data-storage-units` (both topics already
+    completed and scored by their quiz passes at step 10, so each puzzle
+    awards its own point without a second notice). The lift door gate needs
+    only `wave-sampled` and
+    `capacity-sealed` from step 10, so it can open before these comparison
+    actions. The byte-upward multiplier is taught before either is attempted.
+    Return west to the hall.
 12. **`puzzle-sign-the-signals`** (`wave-sampled` plus `capacity-sealed`) writes
-    `signals-done`. The sign off fires when both base results are on record, and
-    a player who stalls is missing one of them. This opens the hall's `in` arch.
+    `signals-done` when a clean sample has been taken and the shelves are
+    sealed, and a player who stalls is missing one of those two actions. This
+    opens the hall's `in` arch.
 13. **In → `room-archive-loft`** (gate `signals-done`). Take `item-bale-cord` and
     `item-ratio-measure`. Talk to `npc-archive-packer`:
     `topic-packer-compression-lesson` starts `quiz-relay-compression` with
@@ -516,7 +535,10 @@ lamp drips spare ones into a tray.` No life is lost. Talk to
     `item-capacity-ladder` → C7's `ratio-size-units`, the ratio link to the
     taught capacity chain. Return `north` to the hall and `in` to the loft.
 15. **Solve `puzzle-bale-the-archive`** (`archive-packed` plus
-    `ratio-size-units`) with `complete-topic data-compression`.
+    `ratio-size-units`) with `complete-topic data-compression` (the quiz pass at
+    step 13 already completed the topic and awarded its point there, so the
+    puzzle awards its own point). The west exit itself opened at step 13 when
+    the cord was tied.
 16. **West → `room-1-2-concourse`** (gate `archive-packed`), then **west →
     `room-network-hub`** (ungated dome exit). Every Relay Tower topic has a
     completion source and the zone can be left cleanly.
