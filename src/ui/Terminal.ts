@@ -1,10 +1,11 @@
 // Bounded command history and input (application-and-ui.md §7.2). The Terminal
-// owns only input and history; echoing, meta interception and batch rendering
-// are supplied by GameWindow as one callback.
+// owns only input, history and the Enter button; echoing, meta interception
+// and batch rendering are supplied by GameWindow as one callback.
 const HISTORY_LIMIT = 50;
 
 export class Terminal {
   private readonly input: HTMLInputElement;
+  private readonly enterButton: HTMLButtonElement;
   private readonly onCommand: (raw: string) => void;
   private readonly history: string[] = [];
   private cursor = 0;
@@ -19,19 +20,27 @@ export class Terminal {
     this.input.addEventListener('keydown', (event) => {
       this.handleKey(event);
     });
-    this.element.append(this.input);
+    this.input.addEventListener('input', () => {
+      this.syncEnterButton();
+    });
+    this.enterButton = document.createElement('button');
+    this.enterButton.setAttribute('type', 'button');
+    this.enterButton.className = 'terminal-enter';
+    this.enterButton.textContent = 'Enter';
+    this.enterButton.disabled = true;
+    this.enterButton.addEventListener('click', () => {
+      this.submit();
+    });
+    this.element.append(this.input, this.enterButton);
+  }
+
+  private syncEnterButton(): void {
+    this.enterButton.disabled = this.input.value.trim() === '';
   }
 
   private handleKey(event: KeyboardEvent): void {
     if (event.key === 'Enter') {
-      const raw = this.input.value;
-      this.input.value = '';
-      this.history.push(raw);
-      if (this.history.length > HISTORY_LIMIT) {
-        this.history.shift();
-      }
-      this.cursor = this.history.length;
-      this.onCommand(raw);
+      this.submit();
       return;
     }
     if (event.key === 'ArrowUp') {
@@ -40,6 +49,7 @@ export class Terminal {
       if (entry !== undefined) {
         this.input.value = entry;
       }
+      this.syncEnterButton();
       return;
     }
     if (event.key !== 'ArrowDown') {
@@ -47,5 +57,19 @@ export class Terminal {
     }
     this.cursor = Math.min(this.history.length, this.cursor + 1);
     this.input.value = this.history[this.cursor] ?? '';
+    this.syncEnterButton();
+  }
+
+  submit(): void {
+    const raw = this.input.value;
+    this.input.value = '';
+    this.history.push(raw);
+    if (this.history.length > HISTORY_LIMIT) {
+      this.history.shift();
+    }
+    this.cursor = this.history.length;
+    this.syncEnterButton();
+    this.onCommand(raw);
+    this.input.focus();
   }
 }

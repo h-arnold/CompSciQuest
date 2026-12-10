@@ -498,8 +498,14 @@ aside[hidden],
   cursor: pointer;
 }
 
+.terminal {
+  display: flex;
+  gap: 0.4rem;
+}
+
 .terminal input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   padding: 0.5rem;
   box-sizing: border-box;
   border: 1px solid var(--border);
@@ -517,11 +523,18 @@ aside[hidden],
 .titlebar button,
 .save-controls button,
 .slots-panel button,
-.title-overlay button {
+.title-overlay button,
+.terminal-enter {
   padding: 0.4rem 0.6rem;
   border: 1px solid var(--border);
   background: var(--panel-bg);
   cursor: pointer;
+}
+
+.terminal-enter:disabled {
+  color: var(--border);
+  background: var(--bg);
+  cursor: default;
 }
 
 /* The pressed theme toggle mirrors the selected-tab treatment: an accent
