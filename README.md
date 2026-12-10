@@ -42,6 +42,8 @@ CompSciQuest is played by typing plain commands at the prompt:
   little score.
 - `save` and its import/export commands manage saves; the game also autosaves
   to its own slot.
+- A speaker button reads the latest response aloud, and `Auto-read` reads each
+  new response. Spoken-word highlighting is best effort.
 
 Progress is gated by understanding, not keys. Quizzes are challenges issued by
 in-world characters and puzzles are tasks that use the concept — wiring a

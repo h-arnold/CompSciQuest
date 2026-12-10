@@ -94,13 +94,11 @@ export class OutputLog {
     return first;
   }
 
-  appendMarkdown(lines: readonly string[]): HTMLElement | undefined {
-    let first: HTMLElement | undefined;
-    for (const line of lines) {
-      const appended = appendMarkdownBlock(this.element, line);
-      first ??= appended;
-    }
-    return first;
+  // Returns every wrapper in line order: the read-aloud turn index reads the
+  // exact rendered text nodes, so the caller needs all of them, not just the
+  // first.
+  appendMarkdown(lines: readonly string[]): readonly HTMLElement[] {
+    return lines.map((line) => appendMarkdownBlock(this.element, line));
   }
 
   clear(): void {

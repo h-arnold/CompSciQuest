@@ -53,6 +53,11 @@ export interface SaveDto {
 Every slot stores the same `SaveDto` envelope as the live save. The schema
 version stays at `1`, and slots add no persisted field to the DTO.
 
+UI preferences use their own keys beside the save keys:
+`compsciquest:theme:v1` and `compsciquest:read-aloud:v1`. They never enter a
+`SaveDto`, a slot or the JSON export, and
+[application-and-ui.md §7.1](application-and-ui.md#71-dom-layout) owns them.
+
 ## 3. Persisted shape (canonical)
 
 ### 3.1 Top-level DTO

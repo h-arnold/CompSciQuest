@@ -33,6 +33,8 @@ import {
 import { noOpSlotStubs } from '../fixtures/slots';
 import {
   findButton,
+  inertHighlightPort,
+  inertSpeechPort,
   installFakeDocument,
   restoreDocument,
   type FakeElement,
@@ -115,6 +117,8 @@ function mountWindow(fixture: AuthoredFixture): GameWindow {
     loadResult: { ok: false, reason: 'invalid-json' },
     downloadFile: noop,
     openSaveFile: async () => '',
+    speech: inertSpeechPort(),
+    highlight: inertHighlightPort(),
   });
 }
 

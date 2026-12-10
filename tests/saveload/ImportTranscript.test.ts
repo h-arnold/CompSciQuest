@@ -27,6 +27,8 @@ import { FixedClock, makeEnvelope } from '../fixtures/persistence';
 import {
   findButton,
   flush,
+  inertHighlightPort,
+  inertSpeechPort,
   installFakeDocument,
   restoreDocument,
   type FakeElement,
@@ -72,6 +74,8 @@ function mountWindow(
     loadResult: { ok: false, reason: 'invalid-json' },
     downloadFile: noop,
     openSaveFile,
+    speech: inertSpeechPort(),
+    highlight: inertHighlightPort(),
   });
 }
 
