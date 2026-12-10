@@ -18,6 +18,8 @@ import { HintPanel } from './HintPanel';
 import { loadFailureMessage } from './loadFailureMessage';
 import { OutputLog } from './OutputLog';
 import { QuizPanel } from './QuizPanel';
+import { ReadAloud } from './readAloud/ReadAloud';
+import type { HighlightPort, SpeechPort } from './readAloud/ports';
 import { SaveControls, type SaveActions } from './SaveControls';
 import { ScorePanel } from './ScorePanel';
 import { SlotsPanel } from './SlotsPanel';
@@ -34,6 +36,8 @@ export interface GameWindowDependencies {
   readonly loadResult: LoadResult;
   readonly downloadFile: (filename: string, text: string) => void;
   readonly openSaveFile: () => Promise<string>;
+  readonly speech: SpeechPort;
+  readonly highlight: HighlightPort;
   readonly themeToggle?: HTMLElement;
 }
 
@@ -43,6 +47,10 @@ export class GameWindow {
   private readonly loadResult: LoadResult;
   private readonly actions: SaveActions;
   private readonly outputLog = new OutputLog();
+  private readonly readAloud: ReadAloud;
+  // Wrappers appended since the last turn reset, in reading order. The index
+  // that reads them is owned by ReadAloud, never by this window.
+  private readonly turnRendered: HTMLElement[] = [];
   private readonly conversationPanel = new ConversationPanel((index) => {
     this.handleCommand(String(index));
     this.terminal.focus();
@@ -103,6 +111,11 @@ export class GameWindow {
     }
 
     this.actions = this.makeActions(dependencies.openSaveFile);
+    this.readAloud = new ReadAloud({
+      speech: dependencies.speech,
+      highlight: dependencies.highlight,
+      storage: dependencies.storage,
+    });
     this.scorePanel = new ScorePanel(this.game);
     this.slotsPanel = new SlotsPanel(this.actions);
     this.gamePanel = document.createElement('div');
@@ -156,7 +169,7 @@ export class GameWindow {
         this.continueGame();
       },
       () => {
-        this.game.newGame();
+        this.newGame();
       },
     );
     this.element.append(
@@ -185,6 +198,7 @@ export class GameWindow {
       // failed import publishes only a message and keeps the old transcript.
       if (this.pendingImport && event.type === 'room-entered') {
         this.pendingImport = false;
+        this.resetTurnState();
         this.outputLog.clear();
       }
       this.renderBatch([event]);
@@ -204,6 +218,7 @@ export class GameWindow {
 
   private mountWorkspace(): void {
     this.main.append(
+      this.readAloud.element,
       this.outputLog.element,
       this.conversationPanel.element,
       this.quizPanel.element,
@@ -263,61 +278,99 @@ export class GameWindow {
     const setStatus = (message: string): void => {
       this.statusElement.textContent = message;
     };
+    // One lifecycle for every synchronous meta action, whether it came from a
+    // SaveControls button, a slot button or a typed alias: stop speech, drop
+    // the previous turn's wrappers, run, then point the play button at the new
+    // output. It never auto-reads (docs/feature-plans/read-aloud.md, "Wiring").
+    const runMetaAction = (action: () => void): void => {
+      this.readAloud.stop();
+      this.turnRendered.length = 0;
+      action();
+      this.readAloud.setTurn(this.turnRendered);
+    };
+    const submitMeta = (command: string): void => {
+      runMetaAction(() => {
+        this.game.submit(command);
+      });
+    };
     return {
       setStatus,
       save: () => {
-        this.game.submit('save');
+        submitMeta('save');
       },
       saveSlot: (slot: number) => {
-        this.game.submit(`save ${slot}`);
+        submitMeta(`save ${slot}`);
       },
       load: () => {
-        this.game.submit('load');
+        submitMeta('load');
       },
       loadSlot: (bank: SlotBank, slot: number) => {
-        this.game.submit(
-          bank === 'auto' ? `load auto ${slot}` : `load ${slot}`,
-        );
+        submitMeta(bank === 'auto' ? `load auto ${slot}` : `load ${slot}`);
       },
       download: () => {
-        this.game.submit('download');
+        submitMeta('download');
       },
+      // Async lifecycle of its own: the picker may be cancelled, and a failed
+      // import keeps the old transcript. Only a success clears it, through the
+      // pending-import branch of the bus subscription.
       openImport: async (): Promise<void> => {
+        this.readAloud.stop();
+        let text: string;
         try {
-          const text = await openSaveFile();
-          // The façade's import result is the single source for status copy.
-          this.pendingImport = true;
-          try {
-            const result = this.game.importSave(text);
-            setStatus(
-              result.ok ? 'Game imported.' : loadFailureMessage(result.reason),
-            );
-          } finally {
-            this.pendingImport = false;
-          }
+          text = await openSaveFile();
         } catch {
           setStatus(loadFailureMessage('invalid-json'));
+          return;
         }
+        this.turnRendered.length = 0;
+        this.pendingImport = true;
+        try {
+          const result = this.game.importSave(text);
+          setStatus(
+            result.ok ? 'Game imported.' : loadFailureMessage(result.reason),
+          );
+        } finally {
+          this.pendingImport = false;
+        }
+        this.readAloud.setTurn(this.turnRendered);
       },
       restart: () => {
-        // application-and-ui.md §4 and §6.1: restart and a successful import
-        // clear the transcript so the initial batch renders into an empty log
-        // and the typed echo, end message and old commands are gone.
-        this.outputLog.clear();
-        this.game.restart();
+        runMetaAction(() => {
+          // application-and-ui.md §4 and §6.1: restart clears the transcript
+          // so the fresh batch renders into an empty log. Turn state goes
+          // first, so nothing from the old transcript stays readable.
+          this.resetTurnState();
+          this.outputLog.clear();
+          this.game.restart();
+        });
       },
     };
   }
 
+  // The opening batch updates the play button but never auto-plays
+  // (docs/feature-plans/read-aloud.md, "Wiring").
   private continueGame(): void {
     if (this.loadResult.ok) {
       this.game.continueGame(this.loadResult.dto);
     }
+    this.readAloud.setTurn(this.turnRendered);
+  }
+
+  private newGame(): void {
+    this.game.newGame();
+    this.readAloud.setTurn(this.turnRendered);
+  }
+
+  private resetTurnState(): void {
+    this.turnRendered.length = 0;
+    this.readAloud.clearTurn();
   }
 
   private handleCommand(raw: string): void {
     // application-and-ui.md §4.1: the façade and the terminal share one pure
     // classification. A bare `import` is the file picker control with no text.
+    this.readAloud.stop();
+    this.turnRendered.length = 0;
     const meta = metaActionOf(raw);
     const isImport =
       meta?.kind === 'import' || raw.trim().toLowerCase() === 'import';
@@ -325,68 +378,97 @@ export class GameWindow {
     // One scroll per turn, anchored on the echoed command, so a long response is
     // read downwards from where it starts (application-and-ui.md §7.1).
     this.turnStart = echo;
-    this.runCommand(meta?.kind, isImport, raw);
+    this.runCommand(meta, raw);
     this.outputLog.scrollToTurnStart(echo);
     this.turnStart = undefined;
   }
 
-  private runCommand(
-    kind: MetaAction['kind'] | undefined,
-    isImport: boolean,
-    raw: string,
-  ): void {
-    if (isImport) {
+  // The whole MetaAction reaches the same SaveActions entry as the buttons, so
+  // slot aliases cannot diverge from slot buttons (application-and-ui.md §4.1).
+  private runCommand(meta: MetaAction | undefined, raw: string): void {
+    if (meta !== undefined) {
+      this.dispatchMeta(meta);
+      return;
+    }
+    if (raw.trim().toLowerCase() === 'import') {
       void this.actions.openImport();
       return;
     }
-    switch (kind) {
+    this.runOrdinary(raw);
+  }
+
+  private dispatchMeta(meta: MetaAction): void {
+    switch (meta.kind) {
       case 'save': {
         this.actions.save();
+        return;
+      }
+      case 'save-slot': {
+        this.actions.saveSlot(meta.slot);
         return;
       }
       case 'load': {
         this.actions.load();
         return;
       }
+      case 'load-slot': {
+        this.actions.loadSlot(meta.bank, meta.slot);
+        return;
+      }
       case 'download': {
         this.actions.download();
+        return;
+      }
+      case 'import': {
+        void this.actions.openImport();
         return;
       }
       case 'restart': {
         this.actions.restart();
         return;
       }
-      default: {
-        break;
-      }
     }
+  }
+
+  private runOrdinary(raw: string): void {
     const before = this.publishCount;
     const events = this.game.submit(raw);
     if (this.publishCount === before) {
       this.renderBatch(events);
     }
+    // Completed ordinary commands are the only auto-read source.
+    this.readAloud.setTurn(this.turnRendered);
+    this.readAloud.autoPlay();
   }
 
   private renderBatch(events: readonly GameEvent[]): void {
     for (const event of events) {
       const lines = formatEvent(event, this.bundle);
       if (event.type === 'question-asked') {
-        // The prompt is transcript prose (block channel). The numbered options
-        // are short inline lines whose literal "1. " prefix is the answer cue
-        // (application-and-ui.md §6.1, spec §4.5).
-        const prompt = lines[0];
-        if (prompt !== undefined) {
-          this.outputLog.appendMarkdown([prompt]);
-        }
-        for (const option of lines.slice(1)) {
-          appendMarkdownInline(this.outputLog.element, option);
-        }
+        this.renderQuestion(lines);
       } else {
-        this.outputLog.appendMarkdown(lines);
+        this.turnRendered.push(...this.outputLog.appendMarkdown(lines));
       }
     }
     this.refreshPanels();
     this.outputLog.scrollToTurnStart(this.turnStart);
+  }
+
+  // The prompt is transcript prose (block channel). The numbered options are
+  // short inline lines whose literal "1. " prefix is the answer cue
+  // (application-and-ui.md §6.1, spec §4.5). Every wrapper is collected, and
+  // roots are separated by the index, so a quiz prompt and its options are read
+  // together without adjacent options running into each other.
+  private renderQuestion(lines: readonly string[]): void {
+    const prompt = lines[0];
+    if (prompt !== undefined) {
+      this.turnRendered.push(...this.outputLog.appendMarkdown([prompt]));
+    }
+    for (const option of lines.slice(1)) {
+      this.turnRendered.push(
+        appendMarkdownInline(this.outputLog.element, option),
+      );
+    }
   }
 
   private refreshPanels(): void {

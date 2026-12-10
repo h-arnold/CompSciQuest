@@ -21,8 +21,12 @@ export function appendMarkdownBlock(
   return wrapper;
 }
 
-export function appendMarkdownInline(parent: HTMLElement, text: string): void {
+export function appendMarkdownInline(
+  parent: HTMLElement,
+  text: string,
+): HTMLElement {
   const wrapper = document.createElement('div');
   wrapper.append(...renderInline(text));
   parent.append(wrapper);
+  return wrapper;
 }

@@ -12,6 +12,7 @@ import type { ContentProblem } from '../../src/content/validateContent';
 import type { EventBus } from '../../src/core/events/EventBus';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { Random } from '../../src/core/Random';
+import type { HighlightPort, SpeechPort } from '../../src/ui/readAloud/ports';
 import type { StorageAdapter } from '../../src/storage/StorageAdapter';
 
 // ---------------------------------------------------------------------------
@@ -474,6 +475,8 @@ export interface BootstrapDependencies {
   readonly game: Game;
   readonly downloadFile: (filename: string, text: string) => void;
   readonly openSaveFile: () => Promise<string>;
+  readonly speech: SpeechPort;
+  readonly highlight: HighlightPort;
   readonly validate?: (bundle: ContentBundle) => readonly ContentProblem[];
 }
 
@@ -559,6 +562,21 @@ export function descendants(root: FakeElement): FakeElement[] {
 export async function flush(): Promise<void> {
   await Promise.resolve();
   await Promise.resolve();
+}
+
+// Inert read-aloud ports (docs/feature-plans/read-aloud.md §Testing): these UI
+// tests never exercise speech or highlighting. Browser QA owns the recording
+// stub. Both ports report unsupported and every call is a no-op.
+const inert = (): void => {
+  // Inert.
+};
+
+export function inertSpeechPort(): SpeechPort {
+  return { supported: false, speak: inert, stop: inert };
+}
+
+export function inertHighlightPort(): HighlightPort {
+  return { supported: false, show: inert, clear: inert };
 }
 
 // Normalises sync and async bootstrap failures into a rejected promise so a

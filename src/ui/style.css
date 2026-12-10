@@ -49,6 +49,13 @@ input {
   background: var(--selection-bg);
 }
 
+/* Spoken-word highlight for read aloud. Visual only: it reuses the selection
+   palette, adds no animation and never scrolls the transcript. */
+::highlight(compsciquest-spoken) {
+  background-color: var(--selection-bg);
+  color: var(--fg);
+}
+
 button:focus-visible,
 input:focus-visible,
 a:focus-visible {
@@ -497,6 +504,40 @@ aside[hidden],
   overflow-wrap: anywhere;
   cursor: pointer;
 }
+/* Read-aloud toolbar in main, above the transcript. It is hidden, never
+   disabled, when the browser has no speech synthesiser. */
+.transcript-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.transcript-toolbar[hidden] {
+  display: none;
+}
+
+.transcript-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--panel-bg);
+  cursor: pointer;
+}
+
+/* The auto-read toggle mirrors the theme toggle's pressed treatment. */
+.auto-read-toggle[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.read-aloud-icon {
+  width: 1em;
+  height: 1em;
+}
+
 .terminal {
   display: flex;
   gap: 0.4rem;

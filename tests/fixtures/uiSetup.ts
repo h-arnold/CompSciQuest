@@ -20,6 +20,8 @@ import { noOpSlotStubs, type SlotBank, type SlotSummary } from './slots';
 import {
   FakeBus,
   RecordingGame,
+  inertHighlightPort,
+  inertSpeechPort,
   installFakeDocument,
   makeFakeDocument,
   makeViewData,
@@ -159,6 +161,8 @@ export function makeBootSetup(options: BootSetupOptions = {}): BootSetup {
       openFileCalls.push(openFileCalls.length + 1);
       return options.importText ?? '{}';
     },
+    speech: inertSpeechPort(),
+    highlight: inertHighlightPort(),
   };
   if (options.validate !== undefined) {
     return {
