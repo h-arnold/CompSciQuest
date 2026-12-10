@@ -54,7 +54,7 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the mosaic frame and framer at `room-mark-racks` with `topic-framer-graphics-lesson`, covering resolution, bit depth and colour depth in bits per channel. Retrieval — `quiz-relay-graphics` (`q-relay-gra-1` to `q-relay-gra-4`). Application — `puzzle-frame-the-mosaic` after framing and the pixel quest link. No bits-per-pixel figure appears.
+      Teaching — the mosaic frame and framer at `room-mark-racks` with `topic-framer-graphics-lesson`, covering resolution, bit depth and colour depth in bits per channel. Retrieval — `quiz-relay-graphics` (`q-relay-gra-1` to `q-relay-gra-4`). Application — `puzzle-frame-the-mosaic` after framing and the pixel quest link. Colour depth is taught in bits per channel; 24 bits per pixel appears only as the derived calculation figure (8 + 8 + 8) in the guidance worked example.
     roomIds: [room-mark-racks]
     maxScore: 4
 
@@ -76,7 +76,7 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the capacity ladder and auditor at `room-signal-vault` with `topic-auditor-capacity-lesson`, using the base 2 prose chain with 1 KB as 1,024 bytes. Retrieval — `quiz-relay-capacity` (`q-relay-cap-1` to `q-relay-cap-4`). Application — `puzzle-climb-the-ladder` after sealing and the storage quest link. No 1000 based figure and no decimal prefix chain appears.
+      Teaching — the capacity ladder and auditor at `room-signal-vault` with `topic-auditor-capacity-lesson`, using the base 2 prose chain with 1 KB as 1,024 bytes. Retrieval — `quiz-relay-capacity` (`q-relay-cap-1` to `q-relay-cap-4`). Application — `puzzle-climb-the-ladder` after sealing and the storage quest link. Figures based on 1000 appear only as rejected wrong options, never as the taught chain.
     roomIds: [room-signal-vault]
     maxScore: 3
 

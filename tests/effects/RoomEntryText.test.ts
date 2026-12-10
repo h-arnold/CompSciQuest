@@ -100,9 +100,9 @@ describe('authored room-entry summaries', () => {
     }
     const description = allRoomText(hall.description);
     for (const clue of [
-      'SET EVERY SWITCH, THEN TAKE THE UP STAIR',
-      'A floor diagram shows five arches, one for each way out, the names beneath written in a careful hand.',
-      'The paper tape says every arch is earned.',
+      'USE THE WINDING KEY ON THE OPERATING LEVER, THEN TAKE THE UP STAIR',
+      'A floor diagram shows five ways out.',
+      'A strip of tape reads A stuck lamp drips carried ones into a tray.',
     ]) {
       expect(
         description,
@@ -111,9 +111,9 @@ describe('authored room-entry summaries', () => {
     }
     const shutNotes = hall.exits.map((exit) => exit.stateText?.shut ?? '');
     for (const note of [
-      'Shut until the carries are counted',
-      'Shut until the marks are filed',
-      'Shut until the vault is signed off',
+      'Shut until the carry token is used on the carry lamp on the counting deck',
+      'Shut until the stamp pad, glyph tile and colour code chip actions are done',
+      'Shut until a clean sample is taken and the shelves are sealed',
     ]) {
       expect(shutNotes, `a Relay Hall exit note must carry: ${note}`).toContain(
         note,
