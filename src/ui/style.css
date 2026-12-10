@@ -521,9 +521,14 @@ aside[hidden],
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  /* One control height for the icon-only play button and the text toggle:
+     border-box min-height with a flat line box keeps both at 1.75rem. */
+  box-sizing: border-box;
+  min-height: 1.75rem;
   padding: 0.3rem 0.5rem;
   border: 1px solid var(--border);
   background: var(--panel-bg);
+  line-height: 1;
   cursor: pointer;
 }
 
