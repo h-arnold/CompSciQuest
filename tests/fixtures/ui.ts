@@ -69,6 +69,14 @@ export class FakeElement {
     return matches;
   }
 
+  get nodeType(): number {
+    return this.tagName === '#text' ? 3 : 1;
+  }
+
+  get childNodes(): readonly FakeElement[] {
+    return this.children;
+  }
+
   get textContent(): string {
     return (
       this.ownText + this.children.map((child) => child.textContent).join('')
@@ -81,6 +89,14 @@ export class FakeElement {
     }
     this.children.length = 0;
     this.ownText = value;
+  }
+
+  get data(): string {
+    return this.textContent;
+  }
+
+  set data(value: string) {
+    this.textContent = value;
   }
 
   set innerHTML(value: string) {
@@ -214,6 +230,10 @@ export class FakeDocument {
 
   createElement(tagName: string): FakeElement {
     return new FakeElement(tagName);
+  }
+
+  createElementNS(_namespaceURI: string, qualifiedName: string): FakeElement {
+    return new FakeElement(qualifiedName);
   }
 
   createTextNode(text: string): FakeElement {
