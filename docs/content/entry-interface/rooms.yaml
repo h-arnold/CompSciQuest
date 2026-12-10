@@ -40,7 +40,7 @@ rooms:
       reads it aloud in a flat voice. It has read that mark many times before.
       One paper finger taps the mark. It has a great deal to explain.
 
-      - Type `talk-to ai` and choose "(Why am I here?)".
+      - Type `talk-to ai` and choose "Why am I here?".
       - Then type `south` to start the tutorial.
       - Type `east` to skip the tutorial and go to the Network Hub.
     topicIds: [ai-ethics-and-implications]

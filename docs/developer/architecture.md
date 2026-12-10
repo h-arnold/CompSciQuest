@@ -130,21 +130,22 @@ their documents.
 
 ### Persistence and UI
 
-| Class / module                      | Responsibility                                                                                                                   |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `StorageAdapter` / `BrowserStorage` | Abstract and implement `localStorage` access; the seam used by tests.                                                            |
-| `downloadFile` / `openSaveFile`     | Injected from `src/main.ts`; `GameWindow` owns the download and import controls.                                                 |
-| `GameWindow`                        | Create the page shell, mount child views, own the overall layout.                                                                |
-| `TitleScreen`                       | Continue / New Game overlay shown at boot; Continue disabled without a valid save.                                               |
-| `Terminal`                          | Command input, prompt, submit handling and bounded in-memory command history.                                                    |
-| `OutputLog`                         | Append event text safely (`textContent`, never `innerHTML`), using `formatEvent`.                                                |
-| `formatEvent`                       | Pure `GameEvent` → transcript lines, using the bundle for labels.                                                                |
-| `ScorePanel`                        | Render visited worlds/areas, scores and the linked GCSE spec area from `GameViewData`, using `SpecTopicCatalogue` for labels.    |
-| `ConversationPanel`                 | Render NPC dialogue and suggested topics from conversation events.                                                               |
-| `QuizPanel`                         | Render the current question and numbered options as text.                                                                        |
-| `HintPanel`                         | Render escalating hint text and the hint cooldown message.                                                                       |
-| `SaveControls`                      | Save/load/download/import buttons and user-facing error messages.                                                                |
-| `SlotsPanel`                        | Render manual and auto slot rows from `GameViewData.slots`; its buttons produce the same meta actions as the typed slot aliases. |
+| Class / module                      | Responsibility                                                                                                                                                                                                                                                         |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `StorageAdapter` / `BrowserStorage` | Abstract and implement `localStorage` access; the seam used by tests.                                                                                                                                                                                                  |
+| `downloadFile` / `openSaveFile`     | Injected from `src/main.ts`; `GameWindow` owns the download and import controls.                                                                                                                                                                                       |
+| `GameWindow`                        | Create the page shell, mount child views once, own the overall layout, tab visibility masks and `CommandReferencePanel` relocation between `aside` and `main`.                                                                                                         |
+| `TitleScreen`                       | Continue / New Game overlay shown at boot; Continue disabled without a valid save.                                                                                                                                                                                     |
+| `Terminal`                          | Owns the command input and Enter button, shared `submit()` for Enter key and button, `setText()` click-to-fill without submitting, disabled sync and bounded in-memory command history.                                                                                |
+| `OutputLog`                         | Append event text safely (`textContent`, never `innerHTML`), using `formatEvent`.                                                                                                                                                                                      |
+| `formatEvent`                       | Pure `GameEvent` → transcript lines, using the bundle for labels.                                                                                                                                                                                                      |
+| `ScorePanel`                        | Render visited worlds/areas, scores and the linked GCSE spec area from `GameViewData`, using `SpecTopicCatalogue` for labels.                                                                                                                                          |
+| `ConversationPanel`                 | Render NPC dialogue and suggested topics from conversation events.                                                                                                                                                                                                     |
+| `CommandReferencePanel`             | Render the `Commands` region from `GameViewData.commandReference`; each entry button only fills the terminal through `Terminal.setText`. Contract in [application-and-ui.md §7.1](application-and-ui.md#71-dom-layout) and [§7.2](application-and-ui.md#72-view-data). |
+| `QuizPanel`                         | Render the current question and numbered options as text.                                                                                                                                                                                                              |
+| `HintPanel`                         | Render escalating hint text and the hint cooldown message.                                                                                                                                                                                                             |
+| `SaveControls`                      | Save/load/download/import buttons and user-facing error messages.                                                                                                                                                                                                      |
+| `SlotsPanel`                        | Render manual and auto slot rows from `GameViewData.slots`; its buttons produce the same meta actions as the typed slot aliases.                                                                                                                                       |
 
 ## 6. Key flows
 

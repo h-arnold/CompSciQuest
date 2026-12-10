@@ -38,18 +38,14 @@ const INTERNAL_STATE_EVENTS: readonly GameEvent[] = [
 // Player-facing controls retained by the settled decision. Wording owned by
 // sibling event tests (ScoreGain score wording, AnswerFeedback prefix,
 // Activation/SuccessIds puzzle and topic messages) is deliberately not
-// asserted here.
+// asserted here. FS5-01 removes topic-suggested from this set: it is
+// render-suppressed (canonical pin in tests/turn/formatEvent.test.ts).
 const PLAYER_FACING_EVENTS: readonly GameEvent[] = [
   { type: 'message', text: 'A narrow corridor hums.' },
   {
     type: 'npc-spoke',
     actorId: 'npc-example',
     text: 'The pattern repeats.',
-  },
-  {
-    type: 'topic-suggested',
-    actorId: 'npc-example',
-    text: 'Ask about loops.',
   },
   {
     type: 'hint-shown',
@@ -147,7 +143,6 @@ describe('formatEvent — ENG8-LOGID-01', () => {
     for (const text of [
       'A narrow corridor hums.',
       'The pattern repeats.',
-      'Ask about loops.',
       'Try the switch.',
       'A loop repeats.',
       'Example Room',
@@ -174,13 +169,15 @@ describe('formatEvent — ENG8-LOGID-01', () => {
       PLAYER_FACING_EVENTS[1]!,
       LEAKED_BOOKKEEPING_EVENTS[1]!,
       INTERNAL_STATE_EVENTS[2]!,
-      PLAYER_FACING_EVENTS[5]!,
+      // FS5-01: indices shifted after topic-suggested left PLAYER_FACING_EVENTS
+      // (room-entered is now [4], hint-shown [2], question-asked [5], score [6]).
+      PLAYER_FACING_EVENTS[4]!,
       INTERNAL_STATE_EVENTS[3]!,
       PLAYER_FACING_EVENTS[2]!,
       INTERNAL_STATE_EVENTS[4]!,
-      PLAYER_FACING_EVENTS[6]!,
+      PLAYER_FACING_EVENTS[5]!,
       INTERNAL_STATE_EVENTS[5]!,
-      PLAYER_FACING_EVENTS[7]!,
+      PLAYER_FACING_EVENTS[6]!,
     ];
 
     const renderedLines = mixed.flatMap((event) => formatEvent(event, bundle));
@@ -204,7 +201,7 @@ describe('formatEvent — ENG8-LOGID-01', () => {
     for (const text of [
       'A narrow corridor hums.',
       'The pattern repeats.',
-      'Ask about loops.',
+      'Try the switch.',
       'Example Room',
       'Which structure repeats?',
     ]) {

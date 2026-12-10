@@ -14,7 +14,9 @@
 // and topic-completed wording is not prescribed. The answer-evaluated arm
 // carries the fixed `Correct. `/`Incorrect. ` verdict prefix settled in
 // application-and-ui.md §6.1; the other player-facing arms below stay
-// exactly as inherited.
+// exactly as inherited, except FS5-01, which removes `topic-suggested`
+// from that set (render-suppressed; canonical pin in
+// tests/turn/formatEvent.test.ts).
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import { makeBundle, makeTopic } from '../fixtures/persistence';
@@ -100,14 +102,6 @@ describe('formatEvent — ENG22-SUCCESSIDS-01', () => {
           text: 'The pattern repeats.',
         },
         ['The pattern repeats.'],
-      ],
-      [
-        {
-          type: 'topic-suggested',
-          actorId: 'npc-example',
-          text: 'Ask about loops.',
-        },
-        ['Ask about loops.'],
       ],
       [
         {

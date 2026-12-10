@@ -303,36 +303,99 @@ export function scorePanel(page: Page): Locator {
   return page.locator('.score-panel');
 }
 
+export function commandReferencePanel(page: Page): Locator {
+  return page.locator('.command-reference-panel');
+}
+
+export function commandInput(page: Page): Locator {
+  return page.getByRole('textbox', { name: 'Command' });
+}
+
+// Sidebar entry commands in rendered DOM order, read from the `<code>`
+// element each entry button carries (FS8-41/44).
+export async function commandReferenceCodes(page: Page): Promise<string[]> {
+  const codes = await page
+    .locator('.command-reference-panel button code')
+    .allTextContents();
+  return codes.map((code) => code.trim());
+}
+
+// The entry button whose `<code>` text is exactly `command`. Matching the
+// code element (not the whole button text) keeps names with descriptions
+// from colliding; the thrown error lists the codes that were present.
+export async function commandReferenceEntry(
+  page: Page,
+  command: string,
+): Promise<Locator> {
+  const buttons = page.locator('.command-reference-panel button');
+  const count = await buttons.count();
+  for (let index = 0; index < count; index += 1) {
+    const button = buttons.nth(index);
+    const codeText = await button.locator('code').textContent();
+    const code = codeText?.trim();
+    if (code === command) return button;
+  }
+  const present = await commandReferenceCodes(page);
+  throw new Error(
+    `Command reference entry '${command}' is not present; present codes: ${JSON.stringify(present)}`,
+  );
+}
+
+export async function clickEnterButton(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Enter', exact: true }).click();
+}
+
+// The one-line chrome hint under a conversation menu (FS6-01). Single
+// owner for the exact generated copy so specs cannot drift apart.
+export const CHROME_HINT = 'Type a number and press Enter, or click a line.';
+
+export function authoredQuizQuestionIds(quizId: string): string[] {
+  const quiz = quizzes.find((entry) => entry.id === quizId);
+  if (quiz === undefined)
+    throw new Error(`Authored quiz '${quizId}' is missing`);
+  return [...quiz.questionIds];
+}
+
 // Questions are shuffled at runtime (decision escalation 4), so a correct
 // answer is located from the displayed prompt and verbatim option text rather
-// than from a question number or catalogue position.
+// than from a question number or catalogue position. Single owner of the
+// displayed-prompt-to-correct-option derivation, reused by passAuthoredQuiz
+// and by specs that answer one displayed question.
+export async function displayedCorrectAnswer(
+  page: Page,
+  quizId: string,
+): Promise<number> {
+  const questionIds = authoredQuizQuestionIds(quizId);
+  const promptLine = await page
+    .locator('.quiz-panel > p')
+    .first()
+    .textContent();
+  const prompt = (promptLine ?? '').replace(/^Question \d+ of \d+: /u, '');
+  const question = questionIds
+    .map((id) => questions.find((entry) => entry.id === id))
+    .find((entry) => entry?.prompt === prompt);
+  if (question === undefined) throw new Error(`No question for ${prompt}`);
+  const options = await page.locator('.quiz-panel > div').allTextContents();
+  const correct = question.correctOptionIds[0];
+  if (correct === undefined) throw new Error(`No answer for ${question.id}`);
+  const correctText = question.options[correct];
+  const shown = options.findIndex((line) => {
+    const match = /^\d+\. (.+)$/u.exec(line.trim());
+    return match?.[1] === correctText;
+  });
+  if (shown === -1)
+    throw new Error(`Correct option not displayed for ${prompt}`);
+  return shown + 1;
+}
+
 export async function passAuthoredQuiz(
   page: Page,
   quizId: string,
 ): Promise<void> {
-  const quiz = quizzes.find((entry) => entry.id === quizId);
-  if (quiz === undefined)
-    throw new Error(`Authored quiz '${quizId}' is missing`);
-  for (let index = 0; index < quiz.questionIds.length; index += 1) {
-    const promptLine = await page
-      .locator('.quiz-panel > p')
-      .first()
-      .textContent();
-    const prompt = (promptLine ?? '').replace(/^Question \d+ of \d+: /u, '');
-    const question = quiz.questionIds
-      .map((id) => questions.find((entry) => entry.id === id))
-      .find((entry) => entry?.prompt === prompt);
-    if (question === undefined) throw new Error(`No question for ${prompt}`);
-    const options = await page.locator('.quiz-panel > div').allTextContents();
-    const correct = question.correctOptionIds[0];
-    if (correct === undefined) throw new Error(`No answer for ${question.id}`);
-    const shown = options.findIndex((line) => {
-      const match = /^\d+\. (.+)$/u.exec(line.trim());
-      return match?.[1] === question.options[correct];
-    });
-    if (shown === -1)
-      throw new Error(`Correct option not displayed for ${prompt}`);
-    await submit(page, `answer ${shown + 1}`);
+  const questionIds = authoredQuizQuestionIds(quizId);
+  for (let index = 0; index < questionIds.length; index += 1) {
+    const answerNumber = await displayedCorrectAnswer(page, quizId);
+    await submit(page, `answer ${answerNumber}`);
   }
   await expect(page.locator('.quiz-panel')).toBeHidden();
 }

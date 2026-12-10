@@ -3,8 +3,15 @@
 // browser output in the functional verification and QA exploration reports,
 // not from authored card prose. The click and keyboard paths submit the same
 // printed index through the existing bare-number `select-topic` seam.
+// Expectations aligned to the confirmed FS5/FS6/FS8 surfaces (fs10-e2e
+// follow-up): no parenthesised topic line in the transcript (FS5-01
+// suppression), the chrome hint paragraph after the options with no
+// aria-live (FS6-01/02/04; hint absence in quiz and zero-option states is
+// pinned by Vitest FS6-03/06), and Tab reachability past the FS8 sidebar
+// entries that now precede the wrap (FS8-51).
 import { expect, test, type Locator, type Page } from 'playwright/test';
 import {
+  CHROME_HINT,
   expectWorkspace,
   linesSince,
   seedStorage,
@@ -62,11 +69,14 @@ async function openHubConversation(page: Page): Promise<void> {
   );
 }
 
-// The command textbox keeps focus after a submission; the confirmed order is
-// body, Dark mode, Game tab, log, then the options in DOM order. Tab until the
-// requested option owns focus rather than hard-coding the tab count.
+// The command textbox keeps focus after a submission; the confirmed order
+// from the input is the FS8 sidebar entries, footer links, Dark mode, tabs,
+// log, then the options (fs6-menu-chrome QA tab-order record). Tab until the
+// requested option owns focus rather than hard-coding the tab count; the
+// bound only needs to cover that wrap, and the test still fails if the
+// option is never reached.
 async function focusOptionByTab(page: Page, option: Locator): Promise<void> {
-  for (let tab = 0; tab < 8; tab += 1) {
+  for (let tab = 0; tab < 32; tab += 1) {
     await page.keyboard.press('Tab');
     const focused = await option.evaluate(
       (element) => element === document.activeElement,
@@ -113,8 +123,14 @@ test.describe('numbered conversation menu interaction', () => {
     await expect(panel).toBeVisible();
     await expect(panel).toHaveAttribute('role', 'region');
     await expect(panel).toHaveAttribute('aria-label', 'Conversation');
-    await expect(panel.locator('p')).toHaveCount(1);
+    // FS6-01: two paragraphs — the Talking line, then the chrome hint
+    // after the options (its position is pinned below, after the list).
+    await expect(panel.locator('p')).toHaveCount(2);
     await expect(panel.locator('p').first()).toHaveText('Talking with the AI.');
+    const hint = panel.locator('p').last();
+    await expect(hint).toHaveText(CHROME_HINT);
+    expect(await hint.getAttribute('aria-live')).toBeNull();
+    await expect(hint.locator('code')).toHaveCount(0);
     const list = panel.locator('ol.conversation-options');
     await expect(list).toHaveCount(1);
     expect(
@@ -136,6 +152,12 @@ test.describe('numbered conversation menu interaction', () => {
       'aria-live',
       'polite',
     );
+    await expect(list).not.toContainText(CHROME_HINT);
+
+    // FS6-02: ending the conversation hides the panel and its hint.
+    await submit(page, 'bye');
+    await expect(panel).toBeHidden();
+    await expect(panel.locator('p')).toHaveCount(0);
   });
 
   test('W7F-CLICK-01 regression — clicking the previously inert option now adds its reply to the transcript', async ({
@@ -148,10 +170,10 @@ test.describe('numbered conversation menu interaction', () => {
 
     await page.getByRole('button', { name: ROUTE_LABEL, exact: true }).click();
 
+    // FS5-01: no parenthesised topic line follows the reply.
     expect(await linesSince(page, before)).toEqual([
       `> ${ROUTE_INDEX}`,
       ROUTE_REPLY,
-      `(${ROUTE_LABEL})`,
     ]);
     await expect(
       page.getByRole('button', { name: ROUTE_LABEL, exact: true }),
@@ -212,7 +234,6 @@ test.describe('numbered conversation menu interaction', () => {
     expect(await linesSince(page, before)).toEqual([
       `> ${ROUTE_INDEX}`,
       ROUTE_REPLY,
-      `(${ROUTE_LABEL})`,
     ]);
     await expect(option).toHaveCount(0);
   });
@@ -241,11 +262,7 @@ test.describe('numbered conversation menu interaction', () => {
     const before = await transcriptCount(page);
     await page.keyboard.press('Space');
 
-    expect(await linesSince(page, before)).toEqual([
-      '> 1',
-      DEFAULT_REPLY,
-      `(${DEFAULT_LABEL})`,
-    ]);
+    expect(await linesSince(page, before)).toEqual(['> 1', DEFAULT_REPLY]);
     // The default topic rotates rather than being consumed, so it is listed again.
     await expect(option).toHaveCount(1);
   });
@@ -259,7 +276,6 @@ test.describe('numbered conversation menu interaction', () => {
     expect(await linesSince(page, beforeValid)).toEqual([
       `> ${ROUTE_INDEX}`,
       ROUTE_REPLY,
-      `(${ROUTE_LABEL})`,
     ]);
 
     const outOfRange = String(REMAINING_OPTION_LABELS.length + 1);
@@ -307,7 +323,12 @@ test.describe('numbered conversation menu interaction', () => {
     const lines = await linesSince(page, before);
     expect(lines[0]).toBe('> ask AI about which route is open');
     expect(lines).not.toContain(UNKNOWN_REPLY);
-    expect(lines).toContain(`(${DEFAULT_LABEL})`);
+    // The about clause is ignored and the default topic answers, with no
+    // parenthesised topic line after it (FS5-01).
+    expect(lines).toEqual([
+      '> ask AI about which route is open',
+      DEFAULT_REPLY,
+    ]);
     await expect(page.locator('.conversation-panel')).toBeVisible();
     expect(await options(page)).toEqual(OPTION_LABELS);
   });

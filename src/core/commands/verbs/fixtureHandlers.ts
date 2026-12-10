@@ -96,19 +96,25 @@ export function unlockHandler(
 ): readonly Effect[] {
   if (command.kind !== 'unlock') return [];
   // application-and-ui.md §5.1: a fixed fixture offered as the key-like item cannot
-  // be carried. Point at the portable tool instead of claiming it is missing,
-  // and leave the whole state untouched.
+  // be carried. Point at the portable tool and the exact working command
+  // instead of claiming it is missing, and leave the whole state untouched.
   const itemDefinition = context.bundle.items.getById(command.itemId);
   const targetDefinition = context.bundle.items.getById(command.targetId);
   if (
     itemDefinition?.portable === false &&
     targetDefinition?.portable === true
   ) {
-    const item = itemDefinition?.name ?? command.itemId;
-    const target = targetDefinition?.name ?? command.targetId;
+    // The fixture is the lock and the portable item is the key, so the working
+    // order is `unlock <key> with <lock>` with both authored names verbatim.
+    const lock = itemDefinition?.name ?? command.itemId;
+    const key = targetDefinition?.name ?? command.targetId;
+    const workingCommand = `unlock ${key} with ${lock}`;
+    const nudge = `${withArticleSentence(lock)} stays in place. Turn its lock with ${withArticle(key)} instead.`;
     return [
       message(
-        `${withArticleSentence(item)} stays in place. Turn its lock with ${withArticle(target)} instead.`,
+        hasItem(context, command.targetId)
+          ? `${nudge} Try: ${workingCommand}.`
+          : `${nudge} Take ${withArticle(key)} first, then type: ${workingCommand}.`,
       ),
     ];
   }

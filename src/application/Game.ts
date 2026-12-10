@@ -34,6 +34,7 @@ import type { GameViewData } from './GameViewData';
 import { metaActionOf, type MetaAction } from './MetaAction';
 import {
   areaViews,
+  commandReferenceView,
   hintViews,
   initialBatch,
   quizView,
@@ -563,6 +564,10 @@ export function createGame(dependencies: GameDependencies): Game {
         ducksCollected: collectionTally.collected(state, dependencies.bundle),
         ducksTotal: collectionTally.total(dependencies.bundle),
         slots: dependencies.saveManager.slotSummaries(),
+        commandReference: commandReferenceView(state, dependencies.bundle, {
+          ...(actorId !== undefined && { conversationActorId: actorId }),
+          quizActive: state.quiz.activeQuizId !== undefined,
+        }),
       };
     },
     save(): void {

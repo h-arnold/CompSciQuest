@@ -142,10 +142,10 @@ counterplay are noted where they matter.
   starts without the tutorial, or south → `room-assistance-intake` enters the
   Assistance Ward tutorial, labelled in-world as the optional tutorial. The
   arrival block is one static three-bullet block that names `talk-to ai` and the
-  "(Why am I here?)" pick, then `south` and `east`; the topic names both exits.
+  "Why am I here?" pick, then `south` and `east`; the topic names both exits.
   No arrival flag is set. The hub
   shows every route at once: south into the tutorial, east and north into the
-  teaching areas, west back to arrival. Select `(Which route is open?)` from the
+  teaching areas, west back to arrival. Select `Which route is open?` from the
   numbered menu with `npc-the-ai`: `topic-ai-escape` is scoped to this room and
   explains the four exits. Three further menu picks are scoped here:
   `topic-ai-hub-centre` `(Why is the hub in the middle of everything?)`,
@@ -175,8 +175,8 @@ counterplay are noted where they matter.
   with a guidance block that shows at most two steps for the current state. It
   opens with `talk-to ai` alone; the idle reply gives the ward map and both of
   its responses name the lyrics pair. Once `intake-ward-map-seen` is set it
-  shows `examine lyrics sheet`, then `talk-to Nia` with "(Did you find my song,
-  Nia?)". Once `nia-observation-recovered` is set it shows only `east`. The block
+  shows `examine lyrics sheet`, then `talk-to Nia` with "Did you find my song,
+  Nia?". Once `nia-observation-recovered` is set it shows only `east`. The block
   refreshes on `look`; the AI's ward map, the lyrics detail and Nia's closing
   line name the next command in their own messages. The level-3 hint carries the
   full chain. Use `look`, `examine lyrics sheet`, `take` the tally
@@ -185,7 +185,7 @@ counterplay are noted where they matter.
 - **C2.2 — Nia recovery.** The OBSERVE source is the folded `lyrics sheet` on
   the counter, headed Never Gonna Give You Up by Rick Astley with only the
   first two chorus lines: "Never gonna give you up" and "Never gonna let you
-  down". `talk-to nia` and choose "(Did you find my song, Nia?)" from her
+  down". `talk-to nia` and choose "Did you find my song, Nia?" from her
   numbered menu to select `topic-nia-observation`. Nia names the song and the
   singer in her own words and writes the OBSERVE record herself. The topic sets
   `nia-observation-recovered`, applies `actorstate-nia-observant` and prints
@@ -263,8 +263,8 @@ counterplay are noted where they matter.
   the player.
 - **C2.4 — Mateo and Kofi recoveries.** Mateo's READ source is the
   `computer screen`: examine it to read the error message and its two replies,
-  then `talk-to mateo` and choose "(Refresh the page, Mateo.)"
-  (`topic-mateo-refresh`) or "(Delete System32, Mateo.)" (`topic-mateo-delete`).
+  then `talk-to mateo` and choose "Refresh the page, Mateo."
+  (`topic-mateo-refresh`) or "Delete System32, Mateo." (`topic-mateo-delete`).
   Either signs READ and prints the record message. Mateo's reply names
   `examine desktop`, then `talk-to Kofi`, and the delete reply ends
   `Base first.` The delete also sets
@@ -274,9 +274,9 @@ counterplay are noted where they matter.
   `topic-mateo-recovered-default` confirms after a refresh and
   `topic-mateo-deleted-default` after a delete. Kofi's OPERATE source is the
   `desktop`: examine it to see the base button, the screen button and the BASE
-  FIRST label, then `talk-to kofi` and choose "(The big button first, Kofi.)"
+  FIRST label, then `talk-to kofi` and choose "The big button first, Kofi."
   (`topic-kofi-desktop-base`) to set `kofi-base-on` and enter sticky
-  `node-kofi-desktop`. The screen line "(Now the screen's button, Kofi.)"
+  `node-kofi-desktop`. The screen line "Now the screen's button, Kofi."
   (`topic-kofi-desktop-screen`) is gated on the base; choosing it sets
   `kofi-operation-recovered`, applies `actorstate-kofi-cycling` and prints the
   record message. His base reply names the screen pick and his screen reply names
@@ -291,7 +291,7 @@ counterplay are noted where they matter.
   console, five labelled sockets around its rim and one red power light. The AI
   waits by the frosted west door. The room description ends with guidance
   variants of at most two steps each. The first pair is `talk-to Priya` with
-  "(Which font should the poster use, Priya?)" and then the good-person line.
+  "Which font should the poster use, Priya?" and then the good-person line.
   After `priya-choice-taken` the pair is `take gill sans font` with
   `use gill sans font on poster`. Once the four pupil records are signed the
   audit block is one step, `talk-to ai`, which starts the quiz directly with no
@@ -306,10 +306,10 @@ counterplay are noted where they matter.
   other three records are signed; the quiz pass names `use calibration dial`;
   the puzzle message names `west`. The board names the five records and their
   sources, and the dial repeats the five labels.
-- **C2.6 — Priya recovery.** `talk-to priya` and choose "(Which font should
-  the poster use, Priya?)" (`topic-priya-choice-start`) enters sticky
-  `node-priya-choice`. Its menu carries the player's line "(You're a good
-  person, Priya. You know what the right answer is.)"; choosing it through
+- **C2.6 — Priya recovery.** `talk-to priya` and choose "Which font should
+  the poster use, Priya?" (`topic-priya-choice-start`) enters sticky
+  `node-priya-choice`. Its menu carries the player's line "You're a good
+  person, Priya. You know what the right answer…"; choosing it through
   `topic-priya-choice-made` sets `priya-choice-taken` and Priya chooses Gill
   Sans, stating a checkable reason: even strokes, and a heading that has to
   read from the back of the queue. Her reply names `take gill sans font`, then

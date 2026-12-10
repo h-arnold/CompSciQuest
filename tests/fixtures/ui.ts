@@ -42,6 +42,7 @@ export class FakeElement {
   id = '';
   hidden = false;
   disabled = false;
+  focused = false;
   value = '';
   parentNode: FakeElement | undefined;
 
@@ -150,6 +151,10 @@ export class FakeElement {
     if (!this.disabled) {
       this.dispatch('click');
     }
+  }
+
+  focus(): void {
+    this.focused = true;
   }
 
   contains(node: FakeElement): boolean {

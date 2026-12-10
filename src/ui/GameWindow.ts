@@ -10,6 +10,7 @@ import type { EventBus } from '../core/events/EventBus';
 import type { GameEvent } from '../core/events/GameEvent';
 import type { StorageAdapter } from '../storage/StorageAdapter';
 import { appendMarkdownInline } from './appendMarkdown';
+import { CommandReferencePanel } from './CommandReferencePanel';
 import { ConversationPanel } from './ConversationPanel';
 import { formatEvent } from './formatEvent';
 import { HelpPanel } from './HelpPanel';
@@ -44,8 +45,19 @@ export class GameWindow {
   private readonly outputLog = new OutputLog();
   private readonly conversationPanel = new ConversationPanel((index) => {
     this.handleCommand(String(index));
+    this.terminal.focus();
   });
   private readonly quizPanel = new QuizPanel();
+  private readonly terminal = new Terminal((raw) => {
+    this.handleCommand(raw);
+  });
+  private readonly commandReferencePanel = new CommandReferencePanel(
+    (command) => {
+      this.terminal.setText(command);
+    },
+  );
+  private activeTabId = 'tab-game';
+  private commandReferenceEmpty = true;
   private readonly hintPanel = new HintPanel();
   private readonly helpPanel = new HelpPanel();
   private readonly scorePanel: ScorePanel;
@@ -108,6 +120,7 @@ export class GameWindow {
     this.workspace.className = 'workspace';
     this.workspace.hidden = true;
     this.mountWorkspace();
+    this.watchCommandReferencePlacement();
 
     this.tabBar = new TabBar(
       [
@@ -117,8 +130,10 @@ export class GameWindow {
       ],
       'tab-game',
       (id) => {
+        this.activeTabId = id;
         this.aside.hidden = id === 'tab-help';
         this.scorePanel.element.hidden = id !== 'tab-game';
+        this.applyCommandReferenceVisibility();
       },
     );
 
@@ -188,18 +203,60 @@ export class GameWindow {
   }
 
   private mountWorkspace(): void {
-    const terminal = new Terminal((raw) => {
-      this.handleCommand(raw);
-    });
     this.main.append(
       this.outputLog.element,
       this.conversationPanel.element,
       this.quizPanel.element,
       this.hintPanel.element,
-      terminal.element,
+      this.terminal.element,
     );
     this.aside.append(this.scorePanel.element, this.savesPanel);
     this.workspace.append(this.gamePanel, this.aside);
+    this.placeCommandReferencePanel(this.isNarrowViewport());
+  }
+
+  private narrowViewportQuery(): MediaQueryList | undefined {
+    return typeof matchMedia === 'function'
+      ? matchMedia('(max-width: 48rem)')
+      : undefined;
+  }
+
+  private isNarrowViewport(): boolean {
+    return this.narrowViewportQuery()?.matches ?? false;
+  }
+
+  // The single mounted panel moves between the aside (wide) and main, after
+  // the terminal (narrow); remove plus ordered appends give the same order
+  // in the real DOM and in the fake test DOM, which has no insertBefore.
+  private placeCommandReferencePanel(isNarrow: boolean): void {
+    const panel = this.commandReferencePanel.element;
+    panel.remove();
+    if (isNarrow) {
+      this.main.append(panel);
+    } else {
+      this.savesPanel.remove();
+      this.aside.append(panel, this.savesPanel);
+    }
+  }
+
+  private watchCommandReferencePlacement(): void {
+    const query = this.narrowViewportQuery();
+    if (query === undefined) {
+      return;
+    }
+    const onChange = (): void => {
+      this.placeCommandReferencePanel(query.matches);
+    };
+    if (typeof query.addEventListener === 'function') {
+      query.addEventListener('change', onChange);
+    } else if (typeof query.addListener === 'function') {
+      query.addListener(onChange);
+    }
+  }
+
+  private applyCommandReferenceVisibility(): void {
+    this.commandReferencePanel.element.hidden =
+      this.activeTabId !== 'tab-game' || this.commandReferenceEmpty;
   }
 
   private makeActions(openSaveFile: () => Promise<string>): SaveActions {
@@ -339,6 +396,12 @@ export class GameWindow {
     this.conversationPanel.refresh(data);
     this.quizPanel.refresh(data);
     this.hintPanel.refresh(data);
+    this.commandReferencePanel.refresh(data);
+    this.commandReferenceEmpty =
+      data.commandReference?.groups.every(
+        (group) => group.entries.length === 0,
+      ) ?? true;
+    this.applyCommandReferenceVisibility();
   }
 
   // `inert` is the reflected boolean property; the real DOM maps it to the
