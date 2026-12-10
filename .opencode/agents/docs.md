@@ -345,6 +345,7 @@ Provide a concise handoff summary including:
 │   │   ├── hints.md                                     # Hint authoring (H2, H3), escalating ladders, cooldowns, penalties
 │   │   ├── npcs.md                                      # NPC authoring (A1–A6, T1–T6), actors, states, topics, ConvNode, knowledge gating, TopicResolver
 │   │   ├── puzzles.md                                   # Puzzle authoring (N7), action-flag completion, rewards, PDG validation
+│   │   ├── quests.md                                    # Quest card contract (draft): quest/group/subquest shape, narrative fields, references, renderer, quest-content gate
 │   │   └── writer-agent-pattern.md                      # The three layers of content writing (writer skill, contract doc, cross-cutting rules) and the templates for the first two
 │   ├── content/                                         # Owned by docs agent: world-design.md (game-wide narrative frame),
 │   │                                                    #   narrative-principles.md (readability, register, tonal modes, harm floor, fourth wall, Welsh references),

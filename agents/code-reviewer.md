@@ -19,7 +19,7 @@ an update here.
 | Application shell, UI, view model, win check  | `application-and-ui.md` (§§3–5, 6–11)                                        |
 | Persistence                                   | `storage-schema.md` (§§3, 7–9)                                                |
 | Turn pipeline, conditions, triggers, effects  | `shared-rules.md` (§§2–5, §10)                                                |
-| Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T rules, card format and gates), `puzzles.md` — each owns its kind's authoring rules |
+| Subsystems                                    | `areas.md`, `combat.md`, `hazards.md`, `hints.md`, `npcs.md` (A/T rules, card format and gates), `puzzles.md`, `quests.md` (draft quest card contract) — each owns its kind's authoring rules |
 | Content authoring and toolchain               | `content-toolchain.md` (authoring format, review labels, D/V1 gates); W1–W7 in `agents/content-editor.md`, reviewer rubrics in `agents/content-critic.md` and `agents/pck-reviewer.md` |
 | Content difficulty and playability             | `docs/content/difficulty-and-fairness.md` (docs-owned guidance)              |
 | Spec topics and coverage                      | `docs/content/spec-topics.yaml` (authority, authored by `content-editor`); coverage rules in `coverage-rules.md`                             |
