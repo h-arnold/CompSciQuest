@@ -310,6 +310,14 @@ function putReferenceEntries(
     const item = context.bundle.items.getById(itemId);
     const target = context.bundle.items.getById(targetId);
     if (item === undefined || target === undefined) return;
+    // A targeted put into a container is offered only while it is open;
+    // non-container targets are unchanged.
+    if (
+      fixtureOf(context, targetId) === 'container' &&
+      visibleContainerName(context, targetId) === undefined
+    ) {
+      return;
+    }
     const preposition =
       fixtureOf(context, targetId) === 'container' ? 'in' : 'on';
     const commandText = `put ${item.name} ${preposition} ${target.name}`;
@@ -445,8 +453,8 @@ function cappedReferenceView(
     ...candidates.talking,
     ...candidates.puts,
     ...candidates.carried,
-    ...candidates.core,
     ...candidates.roomItems,
+    ...candidates.core,
   ]) {
     if (seenCommands.has(entry.command)) continue;
     seenCommands.add(entry.command);
@@ -474,7 +482,7 @@ function cappedReferenceView(
 // The command reference built from current state only: single-owner core
 // predicates decide visibility and eligibility, and the panel renders the
 // result verbatim. The six-entry cap takes candidates in priority order
-// Talking, puts, carrying, the Here core, then visible items; groups then
+// Talking, puts, carried, visible items, then the Here core; groups then
 // render in Talking, Here and Carrying order.
 export function commandReferenceView(
   state: GameState,

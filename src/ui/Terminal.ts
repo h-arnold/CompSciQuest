@@ -60,6 +60,12 @@ export class Terminal {
     this.syncEnterButton();
   }
 
+  // Return focus to the input, for example after a menu click rebuilds the
+  // panel buttons during render.
+  focus(): void {
+    this.input.focus();
+  }
+
   // Click-to-fill seam: replace the draft, reset history recall to the end
   // and focus the input without submitting anything.
   setText(command: string): void {

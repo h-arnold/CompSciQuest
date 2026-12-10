@@ -1,5 +1,6 @@
 // Red tests for the FS8 command-reference builder, item and room rows
-// (branch matrix FS8-01, FS8-04..FS8-15, FS8-23, FS8-24, FS8-26;
+// (branch matrix FS8-01, FS8-04..FS8-15, FS8-23, FS8-24, FS8-26, plus the
+// FS8-29 demonstration-cabinet cap regression, playtest Finding 1;
 // docs/feature-plans/first-steps-guidance.md#data). The builder is exercised
 // only through its pinned seam. Shared literal descriptions are pinned
 // exactly once in CommandReferenceGroups.test.ts (FS8-28); here expected
@@ -26,6 +27,9 @@ import {
   commandsOf,
   DOOR_ID,
   entryOf,
+  guideActor,
+  guideInRoomTopic,
+  GUIDE_ID,
   HAT_ID,
   LAMP_ID,
   oakDoor,
@@ -34,6 +38,7 @@ import {
   REF_ROOM,
   referenceBundle,
   referenceItem,
+  referenceNpc,
   referenceSnapshot,
   referenceState,
   SLAB_ID,
@@ -363,5 +368,53 @@ describe('FS8 command reference builder: items and room (first-steps-guidance#da
     expect(referenceSnapshot(state), 'the builder must not mutate state').toBe(
       before,
     );
+  });
+
+  // Playtest Finding 1 regression in miniature: one present actor, one
+  // carried hat and one lockable cabinet are enough for the guided
+  // cabinet command to fall past the six-entry cap when the Here core
+  // outranks visible items. After the priority revision the cabinet
+  // entry survives at both the unlocked-closed and the open stage.
+  it('FS8-29: demonstration cabinet open survives after unlock and close survives after opening', async () => {
+    const bundle = referenceBundle({
+      items: [woodenBox({ lockable: true }), stripedHat()],
+      actors: [guideActor()],
+      topics: [guideInRoomTopic()],
+    });
+    const cabinetState = (flags: Readonly<Record<string, boolean>>) =>
+      referenceState({
+        npcs: { [GUIDE_ID]: referenceNpc() },
+        inventory: [HAT_ID],
+        roomInventory: { [REF_ROOM]: [BOX_ID] },
+        flags,
+      });
+
+    const locked = await buildReference(cabinetState({}), bundle);
+    expectNotOffered(locked, 'open wooden box');
+    expectNotOffered(locked, 'close wooden box');
+
+    const unlockedState = cabinetState({ [`unlocked:${BOX_ID}`]: true });
+    const before = referenceSnapshot(unlockedState);
+    const unlocked = await buildReference(unlockedState, bundle);
+    expect(unlocked.truncated).toBe(true);
+    expectOffered(unlocked, 'talk-to guide');
+    expectOffered(unlocked, 'open wooden box');
+    expectNotOffered(unlocked, 'close wooden box');
+    expectNotOffered(unlocked, 'help');
+    expect(referenceSnapshot(unlockedState)).toBe(before);
+
+    const opened = await buildReference(
+      cabinetState({
+        [`unlocked:${BOX_ID}`]: true,
+        [`open:${BOX_ID}`]: true,
+      }),
+      bundle,
+    );
+    expect(opened.truncated).toBe(true);
+    expectOffered(opened, 'put striped hat in wooden box');
+    expectOffered(opened, 'close wooden box');
+    expectNotOffered(opened, 'open wooden box');
+    expectNotOffered(opened, 'look');
+    expectNotOffered(opened, 'help');
   });
 });

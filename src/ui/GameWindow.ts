@@ -45,6 +45,7 @@ export class GameWindow {
   private readonly outputLog = new OutputLog();
   private readonly conversationPanel = new ConversationPanel((index) => {
     this.handleCommand(String(index));
+    this.terminal.focus();
   });
   private readonly quizPanel = new QuizPanel();
   private readonly terminal = new Terminal((raw) => {

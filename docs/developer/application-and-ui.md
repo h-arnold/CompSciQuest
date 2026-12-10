@@ -1499,7 +1499,8 @@ adds the line `Type help for more.` below the groups.
 
 `Terminal` owns its Enter button: a `<button type="button"
 class="terminal-enter">` after the input inside `.terminal`. The button and
-the Enter key share `submit()` (§7.2).
+the Enter key share `submit()` (§7.2). `focus()` returns focus to the input,
+and `GameWindow` calls it after a conversation menu pick submits.
 
 `QuizPanel`'s pass requirement `<p>` is a polite live region
 (`aria-live="polite"`), so assistive technology announces it when a quiz
@@ -1730,12 +1731,15 @@ when topics exist, `bye` and `look` in Talking; visible actors add
 non-carried portable item, `drop <name>` only when carried, `open`/`close
 <name>` only for an openable unlocked fixture according to `open:<id>`, and
 `use <name>` only when resolved `useText` has non-blank success or blocked
-text); gated `put` rows add `put <item> in|on <target>`, including the
-one-carried-item and one-open-container pair when that pair is unique.
+text); gated `put` rows add `put <item> in|on <target>` (a container target only
+when the container is open), including the one-carried-item and
+one-open-container pair when that pair is unique.
 
 Candidates are deduplicated by command string and capped at six in priority
-order Talking, puts, carried, the Here core, then visible room items;
-`truncated` is set when the deduplicated list exceeds six. Groups render as
+order Talking, puts, carried items, visible room items, then the Here core
+(`inventory` and `help`, plus `look` when no conversation is open), so
+visible-item entries outrank the core; `truncated` is set when the
+deduplicated list exceeds six. Groups render as
 Talking, Here and Carrying, with empty groups omitted.
 `CommandReferencePanel` renders the supplied groups and `truncated` flag
 verbatim and derives no entry, name or eligibility itself (§7.1).

@@ -23,6 +23,7 @@ import {
   entryOf,
   groupCommands,
   guideActor,
+  guideInRoomTopic,
   GUIDE_ID,
   hatPuzzle,
   HAT_ID,
@@ -264,6 +265,26 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
       'put striped hat in wooden box',
     ]);
 
+    // Container gate (playtest Finding 5): the same targeted pair is not
+    // offered while its container target is closed.
+    const closedState = referenceState({
+      npcs: {},
+      inventory: [HAT_ID],
+      roomInventory: { [REF_ROOM]: [BOX_ID] },
+    });
+    const closedBefore = referenceSnapshot(closedState);
+    const closedView = await buildReference(
+      closedState,
+      referenceBundle({
+        items: [
+          stripedHat(),
+          woodenBox({ targetedPuts: [{ itemId: HAT_ID, roomId: REF_ROOM }] }),
+        ],
+      }),
+    );
+    expect(putCommands(closedView)).toEqual([]);
+    expect(referenceSnapshot(closedState)).toBe(closedBefore);
+
     const awayView = await buildReference(
       referenceState({ npcs: {}, inventory: [HAT_ID] }),
       referenceBundle({ items: [stripedHat(), closetCat()] }),
@@ -301,9 +322,19 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
       }),
     );
     expect(view.truncated).toBe(true);
-    expect(commandsOf(view)).toHaveLength(6);
-    for (const core of REF_CORE) expectOffered(view, core);
-    expectNotOffered(view, 'examine stone slab');
+    // Priority revision (playtest Finding 1): visible-item entries now
+    // outrank the Here core, so the slab examine survives and `help` is
+    // the entry displaced past the cap.
+    expect(commandsOf(view)).toEqual([
+      'look',
+      'inventory',
+      'examine brass lamp',
+      'take brass lamp',
+      'use brass lamp',
+      'examine stone slab',
+    ]);
+    expectOffered(view, 'examine stone slab');
+    expectNotOffered(view, 'help');
     expect(
       commandsOf(view).includes('Type help for more.'),
       'the cap line is panel-rendered, never an entry (FS8-29)',
@@ -389,42 +420,45 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
     ]);
   });
 
-  it('FS8-29: priority Talking, then put, then carried, then Here core, then visible items wins the cap', async () => {
-    // Actors and NPC state are explicit: the outsider is absent from both,
-    // so only guide (conversation) and ai (other present actor) count
-    // toward the Talking tier (see revision note in red-report.md).
+  // Priority revision (playtest Finding 1): visible-item entries now
+  // outrank the Here core. The lamp entries survive the cap while every
+  // core entry is displaced; the later visible entries (box examine and
+  // close) are displaced by the earlier tiers and the lamp pair.
+  it('FS8-29: priority Talking, then put, then carried, then visible items, then Here core wins the cap', async () => {
+    const state = referenceState({
+      npcs: { [GUIDE_ID]: referenceNpc() },
+      inventory: [HAT_ID],
+      roomInventory: { [REF_ROOM]: [LAMP_ID, BOX_ID] },
+      flags: { [`open:${BOX_ID}`]: true },
+    });
+    const before = referenceSnapshot(state);
     const view = await buildReference(
-      referenceState({
-        npcs: { [GUIDE_ID]: referenceNpc(), [AI_ID]: referenceNpc() },
-        inventory: [HAT_ID],
-        roomInventory: { [REF_ROOM]: [LAMP_ID, BOX_ID] },
-        flags: { [`open:${BOX_ID}`]: true },
-      }),
+      state,
       referenceBundle({
         items: [brassLamp(), woodenBox(), stripedHat()],
-        actors: [guideActor(), aiActor()],
-        topics: [
-          conversationTopic('topic-ref-a', GUIDE_ID),
-          conversationTopic('topic-ref-b', GUIDE_ID),
-        ],
+        actors: [guideActor()],
+        topics: [guideInRoomTopic()],
       }),
-      { conversationActorId: GUIDE_ID, quizActive: false },
     );
     expect(view.truncated).toBe(true);
     expect(commandsOf(view)).toHaveLength(6);
     expect(view.groups.map((group) => group.heading)).toEqual([
       'Talking',
+      'Here',
       'Carrying',
     ]);
-    for (const talking of ['1-2', 'bye', 'look', 'talk-to ai']) {
-      expectOffered(view, talking);
-    }
+    expectOffered(view, 'talk-to guide');
     expectOffered(view, 'put striped hat in wooden box');
     expectOffered(view, 'examine striped hat');
+    expectOffered(view, 'drop striped hat');
+    expectOffered(view, 'examine brass lamp');
+    expectOffered(view, 'take brass lamp');
+    expectNotOffered(view, 'examine wooden box');
+    expectNotOffered(view, 'close wooden box');
+    expectNotOffered(view, 'look');
     expectNotOffered(view, 'inventory');
     expectNotOffered(view, 'help');
-    expectNotOffered(view, 'examine brass lamp');
-    expectNotOffered(view, 'take brass lamp');
+    expect(referenceSnapshot(state)).toBe(before);
   });
 
   it('FS8-30: quiz suppresses Here and Carrying, conversation combines all groups', async () => {
