@@ -1,8 +1,11 @@
 // MD-UI-08 / UI-CONVPROMPT-01 — the conversation panel owns only
-// "Talking with X."; the canonical topic-suggested transcript line owns the
-// authored prompt (application-and-ui.md §6.1, §7.1, §7.2). Canonical graph
-// nodes: ConversationPanel.refresh(), formatEvent(), appendMarkdownBlock().
-// Only injected fakes are used: no real DOM, storage, clock or random source.
+// "Talking with X."; FS5-01 (plan UI: bracketed prompt, superseding the old
+// application-and-ui.md §6.1/§7.2 transcript row) makes topic-suggested
+// render no transcript line, so the authored prompt reaches the player only
+// as the menu label and as ConversationView.prompt metadata (§7.2).
+// Canonical graph nodes: ConversationPanel.refresh(), formatEvent(),
+// appendMarkdownBlock(). Only injected fakes are used: no real DOM, storage,
+// clock or random source.
 import { afterEach, expect, it } from 'vitest';
 import { ConversationPanel } from '../../src/ui/ConversationPanel';
 import { formatEvent } from '../../src/ui/formatEvent';
@@ -54,9 +57,9 @@ it('MD-UI-08: conversation and hint text use block Markdown without extra entrie
   );
   const conversationElement = fake(conversation.element);
   expect(conversationElement.hidden).toBe(false);
-  // UI-CONVPROMPT-01 (application-and-ui.md §6.1): the panel renders only its
-  // single "Talking with X." block; the suggested prompt belongs to the
-  // transcript and must not be duplicated here.
+  // UI-CONVPROMPT-01 / FS5-03: the panel renders only its single
+  // "Talking with X." block; the suggested prompt is menu-label and view
+  // metadata only (FS5-01) and must not be rendered here or in the transcript.
   expect(conversationElement.children).toHaveLength(1);
   expect(hasTag(conversationElement, 'P')).toBe(true);
   expect(hasTag(conversationElement, 'STRONG')).toBe(false);
@@ -64,11 +67,13 @@ it('MD-UI-08: conversation and hint text use block Markdown without extra entrie
   expect(conversationElement.textContent).not.toContain('Ask about sorting.');
   expect(conversationElement.textContent).not.toContain('**Ask**');
 
+  // FS5-01: topic-suggested is suppressed at render time; it yields no
+  // transcript line at all (canonical pin: FS5-01 in tests/turn/formatEvent.test.ts).
   const suggested = formatEvent(
     { type: 'topic-suggested', actorId: 'npc-stub', text: prompt },
     makeBundle(),
   );
-  expect(suggested).toEqual([prompt]);
+  expect(suggested).toEqual([]);
 
   const hint = new HintPanel();
   hint.refresh(

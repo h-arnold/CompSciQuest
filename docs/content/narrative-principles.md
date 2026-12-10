@@ -232,8 +232,8 @@ A numbered conversation option is the short line the pupil says to the actor,
 written inside parentheses in the authored `prompt`. It follows the plain English,
 readability and harm floor rules of other player facing text and carries no
 Markdown styling. It is not a place for NPC voice or fourth wall commentary. The
-parenthesised line is the transcript suggestion; the menu shows the same words
-without parentheses. The authoring rule is
+menu shows those words without parentheses. The parenthesised line is not
+rendered in the transcript. The authoring rule is
 [npcs.md T6](../developer/npcs.md#technical-conversation-rules-t).
 
 ## 7. Harm floor

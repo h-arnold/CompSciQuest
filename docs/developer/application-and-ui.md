@@ -1138,16 +1138,15 @@ export function formatEvent(
 
 Channels are split by whether the text may be interpreted as Markdown:
 
-| Channel                                                                                                                                                        | Mode                 |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| Player command echo (`> raw input`)                                                                                                                            | Plain only           |
-| Status bar text, save status, errors                                                                                                                           | Plain                |
-| Sidebar score panel                                                                                                                                            | Plain                |
-| Formatted game events (`message`, `npc-spoke`, `topic-suggested`, `hint-shown`, `answer-evaluated`, `room-entered`, `question-asked`, score/lives/topic lines) | Markdown block       |
-| Quiz options                                                                                                                                                   | Markdown inline only |
-| Quiz prompt and explanation                                                                                                                                    | Markdown block       |
-| Hint text                                                                                                                                                      | Markdown block       |
-| Conversation prompt                                                                                                                                            | Markdown block       |
+| Channel                                                                                                                                     | Mode                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| Player command echo (`> raw input`)                                                                                                         | Plain only           |
+| Status bar text, save status, errors                                                                                                        | Plain                |
+| Sidebar score panel                                                                                                                         | Plain                |
+| Formatted game events (`message`, `npc-spoke`, `hint-shown`, `answer-evaluated`, `room-entered`, `question-asked`, score/lives/topic lines) | Markdown block       |
+| Quiz options                                                                                                                                | Markdown inline only |
+| Quiz prompt and explanation                                                                                                                 | Markdown block       |
+| Hint text                                                                                                                                   | Markdown block       |
 
 The command echo stays plain: `> **look**` would otherwise be read as a
 blockquote and lose the `>` prompt. Status, sidebar and save text are never
@@ -1191,7 +1190,8 @@ prose stays authored on the room card.
 | Event(s)                                                                                                                                 | Transcript                                                                                                                               | Panel update                |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
 | `message` with `roomDescription: true`                                                                                                   | room-entry shape with entity markers resolved to visible names                                                                           | —                           |
-| `message` (ordinary), `npc-spoke`, `topic-suggested`, `hint-shown`                                                                       | Markdown block, text as given                                                                                                            | —                           |
+| `message` (ordinary), `npc-spoke`, `hint-shown`                                                                                          | Markdown block, text as given                                                                                                            | —                           |
+| `topic-suggested`                                                                                                                        | suppressed — no transcript line; `Game` keeps its text as `ConversationView.prompt` metadata (§7.2)                                      | —                           |
 | `answer-evaluated`                                                                                                                       | one Markdown block line: `Correct.` or `Incorrect.` followed by a space and the event's `explanation` unchanged                          | —                           |
 | `room-entered`                                                                                                                           | `## <title>`, blank line, description, `Exits:`, then one location line per exit (`🔓**South:** Area name - *note*`)                     | ScorePanel via view data    |
 | `question-asked`                                                                                                                         | prompt as Markdown block, then numbered options as Markdown inline                                                                       | QuizPanel                   |
@@ -1231,13 +1231,14 @@ intercepted as a meta action before core dispatch (§4.1) and its echo is cleare
 with the transcript, so the fresh game starts at the initial room batch. Every
 other command keeps the echo rule.
 
-The suggested prompt has one on-screen owner: the canonical `topic-suggested`
-line in the `.output-log` transcript, rendered as a Markdown block above.
-`ConversationPanel` renders `Talking with X.` and numbered labels derived from
-topic prompts (§7.2). It MUST NOT also render `conversation.prompt`. The full
-parenthesised pupil line therefore appears once, in the transcript, and its
-unparenthesised form appears once in the menu. `ConversationView.prompt` remains
-in `GameViewData` for other consumers and metadata (§7.2).
+`topic-suggested` is render-suppressed: `formatEvent` returns no transcript
+line for it. The event is still emitted, and `Game` still stores its text as
+`ConversationView.prompt` for other consumers and metadata (§7.2). The prompt's
+player-facing form is the numbered menu label: `ConversationPanel` renders
+`Talking with X.` and labels derived from each topic's authored `prompt` via
+`menuLabel` (§7.2), and MUST NOT render `conversation.prompt`. The transcript
+therefore no longer shows the question an answer belongs to. That is the
+accepted cost of a cleaner first-time screen.
 
 ### 6.2 Authored Markdown affordances (N10)
 
@@ -1600,10 +1601,11 @@ linked spec topics using `SpecTopicCatalogue` labels. `Game.getViewData()` caps
 shows more visits than the area has rooms.
 
 `ConversationView.prompt` stays in the view model for other consumers and
-metadata. The suggested prompt reaches the player through the `topic-suggested`
-transcript line (§6.1). `ConversationPanel` renders `Talking with X.` and MUST
-NOT also render `conversation.prompt`. A numbered selection keeps that canonical
-`topic-suggested` line.
+metadata. It is set from the latest `topic-suggested` event and cleared when
+the conversation ends; `formatEvent` renders no transcript line for that event
+(§6.1). `ConversationPanel` renders `Talking with X.` and MUST NOT also render
+`conversation.prompt`. Menu labels come separately from `activeTopicsFor` via
+`menuLabel` (below).
 
 `ConversationView` is built from the runtime conversation session, which holds
 the session actor's ID and carries no authored state. `ConversationView.options`
@@ -1612,8 +1614,7 @@ has an `index` starting at one and a `label` derived from the topic's `prompt`
 via `menuLabel`, not from `ConversationView.prompt`. The label is the pupil's own short line, the question
 or request they say to the actor. An authored topic carries a non blank `prompt`
 ([npcs.md §10](npcs.md#10-structural-validation-gates)), and `menuLabel` strips
-the surrounding parentheses. The parenthesised transcript line and the
-unparenthesised menu label are two renderings of the same authored string.
+the surrounding parentheses to give the unparenthesised menu label.
 Authors write the line in the pupil's voice and keep active labels distinct
 ([npcs.md T6](npcs.md#technical-conversation-rules-t)). A missing or blank prompt
 fails the `npc-content` gate in authored content, so an empty label occurs only

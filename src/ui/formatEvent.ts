@@ -1,6 +1,7 @@
 // Pure GameEvent → transcript lines (application-and-ui.md §6.1). Internal-state
-// events are suppressed; score-changed prints once only on a real gain, in
-// friendly wording without a room ID. Labels come from the injected bundle.
+// events and `topic-suggested` are suppressed at render time; score-changed
+// prints once only on a real gain, in friendly wording without a room ID.
+// Labels come from the injected bundle.
 // Room-description entity markers, on arrival and on a `look` re-read, are
 // resolved here before the Markdown lexer runs; other message strings keep
 // their authored text byte-for-byte.
@@ -65,8 +66,13 @@ export function formatEvent(
       }
       return [event.text];
     }
+    // Render-time suppression: the event is still emitted and observed for
+    // conversationPrompt bookkeeping, but it yields no transcript line; the
+    // conversation menu derives its label separately.
+    case 'topic-suggested': {
+      return [];
+    }
     case 'npc-spoke':
-    case 'topic-suggested':
     case 'hint-shown': {
       return [event.text];
     }

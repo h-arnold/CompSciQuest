@@ -24,7 +24,8 @@ export class ConversationPanel {
       return;
     }
     // View data already carries the shared display name (§5.3); the panel adds
-    // no casing of its own. The suggested prompt is owned by the transcript.
+    // no casing of its own. The suggested prompt is metadata only: it renders
+    // in neither the transcript nor this panel (§6.1).
     appendMarkdownBlock(
       this.element,
       `Talking with ${conversation.actorName}.`,

@@ -1,6 +1,8 @@
 // Event formatting contract from application-and-ui.md §6.1: player-facing
 // events yield lines, but internal bookkeeping and non-gain scores are
-// silent. Exits and numbered options are still shown.
+// silent. Exits and numbered options are still shown. FS5-01 supersedes the
+// old §6.1 topic-suggested row: the formatter returns no transcript line for
+// it (plan UI: bracketed prompt), while the event and Game bookkeeping stay.
 import { describe, expect, it } from 'vitest';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import { makeBundle } from '../fixtures/persistence';
@@ -178,13 +180,44 @@ describe('formatEvent', () => {
     ).toEqual(['Game over: lives exhausted. Final score: 5.']);
   });
 
+  it('FS5-01: topic-suggested returns no transcript line', async () => {
+    const formatEvent = await loadFormatEvent();
+    const bundle = makeBundle();
+
+    expect(
+      formatEvent(
+        { type: 'topic-suggested', actorId: 'npc-1', text: 'Ask about loops.' },
+        bundle,
+      ),
+    ).toEqual([]);
+  });
+
+  it('FS5-05: surrounding npc-spoke and message lines keep their order with no blank or placeholder for topic-suggested', async () => {
+    const formatEvent = await loadFormatEvent();
+    const bundle = makeBundle();
+    const batch: readonly GameEvent[] = [
+      { type: 'npc-spoke', actorId: 'npc-1', text: 'Hello there.' },
+      { type: 'topic-suggested', actorId: 'npc-1', text: 'Ask about loops.' },
+      { type: 'message', text: 'A plain message.' },
+    ];
+
+    expect(batch.flatMap((event) => formatEvent(event, bundle))).toEqual([
+      'Hello there.',
+      'A plain message.',
+    ]);
+  });
+
   it('P-TURN-11 (ENG5-SCOREGAIN-01): player-facing events yield lines; internal bookkeeping and non-gain scores stay silent', async () => {
     const formatEvent = await loadFormatEvent();
     const bundle = makeBundle();
 
+    // FS5-01: topic-suggested is render-suppressed, so it is neither a
+    // player-facing line here nor internal-state bookkeeping; FS5-01 and
+    // FS5-05 above own its silent result.
     const playerFacing = EVENTS.filter(
       (event) =>
         event.type !== 'score-changed' &&
+        event.type !== 'topic-suggested' &&
         !INTERNAL_STATE_TYPES.has(event.type) &&
         !SIBLING_OWNED_TYPES.has(event.type),
     );

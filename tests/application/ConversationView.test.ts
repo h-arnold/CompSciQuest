@@ -92,6 +92,35 @@ describe('conversation view and terminal close (application-and-ui.md §7.2)', (
     );
   });
 
+  it('FS5-02: topic-suggested populates ConversationView.prompt and conversation end clears it', () => {
+    const bundle = viewBundle();
+    const { game } = sessionGame({ bundle, state: sessionState() });
+
+    game.submit('talk guide');
+
+    expect(game.getViewData().conversation?.prompt).toBe(
+      '(You could ask the speaker anything.)',
+    );
+
+    game.submit('bye');
+
+    expect(game.getViewData().conversation).toBeUndefined();
+    expect(game.getViewData().conversation?.prompt).toBeUndefined();
+  });
+
+  it('FS5-04: topic selection still emits topic-suggested unchanged, suppression is render-time only', () => {
+    const bundle = viewBundle();
+    const { game } = sessionGame({ bundle, state: sessionState() });
+
+    const events = game.submit('talk guide');
+
+    expect(events).toContainEqual({
+      type: 'topic-suggested',
+      actorId: FIRST_ACTOR_ID,
+      text: '(You could ask the speaker anything.)',
+    });
+  });
+
   it('S-04: createFromDto builds a restored state with no session and no session in its DTO', () => {
     const dto = {
       ...makeStateDto(),

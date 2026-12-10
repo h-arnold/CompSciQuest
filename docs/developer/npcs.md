@@ -180,14 +180,14 @@ T rows prove that the engine can select and deliver the exchange. Apply them
 after the A rows; a structurally valid exchange still fails if the player
 does not receive the intended line.
 
-| ID  | Concern                    | MUST                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Checked by                                                 | Related IDs                                                                            |
-| --- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| T1  | Input resolution           | Every conversational input is a numbered menu pick or a `give`/`show` object named by the command. Other text reaches the actor's catch all. Typed `ask` and `tell` are accepted conversation openers and do not select a topic ([§3](#3-commands-and-topic-resolution)); prompts surface reachable vocabulary. Parser-error wording is an A5 failure.                                                                                                                                                                                                                         | `content-critic`, runtime topic selection                  | A5, A6                                                                                 |
-| T2  | Knowledge gating and scope | Gate knowledge with `isActive` and `npc-knows`; add a negated second topic when the fact can be found independently ([§4](#4-conversation-flow)). For a lesson ladder, gate the later topic on the earlier beat's evidence and add that evidence as a negated condition on the earlier topic; do not rely on declaration order. Author locality with `in-room`/`in-area`; an unscoped topic is global, and a room-bound actor's catch-all carries the same scope.                                                                                                              | `content-critic` for scope; `npc-content` for card shape   | A2                                                                                     |
-| T3  | Node flow                  | Use a `ConvNode` only for a deliberate teaching beat. A node whose `isSticky` is false closes on the first selected topic that is not its default. An idle `talk-to` leaves it open ([§5](#5-conversation-nodes)). An authored `exit-node` ends only the node and the session survives. Engine expiry from a consumed non sticky pick closes the session. `isSticky: true` needs an explicit reason. Conversation ends on `bye`, leaving the room, addressing another actor, the end of a quiz whose actor is the session actor, or terminal status. There is no turn timeout. | `content-critic`, `npc-content`                            | A4                                                                                     |
-| T4  | Bindings and data shape    | Use the shared `Effect` union and IDs and aliases from the brief and approved cards; never duplicate their vocabulary. Bind every authored topic and node with `actorId`; a global topic is valid only when the brief explicitly asks for one, and the runtime admits an unbound topic as globally reachable. Give every actor an in character default catch all topic the menu can select, keep the ready state silent, mark an unproduced node reserved with a reason, and use only schema-admitted variants. Authoring metadata stays under `authoring:`.                   | `npc-content`, `content-critic`                            | [shared-rules.md §9](shared-rules.md#9-content-registration), [§8](#8-npc-card-format) |
-| T5  | Topic overlap              | Keep topics that share a beat mutually exclusive with complementary `isActive` conditions. The authoring overlap proof still reports pairs whose match metadata overlaps, as a structural check rather than a runtime reachability rule ([§3](#3-commands-and-topic-resolution)).                                                                                                                                                                                                                                                                                              | `npc-content`, [§10.1](#101-free-text-topic-overlap-proof) | [§3](#3-commands-and-topic-resolution)                                                 |
-| T6  | Prompt truthfulness        | Every authored topic carries a non blank `prompt`, a short pupil voice line inside parentheses that serves as both the numbered menu label and the transcript suggestion. It advertises the subject of the topic in pupil vocabulary and never names an internal ID. It never promises a room scoped topic from a global catch all. A global catch all prompt is safe wherever the actor can be addressed. Active prompts on one actor stay distinct, because the engine does not disambiguate two labels that match.                                                          | `npc-content`, `content-critic`, V4 trace                  | A2                                                                                     |
+| ID  | Concern                    | MUST                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Checked by                                                 | Related IDs                                                                            |
+| --- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| T1  | Input resolution           | Every conversational input is a numbered menu pick or a `give`/`show` object named by the command. Other text reaches the actor's catch all. Typed `ask` and `tell` are accepted conversation openers and do not select a topic ([§3](#3-commands-and-topic-resolution)); prompts surface reachable vocabulary. Parser-error wording is an A5 failure.                                                                                                                                                                                                                                                                                          | `content-critic`, runtime topic selection                  | A5, A6                                                                                 |
+| T2  | Knowledge gating and scope | Gate knowledge with `isActive` and `npc-knows`; add a negated second topic when the fact can be found independently ([§4](#4-conversation-flow)). For a lesson ladder, gate the later topic on the earlier beat's evidence and add that evidence as a negated condition on the earlier topic; do not rely on declaration order. Author locality with `in-room`/`in-area`; an unscoped topic is global, and a room-bound actor's catch-all carries the same scope.                                                                                                                                                                               | `content-critic` for scope; `npc-content` for card shape   | A2                                                                                     |
+| T3  | Node flow                  | Use a `ConvNode` only for a deliberate teaching beat. A node whose `isSticky` is false closes on the first selected topic that is not its default. An idle `talk-to` leaves it open ([§5](#5-conversation-nodes)). An authored `exit-node` ends only the node and the session survives. Engine expiry from a consumed non sticky pick closes the session. `isSticky: true` needs an explicit reason. Conversation ends on `bye`, leaving the room, addressing another actor, the end of a quiz whose actor is the session actor, or terminal status. There is no turn timeout.                                                                  | `content-critic`, `npc-content`                            | A4                                                                                     |
+| T4  | Bindings and data shape    | Use the shared `Effect` union and IDs and aliases from the brief and approved cards; never duplicate their vocabulary. Bind every authored topic and node with `actorId`; a global topic is valid only when the brief explicitly asks for one, and the runtime admits an unbound topic as globally reachable. Give every actor an in character default catch all topic the menu can select, keep the ready state silent, mark an unproduced node reserved with a reason, and use only schema-admitted variants. Authoring metadata stays under `authoring:`.                                                                                    | `npc-content`, `content-critic`                            | [shared-rules.md §9](shared-rules.md#9-content-registration), [§8](#8-npc-card-format) |
+| T5  | Topic overlap              | Keep topics that share a beat mutually exclusive with complementary `isActive` conditions. The authoring overlap proof still reports pairs whose match metadata overlaps, as a structural check rather than a runtime reachability rule ([§3](#3-commands-and-topic-resolution)).                                                                                                                                                                                                                                                                                                                                                               | `npc-content`, [§10.1](#101-free-text-topic-overlap-proof) | [§3](#3-commands-and-topic-resolution)                                                 |
+| T6  | Prompt truthfulness        | Every authored topic carries a non blank `prompt`, a short pupil voice line inside parentheses that supplies the numbered menu label, with parentheses stripped, and `ConversationView.prompt` metadata through the selected topic's `topic-suggested` event. It is not rendered in the transcript. It advertises the subject of the topic in pupil vocabulary and never names an internal ID. It never promises a room scoped topic from a global catch all. A global catch all prompt is safe wherever the actor can be addressed. Active prompts on one actor stay distinct, because the engine does not disambiguate two labels that match. | `npc-content`, `content-critic`, V4 trace                  | A2                                                                                     |
 
 **Deprecated "ask me about X" nudges.** A conversation line of the form "ask me
 about X" is deprecated. The numbered menu already enumerates the available
@@ -302,12 +302,13 @@ nothing, so a restored save in the same state speaks the same line.
 
 Every authored conversation topic carries a non blank `prompt`, a short line in
 the pupil's voice inside parentheses. The `npc-content` gate reports a topic
-whose `prompt` is missing or blank. The full parenthesised string is the
-transcript suggestion. `menuLabel` strips the parentheses to produce the
-numbered menu label
-([application-and-ui.md §7.2](application-and-ui.md#72-view-data)). Both are
-renderings of one authored string. The runtime DTO keeps `prompt` optional so an
-imported save with no prompt still loads. Only authored content must supply it.
+whose `prompt` is missing or blank. `menuLabel` strips the parentheses to
+produce the numbered menu label
+([application-and-ui.md §7.2](application-and-ui.md#72-view-data)). The selected
+topic's full parenthesised string is carried by its `topic-suggested` event
+into `ConversationView.prompt` as view metadata; it is not rendered in the
+transcript. The runtime DTO keeps `prompt` optional so an imported save with
+no prompt still loads. Only authored content must supply it.
 
 A topic may carry an optional `actorId` binding
 ([§8 "Actor binding"](#8-npc-card-format)): a bound topic is reachable only from
@@ -406,8 +407,13 @@ prompt.
    emits its response as `npc-spoke`. Its effects are applied through the injected
    `EffectApplier` and the resulting events are returned for the turn's buffer
    ([application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures)).
-   `topic-suggested` events carry the prompt strings that supply the transcript
-   suggestion and the menu label. Inactive and unselected topics do not respond,
+   `topic-suggested` events carry the selected topic's prompt string into
+   `ConversationView.prompt` metadata. Menu labels are derived separately from
+   `activeTopicsFor` via `menuLabel`
+   ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)), and the
+   event renders no transcript line
+   ([application-and-ui.md §6.1](application-and-ui.md#61-event-to-view-mapping)).
+   Inactive and unselected topics do not respond,
    apply effects or increment use counts. Nested transitions inside
    `onEnterEffects` follow the same sequence ([§5](#5-conversation-nodes)). A
    topic's effects may apply `set-actor-state` freely. The menu stays open and
@@ -514,9 +520,10 @@ the sole writer of `activeNodeId`: the flow layer never re-writes it.
 - `special` topic keywords are inert metadata. Typed words never select a topic
   by keyword ([§8](#8-npc-card-format)).
 - Every authored topic carries a non blank `prompt` (T6), a short pupil voice
-  line inside parentheses. It is surfaced through `topic-suggested` when the
-  topic is selected, and the panel derives each numbered label from that prompt
-  with parentheses stripped
+  line inside parentheses. When the topic is selected, its prompt is carried
+  by `topic-suggested` into `ConversationView.prompt` metadata and renders no
+  transcript line. Each numbered label is derived separately from each
+  active topic's prompt, with parentheses stripped
   ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)). A missing
   or blank prompt fails `npc-content`, so an empty numbered label occurs only in
   a malformed imported save. Authors keep the active prompts on one actor
@@ -628,8 +635,9 @@ topic selection surface, and typed words never select a topic by keyword.
 Every conversation topic on an authored card carries a non blank `prompt`,
 including default and catch all topics. A missing or blank prompt fails
 `npc-content` ([§10](#10-structural-validation-gates)). Each prompt is a short
-line the pupil says, inside parentheses. It is both the numbered menu label and
-the transcript suggestion. Keep the active prompts on one actor distinct,
+line the pupil says, inside parentheses. It supplies the numbered menu label,
+with parentheses stripped, and is not rendered in the transcript. Keep the
+active prompts on one actor distinct,
 because the engine does not disambiguate two labels that match. Each prompt
 names the subject of its topic in the pupil's own words. Keyword and object
 phrase advertising are not part of the selection surface.
@@ -641,8 +649,8 @@ Three distinct pupil lines on one actor may present as this menu:
 3. Can you turn the practice crank?
 
 The authored `prompt` strings carry the surrounding parentheses. `menuLabel`
-strips them for this numbered list, and the transcript keeps the full
-parenthesised line. Both come from the one authored string
+strips them for this numbered list. The full parenthesised string is carried
+only as `ConversationView.prompt` metadata, with no transcript rendering
 ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)).
 
 | Concern             | MUST                                                                                                                                                                                                                                                                                                                                                                                                                                |
