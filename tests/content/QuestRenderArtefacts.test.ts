@@ -55,9 +55,15 @@ import {
   specTopicsQuest,
   topicsQuest,
 } from '../fixtures/questRenderR2b';
+import { lineWith } from '../fixtures/questRenderR2Output';
+import { r3Io, sceneryQuest } from '../fixtures/questRenderR3';
 
 function render(quests: readonly Data[]) {
   return runCli(['render', AREA_ID], r2Io(quests));
+}
+
+function renderR3(quests: readonly Data[]) {
+  return runCli(['render', AREA_ID], r3Io(quests));
 }
 
 function renderR2b(quests: readonly Data[], flags: readonly string[] = []) {
@@ -194,6 +200,18 @@ describe('quest render artefact printers (quests.md §6, §8, P §5.6)', () => {
     // sceneryOf() drops card targetedPuts rows, so only the index overlay can
     // make this row's effect reachable from the refed scenery.
     expect(out).toContain('card-filed');
+  });
+
+  it('QR-ACT-05: a scenery use target prints its canonical label, never its bare ID', () => {
+    const out = expectOk(renderR3([sceneryQuest()]));
+    const cache = sectionOf(out, ITEM_CACHE);
+
+    const row = lineWith(cache, 'hangers-used');
+    expect(row, 'the scenery-targeted use row must print').not.toBe('');
+    // The target resolves through the scenery slot (P §5.3, §5.6): it starts
+    // with the canonical alias, and the ID alone is never the label.
+    expect(row).toMatch(/Use on sample hangers(?: \(| in )/);
+    expect(row).not.toMatch(new RegExp(`Use on ${SCENERY_HANGERS}(?: |$)`));
   });
 
   it('QR-ART-01: entity markers resolve to name and ID and unknown markers stay raw', () => {

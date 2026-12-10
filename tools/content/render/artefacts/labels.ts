@@ -5,7 +5,14 @@
 // missing or malformed catalogue entry.
 
 import { asRecord, asText } from '../../gates/common.ts';
-import type { IndexEntry, ReferenceSlot } from '../index.ts';
+import { itemLabel } from '../conditions.ts';
+import {
+  kindOf,
+  referenceMap,
+  type IndexEntry,
+  type ReferenceSlot,
+  type RenderIndex,
+} from '../index.ts';
 
 export function textOr(value: unknown, fallback: string): string {
   const text = asText(value);
@@ -64,4 +71,15 @@ export function slotLabel(
       return textOr(data['title'], textOr(data['name'], id));
     }
   }
+}
+
+// A target row can be declared on one slot and name another (a use row on an
+// item targeting scenery), so resolve the target through the slot that owns
+// it. The item label keeps its ID suffix; every other slot uses the shared
+// slot label.
+export function targetLabel(index: RenderIndex, id: string): string {
+  const slot = kindOf(index, id);
+  return slot === undefined || slot === 'items'
+    ? itemLabel(index, id)
+    : slotLabel(slot, id, referenceMap(index, slot).get(id));
 }

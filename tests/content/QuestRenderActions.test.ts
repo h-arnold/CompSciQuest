@@ -215,6 +215,23 @@ describe('quest render actions (quests.md §6, §8, P §5.7)', () => {
     expect(row).not.toMatch(new RegExp(`INTO ${SCENERY_HANGERS} `));
   });
 
+  it('QR-ACT-05: a scenery use target prints its canonical label, never its bare ID', () => {
+    const out = expectOk(render([sceneryQuest()]));
+    const actions = blockUnder(
+      sectionOf(out, 'step-actions-scenery'),
+      'Actions',
+    );
+
+    expect(actions).not.toBe('');
+    const row = lineWith(actions, 'hangers-used');
+    expect(row, 'the scenery-targeted use row must print').not.toBe('');
+    expect(row).toMatch(/USE\b.*register cache/);
+    // The target resolves through the scenery slot (P §5.3, §5.6, §5.7): it
+    // starts with the canonical alias, and the ID alone is never the label.
+    expect(row).toMatch(/ON sample hangers(?: \(| in )/);
+    expect(row).not.toMatch(new RegExp(`ON ${SCENERY_HANGERS}(?: |$)`));
+  });
+
   it('QR-ACT-03: useText-only prose yields no Actions line, the block is omitted with no topic, and a code-owned AUTHORED_USES row yields no line either', () => {
     expect(
       AUTHORED_USES.some(

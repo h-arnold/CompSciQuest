@@ -64,6 +64,16 @@ export const PUT_SCENERY_ROW: Data = {
   effects: [{ kind: 'set-flag', flag: 'scenery-filed', value: true }],
 };
 
+// A use row whose target is a scenery entry. `targetedUseShape.targetId` is an
+// unconstrained string, so a row may name declared scenery; both the artefact
+// row and the Actions line must label that target through the scenery slot,
+// never the bare scenery ID (P §5.3, §5.6, §5.7).
+export const USE_SCENERY_ROW: Data = {
+  targetId: SCENERY_HANGERS,
+  roomId: ROOM_HALL,
+  effects: [{ kind: 'set-flag', flag: 'hangers-used', value: true }],
+};
+
 function servantsRoom(): Data {
   return {
     id: BURNER_ROOM,
@@ -198,7 +208,13 @@ function extendRooms(data: Data): void {
     throw new Error('R3 fixture: the hall must keep its sample hangers');
   }
   hangers['targetedPuts'] = [PUT_SCENERY_ROW];
-  (data['items'] as Data[]).push(...extraItems());
+  const items = data['items'] as Data[];
+  const cache = items.find((item) => item['id'] === ITEM_CACHE);
+  if (cache === undefined) {
+    throw new Error('R3 fixture: the hall must keep its register cache');
+  }
+  cache['targetedUses'] = [USE_SCENERY_ROW];
+  items.push(...extraItems());
 }
 
 function extendPuzzles(data: Data): void {

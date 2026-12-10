@@ -18,7 +18,7 @@ import {
   type ReferenceSlot,
   type RenderIndex,
 } from './index.ts';
-import { slotLabel, topicPrompt } from './artefacts/labels.ts';
+import { targetLabel, topicPrompt } from './artefacts/labels.ts';
 import type { StepNode } from './model.ts';
 
 interface DeclaredRow {
@@ -80,7 +80,7 @@ function useLine(index: RenderIndex, declared: DeclaredRow): string {
   const { declaringId, row } = declared;
   const targetId = asText(row['targetId']);
   const roomId = asText(row['roomId']);
-  return `USE ${itemLabel(index, declaringId)} ON ${itemLabel(index, targetId)} in ${roomName(index, roomId)} (${roomId})${requirementText(index, row['requires'])}${effectSummary(index, row)}`;
+  return `USE ${itemLabel(index, declaringId)} ON ${targetLabel(index, targetId)} in ${roomName(index, roomId)} (${roomId})${requirementText(index, row['requires'])}${effectSummary(index, row)}`;
 }
 
 // targetedUses rows print for refed items, effective-room rows first and then
@@ -107,23 +107,12 @@ function useLines(step: StepNode, index: RenderIndex): readonly string[] {
 // the declaring target resolves through its own slot: the item label is
 // unchanged, and a scenery target uses the shared slot-aware label. The put
 // item path never changes.
-function targetLabel(index: RenderIndex, declared: DeclaredRow): string {
-  const { declaringId, declaringSlot } = declared;
-  return declaringSlot === 'items'
-    ? itemLabel(index, declaringId)
-    : slotLabel(
-        declaringSlot,
-        declaringId,
-        referenceMap(index, declaringSlot).get(declaringId),
-      );
-}
-
 function putLine(index: RenderIndex, declared: DeclaredRow): string {
-  const { row } = declared;
+  const { declaringId, row } = declared;
   const itemId = asText(row['itemId']);
   const roomId = asText(row['roomId']);
   const putItem = itemId.length === 0 ? 'any item' : itemLabel(index, itemId);
-  return `PUT ${putItem} INTO ${targetLabel(index, declared)} in ${roomName(index, roomId)} (${roomId})${effectSummary(index, row)}`;
+  return `PUT ${putItem} INTO ${targetLabel(index, declaringId)} in ${roomName(index, roomId)} (${roomId})${effectSummary(index, row)}`;
 }
 
 // Rows declared on a refed target. A wildcard row names no item, so it is

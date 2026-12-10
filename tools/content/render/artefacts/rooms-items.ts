@@ -27,7 +27,7 @@ import {
   topicBodyLines,
 } from './actors-topics.ts';
 import { hazardLines, hintLines } from './hazards-hints.ts';
-import { aliasNames, slotLabel } from './labels.ts';
+import { aliasNames, slotLabel, targetLabel } from './labels.ts';
 import type { ArtefactRenderOptions } from './options.ts';
 import { puzzleLines, quizLines } from './puzzles-quizzes.ts';
 
@@ -140,7 +140,7 @@ function targetedUseLines(
     const requirement =
       requires.length === 0 ? '' : ` requires ${requires.join(', ')}`;
     const room = roomName(options.index, roomId);
-    return `Use on ${itemLabel(options.index, targetId)} in ${room} (${roomId})${requirement}: ${effects}`;
+    return `Use on ${targetLabel(options.index, targetId)} in ${room} (${roomId})${requirement}: ${effects}`;
   });
 }
 
