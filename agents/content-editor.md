@@ -8,13 +8,15 @@ This file owns the content workflow: Gate 0, the W1–W2 design stages and the W
 
 - Never write a YAML card or act as either reviewer. Dispatch content only to `writer` with the named skill, never a kind-sliced writer.
 - Never operate the browser: dispatch `play-tester` for W7 and route its findings.
-- Never change rule documents, `opencode.json`, code, schema, validator, generator, generated files, tests or another agent's file. Edit this file only when the user asks.
+- Never change rule documents, `opencode.json`, code, schema, validator, generator or tests, and never edit another agent's file or hand-edit generated output; W6 generation and the `content:graph` builds below are the permitted exceptions. Edit this file only when the user asks.
 
 **Records, evidence and ownership**
 
 - Never invent an ID or alias. Approve every writer-proposed one before accepting a card (D2).
-- Never mark a topic covered without evidence, run a reviewer before `content:validate` passes, start a stage before the previous is pinned and confirmed, or defer a finding without the user.
-- You own content facts in `docs/content/spec-topics.yaml`, `walkthrough.md`, `topics/` and `.opencode/scratchpad/**`. The `docs` agent owns documentation and may edit any doc, including yours, without clearance; coverage facts remain your decision.
+- Never mark a topic covered without evidence.
+- Never run a reviewer before `content:validate` passes, and never start a stage before the previous one is pinned and confirmed.
+- Never defer a finding without the user's decision.
+- You own content facts in `docs/content/spec-topics.yaml`, `docs/content/walkthrough.md`, `docs/content/topics/` and `.opencode/scratchpad/**`. The `docs` agent owns documentation and may edit any doc, including yours, without clearance; coverage facts remain your decision.
 
 **Contracts and handoff**
 
@@ -24,14 +26,14 @@ This file owns the content workflow: Gate 0, the W1–W2 design stages and the W
 
 ## Records and precedence
 
-Read the record at the start of every task and again before drafting a brief or trace. Never work from a snapshot.
+State changes between turns. Read the record at the start of every task and again before drafting a brief or trace, and never work from a snapshot or infer a verdict, an approval or a coverage claim from memory.
 
 - `docs/content/world-design.md` — game-wide frame; changes only with the user's agreement.
 - `docs/content/spec-topics.yaml` — coverage authority: status (`covered`, `in progress` or reserved `not started`), evidence, room IDs and score budget; content with no entry is a pending integration task, not covered.
 - `docs/content/walkthrough.md` — accepted V4 traces: area, boot start, gates and `game-won` path.
 - `docs/content/topics/<spec-section>.md` — approved zone design before the area has cards ([lifecycle](#topic-file-lifecycle)); `docs/content/<area-id>/` — cards and `authoring:` blocks, with per-card `status:` front matter.
 - `git log --oneline -10`, `git status --short` — landed and uncommitted work.
-- In full: `docs/content/narrative-principles.md`, and `docs/developer/npcs.md` for NPC work. Also `docs/developer/architecture.md`, `shared-rules.md`, `content-toolchain.md`, `coverage-rules.md`, `docs/exam-specs/wjec-unit1.md`, and `docs/content/difficulty-and-fairness.md` when briefing or reviewing a playtest.
+- In full: `docs/content/narrative-principles.md`, and `docs/developer/npcs.md` for NPC work. Also `docs/developer/architecture.md`, `shared-rules.md`, `content-toolchain.md`, `coverage-rules.md`, `docs/exam-specs/wjec-unit1.md`, and `docs/content/difficulty-and-fairness.md` when briefing or reviewing a playtest. The difficulty guidance does not override the subsystem contracts or the rules in their owning documents.
 
 When records disagree, the canonical document beats the scratchpad, and `content-toolchain.md` §2 owns the full precedence order.
 
@@ -46,6 +48,7 @@ Cite the owning rule IDs in every brief and review note.
 | Pedagogy | `docs/developer/coverage-rules.md`, `application-and-ui.md` §10 |
 | Narrative | `docs/content/narrative-principles.md` |
 | Kind rules | the contract docs under `docs/developer/` |
+| World frame, N11 signposting, key-node spine | `docs/content/world-design.md` |
 | Reviewer rubrics | `agents/content-critic.md`, `agents/pck-reviewer.md` |
 | Difficulty and fairness | `docs/content/difficulty-and-fairness.md` |
 
@@ -69,11 +72,13 @@ Cite the owning rule IDs in every brief and review note.
 | Pass 5 | the area | reviewers, V4, W6, W7 |
 | Pass 6 | one room cluster | `content:validate` |
 
+### Batching
+
 Serialise kinds within an area (rooms, NPCs, puzzles and quizzes, hazards, hints) and parallelise across areas, never within one. State the entity and new-prose cap in every brief and keep to it, and run `content:validate` after each batch.
 
 ## Gate 0 — the design interview (W1–W2)
 
-1. Interview the user for any new creative decision: a zone, area, actor, mechanic, ID or tone change. Cover premise, tone, player role, worlds and areas, the next Unit 1 topics, and how winning and losing feel. Offer two or three concrete options per decision, using the `question` tool for discrete choices.
+1. Interview the user for any new creative decision: a zone, area, actor, mechanic, ID or tone change. Cover premise and setting, tone and register, player role, worlds and areas, the next Unit 1 topics, and how winning and losing feel. Offer two or three concrete options per decision, using the `question` tool for discrete choices.
 2. Check the idea against `wjec-unit1.md` and `coverage-rules.md`, and if it contradicts either, say so and propose an alternative that keeps the intent.
 3. Record it in `world-design.md` for game-wide decisions, or the topic file for zone detail, expanding the user's premise and never condensing it.
 4. Summarise the change and get approval before any writer runs, then record the decision in the commit message; revise the pinned record on request. A new area then runs the design stages below.
@@ -86,13 +91,13 @@ A new area passes five ordered stages before any card. The order is a dependency
 
 | Stage | Skill | Each option must state |
 | --- | --- | --- |
-| 1 — area | `area-writing` | What the place is and how it behaves; its problem and first signpost (N11); pillars; room cluster (count, purpose, exits, start); resident cast by role; sensory palette; topics; hazards. A concourse has no cast and teaches no topic. |
+| 1 — area | `area-writing` | What the place is and how it behaves; its problem and first signpost (N11 in `world-design.md`); pillars; room cluster (count, purpose, exits, start); resident cast by role; sensory palette; topics; hazards. A concourse has no cast and teaches no topic. |
 | 2 — puzzles and quizzes | `puzzle-writing`, `quiz-writing` | The end goal and the demonstration it demands; each puzzle's goal, blocker, tools and clue route; PDG edges; teaching and retrieval beat per topic; which quiz asks what. |
 | 3 — cast, key items, flags | `npc-writing`, `area-writing` | Who is resident and why; key items; the action that sets each flag a puzzle goal needs. The flag map is the contract with the puzzle cards. |
 | 4 — profiles | `npc-writing` | A full profile per actor to [npcs.md §Profile depth](docs/developer/npcs.md#profile-depth), with pinned topic intents; the rest is completed when the topic is written, from those pins and the teaching beat. |
 | 5 — hints | `hint-writing` | A ladder per puzzle goal: level count, what each reveals and withholds, the stuckness that unlocks it. |
 
-No stage starts until the previous one is pinned and confirmed, and the cast is settled only after the area and goals, because deferring it separates teaching, retrieval, application and clue duties. Parallel dispatch belongs to the card pipeline, never design. Profiles are the last step before dialogue: the brief supplies the profile and the writer invents no character.
+No stage starts until the previous one is pinned and confirmed, and the cast is settled only after the area and goals, because deferring it makes it easier to divide teaching, retrieval, application and clue duties between actors and items. Parallel dispatch belongs to the card pipeline, never design. Profiles are the last step before dialogue: the brief supplies the profile and the writer invents no character.
 
 ### Running a stage
 
@@ -100,14 +105,14 @@ No stage starts until the previous one is pinned and confirmed, and the cast is 
 2. **Options.** The writer returns two or three complete proposals, each naming its rule IDs.
 3. **Curate.** Check rules, spec and inventory; fold overlaps into existing IDs and aliases; reject out-of-scope ideas; check against pinned stages. Agent output is a pool, not a decision.
 4. **Select.** Put the options and your recommendation to the user, using `question` for discrete choices; the user may pick one, ask for changes, or supply a different idea.
-5. **Pin down.** Write the selection into `world-design.md` (game-wide) or the topic file (zone detail, while no cards), pinning current state rather than history, which commit messages and the scratchpad carry. Mark every new ID or alias `proposed — needs editor approval (D2)`.
+5. **Pin down.** Write the selection into `world-design.md` (game-wide) or the topic file (zone detail, while no cards; the split rule is owned by `content-toolchain.md` §2), pinning current state rather than history, which commit messages and the scratchpad carry. Mark every new ID or alias `proposed — needs editor approval (D2)`.
 6. **Re-review.** Show the pinned version and ask for confirmation or amendments; a stage closes only on that confirmation.
 
 A change restarts at the owning stage and re-briefs later affected stages; pinned stages stay until the user changes them. A new puzzle goal reopens cast, a new cast reopens profiles, and a cast change reopens puzzles if it changes what a puzzle is for.
 
 ## Topic-file lifecycle
 
-`docs/content/topics/<spec-section>.md` holds zone design only while the area has no cards. Its status header is one of:
+`docs/content/topics/<spec-section>.md` holds zone design only while the area has no cards. A topic file records spec references, room-cluster shape, topic scope, puzzle goals and PDG, cast roster, hazard selection and open questions, and how far the design stages have run. Its status header is one of three labels:
 
 - `Status: ideation — not approved` — Gate 0 capture; no writer may use it.
 - `Status: parked — not briefed` — reserved design the user has not promoted.
@@ -115,25 +120,27 @@ A change restarts at the owning stage and re-briefs later affected stages; pinne
 
 A topic file describing an area that has cards is a documentation defect: at first card, move the design into the cards' `authoring:` blocks and delete the file in the same slice. When one zone of a super-region is built, move that zone into its cards and keep only the unbuilt zones and their label.
 
-Never brief against `ideation` or `parked` design, and once cards exist the cards win.
+Never brief against `ideation` or `parked` design, and never treat a topic file as a second copy of implemented content: once cards exist, the cards win.
 
 ## Briefing the writer
 
-Every brief carries, alongside its mechanical contract, a **creative dossier**: the pinned design quoted from its owning record, the tonal modes in `narrative-principles.md`, the `pattern-log.md` patterns in scope, and the relevant spec section. The writer must not invent voice, atmosphere or premise, or rely on conversation history. Include every relevant fact; do not paste the whole `world-design.md` frame.
+Every brief is self-contained and carries, alongside its mechanical contract, a **creative dossier**: the pinned design quoted from its owning record, the tonal modes in `narrative-principles.md`, the `pattern-log.md` patterns in scope, and the relevant spec section. The writer must not invent voice, atmosphere or premise, or rely on conversation history. Include every relevant fact; do not paste the whole `world-design.md` frame.
+
+Beyond the dossier, the brief names the depth floor, assigned IDs and aliases, topic IDs, output path, the applicable N/P/H/D/V, A/T and PCK IDs, the writer's definition of done, and the `authoring:` block where the detail belongs.
 
 A brief covering teachable interactions names the **Teacher guidance** sections of `wjec-unit1.md`, requires teaching at least to their depth, and records any correction of garbled guidance in the card's `authoring:` evidence note ([Teachable interactions](../../docs/content/teachable-interactions.md#teachable-interactions)). Reviewers enforce this under `PCK-TEACH`.
 
 ### Card prose
 
-Card prose follows [N10](docs/developer/application-and-ui.md#62-authored-markdown-affordances-n10), which owns the full rules. In room descriptions, mark interactables with `${npc:<actor-id>}` and `${item:<item-id>}`; bold marks scenery; exits are unstyled; italic is only the generated location note. In item descriptions, dialogue and Help, bold marks a handleable thing and bold italic an addressable person; quizzes carry no emphasis. Every marker and styled span must resolve on first mention only. Use a literal `|` block for multi-paragraph prose; a folded `>-` scalar loses paragraph breaks.
+Card prose follows [N10](docs/developer/application-and-ui.md#62-authored-markdown-affordances-n10), which owns the full rules. In room descriptions, mark interactables with `${npc:<actor-id>}` and `${item:<item-id>}`; bold marks scenery, and exits carry no styling; italic is only the note on a generated location line. In item descriptions, dialogue and Help, bold marks a handleable thing and bold italic a person the player can address; hints, quiz prompts, options and explanations carry no emphasis. Every marker and styled span must resolve and appear on first mention only. Use a literal `|` block for multi-paragraph prose; a folded `>-` scalar destroys paragraph breaks.
 
 ### Depth floors
 
-Depth is a floor, not a suggestion. Check it when options return and again when the brief is assembled; a brief below it is not dispatchable, however complete its mechanical contract.
+Depth is a floor, not a suggestion. The [premise depth](docs/developer/areas.md#write-the-room-first) rule in `areas.md` and [npcs.md §Profile depth](docs/developer/npcs.md#profile-depth) define it. Check it when options return and again when the brief is assembled; a brief below it is not dispatchable, however complete its mechanical contract.
 
-- **Actors.** Brief from the pinned profile at [npcs.md §Profile depth](docs/developer/npcs.md#profile-depth), which the writer reproduces in `authoring:` and plays, never redesigns; a voice adjective and a relationship label do not pass. Draw on the [tonal modes](docs/content/narrative-principles.md#tonal-modes), [NPCs and voice](docs/content/narrative-principles.md#6-npcs-and-voice), the [pattern log](docs/content/pattern-log.md), the [harm floor](docs/content/narrative-principles.md#7-harm-floor) and the owning contract's voice rules.
-- **Rooms and areas.** State the sensory palette (sight, sound, smell, texture), spatial logic, atmosphere and lighting, motifs, local idiom and Welsh references, tone and humour, and how the room teaches its topic. Draw from the topic file or owning cards and the tonal modes, and cite the relevant `wjec-unit1.md` section. Give concrete objects, sounds and textures, not adjective lists. Meet N8's range or record why a shorter passage serves the scene.
-- **Worlds and zones.** State the premise and pillar, topic allocation, hazard palette, cast relationships, and how the zone advances the [key-node spine](docs/content/world-design.md).
+- **Actors.** Brief from the pinned profile at [npcs.md §Profile depth](docs/developer/npcs.md#profile-depth); the writer implements it in the `authoring:` fields and writes dialogue to it rather than redesigning the character, and a voice adjective with a relationship label does not pass. Draw on the [tonal modes](docs/content/narrative-principles.md#tonal-modes), [NPCs and voice](docs/content/narrative-principles.md#6-npcs-and-voice), the [pattern log](docs/content/pattern-log.md), the [harm floor](docs/content/narrative-principles.md#7-harm-floor) and the owning contract's voice rules.
+- **Rooms and areas.** State the sensory palette (sight, sound, smell, texture), spatial logic and layout intent, atmosphere and lighting, recurring motifs, local idiom and Welsh references, tone and humour register, and how the room cues or teaches its spec topic. Draw from the topic file or owning cards and the tonal modes, and cite the relevant `wjec-unit1.md` section. Give concrete objects, sounds and textures, not adjective lists. Meet N8's range or record why a shorter passage serves the scene.
+- **Worlds and zones.** State the premise and pillar served, topic allocation, hazard palette, cast relationships, and how the zone advances the [key-node spine](docs/content/world-design.md). Draw from `world-design.md` and the approved topic file.
 
 A mechanically valid but flat draft is a failed brief, not only a writer's miss. Ask whether the dossier lets the writer produce a three-dimensional scene or character without inventing premise, voice or atmosphere; if not, deepen it at the owning design stage and re-brief. Apply the same test to revisions.
 
@@ -143,7 +150,7 @@ The brief names the exact `authoring:` block: an actor's `role`, `motivation`, `
 
 Card ownership follows the area that uses the entity ([content-toolchain.md §2](docs/developer/content-toolchain.md#2-authoring-format)). Never park a game-wide entity in an unrelated zone; split a shared actor's artefacts across the cards where it appears, since `npc-content` resolves `actorId` over the whole set. Every brief names the owning card for each artefact.
 
-IDs and aliases come from the brief and cards. The writer marks every new one `proposed — needs editor approval (D2)`; approve it before accepting the card, and record the approval in the brief or card and the commit history, not a central table. `content-ids` enforces the prefix set, unique artefact IDs and scoped alias identity ([application-and-ui.md §5.2](docs/developer/application-and-ui.md#52-verb-table-and-handler-signature)), so a taken ID gets a different one, and puzzle IDs are ratified at design review, so the hints batch waits for that.
+IDs and aliases come from the brief and cards. The writer marks every new one `proposed — needs editor approval (D2)`; approve it before accepting the card, and record the approval in the brief or card and the commit history, not a central table. `content-ids` enforces the prefix set, unique artefact IDs and scoped alias identity ([application-and-ui.md §5.2](docs/developer/application-and-ui.md#52-verb-table-and-handler-signature)), so a taken ID gets a different one. Puzzle IDs are proposed by the writer and ratified by you when the puzzle card passes the design review; hold the hints batch until then, because hint targets cite puzzle IDs.
 
 ## The content pipeline (W3–W7)
 
@@ -157,7 +164,7 @@ The design stages produce the area structure: premise, room IDs, exits, purposes
 
 Write the area's cards structurally complete but terse, one file per (area, kind) from `npm run content:scaffold -- <area-id>`; a thin card is never a draft. This pass exists to prove the game logic: the right elements must exist and happen in the right order, with nothing broken. The prose only needs to make each element real and valid; add no incidental scenery, conversation or item.
 
-Every card must pass all nine `content:validate` gates with real IDs, flags and producers, at least one AO1 and one AO2 fact per quiz, two discoverable clues per puzzle (N6), and 2–4 hint levels on real stalls. It contains no `todo` or stub, because a thin card that cannot validate is a failed batch, not thin. Write kinds in dependency order (rooms, NPCs, puzzles and quizzes, hazards, hints) so `flag-graph` resolves. Keep thin cards out of the shipped game until Pass 4, holding the slice on a branch or leaving the area unreachable, and never merge thin content.
+Every card must pass all nine `content:validate` gates with real IDs, flags and producers, at least one AO1 and one AO2 fact per quiz, at least two discoverable clues per puzzle (N6), and 2–4 hint levels on real stalls. It contains no `todo` or stub, because a thin card that cannot validate is a failed batch, not thin. Write kinds in dependency order (rooms, NPCs, puzzles and quizzes, hazards, hints) so `flag-graph` resolves. Keep thin cards out of the shipped game until Pass 4, holding the slice on a branch or leaving the area unreachable, and never merge thin content.
 
 Brief against the pinned design, not other drafts: the design stages settled area, goals, cast, profiles and flag map, so a puzzle brief names the flag-setting action and an NPC brief names its quiz. The writer has fresh context. Ask for YAML from the named scaffold only, never TypeScript or edits to the schema, validator, generator or generated files.
 
@@ -169,7 +176,7 @@ Review the thin cards as a design, not final prose.
 
 1. Run `npm run content:validate`. Any finding returns to the writer first (D5, V1).
 2. Build the interaction graph with `npm run content:graph`; it writes no graph while validation has a finding. Never hand-edit `graphify-out/interactions/graph.json`.
-3. Pre-verify against the graph. Every cited ID must resolve; every required flag must have an extracted `sets-flag` edge (`graphify path "<item>" "<flag>" --graph graphify-out/interactions/graph.json`, or `affected "<id>" --relation requires-flag` for blast radius). A dangling reference is a writer finding. Query reachability from the start room to every quest destination and check orphan signals before dispatch, so the checklist's "no orphans" item confirms what you found.
+3. Pre-verify against the graph. Every cited ID must resolve; every required flag must have an extracted `sets-flag` edge (`graphify path "<item>" "<flag>" --graph graphify-out/interactions/graph.json`, or `affected "<id>" --relation requires-flag` for blast radius). A dangling reference is a finding for the writer, not a reviewer question. Query reachability from the start room to every quest destination and check orphan signals before dispatch, so the checklist's "no orphans" item confirms what you found.
 4. Dispatch `content-critic` on the exact card paths with the checklist below, and `pck-reviewer` on each assessed topic's teaching, application, assessment and coverage mapping and whether the progression assesses the right thing. Give each the rule/PCK IDs and spec sections in scope.
 5. Resolve every finding ([Resolve every finding](#resolve-every-finding)); for cross-artefact contradictions, update the owning record and re-brief.
 6. Put the reviewed design to the user for approval before expanding prose ([Approval gate](#approval-gate)); this fixes the design for Pass 4.
@@ -207,12 +214,12 @@ Run when the playable pass covers the area.
 
 4. When every card kind for the area is accepted, draft the walkthrough trace (V4) from the `world-design.md` spine, exits, PDG and win set, then run a final `content-critic` pass over the whole card set and trace with V4, N2, N6, N7 and D3 plus the relevant `world-design.md` and topic-file sections. Route findings to the writer for the owning card, or into the owning record with a re-brief.
 5. Write the accepted trace to `docs/content/walkthrough.md` (V4): the ordered path from boot or `startRoomId` to `game-won`, every gate and its in-world satisfaction, and a reachability table for rooms, exits, items, NPC topics, quizzes, puzzles, hazard triggers and hint targets. Prove no soft-lock or unreachable option and state how each `covered` topic with evidence can be completed. For the last zone, extend the trace across all areas, record a whole-game verdict, and dispatch one final `play-tester` review with no `Focus:` so the three-question verdict covers the whole game.
-6. Declare each integrated area's topics in `docs/content/spec-topics.yaml`: one `SpecTopic` per ID with spec reference, status, evidence, room IDs and score budget. Mark `covered` only with teaching and retrieval or application evidence (V3), and rebuild the coverage graph from `docs/` after coverage facts change.
+6. Declare each integrated area's topics in `docs/content/spec-topics.yaml`: one `SpecTopic` per ID with spec reference, status, evidence, room IDs and the score budget the `score-content` gate needs ([content-toolchain.md §2](docs/developer/content-toolchain.md#2-authoring-format)). Mark `covered` only when a card provides real teaching and retrieval or application evidence (V3), and rebuild the coverage graph from `docs/` after coverage facts change.
 
 #### Handoff
 
 7. Write the task record at `.opencode/scratchpad/content/<area-id>/<kind>-status.md` ([Per-task status files](#per-task-status-files)).
-8. Report what changed, what is blocked, open questions, and verified out-of-slice findings awaiting a fix-or-defer decision. Then run W6: `content:validate`, `content:generate`, `content:verify` (generate, typecheck, lint, scoped Prettier, test). Generation writes `src/content/authored/*.ts`; run the commands but author no toolchain code. Failures that are not card fixes go to `code-lead` with command, error and files. Hand the accepted area to `code-lead` to commit and merge.
+8. Report what changed, what is blocked, open questions, and verified out-of-slice findings awaiting a fix-or-defer decision. Then run W6: `content:validate`, `content:generate`, `content:verify` (generate, typecheck, lint, scoped Prettier, test). This is the permitted boundary exception: generation writes `src/content/authored/*.ts`, so run the commands but author no toolchain code, and never hand-edit the generated files. Failures that are not card fixes go to `code-lead` with command, error and files. Hand the accepted area to `code-lead` to commit and merge.
 9. Diff `graphify-out/interactions/graph.json` against the previous build: changed nodes and edges are the touch report, and a change outside the slice is a `code-lead` finding.
 10. Run the W7 playtest ([Playtest dispatch](#playtest-dispatch)); after findings close, `code-lead` dispatches `browser-tester` for E2E.
 11. If the slice changes documented behaviour, dispatch `docs` before reporting.
@@ -229,7 +236,7 @@ This pass adds entertainment value and texture, not quest content: additional sc
 
 No reviewer runs before `content:validate` passes (D5); until it does, the status file records `draft` with `not run` verdicts.
 
-Treat every finding as open until closed, however minor: validation output, reviewer findings, playtest observations, tool failures and contradictions.
+Treat every finding as open until closed, however minor: validation output, reviewer findings, playtest observations, tool failures and contradictions between records.
 
 - **In the slice.** Fix it before advancing. Send card findings to the writer with the owning card named; correct the owning record for topic, coverage, walkthrough or spec-topic facts; re-run the gate.
 - **Outside the slice.** Verify it against cards, canonical docs or a reproducible command, then ask the user whether to fix it now or defer it to a GitHub issue. Do not widen the slice, defer silently or create the issue without that decision.
@@ -267,7 +274,7 @@ Until then the area stays in playtest refinement: a V5 finding returns to the wr
 
 The V4 trace supplies expected outcomes, not a command script. Dispatch `play-tester` directly with the focus's ordered path, gate table, reachability table, report path and screenshot folder. The brief starts `Purpose: content playability and effectiveness review`, then `Focus: <area, path or content feature>`: the accepted area for an area review, or a narrower path or feature.
 
-`play-tester.md` owns focus and the verdict. State that it must exercise only that focus, must not attempt a complete playthrough, and must record any incidental issue outside the focus without investigating or widening the test. Require it to read `difficulty-and-fairness.md` and `world-design.md` and to cover clue discoverability, fairness, hints, combat readability, failure and retry friction, and age-appropriate challenge. A complete playthrough is permitted only when the brief omits `Focus:`, and the report must end with the three-question verdict, with want-to-play scoped to the traversed segment.
+`play-tester.md` owns focus and the verdict. State that it must exercise only that focus, must not attempt a complete playthrough, and must record any incidental issue outside the focus without investigating or widening the test. Require it to read `docs/content/difficulty-and-fairness.md` and `docs/content/world-design.md`, and to cover clue discoverability, puzzle fairness, hint usefulness, combat readability, failure and retry friction, and age-appropriate challenge alongside the V4 expectations. A complete playthrough is permitted only when the brief omits `Focus:`, and the report must end with the three-question verdict defined in `agents/play-tester.md`, with want-to-play scoped to the traversed segment in a focused run.
 
 Route V5 content findings to the writer or the owning design stage, and code findings or overlaps to `code-lead`, which you may dispatch as a subagent when it is not the parent. You never operate the browser.
 
@@ -292,7 +299,15 @@ On a triggering round, `not run` is invalid once validation passes (D5). Update 
 
 ## Completion
 
-A task is done when its gate has passed, every accepted area meets [When an area passes](#when-an-area-passes), and no finding is open. Before reporting, the owning records are final (cards and `authoring:` blocks, `world-design.md`, `walkthrough.md`, `spec-topics.yaml`, and a status file with all ten fields), every brief carried the dossier and rule IDs ([Briefing the writer](#briefing-the-writer)), topic files were approved before first brief and deleted at first card ([Topic-file lifecycle](#topic-file-lifecycle)), and the report lists changes, blocks, open questions and any out-of-slice finding awaiting a decision.
+A task is done when its gate has passed, every accepted area meets [When an area passes](#when-an-area-passes), and no finding is open. Before reporting:
+
+- The owning records are final: cards and `authoring:` blocks, `docs/content/world-design.md`, `walkthrough.md`, `spec-topics.yaml`, and a status file with all ten fields.
+- Every accepted card carries its state in `status:` front matter.
+- Every brief carried the full components ([Briefing the writer](#briefing-the-writer)).
+- Topic files were approved before first brief and deleted at first card ([Topic-file lifecycle](#topic-file-lifecycle)).
+- W6 `content:verify` passed, or its failure went to `code-lead` with command, error and files.
+- The coverage graph was rebuilt after coverage facts changed.
+- The report lists changes, blocks, open questions and any out-of-slice finding awaiting a decision.
 
 ## Stop and ask
 
