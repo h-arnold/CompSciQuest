@@ -1368,7 +1368,11 @@ The app uses plain DOM and one stylesheet (`src/ui/style.css`). No UI framework.
    ├─ #help-panel                role="tabpanel", hidden by default
    ├─ .workspace                 hidden until the first published batch
    │  ├─ #game-panel             role="tabpanel", owns the ARIA panel wiring
-   │  │  └─ main                 transcript, panels and terminal, retains the main landmark
+   │  │  └─ main                 retains the main landmark
+   │  │     ├─ .transcript-toolbar  read aloud, hidden without speech
+   │  │     ├─ .output-log        transcript, role="log" aria-live="polite"
+   │  │     ├─ .conversation-panel · .quiz-panel · .hint-panel
+   │  │     └─ .terminal          input and Enter button
    │  └─ aside
    │     ├─ .score-panel
    │     ├─ .command-reference-panel
@@ -1450,9 +1454,9 @@ thickness, coloured `rgb(79 240 255 / 65%)`. They carry the affordance that
 markers replace in room descriptions. No content-derived class or inline style
 is permitted for either treatment.
 
-The choice is written to browser storage under its own key and stays out of
-game saves and the JSON export. With no stored choice the app opens in light
-mode, and the toggle tolerates storage that is absent or failing. All text
+The choice is written to browser storage under `compsciquest:theme:v1` and
+stays out of game saves and the JSON export. With no stored choice the app opens
+in light mode, and the toggle tolerates storage that is absent or failing. All text
 surfaces use a fixed width font stack defined in the stylesheet.
 
 Panels are mounted once at bootstrap and toggled from the view model, the event
@@ -1517,6 +1521,39 @@ player. The log is a scroll region and carries `tabindex="0"`, so keyboard
 users can focus and scroll the transcript in every browser. It appends
 formatted events through the Markdown renderers and keeps the command echo
 plain ([§6.1](#61-event-to-view-mapping)).
+
+`ReadAloud` mounts `.transcript-toolbar` inside `main`, above the transcript. It
+is a `role="group"` labelled `Read aloud` with two native buttons. The speaker
+button is an action, not a toggle: its accessible name changes between
+`Read last response aloud` and `Stop reading aloud`, and it carries no
+`aria-pressed`. It reads the latest turn, including a meta-action confirmation,
+never the `> command` echo or an earlier turn. The `Auto-read` toggle keeps the
+fixed name `Auto-read` and mirrors the preference in `aria-pressed`.
+
+Auto-read defaults to off and reads only completed ordinary commands. It never
+reads `save`, `load`, `download`, `import` or `restart`, the batch restored by a
+load or import, or the opening batch after the title screen. A new command,
+restart or import stops speech in progress. When the browser has no speech
+synthesiser the toolbar is hidden rather than disabled.
+
+The preference is stored under `compsciquest:read-aloud:v1` with the values `on`
+and `off`, through the guarded helper shared with the theme toggle. Like
+`compsciquest:theme:v1`, it is a UI preference outside the save envelope and the
+JSON export
+([storage-schema.md §2](storage-schema.md#2-envelope-keys-and-file-format)). A
+failed read means off and a failed write keeps the in-session choice.
+
+The transcript keeps `role="log"` and `aria-live="polite"` (above). Auto-read
+can duplicate that announcement for screen-reader users, which is why it
+defaults to off.
+
+Word highlighting is best effort. The spoken text is built from the turn's
+rendered text nodes with block elements separated, so adjacent lines and options
+never run together. When the platform reports word boundaries and the CSS Custom
+Highlight API is present, the spoken word is registered as a `Range` under the
+name `compsciquest-spoken`. Its style uses only the selection background and
+foreground tokens, with no animation, and it never scrolls the transcript.
+Speech still runs, without a highlight, when either API is missing.
 
 A turn anchors the transcript on its echoed command. Content appended during
 the turn scrolls so that echo sits at the top of the panel, clear of the border
@@ -2176,6 +2213,10 @@ state cannot announce victory twice.
   `score-changed` without a positive `delta`; a real gain yields one friendly
   line with no room ID. Room formatting includes the location list and question
   formatting includes numbered options.
+- Read aloud never blocks command input: speech and highlighting run alongside
+  the terminal, and the next command stops them.
+- Word highlighting is best effort; speech still runs when the platform reports
+  no word boundaries or the Custom Highlight API is absent.
 - `look` re-reads the room through the room-entry shape with entity markers
   resolved to visible names and no raw IDs; every other message string keeps its
   Markdown as given.
