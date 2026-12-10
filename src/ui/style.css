@@ -164,6 +164,7 @@ a:focus-visible {
 #help-panel[hidden],
 #saves-panel[hidden],
 aside[hidden],
+.command-reference-panel[hidden],
 .score-panel[hidden] {
   display: none;
 }
@@ -404,6 +405,7 @@ aside[hidden],
   text-align: right;
 }
 
+.command-reference-panel code,
 .output-log code,
 .help-panel code {
   padding: 0.05em 0.25em;
@@ -458,7 +460,6 @@ aside[hidden],
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
-
 .output-log a:hover,
 .output-log a:focus-visible,
 .help-panel a:hover,
@@ -467,7 +468,7 @@ aside[hidden],
 .window-footer a:focus-visible {
   text-decoration-thickness: 2px;
 }
-
+.command-reference-panel,
 .conversation-panel,
 .quiz-panel,
 .hint-panel {
@@ -475,34 +476,31 @@ aside[hidden],
   border-left: 3px solid var(--accent);
   background: var(--panel-bg);
 }
-
+.command-reference-panel ul,
+.command-reference-panel li,
 .conversation-options {
   margin: 0.5rem 0 0;
   padding-left: 1.75rem;
-  list-style-position: outside;
 }
-
+.command-reference-panel li,
 .conversation-options li {
   margin-top: 0.125rem;
   overflow-wrap: anywhere;
-  word-break: break-word;
 }
-
+.command-reference-panel button,
 .conversation-options button {
   padding: 0;
   border: 0;
   background: none;
   text-align: left;
-  white-space: normal;
+  width: 100%;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-
 .terminal {
   display: flex;
   gap: 0.4rem;
 }
-
 .terminal input {
   flex: 1;
   min-width: 0;
@@ -511,7 +509,12 @@ aside[hidden],
   border: 1px solid var(--border);
   background: var(--bg);
 }
-
+.command-reference-panel h2,
+.command-reference-panel h3,
+.command-reference-panel p {
+  margin: 0;
+}
+.command-reference-panel,
 .score-panel,
 .save-controls,
 .slots-panel {
@@ -519,7 +522,7 @@ aside[hidden],
   flex-direction: column;
   gap: 0.4rem;
 }
-
+.command-reference-panel button,
 .titlebar button,
 .save-controls button,
 .slots-panel button,
@@ -530,20 +533,17 @@ aside[hidden],
   background: var(--panel-bg);
   cursor: pointer;
 }
-
 .terminal-enter:disabled {
   color: var(--border);
   background: var(--bg);
   cursor: default;
 }
-
 /* The pressed theme toggle mirrors the selected-tab treatment: an accent
    border and accent label stay perceptible in both palettes. */
 .theme-toggle[aria-pressed='true'] {
   border-color: var(--accent);
   color: var(--accent);
 }
-
 .slots-panel .slots-row {
   display: flex;
   flex-direction: column;

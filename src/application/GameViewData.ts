@@ -57,6 +57,21 @@ export interface HintView {
   readonly text: string;
 }
 
+export interface CommandReferenceEntry {
+  readonly command: string;
+  readonly description: string;
+}
+
+export interface CommandReferenceGroup {
+  readonly heading: string;
+  readonly entries: readonly CommandReferenceEntry[];
+}
+
+export interface CommandReferenceView {
+  readonly groups: readonly CommandReferenceGroup[];
+  readonly truncated: boolean;
+}
+
 export interface GameViewData {
   readonly status: SessionStatus;
   readonly position: Position;
@@ -74,4 +89,7 @@ export interface GameViewData {
   // application-and-ui.md §7.2: optional so hand-built views can omit it;
   // Game.getViewData() supplies ten fresh summaries on every call.
   readonly slots?: readonly SlotSummary[];
+  // Optional so hand-built views can omit it; Game.getViewData() builds it
+  // from current state on every call and the panel renders it verbatim.
+  readonly commandReference?: CommandReferenceView;
 }

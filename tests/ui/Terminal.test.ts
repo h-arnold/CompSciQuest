@@ -68,6 +68,18 @@ function submitDirect(terminal: Terminal): void {
   seam.submit?.call(terminal);
 }
 
+// Terminal.setText(command) is the pinned click-to-fill seam (FS8-45,
+// first-steps-guidance#accessibility). Assert its existence before calling
+// so the red failure names the missing seam, as with submitDirect above.
+function setTextDirect(terminal: Terminal, command: string): void {
+  const seam = terminal as unknown as { setText?: (text: string) => void };
+  expect(
+    seam.setText,
+    'Terminal.setText(command) must be the click-to-fill seam (FS8-45)',
+  ).toBeTypeOf('function');
+  seam.setText?.call(terminal, command);
+}
+
 describe('Terminal Enter button seam (docs/feature-plans/first-steps-guidance.md step 7)', () => {
   it('FS7-01: Enter submits the raw value once, clears, and resets the history cursor', () => {
     const { input, commands } = makeTerminal();
@@ -246,5 +258,61 @@ describe('Terminal Enter button seam (docs/feature-plans/first-steps-guidance.md
     // cmd-1 was dropped at the cap: ArrowUp cannot go further back.
     pressKey(input, 'ArrowUp');
     expect(input.value).toBe('cmd-2');
+  });
+});
+
+describe('Terminal.setText click-to-fill seam (FS8-45/48/49)', () => {
+  it('FS8-45: setText fills the input and focuses it, submitting nothing', () => {
+    const { terminal, input, commands } = makeTerminal();
+
+    setTextDirect(terminal, 'examine brass lamp');
+
+    expect(input.value).toBe('examine brass lamp');
+    expect(input.focused).toBe(true);
+    expect(commands).toEqual([]);
+  });
+
+  it('FS8-48: setText replaces the whole draft, resets the history cursor to the end, and submits nothing', () => {
+    const { terminal, input, commands } = makeTerminal();
+
+    pressKey(input, 'Enter', 'north');
+    pressKey(input, 'Enter', 'south');
+    expect(commands).toEqual(['north', 'south']);
+
+    // An existing draft with the cursor parked mid-history.
+    pressKey(input, 'ArrowUp');
+    pressKey(input, 'ArrowUp');
+    expect(input.value).toBe('north');
+
+    setTextDirect(terminal, 'look');
+
+    expect(input.value).toBe('look');
+    expect(input.focused).toBe(true);
+    expect(commands).toEqual(['north', 'south']);
+
+    // Cursor reset to the end: ArrowUp recalls the newest entry first,
+    // not the entry the cursor sat on before the fill.
+    pressKey(input, 'ArrowUp');
+    expect(input.value).toBe('south');
+  });
+
+  it('FS8-49: setText syncs the Enter button from the filled value in both directions', () => {
+    const { terminal, root, input, commands } = makeTerminal();
+    const button = enterButton(root);
+    expect(button.disabled).toBe(true);
+
+    setTextDirect(terminal, 'look');
+    expect(input.value).toBe('look');
+    expect(button.disabled).toBe(false);
+    expect(commands).toEqual([]);
+
+    setTextDirect(terminal, ' '.repeat(3));
+    expect(input.value).toBe(' '.repeat(3));
+    expect(button.disabled).toBe(true);
+    expect(commands).toEqual([]);
+
+    setTextDirect(terminal, '');
+    expect(button.disabled).toBe(true);
+    expect(commands).toEqual([]);
   });
 });

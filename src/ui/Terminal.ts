@@ -60,6 +60,15 @@ export class Terminal {
     this.syncEnterButton();
   }
 
+  // Click-to-fill seam: replace the draft, reset history recall to the end
+  // and focus the input without submitting anything.
+  setText(command: string): void {
+    this.input.value = command;
+    this.cursor = this.history.length;
+    this.syncEnterButton();
+    this.input.focus();
+  }
+
   submit(): void {
     const raw = this.input.value;
     this.input.value = '';
