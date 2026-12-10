@@ -37,30 +37,17 @@ export class CommandReferencePanel {
       return;
     }
     for (const group of groups) {
-      const subheading = document.createElement('h3');
-      subheading.textContent = group.heading;
-      const list = document.createElement('ul');
       for (const entry of group.entries) {
-        const item = document.createElement('li');
         const button = document.createElement('button');
         button.type = 'button';
         const code = document.createElement('code');
         code.textContent = entry.command;
-        const description = document.createTextNode(` ${entry.description}`);
-        button.append(code, description);
+        button.append(code);
         button.addEventListener('click', () => {
           this.onFill(entry.command);
         });
-        item.append(button);
-        list.append(item);
+        this.body.append(button);
       }
-      this.body.append(subheading, list);
     }
-    if (view?.truncated !== true) {
-      return;
-    }
-    const more = document.createElement('p');
-    more.textContent = 'Type help for more.';
-    this.body.append(more);
   }
 }

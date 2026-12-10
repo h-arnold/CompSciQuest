@@ -75,6 +75,9 @@ export interface CommandReferenceView {
 export interface GameViewData {
   readonly status: SessionStatus;
   readonly position: Position;
+  // Optional so hand-built views can omit it; Game.getViewData() supplies the
+  // current room's authored title for the sidebar location line.
+  readonly roomName?: string;
   readonly turn: number;
   readonly lives: number;
   readonly score: number;

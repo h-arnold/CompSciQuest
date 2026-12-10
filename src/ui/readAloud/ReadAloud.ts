@@ -20,6 +20,7 @@ const BUTTON_TYPE = 'button';
 const TYPE_ATTRIBUTE = 'type';
 const ARIA_LABEL = 'aria-label';
 const ARIA_PRESSED = 'aria-pressed';
+const SPEAKING_CLASS = 'is-speaking';
 
 export interface ReadAloudDependencies {
   readonly speech: SpeechPort;
@@ -119,6 +120,7 @@ export class ReadAloud {
       ARIA_LABEL,
       isSpeaking ? STOP_LABEL : PLAY_LABEL,
     );
+    this.playButton.classList.toggle(SPEAKING_CLASS, isSpeaking);
   }
 
   private toggleAutoRead(): void {
