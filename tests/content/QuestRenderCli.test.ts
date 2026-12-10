@@ -62,13 +62,29 @@ describe('content:render CLI (quests.md §8, P §5.1)', () => {
     expect(out).toContain('###### sort plate (item-sort-plate)');
     expect(out).toContain('A plate that sorts samples.');
     expect(out).not.toContain('Items: item-sort-plate, item-register-cache');
-    // R2 expands card prose and prints the entry/exit state blocks; the
-    // Actions block is R3 and stays absent.
+    // R2 expands card prose and prints the entry/exit state blocks. R3
+    // derives Actions from card rows only: this step refs a targetedUses
+    // item, a targetedPuts item and a topic, so the block prints as an H5
+    // step block (P §5.7, §5.10; Q §8).
     expect(out).toContain('A hall of five type bins.');
     expect(out).toContain('A bay of sorting plates.');
     expect(out).toContain('Entry state');
-    expect(out).not.toContain('Actions');
+    expect(out).toMatch(/^##### Actions$/m);
     expect(out).toContain('Exit state');
+  });
+
+  it('QR-CLI-01: a step with no targeted row and no topic prints no Actions block', () => {
+    // Counterfactual to the assertion above: step-integer-quiz refs only a
+    // hazard and a hint, so the block is omitted entirely (P §5.7; Q §8).
+    const result = render(
+      ['render', AREA_ID, '--step', 'step-integer-quiz'],
+      renderIo(),
+    );
+
+    expectOk(result);
+    const out = stdoutOf(result);
+    expect(out).toContain('(step-integer-quiz)');
+    expect(out).not.toContain('Actions');
   });
 
   const grammarCases: [string, string[]][] = [

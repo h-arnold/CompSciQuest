@@ -6,6 +6,7 @@
 import type { Finding } from '../contracts.ts';
 import { asText, finding } from '../gates/common.ts';
 import type { Condition } from '../../../src/core/rules/Condition';
+import { actionLines } from './actions.ts';
 import { hazardPlacementLines } from './artefacts/hazards-hints.ts';
 import { artefactLines } from './artefacts/rooms-items.ts';
 import { entryStateLines } from './entryState.ts';
@@ -165,6 +166,10 @@ function expandedStepLines(
   const entry = entryStateLines(step, context.index, context.facts);
   if (entry.length > 0) {
     lines.push(plainHeading(blockLevel, 'Entry state'), ...entry);
+  }
+  const actions = actionLines(step, context.index);
+  if (actions.length > 0) {
+    lines.push(plainHeading(blockLevel, 'Actions'), ...actions);
   }
   lines.push(...artefactBlock(step, context, blockLevel, isSelected));
   const exit = exitStateLines(step, context.index);

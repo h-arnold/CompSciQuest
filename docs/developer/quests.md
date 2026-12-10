@@ -7,11 +7,10 @@ or reviewer can see how rooms, items, scenery, actors, topics, puzzles,
 quizzes, hazards and hints combine before relying on any one card in
 isolation.
 
-**Status:** Draft contract. The `quest` schema kind and the scaffold file are
-implemented. The `quest-content` validation gate and the Markdown renderer
-specified here are still outstanding, and no `quests.yaml` exists in the card
-set yet. The shape, field rules and renderer specification below are the
-settled design the remaining slices must implement.
+**Status:** The `quest` schema kind, the scaffold file and the Markdown
+renderer are implemented. The `quest-content` validation gate and the Boole
+Study pilot `quests.yaml` are still pending, and no `quests.yaml` exists in the
+card set yet. The §9 gate rules are settled design, not yet enforced.
 
 Rule map: [purpose and limits](#1-purpose-and-limits), [model](#2-model),
 [card envelope](#3-card-envelope), [root narrative fields](#4-root-narrative-fields),
@@ -443,36 +442,41 @@ steps:
 
 ## 8. Renderer
 
-`npm run content:render` renders one area's `quests.yaml` joined with its
-six cards into Markdown. It is a reading view for writers and reviewers,
+`npm run content:render` renders one area's `quests.yaml` joined with the
+card set into Markdown. It is a reading view for writers and reviewers,
 not a record: rendered output is a working artefact and the cards remain
 the source. Expected actions derive from card `targetedUses` and
-`targetedPuts` rows only. Code-owned interaction tables are never
-consulted, and a producer that lives only in code shows no action line
-until it migrates to a card row (§7 burner note).
+`targetedPuts` rows and from refed topics' prompts. Code-owned interaction
+tables are never consulted, and a producer that lives only in code shows no
+action line until it migrates to a card row (§7 burner note).
 
 ```sh
-npm run content:render -- <area-id> [--step <id> | --group <id>]
-npm run content:render -- <area-id> --refs-only
-npm run content:render -- <area-id> --outline-only
-npm run content:render -- <area-id> --out <path>
+npm run content:render -- <area-id> [--step <id> | --group <id>] [--refs-only | --outline-only] [--out <path>]
 ```
 
-| Option           | Behaviour                                                                                                                                            |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Default          | Full render to stdout.                                                                                                                               |
-| `--step <id>`    | Renders that step in full, headed by the quest root fields and, when grouped, its chain and group outlines.                                          |
-| `--group <id>`   | Renders that group, its chains and their steps in full.                                                                                              |
-| `--refs-only`    | Headings, effective room, narrative point and refs, with no card prose. The thin-card sequence review view.                                          |
-| `--outline-only` | Root premise, goal and outline, then every group, chain and step outline with its effective room and narrative point. The whole-arc trace skim view. |
-| `--out <path>`   | Writes the render to `path`, creating parent directories, and prints `wrote <path>`. Without it, output goes to stdout.                              |
+| Option           | Behaviour                                                                                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default          | Full render to stdout.                                                                                                                                                                   |
+| `--step <id>`    | Renders that step in full, headed by the quest root fields and, when grouped, its group and chain headings.                                                                              |
+| `--group <id>`   | Renders that group's slice in full: quest root fields, then the group, its chains and their steps.                                                                                       |
+| `--refs-only`    | Headings, effective room, narrative point and refs, with no card prose. The thin-card sequence review view.                                                                              |
+| `--outline-only` | Root premise, goal and outline, then every group, chain and step outline with its effective room and narrative point. The whole-arc trace skim view.                                     |
+| `--out <path>`   | Writes the render to `path`, creating parent directories, and prints `wrote <resolved path>`. A relative path resolves against the working directory; without it, output goes to stdout. |
 
-`--step` and `--group` are mutually exclusive and combine with the two
-mode flags. Mode flags take precedence over slice expansion: `--refs-only`
-prints no card prose in any slice, and `--outline-only` prints outlines
-only, whatever slice is selected. An unresolved or wrong-kind reference is
-a render failure: the command prints `quest-content` findings in the
-`content:validate` format and exits non-zero without writing output.
+`--step` and `--group` are mutually exclusive, as are `--refs-only` and
+`--outline-only`. Passing both flags of either pair, an unknown flag or a
+missing area ID prints the usage line to stderr and exits 1. A mode flag
+ignores a slice flag: with `--refs-only` or `--outline-only` the whole area
+renders in that mode, whatever `--step` or `--group` names.
+
+An absent `quests.yaml` fails with one `quest-content` finding and no render.
+An authored empty `quests:` list renders `# <area-id>` and
+`No quests authored for this area.` in every mode and exits 0, and a slice
+flag against it fails as an unknown slice ID. An unresolved or wrong-kind
+reference, or an unknown slice ID, is a render failure too: the command
+prints `quest-content` findings in the `content:validate` format and exits
+non-zero without writing output. A `quests.yaml` parse error fails with its
+parse findings instead.
 
 ### Output structure
 

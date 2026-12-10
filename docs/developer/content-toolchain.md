@@ -14,6 +14,7 @@ narrative principles own voice and frame, and
 | `npm run content:validate`           | Parse every card and run the schema checks and nine gates (§4).    |
 | `npm run content:generate`           | Validate, then emit the committed TypeScript catalogues (§5).      |
 | `npm run content:graph`              | Validate, then emit only the interaction graph (§8).               |
+| `npm run content:render -- <area>`   | Render one area's quests as a Markdown reading view (§9).          |
 | `npm run content:verify`             | `content:generate`, typecheck, lint, scoped Prettier check, tests. |
 
 `package.json` owns the exact scripts.
@@ -392,3 +393,33 @@ as edge metadata (and a flag node), not a `requires-flag` edge; a specific
 one flag, the strongest wins (`FIELD_PRIORITY` in
 `tools/content/graph/types.ts` owns the ranking). A dangling target invents no
 node or edge. Each writer skill states its own graph check and query.
+
+## 9. Quest render
+
+`npm run content:render -- <area-id>` prints one area's `quests.yaml` joined
+with the card set as a Markdown reading view. It shares `parseCardSet` and
+`buildCatalogues` with `content:generate`, so it sees the same artefacts
+generation sees, and it writes no file unless `--out` is given.
+[quests.md §8](quests.md#8-renderer) owns the document's structure and
+finding behaviour.
+
+- **Modes.** The default is a full render. `--refs-only` prints headings and
+  refs without card prose, `--outline-only` prints the root arc and each
+  node's outline, and `--step <id>` or `--group <id>` narrows a full render
+  to one slice. A mode flag ignores a slice flag. `--out <path>` writes the
+  document instead of printing it, creating parent directories, and a
+  relative path resolves against the working directory.
+- **Actions come from cards only.** The Actions block derives from a refed
+  item's `targetedUses` rows, `targetedPuts` rows declared on a refed target
+  or naming a refed put item, and refed topics' prompts. No code-owned
+  interaction table is read, so a producer that lives only in code renders
+  no action line.
+- **Deterministic.** Output follows declaration order in the cards, with a
+  step's effective-room `targetedUses` rows first, carries no timestamps,
+  and is identical for identical input.
+
+A render failure exits 1 without writing output, printing `quest-content`
+findings for an absent or unresolved card and the parse findings for an
+unparseable `quests.yaml`. An authored empty `quests:` list instead renders
+`# <area-id>` and `No quests authored for this area.`; a slice flag against
+it fails as an unknown slice ID.
