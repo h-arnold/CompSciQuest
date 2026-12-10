@@ -80,6 +80,15 @@ export interface GenerationResult {
   readonly files: readonly GeneratedFile[];
 }
 
+// Shared result envelope of the content CLI branches: lines to print and an
+// exit code. `stderr` is a formatted line for the CLI branch and a `Finding`
+// for the renderer, which formats through `findingLines` in cli.ts.
+export interface CliRun<TStderr = string> {
+  readonly stdout: readonly string[];
+  readonly stderr: readonly TStderr[];
+  readonly exitCode: number;
+}
+
 // The injected IO seam keeps the CLI and the tests on the same code path.
 export interface ContentIo {
   readFile(path: string): string | undefined;

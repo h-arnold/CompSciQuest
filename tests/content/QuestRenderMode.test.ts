@@ -1,0 +1,264 @@
+// Red tests for the quest renderer modes and slices (slice R1). Everything
+// runs through runCli with the in-memory ContentIo fake: no real card set,
+// filesystem, clock or network.
+import { describe, expect, it } from 'vitest';
+import { runCli } from '../../tools/content/cli';
+import {
+  AREA_ID,
+  renderIo,
+  skeletonQuest,
+  stdoutOf,
+  traceLine,
+  ROOM_BAY,
+  ROOM_HALL,
+  type RenderRun,
+} from '../fixtures/questRender';
+import type { MemoryContentIo } from '../fixtures/contentToolchain';
+
+function render(argv: readonly string[], io: MemoryContentIo): RenderRun {
+  return runCli(argv, io);
+}
+
+function expectOk(run: RenderRun): void {
+  expect(run.stderr).toEqual([]);
+  expect(run.exitCode).toBe(0);
+}
+
+// Lines under one heading, up to the next heading, blank lines dropped.
+function sectionAfter(out: string, heading: string): string[] {
+  const lines = out.split('\n');
+  const start = lines.indexOf(heading);
+  expect(start, `heading '${heading}' must print`).toBeGreaterThanOrEqual(0);
+  const rest = lines.slice(start + 1);
+  const end = rest.findIndex((line) => line.startsWith('#'));
+  return (end === -1 ? rest : rest.slice(0, end)).filter(
+    (line) => line.trim().length > 0,
+  );
+}
+
+describe('content:render modes (quests.md §8, P §5.10)', () => {
+  it('QR-MODE-01: --refs-only prints headings, trace lines and ref lists only', () => {
+    const result = render(['render', AREA_ID, '--refs-only'], renderIo());
+
+    expectOk(result);
+    const out = stdoutOf(result);
+    expect(out).toContain('# The Binary Hall (quest-binary-hall)');
+    expect(out).toContain('## The sorting group (group-bins)');
+    expect(out).toContain(
+      '### Sort the whole-number samples. (chain-integers)',
+    );
+    expect(out).toContain(
+      '#### Put the whole number in its bin. (step-integer-sample)',
+    );
+    expect(
+      sectionAfter(
+        out,
+        '#### Put the whole number in its bin. (step-integer-sample)',
+      ),
+    ).toEqual([
+      traceLine(
+        'Binary Hall',
+        ROOM_HALL,
+        'startingPoint',
+        'Put the whole number in its bin.',
+      ),
+      'Rooms: room-sort-bay',
+      'Items: item-sort-plate, item-register-cache',
+      'Scenery: scenery-sample-hangers',
+      'Actors: npc-archivist',
+      'ActorStates: actorstate-ready, actorstate-recruited',
+      'Topics: topic-data-types',
+      'Nodes: node-data-types',
+      'Puzzles: puzzle-sort-types',
+    ]);
+    // No card prose, actions or entry state in this mode.
+    expect(out).not.toContain('A hall of five type bins.');
+    expect(out).not.toContain('A small cache of registers.');
+    expect(out).not.toContain('Entry state');
+    expect(out).not.toContain('Actions');
+    expect(out).not.toContain('Exit state');
+  });
+
+  it('QR-MODE-01: --refs-only renders a draft skeleton with an unresolved completesWith', () => {
+    const result = render(
+      ['render', AREA_ID, '--refs-only'],
+      renderIo([skeletonQuest()]),
+    );
+
+    expectOk(result);
+    expect(result.stdout).toContain('# The Skeleton (quest-skeleton)');
+    expect(result.stdout).toContain('## Sketch the beat. (step-skeleton)');
+    expect(result.stdout).toContain('Completes with: puzzle-allocated');
+    expect(
+      stdoutOf(result)
+        .split('\n')
+        .some((line) => line.startsWith('Items:')),
+    ).toBe(false);
+  });
+
+  it('QR-MODE-02: --outline-only prints the root arc and every outline with its trace line', () => {
+    const result = render(['render', AREA_ID, '--outline-only'], renderIo());
+
+    expectOk(result);
+    const out = stdoutOf(result);
+    expect(out).toContain('Premise: The bins are unsorted.');
+    expect(out).toContain('Goal: The samples are sorted.');
+    expect(out).toContain('Outline: Sort the samples and pass the quiz.');
+    expect(result.stdout).not.toContain(`Room: Binary Hall (${ROOM_HALL})`);
+    expect(out).not.toContain('Starting point:');
+    expect(out).not.toContain('Midpoint:');
+    expect(out).not.toContain('Payoff:');
+    expect(out).not.toContain('Spec topic:');
+    expect(out).not.toContain('Teaching:');
+    expect(out).not.toContain('Completes with:');
+    expect(out).toContain('## The sorting group (group-bins)');
+    expect(out).toContain(
+      '### Sort the whole-number samples. (chain-integers)',
+    );
+    expect(out).toContain('### Sort the text samples. (chain-strings)');
+    expect(out).toContain(
+      '#### Put the whole number in its bin. (step-integer-sample)',
+    );
+    expect(out).toContain('#### Pass the integer quiz. (step-integer-quiz)');
+    expect(out).toContain('#### Put the text in its bin. (step-string-sample)');
+    expect(out).toContain('## Take the key from its nail. (step-take-key)');
+    expect(out).toContain(
+      traceLine(
+        'Binary Hall',
+        ROOM_HALL,
+        'startingPoint',
+        'Put the whole number in its bin.',
+      ),
+    );
+    // The group carries a title, so its outline prints only in this trace
+    // line; the group room and point are inherited by the chains.
+    expect(out).toContain(
+      traceLine(
+        'Sort Bay',
+        ROOM_BAY,
+        'startingPoint',
+        'Read each bin and its sample.',
+      ),
+    );
+    // A chain that declares its own room keeps it.
+    expect(out).toContain(
+      traceLine(
+        'Binary Hall',
+        ROOM_HALL,
+        'startingPoint',
+        'Sort the whole-number samples.',
+      ),
+    );
+    // A chain with no room inherits the group's.
+    expect(out).toContain(
+      traceLine(
+        'Sort Bay',
+        ROOM_BAY,
+        'startingPoint',
+        'Sort the text samples.',
+      ),
+    );
+    expect(out).not.toContain('Items:');
+    expect(out).not.toContain('Puzzles:');
+  });
+
+  it('QR-MODE-02: a slice flag never expands refs under --outline-only', () => {
+    const plain = render(['render', AREA_ID, '--outline-only'], renderIo());
+    const sliced = render(
+      ['render', AREA_ID, '--outline-only', '--step', 'step-integer-sample'],
+      renderIo(),
+    );
+
+    expectOk(plain);
+    expectOk(sliced);
+    expect(stdoutOf(sliced)).toBe(stdoutOf(plain));
+    expect(stdoutOf(sliced)).not.toContain('Items:');
+  });
+
+  it('QR-MODE-02: --outline-only never resolves completesWith', () => {
+    const result = render(
+      ['render', AREA_ID, '--outline-only'],
+      renderIo([skeletonQuest()]),
+    );
+
+    expectOk(result);
+    expect(stdoutOf(result)).not.toContain('Completes with:');
+  });
+
+  it('QR-MODE-03: --step prints root fields, ancestor outlines and the one step in full', () => {
+    const result = render(
+      ['render', AREA_ID, '--step', 'step-integer-sample'],
+      renderIo(),
+    );
+
+    expectOk(result);
+    const out = stdoutOf(result);
+    expect(out).toContain('# The Binary Hall (quest-binary-hall)');
+    expect(out).toContain('Premise: The bins are unsorted.');
+    expect(out).toContain('## The sorting group (group-bins)');
+    expect(out).toContain(
+      '### Sort the whole-number samples. (chain-integers)',
+    );
+    expect(out).toContain(
+      '#### Put the whole number in its bin. (step-integer-sample)',
+    );
+    expect(out).toContain('Items: item-sort-plate, item-register-cache');
+    expect(out).not.toContain(
+      '#### Pass the integer quiz. (step-integer-quiz)',
+    );
+    expect(out).not.toContain('### Sort the text samples. (chain-strings)');
+    expect(out).not.toContain('## Take the key from its nail. (step-take-key)');
+  });
+
+  it('QR-MODE-03: --group prints root fields and the whole group', () => {
+    const result = render(
+      ['render', AREA_ID, '--group', 'group-bins'],
+      renderIo(),
+    );
+
+    expectOk(result);
+    const out = stdoutOf(result);
+    expect(out).toContain('Premise: The bins are unsorted.');
+    expect(out).toContain('## The sorting group (group-bins)');
+    expect(out).toContain(
+      '### Sort the whole-number samples. (chain-integers)',
+    );
+    expect(out).toContain('### Sort the text samples. (chain-strings)');
+    expect(out).toContain(
+      '#### Put the whole number in its bin. (step-integer-sample)',
+    );
+    expect(out).toContain('#### Pass the integer quiz. (step-integer-quiz)');
+    expect(out).toContain('#### Put the text in its bin. (step-string-sample)');
+    expect(out).not.toContain('## Take the key from its nail. (step-take-key)');
+  });
+
+  it('QR-MODE-03: --refs-only overrides a slice and prints no prose', () => {
+    for (const slice of [
+      ['--step', 'step-integer-sample'],
+      ['--group', 'group-bins'],
+    ] as const) {
+      const result = render(
+        ['render', AREA_ID, '--refs-only', ...slice],
+        renderIo(),
+      );
+
+      expectOk(result);
+      const out = stdoutOf(result);
+      expect(out).toContain('Items: item-sort-plate, item-register-cache');
+      expect(out).not.toContain('A hall of five type bins.');
+      expect(out).not.toContain('A small cache of registers.');
+    }
+  });
+
+  it('QR-MODE-03: --outline-only overrides a group slice', () => {
+    const plain = render(['render', AREA_ID, '--outline-only'], renderIo());
+    const sliced = render(
+      ['render', AREA_ID, '--outline-only', '--group', 'group-bins'],
+      renderIo(),
+    );
+
+    expectOk(plain);
+    expectOk(sliced);
+    expect(stdoutOf(sliced)).toBe(stdoutOf(plain));
+  });
+});
