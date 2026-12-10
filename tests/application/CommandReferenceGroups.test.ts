@@ -312,28 +312,36 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
     const view = await buildReference(
       referenceState({
         npcs: {},
-        roomInventory: { [REF_ROOM]: [LAMP_ID, SLAB_ID] },
+        inventory: [HAT_ID],
+        roomInventory: { [REF_ROOM]: [LAMP_ID, SLAB_ID, BOX_ID] },
       }),
       referenceBundle({
         items: [
           brassLamp({ useText: { success: 'The lamp lights.' } }),
           stoneSlab(),
+          woodenBox(),
+          stripedHat(),
         ],
       }),
     );
     expect(view.truncated).toBe(true);
-    // Priority revision (playtest Finding 1): visible-item entries now
-    // outrank the Here core, so the slab examine survives and `help` is
-    // the entry displaced past the cap.
+    // Priority v3: the visible open entry outranks carried items and the
+    // remaining visible entries, so `open wooden box` survives while the
+    // slab and box examines (the remaining-visible tail) and every Here
+    // core entry are displaced past the cap.
+    expectOffered(view, 'open wooden box');
     expect(commandsOf(view)).toEqual([
-      'look',
-      'inventory',
       'examine brass lamp',
       'take brass lamp',
       'use brass lamp',
-      'examine stone slab',
+      'open wooden box',
+      'examine striped hat',
+      'drop striped hat',
     ]);
-    expectOffered(view, 'examine stone slab');
+    expectNotOffered(view, 'examine stone slab');
+    expectNotOffered(view, 'examine wooden box');
+    expectNotOffered(view, 'look');
+    expectNotOffered(view, 'inventory');
     expectNotOffered(view, 'help');
     expect(
       commandsOf(view).includes('Type help for more.'),
@@ -420,11 +428,11 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
     ]);
   });
 
-  // Priority revision (playtest Finding 1): visible-item entries now
-  // outrank the Here core. The lamp entries survive the cap while every
-  // core entry is displaced; the later visible entries (box examine and
-  // close) are displaced by the earlier tiers and the lamp pair.
-  it('FS8-29: priority Talking, then put, then carried, then visible items, then Here core wins the cap', async () => {
+  // Priority v3 (playtest Finding 1 revision): open/close entries for
+  // visible items sit above carried items, ahead of the remaining visible
+  // entries. Close survives and still renders in Here; the lamp take and
+  // the box examine are displaced, and every core entry falls away.
+  it('FS8-29: priority Talking, then put, then open/close, then carried, then remaining visible items, then Here core wins the cap', async () => {
     const state = referenceState({
       npcs: { [GUIDE_ID]: referenceNpc() },
       inventory: [HAT_ID],
@@ -449,15 +457,27 @@ describe('FS8 command reference builder: talking, put and groups (#data)', () =>
     ]);
     expectOffered(view, 'talk-to guide');
     expectOffered(view, 'put striped hat in wooden box');
+    expectOffered(view, 'close wooden box');
     expectOffered(view, 'examine striped hat');
     expectOffered(view, 'drop striped hat');
     expectOffered(view, 'examine brass lamp');
-    expectOffered(view, 'take brass lamp');
+    expectNotOffered(view, 'take brass lamp');
     expectNotOffered(view, 'examine wooden box');
-    expectNotOffered(view, 'close wooden box');
     expectNotOffered(view, 'look');
     expectNotOffered(view, 'inventory');
     expectNotOffered(view, 'help');
+    expect(commandsOf(view)).toEqual([
+      'talk-to guide',
+      'examine brass lamp',
+      'close wooden box',
+      'examine striped hat',
+      'drop striped hat',
+      'put striped hat in wooden box',
+    ]);
+    expect(groupCommands(view, 'Here')).toEqual([
+      'examine brass lamp',
+      'close wooden box',
+    ]);
     expect(referenceSnapshot(state)).toBe(before);
   });
 

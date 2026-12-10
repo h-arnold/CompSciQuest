@@ -1,6 +1,7 @@
 // Red tests for the FS8 command-reference builder, item and room rows
 // (branch matrix FS8-01, FS8-04..FS8-15, FS8-23, FS8-24, FS8-26, plus the
-// FS8-29 demonstration-cabinet cap regression, playtest Finding 1;
+// FS8-29 actor-heavy demonstration-cabinet cap regression under priority
+// v3, playtest Finding 1 revision;
 // docs/feature-plans/first-steps-guidance.md#data). The builder is exercised
 // only through its pinned seam. Shared literal descriptions are pinned
 // exactly once in CommandReferenceGroups.test.ts (FS8-28); here expected
@@ -20,6 +21,9 @@ import {
   XOR_ONE_DISH,
 } from '../fixtures/booleProducers';
 import {
+  aiActor,
+  aiInRoomTopic,
+  AI_ID,
   ARTICLE_LAMP_ID,
   BOX_ID,
   brassLamp,
@@ -27,6 +31,7 @@ import {
   commandsOf,
   DOOR_ID,
   entryOf,
+  groupCommands,
   guideActor,
   guideInRoomTopic,
   GUIDE_ID,
@@ -34,6 +39,9 @@ import {
   LAMP_ID,
   oakDoor,
   ORB_ID,
+  outsiderActor,
+  outsiderInRoomTopic,
+  OUTSIDER_ID,
   REF_CORE,
   REF_ROOM,
   referenceBundle,
@@ -61,6 +69,29 @@ function expectNotOffered(
   expect(commandsOf(view), `'${command}' must not be offered`).not.toContain(
     command,
   );
+}
+
+// Actor-heavy demonstration miniature for FS8-13/FS8-29 v3: three present
+// actors, one carried hat (the key surrogate) and one lockable box (the
+// cabinet surrogate) in the reference room.
+function actorHeavyCabinetBundle() {
+  return referenceBundle({
+    items: [woodenBox({ lockable: true }), stripedHat()],
+    actors: [guideActor(), aiActor(), outsiderActor()],
+    topics: [guideInRoomTopic(), aiInRoomTopic(), outsiderInRoomTopic()],
+  });
+}
+function actorHeavyCabinetState(flags: Readonly<Record<string, boolean>>) {
+  return referenceState({
+    npcs: {
+      [GUIDE_ID]: referenceNpc(),
+      [AI_ID]: referenceNpc(),
+      [OUTSIDER_ID]: referenceNpc(),
+    },
+    inventory: [HAT_ID],
+    roomInventory: { [REF_ROOM]: [BOX_ID] },
+    flags,
+  });
 }
 
 describe('FS8 command reference builder: items and room (first-steps-guidance#data)', () => {
@@ -254,6 +285,23 @@ describe('FS8 command reference builder: items and room (first-steps-guidance#da
       expectNotOffered(view, 'open wooden box');
       expectNotOffered(view, 'close wooden box');
     }
+    // Actor-heavy locked stage: elevating open/close entries in the cap
+    // priority (FS8-29 v3) must not resurrect either entry for a locked
+    // target, and examine stays offered.
+    const lockedState = actorHeavyCabinetState({});
+    const before = referenceSnapshot(lockedState);
+    const locked = await buildReference(lockedState, actorHeavyCabinetBundle());
+    expect(commandsOf(locked)).toEqual([
+      'talk-to guide',
+      'talk-to ai',
+      'talk-to outsider',
+      'examine wooden box',
+      'examine striped hat',
+      'drop striped hat',
+    ]);
+    expectNotOffered(locked, 'open wooden box');
+    expectNotOffered(locked, 'close wooden box');
+    expect(referenceSnapshot(lockedState)).toBe(before);
   });
 
   it('FS8-14: a visible item whose useText resolves offers use', async () => {
@@ -370,51 +418,74 @@ describe('FS8 command reference builder: items and room (first-steps-guidance#da
     );
   });
 
-  // Playtest Finding 1 regression in miniature: one present actor, one
-  // carried hat and one lockable cabinet are enough for the guided
-  // cabinet command to fall past the six-entry cap when the Here core
-  // outranks visible items. After the priority revision the cabinet
-  // entry survives at both the unlocked-closed and the open stage.
-  it('FS8-29: demonstration cabinet open survives after unlock and close survives after opening', async () => {
-    const bundle = referenceBundle({
-      items: [woodenBox({ lockable: true }), stripedHat()],
-      actors: [guideActor()],
-      topics: [guideInRoomTopic()],
+  // Playtest Finding 1 regression, actor-heavy v3 miniature: three present
+  // actors, one carried hat and one lockable cabinet. Under priority v2
+  // the guided open falls seventh, behind talk-to x3, the carried pair and
+  // examine cabinet. Under v3 (Talking, puts, open/close, carried,
+  // remaining visible, Here core) open takes the fourth slot, the carried
+  // pair follow, and examine cabinet plus every Here core entry are
+  // displaced. Groups render unchanged: open sits in Here.
+  it('FS8-29: demonstration cabinet open survives after unlock in an actor-heavy room', async () => {
+    const state = actorHeavyCabinetState({ [`unlocked:${BOX_ID}`]: true });
+    const before = referenceSnapshot(state);
+    const view = await buildReference(state, actorHeavyCabinetBundle());
+    expect(view.truncated).toBe(true);
+    expectOffered(view, 'talk-to guide');
+    expectOffered(view, 'talk-to ai');
+    expectOffered(view, 'talk-to outsider');
+    expectOffered(view, 'open wooden box');
+    expectOffered(view, 'examine striped hat');
+    expectOffered(view, 'drop striped hat');
+    expectNotOffered(view, 'examine wooden box');
+    expectNotOffered(view, 'close wooden box');
+    expectNotOffered(view, 'look');
+    expectNotOffered(view, 'inventory');
+    expectNotOffered(view, 'help');
+    expect(commandsOf(view)).toEqual([
+      'talk-to guide',
+      'talk-to ai',
+      'talk-to outsider',
+      'open wooden box',
+      'examine striped hat',
+      'drop striped hat',
+    ]);
+    expect(groupCommands(view, 'Here')).toEqual(['open wooden box']);
+    expect(referenceSnapshot(state)).toBe(before);
+  });
+
+  // Open stage of the same miniature: under v2 close is displaced behind
+  // talk-to x3, the put pair and both carried entries. Under v3 close
+  // takes the fifth slot (after the put), examine hat takes the sixth,
+  // and drop hat, examine cabinet and every Here core entry fall away.
+  it('FS8-29: demonstration cabinet close survives after opening in an actor-heavy room', async () => {
+    const state = actorHeavyCabinetState({
+      [`unlocked:${BOX_ID}`]: true,
+      [`open:${BOX_ID}`]: true,
     });
-    const cabinetState = (flags: Readonly<Record<string, boolean>>) =>
-      referenceState({
-        npcs: { [GUIDE_ID]: referenceNpc() },
-        inventory: [HAT_ID],
-        roomInventory: { [REF_ROOM]: [BOX_ID] },
-        flags,
-      });
-
-    const locked = await buildReference(cabinetState({}), bundle);
-    expectNotOffered(locked, 'open wooden box');
-    expectNotOffered(locked, 'close wooden box');
-
-    const unlockedState = cabinetState({ [`unlocked:${BOX_ID}`]: true });
-    const before = referenceSnapshot(unlockedState);
-    const unlocked = await buildReference(unlockedState, bundle);
-    expect(unlocked.truncated).toBe(true);
-    expectOffered(unlocked, 'talk-to guide');
-    expectOffered(unlocked, 'open wooden box');
-    expectNotOffered(unlocked, 'close wooden box');
-    expectNotOffered(unlocked, 'help');
-    expect(referenceSnapshot(unlockedState)).toBe(before);
-
-    const opened = await buildReference(
-      cabinetState({
-        [`unlocked:${BOX_ID}`]: true,
-        [`open:${BOX_ID}`]: true,
-      }),
-      bundle,
-    );
-    expect(opened.truncated).toBe(true);
-    expectOffered(opened, 'put striped hat in wooden box');
-    expectOffered(opened, 'close wooden box');
-    expectNotOffered(opened, 'open wooden box');
-    expectNotOffered(opened, 'look');
-    expectNotOffered(opened, 'help');
+    const before = referenceSnapshot(state);
+    const view = await buildReference(state, actorHeavyCabinetBundle());
+    expect(view.truncated).toBe(true);
+    expectOffered(view, 'talk-to guide');
+    expectOffered(view, 'talk-to ai');
+    expectOffered(view, 'talk-to outsider');
+    expectOffered(view, 'put striped hat in wooden box');
+    expectOffered(view, 'close wooden box');
+    expectOffered(view, 'examine striped hat');
+    expectNotOffered(view, 'drop striped hat');
+    expectNotOffered(view, 'examine wooden box');
+    expectNotOffered(view, 'open wooden box');
+    expectNotOffered(view, 'look');
+    expectNotOffered(view, 'inventory');
+    expectNotOffered(view, 'help');
+    expect(commandsOf(view)).toEqual([
+      'talk-to guide',
+      'talk-to ai',
+      'talk-to outsider',
+      'close wooden box',
+      'examine striped hat',
+      'put striped hat in wooden box',
+    ]);
+    expect(groupCommands(view, 'Here')).toEqual(['close wooden box']);
+    expect(referenceSnapshot(state)).toBe(before);
   });
 });

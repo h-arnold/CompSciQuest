@@ -202,6 +202,16 @@ export function aiInRoomTopic(): ConversationTopic {
   });
 }
 
+// Clearly in-room for the outsider actor (actor-heavy FS8-29 scenes).
+export function outsiderInRoomTopic(): ConversationTopic {
+  return topic({
+    id: 'topic-ref-outsider-in-room',
+    actorId: OUTSIDER_ID,
+    isActive: { kind: 'in-room', roomId: REF_ROOM },
+    responses: ['The outsider is here.'],
+  });
+}
+
 // Clearly out-of-room: mandatory `in-room` evidence for the other room is
 // unmet here and no matching room evidence exists, so the record in
 // TopicSelection.ts:210 (isActorOutOfRoom) decides absence.

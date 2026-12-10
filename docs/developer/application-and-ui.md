@@ -1736,11 +1736,11 @@ when the container is open), including the one-carried-item and
 one-open-container pair when that pair is unique.
 
 Candidates are deduplicated by command string and capped at six in priority
-order Talking, puts, carried items, visible room items, then the Here core
-(`inventory` and `help`, plus `look` when no conversation is open), so
-visible-item entries outrank the core; `truncated` is set when the
-deduplicated list exceeds six. Groups render as
-Talking, Here and Carrying, with empty groups omitted.
+order Talking, puts, open/close entries, carried items, remaining visible
+room items, then the Here core (`inventory` and `help`, plus `look` when no
+conversation is open), so the remaining visible-item entries outrank the
+core; `truncated` is set when the deduplicated list exceeds six. Groups
+render as Talking, Here and Carrying, with empty groups omitted.
 `CommandReferencePanel` renders the supplied groups and `truncated` flag
 verbatim and derives no entry, name or eligibility itself (§7.1).
 

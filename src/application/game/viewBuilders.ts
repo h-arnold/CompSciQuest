@@ -224,6 +224,22 @@ function hereCoreEntries(shouldIncludeLook: boolean): CommandReferenceEntry[] {
   return entries;
 }
 
+// The single open/close entry for an item, gated by isOpenable() and
+// isUnlocked(). Undefined when the item is not openable or is locked.
+function openCloseEntry(
+  context: TurnContext,
+  item: ItemDefinition,
+): CommandReferenceEntry | undefined {
+  if (!isOpenable(context, item.id) || !isUnlocked(context, item.id)) {
+    return undefined;
+  }
+  const isOpen = context.state.flags[`open:${item.id}`] === true;
+  return referenceEntry(
+    `${isOpen ? 'close' : 'open'} ${item.name}`,
+    `${isOpen ? 'close' : 'open'} ${withArticle(item.name)}`,
+  );
+}
+
 function itemReferenceEntries(
   context: TurnContext,
   item: ItemDefinition,
@@ -248,14 +264,9 @@ function itemReferenceEntries(
       referenceEntry(`take ${item.name}`, `pick up ${withArticle(item.name)}`),
     );
   }
-  if (isOpenable(context, item.id) && isUnlocked(context, item.id)) {
-    const isOpen = context.state.flags[`open:${item.id}`] === true;
-    entries.push(
-      referenceEntry(
-        `${isOpen ? 'close' : 'open'} ${item.name}`,
-        `${isOpen ? 'close' : 'open'} ${withArticle(item.name)}`,
-      ),
-    );
+  const openClose = openCloseEntry(context, item);
+  if (openClose !== undefined) {
+    entries.push(openClose);
   }
   const useText = resolveItemText(item, context).useText;
   if (
@@ -419,19 +430,42 @@ function carriedReferenceEntries(
   return entries;
 }
 
+function visibleRoomItems(
+  context: TurnContext,
+  visible: ReadonlySet<string>,
+): ItemDefinition[] {
+  return context.bundle.items.all.filter(
+    (item) =>
+      visible.has(item.id) &&
+      itemVisibility.ownerOf(context.state, item.id) !== 'player',
+  );
+}
+
 function roomItemReferenceEntries(
   context: TurnContext,
   visible: ReadonlySet<string>,
 ): CommandReferenceEntry[] {
   const entries: CommandReferenceEntry[] = [];
-  for (const item of context.bundle.items.all) {
-    if (
-      !visible.has(item.id) ||
-      itemVisibility.ownerOf(context.state, item.id) === 'player'
-    ) {
-      continue;
-    }
+  for (const item of visibleRoomItems(context, visible)) {
     entries.push(...itemReferenceEntries(context, item, false));
+  }
+  return entries;
+}
+
+// The open/close entries of the visible room items, as their own cap
+// priority tier. The same entries also sit inside roomItemReferenceEntries()
+// so Here rendering keeps its original order; cappedReferenceView() counts
+// each command once, in this tier.
+function openCloseReferenceEntries(
+  context: TurnContext,
+  visible: ReadonlySet<string>,
+): CommandReferenceEntry[] {
+  const entries: CommandReferenceEntry[] = [];
+  for (const item of visibleRoomItems(context, visible)) {
+    const entry = openCloseEntry(context, item);
+    if (entry !== undefined) {
+      entries.push(entry);
+    }
   }
   return entries;
 }
@@ -439,11 +473,18 @@ function roomItemReferenceEntries(
 interface ReferenceCandidateGroups {
   readonly talking: readonly CommandReferenceEntry[];
   readonly puts: readonly CommandReferenceEntry[];
+  readonly openClose: readonly CommandReferenceEntry[];
   readonly carried: readonly CommandReferenceEntry[];
   readonly core: readonly CommandReferenceEntry[];
   readonly roomItems: readonly CommandReferenceEntry[];
 }
 
+// Cap priority v3: Talking, then put pairs, then open/close entries, then
+// carried items, then the remaining visible-item entries, then the Here
+// core. Dedup by command counts each entry once, in its earliest tier, so
+// the open/close tier takes precedence over the copies inside roomItems;
+// groups still render Talking, Here, Carrying, with open/close inside Here
+// as part of roomItems.
 function cappedReferenceView(
   candidates: ReferenceCandidateGroups,
 ): CommandReferenceView {
@@ -452,6 +493,7 @@ function cappedReferenceView(
   for (const entry of [
     ...candidates.talking,
     ...candidates.puts,
+    ...candidates.openClose,
     ...candidates.carried,
     ...candidates.roomItems,
     ...candidates.core,
@@ -481,9 +523,8 @@ function cappedReferenceView(
 
 // The command reference built from current state only: single-owner core
 // predicates decide visibility and eligibility, and the panel renders the
-// result verbatim. The six-entry cap takes candidates in priority order
-// Talking, puts, carried, visible items, then the Here core; groups then
-// render in Talking, Here and Carrying order.
+// result verbatim. cappedReferenceView() applies the six-entry cap and
+// group order.
 export function commandReferenceView(
   state: GameState,
   bundle: ContentBundle,
@@ -515,6 +556,7 @@ export function commandReferenceView(
       options.conversationActorId,
     ),
     puts: putReferenceEntries(context, visible),
+    openClose: openCloseReferenceEntries(context, visible),
     carried: carriedReferenceEntries(context),
     core: hereCoreEntries(options.conversationActorId === undefined),
     roomItems: roomItemReferenceEntries(context, visible),
