@@ -861,8 +861,9 @@ context)` (`src/core/commands/InteractionRules.ts`) plus
   (`src/core/commands/PuzzleItemProtection.ts`) false for every item the put
   would remove — the same guarded set `putRefusal` computes in
   `src/core/commands/verbs/itemHandlers.ts`. code-lead may instead export one
-  `putAllowed(command, context)` predicate owning the whole gate; the view
-  builder calls it and never re-derives the guarded set.
+  `isPutAllowed(command, context)` predicate owning the whole gate; the view
+  builder calls it and never re-derives the guarded set. The exported name is
+  `isPutAllowed`, the consistent boolean predicate form.
 - Actor entries use `displayNameOf` (`application-and-ui.md` §5.3); item
   entries use the authored `name` verbatim (the §5.3 article rule
   `withArticle` is for generated prose, not for command strings). The command

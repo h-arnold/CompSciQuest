@@ -1366,6 +1366,7 @@ The app uses plain DOM and one stylesheet (`src/ui/style.css`). No UI framework.
    │  │  └─ main                 transcript, panels and terminal, retains the main landmark
    │  └─ aside
    │     ├─ .score-panel
+   │     ├─ .command-reference-panel
    │     └─ #saves-panel         role="tabpanel", hidden by default
    │        ├─ .save-controls    five buttons
    │        └─ .slots-panel
@@ -1374,9 +1375,11 @@ The app uses plain DOM and one stylesheet (`src/ui/style.css`). No UI framework.
 ```
 
 `.workspace` is revealed after the first published batch. `#game-panel` holds
-`OutputLog`, `ConversationPanel`, `QuizPanel`, `HintPanel` and `Terminal`. The
-`aside` holds `ScorePanel` and `#saves-panel`. `.title-overlay` offers Continue
-and New Game.
+`OutputLog`, `ConversationPanel`, `QuizPanel`, `HintPanel` and `Terminal`. In
+the wide layout the `aside` holds `ScorePanel`, `CommandReferencePanel` below
+it and `#saves-panel`; at a narrow viewport the command reference sits in
+`main` after `Terminal` instead. `.title-overlay` offers Continue and New
+Game.
 
 While `.title-overlay` is visible, every chrome element behind it is inert for
 pointer and keyboard: the titlebar (including the theme toggle), the tab bar,
@@ -1405,7 +1408,11 @@ dismisses.
 
 The Game tab keeps the score visible. The Help tab hides the `aside`. The Saves
 tab hides `ScorePanel` while revealing the save controls and slot list.
-`ScorePanel` remains in the game view and does not move into the Saves tab.
+`ScorePanel` remains in the game view and does not move into the Saves tab. The
+Saves tab also hides `CommandReferencePanel`, with the same mask as
+`ScorePanel`. `GameWindow` tracks the active tab and reapplies that mask on
+every panel refresh, including when relocation has moved the panel into
+`main`, out of the hidden `aside`.
 
 The Help tab is read only. It renders the output of `helpText()`, the same
 string the `help` command emits, through the allowlisted Markdown boundary
@@ -1449,6 +1456,14 @@ stream or tab selection. They are never destroyed and recreated during a turn.
 while the Saves tab is hidden. `index.html` keeps only `#app`. All markup is
 created by `GameWindow` and its children.
 
+`CommandReferencePanel` is created once, with its fill callback wired to
+`Terminal.setText`. One guarded `matchMedia('(max-width: 48rem)')` query
+decides its single placement: in the `aside` below `ScorePanel` and before
+`#saves-panel` when wide, in `main` after `Terminal` when narrow. The initial
+placement reads the query match, a change listener moves the same mounted
+node, and no second panel is created. When `matchMedia` is unavailable the
+wide placement stands and no listener is registered.
+
 `SlotsPanel` renders both banks from `GameViewData.slots`, one row per slot,
 showing status, `savedAt`, position and turn. Manual rows offer Save and Load.
 Auto rows offer Load only because area arrivals write that bank. The buttons
@@ -1466,7 +1481,25 @@ Each option is a `<button type="button">` in its list item, activated by click o
 keyboard; its one-based index goes through `GameWindow.handleCommand`, the same
 command path as a typed digit. CSS decimal markers on the items supply each
 ordinal to assistive technology, so no numeral or `aria-label` is added to the
-button label. Native button focus gives the visible accent focus ring.
+button label. Native button focus gives the visible accent focus ring. When
+options are present, a plain `<p>` after the list reads exactly `Type a number
+and press Enter, or click a line.` The hint is absent with no options,
+including while a quiz is active, and it carries no `aria-live`.
+
+`CommandReferencePanel` is a labelled region: `role="region"` with
+`aria-labelledby` naming its `Commands` `<h2>`. Each non-empty group renders
+as an `<h3>` and a `<ul>`; each entry is an `<li>` holding one
+`<button type="button">` with the command in `<code>` and its description as
+plain text after it. The panel carries no `aria-live`.
+
+Clicking an entry only fills the terminal input through
+`Terminal.setText(command)`; it submits nothing. The panel hides itself when
+`commandReference` is omitted or every group is empty, and a truncated view
+adds the line `Type help for more.` below the groups.
+
+`Terminal` owns its Enter button: a `<button type="button"
+class="terminal-enter">` after the input inside `.terminal`. The button and
+the Enter key share `submit()` (§7.2).
 
 `QuizPanel`'s pass requirement `<p>` is a polite live region
 (`aria-live="polite"`), so assistive technology announces it when a quiz
@@ -1565,6 +1598,21 @@ export interface HintView {
   readonly text: string;
 }
 
+export interface CommandReferenceEntry {
+  readonly command: string;
+  readonly description: string;
+}
+
+export interface CommandReferenceGroup {
+  readonly heading: string;
+  readonly entries: readonly CommandReferenceEntry[];
+}
+
+export interface CommandReferenceView {
+  readonly groups: readonly CommandReferenceGroup[];
+  readonly truncated: boolean;
+}
+
 export interface GameViewData {
   readonly status: SessionStatus;
   readonly position: Position;
@@ -1579,6 +1627,8 @@ export interface GameViewData {
   readonly ducksTotal?: number;
   // Optional so hand-built views can omit it; Game.getViewData() always supplies it.
   readonly slots?: readonly SlotSummary[];
+  // Optional so hand-built views can omit it; Game.getViewData() supplies it every call.
+  readonly commandReference?: CommandReferenceView;
 }
 ```
 
@@ -1657,6 +1707,39 @@ omitted even when they parse from the stored text. `Game.getViewData()` builds
 the list on every call, so `SlotsPanel` reads no storage and derives no slot
 state.
 
+`commandReference` is optional on the interface so hand-built views can omit
+it; `Game.getViewData()` builds it from current state on every call through
+`commandReferenceView(state, bundle, { conversationActorId?, quizActive })` in
+`src/application/game/viewBuilders.ts`. The builder reads a read-only
+`neutralContext` and the single-owner predicates the handlers use:
+`itemVisibility`, `takeInteraction`, `resolveItemText`,
+`isOpenable`/`isUnlocked` with the `open:<id>` flag,
+`visibleContainerName`/`fixtureOf`, `isActorOutOfRoom` and `isPutAllowed`. It
+derives nothing from the event stream or the last examined object, and no
+panel logic decides eligibility. Item commands use the authored `name`
+verbatim and actor commands the first alias; descriptions use `withArticle`
+and `displayNameOf` (§5.3).
+
+The context decides the candidate set. While a quiz is active the view holds
+only the answer forms, `1-<n>` and `answer <n>`, so a bare number is never
+offered as a topic pick. In `won`/`lost` status it holds only the Here core:
+`look`, `inventory` and `help`. Otherwise an open conversation adds `1-<n>`
+when topics exist, `bye` and `look` in Talking; visible actors add
+`talk-to <alias>`; carried and visible room items add target-specific entries
+(`examine <name>` always, `take <name>` only for an eligible visible
+non-carried portable item, `drop <name>` only when carried, `open`/`close
+<name>` only for an openable unlocked fixture according to `open:<id>`, and
+`use <name>` only when resolved `useText` has non-blank success or blocked
+text); gated `put` rows add `put <item> in|on <target>`, including the
+one-carried-item and one-open-container pair when that pair is unique.
+
+Candidates are deduplicated by command string and capped at six in priority
+order Talking, puts, carried, the Here core, then visible room items;
+`truncated` is set when the deduplicated list exceeds six. Groups render as
+Talking, Here and Carrying, with empty groups omitted.
+`CommandReferencePanel` renders the supplied groups and `truncated` flag
+verbatim and derives no entry, name or eligibility itself (§7.1).
+
 `QuizView.passMark` is the authored `quiz.passMark` count.
 `QuizView.remainingWrong` is the wrong answers still affordable in the active
 attempt: `questionCount - quiz.passMark`, minus `answers.length - correctCount`
@@ -1683,10 +1766,16 @@ receives and adds no special case for a clear
 other transient view state. `restart` and a successful import also clear the
 transcript (§4). A failed import leaves it unchanged.
 
-`Terminal` owns a bounded in-memory command history with no persistence and no
-duplicate suppression, navigated with the up/down arrows. It calls
-`Game.submit(raw)` on Enter and renders the returned batch after echoing the
-command. During a quiz, `answer N` is typed into the same input.
+`Terminal` owns the input, the Enter button and a bounded in-memory command
+history with no persistence and no duplicate suppression, navigated with the
+up/down arrows. `submit()` is shared by the Enter key and the button: it takes
+the raw input value, clears the input, records history, calls the supplied
+command callback and refocuses the input; echo and batch rendering stay with
+`GameWindow`. The button is disabled while the trimmed input is empty, synced
+on input, submit, history recall and `setText()`. `setText(command)` replaces
+the input value, resets recall to the end, syncs the button and focuses the
+input without submitting; it is the click-to-fill seam `CommandReferencePanel`
+uses. During a quiz, `answer N` is typed into the same input.
 
 `SaveControls` renders one button per meta action and maps each
 `LoadFailureReason` to a distinct friendly message using its own copy table.
