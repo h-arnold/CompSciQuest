@@ -14,8 +14,6 @@ if (csqUrl !== undefined) test.use({ baseURL: csqUrl });
 
 const worldId = worlds[0]?.id;
 if (worldId === undefined) throw new Error('No authored world');
-const worldName = worlds[0]?.name;
-if (worldName === undefined) throw new Error('No authored world name');
 
 const SAVE_KEY = 'compsciquest:save:v1';
 const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
@@ -28,12 +26,12 @@ function authoredArea(areaId: string) {
 }
 
 function areaHeaders(): string[] {
-  return areas.map((area) => `${worldName}: ${area.name}`);
+  return areas.map((area) => `Area: ${area.name}`);
 }
 
 function headerFor(areaId: string): string {
   const area = authoredArea(areaId);
-  return `${worldName}: ${area.name}`;
+  return `Area: ${area.name}`;
 }
 
 function consoleErrors(page: Page): string[] {
@@ -48,7 +46,7 @@ function consoleErrors(page: Page): string[] {
 }
 
 async function panelLines(page: Page): Promise<string[]> {
-  return page.locator('.score-panel > div').allTextContents();
+  return page.locator('.score-panel-details > div').allTextContents();
 }
 
 // Exactly one area card: the current one. No stale card, no stale per-area
@@ -70,10 +68,10 @@ async function expectCurrentCard(
   const headers = areaHeaders();
   const shown = lines.filter((line) => headers.includes(line));
   expect(shown).toEqual([headerFor(areaId)]);
-  expect(lines[0]).toBe(`Score: ${headlineScore}`);
+  expect(lines[0]).toBe(`Total score: ${headlineScore}`);
   expect(lines[1]).toBe(`Lives: ${CURRENT_LIVES}`);
   expect(
-    lines.filter((line) => line === `Score: ${earned} / ${max}`),
+    lines.filter((line) => line === `Area score: ${earned} / ${max}`),
   ).toHaveLength(1);
   expect(lines.filter((line) => line.startsWith('Rooms visited:'))).toEqual([
     `Rooms visited: ${CURRENT_VISITED} / ${rooms}`,
@@ -325,7 +323,7 @@ test('ENG11-SIDEBAR-STATE-01: ordinary play across five areas keeps only the cur
     0,
   );
   const lines = await panelLines(page);
-  expect(lines[0]).toBe(`Score: ${derivedScore}`);
+  expect(lines[0]).toBe(`Total score: ${derivedScore}`);
   expect(lines[1]).toBe(`Lives: ${state.player.lives}`);
   noCitation(lines.join('\n'));
   expect(errors).toEqual([]);

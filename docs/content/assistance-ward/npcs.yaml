@@ -230,8 +230,8 @@ actors:
         the player with the font line in her menu and the reason that the poster
         gives her a heading and a wall, and a choice is not right without a
         reason. The player talks to her, chooses the font line and helps her
-        choose: "You're a good person, Priya. You know what the right answer
-        is." Priya chooses Gill Sans and slides the font across the desk. The
+        choose: "You're a good person, Priya. You know what the right answer…".
+        Priya chooses Gill Sans and slides the font across the desk. The
         player takes it and uses it on the poster, and the poster signs the
         REASON record. Her admission: "I read it all. I still wanted it to tell
         me I was right."
@@ -346,12 +346,12 @@ conversationTopics:
         ORIENTATION PASS from the practice audit, and the calibration dial after
         that. The board in the Records Office carries all five entries.' Start
         with OBSERVE. Type `examine lyrics sheet`, then `talk-to Nia` and choose
-        "(Did you find my song, Nia?)".
+        "Did you find my song, Nia?".
       - |-
         The AI lays its pointer on the clipboard. 'This is the Assistance Ward. Four records, one audit and one dial complete it. Start with OBSERVE.'
 
         - Type `examine lyrics sheet`.
-        - Then type `talk-to Nia` and choose "(Did you find my song, Nia?)".
+        - Then type `talk-to Nia` and choose "Did you find my song, Nia?".
     strategy: { kind: rotating }
     effects:
       - kind: set-actor-state
@@ -399,8 +399,8 @@ conversationTopics:
         '`talk-to` opens a conversation,' the AI says to the form. 'The numbered
         menu lists what you can say. Type the number beside a line and I answer
         it. `bye` closes the conversation. A simple arrangement, and I need not
-        comment further. For practice, `talk-to Nia` and choose "(Did you find my
-        song, Nia?)".'
+        comment further. For practice, `talk-to Nia` and choose "Did you find my
+        song, Nia?".'
     strategy: { kind: rotating }
     effects:
       - kind: set-actor-state
@@ -1059,8 +1059,8 @@ conversationTopics:
         one button and everything wakes. This thing has two, and the base is the
         one with the power. The screen is a separate switch, and it is waiting for
         me.' The AI does not look up. 'Two switches. I have every confidence.'
-        Kofi's hand moves to the smaller button. Choose "(Now the screen's
-        button, Kofi.)" when you are ready.
+        Kofi's hand moves to the smaller button. Choose "Now the screen's
+        button, Kofi." when you are ready.
     strategy: { kind: once }
     effects:
       - { kind: set-flag, flag: kofi-base-on, value: true }
@@ -1084,7 +1084,7 @@ conversationTopics:
         Kofi presses the smaller button on the screen. Nothing. The screen stays
         dark, the fan still. 'It wants the big one first,' he says, hand dropping.
         'On a laptop I would have pressed this one and been done. This box is two
-        machines pretending to be one.' Choose "(The big button first, Kofi.)"
+        machines pretending to be one.' Choose "The big button first, Kofi."
         when you are ready.
     strategy: { kind: once }
     effects: []

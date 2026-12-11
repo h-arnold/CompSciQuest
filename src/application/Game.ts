@@ -34,6 +34,7 @@ import type { GameViewData } from './GameViewData';
 import { metaActionOf, type MetaAction } from './MetaAction';
 import {
   areaViews,
+  commandReferenceView,
   hintViews,
   initialBatch,
   quizView,
@@ -527,6 +528,9 @@ export function createGame(dependencies: GameDependencies): Game {
           ? []
           : activeTopicsFor(dependencies.bundle, state, actorId);
       const activeQuiz = quizView(state, dependencies.bundle);
+      const roomName = dependencies.bundle.rooms.getById(
+        state.player.position.roomId,
+      )?.title;
       // While a quiz runs a bare number is read as an answer, so the numbered
       // conversation menu is hidden. The talking chrome and quiz view stay.
       const conversation =
@@ -550,6 +554,7 @@ export function createGame(dependencies: GameDependencies): Game {
       return {
         status: state.status,
         position: state.player.position,
+        ...(roomName !== undefined && { roomName }),
         turn: state.turn,
         lives: state.player.lives,
         score: state.score,
@@ -563,6 +568,10 @@ export function createGame(dependencies: GameDependencies): Game {
         ducksCollected: collectionTally.collected(state, dependencies.bundle),
         ducksTotal: collectionTally.total(dependencies.bundle),
         slots: dependencies.saveManager.slotSummaries(),
+        commandReference: commandReferenceView(state, dependencies.bundle, {
+          ...(actorId !== undefined && { conversationActorId: actorId }),
+          quizActive: state.quiz.activeQuizId !== undefined,
+        }),
       };
     },
     save(): void {

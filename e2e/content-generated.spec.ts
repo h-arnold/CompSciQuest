@@ -187,7 +187,7 @@ test.describe('generated zone-1 content', () => {
     ).split('. ', 2);
     expect(arrivalOpening).not.toBe('');
     expect(output).toContain(arrivalOpening);
-    await expect(page.locator('.score-panel')).toContainText('Score: 0');
+    await expect(page.locator('.score-panel')).toContainText('Total score: 0');
     await expect(page.locator('.score-panel')).toContainText('Lives: 3');
     await expect(page.locator('.score-panel')).toContainText(
       'Rooms visited: 1 / 1',
@@ -217,7 +217,7 @@ test.describe('generated zone-1 content', () => {
       state: { turn: number };
     };
     expect(envelope.state.turn).toBe(1);
-    await expect(page.locator('.score-panel')).toContainText('Score: 0');
+    await expect(page.locator('.score-panel')).toContainText('Total score: 0');
     await expect(page.locator('.score-panel')).toContainText('Lives: 3');
   });
 
@@ -261,7 +261,7 @@ test.describe('generated zone-1 content', () => {
     const restored = (await page.locator('.output-log').textContent()) ?? '';
     expect(restored).toContain(startRoom.title);
     expect(restored).toContain(renderedDescription(startRoom.description));
-    await expect(page.locator('.score-panel')).toContainText('Score: 0');
+    await expect(page.locator('.score-panel')).toContainText('Total score: 0');
     await expect(page.locator('.score-panel')).toContainText('Lives: 3');
   });
 

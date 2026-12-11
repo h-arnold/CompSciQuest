@@ -53,7 +53,7 @@ const PREPOSITION_PHRASE = 'unlock practice key with practice cabinet';
 
 // W7F-03 gate lines, derived from the fixture names exactly as the handler
 // interpolates them.
-const FIXTURE_NUDGE_TEXT = `The ${W7_CABINET_NAME} stays in place. Turn its lock with the ${W7_KEY_NAME} instead.`;
+const FIXTURE_NUDGE_TEXT = `The ${W7_CABINET_NAME} stays in place. Turn its lock with the ${W7_KEY_NAME} instead. Try: unlock ${W7_KEY_NAME} with ${W7_CABINET_NAME}.`;
 const KEY_NOT_IN_HAND_TEXT = `You need the ${W7_KEY_NAME} in hand before it will turn in the ${W7_CABINET_NAME}.`;
 const NOT_VISIBLE_TEXT = 'You cannot see that here.';
 

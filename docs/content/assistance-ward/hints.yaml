@@ -34,7 +34,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, `talk-to Priya` and choose "(Which font should the poster use, Priya?)". Then choose "You're a good person, Priya. …" from her menu. Then `take gill sans font`. Then `use gill sans font on poster`. Once the four pupil records are signed and the audit has not been passed, `talk-to ai` starts the audit. If the audit is open, `answer N`, a bare `N`, or the exact option text for each question. Once the audit is passed, `use calibration dial`. Then `west` to leave.
+          If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, `talk-to Priya` and choose "Which font should the poster use, Priya?". Then choose "You're a good person, Priya. You know what the right answer…" from her menu. Then `take gill sans font`. Then `use gill sans font on poster`. Once the four pupil records are signed and the audit has not been passed, `talk-to ai` starts the audit. If the audit is open, `answer N`, a bare `N`, or the exact option text for each question. Once the audit is passed, `use calibration dial`. Then `west` to leave.
         unlock:
           {
             kind: counter-at-least,
@@ -60,10 +60,11 @@ hintSequences:
         including the practice audit, and the calibration dial. Level 3
         carries the pinned sequence from the plan, including Priya's font
         beat, the poster use, the audit start, the answer forms, the dial
-        command and the west exit. Priya's good-person line is quoted by its
-        opening with an ellipsis, because the full label contains "answer is"
-        and the hint-content gate treats that as a revealed answer. The menu
-        has only that one good-person line, so the pick is still findable.
+        command and the west exit. Priya's good-person line is quoted exactly
+        as rendered. The ellipsis is menuLabel truncation at 60 chars. The
+        authored prompt in npcs.yaml carries the full line. The rendered form
+        passes the hint-content gate. It contains neither "answer is" nor
+        "the answer" as a contiguous pattern.
         `talk-to ai` starts the audit on that command alone, so no menu pick is
         named for it. Residual risk:
         this ladder is one sequence over four targets, so the runtime shows
@@ -96,7 +97,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if the OBSERVE record is still blank, `talk-to ai`. Then `examine lyrics sheet`. Then `talk-to Nia` and choose "(Did you find my song, Nia?)". Once the OBSERVE record is signed, `east` leads to the Demonstration Ward when you are ready.
+          If the ward is complete, you can stop reading. Otherwise, if the OBSERVE record is still blank, `talk-to ai`. Then `examine lyrics sheet`. Then `talk-to Nia` and choose "Did you find my song, Nia?". Once the OBSERVE record is signed, `east` leads to the Demonstration Ward when you are ready.
         unlock:
           {
             kind: counter-at-least,
@@ -156,7 +157,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, `talk-to ai`. Then `examine cat`. Then `take hat`, then `put hat on cat`. Then `take practice key`, then `unlock practice key with practice cabinet`. Then `open practice cabinet`, then `put practice block in practice cabinet`. Then `take practice block`, then `show Mateo practice block`. Closing the cabinet is optional. Then `examine computer screen`. Then `talk-to Mateo` and choose "(Refresh the page, Mateo.)" or "(Delete System32, Mateo.)". Then `examine desktop`. Then `talk-to Kofi` and choose "(The big button first, Kofi.)". Then choose "(Now the screen's button, Kofi.)". Then `north` once the READ and OPERATE records are signed. `show` is safe and keeps the block in your hand. If you have given the block away, skip the cabinet put and take and the `show`. The four records, the audit and the dial still complete the ward.
+          If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, `talk-to ai`. Then `examine cat`. Then `take hat`, then `put hat on cat`. Then `take practice key`, then `unlock practice key with practice cabinet`. Then `open practice cabinet`, then `put practice block in practice cabinet`. Then `take practice block`, then `show Mateo practice block`. Closing the cabinet is optional. Then `examine computer screen`. Then `talk-to Mateo` and choose "Refresh the page, Mateo." or "Delete System32, Mateo.". Then `examine desktop`. Then `talk-to Kofi` and choose "The big button first, Kofi.". Then choose "Now the screen's button, Kofi.". Then `north` once the READ and OPERATE records are signed. `show` is safe and keeps the block in your hand. If you have given the block away, skip the cabinet put and take and the `show`. The four records, the audit and the dial still complete the ward.
         unlock:
           {
             kind: counter-at-least,

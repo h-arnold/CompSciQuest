@@ -6,6 +6,8 @@
 // puzzle phase, the win set, the flags and items named by each requirement,
 // those exit preconditions and the interaction flags for the item, so no item
 // ID is listed here and authored transfer effects on topics continue to work.
+import type { ItemDefinition } from '../../content/ItemDefinition';
+import type { Effect } from '../effects/Effect';
 import type { Condition } from '../rules/Condition';
 import { winGatingQuizzes } from '../scoring/WinSet';
 import type { TurnContext } from '../TurnContext';
@@ -15,7 +17,9 @@ import {
   USE_INTERACTIONS,
 } from './interactionTables';
 import { interactionFlagsForItem } from './InteractionRules';
+import { itemVisibility } from './ItemVisibility';
 import { flagsSetBy, producedFlagsForTopic } from './TopicFlags';
+import { isUnlocked } from './verbs/shared';
 
 export const PROTECTED_ITEM_REFUSAL =
   'That is still needed for something unfinished here.';
@@ -189,6 +193,89 @@ function closeOverProducers(
   }
 }
 
+// A lock key is still needed while its fixture stands in a visited room and
+// the fixture is not unlocked. A targeted-put row item is needed
+// while its declaring target is visited and the row still has a set-flag to
+// produce, unless this turn is exactly the put the row intends, so the intended
+// put stays allowed. Both are read from live ownership and the catalogue, so no
+// item ID is listed here.
+function seedLockKeys(
+  context: TurnContext,
+  item: ItemDefinition,
+  neededItems: Set<string>,
+): void {
+  const keys = item.unlockedBy ?? [];
+  if (keys.length === 0 || isUnlocked(context, item.id)) return;
+  // Protect every declared key while locked: any one may be the only reachable
+  // key, and stranding the player is worse than over-protecting a spare.
+  for (const keyId of keys) neededItems.add(keyId);
+}
+
+// Whether this turn is the put the row intends, which must stay allowed.
+function isIntendedPut(
+  context: TurnContext,
+  itemId: string,
+  targetId: string,
+): boolean {
+  const command = context.command;
+  return (
+    command.kind === 'put' &&
+    command.itemId === itemId &&
+    command.targetId === targetId
+  );
+}
+
+// A row marks progress only through the flags it sets: it stays pending while
+// a set-flag effect would change the live value, with an absent flag counting
+// as false. This mirrors the repeated-use rule: once every set-flag already
+// holds its value the row is done and its item is released. A message-only row
+// has no completion signal, so it is never protected.
+function hasPendingRowFlag(
+  context: TurnContext,
+  effects: readonly Effect[] | undefined,
+): boolean {
+  return (effects ?? []).some((effect) => {
+    if (effect.kind !== 'set-flag') return false;
+    const isSet = context.state.flags[effect.flag] === true;
+    return isSet !== effect.value;
+  });
+}
+
+function seedPutItems(
+  context: TurnContext,
+  item: ItemDefinition,
+  neededItems: Set<string>,
+): void {
+  const rows = item.targetedPuts ?? [];
+  for (const row of rows) {
+    if (
+      row.itemId === undefined ||
+      isIntendedPut(context, row.itemId, item.id) ||
+      !hasPendingRowFlag(context, row.effects)
+    ) {
+      continue;
+    }
+    neededItems.add(row.itemId);
+  }
+}
+
+// Only an item owned directly by a visited room is seeded. An item nested in an
+// open container, or carried by the player, has a different owner and is
+// skipped today; no current content nests a lock fixture or put target, so the
+// direct-room reading is recorded instead of walking the ownership chain.
+function seedFixtureProtection(
+  context: TurnContext,
+  neededItems: Set<string>,
+): void {
+  const visited = visitedRooms(context);
+  for (const item of context.bundle.items.all) {
+    const ownerId = itemVisibility.ownerOf(context.state, item.id);
+    if (ownerId === undefined || !visited.has(ownerId)) continue;
+    seedLockKeys(context, item, neededItems);
+    seedPutItems(context, item, neededItems);
+  }
+}
+
 export function isItemRequiredByUnsolvedPuzzle(
   context: TurnContext,
   itemId: string,
@@ -209,6 +296,9 @@ export function isItemRequiredByUnsolvedPuzzle(
     needed.add(`quiz-passed:${quiz.id}`);
   }
   const producers = flagProducers(context);
+  // Lock keys and targeted-put ingredients come from live ownership, so they
+  // seed once alongside the puzzle and quiz requirements.
+  seedFixtureProtection(context, neededItems);
   // A room producer can keep an exit seeded, and an exit's preconditions can
   // make another producer relevant, so both run to one fixed point. Both steps
   // only add, so the set sizes detect every change.

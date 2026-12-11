@@ -82,9 +82,9 @@ const RESOLVED_ROOM_PROSE: Readonly<Record<string, ResolvedRoomProse>> = {
   },
   'room-relay-dock': {
     prose: [
-      'A goods lift stands open in a bay of warm dust',
-      'The clicks come from somewhere above',
-      'A taped tag on the key reads SET EVERY SWITCH',
+      'A goods lift stands shut and parked behind a brass rail in a bay of warm dust',
+      'RECORD INCOMPLETE. ARCHIVE AT RISK. NEXT PUPIL REQUIRED.',
+      'is bolted under the bay arch',
     ],
     names: ['Paper tape', 'winding key', 'interface plaque'],
     authoredIds: [
@@ -187,9 +187,9 @@ describe('authored room-entry transcript', () => {
     // the gated exits' shut stateText notes and the down-exit wayfinding.
     expect(hallLines).toContain(`## ${hall.title}`);
     for (const clue of [
-      'Shut until the carries are counted',
-      'Shut until the marks are filed',
-      'Shut until the vault is signed off',
+      'Shut until the carry token is used on the carry lamp on the counting deck',
+      'Shut until the stamp pad, glyph tile and colour code chip actions are done',
+      'Shut until a clean sample is taken and the shelves are sealed',
       '**Down:** The Switch Gallery',
     ]) {
       expect(hallLines.join('\n')).toContain(clue);
@@ -291,9 +291,9 @@ describe('authored room-entry transcript', () => {
     }
     const shutNotes = hall.exits.map((exit) => exit.stateText?.shut ?? '');
     for (const note of [
-      'Shut until the carries are counted',
-      'Shut until the marks are filed',
-      'Shut until the vault is signed off',
+      'Shut until the carry token is used on the carry lamp on the counting deck',
+      'Shut until the stamp pad, glyph tile and colour code chip actions are done',
+      'Shut until a clean sample is taken and the shelves are sealed',
     ]) {
       expect(shutNotes).toContain(note);
     }

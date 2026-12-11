@@ -823,14 +823,16 @@ Entries are target-specific. A bare verb is never offered.
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Conversation   | `1-<n>` select a line, `bye` end the conversation, `look` see the room                                                                                       |
 | Quiz           | a bare `1-<n>` or `answer <n>` answers the current question; the topic menu is suppressed then                                                               |
-| Room           | `look`, `inventory`, `help`                                                                                                                                  |
+| Room           | `look`, `inventory`, plus `examine <scenery name>` for examinable room scenery                                                                               |
 | Visible actor  | `talk-to <name>`                                                                                                                                             |
 | Visible item   | `examine <name>`, plus `take <name>` when portable, not carried and not take-blocked, `open`/`close <name>` when openable, `use <name>` when it has use text |
 | Carried item   | `drop <name>`                                                                                                                                                |
 | Container pair | `put <item> in <container>` only when exactly one carried item and one open container make the command real and the put gates allow it                       |
 
-- Cap the list at six entries, then `Type help for more.`
-- Group headings are short: `Talking`, `Here`, `Carrying`.
+- Cap the list at six entries. No truncation note is rendered; the Help tab and
+  the `help` command own the full manual.
+- Group headings stay `Talking`, `Here`, `Carrying` in the view model but are not
+  rendered in the panel.
 - Visibility and ownership come from the same single-owner core predicates the
   parser and handlers use, never re-derived from definition fields in the view
   layer: `itemVisibility.visibleInRoom(state, bundle)` and
@@ -861,8 +863,9 @@ context)` (`src/core/commands/InteractionRules.ts`) plus
   (`src/core/commands/PuzzleItemProtection.ts`) false for every item the put
   would remove — the same guarded set `putRefusal` computes in
   `src/core/commands/verbs/itemHandlers.ts`. code-lead may instead export one
-  `putAllowed(command, context)` predicate owning the whole gate; the view
-  builder calls it and never re-derives the guarded set.
+  `isPutAllowed(command, context)` predicate owning the whole gate; the view
+  builder calls it and never re-derives the guarded set. The exported name is
+  `isPutAllowed`, the consistent boolean predicate form.
 - Actor entries use `displayNameOf` (`application-and-ui.md` §5.3); item
   entries use the authored `name` verbatim (the §5.3 article rule
   `withArticle` is for generated prose, not for command strings). The command
@@ -877,11 +880,11 @@ context)` (`src/core/commands/InteractionRules.ts`) plus
 
 ### Accessibility
 
-- The panel is a labelled region with a heading, rendered as a `<ul>` of
-  `<li>` entries.
-- Commands are `<code>` elements and descriptions are plain text.
-- No `aria-live`. The list changes with state, and announcing every change would
-  interrupt play.
+- The panel is a labelled region with a heading. Entries are buttons holding
+  only their command in `<code>`; there are no bullets, descriptions or group
+  headings.
+- No `aria-live`. The buttons change with state, and announcing every change
+  would interrupt play.
 - Phase one renders text only.
 - Phase two makes each entry a `<button type="button">` that inserts its command
   into the terminal input through a new `Terminal.setText(command)` API and
@@ -1022,15 +1025,16 @@ code half (steps 5 to 9) is deferred to a later session (user decision,
 ## Open issues for the deferred code session
 
 The content half is complete. W7 returned Works PASS, Fair CONCERNS and
-Want-to-play PASS. These stay open for the code session.
+Want-to-play PASS. These were carried into the code session; each row records
+its outcome.
 
-| ID   | Issue                                                                                                                                                                | Done when                                                                                              |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| CO-1 | A matched `targetedUses` row with unmet `requires` prints no text. `targetedUseEffects` returns an empty list and `useHandler` speaks nothing, which also breaks N5. | `use gill sans font on poster` before Priya chooses speaks the font's `useText.blocked`.               |
-| CO-2 | The natural `unlock <target> with <item>` order is refused, and the refusal names the lock and key but not the working form.                                         | Either the natural order is accepted, or the refusal prints the exact working command.                 |
-| CO-3 | Typed conversation menu text is rejected while the quiz accepts exact option text.                                                                                   | A menu line typed in full selects its topic, or the menu states the number-only rule where it matters. |
-| CO-4 | Pre-existing lint error in `tests/hints/HintRoomTargets.test.ts:55` (`sonarjs/no-redundant-optional`, from `e7ee790`).                                               | Fixed, or filed as a GitHub issue with the user's agreement.                                           |
-| CO-5 | The striped hat and the practice key can be given away before the cabinet beat, which strands CLIVE.                                                                 | Item protection or an in-world refusal is chosen and implemented.                                      |
+| ID   | Issue                                                                                                                                                                | Done when                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CO-1 | A matched `targetedUses` row with unmet `requires` prints no text. `targetedUseEffects` returns an empty list and `useHandler` speaks nothing, which also breaks N5. | `use gill sans font on poster` before Priya chooses speaks the font's `useText.blocked`. **Fixed 2026-12-10.** A matched targeted use with unmet `requires` speaks the used item's `useText.blocked`, and stays silent when it is absent.                                                                                                                                                       |
+| CO-2 | The natural `unlock <target> with <item>` order is refused, and the refusal names the lock and key but not the working form.                                         | Either the natural order is accepted, or the refusal prints the exact working command. **Fixed 2026-12-10.** The natural order is still refused, and the refusal now prints the exact working form `unlock <key> with <lock>`.                                                                                                                                                                  |
+| CO-3 | Typed conversation menu text is rejected while the quiz accepts exact option text.                                                                                   | A menu line typed in full selects its topic, or the menu states the number-only rule where it matters. **Closed without code change, user decision 2026-12-10.** The FS6 chrome hint states number-only menu entry, and the quiz's exact option text stays a `combat.md` §4 extra.                                                                                                              |
+| CO-4 | Pre-existing lint error in `tests/hints/HintRoomTargets.test.ts:55` (`sonarjs/no-redundant-optional`, from `e7ee790`).                                               | Fixed, or filed as a GitHub issue with the user's agreement. **Not reproducible 2026-12-10.** ESLint is clean in the current tree (`.opencode/scratchpad/slices/co-fixes/lint-check.txt`); no edit was made.                                                                                                                                                                                    |
+| CO-5 | The striped hat and the practice key can be given away before the cabinet beat, which strands CLIVE.                                                                 | Item protection or an in-world refusal is chosen and implemented. **Fixed 2026-12-10.** `isItemRequiredByUnsolvedPuzzle` also protects lock keys of not-unlocked fixtures owned by visited rooms, and `targetedPuts` row items of pending flag-setting rows (message-only rows exempt). The hat and key cannot be given away while needed, and the intended put and the give lesson still work. |
 
 Also recorded for the same session or the docs agent:
 

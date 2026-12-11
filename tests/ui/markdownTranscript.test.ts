@@ -100,6 +100,24 @@ function assertPlain(root: FakeElement, expected: string): void {
   }
 }
 
+// The sidebar uses <strong> for its bold field labels by design. That is DOM
+// emphasis, not interpreted Markdown, so STRONG is allowed here while the
+// Markdown-only element tags still are not.
+const SIDEBAR_MARKUP_TAGS = new Set(
+  [...MARKUP_TAGS].filter((tag) => tag !== 'STRONG'),
+);
+
+function assertSidebarPlain(root: FakeElement, expected: string): void {
+  expect(root.textContent).toBe(expected);
+  for (const node of nodesOf(root)) {
+    expect(
+      SIDEBAR_MARKUP_TAGS.has(node.tagName),
+      `plain sidebar must not produce a ${node.tagName} node`,
+    ).toBe(false);
+    expect(node.innerHTMLWrites).toEqual([]);
+  }
+}
+
 function assertNoHtmlWrites(root: FakeElement): void {
   for (const node of nodesOf(root)) {
     expect(node.innerHTMLWrites).toEqual([]);
@@ -232,13 +250,13 @@ it('MD-UI-03: sidebar score copy stays plain with Markdown-looking view data', a
   const result = await runBootstrap(bootstrap, setup.dependencies);
 
   const sidebar = mustFind(result.root, '.score-panel');
-  assertPlain(
+  assertSidebarPlain(
     sidebar,
     [
-      'Score: 7',
+      'Total score: 7',
       'Lives: 3',
-      '**Stub** World: `Area`',
-      'Score: 7 / 10',
+      'Area score: 7 / 10',
+      'Area: `Area`',
       'Rooms visited: 1 / 2',
       '*Stub* Topic: covered',
     ].join(''),
@@ -490,6 +508,9 @@ it('MD-UI-09: formatted events use Markdown while numbering and friendly copy su
   expect(element.textContent).not.toContain('room-stub-start');
   expect(element.textContent).not.toContain('quiz-stub');
   expect(element.textContent).not.toContain('question-stub');
+  // FS5-01/FS5-05: the topic-suggested in the batch above ('Ask about
+  // **sorting**.') is render-suppressed and leaves no line in the log.
+  expect(element.textContent).not.toContain('Ask about sorting.');
   assertNoHtmlWrites(element);
 });
 

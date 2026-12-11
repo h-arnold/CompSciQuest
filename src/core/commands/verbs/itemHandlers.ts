@@ -63,6 +63,18 @@ function putRefusal(
     : undefined;
 }
 
+// The put gate as one predicate for read-only callers: the interaction must
+// not be refused by the same gate the handler applies, including the
+// carried-item and puzzle-protection refusals.
+export function isPutAllowed(
+  command: Extract<Command, { kind: 'put' }>,
+  context: TurnContext,
+): boolean {
+  return (
+    putRefusal(command, context, putInteraction(command, context)) === undefined
+  );
+}
+
 export function putHandler(
   command: Command,
   context: TurnContext,

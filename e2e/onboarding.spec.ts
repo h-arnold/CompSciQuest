@@ -288,8 +288,12 @@ test.describe('onboarding', () => {
     const toggle = page.getByRole('button', { name: 'Dark mode' });
     // Removing the overlay leaves the sequential focus starting point where
     // the New Game button was, so a bare Tab would skip past the titlebar.
-    // Click the titlebar label to reset it to the top of the window.
-    await page.locator('.titlebar > span').first().click();
+    // Click a blank edge of the titlebar to reset focus without following the
+    // home link, which would reload the landing overlay. The home link is now
+    // the first focusable element, so tab past it to reach the toggle.
+    await page.locator('.titlebar').click({ position: { x: 2, y: 2 } });
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.app-home')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(toggle).toBeFocused();
 

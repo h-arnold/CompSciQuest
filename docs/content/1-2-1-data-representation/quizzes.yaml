@@ -33,25 +33,24 @@ quizzes:
         value: true
       - kind: message
         text: >-
-          The engineer writes the result in the book and the log ticks over once.
-          Marvellous. The rehearsal is entered, nothing is scored and nothing is
-          charged. The lever still waits for its tick. Use the winding key on the
-          operating lever and the shaft opens.
+          The engineer nods at your answers. Marvellous. These questions cost
+          you no life. The winding key on the operating lever opens the up
+          stair.
     onFail:
       - kind: change-lives
         delta: 0
         reason: >-
-          The rehearsal is free and no life is spent on it.
+          The engineer says these questions cost you no life.
       - kind: move-player
         roomId: room-switch-gallery
         reason: >-
-          The rehearsal lever and the old rack are in the switch gallery.
+          The operating lever is in the switch gallery.
       - kind: message
         text: >-
-          The engineer writes the missed step on a scrap of tape and pins it
-          beside the lever. Marvellous. The log stays open, nothing is charged,
-          and the rehearsal switch waits where you left it. Use the winding key on the operating lever and
-          try again.
+          The engineer shakes his head at the missed step. Marvellous. These
+          questions cost you no life. Talk to the engineer again and try the
+          questions again. The winding key on the operating lever opens the up
+          stair.
     authoring:
       teachingIntent: >-
         Awareness depth only, from §1.1.1 under "learners should be aware of".
@@ -92,8 +91,9 @@ quizzes:
       - kind: message
         text: >-
           The bin warden checks each sample and pats the right bin. Bore da.
-          Right bin, right sample. The legend stays on the bench, so you can read
-          it again whenever you like.
+          Right bin, right sample. The legend stays by the bins, so you can read
+          it again whenever you like. Ask the warden where the boolean type tag
+          goes next.
     onFail:
       - kind: change-lives
         delta: -1
@@ -105,10 +105,9 @@ quizzes:
           The type bins and the legend are in the relay hall.
       - kind: message
         text: >-
-          The bin warden folds the wrong sample back into its envelope and sets
-          it on the bench. Right bin, right sample. Nothing in the hall has
-          moved, and the legend is still there to read. Try the bins again when
-          you are ready.
+          The bin warden sets the wrong sample back on the bench. Right bin,
+          right sample. Nothing in the hall has moved, and the legend card is
+          still there to read. Try the bins again when you are ready.
     hintSequenceId: hint-bin-values
     authoring:
       teachingIntent: >-
@@ -153,16 +152,16 @@ quizzes:
       - kind: change-lives
         delta: -1
         reason: >-
-          An unexplained bit turned up on the counting deck.
+          A wrong pattern stayed on the worked sheet on the counting deck.
       - kind: move-player
         roomId: room-relay-hall
         reason: >-
           The counting deck is reached through the relay hall.
       - kind: message
         text: >-
-          The surveyor circles the stray bit on the card and files the card
-          away. Easy, they say. The tally rod keeps its marks. Work the sum
-          again.
+          The surveyor shakes his head at the wrong pattern on the worked
+          sheet. Easy, they say. It is just a carry. The tally rod keeps its
+          marks. Work the sum again.
     hintSequenceId: hint-tally-carries
     authoring:
       teachingIntent: >-
@@ -200,23 +199,23 @@ quizzes:
         value: true
       - kind: message
         text: >-
-          The registrar stamps the last tile and straightens the stack. Lovely.
-          Every mark has its number, and the case lid stays open for another
-          look.
+          The registrar straightens the stack of glyph tiles. Lovely. Every
+          mark has its number, and the ASCII sheet pinned beside the spare
+          tile is still there for another look.
     onFail:
       - kind: change-lives
         delta: -1
         reason: >-
-          A tile went back into the wrong slot at the type rack.
+          A glyph tile went back in the wrong place at the mark racks.
       - kind: move-player
         roomId: room-relay-hall
         reason: >-
           The mark racks are reached through the relay hall.
       - kind: message
         text: >-
-          The registrar returns each tile to its slot, one by one. Lovely. The
-          case is exactly as you left it, and the lid names the two sets if you
-          want to check.
+          The registrar puts each glyph tile back in its place, one by one.
+          Lovely. The ASCII sheet pinned beside the spare tile is exactly as
+          you left it, and it names the two sets if you want to check.
     hintSequenceId: hint-verify-glyphs
     authoring:
       teachingIntent: >-
@@ -240,7 +239,8 @@ quizzes:
           Returns to room-relay-hall with topic and puzzle progress intact. The
           dropped Welsh character membership key is absent from every item.
       framing: >-
-        N3 and PCK-ACC. The case and the lid carry the beat. No question asserts
+        N3 and PCK-ACC. The ASCII sheet pinned beside the spare tile and the
+        glyph tiles at the mark racks carry the beat. No question asserts
         a fact about character set coverage that the specification omits.
 
   - id: quiz-relay-graphics
@@ -259,7 +259,7 @@ quizzes:
         text: >-
           The framer wipes the glass and apologises to the frame. Forgive the
           frame. The curve held its shape, the pixels kept their places, and the
-          mosaic stays on the bench.
+          mosaic frame leans against the wall.
     onFail:
       - kind: change-lives
         delta: -1
@@ -310,8 +310,9 @@ quizzes:
         value: true
       - kind: message
         text: >-
-          The sampler seats the wedge and writes one line in the log. Noted. The
-          sample is clean, the bench is unchanged, and the ledger stays open.
+          The sampler writes one line in the log. Noted. The ledger stays open.
+          A clean sample comes from the sampling wedge seated on the sound
+          bench.
     onFail:
       - kind: change-lives
         delta: -1
@@ -323,8 +324,9 @@ quizzes:
           The sound bench is reached through the relay hall.
       - kind: message
         text: >-
-          The sampler caps the pen and says nothing more. Noted. The bench is as
-          you left it. Use the sampling wedge on the sound bench before you take the sample.
+          The sampler caps the pen and says nothing more. Noted. The ledger
+          stays open. A clean sample comes from the sampling wedge seated on
+          the sound bench.
     hintSequenceId: hint-sample-wave
     authoring:
       teachingIntent: >-
@@ -362,8 +364,8 @@ quizzes:
         value: true
       - kind: message
         text: >-
-          The auditor ticks your answers and sets the pen down. I already
-          checked. The brass plate reads one kilobyte to 1,024 bytes.
+          The auditor puts his finger on the ladder rung labels. I already
+          checked. One kilobyte is 1024 bytes.
     onFail:
       - kind: change-lives
         delta: -1
@@ -375,9 +377,9 @@ quizzes:
           The capacity ladder is reached through the relay hall.
       - kind: message
         text: >-
-          The auditor dusts the brass plate and mutters about decimal. I already
-          checked. The ladder has not moved, and the plate is there when you
-          want it again.
+          The auditor runs his finger along the ladder rung labels. I already
+          checked. The ladder has not moved, and the labels are there when you
+          want them again.
     hintSequenceId: hint-climb-ladder
     authoring:
       teachingIntent: >-
@@ -421,12 +423,10 @@ quizzes:
         value: true
       - kind: message
         text: >-
-          The packer checks the method against the file and the ratio against
-          the window. It will never fit. The figure is right, which he takes as
-          no comfort at all. The cord waits in his hands. Somewhere past the
-          loft a lift bell stays silent, as patient as a chapel bell in
-          Llanberis. The ratio window holds its two columns if you want to check
-          the figure.
+          The packer checks the method against the file and the figure. The figure
+          is right, which he takes as no comfort at all. The sliding ratio measure
+          holds the original and compressed scales if you want to check the figure.
+          The baling cord belongs on the press.
     onFail:
       - kind: change-lives
         delta: -1
@@ -438,9 +438,9 @@ quizzes:
           The archive loft is reached through the relay hall.
       - kind: message
         text: >-
-          The packer pats the loose file back onto the tray. It will never fit.
-          The press rejects loose files, so tie the bale first and state the
-          ratio. The cord is by the press.
+          The loose file stays loose. It will never fit. The press rejects
+          loose files, so tie the bale first with the cord on the press. You
+          can learn the ratio wording from his lesson.
     hintSequenceId: hint-bale-archive
     authoring:
       teachingIntent: >-
@@ -468,7 +468,7 @@ quizzes:
 questions:
   - id: q-relay-pro-1
     prompt: >-
-      The engineer taps an old rack behind the rehearsal lever. What did the
+      The engineer taps an old rack behind the operating lever. What did the
       tiny switches replace?
     options:
       - integrated circuits
@@ -497,7 +497,7 @@ questions:
 
   - id: q-relay-pro-2
     prompt: >-
-      The engineer uses the winding key on the operating lever once. One tiny switch on the rack holds a
+      The engineer rests a hand on the operating lever. One tiny switch on the rack holds a
       zero or a one. Which part is doing that job?
     options:
       - a vacuum tube acting as a switch, holding zero or one
@@ -526,8 +526,8 @@ questions:
 
   - id: q-relay-typ-1
     prompt: >-
-      The bin warden lifts a sample card marked age equals 15. Which data type
-      fits a whole number like that?
+      The warden points to a sample in one of the bins. It is marked age equals
+      15. Which data type fits a whole number like that?
     options:
       - real
       - character
@@ -535,10 +535,10 @@ questions:
       - integer
     correctOptionIds: [3]
     explanation: >-
-      The warden tips the card towards you. Age 15 is an integer, a whole
+      The warden points to the sample in the bin. Age 15 is an integer, a whole
       number that may be positive or negative. A real has a decimal point. A
-      character is one number, letter or symbol. A Boolean is a logical
-      comparison that is true or false.
+      character holds one number, a letter or a symbol. A Boolean holds a
+      switch state, true or false.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -551,8 +551,8 @@ questions:
 
   - id: q-relay-typ-2
     prompt: >-
-      The warden points to a card reading if Valid equals True. Which data type
-      fits that logical condition?
+      The warden points to a sample in one of the bins. It is marked if Valid
+      equals True. Which data type fits that logical condition?
     options:
       - integer
       - string
@@ -560,10 +560,10 @@ questions:
       - real
     correctOptionIds: [2]
     explanation: >-
-      The warden lifts the paper flap. If Valid equals True is a Boolean, used
-      for logical comparisons and conditions. An integer holds a whole number.
-      A string holds a sequence of characters. A real holds a number with a
-      decimal point. None of those is a condition.
+      The warden points to the sample in the bin. If Valid equals True is a
+      Boolean, used for logical comparisons and conditions. An integer holds a
+      whole number. A string holds a sequence of characters. A real holds a
+      number with a decimal point. None of those is a condition.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -601,8 +601,9 @@ questions:
 
   - id: q-relay-typ-4
     prompt: >-
-      The warden tips another card into your hand. It reads temperature equals
-      36.4. Which type fits it while age equals 15 uses a different one?
+      The warden points to another sample in one of the bins. It is marked
+      temperature equals 36.4. Which type fits it while age equals 15 uses a
+      different one?
     options:
       - integer, because it is a measurement
       - character, because it is written with digits
@@ -610,10 +611,11 @@ questions:
       - Boolean, because it can be true or false
     correctOptionIds: [2]
     explanation: >-
-      The warden rests a finger on the decimal point. Temperature 36.4 is a
-      real, a number with a decimal point. Age 15 is the integer, because it is
-      a whole number. A character is one symbol. A Boolean is a true or false
-      condition. Being a measurement does not make 36.4 an integer.
+      The warden points to the decimal point in the sample marked temperature
+      equals 36.4. Temperature 36.4 is a real, a number with a decimal point.
+      Age 15 is the integer, because it is a whole number. A character holds
+      one number, a letter or a symbol. A Boolean holds a switch state, true
+      or false. Being a measurement does not make 36.4 an integer.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
@@ -636,7 +638,7 @@ questions:
       - 100100
     correctOptionIds: [2]
     explanation: >-
-      The surveyor sets the card square. Denary is everyday base ten. Divide by
+      The surveyor points to the tally rod. Denary is everyday base ten. Divide by
       two and record each remainder, then reverse the order. The remainders
       give 100101. The pattern 101001 leaves them unreversed. The patterns
       100110 and 100100 slip by one at the last remainder.
@@ -661,7 +663,7 @@ questions:
       - 55
     correctOptionIds: [1]
     explanation: >-
-      The surveyor draws a line between the two groups. Reading from the right,
+      The surveyor groups the bits on the worked sheet. Reading from the right,
       1010 is ten, written A, and 0101 is five. Together they give A5. The value
       5A swaps the two groups. AA reads both as 1010. 55 reads both as 0101.
     authoring:
@@ -676,8 +678,8 @@ questions:
 
   - id: q-relay-con-3
     prompt: >-
-      The surveyor points at the painted rule beside the carry lamp. What does
-      1 plus 1 give in binary addition?
+      The surveyor points to the worked sheets on the bench. What does 1 plus 1
+      give in binary addition?
     options:
       - 10 in the column, carry 0 to the next
       - 1 in the column, carry 0 to the next
@@ -685,7 +687,7 @@ questions:
       - 0 in the column, carry 1 to the next
     correctOptionIds: [3]
     explanation: >-
-      The surveyor points to the painted rule. It says 1 plus 1 is 10. That
+      The surveyor points to the worked sheets. They show 1 plus 1 is 10. That
       means 0 in the column and a carry of 1 into the next one. Writing 10
       inside one column misses the carry. Putting 1 there with no carry drops
       it. Putting 1 there with a carry uses the rule for three ones instead.
@@ -701,9 +703,9 @@ questions:
 
   - id: q-relay-con-4
     prompt: >-
-      The surveyor slides the switches along the gutter and one bit drops past
-      the last switch. Which pair of ideas fits that gutter and that dropped
-      bit?
+      The surveyor moves every bit in a binary pattern one place to the left.
+      The result is a number too large to represent accurately with that number
+      of bits. Which pair of ideas fits?
     options:
       - binary addition, then underflow
       - binary addition, then overflow
@@ -711,16 +713,17 @@ questions:
       - an arithmetic shift, then overflow
     correctOptionIds: [3]
     explanation: >-
-      The surveyor watches the bit land in the tray. The gutter is where the
-      surveyor uses an arithmetic shift. A bit running past the last switch is
-      overflow. Underflow is the other idea the surveyor names. Binary addition
-      belongs to the carry lamp, not the gutter.
+      Moving every bit one place to the left is an arithmetic shift. A result
+      too large for those bits is overflow. Underflow is the opposite. It is a
+      result too small to represent accurately after an operation. Binary
+      addition belongs to the carry lamp and the tally rod.
     authoring:
       assessmentObjective: AO2
       difficulty: hard
       misconception: >-
-        Confusing a shift with binary addition, or choosing underflow because
-        it sits beside overflow in the list without matching the tray.
+        Confusing a shift with binary addition, or choosing underflow without
+        matching it to the result described, a number too large to represent
+        accurately with that number of bits.
       spec: >-
         §1.2.1 L538 (use arithmetic shift functions and explain their effect)
         and L539 (overflow and underflow). The guidance gives no worked shift or
@@ -728,20 +731,20 @@ questions:
 
   - id: q-relay-cha-1
     prompt: >-
-      The registrar tilts the case lid towards you. Which two standardised
-      character sets does it name?
+      The registrar points to the ASCII sheet pinned beside the spare tile.
+      Which two standardised character sets does it name?
     options:
       - binary and denary
-      - JPEG and PNG
+      - integer and real
       - ASCII and Unicode
-      - WAV and FLAC
+      - Boolean and string
     correctOptionIds: [2]
     explanation: >-
-      The registrar tilts the lid further. It names Unicode and American
+      The registrar points to the sheet. It names Unicode and American
       Standard Code for Information Interchange, known as ASCII. These are
-      standardised character sets for storing characters. Binary and denary are
-      counting systems. JPEG, PNG, WAV and FLAC are file formats used in
-      compression examples.
+      standardised character sets for storing characters. Integer and real are
+      data types, not character sets. Boolean and string are data types too.
+      Binary and denary are counting systems.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -755,8 +758,8 @@ questions:
 
   - id: q-relay-cha-2
     prompt: >-
-      The registrar spells out the first set on the lid. What does the name ASCII
-      stand for?
+      The registrar reads the ASCII sheet pinned beside the spare tile. What
+      does the name ASCII stand for?
     options:
       - American Standard Code for Information Exchange
       - American Standard Code for Information Retrieval
@@ -764,10 +767,11 @@ questions:
       - American Standard Code for Information Interchange
     correctOptionIds: [3]
     explanation: >-
-      The registrar reads the lid aloud. ASCII stands for American Standard
+      The registrar reads the sheet aloud. ASCII stands for American Standard
       Code for Information Interchange. The other three change the last word to
-      something the lid does not say. The name matters. The lid does not
-      say which characters the set covers.
+      something the sheet does not say. 'Exchange' is the near miss. The standard
+      name ends with the word Interchange. The full name is what ASCII stands for.
+      The sheet does not say which characters the set covers.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -780,20 +784,19 @@ questions:
 
   - id: q-relay-cha-3
     prompt: >-
-      The registrar slides one tile across the desk and says the mark must read
-      the same on every machine. What does the case rely on?
+      The registrar says the mark must read the same on every machine. What
+      does the tile rely on?
     options:
-      - a higher sample rate used to store sound
-      - a lossless method used to compress files
+      - a denary counting value
+      - a real number with a decimal point
       - a standardised character set used to store characters
-      - a deeper colour depth used to store images
+      - a Boolean condition that is true or false
     correctOptionIds: [2]
     explanation: >-
-      The registrar closes the lid over the tile. Characters are stored using
-      standardised character sets, which is what the case is built around. A
-      sample rate belongs to sound. A lossless method belongs to compression.
-      Colour depth belongs to images. The lid names two sets and says nothing
-      about which marks each one holds.
+      Characters are stored using standardised
+      character sets, so the same mark reads the same on every machine. A
+      denary counting value is a number in everyday base ten. A real number has
+      a decimal point. A Boolean condition is true or false.
     authoring:
       assessmentObjective: AO2
       difficulty: medium
@@ -808,20 +811,17 @@ questions:
 
   - id: q-relay-cha-4
     prompt: >-
-      The registrar holds up one tile from the case. Which data type holds a
-      single number, letter or symbol?
+      Which data type holds one number, a letter or a symbol?
     options:
       - Boolean: logical comparisons or conditions
-      - character: a single number, letter or symbol
+      - character: one number, a letter or a symbol
       - string: a sequence of characters
       - integer: whole numbers, positive and negative
     correctOptionIds: [1]
     explanation: >-
-      The registrar turns the tile over. A character holds a single number,
-      letter or symbol, and the case's A tile is the example marked on the
-      case. A string holds a sequence of characters. An integer is a whole
-      number. A
-      Boolean is a true or false condition.
+      A character holds one number, a letter or a symbol, such as one
+      letter. A string holds a sequence of characters. An integer is a whole
+      number. A Boolean holds a switch state, true or false.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -840,13 +840,13 @@ questions:
       - as a grid of pixels with colour values
       - as samples taken at time intervals
       - using mathematics, such as lines and curves
-      - as an index of redundancies in the data
+      - as a sequence of characters
     correctOptionIds: [2]
     explanation: >-
       The framer traces the curve again. A vector uses mathematics to represent
       lines and curves, which is why the curve stays smooth. A pixel grid with
       colour values is the raster mosaic. Measurements at time intervals belong
-      to sound. An index of redundancies is part of lossless compression.
+      to sound. A sequence of characters is a string storing text.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
@@ -859,8 +859,8 @@ questions:
 
   - id: q-relay-gra-2
     prompt: >-
-      The framer taps a label reading 8 bit colour depth on an RGB image. What
-      does that mean on the framer's label?
+      The framer says colour depth is measured in bits per channel and an RGB
+      image has a colour depth of 8 bits. What does that mean?
     options:
       - eight bits for the whole pixel
       - eight bits for the red channel only
@@ -868,11 +868,10 @@ questions:
       - eight bits for each of red, green and blue
     correctOptionIds: [3]
     explanation: >-
-      The framer taps the label twice. The label says bits per channel.
-      So 8 bit RGB gives eight bits to red, eight to green and eight to blue.
-      Older systems used bits per pixel, which is where the whole pixel reading
-      comes from. The 24 bits is the total across the three channels, not the
-      amount for each one.
+      Colour depth is measured in bits per channel. So 8 bit RGB gives eight
+      bits to red, eight to green and eight to blue. Older systems used bits
+      per pixel, which is where the whole pixel reading comes from. The 24 bits
+      is the total across the three channels, not the amount for each one.
     authoring:
       assessmentObjective: AO1
       difficulty: medium
@@ -943,8 +942,8 @@ questions:
 
   - id: q-relay-sou-1
     prompt: >-
-      The sampler sets a card by the bench. What is a sample, as that card has
-      it?
+      The sampler taps the sound bench with one hand. What is a
+      sample?
     options:
       - the number of audio channels in the recording
       - the bits used to record each measurement
@@ -952,7 +951,7 @@ questions:
       - one measurement of sound taken at a point in time
     correctOptionIds: [3]
     explanation: >-
-      The sampler turns the card face up. A sample is a single measurement of
+      The sampler points to the bench. A sample is a single measurement of
       sound taken at a specific point in time. Channels, bit depth and bit rate
       are the settings around it. None of them is the sample itself.
     authoring:
@@ -967,8 +966,9 @@ questions:
 
   - id: q-relay-sou-2
     prompt: >-
-      The sampler turns two dials, one counting samples per second and one
-      counting bits per sample. How is the bit rate found?
+      The sampler turns the bench dial marked in samples per second and names
+      bit depth in words as the bits recorded for each sample. How is the bit
+      rate found?
     options:
       - sample rate divided by bit depth
       - bit depth multiplied by channel count
@@ -976,7 +976,7 @@ questions:
       - sample rate multiplied by duration
     correctOptionIds: [2]
     explanation: >-
-      The sampler lets go of the dials. Bit rate is the amount of data processed
+      The sampler lets go of the dial. Bit rate is the amount of data processed
       per second of sound, found by multiplying sample rate by bit depth.
       Dividing turns the rule upside down. Channel count and duration belong to
       the total storage calculation, not to the bit rate.
@@ -1042,8 +1042,8 @@ questions:
 
   - id: q-relay-cap-1
     prompt: >-
-      The auditor wipes the brass plate on the ladder. How many bytes are in one
-      kilobyte?
+      The auditor points to the labels on the capacity ladder. How many bytes
+      are in one kilobyte?
     options:
       - 1,000
       - 512
@@ -1051,7 +1051,7 @@ questions:
       - 8
     correctOptionIds: [2]
     explanation: >-
-      The auditor polishes the brass plate. One kilobyte holds 1,024 bytes. The
+      The auditor points to the ladder labels. One kilobyte holds 1,024 bytes. The
       figure 1,000 is the decimal reading the ladder excludes. The figure 8 is
       the number of bits in a byte. The figure 512 is half a kilobyte.
     authoring:
@@ -1115,7 +1115,7 @@ questions:
 
   - id: q-relay-cap-4
     prompt: >-
-      A crate sits by the auditor's ladder. It holds 2 GB. How many MB is that?
+      The auditor points to his ladder. A file is 2 GB. How many MB is that?
     options:
       - 2,000
       - 2,048
@@ -1123,7 +1123,7 @@ questions:
       - 16,384
     correctOptionIds: [1]
     explanation: >-
-      The auditor checks the stamped label. One gigabyte holds 1,024 megabytes,
+      The auditor points to the ladder labels. One gigabyte holds 1,024 megabytes,
       so 2 GB holds 2 times 1,024, which is 2,048 MB. The figure 2,000 uses
       decimal prefixes. The figure 1,024 is only one GB. The figure 16,384
       wrongly brings bits per byte into a byte conversion.
@@ -1139,8 +1139,8 @@ questions:
 
   - id: q-relay-com-1
     prompt: >-
-      The packer fans the format labels across the press tray. Which list gives
-      the lossy formats?
+      The packer names two groups of file formats. Which list gives the lossy
+      formats?
     options:
       - WAV, PNG, FLAC
       - WAV, JPEG, FLAC
@@ -1148,7 +1148,7 @@ questions:
       - MP3, JPEG, MPEG
     correctOptionIds: [3]
     explanation: >-
-      The packer spreads the labels out. MP3, JPEG and MPEG are the lossy
+      The packer names the two groups. MP3, JPEG and MPEG are the lossy
       formats. WAV, PNG and FLAC are lossless formats. The mixed list takes one
       from each group. ASCII and Unicode are character sets, and RGB is a colour
       model, not a file format.
@@ -1189,8 +1189,8 @@ questions:
 
   - id: q-relay-com-3
     prompt: >-
-      The packer points at the ratio window with its two columns. How is the
-      compression ratio worked out?
+      How is the compression
+      ratio worked out?
     options:
       - compressed size divided by original size
       - original size divided by compressed size
@@ -1198,8 +1198,8 @@ questions:
       - original size times compressed size
     correctOptionIds: [1]
     explanation: >-
-      The packer jabs a finger at the ratio window. Compression ratio is the
-      original data size divided by the compressed data size. Putting the
+      Compression ratio
+      is the original data size divided by the compressed data size. Putting the
       compressed size on top reverses it. Subtracting gives a difference, and
       multiplying gives a product. Neither is a ratio.
     authoring:
@@ -1214,8 +1214,8 @@ questions:
 
   - id: q-relay-com-4
     prompt: >-
-      The sample tray shows an original size of 1000 and a compressed size of
-      200. Which expression gives the compression ratio?
+      A sliding ratio measure shows an original size of 1000 and a
+      compressed size of 200. Which expression gives the compression ratio?
     options:
       - 1000 ÷ 200, written 10:2
       - 200 ÷ 1000, written 2:10
@@ -1223,8 +1223,9 @@ questions:
       - 1000 × 200, written 200,000:1
     correctOptionIds: [0]
     explanation: >-
-      The packer reads both figures off the tray. The ratio is original divided
-      by compressed, so 1000 ÷ 200 gives 10:2. Dividing the other way gives
+      The ratio is
+      original divided by compressed, so 1000 ÷ 200 gives 10:2. Dividing the
+      other way gives
       2:10. Subtracting gives 800 as a difference. Multiplying gives 200,000 as
       a product. Only the first follows the stated definition.
     authoring:
@@ -1239,8 +1240,8 @@ questions:
 
   - id: q-relay-com-5
     prompt: >-
-      The packer feeds a 2000 KB file in at a ratio of 10:2 and steps back from
-      the lever. What is the compressed file size?
+      The packer feeds a 2000 KB file in at a ratio of 10:2 beside the press
+      plate. What is the compressed file size?
     options:
       - 10,000 KB
       - 1,000 KB
@@ -1248,7 +1249,7 @@ questions:
       - 200 KB
     correctOptionIds: [2]
     explanation: >-
-      The packer takes his hand off the lever. Compressed size is original size
+      The packer steps back from the press plate. Compressed size is original size
       divided by the ratio. The ratio 10:2 is the same as 5. So 2000 divided by
       5 gives 400 KB. The figure
       10,000 applies the original size formula backwards. The figure 1,000 just

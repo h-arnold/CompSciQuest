@@ -118,6 +118,13 @@ the `visited-room` `Condition` kind
 ([shared-rules.md §3](shared-rules.md#3-condition)), which stays
 persisted-rows-only.
 
+Protection also seeds from live ownership. A not-unlocked fixture owned by a
+visited room protects every ID in its `unlockedBy` list. A `targetedPuts` row
+protects its `itemId` while any set-flag effect would still change state (an
+absent flag counts as false), except the exact put that row intends this turn,
+which stays allowed. A message-only row sets no
+flag and protects nothing, and a wildcard row names no item.
+
 An authored give transfer takes precedence over the protected refusal, and a
 matched non-destructive `put` interaction still applies, so a `give` or `show`
 topic must not carry a `transfer-item` effect for an item that is still

@@ -16,6 +16,9 @@ import type { Random } from './core/Random';
 import { BrowserStorage } from './storage/BrowserStorage';
 import type { StorageAdapter } from './storage/StorageAdapter';
 import { GameWindow } from './ui/GameWindow';
+import { BrowserHighlight } from './ui/readAloud/BrowserHighlight';
+import { BrowserSpeech } from './ui/readAloud/BrowserSpeech';
+import type { HighlightPort, SpeechPort } from './ui/readAloud/ports';
 import { ThemeToggle } from './ui/ThemeToggle';
 
 interface BootstrapDependencies {
@@ -28,6 +31,8 @@ interface BootstrapDependencies {
   readonly game: Game;
   readonly downloadFile: (filename: string, text: string) => void;
   readonly openSaveFile: () => Promise<string>;
+  readonly speech: SpeechPort;
+  readonly highlight: HighlightPort;
   readonly themeToggle?: HTMLElement;
   readonly validate?: (bundle: ContentBundle) => readonly ContentProblem[];
 }
@@ -76,6 +81,8 @@ export function bootstrap(dependencies: BootstrapDependencies): BootResult {
     loadResult,
     downloadFile: dependencies.downloadFile,
     openSaveFile: dependencies.openSaveFile,
+    speech: dependencies.speech,
+    highlight: dependencies.highlight,
     ...(themeToggle && { themeToggle }),
   });
   root.append(windowElement.element);
@@ -170,6 +177,21 @@ function startBrowserApp(): void {
     bus,
     downloadFile: browserDownload,
   });
+  // Both read-aloud ports are required and constructed here, the composition
+  // root. The registry is CSS.highlights, never the CSS namespace object
+  // (docs/feature-plans/read-aloud.md, "Wiring"). `globalThis` is the window
+  // object in the browser; property access, unlike a bare identifier, yields
+  // undefined when a speech API is absent, so BrowserSpeech reports
+  // unsupported and the toolbar hides.
+  const browserWindow = globalThis;
+  const speech = new BrowserSpeech({
+    synthesis: browserWindow.speechSynthesis,
+    Utterance: browserWindow.SpeechSynthesisUtterance,
+  });
+  const highlight = new BrowserHighlight({
+    document,
+    registry: globalThis.CSS?.highlights,
+  });
   bootstrap({
     clock,
     storage,
@@ -180,6 +202,8 @@ function startBrowserApp(): void {
     game,
     downloadFile: browserDownload,
     openSaveFile: browserOpenSaveFile,
+    speech,
+    highlight,
     themeToggle: themeToggle.element,
   });
 }

@@ -104,14 +104,17 @@ describe('window layout and terminal (application-and-ui.md §7.1, §7.2)', () =
 
     setup.bus.publish([{ type: 'message', text: markup }]);
 
-    expect(allText(result.root)).toContain(markup);
+    // The titlebar carries a legitimate <img> logo, so scope the check to the
+    // transcript where event text is written.
+    const log = result.root.querySelector('.output-log');
+    expect(log).not.toBeNull();
+    const output = log ?? result.root;
+    expect(allText(output)).toContain(markup);
     expect(
-      descendants(result.root).some((element) => element.tagName === 'IMG'),
+      descendants(output).some((element) => element.tagName === 'IMG'),
     ).toBe(false);
     expect(
-      descendants(result.root).some(
-        (element) => element.innerHTMLWrites.length > 0,
-      ),
+      descendants(output).some((element) => element.innerHTMLWrites.length > 0),
     ).toBe(false);
   });
 });

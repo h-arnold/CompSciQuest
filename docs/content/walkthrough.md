@@ -45,6 +45,13 @@ still needs its completion source.
 | `data-compression`               | `quiz-relay-compression` onPass and `puzzle-bale-the-archive` onSolve (steps 13 to 15)                             |
 | `logical-operators` (Zone B, W5) | every Boole puzzle onSolve and every Boole quiz onPass (§8 steps 21–29)                                            |
 
+Where both a quiz `onPass` and a puzzle `onSolve` carry `complete-topic` for the
+same Relay Tower topic, the quiz pass normally lands first in play, so the topic
+completion notice fires there. Scoring is per achievement
+(`application-and-ui.md` §10): the quiz pass awards its point at the pass and
+the puzzle awards its point at completion, with no second completion notice.
+The gate flags are unaffected by that ordering.
+
 With the Zone B row the authored win set is **nine `covered`
 topics**. The end state is §8 step 33, because the win check also requires
 every covered-topic quiz with questions to have been passed, and Zone B's seven
@@ -135,10 +142,10 @@ counterplay are noted where they matter.
   starts without the tutorial, or south → `room-assistance-intake` enters the
   Assistance Ward tutorial, labelled in-world as the optional tutorial. The
   arrival block is one static three-bullet block that names `talk-to ai` and the
-  "(Why am I here?)" pick, then `south` and `east`; the topic names both exits.
+  "Why am I here?" pick, then `south` and `east`; the topic names both exits.
   No arrival flag is set. The hub
   shows every route at once: south into the tutorial, east and north into the
-  teaching areas, west back to arrival. Select `(Which route is open?)` from the
+  teaching areas, west back to arrival. Select `Which route is open?` from the
   numbered menu with `npc-the-ai`: `topic-ai-escape` is scoped to this room and
   explains the four exits. Three further menu picks are scoped here:
   `topic-ai-hub-centre` `(Why is the hub in the middle of everything?)`,
@@ -168,8 +175,8 @@ counterplay are noted where they matter.
   with a guidance block that shows at most two steps for the current state. It
   opens with `talk-to ai` alone; the idle reply gives the ward map and both of
   its responses name the lyrics pair. Once `intake-ward-map-seen` is set it
-  shows `examine lyrics sheet`, then `talk-to Nia` with "(Did you find my song,
-  Nia?)". Once `nia-observation-recovered` is set it shows only `east`. The block
+  shows `examine lyrics sheet`, then `talk-to Nia` with "Did you find my song,
+  Nia?". Once `nia-observation-recovered` is set it shows only `east`. The block
   refreshes on `look`; the AI's ward map, the lyrics detail and Nia's closing
   line name the next command in their own messages. The level-3 hint carries the
   full chain. Use `look`, `examine lyrics sheet`, `take` the tally
@@ -178,7 +185,7 @@ counterplay are noted where they matter.
 - **C2.2 — Nia recovery.** The OBSERVE source is the folded `lyrics sheet` on
   the counter, headed Never Gonna Give You Up by Rick Astley with only the
   first two chorus lines: "Never gonna give you up" and "Never gonna let you
-  down". `talk-to nia` and choose "(Did you find my song, Nia?)" from her
+  down". `talk-to nia` and choose "Did you find my song, Nia?" from her
   numbered menu to select `topic-nia-observation`. Nia names the song and the
   singer in her own words and writes the OBSERVE record herself. The topic sets
   `nia-observation-recovered`, applies `actorstate-nia-observant` and prints
@@ -256,8 +263,8 @@ counterplay are noted where they matter.
   the player.
 - **C2.4 — Mateo and Kofi recoveries.** Mateo's READ source is the
   `computer screen`: examine it to read the error message and its two replies,
-  then `talk-to mateo` and choose "(Refresh the page, Mateo.)"
-  (`topic-mateo-refresh`) or "(Delete System32, Mateo.)" (`topic-mateo-delete`).
+  then `talk-to mateo` and choose "Refresh the page, Mateo."
+  (`topic-mateo-refresh`) or "Delete System32, Mateo." (`topic-mateo-delete`).
   Either signs READ and prints the record message. Mateo's reply names
   `examine desktop`, then `talk-to Kofi`, and the delete reply ends
   `Base first.` The delete also sets
@@ -267,9 +274,9 @@ counterplay are noted where they matter.
   `topic-mateo-recovered-default` confirms after a refresh and
   `topic-mateo-deleted-default` after a delete. Kofi's OPERATE source is the
   `desktop`: examine it to see the base button, the screen button and the BASE
-  FIRST label, then `talk-to kofi` and choose "(The big button first, Kofi.)"
+  FIRST label, then `talk-to kofi` and choose "The big button first, Kofi."
   (`topic-kofi-desktop-base`) to set `kofi-base-on` and enter sticky
-  `node-kofi-desktop`. The screen line "(Now the screen's button, Kofi.)"
+  `node-kofi-desktop`. The screen line "Now the screen's button, Kofi."
   (`topic-kofi-desktop-screen`) is gated on the base; choosing it sets
   `kofi-operation-recovered`, applies `actorstate-kofi-cycling` and prints the
   record message. His base reply names the screen pick and his screen reply names
@@ -284,7 +291,7 @@ counterplay are noted where they matter.
   console, five labelled sockets around its rim and one red power light. The AI
   waits by the frosted west door. The room description ends with guidance
   variants of at most two steps each. The first pair is `talk-to Priya` with
-  "(Which font should the poster use, Priya?)" and then the good-person line.
+  "Which font should the poster use, Priya?" and then the good-person line.
   After `priya-choice-taken` the pair is `take gill sans font` with
   `use gill sans font on poster`. Once the four pupil records are signed the
   audit block is one step, `talk-to ai`, which starts the quiz directly with no
@@ -299,10 +306,10 @@ counterplay are noted where they matter.
   other three records are signed; the quiz pass names `use calibration dial`;
   the puzzle message names `west`. The board names the five records and their
   sources, and the dial repeats the five labels.
-- **C2.6 — Priya recovery.** `talk-to priya` and choose "(Which font should
-  the poster use, Priya?)" (`topic-priya-choice-start`) enters sticky
-  `node-priya-choice`. Its menu carries the player's line "(You're a good
-  person, Priya. You know what the right answer is.)"; choosing it through
+- **C2.6 — Priya recovery.** `talk-to priya` and choose "Which font should
+  the poster use, Priya?" (`topic-priya-choice-start`) enters sticky
+  `node-priya-choice`. Its menu carries the player's line "You're a good
+  person, Priya. You know what the right answer…"; choosing it through
   `topic-priya-choice-made` sets `priya-choice-taken` and Priya chooses Gill
   Sans, stating a checkable reason: even strokes, and a heading that has to
   read from the back of the queue. Her reply names `take gill sans font`, then
@@ -437,8 +444,8 @@ switch-to-bit`. `topic-engineer-lever-clue` carries the stamped line. The
 3. **USE the clock key on the operating lever here.** The matched `targetedUses`
    row writes `master-set` and `gallery-cooled` in one unscored rehearsal with an
    in-world message. This opens the gallery's `up` arch to the hall.
-4. **Up → `room-relay-hall`** (gate `master-set`). Read the painted route diagram
-   and five arches. Take `item-type-legend`, `item-carry-token` and
+4. **Up → `room-relay-hall`** (gate `master-set`). Read the floor diagram
+   showing five ways out. Take `item-type-legend`, `item-carry-token` and
    `item-boolean-type-tag`. Ask `npc-predecessor` for
    `topic-predecessor-duck-handover`, transferring `item-superposition-duck` as a
    delighted comic beat with no lesson, score or gate. Talk to
@@ -449,11 +456,13 @@ switch-to-bit`. `topic-engineer-lever-clue` carries the stamped line. The
 5. **Down → gallery. USE `item-boolean-type-tag` on `item-training-bit-switch`**
    → `boolean-bit-linked`, the C1 quest action in the ancestor room. Solve
    `puzzle-bin-the-values`, which requires both `type-sorted` and
-   `boolean-bit-linked`, with `complete-topic data-types`. Return `up` to the
-   hall.
+   `boolean-bit-linked`, with `complete-topic data-types` (the quiz pass at
+   step 4 already completed the topic and awarded its point there, so the
+   puzzle awards its own point without a second completion notice). Return
+   `up` to the hall.
 6. **North → `room-counting-deck`** (ungated). Carrying the carry token taken in
    the hall prevents `hazard-carry-surge`, whose hall tape telegraph is `A stuck
-lamp drips spare ones into a tray.` No life is lost. Talk to
+lamp drips carried ones into a tray.` No life is lost. Talk to
    `npc-carry-surveyor`: `topic-surveyor-conversion-lesson` starts
    `quiz-relay-conversion` with `complete-topic number-conversion`;
    `topic-surveyor-lamp-clue` and `topic-surveyor-quest-c2` explain the integer
@@ -479,14 +488,18 @@ lamp drips spare ones into a tray.` No life is lost. Talk to
    Solve `puzzle-verify-the-glyphs` (`glyphs-verified` plus
    `character-code-binary`) with `complete-topic character-representation`, then
    `puzzle-frame-the-mosaic` (`mosaic-framed` plus `pixel-colour-binary`) with
-   `complete-topic graphics-representation`.
+   `complete-topic graphics-representation` (both topics already completed and
+   scored by their quiz passes at step 7, so each puzzle awards its own
+   point). If the tile was framed at step 7, the colour
+   chip action here completes the frame puzzle and the file-marks puzzle in the
+   same turn, awarding the two puzzles' points together.
 9. **South → hall. East → racks.** Solve `puzzle-file-the-marks`, which requires
-   `glyphs-verified`, `mosaic-framed` and `pixel-colour-binary`, so both the
-   character mark and the image mark are on record, writing `marks-done`. This
+   `glyphs-verified`, `mosaic-framed` and `pixel-colour-binary`, so all three
+   mark-racks actions are done, writing `marks-done`. This
    opens the hall's south arch.
 10. **South → `room-signal-vault`** (gate `marks-done`). Carrying the capacity
-    rule prevents `hazard-bit-rot`, whose hall notice telegraph is `Flaking
- labels and a dry smell.` No life is lost. Take `item-tone-wedge`,
+    rule prevents `hazard-bit-rot`, whose hall notice telegraph is `Labels
+ flake. Shelf labels must be sealed with the capacity rule.` No life is lost. Take `item-tone-wedge`,
     `item-depth-comparison-card` and `item-capacity-comparison-slip`. Talk to
     `npc-wave-sampler` and `npc-capacity-auditor`: their teaching topics start
     `quiz-relay-sound` and `quiz-relay-capacity`, and their clue topics send the
@@ -501,11 +514,17 @@ lamp drips spare ones into a tray.` No life is lost. Talk to
     `puzzle-sample-the-wave` (`wave-sampled` plus `bit-depth-sound-image`)
     completes with `complete-topic sound-representation`, and
     `puzzle-climb-the-ladder` (`capacity-sealed` plus `storage-units-image`)
-    completes with `complete-topic data-storage-units`. The byte-upward
-    multiplier is taught before either is attempted. Return west to the hall.
+    completes with `complete-topic data-storage-units` (both topics already
+    completed and scored by their quiz passes at step 10, so each puzzle
+    awards its own point without a second notice). The lift door gate needs
+    only `wave-sampled` and
+    `capacity-sealed` from step 10, so it can open before these comparison
+    actions. The byte-upward multiplier is taught before either is attempted.
+    Return west to the hall.
 12. **`puzzle-sign-the-signals`** (`wave-sampled` plus `capacity-sealed`) writes
-    `signals-done`. The sign off fires when both base results are on record, and
-    a player who stalls is missing one of them. This opens the hall's `in` arch.
+    `signals-done` when a clean sample has been taken and the shelves are
+    sealed, and a player who stalls is missing one of those two actions. This
+    opens the hall's `in` arch.
 13. **In → `room-archive-loft`** (gate `signals-done`). Take `item-bale-cord` and
     `item-ratio-measure`. Talk to `npc-archive-packer`:
     `topic-packer-compression-lesson` starts `quiz-relay-compression` with
@@ -516,7 +535,10 @@ lamp drips spare ones into a tray.` No life is lost. Talk to
     `item-capacity-ladder` → C7's `ratio-size-units`, the ratio link to the
     taught capacity chain. Return `north` to the hall and `in` to the loft.
 15. **Solve `puzzle-bale-the-archive`** (`archive-packed` plus
-    `ratio-size-units`) with `complete-topic data-compression`.
+    `ratio-size-units`) with `complete-topic data-compression` (the quiz pass at
+    step 13 already completed the topic and awarded its point there, so the
+    puzzle awards its own point). The west exit itself opened at step 13 when
+    the cord was tied.
 16. **West → `room-1-2-concourse`** (gate `archive-packed`), then **west →
     `room-network-hub`** (ungated dome exit). Every Relay Tower topic has a
     completion source and the zone can be left cleanly.

@@ -49,6 +49,13 @@ input {
   background: var(--selection-bg);
 }
 
+/* Spoken-word highlight for read aloud. Visual only: it reuses the selection
+   palette, adds no animation and never scrolls the transcript. */
+::highlight(compsciquest-spoken) {
+  background-color: var(--selection-bg);
+  color: var(--fg);
+}
+
 button:focus-visible,
 input:focus-visible,
 a:focus-visible {
@@ -97,6 +104,24 @@ a:focus-visible {
   font-weight: bold;
 }
 
+.app-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-logo {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.app-title {
+  font-size: calc(1.15em + 2pt);
+}
+
 .save-status {
   font-weight: normal;
 }
@@ -110,7 +135,7 @@ a:focus-visible {
 }
 
 .tab-bar button {
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--border);
   border-bottom-width: 2px;
   color: var(--fg);
@@ -128,7 +153,7 @@ a:focus-visible {
 .window-footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  gap: 0.5rem 1rem;
   padding: 0.5rem 1rem 0.75rem;
   border-top: 1px solid var(--border);
   font-size: 0.8rem;
@@ -154,6 +179,9 @@ a:focus-visible {
 .workspace {
   display: grid;
   grid-template-columns: 3fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  box-sizing: border-box;
+  max-height: calc(100vh - 13rem);
   gap: 1rem;
   padding: 1rem;
 }
@@ -164,6 +192,7 @@ a:focus-visible {
 #help-panel[hidden],
 #saves-panel[hidden],
 aside[hidden],
+.command-reference-panel[hidden],
 .score-panel[hidden] {
   display: none;
 }
@@ -176,6 +205,79 @@ aside[hidden],
   min-width: 0;
 }
 
+#game-panel,
+#game-panel > main {
+  min-height: 0;
+}
+
+/* The grid stretches both columns to the taller panel. Letting the main
+   column flex makes the transcript fill that height instead of leaving a
+   short text box beside a tall sidebar. */
+#game-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+#game-panel > main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Transient panels keep their full height; the transcript gives up space so
+   the window still fits the viewport while dialogue or a quiz is open. */
+.conversation-panel,
+.quiz-panel,
+.hint-panel,
+.terminal {
+  flex-shrink: 0;
+}
+
+.workspace:has(:is(.conversation-panel, .quiz-panel, .hint-panel):not([hidden]))
+  .output-log {
+  min-height: 0;
+}
+
+/* The read-aloud toolbar sits in the main column above the transcript. Drop
+   the sidebar by that toolbar's height so the first aside box starts level
+   with the transcript. */
+.workspace:has(.transcript-toolbar:not([hidden]))
+  > aside
+  > .score-panel:first-child {
+  margin-top: calc(2.25rem + 0.4rem);
+}
+
+@media (min-width: 48.0625rem) {
+  /* The app already reserves 2rem above and below the window. Fill the rest
+     of the viewport and let the transcript take the spare height, so short
+     sessions do not leave a large empty band at the bottom of the screen. */
+  .window {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 4rem);
+  }
+
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .workspace .output-log {
+    min-height: 0;
+    max-height: none;
+  }
+
+  .workspace > aside {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .workspace > aside > .command-reference-panel {
+    flex: 1;
+  }
+}
+
 /* Narrow viewports reflow the workspace and keep every tab and save control
    operable without horizontal scrolling (application-and-ui.md §7.1). */
 @media (max-width: 48rem) {
@@ -185,6 +287,12 @@ aside[hidden],
 
   .workspace {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
+    max-height: none;
+  }
+
+  .workspace > aside > .score-panel:first-child {
+    margin-top: 0;
   }
 
   .tab-bar {
@@ -219,6 +327,7 @@ aside[hidden],
   }
 
   .output-log {
+    min-height: 20rem;
     overflow-x: hidden;
   }
 
@@ -241,7 +350,8 @@ aside[hidden],
 }
 
 .output-log {
-  min-height: 20rem;
+  flex: 1 1 auto;
+  min-height: 28rem;
   max-height: 32rem;
   overflow-y: auto;
   padding: 0.75rem;
@@ -267,18 +377,15 @@ aside[hidden],
   margin-top: 0.25rem;
 }
 
-.output-log p,
-.help-panel p {
+:is(.output-log, .help-panel) p {
   margin: 0 0 0.5rem;
 }
 
-.output-log p + p,
-.help-panel p + p {
+:is(.output-log, .help-panel) p + p {
   margin-top: 0.5rem;
 }
 
-.output-log p:last-child,
-.help-panel p:last-child {
+:is(.output-log, .help-panel) p:last-child {
   margin-bottom: 0;
 }
 
@@ -316,53 +423,47 @@ aside[hidden],
 }
 
 /* Headings use the accent rather than colourless chrome, in both themes. */
-.output-log :is(h1, h2, h3, h4, h5, h6),
-.help-panel :is(h1, h2, h3, h4, h5, h6) {
+:is(.output-log, .help-panel) :is(h1, h2, h3, h4, h5, h6) {
   margin: 0.5rem 0 0.25rem;
   border-bottom: 1px solid var(--border);
   color: var(--accent);
   font-weight: bold;
 }
 
-.output-log h1,
-.help-panel h1 {
-  font-size: 1.25em;
-}
-
-.output-log h2,
-.help-panel h2 {
-  font-size: 1.15em;
-}
-
-.output-log h3,
-.help-panel h3 {
-  font-size: 1.1em;
-}
-
-.output-log h4,
-.help-panel h4 {
-  font-size: 1.05em;
-}
-
-.output-log h5,
-.output-log h6,
-.help-panel h5,
-.help-panel h6 {
+:is(.output-log, .help-panel) :is(h5, h6) {
   font-size: 1em;
 }
 
-.output-log ol,
-.output-log ul,
-.help-panel ol,
-.help-panel ul {
+:is(.output-log, .help-panel) h1 {
+  font-size: 1.25em;
+}
+
+:is(.output-log, .help-panel) h2 {
+  font-size: 1.15em;
+}
+
+.output-log h2 {
+  font-size: calc(1.15em + 1pt);
+  font-weight: 700;
+}
+
+:is(.output-log, .help-panel) h3 {
+  font-size: 1.1em;
+}
+
+:is(.output-log, .help-panel) h4 {
+  font-size: 1.05em;
+}
+
+:is(.output-log, .help-panel) :is(ol, ul) {
   margin: 0.25rem 0;
   padding-left: 1.75rem;
   list-style-position: outside;
 }
 
-.output-log li + li,
-.help-panel li + li {
-  margin-top: 0.125rem;
+/* One row rhythm for transcript and Help lists, matching the command box. */
+:is(.output-log, .help-panel) li + li {
+  margin-top: 0.5rem;
 }
 
 .table-scroll {
@@ -371,41 +472,33 @@ aside[hidden],
   margin: 0.5rem 0;
 }
 
-.output-log table,
-.help-panel table {
+:is(.output-log, .help-panel) table {
   border-collapse: collapse;
   min-width: 100%;
   font-size: 0.95em;
 }
 
-.output-log th,
-.output-log td,
-.help-panel th,
-.help-panel td {
+:is(.output-log, .help-panel) :is(th, td) {
   border: 1px solid var(--border);
-  padding: 0.3rem 0.45rem;
+  padding: 0.25rem 0.5rem;
   text-align: left;
   white-space: nowrap;
 }
 
-.output-log thead th,
-.help-panel thead th {
+:is(.output-log, .help-panel) thead th {
   background: var(--panel-bg);
   font-weight: bold;
 }
 
-.output-log .align-center,
-.help-panel .align-center {
+:is(.output-log, .help-panel) .align-center {
   text-align: center;
 }
 
-.output-log .align-right,
-.help-panel .align-right {
+:is(.output-log, .help-panel) .align-right {
   text-align: right;
 }
 
-.output-log code,
-.help-panel code {
+:is(.command-reference-panel, .output-log, .help-panel) code {
   padding: 0.05em 0.25em;
   border: 1px solid var(--border);
   border-radius: 0.2rem;
@@ -414,11 +507,10 @@ aside[hidden],
   font-size: 0.9em;
 }
 
-.output-log pre,
-.help-panel pre {
+:is(.output-log, .help-panel) pre {
   max-width: 100%;
   margin: 0.5rem 0;
-  padding: 0.6rem 0.75rem;
+  padding: 0.75rem;
   overflow-x: auto;
   white-space: pre;
   box-sizing: border-box;
@@ -430,24 +522,21 @@ aside[hidden],
   line-height: 1.4;
 }
 
-.output-log pre code,
-.help-panel pre code {
+:is(.output-log, .help-panel) pre code {
   padding: 0;
   border: 0;
   background: transparent;
   font-size: inherit;
 }
 
-.output-log blockquote,
-.help-panel blockquote {
+:is(.output-log, .help-panel) blockquote {
   margin: 0.5rem 0;
   padding: 0.25rem 0.75rem;
   border-left: 3px solid var(--accent);
   background: var(--panel-bg);
 }
 
-.output-log blockquote p:last-child,
-.help-panel blockquote p:last-child {
+:is(.output-log, .help-panel) blockquote p:last-child {
   margin-bottom: 0;
 }
 
@@ -458,16 +547,11 @@ aside[hidden],
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
-
-.output-log a:hover,
-.output-log a:focus-visible,
-.help-panel a:hover,
-.help-panel a:focus-visible,
-.window-footer a:hover,
-.window-footer a:focus-visible {
+:is(.output-log, .help-panel, .window-footer) a:is(:hover, :focus-visible) {
   text-decoration-thickness: 2px;
 }
-
+.command-reference-panel,
+.score-panel,
 .conversation-panel,
 .quiz-panel,
 .hint-panel {
@@ -475,67 +559,147 @@ aside[hidden],
   border-left: 3px solid var(--accent);
   background: var(--panel-bg);
 }
-
 .conversation-options {
   margin: 0.5rem 0 0;
   padding-left: 1.75rem;
-  list-style-position: outside;
 }
-
 .conversation-options li {
   margin-top: 0.125rem;
   overflow-wrap: anywhere;
-  word-break: break-word;
 }
-
+.command-reference-panel button,
 .conversation-options button {
   padding: 0;
   border: 0;
   background: none;
   text-align: left;
-  white-space: normal;
+  width: 100%;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
+/* Read-aloud toolbar in main, above the transcript. It is hidden, never
+   disabled, when the browser has no speech synthesiser. */
+.transcript-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
 
+.transcript-toolbar[hidden] {
+  display: none;
+}
+
+.transcript-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  /* One control height for the icon-only play button and the text toggle:
+     border-box min-height with a flat line box keeps both at 2.25rem. */
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--panel-bg);
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* The auto-read toggle mirrors the theme toggle's pressed treatment. */
+.auto-read-toggle[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* The play button is an action, so its speaking state is a class rather than
+   aria-pressed. The icon uses currentColor and glows with the same accent. */
+.read-aloud-play.is-speaking {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.read-aloud-icon {
+  width: 1em;
+  height: 1em;
+}
+
+.score-panel-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* The summary and command reference share one box in the wide layout. A rule
+   marks the change of concern without breaking the box. */
+.workspace > aside > .command-reference-panel {
+  border-top: 1px solid var(--border);
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+}
+
+.terminal {
+  display: flex;
+  gap: 0.4rem;
+}
 .terminal input {
-  width: 100%;
-  padding: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.75rem;
   box-sizing: border-box;
   border: 1px solid var(--border);
   background: var(--bg);
+  line-height: 1;
 }
-
+.command-reference-panel h2,
+.command-reference-panel p {
+  margin: 0;
+}
+.command-reference-panel h2 {
+  font-size: 1.15em;
+}
+.command-reference-panel,
 .score-panel,
 .save-controls,
 .slots-panel {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
-
+.command-reference-panel,
+.score-panel {
+  padding: 0.75rem;
+}
+.command-reference-panel button,
 .titlebar button,
 .save-controls button,
 .slots-panel button,
-.title-overlay button {
-  padding: 0.4rem 0.6rem;
+.title-overlay button,
+.terminal-enter {
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--border);
   background: var(--panel-bg);
+  line-height: 1;
   cursor: pointer;
 }
-
+.terminal-enter:disabled {
+  color: var(--border);
+  background: var(--bg);
+  cursor: default;
+}
 /* The pressed theme toggle mirrors the selected-tab treatment: an accent
    border and accent label stay perceptible in both palettes. */
 .theme-toggle[aria-pressed='true'] {
   border-color: var(--accent);
   color: var(--accent);
 }
-
 .slots-panel .slots-row {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.4rem 0.6rem;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--border);
   background: var(--panel-bg);
 }

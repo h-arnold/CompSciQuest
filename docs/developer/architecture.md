@@ -130,21 +130,27 @@ their documents.
 
 ### Persistence and UI
 
-| Class / module                      | Responsibility                                                                                                                   |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `StorageAdapter` / `BrowserStorage` | Abstract and implement `localStorage` access; the seam used by tests.                                                            |
-| `downloadFile` / `openSaveFile`     | Injected from `src/main.ts`; `GameWindow` owns the download and import controls.                                                 |
-| `GameWindow`                        | Create the page shell, mount child views, own the overall layout.                                                                |
-| `TitleScreen`                       | Continue / New Game overlay shown at boot; Continue disabled without a valid save.                                               |
-| `Terminal`                          | Command input, prompt, submit handling and bounded in-memory command history.                                                    |
-| `OutputLog`                         | Append event text safely (`textContent`, never `innerHTML`), using `formatEvent`.                                                |
-| `formatEvent`                       | Pure `GameEvent` → transcript lines, using the bundle for labels.                                                                |
-| `ScorePanel`                        | Render visited worlds/areas, scores and the linked GCSE spec area from `GameViewData`, using `SpecTopicCatalogue` for labels.    |
-| `ConversationPanel`                 | Render NPC dialogue and suggested topics from conversation events.                                                               |
-| `QuizPanel`                         | Render the current question and numbered options as text.                                                                        |
-| `HintPanel`                         | Render escalating hint text and the hint cooldown message.                                                                       |
-| `SaveControls`                      | Save/load/download/import buttons and user-facing error messages.                                                                |
-| `SlotsPanel`                        | Render manual and auto slot rows from `GameViewData.slots`; its buttons produce the same meta actions as the typed slot aliases. |
+| Class / module                       | Responsibility                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `StorageAdapter` / `BrowserStorage`  | Abstract and implement `localStorage` access; the seam used by tests.                                                                                                                                                                                                                                                |
+| `downloadFile` / `openSaveFile`      | Injected from `src/main.ts`; `GameWindow` owns the download and import controls.                                                                                                                                                                                                                                     |
+| `GameWindow`                         | Create the page shell, mount child views once, own the overall layout, tab visibility masks and `CommandReferencePanel` relocation between `aside` and `main`.                                                                                                                                                       |
+| `TitleScreen`                        | Continue / New Game overlay shown at boot; Continue disabled without a valid save.                                                                                                                                                                                                                                   |
+| `Terminal`                           | Owns the command input and Enter button, shared `submit()` for Enter key and button, `setText()` click-to-fill without submitting, disabled sync and bounded in-memory command history.                                                                                                                              |
+| `OutputLog`                          | Append event text safely (`textContent`, never `innerHTML`), using `formatEvent`.                                                                                                                                                                                                                                    |
+| `formatEvent`                        | Pure `GameEvent` → transcript lines, using the bundle for labels.                                                                                                                                                                                                                                                    |
+| `ScorePanel`                         | Render the current area and room names, headline and area scores, lives, visited count and the linked GCSE spec topic from `GameViewData`, using `SpecTopicCatalogue` for labels.                                                                                                                                    |
+| `ConversationPanel`                  | Render NPC dialogue and suggested topics from conversation events.                                                                                                                                                                                                                                                   |
+| `CommandReferencePanel`              | Render the `Commands` region from `GameViewData.commandReference` as buttons only; each button carries its command in `<code>` and only fills the terminal through `Terminal.setText`. Contract in [application-and-ui.md §7.1](application-and-ui.md#71-dom-layout) and [§7.2](application-and-ui.md#72-view-data). |
+| `QuizPanel`                          | Render the current question and numbered options as text.                                                                                                                                                                                                                                                            |
+| `HintPanel`                          | Render escalating hint text and the hint cooldown message.                                                                                                                                                                                                                                                           |
+| `SaveControls`                       | Save/load/download/import buttons and user-facing error messages.                                                                                                                                                                                                                                                    |
+| `SlotsPanel`                         | Render manual and auto slot rows from `GameViewData.slots`; its buttons produce the same meta actions as the typed slot aliases.                                                                                                                                                                                     |
+| `ReadAloud`                          | The transcript toolbar's play/stop speaker button and `Auto-read` toggle; owns the per-turn play state, the `is-speaking` glow class, the stored preference and the boundary-to-word mapping. Contract in [application-and-ui.md §7.1](application-and-ui.md#71-dom-layout).                                         |
+| `BrowserSpeech` (`SpeechPort`)       | Web Speech adapter: private sentence and whitespace chunking, absolute word-boundary offsets, cancellation guard and error recovery.                                                                                                                                                                                 |
+| `TurnTextIndex`                      | Concatenates a turn's rendered text nodes into the spoken string and derives the DOM word range for a boundary offset.                                                                                                                                                                                               |
+| `BrowserHighlight` (`HighlightPort`) | CSS Custom Highlight adapter registering the spoken word under `compsciquest-spoken`.                                                                                                                                                                                                                                |
+| `storedValue`                        | Guarded UI preference read and write shared by `ThemeToggle` and `ReadAloud`; both preference keys sit outside the save envelope.                                                                                                                                                                                    |
 
 ## 6. Key flows
 
@@ -173,9 +179,9 @@ owns the façade contract.
    `AreaProgress.earnedScore` and records topic progress. Only topics whose status
    is `covered` **and** which have evidence are scoreable; unmapped topics award
    no points.
-4. `ScorePanel` renders visited areas, score and the spec area from
-   `GameViewData`, using `SpecTopicCatalogue` for labels; it never computes
-   scores.
+4. `ScorePanel` renders the current area and room names, score and the spec
+   topic from `GameViewData`, using `SpecTopicCatalogue` for labels; it never
+   computes scores.
 
 `look` does not emit `room-entered`. It re-reads the room through a `message`
 effect carrying `roomDescription: true`, so the hazard, scoring and import
@@ -301,4 +307,6 @@ the app's behavioural guarantees are in
 ## 10. Out of scope
 
 Content of any kind; light/dark and time-of-day mechanics; undo; localisation;
-audio; mobile-specific layouts; leaderboards and multiplayer.
+recorded, streamed or background audio; mobile-specific layouts; leaderboards
+and multiplayer. The browser read-aloud accessibility affordance is in scope
+([application-and-ui.md §7.1](application-and-ui.md#71-dom-layout)).

@@ -144,13 +144,13 @@ test.describe('meta actions and end states', () => {
       await expect(page.locator('.save-status')).toHaveText('Game imported.');
       await expect.poll(async () => countLines(page, 'Game imported.')).toBe(1);
     }
-    await expect(scorePanel(page)).toContainText('Score: 6');
+    await expect(scorePanel(page)).toContainText('Total score: 6');
     expect(await persistedTurn(page)).toBe(0);
 
     // Restart / "restart" — both reset to the initial state.
     await selectSavesTab(page);
     await page.getByRole('button', { name: 'Restart', exact: true }).click();
-    await expect(scorePanel(page)).toContainText('Score: 0');
+    await expect(scorePanel(page)).toContainText('Total score: 0');
     const chooser = page.waitForEvent('filechooser');
     await selectSavesTab(page);
     await page.getByRole('button', { name: 'Import', exact: true }).click();
@@ -160,9 +160,9 @@ test.describe('meta actions and end states', () => {
       mimeType: 'application/json',
       buffer: Buffer.from(text),
     });
-    await expect(scorePanel(page)).toContainText('Score: 6');
+    await expect(scorePanel(page)).toContainText('Total score: 6');
     await submit(page, 'restart');
-    await expect(scorePanel(page)).toContainText('Score: 0');
+    await expect(scorePanel(page)).toContainText('Total score: 0');
     expect(await persistedTurn(page)).toBe(0);
 
     // The quarantine download button is absent; the stored recovery
@@ -184,7 +184,7 @@ test.describe('meta actions and end states', () => {
       ).toBeEnabled();
       await page.getByRole('button', { name: 'Continue' }).click();
       await expect(page.locator('.workspace')).toBeVisible();
-      await expect(scorePanel(page)).toContainText('Score: 5');
+      await expect(scorePanel(page)).toContainText('Total score: 5');
 
       // A reloaded end state does not replay its ending event.
       const bootLines = await transcript(page);
@@ -206,7 +206,7 @@ test.describe('meta actions and end states', () => {
       // the fresh batch must hold no gated line and no new one may appear.
       await selectSavesTab(page);
       await page.getByRole('button', { name: 'Restart', exact: true }).click();
-      await expect(scorePanel(page)).toContainText('Score: 0');
+      await expect(scorePanel(page)).toContainText('Total score: 0');
       expect(await countLines(page, 'Exits:')).toBeGreaterThan(0);
       const gatedBeforeMove = await countLines(page, GATED);
       expect(gatedBeforeMove).toBe(0);

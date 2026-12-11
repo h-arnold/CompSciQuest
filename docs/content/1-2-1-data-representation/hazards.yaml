@@ -33,12 +33,10 @@ hazards:
       - kind: message
         text: >-
           Heat haze rolls off the racks and the clicks merge into one long whirr.
-          A relay cover pops loose and drops at your feet. A practice key will not
-          cool a rack that runs hot. The winding
-          key on the dock bench is the one you need. Take it before you come up,
-          and use it on the operating lever to keep the racks cool for good. The
-          maintenance tape prints a short apology and winds on. You are back in
-          the relay hall, and the racks keep clicking as if nothing happened.
+          A relay cover pops loose and drops at your feet. You are back in the
+          relay hall. The winding key lies on the dock bench. Take it before you
+          come up. Use it on the operating lever in the gallery to keep the racks
+          cool.
       - {
           kind: change-lives,
           delta: -1,
@@ -54,8 +52,10 @@ hazards:
       telegraph: >-
         H1. The byte identical line "Heat haze off the racks and faster clicks." is in
         both the room-relay-dock and room-switch-gallery descriptions, so you read it
-        before you go up to the gallery and before this entry trigger can fire. It says
-        what is wrong, not what to do.
+        before you go up to the gallery and before this entry trigger can fire. The
+        line "The racks overheat, and entering the gallery without the winding key
+        costs a life." is in both descriptions too. It says what is wrong, not what
+        to do.
       counterplay: >-
         H1a. Use the clock key on the operating lever in the gallery to set
         gallery-cooled, which disarms the hazard. The engineer teaches the rehearsal at
@@ -81,11 +81,11 @@ hazards:
     effects:
       - kind: message
         text: >-
-          A spare 1 drops from the lamp into the tray. Then another. The tally rod
-          grows a third column that nobody asked for. The surveyor stops mid sentence
-          and goes very still. You are back in the relay hall, and the lamp is still
-          dripping somewhere behind you. Take the carry token from the bench before
-          you come north, or use it on the lamp to stop the drip.
+          Carried ones keep dropping from the lamp into the catch tray. One lands.
+          Then another lands. The surveyor stops mid sentence and goes very still.
+          You are back in the relay hall, and the lamp is still dripping somewhere
+          behind you. Take the carry token from the hall bench before you come
+          north. Or use it on the lamp to stop the drip.
       - {
           kind: change-lives,
           delta: -1,
@@ -99,7 +99,7 @@ hazards:
     once: true
     authoring:
       telegraph: >-
-        H1. The byte identical line "A stuck lamp drips spare ones into a tray."
+        H1. The byte identical line "A stuck lamp drips carried ones into a tray."
         is on a tape beside the arch to the counting deck in room-relay-hall, read
         before the trigger room, with the carry token lying under that tape and
         the imperative to slip it into your pocket before you go. The same line in
@@ -134,12 +134,13 @@ hazards:
     effects:
       - kind: message
         text: >-
-          A label curls off a shelf rung and drifts through the dry air. A crate below
-          it forgets what it holds. Bit rot gets in where a label is missing. The
-          auditor checks a second label, finds it flaking too, and writes the number
-          down, satisfied. You are back in the relay hall, and the dry smell follows
-          you part of the way. Bring the capacity rule from the mark racks, or use it
-          on the ladder to seal the shelves.
+          A label curls off a shelf rung and drifts through the dry air. The shelf it
+          came from now looks just like the next shelf, so you cannot tell their
+          contents apart. Bit rot gets in where a label is missing. The
+          auditor checks a second label and finds it flaking too. He checks the next
+          label. You are back in the relay hall, and the dry smell follows you part
+          of the way. Bring the capacity rule from the mark racks, or use it on the
+          ladder to seal the shelves.
       - {
           kind: change-lives,
           delta: -1,
@@ -153,14 +154,15 @@ hazards:
     once: true
     authoring:
       telegraph: >-
-        H1. The byte identical line "Flaking labels and a dry smell." is on a
-        notice beside the south arch in room-relay-hall, standing at the head of
+        H1. The byte identical line "Labels flake. Shelf labels must be sealed
+        with the capacity rule." is on a notice beside the south arch in
+        room-relay-hall, standing at the head of
         the hall's second paragraph, read before the player can take the south
         exit to room-signal-vault, the trigger room. The notice continues with the
         imperative to take the capacity rule from the mark racks before going
-        south and now also names the cost (bit rot will cost a life if ignored),
-        and the south exit's open location-line note now reads "Flaking labels",
-        while the notice still carries the full warning. The same line in the room-signal-vault
+        south and now also names the cost (bit rot will cost a life if ignored).
+        The south exit carries no open location-line note and its shut note
+        remains, while the notice carries the full warning. The same line in the room-signal-vault
         description is reinforcement read only after entry, with the auditor
         line about sealing shelves with the rule. The sensory line itself says
         what is wrong, not what to do, while the notice's following sentences
@@ -182,9 +184,9 @@ hazards:
       notes: >-
         Fairness. The warning is on the notice beside the south arch in
         room-relay-hall, standing at the head of the hall's second paragraph
-        there and now naming the cost of ignoring it, with the south exit's
-        open location-line note, both read before the player takes the south
-        exit. Recovery is the level start
+        there and now naming the cost of ignoring it, read before the player
+        takes the south exit. The south exit carries no open location-line
+        note and its shut note remains. Recovery is the level start
         return with puzzle phase intact, and the cause is named without blaming
         the AI. The failure text now names the countermeasure, closing the G-04
         audit minor, while the on-room-enter trigger remains unchanged.
@@ -211,13 +213,13 @@ hazards:
     once: true
     authoring:
       telegraph: >-
-        H1. The byte identical line "A glyph corner missing and grey dust." is in the
-        glyph tile text and the room-mark-racks description, which you read before you
-        lift a tool. The registrar line says to verify a tile before lifting one. The
-        clue says what is wrong, not what to do.
+        H1. The byte identical line "A tile has a chipped corner covered in grey
+        dust." is in the glyph tile text and the room-mark-racks description, which
+        you read first. The registrar line says "Use the stamp pad on the glyph
+        tile first." The clue says what is wrong, not what to do.
       counterplay: >-
         H1a. Use the stamp pad on the glyph tile first to set glyphs-verified, which
-        disarms the hazard. The registrar verification owns the same flag. Leaving the
+        disarms the hazard. The registrar owns that same action. Leaving the
         tool alone also avoids it. H1b. The once cap bounds a single careless use, so
         later uses are safe. No puzzle flag or hint is written here.
       assumption: >-
@@ -263,10 +265,10 @@ hazards:
       telegraph: >-
         H1. The byte identical line "A notice calls unauthorised font use a breach." is
         in the room-relay-hall description, read before you use the cartridge. The
-        cartridge itself carries the sense-equivalent sticker "Unauthorised font use is
-        a compliance infringement", and its description notes the hall notice repeats
-        the same words, so the warning is met both in the room and on the object before
-        any use. It says what is wrong, not what to do.
+        cartridge itself carries the differently worded sticker "Unauthorised font use
+        is a compliance infringement". The sticker wording differs from the notice
+        wording by design, so the warning is met both in the room and on the object
+        before any use. It says what is wrong, not what to do.
       counterplay: >-
         H1a. The cartridge is expendable and required by no puzzle, so leaving it
         unused avoids the hazard entirely. There is no disarm flag by design. H1b. The
