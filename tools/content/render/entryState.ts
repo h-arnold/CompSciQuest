@@ -6,7 +6,7 @@
 
 import { variantsOf } from '../../../src/content/ConditionalText.ts';
 import type { VariantOwnerKind } from '../../../src/content/VariantTextValidation.ts';
-import { asRecord, asText } from '../gates/common.ts';
+import { asRecord, asText, stringList } from '../gates/common.ts';
 import {
   actorOfState,
   atomKey,
@@ -17,14 +17,16 @@ import {
 } from './facts.ts';
 import { type IndexEntry, type RenderIndex } from './index.ts';
 import type { StepNode } from './model.ts';
+import { atomOfEffect, effectRecords, targetedRows } from './producers.ts';
 import { coveredFields } from './variants.ts';
 
 // --- Consumed atoms --------------------------------------------------------
 
 interface ConsumedAtom {
   readonly atom: Atom;
-  // Requirement, isActive and refed-state atoms always print; variant atoms
-  // print only when an effectively earlier step produces them.
+  // Topic isActive and refed-state atoms always print; puzzle-requirement,
+  // lock-flag and variant atoms print only when an effectively earlier step
+  // produces them.
   readonly alwaysShow: boolean;
 }
 
@@ -75,22 +77,43 @@ function atomOfCondition(
 
 // Iterative over the condition tree so a nested `not`/`all` never recurses:
 // a worklist preserves authored child order and is total over malformed input.
+// Negated atoms (odd `not` depth) contribute nothing: the fact register
+// holds positive atoms only, so a negated occurrence is never an entry
+// requirement. The negation still prints at the condition site itself.
+interface PendingCondition {
+  readonly value: unknown;
+  readonly isNegated: boolean;
+}
+
+// The children a composite node pushes onto the worklist, carrying any
+// enclosing negation onto them. A leaf node pushes nothing.
+function childrenOfComposite(
+  record: Readonly<Record<string, unknown>>,
+  isNegated: boolean,
+): readonly PendingCondition[] {
+  const kind = asText(record['kind']);
+  if (kind === 'all' || kind === 'any') {
+    const of = record['of'];
+    return Array.isArray(of)
+      ? of.map((child) => ({ value: child, isNegated }))
+      : [];
+  }
+  return kind === 'not' ? [{ value: record['of'], isNegated: !isNegated }] : [];
+}
+
 function conditionAtoms(value: unknown): readonly Atom[] {
   const atoms: Atom[] = [];
-  const pending: unknown[] = [value];
+  const pending: PendingCondition[] = [{ value, isNegated: false }];
   for (let cursor = 0; cursor < pending.length; cursor += 1) {
-    const record = asRecord(pending[cursor]);
-    if (record === undefined) continue;
-    const kind = asText(record['kind']);
-    if (kind === 'all' || kind === 'any') {
-      const of = record['of'];
-      if (Array.isArray(of)) pending.push(...of);
+    const item = pending[cursor];
+    const record = item === undefined ? undefined : asRecord(item.value);
+    if (item === undefined || record === undefined) continue;
+    const children = childrenOfComposite(record, item.isNegated);
+    if (children.length > 0) {
+      pending.push(...children);
       continue;
     }
-    if (kind === 'not') {
-      pending.push(record['of']);
-      continue;
-    }
+    if (item.isNegated) continue;
     const atom = atomOfCondition(record);
     if (atom !== undefined) atoms.push(atom);
   }
@@ -135,6 +158,33 @@ interface ConsumedAtoms {
   readonly reachLimits: readonly string[];
 }
 
+// Lock flags a refed item consumes: `unlocked:<id>` for a locked item and
+// `open:<id>` for a container. Both print only when an effectively earlier
+// step produces them.
+function lockConsumedAtoms(
+  step: StepNode,
+  index: RenderIndex,
+): readonly ConsumedAtom[] {
+  const consumed: ConsumedAtom[] = [];
+  for (const id of step.refs.items) {
+    const entry = index.items.get(id);
+    if (entry === undefined) continue;
+    if (stringList(entry.data['unlockedBy']).length > 0) {
+      consumed.push({
+        atom: { kind: 'flag', flag: `unlocked:${id}` },
+        alwaysShow: false,
+      });
+    }
+    if (asText(entry.data['fixture']) === 'container') {
+      consumed.push({
+        atom: { kind: 'flag', flag: `open:${id}` },
+        alwaysShow: false,
+      });
+    }
+  }
+  return consumed;
+}
+
 function consumedAtoms(step: StepNode, index: RenderIndex): ConsumedAtoms {
   const consumed: ConsumedAtom[] = [];
   const reachLimits: string[] = [];
@@ -142,7 +192,7 @@ function consumedAtoms(step: StepNode, index: RenderIndex): ConsumedAtoms {
     const entry = index.puzzles.get(id);
     if (entry === undefined) continue;
     const required = puzzleRequirementAtoms(entry);
-    for (const atom of required) consumed.push({ atom, alwaysShow: true });
+    for (const atom of required) consumed.push({ atom, alwaysShow: false });
   }
   for (const id of step.refs.topics) {
     const entry = index.topics.get(id);
@@ -167,9 +217,35 @@ function consumedAtoms(step: StepNode, index: RenderIndex): ConsumedAtoms {
       alwaysShow: true,
     });
   }
+  consumed.push(...lockConsumedAtoms(step, index));
   const variantAtoms = variantConditionAtoms(step, index);
   for (const atom of variantAtoms) consumed.push({ atom, alwaysShow: false });
   return { consumed, reachLimits };
+}
+
+// A credited targeted row's `set-actor-state` effect is an exit-only outcome
+// (the row producer set excludes it), so it suppresses the refed actor state
+// as an entry requirement at its own step without entering the register.
+function ownRowActorStateAtoms(
+  step: StepNode,
+  index: RenderIndex,
+  walk: FactsWalk,
+): readonly Atom[] {
+  return targetedRows(index).flatMap((row): readonly Atom[] => {
+    if (walk.rowCredits.get(row.key) !== step.id) return [];
+    return effectRecords(row.row['effects']).flatMap(
+      (effect): readonly Atom[] => {
+        if (asText(effect['kind']) !== 'set-actor-state') return [];
+        const atom = atomOfEffect(effect, 'set-actor-state');
+        return atom !== undefined &&
+          atom.kind === 'actor-state' &&
+          atom.actorId.length > 0 &&
+          atom.stateId.length > 0
+          ? [atom]
+          : [];
+      },
+    );
+  });
 }
 
 export function entryStateLines(
@@ -180,9 +256,10 @@ export function entryStateLines(
   const snapshot = walk.snapshots.get(step.id);
   if (snapshot === undefined) return [];
   const own = new Set(
-    stepProducedAtoms(step, index, walk.rowCredits).map((atom) =>
-      atomKey(atom),
-    ),
+    [
+      ...stepProducedAtoms(step, index, walk.rowCredits),
+      ...ownRowActorStateAtoms(step, index, walk),
+    ].map((atom) => atomKey(atom)),
   );
   const { consumed, reachLimits } = consumedAtoms(step, index);
   const merged = new Map<string, ConsumedAtom>();

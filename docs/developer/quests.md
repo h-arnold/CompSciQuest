@@ -302,10 +302,35 @@ Two limits bound the traced-entry-state derivation:
 - **Negation:** conditions containing `not(...)` stay unselected where the
   negation can only be proved by absence from the register: the fact
   register holds positive atoms only, so a negated flag, held item,
-  completed topic, quiz or puzzle fact has no atom to entail it.
+  completed topic, quiz or puzzle fact has no atom to entail it. Negated
+  condition atoms contribute no Entry state line. Negations print only
+  where the consumed condition itself prints: the topic Active-when meta
+  line, variant When bullets, and puzzle requirements under the artefact
+  entry.
 - **Transfer:** `transfer-item` effects are not traced as facts. A card
   put that transfers an item therefore produces no `has-item` atom for
   the recipient, and a held-item variant is never selected on that basis.
+
+Entry state tracing also follows these rules:
+
+- **Puzzle requirements:** a puzzle-requirement atom appears in Entry
+  state only when an effectively earlier step produces it. A requirement
+  with no earlier producer prints no `(no effectively earlier producer)`
+  line, because requirements are satisfied during the solving step, not
+  necessarily at its boundary. Topic `isActive` conditions and refed
+  actor states still print their unproduced lines.
+- **Targeted set-actor-state:** a targeted row's `set-actor-state`
+  effect prints as an Exit state outcome and does not enter the traced
+  entry facts for later steps. Puzzle, quiz and topic `set-actor-state`
+  effects remain traced entry facts.
+- **Lock state:** an item declaring `unlockedBy` keys traces the flag
+  `unlocked:<itemId>` at a step that refs the item together with at
+  least one declared key while in the item's `initialRoom`, credited to
+  that step with the lock item as source. A container-fixture lock also
+  traces `open:<itemId>` at the same step. Steps refing the item consume
+  both flags variant-style, printed only when an effectively earlier
+  step produced them. Both are ordinary flag facts using the engine
+  flag names.
 
 A reviewer who disagrees with an annotation has a finding against the
 step trace or the card condition, recorded in review, not by editing the
@@ -523,7 +548,13 @@ lines where present. Each step section prints one trace line first
 (effective room, narrative point, outline), then its refs expanded in order:
 
 1. Entry state: flags the step consumes with their producing steps and
-   artefacts, extracted from the cards.
+   artefacts, extracted from the cards, traced as in §6. Negated atoms
+   contribute no line, puzzle-requirement atoms print only when an
+   effectively earlier step produces them, and a targeted row's
+   `set-actor-state` effect prints under Exit state instead. Steps
+   refing a lock item consume `unlocked:<itemId>` and, for a
+   container-fixture lock, `open:<itemId>` variant-style, printed only
+   when an effectively earlier step produced them.
 2. Actions: the derived expected actions for this step, from card rows
    only. For each refed item, its `targetedUses` rows print as
    `USE <item> ON <target>` with room, `requires` and effects, and

@@ -82,8 +82,6 @@ describe('quest render facts (quests.md §6, §8, P §5.5)', () => {
       ['bins-labelled', PUZZLE_PRODUCER],
       [PUZZLE_SAME, PUZZLE_SAME],
       [QUIZ, QUIZ],
-      [ITEM_CACHE, PUZZLE_PRODUCER],
-      ['data-types-known', PUZZLE_PRODUCER],
     ];
     for (const [token, source] of ownSource) {
       expect(produced(token), `${token} must name ${source}`).toContain(source);
@@ -98,9 +96,14 @@ describe('quest render facts (quests.md §6, §8, P §5.5)', () => {
       }
     }
 
-    const unproduced = lineWith(entry, 'master-set');
-    expect(unproduced).not.toBe('');
-    expect(unproduced).toContain('(no effectively earlier producer)');
+    // QR-ENTRY-04/QR-ENTRY-05 supersede the old produced pins here: the
+    // negated has-item requirement and the negated topic isActive flag
+    // print nowhere in Entry state, in either positive shape.
+    expect(entry).not.toContain(ITEM_CACHE);
+    expect(entry).not.toContain('data-types-known');
+    // QR-ENTRY-10 supersedes the master-set unproduced pin: a positive
+    // puzzle-requirement atom with no producer prints nothing.
+    expect(lineWith(entry, 'master-set')).toBe('');
 
     // A refed actor state is a consumed non-flag atom.
     expect(lineWith(entry, 'actorstate-ready')).not.toBe('');
@@ -204,23 +207,26 @@ describe('quest render facts (quests.md §6, §8, P §5.5)', () => {
     expect(afterExit).not.toContain('topic-opened');
     expect(afterExit).not.toContain('bay-entered');
     const afterEntry = blockUnder(after, 'Entry state');
-    expect(afterEntry).not.toBe('');
+    // QR-ENTRY-09: this step's only baseline entry line was the negated
+    // TOPIC_TYPES atom, now omitted, so no Entry state lines print here.
+    // Every Exit state assertion above is unchanged.
+    expect(afterEntry).toBe('');
     expect(afterEntry).not.toContain('quiz-failed');
   });
 
-  it('QR-ENTRY-01: a topic condition atom is listed from the topic’s isActive tree', () => {
+  it('QR-ENTRY-05: a negated topic isActive atom is not listed in Entry state (supersedes the QR-ENTRY-01 pin)', () => {
     const out = expectOk(render([entryQuest()]));
-    const entry = blockUnder(
-      sectionOf(out, 'step-entry-consumer'),
-      'Entry state',
-    );
+    const consumer = sectionOf(out, 'step-entry-consumer');
+    const entry = blockUnder(consumer, 'Entry state');
 
     expect(entry).not.toBe('');
-    // TOPIC_TYPES.isActive is `not { flag-set data-types-known }`: the atom
-    // can only appear when the walk recurses through the `not` tree.
-    const line = lineWith(entry, 'data-types-known');
-    expect(line).not.toBe('');
-    expect(line).toContain('step-entry-producer');
+    // TOPIC_TYPES.isActive is `not { flag-set data-types-known }`: the
+    // negated atom prints nowhere in Entry state (QR-ENTRY-09 decided
+    // omit), even though an earlier step produces the flag.
+    expect(entry).not.toContain('data-types-known');
+    expect(entry).not.toContain('not(');
+    // The negation still prints where the condition itself prints.
+    expect(consumer).toContain('not(flag `data-types-known` set)');
   });
 });
 
@@ -419,18 +425,31 @@ describe('quest render format: demoted block labels and bullet blocks (P1, P2)',
     const out = expectOk(render([exitQuest()]));
     const grouped = sectionOf(out, 'step-exit-producer');
     expect(grouped).not.toBe('');
-    for (const label of ['**Entry state**', '**Actions**', '**Exit state**']) {
+    for (const label of ['**Actions**', '**Exit state**']) {
       expect(grouped.split('\n')).toContain(label);
       expect(grouped).not.toMatch(
         new RegExp(`^#{1,6} ${label.slice(2, -2)}$`, 'm'),
       );
     }
     expect(blockUnder(grouped, 'Actions')).not.toBe('');
+    // QR-ENTRY-09/QR-ENTRY-10: this step's baseline entry lines were a
+    // negated topic atom and unproduced puzzle-requirement atoms, now
+    // omitted, so no Entry state label prints at the grouped step. The
+    // bold-not-heading Entry coverage moves to a step that still has
+    // entry lines (entryQuest consumer, as in QR-FMT-15 below).
+    expect(grouped.split('\n')).not.toContain('**Entry state**');
 
     const plain = sectionOf(out, 'step-exit-plain');
     expect(plain).not.toBe('');
     expect(plain.split('\n')).toContain('**Exit state**');
     expect(plain).not.toMatch(/^#{1,6} Exit state$/m);
+
+    const entryOut = expectOk(render([entryQuest()]));
+    const consumer = sectionOf(entryOut, 'step-entry-consumer');
+    expect(consumer).not.toBe('');
+    expect(blockUnder(consumer, 'Entry state')).not.toBe('');
+    expect(consumer.split('\n')).toContain('**Entry state**');
+    expect(consumer).not.toMatch(/^#{1,6} Entry state$/m);
   });
 
   it('QR-FMT-15: entry and exit state stay producer-first and branch-ordered bullet lists under their bold labels', () => {
@@ -444,9 +463,10 @@ describe('quest render format: demoted block labels and bullet blocks (P1, P2)',
     expect(produced.indexOf('step-entry-producer')).toBeLessThan(
       produced.indexOf('bins-labelled'),
     );
-    const unproduced = lineWith(entry, 'master-set');
-    expect(unproduced).not.toBe('');
-    expect(unproduced).toContain('(no effectively earlier producer)');
+    // QR-ENTRY-10: the unproduced master-set puzzle-requirement atom
+    // prints nothing; only produced atoms appear in Entry state here.
+    expect(lineWith(entry, 'master-set')).toBe('');
+    expect(entry).not.toContain('master-set');
 
     const exitOut = expectOk(render([exitQuest()]));
     const exit = blockUnder(

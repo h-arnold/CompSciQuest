@@ -1,14 +1,19 @@
 // Producer extraction for the quest renderer fact trace (quests.md §6, §8;
 // quests-renderer plan §5.5). Each producer artefact contributes only the
-// effect kinds the plan's producer table lists, so the tracer never claims a
-// fact the documented table does not. Split from facts.ts by responsibility to
-// stay under the line cap; the register and the walk live there.
+// effect kinds the plan's producer table lists, so the tracer never claims
+// an artefact-effect fact the documented table does not. One derivation sits
+// outside that table: a step refing a lock item (`unlockedBy`) with a
+// declared key in the lock item's `initialRoom` traces `unlocked:<id>` (and
+// `open:<id>` for a `container` fixture), sourced to the lock item. Split
+// from facts.ts by responsibility to stay under the line cap; the register
+// and the walk live there.
 
 import {
   asObjectArray,
   asRecord,
   asText,
   isPutDestructive,
+  stringList,
 } from '../gates/common.ts';
 import type { Atom } from './facts.ts';
 import type { IndexEntry, RenderIndex } from './index.ts';
@@ -59,7 +64,7 @@ export function effectRecords(
     : [];
 }
 
-function atomOfEffect(
+export function atomOfEffect(
   effect: Record<string, unknown>,
   kind: string,
 ): Atom | undefined {
@@ -237,6 +242,33 @@ function changesOfEntry(
     : atomsOfEffects(entry.data[field], producer, sourceId);
 }
 
+// A step refing a lock item and at least one of its keys in the lock item's
+// initial room unlocks the lock; a container lock also opens. The lock item
+// is the recorded source, matching the flags the engine writes
+// (`unlocked:<id>` and, for containers, `open:<id>`).
+function lockChanges(
+  step: StepNode,
+  index: RenderIndex,
+): readonly FactChange[] {
+  const changes: FactChange[] = [];
+  for (const id of step.refs.items) {
+    const entry = index.items.get(id);
+    if (entry === undefined) continue;
+    const keys = stringList(entry.data['unlockedBy']);
+    if (
+      keys.every((keyId) => !step.refs.items.includes(keyId)) ||
+      asText(entry.data['initialRoom']) !== step.effectiveRoom
+    ) {
+      continue;
+    }
+    changes.push(added({ kind: 'flag', flag: `unlocked:${id}` }, id));
+    if (asText(entry.data['fixture']) === 'container') {
+      changes.push(added({ kind: 'flag', flag: `open:${id}` }, id));
+    }
+  }
+  return changes;
+}
+
 export function stepFactChanges(
   step: StepNode,
   index: RenderIndex,
@@ -265,7 +297,10 @@ export function stepFactChanges(
       ...changesOfEntry(index.nodes.get(id), 'onEnterEffects', 'node', id),
     );
   }
-  changes.push(...targetedRowChanges(step, index, credits));
+  changes.push(
+    ...targetedRowChanges(step, index, credits),
+    ...lockChanges(step, index),
+  );
   return changes;
 }
 
