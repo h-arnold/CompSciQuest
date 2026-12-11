@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   AREA_ID,
+  NPCS_PATH,
   ROOMS_PATH,
   cardText,
   conformingCardSet,
@@ -255,5 +256,68 @@ describe('C-CONTENT-18: authoring validation of item refusalText', () => {
     const result = validateCommand(cardsWithRefusalText('null'));
 
     expectOneShapeFinding(result, /omit|null/u);
+  });
+});
+
+// SD-03 (UD 2026-12-11; content-toolchain.md §2 D3/D4, §4; npcs.md §2, §8):
+// `specialDesc` is a retired actor-state key. The synthetic cards below are
+// a deliberate remainder: they carry the retired key so the shape gate must
+// reject them instead of silently ignoring the field.
+describe('SD-03: retired specialDesc on actorStates entries', () => {
+  const READY_STATE_LINE = '    stateDesc: Ready to explain.';
+  const RETIRED_MESSAGE =
+    "declares 'specialDesc', a retired key; remove the field";
+
+  function cardsWithRetiredKey(replacement: string): CardSet {
+    const cards = conformingCardSet();
+    const base = cardText(cards, NPCS_PATH);
+    expect(base, 'the fixture npcs card must carry the ready state').toContain(
+      READY_STATE_LINE,
+    );
+    return withCard(
+      cards,
+      NPCS_PATH,
+      base.replace(READY_STATE_LINE, () => replacement),
+    );
+  }
+
+  it('SD-03: an actorStates entry carrying specialDesc fails with one shape finding naming path and entry', async () => {
+    const { parseCardSet } = await loadSchema();
+
+    const result = parseCardSet(
+      cardsWithRetiredKey(
+        `${READY_STATE_LINE}\n    specialDesc: An archivist waits.`,
+      ),
+    );
+
+    expect(result.findings).toHaveLength(1);
+    const [finding] = result.findings;
+    expect(finding?.path).toBe(NPCS_PATH);
+    expect(finding?.entry).toBe('actorstate-ready');
+    expect(finding?.gate).toBe('shape');
+    expect(finding?.message).toContain(RETIRED_MESSAGE);
+  });
+
+  it('SD-03: two offending actorStates entries yield two findings', async () => {
+    const { parseCardSet } = await loadSchema();
+
+    const result = parseCardSet(
+      cardsWithRetiredKey(
+        `${READY_STATE_LINE}\n    specialDesc: An archivist waits.\n` +
+          '  - id: actorstate-second\n    stateDesc: Second state.\n' +
+          '    specialDesc: A second figure waits.',
+      ),
+    );
+
+    expect(result.findings).toHaveLength(2);
+    expect(result.findings.map((finding) => finding.entry)).toEqual([
+      'actorstate-ready',
+      'actorstate-second',
+    ]);
+    for (const finding of result.findings) {
+      expect(finding.path).toBe(NPCS_PATH);
+      expect(finding.gate).toBe('shape');
+      expect(finding.message).toContain(RETIRED_MESSAGE);
+    }
   });
 });

@@ -471,7 +471,6 @@ describe('topic-complete exclusivity through the T5 proof (CT-VAL-53)', () => {
             {
               id: 'actorstate-ready',
               stateDesc: 'Ready to explain.',
-              specialDesc: 'An archivist waits.',
             },
           ],
           conversationTopics: topics,

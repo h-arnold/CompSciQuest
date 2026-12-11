@@ -160,12 +160,10 @@ export function variantRoomCards(
         {
           id: 'actorstate-ready',
           stateDesc: 'Ready to explain.',
-          specialDesc: 'An archivist waits.',
         },
         {
           id: 'actorstate-other',
           stateDesc: 'Elsewhere in a conversation.',
-          specialDesc: 'Another waited-for figure.',
         },
       ],
       conversationTopics: [

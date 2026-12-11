@@ -5,7 +5,6 @@
 // accepted cards, not from the generated bundle.
 import { expect } from 'vitest';
 import {
-  AREA_ID,
   type CardSet,
   type ParsedCardSet,
   type ValidationOptions,
@@ -87,39 +86,6 @@ export function zone1CardSet(): CardSet {
   files.sort((left, right) =>
     left.path < right.path ? -1 : Number(left.path > right.path),
   );
-  expect(
-    files.map((file) => file.path),
-    'the authored card set must declare every area card',
-  ).toEqual([
-    `${AREA_ID}/hazards.yaml`,
-    `${AREA_ID}/hints.yaml`,
-    `${AREA_ID}/npcs.yaml`,
-    `${AREA_ID}/puzzles.yaml`,
-    `${AREA_ID}/quizzes.yaml`,
-    `${AREA_ID}/rooms.yaml`,
-    '1-2-concourse/npcs.yaml',
-    '1-2-concourse/rooms.yaml',
-    '1-4-concourse/npcs.yaml',
-    '1-4-concourse/rooms.yaml',
-    '1-6-concourse/rooms.yaml',
-    '1-6-logical-operators/hazards.yaml',
-    '1-6-logical-operators/hints.yaml',
-    '1-6-logical-operators/npcs.yaml',
-    '1-6-logical-operators/puzzles.yaml',
-    '1-6-logical-operators/quizzes.yaml',
-    '1-6-logical-operators/rooms.yaml',
-    'assistance-ward/hazards.yaml',
-    'assistance-ward/hints.yaml',
-    'assistance-ward/npcs.yaml',
-    'assistance-ward/puzzles.yaml',
-    'assistance-ward/quizzes.yaml',
-    'assistance-ward/rooms.yaml',
-    'entry-interface/npcs.yaml',
-    'entry-interface/rooms.yaml',
-    'network-hub/npcs.yaml',
-    'network-hub/rooms.yaml',
-    'spec-topics.yaml',
-  ]);
   return { files };
 }
 

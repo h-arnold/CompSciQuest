@@ -10,10 +10,11 @@ narrative principles own voice and frame, and
 
 | Command                              | Does                                                               |
 | ------------------------------------ | ------------------------------------------------------------------ |
-| `npm run content:scaffold -- <area>` | Write the six YAML cards for an area (§3).                         |
-| `npm run content:validate`           | Parse every card and run the schema checks and nine gates (§4).    |
+| `npm run content:scaffold -- <area>` | Write the seven YAML cards for an area (§3).                       |
+| `npm run content:validate`           | Parse every card and run the schema checks and ten gates (§4).     |
 | `npm run content:generate`           | Validate, then emit the committed TypeScript catalogues (§5).      |
 | `npm run content:graph`              | Validate, then emit only the interaction graph (§8).               |
+| `npm run content:render -- <area>`   | Render one area's quests as a Markdown reading view (§9).          |
 | `npm run content:verify`             | `content:generate`, typecheck, lint, scoped Prettier check, tests. |
 
 `package.json` owns the exact scripts.
@@ -29,8 +30,8 @@ recorded on its card; writers propose new IDs and aliases for editor approval
 [shared-rules.md](shared-rules.md). Each kind's card shape is owned by its
 contract doc: [areas](areas.md#7-card-format),
 [npcs](npcs.md#8-npc-card-format), [combat](combat.md#6-card-format),
-[puzzles](puzzles.md#7-card-format), [hazards](hazards.md#7-card-format) and
-[hints](hints.md#6-card-format).
+[puzzles](puzzles.md#7-card-format), [hazards](hazards.md#7-card-format),
+[hints](hints.md#6-card-format) and [quests](quests.md#3-card-envelope).
 
 `tools/content/schema.ts` parses each card with the `yaml` package and applies
 the Zod envelope in `tools/content/schema/shapes.ts`: `kind` enum, optional
@@ -50,6 +51,12 @@ Cross-artefact meaning belongs to the gates in §4, not the schema.
   Room cards carry no `aliases` (retired; movement is by direction);
   `retiredAliasFindings()` reports a lingering key instead of passing it
   silently.
+- **Actor states.** A top-level `specialDesc` key on an `actorStates` entry
+  is retired. `retiredSpecialDescFindings()` in
+  `tools/content/schema/findings.ts` reports one `shape` finding per
+  offending entry,
+  `Actor state '<id>' declares 'specialDesc', a retired key; remove the field`,
+  and the key is never silently passed or ignored.
 - **Scenery.** `rooms[].scenery` is optional, omitted when a room declares
   none. Each entry is `{ id, aliases, description }`
   ([areas.md §7](areas.md#7-card-format)). Scenery IDs carry the `scenery-`
@@ -162,12 +169,12 @@ generation before validation passes) is stated in §4.
 
 ## 3. Scaffolds
 
-`npm run content:scaffold -- <area-id>` writes the six cards (`rooms`,
-`npcs`, `quizzes`, `puzzles`, `hazards`, `hints`) for that area. Refusal is
-all-or-nothing: if any target exists, nothing is written and the refused files
-are listed, unless `--force` is given. The rooms card seeds `todo`
-placeholders for names, descriptions and a start room; the other five are
-empty collections annotated with their required fields and rule IDs.
+`npm run content:scaffold -- <area-id>` writes the seven cards (`rooms`,
+`npcs`, `quizzes`, `puzzles`, `hazards`, `hints`, `quests`) for that area.
+Refusal is all-or-nothing: if any target exists, nothing is written and the
+refused files are listed, unless `--force` is given. The rooms card seeds
+`todo` placeholders for names, descriptions and a start room; the other six
+are empty collections annotated with their required fields and rule IDs.
 
 Two optional flags describe a world explicitly:
 
@@ -189,14 +196,14 @@ receives only `definition.worldId` (the single-declaration rule in
 ## 4. Validation
 
 `npm run content:validate` parses every card, applies the Zod shapes and runs
-the nine gates in [validate.ts](../../tools/content/validate.ts): `content-ids`,
+the ten gates in [validate.ts](../../tools/content/validate.ts): `content-ids`,
 `quiz-content`, `puzzle-graph`, `world-graph`, `hint-content`,
-`hazard-content`, `npc-content`, `score-content` and `flag-graph`. Findings
-print as `path/to/file.yaml:entry — what is wrong — gate ID`, with a
-`warning:` marker on warning lines. Only an error-level finding fails the
-command. An absent `level` means error; warnings stay in the list and print,
-but never block `content:validate` or `content:generate`. The scoped-alias
-shadow rule is the only warning source.
+`hazard-content`, `npc-content`, `score-content`, `flag-graph` and
+`quest-content`. Findings print as
+`path/to/file.yaml:entry — what is wrong — gate ID`, with a `warning:` marker
+on warning lines. Only an error-level finding fails the command. An absent
+`level` means error; warnings stay in the list and print, but never block
+`content:validate` or `content:generate`.
 
 No card set is ready for review or generation until validation passes with no
 error-level findings (D5, V1). Validation is a structural gate before
@@ -210,8 +217,8 @@ checks, finding formats and verdicts live in
   in tests ([application-and-ui.md §3.3](application-and-ui.md#33-loading-and-validation)),
   so authoring, test and boot cannot drift for these four.
 - **Authoring-only** — `world-graph`, `quiz-content`, `hint-content`,
-  `npc-content` and `flag-graph` run at authoring time and again before
-  generation, never against the runtime bundle.
+  `npc-content`, `flag-graph` and `quest-content` run at authoring time and
+  again before generation, never against the runtime bundle.
 
 Stray-authoring-key, document `status` and `todo` checks run only on YAML. The
 stray-key walk inspects the card record, its `definition:` record and the
@@ -284,6 +291,7 @@ executable definition.
   `item-open` and `item-unlocked` consume `open:` and `unlocked:`, so an
   `open:` flag needs a card producer. A producer no card consumes is not a
   finding.
+- `quest-content`: see [quests.md §9](quests.md#9-validation).
 
 ## 5. Generation
 
@@ -392,3 +400,33 @@ as edge metadata (and a flag node), not a `requires-flag` edge; a specific
 one flag, the strongest wins (`FIELD_PRIORITY` in
 `tools/content/graph/types.ts` owns the ranking). A dangling target invents no
 node or edge. Each writer skill states its own graph check and query.
+
+## 9. Quest render
+
+`npm run content:render -- <area-id>` prints one area's `quests.yaml` joined
+with the card set as a Markdown reading view. It shares `parseCardSet` and
+`buildCatalogues` with `content:generate`, so it sees the same artefacts
+generation sees, and it writes no file unless `--out` is given.
+[quests.md §8](quests.md#8-renderer) owns the document's structure and
+finding behaviour.
+
+- **Modes.** The default is a full render. `--refs-only` prints headings and
+  refs without card prose, `--outline-only` prints the root arc and each
+  node's outline, and `--step <id>` or `--group <id>` narrows a full render
+  to one slice. A mode flag ignores a slice flag. `--out <path>` writes the
+  document instead of printing it, creating parent directories, and a
+  relative path resolves against the working directory.
+- **Actions come from cards only.** The Actions block derives from a refed
+  item's `targetedUses` rows, `targetedPuts` rows declared on a refed target
+  or naming a refed put item, and refed topics' prompts. No code-owned
+  interaction table is read, so a producer that lives only in code renders
+  no action line.
+- **Deterministic.** Output follows declaration order in the cards, with a
+  step's effective-room `targetedUses` rows first, carries no timestamps,
+  and is identical for identical input.
+
+A render failure exits 1 without writing output, printing `quest-content`
+findings for an absent or unresolved card and the parse findings for an
+unparseable `quests.yaml`. An authored empty `quests:` list instead renders
+`# <area-id>` and `No quests authored for this area.`; a slice flag against
+it fails as an unknown slice ID.

@@ -42,8 +42,6 @@ actorStates:
     stateDesc: >-
       The Custodian stands behind the tray with a stamp on a chain around one
       wrist. The face is patient. The tray is full.
-    specialDesc: >-
-      The Custodian waits by the request tray, stamp in hand.
 
 conversationTopics:
   - id: topic-ai-escape

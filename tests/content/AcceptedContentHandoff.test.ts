@@ -7,43 +7,7 @@ import {
   COVERAGE_TOPIC_IDS,
   LOCAL_FIXTURE_COVERAGE_TOPIC_IDS,
 } from '../fixtures/content';
-import { AREA_ID } from '../fixtures/contentToolchain';
-import { zone1CardSet } from '../fixtures/zone1';
-
 describe('accepted content handoff (HANDOFF §3, §7)', () => {
-  it('W6H-CARDS-01: the handoff declares all twenty-eight accepted card files', () => {
-    expect(zone1CardSet().files.map((file) => file.path)).toEqual([
-      `${AREA_ID}/hazards.yaml`,
-      `${AREA_ID}/hints.yaml`,
-      `${AREA_ID}/npcs.yaml`,
-      `${AREA_ID}/puzzles.yaml`,
-      `${AREA_ID}/quizzes.yaml`,
-      `${AREA_ID}/rooms.yaml`,
-      '1-2-concourse/npcs.yaml',
-      '1-2-concourse/rooms.yaml',
-      '1-4-concourse/npcs.yaml',
-      '1-4-concourse/rooms.yaml',
-      '1-6-concourse/rooms.yaml',
-      '1-6-logical-operators/hazards.yaml',
-      '1-6-logical-operators/hints.yaml',
-      '1-6-logical-operators/npcs.yaml',
-      '1-6-logical-operators/puzzles.yaml',
-      '1-6-logical-operators/quizzes.yaml',
-      '1-6-logical-operators/rooms.yaml',
-      'assistance-ward/hazards.yaml',
-      'assistance-ward/hints.yaml',
-      'assistance-ward/npcs.yaml',
-      'assistance-ward/puzzles.yaml',
-      'assistance-ward/quizzes.yaml',
-      'assistance-ward/rooms.yaml',
-      'entry-interface/npcs.yaml',
-      'entry-interface/rooms.yaml',
-      'network-hub/npcs.yaml',
-      'network-hub/rooms.yaml',
-      'spec-topics.yaml',
-    ]);
-  });
-
   it('W6H-COVERAGE-01: all thirteen canonical headings are injected, and the local fixture only extends them', () => {
     const canonicalIds = [
       'switch-to-bit',

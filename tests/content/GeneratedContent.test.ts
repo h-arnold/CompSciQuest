@@ -37,9 +37,22 @@ function zone1Cards(): ParsedCardSet {
 
 function zone1Generation(): GenerationResult {
   const result = generateContent(zone1Cards(), ZONE1_OPTIONS);
+  // Absent `level` means error (contracts.ts). The tenth gate,
+  // `quest-content` (quests.md §9), legitimately warns on the real tree
+  // (absent-area and ward unrefed-topic warnings); warnings never block
+  // generation, so only ERROR-level findings fail the build, and any
+  // warning on the real tree must be a `quest-content` warning.
+  const isError = (finding: GenerationResult['findings'][number]): boolean =>
+    (finding.level ?? 'error') === 'error';
   expect(
-    result.findings,
-    'the clean zone-1 card set must pass every generation gate',
+    result.findings.filter((finding) => isError(finding)),
+    'the clean zone-1 card set must have no ERROR-level findings',
+  ).toEqual([]);
+  expect(
+    result.findings.filter(
+      (finding) => !isError(finding) && finding.gate !== 'quest-content',
+    ),
+    'any warning on the real tree must be a quest-content warning',
   ).toEqual([]);
   expect(result.ok, 'generation must succeed for the clean card set').toBe(
     true,

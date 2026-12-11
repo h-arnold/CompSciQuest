@@ -286,6 +286,7 @@ export const QUIZZES_PATH = `${AREA_ID}/quizzes.yaml`;
 export const PUZZLES_PATH = `${AREA_ID}/puzzles.yaml`;
 export const HAZARDS_PATH = `${AREA_ID}/hazards.yaml`;
 export const HINTS_PATH = `${AREA_ID}/hints.yaml`;
+export const QUESTS_PATH = `${AREA_ID}/quests.yaml`;
 export const SPEC_TOPICS_PATH = 'spec-topics.yaml';
 
 const ROOMS_YAML = `kind: area
@@ -338,7 +339,6 @@ actors:
 actorStates:
   - id: actorstate-ready
     stateDesc: Ready to explain.
-    specialDesc: An archivist waits.
 
 conversationTopics:
   - id: topic-data-types
@@ -465,6 +465,33 @@ hintSequences:
     cooldownTurns: 2
 `;
 
+// A quest card exercising the passthrough entry shape: a group with chains, a
+// chain with steps and a step with refs. quests.md §3-§4 owns the envelope.
+export const QUESTS_YAML = `kind: quest
+areaId: ${AREA_ID}
+status: draft
+quests:
+  - id: quest-binary-hall
+    title: The Binary Hall
+    premise: The bins are unsorted and the samples disagree.
+    goal: The samples are sorted and the hall stands ordered.
+    outline: Sort the samples into their labelled bins.
+    startingPoint: The player arrives in the binary hall.
+    midpoint: The samples disagree with their bin labels.
+    payoff: The archive stands ordered and the hall is calm.
+    room: room-binary-hall
+    specTopics: [data-types]
+    teaching: data-types, AO1 taught, AO2 assessed in the quiz.
+    completesWith: puzzle-sort-types
+    steps:
+      - id: group-bins
+        narrativePoint: startingPoint
+        outline: Read each bin and sort its samples.
+        chains:
+          - { id: chain-integers, outline: Sort whole-number samples., steps: [{ id: step-integer-sample, outline: Put the whole number in its bin., refs: { items: [item-register-cache], puzzles: [puzzle-sort-types] } }] }
+          - { id: chain-strings, outline: Sort the text samples., steps: [{ id: step-string-sample, outline: Put the text in its bin., refs: { items: [item-register-cache], hazards: [hazard-overheat], hints: [hint-sort-types] } }] }
+`;
+
 const SPEC_TOPICS_YAML = `kind: spec-topics
 status: draft
 
@@ -551,6 +578,7 @@ export const GATE_NAMES = [
   'npc-content',
   'score-content',
   'flag-graph',
+  'quest-content',
 ] as const;
 
 // Generated output paths from content-toolchain.md §5 mapping table.

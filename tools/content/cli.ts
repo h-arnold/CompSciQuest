@@ -15,17 +15,23 @@ import process from 'node:process';
 import { pathToFileURL } from 'node:url';
 import type {
   CardFile,
+  CliRun,
   ContentIo,
   Finding,
   ValidationOptions,
 } from './contracts.ts';
 import { parseCardSet } from './schema.ts';
-import { asObjectArray, asText } from './gates/common.ts';
+import { asObjectArray, asText, finding } from './gates/common.ts';
 import { buildCatalogues } from './generate.ts';
 import { buildLineIndex, emitCatalogueIndexed } from './emit.ts';
 import { emitInteractionGraph, type InteractionGraphSources } from './graph.ts';
 import { scaffoldArea } from './scaffold.ts';
 import { validateCommand } from './validate.ts';
+import {
+  parseRenderArguments,
+  renderQuestArea,
+  RENDER_USAGE,
+} from './render.ts';
 
 const ROOT = process.cwd();
 const CONTENT_ROOT = nodePath.join(ROOT, 'docs', 'content');
@@ -42,10 +48,11 @@ const GRAPH_PATH = 'graphify-out/interactions/graph.json';
 const USAGE =
   'usage: content:validate | content:scaffold | content:generate | content:graph';
 
-export interface CliRun {
-  readonly stdout: readonly string[];
-  readonly stderr: readonly string[];
-  readonly exitCode: number;
+// --out resolution lives in exactly one place (quests-renderer plan §5.1):
+// absolute paths pass through, relative paths resolve against the root the
+// render branch passes.
+export function resolveOutPath(path: string, rootDirectory: string): string {
+  return nodePath.resolve(rootDirectory, path);
 }
 
 function yamlFiles(directory: string, prefix: string): readonly string[] {
@@ -71,7 +78,9 @@ function diskIo(): ContentIo {
       const isRootRelative =
         path.startsWith('graphify-out/') || path.startsWith('src/');
       const base = isRootRelative ? ROOT : CONTENT_ROOT;
-      const full = nodePath.join(base, path);
+      // Renderer writes are absolute by construction (resolveOutPath); every
+      // other caller stays relative and keeps the base logic above.
+      const full = nodePath.isAbsolute(path) ? path : nodePath.join(base, path);
       mkdirSync(nodePath.dirname(full), { recursive: true });
       writeFileSync(full, text, 'utf8');
     },
@@ -139,6 +148,107 @@ function worldOption(areaId: string, argv: readonly string[]) {
     : { id, startAreaId };
 }
 
+function renderCommand(
+  io: ContentIo,
+  areaId: string | undefined,
+  flags: readonly string[],
+): CliRun {
+  const stdout: string[] = [];
+  const stderr: string[] = [];
+  const parsedArguments = parseRenderArguments(areaId, flags);
+  if (!parsedArguments.ok) {
+    stderr.push(RENDER_USAGE);
+    return { stdout, stderr, exitCode: 1 };
+  }
+  const { args } = parsedArguments;
+  const questsPath = `${args.areaId}/quests.yaml`;
+  // Absence is checked before parsing so it takes precedence over every
+  // parse finding (quests.md §3, plan §5.1).
+  if (!io.exists(questsPath)) {
+    stderr.push(
+      ...findingLines([
+        finding(
+          questsPath,
+          args.areaId,
+          `no quests.yaml found for area '${args.areaId}'`,
+          'quest-content',
+        ),
+      ]),
+    );
+    return { stdout, stderr, exitCode: 1 };
+  }
+  const result = renderQuestArea(args, cardFilesOf(io));
+  if (result.exitCode !== 0) {
+    stderr.push(...findingLines(result.stderr));
+    return { stdout, stderr, exitCode: 1 };
+  }
+  if (args.out === undefined) {
+    stdout.push(...result.stdout);
+  } else {
+    const resolved = resolveOutPath(args.out, ROOT);
+    io.writeFile(resolved, result.stdout.join('\n'));
+    stdout.push(`wrote ${resolved}`);
+  }
+  return { stdout, stderr, exitCode: 0 };
+}
+
+function graphCommand(
+  io: ContentIo,
+  command: string,
+  options: ValidationOptions | undefined,
+  sources: InteractionGraphSources | undefined,
+): CliRun {
+  const stdout: string[] = [];
+  const stderr: string[] = [];
+  const parsed = parseCardSet({ files: cardFilesOf(io) });
+  if (parsed.findings.length > 0) {
+    stderr.push(...findingLines(parsed.findings));
+    return { stdout, stderr, exitCode: 1 };
+  }
+  const cards = {
+    cards: Object.entries(parsed.parsed).map(([path, data]) => ({
+      path,
+      data,
+    })),
+  };
+  const settings: ValidationOptions = {
+    topicOverlap: true,
+    ...options,
+    retiredKeywordFindings: false,
+  };
+  const build = buildCatalogues(cards, settings);
+  if (!build.ok) {
+    stderr.push(...findingLines(build.findings));
+    return { stdout, stderr, exitCode: 1 };
+  }
+  const emissions = build.outputs.map((output) => ({
+    path: output.path,
+    ...emitCatalogueIndexed({
+      name: output.name,
+      typeName: output.typeName,
+      importPath: output.importPath,
+      entries: build.catalogues[output.name],
+    }),
+  }));
+  const index = buildLineIndex(
+    emissions.map((emission) => ({
+      path: emission.path,
+      locations: emission.locations,
+    })),
+  );
+  const graph = emitInteractionGraph(build, index, sources);
+  io.writeFile(GRAPH_PATH, JSON.stringify(graph, undefined, 2));
+  if (command === 'generate') {
+    for (const emission of emissions) {
+      io.writeFile(emission.path, emission.text);
+    }
+    stdout.push(`generated ${String(emissions.length)} files`);
+  } else {
+    stdout.push(`wrote ${GRAPH_PATH}`);
+  }
+  return { stdout, stderr, exitCode: 0 };
+}
+
 export function runCli(
   argv: readonly string[],
   io: ContentIo,
@@ -160,9 +270,13 @@ export function runCli(
       stderr.push('usage: content:scaffold -- <area-id> [--force]');
       return { stdout, stderr, exitCode: 1 };
     }
+    const world = worldOption(areaId, flags);
     const result = scaffoldArea(
       areaId,
-      { force: flags.includes('--force'), world: worldOption(areaId, flags) },
+      {
+        force: flags.includes('--force'),
+        ...(world !== undefined && { world }),
+      },
       io,
     );
     stdout.push(
@@ -171,54 +285,12 @@ export function runCli(
     return { stdout, stderr, exitCode: 0 };
   }
 
+  if (command === 'render') {
+    return renderCommand(io, areaId, flags);
+  }
+
   if (command === 'graph' || command === 'generate') {
-    const parsed = parseCardSet({ files: cardFilesOf(io) });
-    if (parsed.findings.length > 0) {
-      stderr.push(...findingLines(parsed.findings));
-      return { stdout, stderr, exitCode: 1 };
-    }
-    const cards = {
-      cards: Object.entries(parsed.parsed).map(([path, data]) => ({
-        path,
-        data,
-      })),
-    };
-    const settings: ValidationOptions = {
-      topicOverlap: true,
-      ...options,
-      retiredKeywordFindings: false,
-    };
-    const build = buildCatalogues(cards, settings);
-    if (!build.ok) {
-      stderr.push(...findingLines(build.findings));
-      return { stdout, stderr, exitCode: 1 };
-    }
-    const emissions = build.outputs.map((output) => ({
-      path: output.path,
-      ...emitCatalogueIndexed({
-        name: output.name,
-        typeName: output.typeName,
-        importPath: output.importPath,
-        entries: build.catalogues[output.name],
-      }),
-    }));
-    const index = buildLineIndex(
-      emissions.map((emission) => ({
-        path: emission.path,
-        locations: emission.locations,
-      })),
-    );
-    const graph = emitInteractionGraph(build, index, sources);
-    io.writeFile(GRAPH_PATH, JSON.stringify(graph, undefined, 2));
-    if (command === 'generate') {
-      for (const emission of emissions) {
-        io.writeFile(emission.path, emission.text);
-      }
-      stdout.push(`generated ${String(emissions.length)} files`);
-    } else {
-      stdout.push(`wrote ${GRAPH_PATH}`);
-    }
-    return { stdout, stderr, exitCode: 0 };
+    return graphCommand(io, command, options, sources);
   }
 
   stderr.push(USAGE);
@@ -231,7 +303,7 @@ function main(): void {
     : undefined;
   const io = diskIo();
   const result = runCli(process.argv.slice(2), io, coverageOptions(io), {
-    interactionTablesText,
+    ...(interactionTablesText !== undefined && { interactionTablesText }),
   });
   for (const line of result.stdout) process.stdout.write(`${line}\n`);
   for (const line of result.stderr) process.stderr.write(`${line}\n`);

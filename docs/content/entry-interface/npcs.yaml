@@ -153,16 +153,10 @@ actorStates:
     stateDesc: >-
       A shape made from the attendance record waits for you. It looks pleased to
       see you. You're owed a proper welcome, and it means to give you one.
-    specialDesc: >-
-      A shape assembled from the attendance record waits among the cables. It
-      looks pleased, with your name at the top and a mark underneath.
   - id: actorstate-ai-grudging
     stateDesc: >-
       The revised entry is being written again in your favour. It'll go through
       every line, happily, if you ask.
-    specialDesc: >-
-      Reads out the revised record in a warm voice. It calls the whole thing a
-      small collection of good work.
 conversationTopics:
   - id: topic-ai-why-here
     actorId: npc-the-ai

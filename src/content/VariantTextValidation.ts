@@ -15,7 +15,7 @@ import { doesEntail, isExclusive } from '../core/rules/ConditionEntailment.ts';
 import { variantsOf } from './ConditionalText.ts';
 import { selfVisitProblems } from './SelfVisit.ts';
 
-type VariantOwnerKind = 'room' | 'item' | 'scenery' | 'topic';
+export type VariantOwnerKind = 'room' | 'item' | 'scenery' | 'topic';
 
 export type TextVariantEntry =
   | {
@@ -59,7 +59,7 @@ interface VariantField {
 // collection such as rooms[].scenery is walked by its own row. Adding a
 // variant-bearing field anywhere is one line here; every reader goes through
 // textVariantsOf() so no second walk exists.
-const VARIANT_TEXT_FIELDS: Readonly<
+export const VARIANT_TEXT_FIELDS: Readonly<
   Record<VariantOwnerKind, readonly VariantField[]>
 > = {
   room: [{ field: 'description' }],
@@ -97,7 +97,7 @@ function asRecord(
 
 // Walks a dotted registry path through nested records; a missing or non-record
 // holder yields undefined, matching the old hand-walked item fields.
-function fieldValue(
+export function fieldValue(
   owner: Readonly<Record<string, unknown>>,
   path: string,
 ): unknown {

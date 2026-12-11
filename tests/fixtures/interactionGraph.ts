@@ -450,7 +450,7 @@ export function graphCardSet(): CardSet {
       data: parse(`{
         "kind":"npc",
         "actors":[{"id":"npc-archivist","aliases":["archivist"],"initialStateId":"actorstate-ready"}],
-        "actorStates":[{"id":"actorstate-ready","stateDesc":"Ready.","specialDesc":"Waits."}],
+        "actorStates":[{"id":"actorstate-ready","stateDesc":"Ready."}],
         "conversationTopics":[
           {"id":"topic-data-types","actorId":"npc-archivist","match":{"kind":"askTell","objectIds":["data-types"]},"isActive":{"kind":"all","of":[{"kind":"not","of":{"kind":"flag-set","flag":"data-types-known"}},{"kind":"in-room","roomId":"room-binary-hall"},{"kind":"actor-state","actorId":"npc-archivist","stateId":"actorstate-ready"}]},"responses":["Types sort the world."],"strategy":{"kind":"once"},"effects":[{"kind":"enter-node","actorId":"npc-archivist","nodeId":"node-data-types"},{"kind":"set-flag","flag":"topic-opened","value":true},{"kind":"set-actor-state","actorId":"npc-archivist","stateId":"actorstate-ready"}],"prompt":"(You could ask about data types.)"},
           {"id":"topic-give-token","actorId":"npc-archivist","match":{"kind":"give","itemIds":["item-register-cache"]},"isActive":{"kind":"flag-set","flag":"bins-labelled"},"responses":["Taken."],"strategy":{"kind":"once"},"effects":[{"kind":"grant-item","itemId":"item-sort-plate"},{"kind":"set-actor-state","actorId":"npc-archivist","stateId":"actorstate-ready"},{"kind":"exit-node","actorId":"npc-archivist"},{"kind":"start-quiz","quizId":"quiz-data-types","actorId":"npc-archivist"}],"prompt":"(You could hand over the cache.)"},

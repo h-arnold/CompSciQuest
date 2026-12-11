@@ -337,9 +337,7 @@ export function makeBundle(
       },
     ]),
     actors: catalogueOf([{ id: 'npc-1', aliases: [], initialStateId: 'idle' }]),
-    actorStates: catalogueOf([
-      { id: 'idle', stateDesc: 'Waiting.', specialDesc: 'A waiting figure.' },
-    ]),
+    actorStates: catalogueOf([{ id: 'idle', stateDesc: 'Waiting.' }]),
     quizzes: catalogueOf([
       {
         id: 'quiz-1',

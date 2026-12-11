@@ -20,7 +20,7 @@ body's cross-cutting reading list applies.
 - **Thin.** A structurally valid card that passes every gate: each actor's
   pinned profile recorded in its `authoring:` fields at
   [Profile depth](../../../docs/developer/npcs.md#profile-depth); actor
-  states with real `stateDesc` and `specialDesc`; every topic with a real
+  states with a real `stateDesc`; every topic with a real
   match, `isActive`, strategy, effects and a non-blank `prompt`; every
   authored topic and node bound with `actorId`; an in-character catch-all per
   actor; `defaultTopicId` on every node; an unproduced node marked

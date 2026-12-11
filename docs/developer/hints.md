@@ -290,3 +290,16 @@ let the editor resolve it.
 The `hint-content` authoring gate checks 2–4 ascending levels, unlock keys from
 the counter namespaces, resolving targets, non-revealing text and a zero or
 absent penalty ([content-toolchain.md §4](content-toolchain.md#4-validation)).
+
+The non-revealing-text check does not trip on a straight-double-quoted span in
+a level when the quoted contents equal, in full and case-preserved, the
+parenthesis-stripped prompt of an authored conversation topic in the same
+card set, whether the topic is declared in `conversationTopics` or nested in
+`conversationNodes`. Text outside such a span is pattern-tested normally, so
+unquoted answer-revealing prose, quoted prose that is not an exact authored
+prompt, and a partial prompt quote are reported when they trip the pattern, in
+assessed and non-assessed ladders alike. The allowance covers that exact form
+only: single or curly quotes, a case-changed quote, the
+authored-parenthesised form inside quotes, and a `menuLabel`-truncated form
+are pattern-tested as ordinary text, and a truncated quote that trips no
+pattern alternative still validates.

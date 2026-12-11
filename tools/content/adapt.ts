@@ -80,15 +80,18 @@ function isTrue(value: unknown): boolean {
   return value === true;
 }
 
-// A plain string or a block with a string default and an array of variants
-// is preserved unchanged; anything else yields undefined so the caller can
-// apply its existing fallback ('' for a description, omission otherwise)
-// and the schema finding stays the only report for a malformed card.
+// A plain string or a block with an array of variants is preserved
+// unchanged, even when the block authors no string default: the renderer
+// catalogue must carry defaultless blocks so their variants print (with
+// an empty Default label on a no-selection repeat). Anything else yields
+// undefined so the caller can apply its existing fallback ('' for a
+// description, omission otherwise). A missing or non-string default
+// stays a malformed card for the schema and validator findings to
+// report, and the adapter still never throws.
 export function variantTextOf(value: unknown): unknown {
   if (typeof value === 'string') return value;
   const record = asRecord(value);
   if (record === undefined) return undefined;
-  if (typeof record['default'] !== 'string') return undefined;
   return Array.isArray(record['variants']) ? value : undefined;
 }
 
@@ -325,17 +328,20 @@ export function bundleOf(cards: ParsedCardSet): ContentBundle {
             description: descriptionOf(item['description']),
             initialRoom: text(item['initialRoom']),
             // Preserve the optional §5.2 refusal only when the card supplies a
-            // plain string or a well-formed variant block; never materialise an
-            // explicit `undefined` under exactOptionalPropertyTypes.
+            // plain string or a record whose variants is an array (including a
+            // missing or non-string default, which the schema finding
+            // reports); never materialise an explicit `undefined` under
+            // exactOptionalPropertyTypes.
             ...(refusalText !== undefined && {
               refusalText: refusalText as string,
             }),
             ...(useText && { useText }),
             ...(interactionText && { interactionText }),
             // Preserve the optional §5.2 unlock success prose only when the card
-            // supplies a plain string or a well-formed variant block; never
-            // materialise an explicit `undefined` under
-            // exactOptionalPropertyTypes.
+            // supplies a plain string or a record whose variants is an array
+            // (including a missing or non-string default, which the schema
+            // finding reports); never materialise an explicit `undefined`
+            // under exactOptionalPropertyTypes.
             ...(unlockText !== undefined && {
               unlockText: unlockText as string,
             }),

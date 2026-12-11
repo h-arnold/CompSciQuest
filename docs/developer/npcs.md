@@ -218,7 +218,7 @@ and implement it with the fields the T rows and [§8](#8-npc-card-format) define
 | Push a question the player must answer before the talk moves on            | A node entered from the producing topic, with `defaultTopicId` repeating the prompt and the node's menu topics carrying the answers                             | T3, [§5](#5-conversation-nodes)                                          |
 | Give the beat several of its own answers before it closes                  | The same node with `isSticky: true` and the reason in `authoring.note`                                                                                          | T3                                                                       |
 | Confine a topic to the node it serves                                      | `in-node` in the topic's `isActive`, because node membership is priority, not exclusivity ([§5](#5-conversation-nodes))                                         | T2, [§10.1](#101-free-text-topic-overlap-proof)                          |
-| Change how the actor presents from then on                                 | A further actor state reached with `set-actor-state`, which changes `stateDesc` and `specialDesc`                                                               | [§2](#2-model), [§7](#7-state-events-and-ui)                             |
+| Change how the actor presents from then on                                 | A further actor state reached with `set-actor-state`, which changes `stateDesc`                                                                                 | [§2](#2-model), [§7](#7-state-events-and-ui)                             |
 | Hand an object over permanently, present one, or hand the player to a quiz | A `give` topic with `transfer-item`, a `show` topic with no `transfer-item` effect, or a `start-quiz` topic that records the state the quiz leaves the actor in | [§4 step 6](#4-conversation-flow), [§6](#6-link-to-quiz-combat)          |
 | Make every repeat carry something new                                      | The strategy that satisfies A6: `once` ends the topic, `sequence` advances, `rotating` cycles                                                                   | A6                                                                       |
 | Answer a question the actor has no topic for                               | A default catch all with empty `objectIds` that the menu lists and an idle `talk-to` speaks, which every actor must carry                                       | T4, A6, [§3](#3-commands-and-topic-resolution), [§8](#8-npc-card-format) |
@@ -258,7 +258,6 @@ Conversation is authored as actors, actor states, topics and nodes.
 export interface ActorState {
   readonly id: string; // e.g. 'idle', 'ready', 'hostile'
   readonly stateDesc: string; // current-state actor examine text (emitted verbatim)
-  readonly specialDesc: string; // shown in the room listing
   readonly onEnter?: readonly Effect[];
   readonly onExit?: readonly Effect[];
 }
@@ -595,7 +594,6 @@ actors:
 actorStates:
   - id: actorstate-ready
     stateDesc: ...
-    specialDesc: ...
     # onEnter: [...] # optional; the ready state declares no greeting
 
 conversationTopics:

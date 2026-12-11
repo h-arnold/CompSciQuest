@@ -36,7 +36,7 @@ and writing rules.
 | [content-toolchain.md](content-toolchain.md)       | YAML authoring format, review labels, D/V1 rules, scaffolds, Zod shapes, validator, generator, committed generated TypeScript and the derived interaction graph. |
 | [coverage-rules.md](coverage-rules.md)             | Coverage rules: topic registration (P1), the three-beat rule (P2), evidence before `covered`, and `spec-topics.yaml` as the coverage authority.                  |
 | [writer-agent-pattern.md](writer-agent-pattern.md) | The three layers of content writing — writer agent file, contract document, cross-cutting rules — and the templates for the first two.                           |
-| [quests.md](quests.md)                             | Quest card contract (draft): area quest, group and subquest shape, narrative fields, references, renderer and the `quest-content` gate.                          |
+| [quests.md](quests.md)                             | Quest card contract: area quest, group and subquest shape, narrative fields, references, renderer and the `quest-content` gate.                                  |
 
 The W1–W7 workflow and its gates live in `agents/content-editor.md`.
 Content rules live in `docs/content/world-design.md`,

@@ -330,7 +330,7 @@ const PUT_UNSUPPORTED_KEYS: readonly string[] = [
 
 // targeted-puts.md §2.4: destructive means the shorthand, an explicit removal
 // of the put item, or a transfer away from the player.
-function isPutDestructive(
+export function isPutDestructive(
   row: Record<string, unknown>,
   effects: readonly Record<string, unknown>[],
 ): boolean {
