@@ -11,7 +11,7 @@ narrative principles own voice and frame, and
 | Command                              | Does                                                               |
 | ------------------------------------ | ------------------------------------------------------------------ |
 | `npm run content:scaffold -- <area>` | Write the seven YAML cards for an area (§3).                       |
-| `npm run content:validate`           | Parse every card and run the schema checks and nine gates (§4).    |
+| `npm run content:validate`           | Parse every card and run the schema checks and ten gates (§4).     |
 | `npm run content:generate`           | Validate, then emit the committed TypeScript catalogues (§5).      |
 | `npm run content:graph`              | Validate, then emit only the interaction graph (§8).               |
 | `npm run content:render -- <area>`   | Render one area's quests as a Markdown reading view (§9).          |
@@ -196,14 +196,14 @@ receives only `definition.worldId` (the single-declaration rule in
 ## 4. Validation
 
 `npm run content:validate` parses every card, applies the Zod shapes and runs
-the nine gates in [validate.ts](../../tools/content/validate.ts): `content-ids`,
+the ten gates in [validate.ts](../../tools/content/validate.ts): `content-ids`,
 `quiz-content`, `puzzle-graph`, `world-graph`, `hint-content`,
-`hazard-content`, `npc-content`, `score-content` and `flag-graph`. Findings
-print as `path/to/file.yaml:entry — what is wrong — gate ID`, with a
-`warning:` marker on warning lines. Only an error-level finding fails the
-command. An absent `level` means error; warnings stay in the list and print,
-but never block `content:validate` or `content:generate`. The scoped-alias
-shadow rule is the only warning source.
+`hazard-content`, `npc-content`, `score-content`, `flag-graph` and
+`quest-content`. Findings print as
+`path/to/file.yaml:entry — what is wrong — gate ID`, with a `warning:` marker
+on warning lines. Only an error-level finding fails the command. An absent
+`level` means error; warnings stay in the list and print, but never block
+`content:validate` or `content:generate`.
 
 No card set is ready for review or generation until validation passes with no
 error-level findings (D5, V1). Validation is a structural gate before
@@ -217,8 +217,8 @@ checks, finding formats and verdicts live in
   in tests ([application-and-ui.md §3.3](application-and-ui.md#33-loading-and-validation)),
   so authoring, test and boot cannot drift for these four.
 - **Authoring-only** — `world-graph`, `quiz-content`, `hint-content`,
-  `npc-content` and `flag-graph` run at authoring time and again before
-  generation, never against the runtime bundle.
+  `npc-content`, `flag-graph` and `quest-content` run at authoring time and
+  again before generation, never against the runtime bundle.
 
 Stray-authoring-key, document `status` and `todo` checks run only on YAML. The
 stray-key walk inspects the card record, its `definition:` record and the
@@ -291,6 +291,7 @@ executable definition.
   `item-open` and `item-unlocked` consume `open:` and `unlocked:`, so an
   `open:` flag needs a card producer. A producer no card consumes is not a
   finding.
+- `quest-content`: see [quests.md §9](quests.md#9-validation).
 
 ## 5. Generation
 

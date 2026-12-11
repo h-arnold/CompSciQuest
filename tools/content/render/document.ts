@@ -43,7 +43,7 @@ import {
   type GroupNode,
   type QuestNode,
   type StepNode,
-} from './model.ts';
+} from './modelTypes.ts';
 
 export type RenderMode = 'full' | 'refs-only' | 'outline-only';
 

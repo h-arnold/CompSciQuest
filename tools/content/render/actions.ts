@@ -18,7 +18,7 @@ import {
   type RenderIndex,
 } from './index.ts';
 import { targetLabel, topicPrompt } from './artefacts/labels.ts';
-import type { StepNode } from './model.ts';
+import type { StepNode } from './modelTypes.ts';
 import { targetedRowKey, type RowCredits } from './producers.ts';
 
 interface DeclaredRow {

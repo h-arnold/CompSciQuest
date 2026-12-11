@@ -10,7 +10,7 @@ import type { Condition } from '../../../src/core/rules/Condition';
 import { asRecord, asText, stringList } from '../gates/common.ts';
 import { conditionText, effectText } from './conditions.ts';
 import { type IndexEntry, type RenderIndex } from './index.ts';
-import type { QuestNode, StepNode } from './model.ts';
+import type { QuestNode, StepNode } from './modelTypes.ts';
 import {
   effectRecords,
   isCandidateStep,
@@ -371,7 +371,7 @@ function runWalk(
 // The flags a step's traced entry facts hold, by step ID. A targetedUses
 // row's `requires` is judged against these, never against the step's own
 // production, so a producer inside the step never satisfies its own row.
-function entryFlagsOf(
+export function entryFlagsOf(
   snapshots: ReadonlyMap<string, FactSnapshot>,
 ): ReadonlyMap<string, ReadonlySet<string>> {
   const flags = new Map<string, ReadonlySet<string>>();

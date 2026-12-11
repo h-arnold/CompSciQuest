@@ -4,7 +4,15 @@
 // card targetedPuts rows by (room ID, scenery ID).
 
 import type { ParsedCardSet } from '../contracts.ts';
-import type { BuiltCatalogues } from '../generate.ts';
+import type { BuiltCatalogues } from '../catalogues.ts';
+
+// The index reads only the assembled catalogues and their card paths, so a
+// caller with that pair (a full build or the gate's bare assembly) shares
+// this one builder without a validation round-trip.
+export type RenderIndexSource = Pick<
+  BuiltCatalogues,
+  'catalogues' | 'cardPaths'
+>;
 import { asObjectArray, asText, stringList } from '../gates/common.ts';
 
 export const REF_SLOTS = [
@@ -66,7 +74,7 @@ function mapOf(
 // rows verbatim so later Actions derivation can reach them through the
 // canonical entry.
 function sceneryMap(
-  build: BuiltCatalogues,
+  build: RenderIndexSource,
   cards: ParsedCardSet,
 ): ReadonlyMap<string, IndexEntry> {
   const rawScenery = new Map<string, readonly Record<string, unknown>[]>();
@@ -119,7 +127,7 @@ function joinQuizQuestions(
 }
 
 export function buildRenderIndex(
-  build: BuiltCatalogues,
+  build: RenderIndexSource,
   cards: ParsedCardSet,
 ): RenderIndex {
   const { catalogues, cardPaths } = build;

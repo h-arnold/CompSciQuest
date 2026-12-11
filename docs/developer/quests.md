@@ -7,10 +7,12 @@ or reviewer can see how rooms, items, scenery, actors, topics, puzzles,
 quizzes, hazards and hints combine before relying on any one card in
 isolation.
 
-**Status:** The `quest` schema kind, the scaffold file and the Markdown
-renderer are implemented. The `quest-content` validation gate and the Boole
-Study pilot `quests.yaml` are still pending, and no `quests.yaml` exists in the
-card set yet. The §9 gate rules are settled design, not yet enforced.
+**Status:** The `quest` schema kind, the scaffold and the Markdown renderer
+are implemented. The `quest-content` gate is implemented as the tenth gate
+in `content:validate` (§9). The Assistance Ward pilot `quests.yaml` exists
+at `status: reviewed`; no Boole Study `quests.yaml` exists. Additional
+implemented gate checks exist whose defect classification is pending user
+decision.
 
 Rule map: [purpose and limits](#1-purpose-and-limits), [model](#2-model),
 [card envelope](#3-card-envelope), [root narrative fields](#4-root-narrative-fields),
@@ -358,7 +360,8 @@ walkthrough trace. The same applies to the burner steps: `or-burner-lit`
 currently comes from code-owned `AUTHORED_USES` rows that predate card
 `targetedUses`. The intended form in the example is card `targetedUses`
 rows (use a burner on the kettle, §8), so using the example in content also
-requires that migration. No pilot `quests.yaml` is created by this contract.
+requires that migration. No Boole pilot `quests.yaml` is created by this
+contract.
 Within the trace, refs pin AND's and OR's before and recruited states. The
 tea towel step sets `pop-quiz-muffled`, and the later ring step in the same
 chain is where the hand bell's muffled text variants annotate as selected,

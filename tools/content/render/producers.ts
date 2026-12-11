@@ -17,7 +17,7 @@ import {
 } from '../gates/common.ts';
 import type { Atom } from './facts.ts';
 import type { IndexEntry, RenderIndex } from './index.ts';
-import type { StepNode } from './model.ts';
+import type { StepNode } from './modelTypes.ts';
 
 // The P §5.5 producer table: the effect kinds each producer artefact may
 // contribute. A kind outside its producer's row is not traced.

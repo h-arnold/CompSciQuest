@@ -16,95 +16,45 @@ import {
   kindOf,
   referenceMap as referenceMap,
   REF_SLOTS,
-  type ReferenceSlot as ReferenceSlot,
   type RenderIndex,
 } from './index.ts';
-
-export const NARRATIVE_POINTS = [
-  'startingPoint',
-  'midpoint',
-  'payoff',
-] as const;
-
-export type NarrativePoint = (typeof NARRATIVE_POINTS)[number];
-
-export type References = Readonly<Record<ReferenceSlot, readonly string[]>>;
-
-export interface StepNode {
-  readonly kind: 'step';
-  readonly id: string;
-  readonly title?: string;
-  readonly outline: string;
-  readonly effectiveRoom: string;
-  readonly effectiveNarrativePoint?: NarrativePoint;
-  readonly refs: References;
-}
-
-export interface ChainNode {
-  readonly kind: 'chain';
-  readonly id: string;
-  readonly title?: string;
-  readonly outline: string;
-  readonly effectiveRoom: string;
-  readonly effectiveNarrativePoint?: NarrativePoint;
-  readonly steps: readonly StepNode[];
-}
-
-export interface GroupNode {
-  readonly kind: 'group';
-  readonly id: string;
-  readonly title?: string;
-  readonly outline: string;
-  // The room the group itself authors, when it authors one. Inheritance
-  // still decides the effective room for its chains and steps (F6).
-  readonly declaredRoom?: string;
-  readonly effectiveRoom: string;
-  readonly effectiveNarrativePoint?: NarrativePoint;
-  readonly hazards: readonly string[];
-  readonly chains: readonly ChainNode[];
-}
-
-export type EntryNode = GroupNode | StepNode;
-
-export interface QuestNode {
-  readonly id: string;
-  readonly title: string;
-  readonly premise: string;
-  readonly goal: string;
-  readonly outline: string;
-  readonly startingPoint: string;
-  readonly midpoint: string;
-  readonly payoff: string;
-  readonly room: string;
-  readonly specTopics: readonly string[];
-  readonly teaching?: string;
-  readonly completesWith: string;
-  readonly notYetRefed: boolean;
-  readonly hazards: readonly string[];
-  readonly entries: readonly EntryNode[];
-}
-
-export interface WalkOptions {
-  // Expanding renders (full and slice) resolve completesWith; refs-only and
-  // outline-only do not (plan §5.4).
-  readonly resolveCompletesWith: boolean;
-  // Appearance is a full-render-only check (plan §5.4).
-  readonly checkFinalStepAppearance: boolean;
-}
-
-export interface QuestModel {
-  readonly quests: readonly QuestNode[];
-  readonly findings: readonly Finding[];
-}
+import {
+  NARRATIVE_POINTS,
+  type ChainNode,
+  type EntryNode,
+  type GroupNode,
+  type NarrativePoint,
+  type QuestCardStatus,
+  type QuestModel,
+  type QuestNode,
+  type References,
+  type StepNode,
+  type WalkOptions,
+} from './modelTypes.ts';
 
 interface Context {
   readonly index: RenderIndex;
   readonly path: string;
   readonly findings: Finding[];
+  readonly status?: QuestCardStatus;
 }
 
 function report(context: Context, entry: string, message: string): void {
   context.findings.push(finding(context.path, entry, message, 'quest-content'));
+}
+
+// Gate-mode report (quests.md §9): draft downgrades the status-gated
+// findings to warnings; reviewed and approved keep the error contract.
+function reportStatus(context: Context, entry: string, message: string): void {
+  context.findings.push(
+    finding(
+      context.path,
+      entry,
+      message,
+      'quest-content',
+      context.status === 'draft' ? 'warning' : undefined,
+    ),
+  );
 }
 
 function requiredText(
@@ -120,12 +70,68 @@ function requiredText(
   return value;
 }
 
+// A blank completesWith is a required-text error in the renderer and a
+// status-gated finding in the gate (draft warns, §9).
+function completesWithOf(
+  context: Context,
+  entry: string,
+  raw: Record<string, unknown>,
+): string {
+  const value = asText(raw['completesWith']);
+  if (value.trim().length === 0) {
+    if (context.status === undefined) {
+      report(context, entry, "missing or blank 'completesWith'");
+    } else {
+      reportStatus(context, entry, "missing or blank 'completesWith'");
+    }
+  }
+  return value;
+}
+
+function checkBlankId(context: Context, entry: string, id: string): void {
+  if (id.trim().length === 0) {
+    report(context, entry, "missing or blank 'id'");
+  }
+}
+
 function optionalText(
   raw: Record<string, unknown>,
   field: string,
 ): string | undefined {
   const value = asText(raw[field]);
   return value.length === 0 ? undefined : value;
+}
+
+// A present-but-blank node title is an error per node; an omitted title is
+// silent (the root title keeps its own required-text check in walkQuest).
+function checkBlankTitle(
+  context: Context,
+  entry: string,
+  raw: Record<string, unknown>,
+): void {
+  if (Object.hasOwn(raw, 'title') && asText(raw['title']).trim().length === 0) {
+    report(context, entry, "blank 'title'");
+  }
+}
+
+// The record entries of one `steps`/`chains` list: one finding per
+// non-record entry, named by the parent entry and the list.
+function recordEntries(
+  context: Context,
+  entry: string,
+  list: string,
+  value: unknown,
+): readonly Record<string, unknown>[] {
+  const out: Record<string, unknown>[] = [];
+  for (const item of asArray(value)) {
+    const child = asRecord(item);
+    if (child === undefined) {
+      report(context, entry, `non-record entry in '${list}'`);
+    } else {
+      out.push(child);
+    }
+  }
+  return out;
 }
 
 function narrativePointOf(
@@ -160,6 +166,36 @@ function roomOf(
   return declared;
 }
 
+// One slot's ids as written. A bare-string slot and each object, boolean
+// or null entry in a slot list are one finding per malformed entry; finite
+// numbers keep the stringList stringify behaviour and then fail to resolve
+// below like any other unresolvable id.
+function referenceSlotIds(
+  context: Context,
+  entry: string,
+  slot: string,
+  value: unknown,
+): readonly string[] {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) {
+    if (typeof value === 'string' && value.length > 0) {
+      report(context, entry, `${slot} ref slot must be a list of ids`);
+    }
+    return [];
+  }
+  const ids: string[] = [];
+  for (const item of value) {
+    if (typeof item === 'string') {
+      if (item.length > 0) ids.push(item);
+    } else if (typeof item === 'number' && Number.isFinite(item)) {
+      ids.push(String(item));
+    } else {
+      report(context, entry, `${slot} ref entry must be an id string`);
+    }
+  }
+  return ids;
+}
+
 function referencesOf(
   context: Context,
   raw: Record<string, unknown>,
@@ -168,7 +204,7 @@ function referencesOf(
   const source = asRecord(raw['refs']) ?? {};
   const references: Record<string, readonly string[]> = {};
   for (const slot of REF_SLOTS) {
-    const ids = stringList(source[slot]);
+    const ids = referenceSlotIds(context, entry, slot, source[slot]);
     for (const id of ids) {
       if (referenceMap(context.index, slot).has(id)) continue;
       const other = kindOf(context.index, id);
@@ -201,7 +237,9 @@ function hazardsOf(
   return hazards;
 }
 
-function finalCandidates(entries: readonly EntryNode[]): readonly StepNode[] {
+export function finalCandidates(
+  entries: readonly EntryNode[],
+): readonly StepNode[] {
   const last = entries.at(-1);
   if (last === undefined) return [];
   if (last.kind === 'step') return [last];
@@ -225,6 +263,7 @@ function walkStep(
 ): StepNode {
   const id = asText(raw['id']);
   const entry = id.length > 0 ? id : 'step';
+  checkBlankId(context, entry, id);
   const outline = requiredText(context, entry, raw, 'outline');
   const room = roomOf(context, entry, raw, inheritedRoom);
   const declared = narrativePointOf(
@@ -252,6 +291,7 @@ function walkStep(
     report(context, entry, 'a step may not contain child entries');
   }
   const point = declared ?? inheritedPoint;
+  checkBlankTitle(context, entry, raw);
   const title = optionalText(raw, 'title');
   return {
     kind: 'step',
@@ -272,6 +312,7 @@ function walkChain(
 ): ChainNode {
   const id = asText(raw['id']);
   const entry = id.length > 0 ? id : 'chain';
+  checkBlankId(context, entry, id);
   const outline = requiredText(context, entry, raw, 'outline');
   const declared = narrativePointOf(
     context,
@@ -292,18 +333,30 @@ function walkChain(
   }
   const point = declared ?? inheritedPoint;
   const room = roomOf(context, entry, raw, inheritedRoom);
-  const steps = asArray(raw['steps']).flatMap((value) => {
-    const child = asRecord(value);
-    if (child === undefined) return [];
-    if (Array.isArray(child['chains'])) {
-      report(context, asText(child['id']) || 'chain', 'a group may not nest');
-      return [];
-    }
-    return [walkStep(context, child, room, point, true)];
-  });
+  if (Array.isArray(raw['chains']) && Array.isArray(raw['steps'])) {
+    report(context, entry, "a chain may not carry both 'chains' and 'steps'");
+  }
+  const steps = recordEntries(context, entry, 'steps', raw['steps']).flatMap(
+    (child) => {
+      if (Array.isArray(child['chains'])) {
+        report(context, asText(child['id']) || 'chain', 'a group may not nest');
+        return [];
+      }
+      if (Array.isArray(child['steps'])) {
+        report(
+          context,
+          asText(child['id']) || 'chain',
+          "a step may not contain child entries in 'steps'",
+        );
+        return [];
+      }
+      return [walkStep(context, child, room, point, true)];
+    },
+  );
   if (steps.length === 0) {
     report(context, entry, 'a chain needs at least one step');
   }
+  checkBlankTitle(context, entry, raw);
   const title = optionalText(raw, 'title');
   return {
     kind: 'chain',
@@ -323,19 +376,23 @@ function walkGroup(
 ): GroupNode {
   const id = asText(raw['id']);
   const entry = id.length > 0 ? id : 'group';
+  checkBlankId(context, entry, id);
   const outline = requiredText(context, entry, raw, 'outline');
   const point = narrativePointOf(context, entry, raw['narrativePoint'], true);
   const declaredRoomText = asText(raw['room']);
   const room = roomOf(context, entry, raw, inheritedRoom);
-  const chains = asArray(raw['chains']).flatMap((value) => {
-    const child = asRecord(value);
-    if (child === undefined) return [];
-    if (Array.isArray(child['chains'])) {
-      report(context, asText(child['id']) || 'group', 'a group may not nest');
-      return [];
-    }
-    return [walkChain(context, child, room, point)];
-  });
+  if (Array.isArray(raw['chains']) && Array.isArray(raw['steps'])) {
+    report(context, entry, "a group may not carry both 'chains' and 'steps'");
+  }
+  const chains = recordEntries(context, entry, 'chains', raw['chains']).flatMap(
+    (child) => {
+      if (Array.isArray(child['chains'])) {
+        report(context, asText(child['id']) || 'group', 'a group may not nest');
+        return [];
+      }
+      return [walkChain(context, child, room, point)];
+    },
+  );
   if (chains.length < 2) {
     report(
       context,
@@ -343,6 +400,7 @@ function walkGroup(
       `a group needs at least two chains, found ${chains.length}`,
     );
   }
+  checkBlankTitle(context, entry, raw);
   const title = optionalText(raw, 'title');
   return {
     kind: 'group',
@@ -361,6 +419,7 @@ function walkEntries(
   context: Context,
   rawEntries: readonly unknown[],
   room: string,
+  questEntry: string,
 ): readonly EntryNode[] {
   const entries: EntryNode[] = [];
   let previous = -1;
@@ -376,14 +435,14 @@ function walkEntries(
     }
     previous = Math.max(previous, rank);
   };
-  for (const value of rawEntries) {
-    const raw = asRecord(value);
-    if (raw === undefined) continue;
+  for (const raw of recordEntries(context, questEntry, 'steps', rawEntries)) {
     const entry = asText(raw['id']) || 'entry';
     if (Array.isArray(raw['chains'])) {
       const group = walkGroup(context, raw, room);
       ordered(entry, group.effectiveNarrativePoint);
       entries.push(group);
+    } else if (entry.startsWith('group-') && raw['steps'] === undefined) {
+      report(context, entry, "a group entry needs a 'chains' list");
     } else if (raw['steps'] === undefined) {
       const step = walkStep(context, raw, room, undefined, false);
       ordered(entry, step.effectiveNarrativePoint);
@@ -401,7 +460,9 @@ function checkSpecTopics(
   raw: Record<string, unknown>,
 ): readonly string[] {
   const specTopics = stringList(raw['specTopics']);
-  if (!Array.isArray(raw['specTopics'])) {
+  // An absent list and an authored empty list are the same finding (§9 via
+  // QG-09): neither names a spec topic.
+  if (!Array.isArray(raw['specTopics']) || specTopics.length === 0) {
     report(context, entry, "missing 'specTopics'");
   }
   for (const topic of specTopics) {
@@ -412,9 +473,12 @@ function checkSpecTopics(
   return specTopics;
 }
 
-// Returns whether a final-candidate step refs the completing artefact. The
-// resolution check is expanding-render only; appearance is full-render only
-// (plan §5.4).
+// Returns whether a final-candidate step refs the completing artefact. In
+// the renderer the resolution check is expanding-render only and appearance
+// is full-render only (plan §5.4), with a skeleton or zero-entry quest
+// rendering as not yet refed. In gate mode both checks always run — a
+// missing appearance is a finding even with no final candidate — and the
+// level follows the card status (§9).
 function isCompletingReferencePresent(
   context: Context,
   entry: string,
@@ -426,25 +490,26 @@ function isCompletingReferencePresent(
   const hasCompletingReference =
     completesWith.length > 0 &&
     candidates.some((step) => hasProofReference(step, completesWith));
-  if (completesWith.length === 0) return false;
-  if (
-    options.resolveCompletesWith &&
-    !context.index.puzzles.has(completesWith) &&
-    !context.index.quizzes.has(completesWith)
-  ) {
-    report(
-      context,
-      entry,
-      `completesWith '${completesWith}' does not resolve to a puzzle or quiz`,
-    );
+  if (completesWith.trim().length === 0) return false;
+  const isGate = options.status !== undefined;
+  const resolves =
+    context.index.puzzles.has(completesWith) ||
+    context.index.quizzes.has(completesWith);
+  if (!resolves && (isGate || options.resolveCompletesWith)) {
+    const message = `completesWith '${completesWith}' does not resolve to a puzzle or quiz`;
+    if (isGate) {
+      reportStatus(context, entry, message);
+    } else {
+      report(context, entry, message);
+    }
   }
-  const isMissingFinalReference = hasAnyReference && !hasCompletingReference;
-  if (isMissingFinalReference && options.checkFinalStepAppearance) {
-    report(
-      context,
-      entry,
-      `completesWith '${completesWith}' is not refed by a final step`,
-    );
+  if (!hasCompletingReference) {
+    const message = `completesWith '${completesWith}' is not refed by a final step`;
+    if (isGate) {
+      reportStatus(context, entry, message);
+    } else if (hasAnyReference && options.checkFinalStepAppearance) {
+      report(context, entry, message);
+    }
   }
   return hasCompletingReference;
 }
@@ -472,8 +537,8 @@ function walkQuest(
     report(context, entry, `room '${room}' does not resolve`);
   }
   const specTopics = checkSpecTopics(context, entry, raw);
-  const completesWith = requiredText(context, entry, raw, 'completesWith');
-  const entries = walkEntries(context, asArray(raw['steps']), room);
+  const completesWith = completesWithOf(context, entry, raw);
+  const entries = walkEntries(context, asArray(raw['steps']), room, entry);
   const hasCompletingReference = isCompletingReferencePresent(
     context,
     entry,
@@ -482,6 +547,12 @@ function walkQuest(
     options,
   );
   const teaching = optionalText(raw, 'teaching');
+  if (
+    context.status !== undefined &&
+    asText(raw['teaching']).trim().length === 0
+  ) {
+    reportStatus(context, entry, "missing or blank 'teaching'");
+  }
   return {
     id,
     title,
@@ -508,7 +579,12 @@ export function walkQuestModel(
   areaId: string,
   options: WalkOptions,
 ): QuestModel {
-  const context: Context = { index, path, findings: [] };
+  const context: Context = {
+    index,
+    path,
+    findings: [],
+    ...(options.status !== undefined && { status: options.status }),
+  };
   const quests = asObjectArray(questsCard['quests']).map((raw) =>
     walkQuest(context, raw, areaId, options),
   );

@@ -340,11 +340,13 @@ describe('C-GLO-70..76 roomExitProblems() (feature plan S3, content-toolchain.md
       expect(finding.gate).toBe(SHAPE_GATE);
     }
 
-    // The nine gate IDs are the public contract; `shape` is the existing
-    // finding label used by shape checks, not a new gate ID.
+    // The ten gate IDs are the public contract (quests.md §9 tenth gate,
+    // `quest-content`); `shape` is the existing finding label used by shape
+    // checks, not a new gate ID.
     const { GATE_IDS } = await import('../../tools/content/validate.ts');
     const ids = [...GATE_IDS];
-    expect(ids).toHaveLength(9);
+    expect(ids).toHaveLength(10);
+    expect(ids).toContain('quest-content');
     expect(ids).not.toContain('room-exit');
     expect(ids).not.toContain('roomExit');
     expect(ids).not.toContain('exit-shape');

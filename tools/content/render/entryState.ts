@@ -16,13 +16,13 @@ import {
   type FactsWalk,
 } from './facts.ts';
 import { type IndexEntry, type RenderIndex } from './index.ts';
-import type { StepNode } from './model.ts';
+import type { StepNode } from './modelTypes.ts';
 import { atomOfEffect, effectRecords, targetedRows } from './producers.ts';
 import { coveredFields } from './variants.ts';
 
 // --- Consumed atoms --------------------------------------------------------
 
-interface ConsumedAtom {
+export interface ConsumedAtom {
   readonly atom: Atom;
   // Topic isActive and refed-state atoms always print; puzzle-requirement,
   // lock-flag and variant atoms print only when an effectively earlier step
@@ -30,7 +30,7 @@ interface ConsumedAtom {
   readonly alwaysShow: boolean;
 }
 
-function atomOfCondition(
+export function atomOfCondition(
   record: Readonly<Record<string, unknown>>,
 ): Atom | undefined {
   switch (asText(record['kind'])) {
@@ -101,8 +101,21 @@ function childrenOfComposite(
   return kind === 'not' ? [{ value: record['of'], isNegated: !isNegated }] : [];
 }
 
-function conditionAtoms(value: unknown): readonly Atom[] {
-  const atoms: Atom[] = [];
+// One leaf occurrence in a condition tree, with its negation parity: the
+// parity-aware view the quest-content gate's genuine-site warnings read,
+// while conditionAtoms() below keeps the positive-parity projection the
+// renderer entry state consumes. One walk (childrenOfComposite) owns the
+// tree traversal for both.
+export interface ConditionOccurrence {
+  readonly condition: unknown;
+  readonly atom: Atom | undefined;
+  readonly isNegated: boolean;
+}
+
+export function conditionOccurrences(
+  value: unknown,
+): readonly ConditionOccurrence[] {
+  const occurrences: ConditionOccurrence[] = [];
   const pending: PendingCondition[] = [{ value, isNegated: false }];
   for (let cursor = 0; cursor < pending.length; cursor += 1) {
     const item = pending[cursor];
@@ -113,11 +126,21 @@ function conditionAtoms(value: unknown): readonly Atom[] {
       pending.push(...children);
       continue;
     }
-    if (item.isNegated) continue;
-    const atom = atomOfCondition(record);
-    if (atom !== undefined) atoms.push(atom);
+    occurrences.push({
+      condition: item.value,
+      atom: atomOfCondition(record),
+      isNegated: item.isNegated,
+    });
   }
-  return atoms;
+  return occurrences;
+}
+
+export function conditionAtoms(value: unknown): readonly Atom[] {
+  return conditionOccurrences(value).flatMap((occurrence): readonly Atom[] =>
+    occurrence.isNegated || occurrence.atom === undefined
+      ? []
+      : [occurrence.atom],
+  );
 }
 
 function variantConditionAtoms(
@@ -145,14 +168,14 @@ function variantConditionAtoms(
   return atoms;
 }
 
-function puzzleRequirementAtoms(entry: IndexEntry): readonly Atom[] {
+export function puzzleRequirementAtoms(entry: IndexEntry): readonly Atom[] {
   const requirements = entry.data['requirements'];
   return Array.isArray(requirements)
     ? requirements.flatMap((requirement) => conditionAtoms(requirement))
     : [];
 }
 
-interface ConsumedAtoms {
+export interface ConsumedAtoms {
   readonly consumed: readonly ConsumedAtom[];
   // Consumed atoms the index cannot express without inventing an actor.
   readonly reachLimits: readonly string[];
@@ -185,7 +208,10 @@ function lockConsumedAtoms(
   return consumed;
 }
 
-function consumedAtoms(step: StepNode, index: RenderIndex): ConsumedAtoms {
+export function consumedAtoms(
+  step: StepNode,
+  index: RenderIndex,
+): ConsumedAtoms {
   const consumed: ConsumedAtom[] = [];
   const reachLimits: string[] = [];
   for (const id of step.refs.puzzles) {
