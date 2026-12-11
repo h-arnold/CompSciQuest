@@ -157,7 +157,7 @@ function consumedAtoms(step: StepNode, index: RenderIndex): ConsumedAtoms {
     });
   }
   for (const id of step.refs.actorStates) {
-    const actorId = actorOfState(index, id);
+    const actorId = actorOfState(index, id, step);
     if (actorId === undefined) {
       reachLimits.push(`actor state ${id} (owning actor unknown: reach limit)`);
       continue;
@@ -180,7 +180,9 @@ export function entryStateLines(
   const snapshot = walk.snapshots.get(step.id);
   if (snapshot === undefined) return [];
   const own = new Set(
-    stepProducedAtoms(step, index).map((atom) => atomKey(atom)),
+    stepProducedAtoms(step, index, walk.rowCredits).map((atom) =>
+      atomKey(atom),
+    ),
   );
   const { consumed, reachLimits } = consumedAtoms(step, index);
   const merged = new Map<string, ConsumedAtom>();

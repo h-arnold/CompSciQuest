@@ -300,9 +300,9 @@ describe('content:render CLI (quests.md §8, P §5.1)', () => {
     expect(lines[positions[8] ?? -1]).toBe(
       'Teaching: data-types, AO1 taught, AO2 assessed.',
     );
-    expect(lines[positions[9] ?? -1]).toMatch(
-      new RegExp(String.raw`^Completes with: .+ \(${QUIZ}\)$`, 'u'),
-    );
+    // F8: the quiz carries no name, so its label already is its ID and no
+    // parenthesised suffix prints.
+    expect(lines[positions[9] ?? -1]).toBe(`Completes with: ${QUIZ}`);
   });
 
   const rootFields = [

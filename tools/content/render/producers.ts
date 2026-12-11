@@ -116,6 +116,73 @@ function atomsOfEffects(
   });
 }
 
+// One targeted row in the index, identified by its declaring entry, the
+// field that carries it and its index within that field. The key is the one
+// identity every attribution site shares, so facts, Actions and exit states
+// credit the same row to the same step.
+export interface TargetedRow {
+  readonly key: string;
+  readonly declaringId: string;
+  readonly declaringSlot: 'items' | 'scenery';
+  readonly field: 'targetedUses' | 'targetedPuts';
+  readonly row: Record<string, unknown>;
+}
+
+export function targetedRowKey(
+  slot: 'items' | 'scenery',
+  declaringId: string,
+  field: 'targetedUses' | 'targetedPuts',
+  rowIndex: number,
+): string {
+  return `${slot}:${declaringId}:${field}:${rowIndex}`;
+}
+
+// Every targeted row declared anywhere in the index, in catalogue order:
+// items first (uses before puts per item), then scenery puts.
+export function targetedRows(index: RenderIndex): readonly TargetedRow[] {
+  const rows: TargetedRow[] = [];
+  const collect = (
+    slot: 'items' | 'scenery',
+    entries: ReadonlyMap<string, IndexEntry>,
+    fields: readonly ('targetedUses' | 'targetedPuts')[],
+  ): void => {
+    for (const [declaringId, entry] of entries) {
+      for (const field of fields) {
+        const declared = asObjectArray(entry.data[field]);
+        for (const [rowIndex, row] of declared.entries()) {
+          rows.push({
+            key: targetedRowKey(slot, declaringId, field, rowIndex),
+            declaringId,
+            declaringSlot: slot,
+            field,
+            row,
+          });
+        }
+      }
+    }
+  };
+  collect('items', index.items, ['targetedUses', 'targetedPuts']);
+  collect('scenery', index.scenery, ['targetedPuts']);
+  return rows;
+}
+
+// Whether a step may produce a row at all, before precedence or `requires`
+// are judged (F1 single producing-step attribution): the step sits in the
+// row room, and refs the artefact the row kind keys on. A use row keys on
+// its carrying item, a named put on its put item, and a wildcard put on its
+// declaring target.
+export function isCandidateStep(row: TargetedRow, step: StepNode): boolean {
+  if (asText(row.row['roomId']) !== step.effectiveRoom) return false;
+  if (row.field === 'targetedUses') {
+    return step.refs.items.includes(row.declaringId);
+  }
+  const putItemId = asText(row.row['itemId']);
+  if (putItemId.length > 0) return step.refs.items.includes(putItemId);
+  return row.declaringSlot === 'items'
+    ? step.refs.items.includes(row.declaringId)
+    : step.refs.scenery.includes(row.declaringId);
+}
+
 // One targeted row's changes, gated by the step's effective room (P §5.5,
 // §5.7). A destructive put retracts the put item; a wildcard row names no item
 // and so retracts nothing.
@@ -136,66 +203,27 @@ function rowChanges(
     : [...changes, removed({ kind: 'has-item', itemId: putItemId }, sourceId)];
 }
 
-function rowChangesOf(
-  rows: unknown,
-  roomId: string,
-  sourceId: string,
-  isPut: boolean,
-): readonly FactChange[] {
-  return asObjectArray(rows).flatMap((row) =>
-    rowChanges(row, roomId, sourceId, isPut),
-  );
-}
+// The single producing step per targeted row, by row key (F1). The walk in
+// facts.ts owns the decision; every site reads the same map, so a row
+// produces its facts, its Actions line and its exit-state effects at
+// exactly one step and nowhere else.
+export type RowCredits = ReadonlyMap<string, string>;
 
 function targetedRowChanges(
   step: StepNode,
   index: RenderIndex,
+  credits: RowCredits,
 ): readonly FactChange[] {
-  const changes: FactChange[] = [];
-  const refedItems = new Set(step.refs.items);
-  const refedScenery = new Set(step.refs.scenery);
-  for (const itemId of step.refs.items) {
-    const entry = index.items.get(itemId);
-    if (entry === undefined) continue;
-    changes.push(
-      ...rowChangesOf(
-        entry.data['targetedUses'],
-        step.effectiveRoom,
-        itemId,
-        false,
-      ),
-      ...rowChangesOf(
-        entry.data['targetedPuts'],
-        step.effectiveRoom,
-        itemId,
-        true,
-      ),
-    );
-  }
-  for (const sceneryId of step.refs.scenery) {
-    const entry = index.scenery.get(sceneryId);
-    if (entry === undefined) continue;
-    changes.push(
-      ...rowChangesOf(
-        entry.data['targetedPuts'],
-        step.effectiveRoom,
-        sceneryId,
-        true,
-      ),
-    );
-  }
-  // A put row declared on an unrefed target still counts when it names a
-  // refed put item (P §5.5, §5.7), so every declaring target is walked and
-  // the room gate stays in rowChanges.
-  const declaringTargets = [...index.items, ...index.scenery];
-  for (const [declaringId, entry] of declaringTargets) {
-    if (refedItems.has(declaringId) || refedScenery.has(declaringId)) continue;
-    const rows = asObjectArray(entry.data['targetedPuts']).filter((row) =>
-      refedItems.has(asText(row['itemId'])),
-    );
-    changes.push(...rowChangesOf(rows, step.effectiveRoom, declaringId, true));
-  }
-  return changes;
+  return targetedRows(index).flatMap((row) =>
+    credits.get(row.key) === step.id
+      ? rowChanges(
+          row.row,
+          step.effectiveRoom,
+          row.declaringId,
+          row.field === 'targetedPuts',
+        )
+      : [],
+  );
 }
 
 function changesOfEntry(
@@ -212,6 +240,7 @@ function changesOfEntry(
 export function stepFactChanges(
   step: StepNode,
   index: RenderIndex,
+  credits: RowCredits,
 ): readonly FactChange[] {
   const changes: FactChange[] = [];
   for (const id of step.refs.puzzles) {
@@ -236,7 +265,7 @@ export function stepFactChanges(
       ...changesOfEntry(index.nodes.get(id), 'onEnterEffects', 'node', id),
     );
   }
-  changes.push(...targetedRowChanges(step, index));
+  changes.push(...targetedRowChanges(step, index, credits));
   return changes;
 }
 

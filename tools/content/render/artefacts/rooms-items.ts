@@ -269,7 +269,9 @@ export function artefactLines(
 ): readonly string[] {
   const entry = referenceMap(options.index, slot).get(id);
   const label = slotLabel(slot, id, entry);
-  const headingText = `${label} (${id})`;
+  // The registered heading text must match the printed heading, suffix
+  // suppressed when the label already is the ID (F8, markdown.heading).
+  const headingText = label === id ? label : `${label} (${id})`;
   const lines: string[] = [heading(level, label, id)];
   const first =
     options.isSlice || DEDUPE_EXEMPT_SLOTS.has(slot)

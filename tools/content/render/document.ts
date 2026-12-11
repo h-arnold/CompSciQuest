@@ -98,8 +98,13 @@ function rootLines(
   if (mode === 'refs-only') {
     lines.push(`Completes with: ${quest.completesWith}`);
   } else {
+    const name = artefactName(index, quest.completesWith);
+    // A nameless completing artefact's name already is its ID, so the
+    // parenthesised suffix would print the ID twice (F8).
+    const labelled =
+      name === quest.completesWith ? name : `${name} (${quest.completesWith})`;
     lines.push(
-      `Completes with: ${artefactName(index, quest.completesWith)} (${quest.completesWith})${quest.notYetRefed ? ' (not yet refed)' : ''}`,
+      `Completes with: ${labelled}${quest.notYetRefed ? ' (not yet refed)' : ''}`,
     );
   }
   return lines;
@@ -167,12 +172,12 @@ function expandedStepLines(
   if (entry.length > 0) {
     lines.push(plainHeading(blockLevel, 'Entry state'), ...entry);
   }
-  const actions = actionLines(step, context.index);
+  const actions = actionLines(step, context.index, context.facts.rowCredits);
   if (actions.length > 0) {
     lines.push(plainHeading(blockLevel, 'Actions'), ...actions);
   }
   lines.push(...artefactBlock(step, context, blockLevel, isSelected));
-  const exit = exitStateLines(step, context.index);
+  const exit = exitStateLines(step, context.index, context.facts);
   if (exit.length > 0) {
     lines.push(plainHeading(blockLevel, 'Exit state'), ...exit);
   }
@@ -201,26 +206,55 @@ function renderStep(
   return lines;
 }
 
+// Chains inside a group complete in any order relative to each other
+// (quests.md §2), and every mode says so literally under the group heading
+// (F3) instead of leaving the semantics to the authored outline.
+const ANY_ORDER_LINE = 'Chains may be completed in any order.';
+
+function chainHeadingLines(
+  chain: ChainNode,
+  context: QuestRenderContext,
+): readonly string[] {
+  return [
+    heading(3, labelOf(chain.title, chain.outline), chain.id),
+    traceLine(
+      roomName(context.index, chain.effectiveRoom),
+      chain.effectiveRoom,
+      chain.effectiveNarrativePoint ?? '',
+      chain.outline,
+    ),
+  ];
+}
+
+// A group's trace line prints its room only when the group authors one
+// (F6): an inherited room would claim every chain sits in it.
+function groupHeadingLines(
+  group: GroupNode,
+  context: QuestRenderContext,
+): readonly string[] {
+  return [
+    heading(2, labelOf(group.title, group.outline), group.id),
+    traceLine(
+      group.declaredRoom === undefined
+        ? ''
+        : roomName(context.index, group.declaredRoom),
+      group.declaredRoom,
+      group.effectiveNarrativePoint ?? '',
+      group.outline,
+    ),
+    ANY_ORDER_LINE,
+  ];
+}
+
 function renderChain(
   chain: ChainNode,
   context: QuestRenderContext,
   mode: RenderMode,
 ): readonly string[] {
-  const lines = [heading(3, labelOf(chain.title, chain.outline), chain.id)];
-  if (mode === 'outline-only') {
-    lines.push(
-      traceLine(
-        roomName(context.index, chain.effectiveRoom),
-        chain.effectiveRoom,
-        chain.effectiveNarrativePoint ?? '',
-        chain.outline,
-      ),
-    );
-  }
-  for (const step of chain.steps) {
-    lines.push(...renderStep(step, context, mode, 4));
-  }
-  return lines;
+  return [
+    ...chainHeadingLines(chain, context),
+    ...chain.steps.flatMap((step) => renderStep(step, context, mode, 4)),
+  ];
 }
 
 function hazardEntryPrinter(
@@ -260,22 +294,11 @@ function renderGroup(
   context: QuestRenderContext,
   mode: RenderMode,
 ): readonly string[] {
-  const lines = [heading(2, labelOf(group.title, group.outline), group.id)];
-  if (mode === 'outline-only') {
-    lines.push(
-      traceLine(
-        roomName(context.index, group.effectiveRoom),
-        group.effectiveRoom,
-        group.effectiveNarrativePoint ?? '',
-        group.outline,
-      ),
-    );
-  }
-  lines.push(...groupHazardLines(group, context, mode));
-  for (const chain of group.chains) {
-    lines.push(...renderChain(chain, context, mode));
-  }
-  return lines;
+  return [
+    ...groupHeadingLines(group, context),
+    ...groupHazardLines(group, context, mode),
+    ...group.chains.flatMap((chain) => renderChain(chain, context, mode)),
+  ];
 }
 
 function renderEntry(
@@ -391,22 +414,12 @@ function stepSlice(
     ...(found.group === undefined
       ? []
       : [
-          heading(
-            2,
-            labelOf(found.group.title, found.group.outline),
-            found.group.id,
-          ),
+          ...groupHeadingLines(found.group, context),
           ...groupHazardLines(found.group, context, 'full'),
         ]),
     ...(found.chain === undefined
       ? []
-      : [
-          heading(
-            3,
-            labelOf(found.chain.title, found.chain.outline),
-            found.chain.id,
-          ),
-        ]),
+      : chainHeadingLines(found.chain, context)),
     ...renderStep(
       found.step,
       context,

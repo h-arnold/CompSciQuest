@@ -35,7 +35,7 @@ import {
   ROOM_GALLERY,
   ROOM_HALL,
   SCENERY_CARD,
-  sectionOf,
+  sectionOf as fixtureSectionOf,
 } from '../fixtures/questRenderR2';
 import {
   ACTOR_ALIASED,
@@ -57,6 +57,30 @@ import {
 } from '../fixtures/questRenderR2b';
 import { lineWith } from '../fixtures/questRenderR2Output';
 import { r3Io, sceneryQuest } from '../fixtures/questRenderR3';
+
+// The shared sectionOf helper keys on the `(id)` heading suffix; F8
+// suppresses that suffix when the label already equals the ID, so fall
+// back to a bare-ID heading here.
+function sectionOf(output: string, id: string): string {
+  const suffixed = fixtureSectionOf(output, id);
+  if (suffixed !== '') return suffixed;
+  const lines = output.split('\n');
+  const start = lines.findIndex((line) => {
+    const match = /^#{1,6} (.+)$/.exec(line);
+    return match?.[1] === id;
+  });
+  if (start === -1) return '';
+  const level = /^#{1,6} /.exec(lines[start] ?? '')?.[0].length ?? 0;
+  let end = lines.length;
+  for (let index = start + 1; index < lines.length; index += 1) {
+    const next = /^#{1,6} /.exec(lines[index] ?? '')?.[0].length ?? 0;
+    if (next > 0 && next <= level) {
+      end = index;
+      break;
+    }
+  }
+  return lines.slice(start, end).join('\n');
+}
 
 function render(quests: readonly Data[]) {
   return runCli(['render', AREA_ID], r2Io(quests));
@@ -237,7 +261,12 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
     // Heading name is the display name, else the first alias, else the ID.
     expect(grouped).toContain(`###### the archivist (${ACTOR})`);
     expect(grouped).toContain(`###### the envoy (${ACTOR_ALIASED})`);
-    expect(grouped).toContain(`###### ${ACTOR_NAMELESS} (${ACTOR_NAMELESS})`);
+    // F8: a nameless actor's heading label already is its ID, so no
+    // `(id)` suffix prints.
+    expect(grouped).toContain(`###### ${ACTOR_NAMELESS}`);
+    expect(grouped).not.toContain(
+      `###### ${ACTOR_NAMELESS} (${ACTOR_NAMELESS})`,
+    );
 
     const archivist = sectionOf(grouped, ACTOR);
     expect(archivist).toContain('Aliases: archivist');
@@ -395,7 +424,8 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
     // before its chains.
     const group = sectionOf(out, 'group-hazards');
     expect(group).toContain('### Hazards');
-    expect(group).toContain(`#### ${HAZARD_GROUP} (${HAZARD_GROUP})`);
+    expect(group).toContain(`#### ${HAZARD_GROUP}`);
+    expect(group).not.toContain(`#### ${HAZARD_GROUP} (${HAZARD_GROUP})`);
     expect(group.indexOf('### Hazards')).toBeLessThan(
       group.indexOf('(chain-hazard)'),
     );

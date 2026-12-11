@@ -55,6 +55,9 @@ export interface GroupNode {
   readonly id: string;
   readonly title?: string;
   readonly outline: string;
+  // The room the group itself authors, when it authors one. Inheritance
+  // still decides the effective room for its chains and steps (F6).
+  readonly declaredRoom?: string;
   readonly effectiveRoom: string;
   readonly effectiveNarrativePoint?: NarrativePoint;
   readonly hazards: readonly string[];
@@ -322,6 +325,7 @@ function walkGroup(
   const entry = id.length > 0 ? id : 'group';
   const outline = requiredText(context, entry, raw, 'outline');
   const point = narrativePointOf(context, entry, raw['narrativePoint'], true);
+  const declaredRoomText = asText(raw['room']);
   const room = roomOf(context, entry, raw, inheritedRoom);
   const chains = asArray(raw['chains']).flatMap((value) => {
     const child = asRecord(value);
@@ -345,6 +349,7 @@ function walkGroup(
     id,
     ...(title !== undefined && { title }),
     outline,
+    ...(declaredRoomText.length > 0 && { declaredRoom: declaredRoomText }),
     effectiveRoom: room,
     ...(point !== undefined && { effectiveNarrativePoint: point }),
     hazards: hazardsOf(context, raw, entry),

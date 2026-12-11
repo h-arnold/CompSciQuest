@@ -20,7 +20,11 @@ export const SLOT_LABELS: Readonly<Record<ReferenceSlot, string>> = {
 };
 
 export function heading(level: number, label: string, id: string): string {
-  return `${'#'.repeat(level)} ${label} (${id})`;
+  // A label that already is the ID (a nameless puzzle or hint) would print
+  // the ID twice, so the suffix is suppressed (F8).
+  return label === id
+    ? `${'#'.repeat(level)} ${label}`
+    : `${'#'.repeat(level)} ${label} (${id})`;
 }
 
 // A block heading carries no ID: entry state, exit state and the per-kind
@@ -33,16 +37,22 @@ export function plainHeading(level: number, label: string): string {
 // at most six levels, so the entry prints as a bold label that still carries
 // its ID, keeping the text visible instead of a literal `#######` line.
 export function boldLabel(label: string, id: string, suffix = ''): string {
-  return `**${label} (${id})${suffix}**`;
+  return label === id
+    ? `**${label}${suffix}**`
+    : `**${label} (${id})${suffix}**`;
 }
 
+// The trace line's room segment prints only when a room is named: steps and
+// chains always inherit one, a group prints one only when it authors `room:`.
 export function traceLine(
   room: string,
-  roomId: string,
+  roomId: string | undefined,
   narrativePoint: string,
   outline: string,
 ): string {
-  return `Room: ${room} (${roomId}) · Narrative point: ${narrativePoint} · Outline: ${outline}`;
+  const roomSegment =
+    roomId === undefined ? '' : `Room: ${room} (${roomId}) · `;
+  return `${roomSegment}Narrative point: ${narrativePoint} · Outline: ${outline}`;
 }
 
 // One refs slot line in quests.md §6 slot order; an empty slot prints nothing.

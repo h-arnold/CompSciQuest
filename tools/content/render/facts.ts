@@ -7,15 +7,18 @@
 
 import { doesEntail } from '../../../src/core/rules/ConditionEntailment.ts';
 import type { Condition } from '../../../src/core/rules/Condition';
-import { asObjectArray, asRecord, asText } from '../gates/common.ts';
+import { asRecord, asText, stringList } from '../gates/common.ts';
 import { conditionText, effectText } from './conditions.ts';
 import { type IndexEntry, type RenderIndex } from './index.ts';
 import type { QuestNode, StepNode } from './model.ts';
 import {
   effectRecords,
+  isCandidateStep,
   roomEntryChanges,
   stepFactChanges,
+  targetedRows,
   type FactChange,
+  type RowCredits,
 } from './producers.ts';
 
 // The fact vocabulary the trace can settle. Counter conditions, lives and
@@ -201,6 +204,9 @@ export interface FactsWalk {
   readonly snapshots: ReadonlyMap<string, FactSnapshot>;
   readonly steps: ReadonlyMap<string, StepNode>;
   readonly ordered: readonly OrderedStep[];
+  // The single producing step per targeted row (F1), shared by the fact
+  // register, Actions, exit states and selection annotations.
+  readonly rowCredits: RowCredits;
 }
 
 function emptyRegister(): FactRegister {
@@ -274,8 +280,9 @@ function snapshotOf(register: FactRegister): FactSnapshot {
 export function stepProducedAtoms(
   step: StepNode,
   index: RenderIndex,
+  credits: RowCredits,
 ): readonly Atom[] {
-  return stepFactChanges(step, index)
+  return stepFactChanges(step, index, credits)
     .filter((change) => !change.isRemoval)
     .map((change) => change.atom);
 }
@@ -287,6 +294,7 @@ function applyStep(
   register: FactRegister,
   index: RenderIndex,
   firstEntry: ReadonlyMap<string, string>,
+  credits: RowCredits,
 ): void {
   const apply = (change: FactChange): void => {
     if (change.isRemoval) {
@@ -298,7 +306,7 @@ function applyStep(
       });
     }
   };
-  for (const change of stepFactChanges(step, index)) apply(change);
+  for (const change of stepFactChanges(step, index, credits)) apply(change);
   // Entry effects fire on entry, so the step that first enters the room does
   // not see them; later steps in the room do.
   if (firstEntry.get(step.effectiveRoom) === step.id) {
@@ -308,10 +316,17 @@ function applyStep(
   }
 }
 
-export function buildFactsWalk(
+interface WalkRun {
+  readonly snapshots: ReadonlyMap<string, FactSnapshot>;
+  readonly steps: ReadonlyMap<string, StepNode>;
+  readonly ordered: readonly OrderedStep[];
+}
+
+function runWalk(
   quest: QuestNode,
   index: RenderIndex,
-): FactsWalk {
+  credits: RowCredits,
+): WalkRun {
   const ordered = orderedSteps(quest);
   const firstEntry = new Map<string, string>();
   for (const { step } of ordered) {
@@ -326,7 +341,7 @@ export function buildFactsWalk(
     if (entry.kind === 'step') {
       steps.set(entry.id, entry);
       snapshots.set(entry.id, snapshotOf(carried));
-      applyStep(entry, carried, index, firstEntry);
+      applyStep(entry, carried, index, firstEntry, credits);
       continue;
     }
     const groupBase = cloneRegister(carried);
@@ -340,7 +355,7 @@ export function buildFactsWalk(
       for (const step of chain.steps) {
         steps.set(step.id, step);
         snapshots.set(step.id, snapshotOf(chainRegister));
-        applyStep(step, chainRegister, index, firstEntry);
+        applyStep(step, chainRegister, index, firstEntry, credits);
       }
       if (afterGroup === undefined) {
         afterGroup = cloneRegister(chainRegister);
@@ -351,6 +366,82 @@ export function buildFactsWalk(
     carried = afterGroup ?? groupBase;
   }
   return { snapshots, steps, ordered };
+}
+
+// The flags a step's traced entry facts hold, by step ID. A targetedUses
+// row's `requires` is judged against these, never against the step's own
+// production, so a producer inside the step never satisfies its own row.
+function entryFlagsOf(
+  snapshots: ReadonlyMap<string, FactSnapshot>,
+): ReadonlyMap<string, ReadonlySet<string>> {
+  const flags = new Map<string, ReadonlySet<string>>();
+  for (const [stepId, snapshot] of snapshots) {
+    const held = new Set<string>();
+    for (const atom of snapshot.atoms.values()) {
+      if (atom.kind === 'flag') held.add(atom.flag);
+    }
+    flags.set(stepId, held);
+  }
+  return flags;
+}
+
+function areCreditsEqual(left: RowCredits, right: RowCredits): boolean {
+  return (
+    left.size === right.size &&
+    [...left].every(([key, stepId]) => right.get(key) === stepId)
+  );
+}
+
+// Single producing-step attribution (F1), applied identically by every
+// site through the returned map:
+// - targetedUses: the first candidate whose traced entry facts satisfy the
+//   row `requires`; when no candidate's entry facts settle it (the
+//   requirement may be produced outside this trace), the first candidate.
+// - named targetedPuts: the first candidate refing the put item.
+// - wildcard targetedPuts: the first candidate refing the target.
+// Candidates are read in authored order, which is a linear extension of
+// effective precedence, so among incomparable sibling chains the earliest
+// authored candidate wins the tie.
+function determineRowCredits(run: WalkRun, index: RenderIndex): RowCredits {
+  const entryFlags = entryFlagsOf(run.snapshots);
+  const credits = new Map<string, string>();
+  for (const row of targetedRows(index)) {
+    const candidates = run.ordered.filter(({ step }) =>
+      isCandidateStep(row, step),
+    );
+    const first = candidates[0];
+    if (first === undefined) continue;
+    let chosen = first;
+    if (row.field === 'targetedUses') {
+      const required = stringList(row.row['requires']);
+      const satisfying = candidates.find(({ step }) => {
+        const held = entryFlags.get(step.id);
+        return held !== undefined && required.every((flag) => held.has(flag));
+      });
+      if (satisfying !== undefined) chosen = satisfying;
+    }
+    credits.set(row.key, chosen.step.id);
+  }
+  return credits;
+}
+
+export function buildFactsWalk(
+  quest: QuestNode,
+  index: RenderIndex,
+): FactsWalk {
+  // Crediting a row changes later entry facts, which can change another
+  // row's satisfying candidate, so re-walk until the credits settle. The
+  // bound is one pass per row plus the initial uncredited walk.
+  const bound = targetedRows(index).length + 1;
+  let credits: RowCredits = new Map();
+  let run = runWalk(quest, index, credits);
+  for (let pass = 0; pass < bound; pass += 1) {
+    const next = determineRowCredits(run, index);
+    if (areCreditsEqual(next, credits)) break;
+    credits = next;
+    run = runWalk(quest, index, credits);
+  }
+  return { ...run, rowCredits: credits };
 }
 
 // --- Actor state ownership -------------------------------------------------
@@ -371,7 +462,10 @@ function catalogueEntries(index: RenderIndex): readonly IndexEntry[] {
   ];
 }
 
-function collectStateOwners(value: unknown, owners: Map<string, string>): void {
+function collectStateOwners(
+  value: unknown,
+  owners: Map<string, string[]>,
+): void {
   if (Array.isArray(value)) {
     for (const element of value) collectStateOwners(element, owners);
     return;
@@ -381,8 +475,10 @@ function collectStateOwners(value: unknown, owners: Map<string, string>): void {
   if (asText(record['kind']) === 'set-actor-state') {
     const actorId = asText(record['actorId']);
     const stateId = asText(record['stateId']);
-    if (actorId.length > 0 && stateId.length > 0 && !owners.has(stateId)) {
-      owners.set(stateId, actorId);
+    if (actorId.length > 0 && stateId.length > 0) {
+      const linked = owners.get(stateId) ?? [];
+      if (!linked.includes(actorId)) linked.push(actorId);
+      owners.set(stateId, linked);
     }
   }
   for (const child of Object.values(record)) {
@@ -390,22 +486,48 @@ function collectStateOwners(value: unknown, owners: Map<string, string>): void {
   }
 }
 
-// ActorState carries no actorId, so an owner comes from an actor's
-// initialStateId or from a set-actor-state effect that names both. When the
-// index has neither, the caller records the reach limit instead of inventing
-// an empty actor ID.
-export function actorOfState(
+function stateOwners(
   index: RenderIndex,
-  stateId: string,
-): string | undefined {
-  for (const [actorId, entry] of index.actors) {
-    if (asText(entry.data['initialStateId']) === stateId) return actorId;
-  }
-  const owners = new Map<string, string>();
+): ReadonlyMap<string, readonly string[]> {
+  const owners = new Map<string, string[]>();
   for (const entry of catalogueEntries(index)) {
     collectStateOwners(entry.data, owners);
   }
-  return owners.get(stateId);
+  return owners;
+}
+
+// ActorState carries no actorId, so an owner comes from the step's context
+// first (F2): an actor the step refs whose initialStateId is this state, or
+// whom a set-actor-state effect links to it. Failing that, a uniquely
+// linked actor, and only then the catalogue first match. When the index
+// has none of these, the caller records the reach limit instead of
+// inventing an empty actor ID.
+export function actorOfState(
+  index: RenderIndex,
+  stateId: string,
+  step?: StepNode,
+): string | undefined {
+  const linked = stateOwners(index).get(stateId) ?? [];
+  if (step !== undefined) {
+    for (const actorId of step.refs.actors) {
+      const entry = index.actors.get(actorId);
+      if (
+        entry !== undefined &&
+        asText(entry.data['initialStateId']) === stateId
+      ) {
+        return actorId;
+      }
+    }
+    const refedLinked = step.refs.actors.find((actorId) =>
+      linked.includes(actorId),
+    );
+    if (refedLinked !== undefined) return refedLinked;
+  }
+  if (linked.length === 1) return linked[0];
+  for (const [actorId, entry] of index.actors) {
+    if (asText(entry.data['initialStateId']) === stateId) return actorId;
+  }
+  return linked[0];
 }
 
 // --- Annotation facts ------------------------------------------------------
@@ -442,7 +564,7 @@ export function annotationFacts(
   }
   addAtomTo(atoms, { kind: 'in-room', roomId: step.effectiveRoom });
   for (const stateId of step.refs.actorStates) {
-    const actorId = actorOfState(index, stateId);
+    const actorId = actorOfState(index, stateId, step);
     // Reach limit: without an owning actor the condition cannot be entailed,
     // so the state stays unmarked rather than inventing an empty actor.
     if (actorId === undefined) continue;
@@ -457,54 +579,43 @@ export function annotationFacts(
 
 // --- Exit state ------------------------------------------------------------
 
-function targetedRowEffects(
-  value: unknown,
-  roomId: string,
-): readonly unknown[] {
-  const rows = asObjectArray(value);
-  return rows
-    .filter((row) => asText(row['roomId']) === roomId)
-    .flatMap((row) => effectRecords(row['effects']));
-}
-
-function exitEffects(step: StepNode, index: RenderIndex): readonly unknown[] {
-  const effects: unknown[] = [];
+// A quiz's pass and fail branches are alternatives, never one merged list
+// (F9), so each effect carries its branch label. Puzzle `onSolve` has a
+// single branch and stays unlabelled.
+function exitEffectLines(
+  step: StepNode,
+  index: RenderIndex,
+  walk: FactsWalk,
+): readonly string[] {
+  const lines: string[] = [];
+  const pushAll = (effects: readonly unknown[], label: string): void => {
+    for (const effect of effects) {
+      lines.push(`- ${label}${effectText(index, effect)}`);
+    }
+  };
   for (const id of step.refs.puzzles) {
     const entry = index.puzzles.get(id);
-    if (entry !== undefined)
-      effects.push(...effectRecords(entry.data['onSolve']));
+    if (entry !== undefined) pushAll(effectRecords(entry.data['onSolve']), '');
   }
   for (const id of step.refs.quizzes) {
     const entry = index.quizzes.get(id);
     if (entry === undefined) continue;
-    effects.push(
-      ...effectRecords(entry.data['onPass']),
-      ...effectRecords(entry.data['onFail']),
-    );
+    pushAll(effectRecords(entry.data['onPass']), 'On pass: ');
+    pushAll(effectRecords(entry.data['onFail']), 'On fail: ');
   }
-  for (const id of step.refs.items) {
-    const entry = index.items.get(id);
-    if (entry === undefined) continue;
-    effects.push(
-      ...targetedRowEffects(entry.data['targetedUses'], step.effectiveRoom),
-      ...targetedRowEffects(entry.data['targetedPuts'], step.effectiveRoom),
-    );
+  // Targeted rows print their effects only at the credited producing step
+  // (F1), the same attribution the fact register and Actions use.
+  for (const row of targetedRows(index)) {
+    if (walk.rowCredits.get(row.key) !== step.id) continue;
+    pushAll(effectRecords(row.row['effects']), '');
   }
-  for (const id of step.refs.scenery) {
-    const entry = index.scenery.get(id);
-    if (entry === undefined) continue;
-    effects.push(
-      ...targetedRowEffects(entry.data['targetedPuts'], step.effectiveRoom),
-    );
-  }
-  return effects;
+  return lines;
 }
 
 export function exitStateLines(
   step: StepNode,
   index: RenderIndex,
+  walk: FactsWalk,
 ): readonly string[] {
-  return exitEffects(step, index).map(
-    (effect) => `- ${effectText(index, effect)}`,
-  );
+  return exitEffectLines(step, index, walk);
 }

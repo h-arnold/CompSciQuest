@@ -5,12 +5,15 @@ import { describe, expect, it } from 'vitest';
 import { runCli } from '../../tools/content/cli';
 import {
   AREA_ID,
+  QUIZ,
+  SPEC_TOPIC,
   renderIo,
   skeletonQuest,
   stdoutOf,
   traceLine,
   ROOM_BAY,
   ROOM_HALL,
+  type Data,
   type RenderRun,
 } from '../fixtures/questRender';
 import type { MemoryContentIo } from '../fixtures/contentToolchain';
@@ -263,5 +266,135 @@ describe('content:render modes (quests.md §8, P §5.10)', () => {
     expectOk(plain);
     expectOk(sliced);
     expect(stdoutOf(sliced)).toBe(stdoutOf(plain));
+  });
+});
+
+const ANY_ORDER_LINE = 'Chains may be completed in any order.';
+
+// F6: a group that authors no room spans several rooms through its chains,
+// so its trace line must not claim the inherited quest room.
+function unroutedGroupQuest(): Data {
+  return {
+    id: 'quest-unrouted-group',
+    title: 'The Unrouted Group Quest',
+    premise: 'Two chains run in different rooms.',
+    goal: 'The group trace claims no room.',
+    outline: 'Do two things in any order.',
+    startingPoint: 'Nothing is done.',
+    midpoint: 'One chain is underway.',
+    payoff: 'Both chains are done.',
+    room: ROOM_HALL,
+    specTopics: [SPEC_TOPIC],
+    teaching: 'data-types, AO1 taught.',
+    completesWith: QUIZ,
+    steps: [
+      {
+        id: 'group-unrouted',
+        title: 'The unrouted group',
+        narrativePoint: 'startingPoint',
+        outline: 'Do the two things.',
+        chains: [
+          {
+            id: 'chain-unrouted-a',
+            outline: 'Do the first thing.',
+            steps: [
+              {
+                id: 'step-unrouted-a',
+                outline: 'Do the first thing.',
+                refs: { items: ['item-sort-plate'] },
+              },
+            ],
+          },
+          {
+            id: 'chain-unrouted-b',
+            outline: 'Do the second thing.',
+            steps: [
+              {
+                id: 'step-unrouted-b',
+                outline: 'Do the second thing.',
+                refs: { quizzes: [QUIZ] },
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+}
+
+describe('content:render group presentation (F3, F6)', () => {
+  it('QR-MODE-04: full, refs-only and outline-only print group and chain trace lines with a literal in-any-order marker (F3)', () => {
+    for (const flags of [[], ['--refs-only'], ['--outline-only']] as const) {
+      const result = render(['render', AREA_ID, ...flags], renderIo());
+      expectOk(result);
+      const out = stdoutOf(result);
+
+      expect(out, `mode ${flags.join(' ')}`).toContain('in any order');
+      expect(
+        sectionAfter(out, '## The sorting group (group-bins)'),
+        `mode ${flags.join(' ')}`,
+      ).toEqual([
+        traceLine(
+          'Sort Bay',
+          ROOM_BAY,
+          'startingPoint',
+          'Read each bin and its sample.',
+        ),
+        ANY_ORDER_LINE,
+      ]);
+      expect(
+        sectionAfter(
+          out,
+          '### Sort the whole-number samples. (chain-integers)',
+        ),
+        `mode ${flags.join(' ')}`,
+      ).toEqual([
+        traceLine(
+          'Binary Hall',
+          ROOM_HALL,
+          'startingPoint',
+          'Sort the whole-number samples.',
+        ),
+      ]);
+      expect(
+        sectionAfter(out, '### Sort the text samples. (chain-strings)'),
+        `mode ${flags.join(' ')}`,
+      ).toEqual([
+        traceLine(
+          'Sort Bay',
+          ROOM_BAY,
+          'startingPoint',
+          'Sort the text samples.',
+        ),
+      ]);
+    }
+  });
+
+  it('QR-MODE-05: a group with no authored room prints no room in its trace line, while chains keep inheritance (F6)', () => {
+    for (const flags of [[], ['--refs-only'], ['--outline-only']] as const) {
+      const result = render(
+        ['render', AREA_ID, ...flags],
+        renderIo([unroutedGroupQuest()]),
+      );
+      expectOk(result);
+      const out = stdoutOf(result);
+
+      expect(
+        sectionAfter(out, '## The unrouted group (group-unrouted)'),
+        `mode ${flags.join(' ')}`,
+      ).toEqual([
+        'Narrative point: startingPoint · Outline: Do the two things.',
+        ANY_ORDER_LINE,
+      ]);
+      // A chain with no room of its own still inherits the quest room.
+      expect(out).toContain(
+        traceLine(
+          'Binary Hall',
+          ROOM_HALL,
+          'startingPoint',
+          'Do the first thing.',
+        ),
+      );
+    }
   });
 });

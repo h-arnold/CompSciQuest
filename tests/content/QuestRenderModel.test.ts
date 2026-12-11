@@ -235,11 +235,9 @@ describe('quest render model walk (quests.md §2, §5, §9, P §5.4)', () => {
     );
 
     expectOk(result);
-    expect(stdoutOf(result)).toMatch(
-      new RegExp(
-        String.raw`Completes with: .+ \(${QUIZ}\) \(not yet refed\)`,
-        'u',
-      ),
+    // F8: the quiz carries no name, so no parenthesised suffix prints.
+    expect(stdoutOf(result)).toContain(
+      `Completes with: ${QUIZ} (not yet refed)`,
     );
   });
 
@@ -247,11 +245,9 @@ describe('quest render model walk (quests.md §2, §5, §9, P §5.4)', () => {
     const result = render(['render', AREA_ID], renderIo([zeroEntryQuest()]));
 
     expectOk(result);
-    expect(stdoutOf(result)).toMatch(
-      new RegExp(
-        String.raw`Completes with: .+ \(${QUIZ}\) \(not yet refed\)`,
-        'u',
-      ),
+    // F8: the quiz carries no name, so no parenthesised suffix prints.
+    expect(stdoutOf(result)).toContain(
+      `Completes with: ${QUIZ} (not yet refed)`,
     );
   });
 

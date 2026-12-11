@@ -15,30 +15,33 @@ import {
   referenceMap,
   roomName,
   type IndexEntry,
-  type ReferenceSlot,
   type RenderIndex,
 } from './index.ts';
 import { targetLabel, topicPrompt } from './artefacts/labels.ts';
 import type { StepNode } from './model.ts';
+import { targetedRowKey, type RowCredits } from './producers.ts';
 
 interface DeclaredRow {
   readonly declaringId: string;
-  readonly declaringSlot: ReferenceSlot;
+  readonly declaringSlot: 'items' | 'scenery';
+  readonly key: string;
   readonly row: Record<string, unknown>;
 }
 
 // One entry's rows for a field, each tagged with the entry and slot that
-// declare it so a label can resolve through the owning slot.
+// declare it so a label can resolve through the owning slot, and with the
+// shared row key the credit map is keyed by.
 function declaredRows(
   entry: IndexEntry | undefined,
-  field: string,
-  slot: ReferenceSlot,
+  field: 'targetedUses' | 'targetedPuts',
+  slot: 'items' | 'scenery',
 ): readonly DeclaredRow[] {
   if (entry === undefined) return [];
   const rows = asObjectArray(entry.data[field]);
-  return rows.map((row) => ({
+  return rows.map((row, rowIndex) => ({
     declaringId: entry.id,
     declaringSlot: slot,
+    key: targetedRowKey(slot, entry.id, field, rowIndex),
     row,
   }));
 }
@@ -83,16 +86,22 @@ function useLine(index: RenderIndex, declared: DeclaredRow): string {
   return `USE ${itemLabel(index, declaringId)} ON ${targetLabel(index, targetId)} in ${roomName(index, roomId)} (${roomId})${requirementText(index, row['requires'])}${effectSummary(index, row)}`;
 }
 
-// targetedUses rows print for refed items, effective-room rows first and then
-// the other rooms, declaration order within each group (P §5.7).
-function useLines(step: StepNode, index: RenderIndex): readonly string[] {
+// targetedUses rows print only at their credited producing step (F1):
+// the first refing step in the row room whose entry facts satisfy the
+// row's `requires`. Credited rows sit in the step's effective room, so the
+// effective-room-first ordering below only ever reorders within that room.
+function useLines(
+  step: StepNode,
+  index: RenderIndex,
+  credits: RowCredits,
+): readonly string[] {
   const rows: DeclaredRow[] = [];
   const seen = new Set<string>();
   for (const id of step.refs.items) {
     if (seen.has(id)) continue;
     seen.add(id);
     const declared = declaredRows(index.items.get(id), 'targetedUses', 'items');
-    rows.push(...declared);
+    rows.push(...declared.filter((row) => credits.get(row.key) === step.id));
   }
   const here = rows.filter(
     ({ row }) => asText(row['roomId']) === step.effectiveRoom,
@@ -115,12 +124,17 @@ function putLine(index: RenderIndex, declared: DeclaredRow): string {
   return `PUT ${putItem} INTO ${targetLabel(index, declaringId)} in ${roomName(index, roomId)} (${roomId})${effectSummary(index, row)}`;
 }
 
-// Rows declared on a refed target. A wildcard row names no item, so it is
-// attributed to the step refing its target in the row's room (P §5.7).
-function putTargetLines(step: StepNode, index: RenderIndex): readonly string[] {
+// Rows declared on a refed target, printing only at their credited step
+// (F1): a named row credits the first step refing its put item in the row
+// room, a wildcard row the first step refing its target there.
+function putTargetLines(
+  step: StepNode,
+  index: RenderIndex,
+  credits: RowCredits,
+): readonly string[] {
   const refedItems = new Set(step.refs.items);
   const refedScenery = new Set(step.refs.scenery);
-  const targets: Array<{ slot: ReferenceSlot; id: string }> = [
+  const targets: Array<{ slot: 'items' | 'scenery'; id: string }> = [
     ...[...refedItems].map((id) => ({ slot: 'items' as const, id })),
     ...[...refedScenery]
       .filter((id) => !refedItems.has(id))
@@ -130,22 +144,25 @@ function putTargetLines(step: StepNode, index: RenderIndex): readonly string[] {
   for (const { slot, id } of targets) {
     const entry = referenceMap(index, slot).get(id);
     for (const declared of declaredRows(entry, 'targetedPuts', slot)) {
-      const { row } = declared;
-      const isWildcard = asText(row['itemId']).length === 0;
-      if (isWildcard && asText(row['roomId']) !== step.effectiveRoom) continue;
+      if (credits.get(declared.key) !== step.id) continue;
       lines.push(putLine(index, declared));
     }
   }
   return lines;
 }
 
-// Rows on an unrefed target that name a refed put item still count (P §5.7).
-function putNamedLines(step: StepNode, index: RenderIndex): readonly string[] {
+// Rows on an unrefed target that name a refed put item still count, at the
+// step the credit map assigns them to (F1).
+function putNamedLines(
+  step: StepNode,
+  index: RenderIndex,
+  credits: RowCredits,
+): readonly string[] {
   const refedItems = new Set(step.refs.items);
   const refedScenery = new Set(step.refs.scenery);
   const lines: string[] = [];
   const declaringTargets: ReadonlyArray<
-    readonly [ReferenceSlot, ReadonlyMap<string, IndexEntry>]
+    readonly ['items' | 'scenery', ReadonlyMap<string, IndexEntry>]
   > = [
     ['items', index.items],
     ['scenery', index.scenery],
@@ -155,7 +172,10 @@ function putNamedLines(step: StepNode, index: RenderIndex): readonly string[] {
       if (refedItems.has(declaringId) || refedScenery.has(declaringId))
         continue;
       for (const declared of declaredRows(entry, 'targetedPuts', slot)) {
-        if (refedItems.has(asText(declared.row['itemId']))) {
+        if (
+          refedItems.has(asText(declared.row['itemId'])) &&
+          credits.get(declared.key) === step.id
+        ) {
           lines.push(putLine(index, declared));
         }
       }
@@ -164,8 +184,15 @@ function putNamedLines(step: StepNode, index: RenderIndex): readonly string[] {
   return lines;
 }
 
-function putLines(step: StepNode, index: RenderIndex): readonly string[] {
-  return [...putTargetLines(step, index), ...putNamedLines(step, index)];
+function putLines(
+  step: StepNode,
+  index: RenderIndex,
+  credits: RowCredits,
+): readonly string[] {
+  return [
+    ...putTargetLines(step, index, credits),
+    ...putNamedLines(step, index, credits),
+  ];
 }
 
 // A refed topic prints as the menu choice the player sees: its prompt, in
@@ -186,10 +213,11 @@ function topicLines(step: StepNode, index: RenderIndex): readonly string[] {
 export function actionLines(
   step: StepNode,
   index: RenderIndex,
+  credits: RowCredits,
 ): readonly string[] {
   return [
-    ...useLines(step, index),
-    ...putLines(step, index),
+    ...useLines(step, index, credits),
+    ...putLines(step, index, credits),
     ...topicLines(step, index),
   ].map((line) => `- ${line}`);
 }
