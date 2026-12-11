@@ -36,3 +36,14 @@ export const PUZZLE_CONSUMER = 'puzzle-consumer';
 export const PUZZLE_SIBLING = 'puzzle-sibling';
 export const PUZZLE_SAME = 'puzzle-same';
 export const PUZZLE_CLEARER = 'puzzle-clearer';
+// quest-render-format slice additions (P0/P3/P4 fixtures).
+export const ITEM_ALL = 'item-all-plate';
+export const ITEM_MULTI = 'item-multi-plate';
+export const ITEM_DEFAULTLESS = 'item-defaultless-plate';
+export const ITEM_NEGATED = 'item-negated-plate';
+export const ITEM_LONG = 'item-long-prose';
+export const PUZZLE_MULTI = 'puzzle-multi-producer';
+export const PUZZLE_NEGATED = 'puzzle-negated-producer';
+export const STATE_LONG = 'actorstate-long';
+export const HINT_LONG = 'hint-long-prose';
+export const QUESTION_LONG = 'q-long-explanation';

@@ -1,8 +1,8 @@
 // Hazard and hint printers for the quest renderer (quests.md §8;
 // quests-renderer plan §5.6, §5.10). Hazards charged at quest or group level
-// print under their own heading before the entries they press on; the entry
-// printer is supplied by the document emitter so placement shares the one
-// heading and dedupe wrapper instead of growing a second copy.
+// print under their own bold label before the entries they press on; the
+// entry printer is supplied by the document emitter so placement shares
+// the one lead-in and dedupe wrapper instead of growing a second copy.
 
 import { asObjectArray, asText, stringList } from '../../gates/common.ts';
 import {
@@ -11,13 +11,10 @@ import {
   referenceLabel,
   triggerText,
 } from '../conditions.ts';
-import { plainHeading } from '../markdown.ts';
+import { blockLabel, wrapProse } from '../markdown.ts';
 import type { ArtefactRenderOptions } from './options.ts';
 
-export type HazardEntryPrinter = (
-  id: string,
-  level: number,
-) => readonly string[];
+export type HazardEntryPrinter = (id: string) => readonly string[];
 
 export function hazardLines(
   data: Readonly<Record<string, unknown>>,
@@ -51,7 +48,9 @@ export function hintLines(
   const levels = asObjectArray(data['levels']);
   for (const level of levels) {
     lines.push(
-      `Level ${String(level['level'] ?? 0)}: ${asText(level['text'])}`,
+      ...wrapProse(
+        `Level ${String(level['level'] ?? 0)}: ${asText(level['text'])}`,
+      ),
     );
     if (level['unlock'] !== undefined) {
       lines.push(`Unlock: ${conditionText(index, level['unlock'])}`);
@@ -63,17 +62,18 @@ export function hintLines(
   return lines;
 }
 
-// Level-charged hazards: the kind heading sits one level below the charging
-// heading and each hazard one level deeper, before the steps they press on
+// Level-charged hazards: the bold `Hazards` label and each hazard lead-in
+// sit before the steps they press on, sharing the one artefact wrapper
 // (P §5.10).
 export function hazardPlacementLines(
   ids: readonly string[],
-  level: number,
   printEntry: HazardEntryPrinter,
 ): readonly string[] {
   if (ids.length === 0) return [];
   return [
-    plainHeading(level + 1, 'Hazards'),
-    ...ids.flatMap((id) => printEntry(id, level + 2)),
+    '',
+    blockLabel('Hazards'),
+    '',
+    ...ids.flatMap((id) => printEntry(id)),
   ];
 }

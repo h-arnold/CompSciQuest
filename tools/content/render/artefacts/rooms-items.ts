@@ -1,8 +1,8 @@
 // Room, exit, scenery and item printers plus the artefact entry point for the
 // quest renderer (quests.md §6, §8; quests-renderer plan §5.6, §5.9, §5.10).
 // Every printer is total over malformed catalogue data: a missing field prints
-// the heading with whatever is available and never throws. The other domains'
-// printers are dispatched from here so one wrapper owns heading text, first-
+// the lead-in with whatever is available and never throws. The other domains'
+// printers are dispatched from here so one wrapper owns lead-in text, first-
 // appearance reduction and the actor exemption.
 
 import type { VariantOwnerKind } from '../../../../src/content/VariantTextValidation';
@@ -13,7 +13,12 @@ import {
   stringList,
 } from '../../gates/common.ts';
 import { conditionText, effectList, itemLabel } from '../conditions.ts';
-import { heading, seenEarlierLine } from '../markdown.ts';
+import {
+  blockLabel,
+  boldLabel,
+  seenEarlierLine,
+  type DedupeContext,
+} from '../markdown.ts';
 import { referenceMap, roomName, type ReferenceSlot } from '../index.ts';
 import {
   coveredTextLines,
@@ -54,11 +59,14 @@ function ownerKindOf(slot: ReferenceSlot): VariantOwnerKind | undefined {
 function variantOptions(
   options: ArtefactRenderOptions,
   shouldResolveMarkers: boolean,
+  isRepeat: boolean = false,
 ): VariantTextOptions {
   return {
     index: options.index,
     isSelected: options.isSelected,
+    isSlice: options.isSlice,
     ...(shouldResolveMarkers && { resolveMarkers: true }),
+    ...(isRepeat && { isRepeat: true }),
   };
 }
 
@@ -140,7 +148,7 @@ function targetedUseLines(
     const requirement =
       requires.length === 0 ? '' : ` requires ${requires.join(', ')}`;
     const room = roomName(options.index, roomId);
-    return `Use on ${targetLabel(options.index, targetId)} in ${room} (${roomId})${requirement}: ${effects}`;
+    return `- Use on ${targetLabel(options.index, targetId)} in ${room} (${roomId})${requirement}: ${effects}`;
   });
 }
 
@@ -155,7 +163,7 @@ function targetedPutLines(
     const putItem =
       itemId.length === 0 ? 'any item' : itemLabel(options.index, itemId);
     const effects = effectList(options.index, row['effects']);
-    return `Put ${putItem} into ${itemLabel(options.index, targetId)} in ${roomName(options.index, roomId)} (${roomId}): ${effects}`;
+    return `- Put ${putItem} into ${itemLabel(options.index, targetId)} in ${roomName(options.index, roomId)} (${roomId}): ${effects}`;
   });
 }
 
@@ -165,12 +173,16 @@ function itemLines(
 ): readonly string[] {
   const aliases = aliasNames(data['aliases']);
   const summary = itemSummary(data, options);
+  const uses = targetedUseLines(data, options);
+  const puts = targetedPutLines(data, options);
   return [
     ...(aliases.length === 0 ? [] : [`Aliases: ${aliases.join(', ')}`]),
     ...(summary.length === 0 ? [] : [`Item: ${summary.join(' · ')}`]),
     ...coveredTextLines('item', data, variantOptions(options, false)),
-    ...targetedUseLines(data, options),
-    ...targetedPutLines(data, options),
+    // Targeted rows print as labelled bullets in the item entry (never as
+    // a trailing unlabelled paragraph); an empty kind prints no label.
+    ...(uses.length === 0 ? [] : ['', blockLabel('Targeted uses'), ...uses]),
+    ...(puts.length === 0 ? [] : ['', blockLabel('Targeted puts'), ...puts]),
   ];
 }
 
@@ -202,10 +214,10 @@ const DEDUPE_EXEMPT_SLOTS: ReadonlySet<ReferenceSlot> = new Set(['actors']);
 function repeatedLines(
   slot: ReferenceSlot,
   id: string,
-  firstHeading: string,
   options: ArtefactRenderOptions,
+  firstContext: DedupeContext,
 ): readonly string[] {
-  const lines = [seenEarlierLine(firstHeading)];
+  const lines = [seenEarlierLine(firstContext)];
   const ownerKind = ownerKindOf(slot);
   const entry = referenceMap(options.index, slot).get(id);
   if (ownerKind === undefined || entry === undefined) return lines;
@@ -213,7 +225,7 @@ function repeatedLines(
     ...variantOnlyLines(
       ownerKind,
       entry.data,
-      variantOptions(options, slot === 'rooms'),
+      variantOptions(options, slot === 'rooms', true),
     ),
   );
   return lines;
@@ -264,21 +276,19 @@ function bodyLines(
 export function artefactLines(
   slot: ReferenceSlot,
   id: string,
-  level: number,
   options: ArtefactRenderOptions,
 ): readonly string[] {
   const entry = referenceMap(options.index, slot).get(id);
   const label = slotLabel(slot, id, entry);
-  // The registered heading text must match the printed heading, suffix
-  // suppressed when the label already is the ID (F8, markdown.heading).
-  const headingText = label === id ? label : `${label} (${id})`;
-  const lines: string[] = [heading(level, label, id)];
+  // Artefact entries are bold lead-ins, never headings: the ID suffix is
+  // suppressed when the label already is the ID (F8, markdown.boldLabel).
+  const lines: string[] = [boldLabel(label, id)];
   const first =
     options.isSlice || DEDUPE_EXEMPT_SLOTS.has(slot)
       ? undefined
-      : options.dedupe.visit(id, headingText);
+      : options.dedupe.visit(id, options.dedupeContext);
   if (first !== undefined) {
-    lines.push(...repeatedLines(slot, id, first, options));
+    lines.push(...repeatedLines(slot, id, options, first));
     return lines;
   }
   lines.push(...bodyLines(slot, entry?.data ?? {}, options));

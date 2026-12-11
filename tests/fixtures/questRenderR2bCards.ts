@@ -18,13 +18,16 @@ import {
   HAZARD_GROUP,
   HAZARD_QUEST,
   ITEM_CACHE,
+  NODE_ORDER,
   PUZZLE,
   PUZZLE_MESSAGE,
+  PUZZLE_ORDER_ACTIVE,
   PUZZLE_REQUIRED,
   QUIZ,
   SPEC_TOPIC,
   SPEC_TOPIC_TWO,
   STATE_READY,
+  TOPIC_BARE,
   TOPIC_ORDER_A,
   TOPIC_ORDER_B,
   TOPIC_TOKEN,
@@ -76,12 +79,32 @@ function extendNpcs(data: Data): void {
       actorId: ACTOR,
       match: { kind: 'askTell', objectIds: [ACTOR] },
       isActive: { kind: 'npc-knows', actorId: ACTOR, topicId: TOPIC_TOKEN },
-      responses: ['The second response.'],
+      responses: ['The second response.', 'The closing response.'],
       strategy: { kind: 'once' },
       effects: [],
       prompt: '(You could ask about the archivist.)',
     },
+    {
+      // No match and no isActive: QR-FMT-13 pins the no-meta-line form.
+      id: TOPIC_BARE,
+      actorId: ACTOR,
+      responses: ['Bare first response.', 'Bare second response.'],
+      strategy: { kind: 'once' },
+      effects: [],
+      prompt: '(You could ask about nothing.)',
+    },
   );
+  // Revision 2 (finding 3): a node embedding TOPIC_ORDER_A by ID, so the
+  // same topic can print standalone and node-embedded in one render.
+  // TOPIC_ORDER_B is the node default, so TOPIC_ORDER_A carries no
+  // `(default)` suffix on its embedded lead-in.
+  recordsOf(data, 'conversationNodes').push({
+    id: NODE_ORDER,
+    actorId: ACTOR,
+    isSticky: false,
+    topicIds: [TOPIC_ORDER_A, TOPIC_ORDER_B],
+    defaultTopicId: TOPIC_ORDER_B,
+  });
 }
 
 function extendPuzzles(data: Data): void {
@@ -122,6 +145,14 @@ function extendPuzzles(data: Data): void {
         { kind: 'set-flag', flag: 'message-solved', value: true },
       ],
       dependsOn: [PUZZLE_REQUIRED],
+    },
+    {
+      id: PUZZLE_ORDER_ACTIVE,
+      topicId: SPEC_TOPIC,
+      score: 0,
+      requirements: [],
+      onSolve: [{ kind: 'set-flag', flag: 'order-a-active', value: true }],
+      dependsOn: [],
     },
   );
 }

@@ -5,7 +5,7 @@
 
 import { asText, stringList } from '../../gates/common.ts';
 import { conditionText, effectList, referenceLabel } from '../conditions.ts';
-import { boldLabel } from '../markdown.ts';
+import { boldLabel, wrapProse } from '../markdown.ts';
 import { specTopicName, type RenderIndex } from '../index.ts';
 import { textOr } from './labels.ts';
 import type { ArtefactRenderOptions } from './options.ts';
@@ -79,7 +79,9 @@ function questionLines(
       ...choices.map((choice, position) =>
         correct.includes(position) ? `- correct: ${choice}` : `- ${choice}`,
       ),
-      ...(explanation.length === 0 ? [] : [`Explanation: ${explanation}`]),
+      ...(explanation.length === 0
+        ? []
+        : wrapProse(`Explanation: ${explanation}`)),
     ];
   });
 }

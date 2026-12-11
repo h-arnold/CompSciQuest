@@ -5,11 +5,14 @@
 
 import type { Condition } from '../../../../src/core/rules/Condition';
 import type { RenderIndex } from '../index.ts';
-import type { DedupeRegistry } from '../markdown.ts';
+import type { DedupeContext, DedupeRegistry } from '../markdown.ts';
 
 export interface ArtefactRenderOptions {
   readonly index: RenderIndex;
   readonly dedupe: DedupeRegistry;
+  // The heading a repeat appearance points at: the current step for step
+  // artefacts, the quest or group for level-charged hazards.
+  readonly dedupeContext: DedupeContext;
   readonly isSlice: boolean;
   readonly isSelected: (when: Condition) => boolean;
 }

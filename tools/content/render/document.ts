@@ -25,12 +25,16 @@ import {
   type RenderIndex,
 } from './index.ts';
 import {
+  anchorOf,
+  blockLabel,
   createDedupeRegistry,
   heading,
-  plainHeading,
+  headingText,
   referenceLine,
   SLOT_LABELS,
   traceLine,
+  wrapProse,
+  type DedupeContext,
   type DedupeRegistry,
 } from './markdown.ts';
 import {
@@ -61,18 +65,25 @@ function labelOf(title: string | undefined, outline: string): string {
   return title !== undefined && title.length > 0 ? title : outline;
 }
 
-// One root spec-topic line: title, ID, then reference and status when the
-// catalogue carries them. The evidence note stays out (P §10 open point 1).
-function specTopicLine(index: RenderIndex, id: string): string {
+// The dedupe context for one heading: its node ID and the anchor of the
+// heading text exactly as printed, so a repeat pointer links to that
+// heading and nothing longer.
+function dedupeContextFor(label: string, id: string): DedupeContext {
+  return { id, anchor: anchorOf(headingText(label, id)) };
+}
+
+// One root spec topic on its own lines: the topic line, then its spec
+// reference and status when the catalogue carries them, never joined into
+// one line. The evidence note stays out (P §10 open point 1).
+function specTopicLines(index: RenderIndex, id: string): readonly string[] {
   const entry = index.specTopics.get(id);
-  const suffix = [
-    asText(entry?.data['specReference']),
-    asText(entry?.data['status']),
-  ]
-    .filter((part) => part.length > 0)
-    .map((part) => ` · ${part}`)
-    .join('');
-  return `Spec topic: ${specTopicName(index, id)} (${id})${suffix}`;
+  const reference = asText(entry?.data['specReference']);
+  const status = asText(entry?.data['status']);
+  return [
+    `Spec topic: ${specTopicName(index, id)} (${id})`,
+    ...(reference.length === 0 ? [] : [`Spec reference: ${reference}`]),
+    ...(status.length === 0 ? [] : [`Status: ${status}`]),
+  ];
 }
 
 function rootLines(
@@ -80,20 +91,25 @@ function rootLines(
   index: RenderIndex,
   mode: RenderMode,
 ): readonly string[] {
+  // Root prose fields wrap as labelled lines in canonical order; the room,
+  // spec-topic and completes-with lines are code-like identifiers and stay
+  // on single unwrapped lines.
   const arc = [
-    `Premise: ${quest.premise}`,
-    `Goal: ${quest.goal}`,
-    `Outline: ${quest.outline}`,
+    ...wrapProse(`Premise: ${quest.premise}`),
+    ...wrapProse(`Goal: ${quest.goal}`),
+    ...wrapProse(`Outline: ${quest.outline}`),
   ];
   if (mode === 'outline-only') return arc;
   const lines = [
     ...arc,
-    `Starting point: ${quest.startingPoint}`,
-    `Midpoint: ${quest.midpoint}`,
-    `Payoff: ${quest.payoff}`,
+    ...wrapProse(`Starting point: ${quest.startingPoint}`),
+    ...wrapProse(`Midpoint: ${quest.midpoint}`),
+    ...wrapProse(`Payoff: ${quest.payoff}`),
     `Room: ${roomName(index, quest.room)} (${quest.room})`,
-    ...quest.specTopics.map((topic) => specTopicLine(index, topic)),
-    ...(quest.teaching === undefined ? [] : [`Teaching: ${quest.teaching}`]),
+    ...quest.specTopics.flatMap((topic) => specTopicLines(index, topic)),
+    ...(quest.teaching === undefined
+      ? []
+      : wrapProse(`Teaching: ${quest.teaching}`)),
   ];
   if (mode === 'refs-only') {
     lines.push(`Completes with: ${quest.completesWith}`);
@@ -133,9 +149,12 @@ function uniqueIds(ids: readonly string[]): readonly string[] {
 function artefactBlock(
   step: StepNode,
   context: QuestRenderContext,
-  blockLevel: number,
   isSelected: (when: Condition) => boolean,
 ): readonly string[] {
+  const stepContext = dedupeContextFor(
+    labelOf(step.title, step.outline),
+    step.id,
+  );
   const lines: string[] = [];
   for (const slot of REF_SLOTS) {
     const ids =
@@ -143,12 +162,13 @@ function artefactBlock(
         ? uniqueIds([step.effectiveRoom, ...step.refs.rooms])
         : step.refs[slot];
     if (ids.length === 0) continue;
-    lines.push(plainHeading(blockLevel, SLOT_LABELS[slot]));
+    lines.push('', blockLabel(SLOT_LABELS[slot]), '');
     for (const id of ids) {
       lines.push(
-        ...artefactLines(slot, id, blockLevel + 1, {
+        ...artefactLines(slot, id, {
           index: context.index,
           dedupe: context.dedupe,
+          dedupeContext: stepContext,
           isSlice: context.isSlice,
           isSelected,
         }),
@@ -161,25 +181,23 @@ function artefactBlock(
 function expandedStepLines(
   step: StepNode,
   context: QuestRenderContext,
-  level: number,
 ): readonly string[] {
   const atoms = annotationFacts(step, context.index, context.facts);
   const isSelected = (when: Condition): boolean =>
     isVariantSelected(atoms, when);
-  const blockLevel = level + 1;
   const lines: string[] = [];
   const entry = entryStateLines(step, context.index, context.facts);
   if (entry.length > 0) {
-    lines.push(plainHeading(blockLevel, 'Entry state'), ...entry);
+    lines.push('', blockLabel('Entry state'), '', ...entry);
   }
   const actions = actionLines(step, context.index, context.facts.rowCredits);
   if (actions.length > 0) {
-    lines.push(plainHeading(blockLevel, 'Actions'), ...actions);
+    lines.push('', blockLabel('Actions'), '', ...actions);
   }
-  lines.push(...artefactBlock(step, context, blockLevel, isSelected));
+  lines.push(...artefactBlock(step, context, isSelected));
   const exit = exitStateLines(step, context.index, context.facts);
   if (exit.length > 0) {
-    lines.push(plainHeading(blockLevel, 'Exit state'), ...exit);
+    lines.push('', blockLabel('Exit state'), '', ...exit);
   }
   return lines;
 }
@@ -201,7 +219,7 @@ function renderStep(
   ];
   if (mode === 'refs-only') lines.push(...referenceLines(step));
   else if (mode === 'full') {
-    lines.push(...expandedStepLines(step, context, level));
+    lines.push(...expandedStepLines(step, context));
   }
   return lines;
 }
@@ -259,11 +277,13 @@ function renderChain(
 
 function hazardEntryPrinter(
   context: QuestRenderContext,
-): (id: string, level: number) => readonly string[] {
-  return (id, level) =>
-    artefactLines('hazards', id, level, {
+  dedupeContext: DedupeContext,
+): (id: string) => readonly string[] {
+  return (id) =>
+    artefactLines('hazards', id, {
       index: context.index,
       dedupe: context.dedupe,
+      dedupeContext,
       isSlice: context.isSlice,
       isSelected: () => false,
     });
@@ -274,9 +294,12 @@ function questHazardLines(
   context: QuestRenderContext,
   mode: RenderMode,
 ): readonly string[] {
-  return mode === 'full'
-    ? hazardPlacementLines(quest.hazards, 1, hazardEntryPrinter(context))
-    : [];
+  if (mode !== 'full') return [];
+  const printEntry = hazardEntryPrinter(
+    context,
+    dedupeContextFor(quest.title, quest.id),
+  );
+  return hazardPlacementLines(quest.hazards, printEntry);
 }
 
 function groupHazardLines(
@@ -284,9 +307,13 @@ function groupHazardLines(
   context: QuestRenderContext,
   mode: RenderMode,
 ): readonly string[] {
-  return mode === 'full'
-    ? hazardPlacementLines(group.hazards, 2, hazardEntryPrinter(context))
-    : [];
+  if (mode !== 'full') return [];
+  const label = labelOf(group.title, group.outline);
+  const printEntry = hazardEntryPrinter(
+    context,
+    dedupeContextFor(label, group.id),
+  );
+  return hazardPlacementLines(group.hazards, printEntry);
 }
 
 function renderGroup(
@@ -469,6 +496,35 @@ function renderSlice(
     : { lines: groupSlice(found, index, dedupe), findings: [] };
 }
 
+// The final document pass: emission sites already place blank lines
+// around variant blocks, field labels and blocks, and this pass collapses
+// consecutive blanks to one, strips leading and trailing blanks, and
+// guarantees a blank before and after every heading line. A heading at
+// the very start of the document has no preceding line to blank.
+function normalizeLines(lines: readonly string[]): readonly string[] {
+  const normalized: string[] = [];
+  const pushBlank = (): void => {
+    if (normalized.length > 0 && normalized.at(-1) !== '') {
+      normalized.push('');
+    }
+  };
+  for (const line of lines) {
+    if (line === '') {
+      pushBlank();
+      continue;
+    }
+    if (/^#{1,6} /u.test(line)) {
+      pushBlank();
+      normalized.push(line);
+      pushBlank();
+      continue;
+    }
+    normalized.push(line);
+  }
+  if (normalized.at(-1) === '') normalized.pop();
+  return normalized;
+}
+
 export function renderDocument(
   selection: DocumentSelection,
   quests: readonly QuestNode[],
@@ -479,17 +535,23 @@ export function renderDocument(
       return { lines: [], findings: [unknownSlice(selection)] };
     }
     return {
-      lines: [`# ${selection.areaId}`, 'No quests authored for this area.'],
+      lines: normalizeLines([
+        `# ${selection.areaId}`,
+        'No quests authored for this area.',
+      ]),
       findings: [],
     };
   }
   const dedupe = createDedupeRegistry();
   if (selection.step !== undefined || selection.group !== undefined) {
-    return renderSlice(selection, quests, index, dedupe);
+    const sliced = renderSlice(selection, quests, index, dedupe);
+    return { ...sliced, lines: normalizeLines(sliced.lines) };
   }
   return {
-    lines: quests.flatMap((quest) =>
-      renderQuest(quest, index, selection.mode, dedupe, false),
+    lines: normalizeLines(
+      quests.flatMap((quest) =>
+        renderQuest(quest, index, selection.mode, dedupe, false),
+      ),
     ),
     findings: [],
   };

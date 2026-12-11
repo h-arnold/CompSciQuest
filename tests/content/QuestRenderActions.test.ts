@@ -22,6 +22,7 @@ import {
   lineWith,
   sectionOf,
 } from '../fixtures/questRenderR2Output';
+import { entryQuest, PUZZLE_CONSUMER, r2Io } from '../fixtures/questRenderR2';
 import {
   BURNER_FLAG,
   BURNER_ITEM,
@@ -63,20 +64,17 @@ function linesMatching(block: string, pattern: RegExp): readonly string[] {
   return block.split('\n').filter((line) => pattern.test(line));
 }
 
-function headingIndex(section: string, label: string): number {
-  return section.split('\n').findIndex((line) => {
-    const match = /^#{1,6} (.*)$/.exec(line);
-    return match?.[1]?.startsWith(label) ?? false;
-  });
+function labelIndex(section: string, label: string): number {
+  return section.split('\n').indexOf(`**${label}**`);
 }
 
-// Each documented block heading exists and prints in the given order.
+// Each documented block label exists and prints in the given order.
 function expectBlockOrder(section: string, labels: readonly string[]): void {
-  const indices = labels.map((label) => headingIndex(section, label));
+  const indices = labels.map((label) => labelIndex(section, label));
   for (const [position, index] of indices.entries()) {
     expect(
       index,
-      `${labels[position]} heading must print`,
+      `${labels[position]} label must print`,
     ).toBeGreaterThanOrEqual(0);
   }
   for (let position = 1; position < indices.length; position += 1) {
@@ -289,8 +287,10 @@ describe('quest render actions (quests.md §6, §8, P §5.7)', () => {
     // all, while the fallback prose still prints with the item.
     const prose = sectionOf(out, 'step-actions-prose');
     expect(prose).toContain('The dial turns freely.');
+    expect(prose).toContain('**Use text (success)**');
+    expect(prose).not.toContain('**Use text (blocked)**');
     expect(blockUnder(prose, 'Actions')).toBe('');
-    expect(prose).not.toMatch(/^#{3,5} Actions/m);
+    expect(prose.split('\n')).not.toContain('**Actions**');
   });
 
   it('QR-ACT-04: refed topics print in Actions as menu choices with their prompts', () => {
@@ -312,16 +312,22 @@ describe('quest render actions (quests.md §6, §8, P §5.7)', () => {
     expect(lineWith(actions, PROMPT_TOKEN)).not.toMatch(/^#/);
   });
 
-  it('QR-ACT-01/02/04: the Actions heading sits at step-block level between Entry state and the per-kind sub-headings, before Exit state', () => {
+  it('QR-ACT-01/02/04: the Actions bold label sits between Entry state and the per-kind slot labels, before Exit state', () => {
     const out = expectOk(render([positionQuest()]));
 
-    // H5 for a grouped step, H3 for an ungrouped one (§5.10).
+    // Bold lead-ins at grouped and ungrouped steps alike (P1 demotion).
     const grouped = sectionOf(out, 'step-actions-grouped');
-    expect(grouped).toMatch(/^##### Entry state/m);
-    expect(grouped).toMatch(/^##### Actions/m);
-    expect(grouped).toMatch(/^##### Items/m);
-    expect(grouped).toMatch(/^##### Topics/m);
-    expect(grouped).toMatch(/^##### Exit state/m);
+    expect(grouped).not.toBe('');
+    for (const label of [
+      'Entry state',
+      'Actions',
+      'Items',
+      'Topics',
+      'Exit state',
+    ]) {
+      expect(grouped.split('\n')).toContain(`**${label}**`);
+      expect(grouped).not.toMatch(new RegExp(`^#{1,6} ${label}$`, 'm'));
+    }
     expect(blockUnder(grouped, 'Actions')).not.toBe('');
     expectBlockOrder(grouped, [
       'Entry state',
@@ -332,11 +338,17 @@ describe('quest render actions (quests.md §6, §8, P §5.7)', () => {
     ]);
 
     const plain = sectionOf(out, 'step-actions-plain');
-    expect(plain).toMatch(/^### Entry state/m);
-    expect(plain).toMatch(/^### Actions/m);
-    expect(plain).toMatch(/^### Items/m);
-    expect(plain).toMatch(/^### Topics/m);
-    expect(plain).toMatch(/^### Exit state/m);
+    expect(plain).not.toBe('');
+    for (const label of [
+      'Entry state',
+      'Actions',
+      'Items',
+      'Topics',
+      'Exit state',
+    ]) {
+      expect(plain.split('\n')).toContain(`**${label}**`);
+      expect(plain).not.toMatch(new RegExp(`^#{1,6} ${label}$`, 'm'));
+    }
     expect(blockUnder(plain, 'Actions')).not.toBe('');
     expectBlockOrder(plain, [
       'Entry state',
@@ -396,13 +408,87 @@ describe('quest render put credit (F1)', () => {
     const performed = sectionOf(out, 'step-put-performed');
 
     const examineActions = blockUnder(examine, 'Actions');
+    expect(examineActions).not.toBe('');
     expect(examineActions).not.toContain('put-cache-stored');
     expect(examineActions).toContain('put-any-filed');
     expect(blockUnder(examine, 'Exit state')).not.toContain('put-cache-stored');
 
     const performedActions = blockUnder(performed, 'Actions');
+    expect(performedActions).not.toBe('');
     expect(performedActions).toContain('put-cache-stored');
     expect(performedActions).not.toContain('put-any-filed');
     expect(blockUnder(performed, 'Exit state')).toContain('put-cache-stored');
+  });
+});
+
+const USE_BULLETS = [
+  '- Use on register cache (item-register-cache) in Binary Hall ' +
+    '(room-binary-hall) requires bins-labelled: sets flag ' +
+    '`use-hall-first`; grants gift token (item-gift-token)',
+  '- Use on sort plate (item-sort-plate) in Sort Bay (room-sort-bay) ' +
+    'requires cooling-fitted: sets flag `use-bay`',
+  '- Use on sort plate (item-sort-plate) in Binary Hall ' +
+    '(room-binary-hall) requires bay-entered: sets flag `use-hall-second`',
+];
+
+describe('quest render targeted-row labels and unwrapped code lines (P2, P4)', () => {
+  it('QR-FMT-12: targeted uses and puts print as labelled bullets in the item artefact entry, one line per row', () => {
+    const out = expectOk(render([usesQuest()]));
+    const dial = sectionOf(sectionOf(out, 'step-actions-uses'), ITEM_USE);
+    expect(dial).not.toBe('');
+    expect(dial.split('\n')).toContain('**Targeted uses**');
+    expect(
+      dial.split('\n').filter((line) => line.startsWith('- Use on ')),
+    ).toEqual(USE_BULLETS);
+
+    const putsOut = expectOk(render([putsQuest()]));
+    const bin = sectionOf(
+      sectionOf(putsOut, 'step-actions-puts-hall'),
+      ITEM_CONTAINER,
+    );
+    expect(bin).not.toBe('');
+    expect(bin.split('\n')).toContain('**Targeted puts**');
+    expect(bin.split('\n').filter((line) => line.startsWith('- Put '))).toEqual(
+      [
+        '- Put register cache (item-register-cache) into sorting bin ' +
+          '(item-sorting-bin) in Binary Hall (room-binary-hall): removes ' +
+          'register cache (item-register-cache); sets flag `put-cache-stored`',
+        '- Put any item into sorting bin (item-sorting-bin) in Binary Hall ' +
+          '(room-binary-hall): sets flag `put-any-filed`',
+      ],
+    );
+  });
+
+  it('QR-FMT-19: targeted rows, Actions lines and condition lines over width 100 stay single unwrapped lines', () => {
+    for (const bullet of USE_BULLETS) {
+      expect(bullet.length).toBeGreaterThan(100);
+    }
+    const out = expectOk(render([usesQuest()]));
+    const dial = sectionOf(sectionOf(out, 'step-actions-uses'), ITEM_USE);
+    expect(dial.split('\n')).toContain(USE_BULLETS[0]);
+
+    const actions = blockUnder(sectionOf(out, 'step-actions-uses'), 'Actions');
+    expect(actions).not.toBe('');
+    const useLines = actions.split('\n').filter((line) => /\bUSE\b/.test(line));
+    expect(useLines).toHaveLength(2);
+    for (const line of useLines) {
+      expect(line.length).toBeGreaterThan(100);
+      expect(line).toContain('(room-binary-hall)');
+    }
+
+    const conditionRun = runCli(['render', AREA_ID], r2Io([entryQuest()]));
+    const conditionOut = expectOk(conditionRun);
+    const puzzle = sectionOf(
+      sectionOf(conditionOut, 'step-entry-consumer'),
+      PUZZLE_CONSUMER,
+    );
+    expect(puzzle).not.toBe('');
+    const requirements =
+      'Requirements: all(flag `bins-labelled` set, solved puzzle-producer, ' +
+      'solved puzzle-same, passed quiz-data-types, ' +
+      'not(holding register cache (item-register-cache)), ' +
+      'flag `master-set` set)';
+    expect(requirements.length).toBeGreaterThan(100);
+    expect(puzzle.split('\n')).toContain(requirements);
   });
 });

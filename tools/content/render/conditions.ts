@@ -164,6 +164,24 @@ export function conditionText(index: RenderIndex, value: unknown): string {
   }
 }
 
+// The `When:` bullet list for one variant condition: an `all` splits into
+// one bullet per top-level child (a nested `all` flattens into its parent),
+// while `any`, `not` and every other condition stay as a single bullet
+// carrying the whole humanised condition.
+export function conditionBullets(
+  index: RenderIndex,
+  value: unknown,
+): readonly string[] {
+  const record = asRecord(value);
+  if (record !== undefined && asText(record['kind']) === 'all') {
+    const of = record['of'];
+    if (Array.isArray(of)) {
+      return of.flatMap((child) => conditionBullets(index, child));
+    }
+  }
+  return [`- ${conditionText(index, value)}`];
+}
+
 export function effectList(index: RenderIndex, value: unknown): string {
   const effects = Array.isArray(value) ? value : [];
   return effects.map((effect) => effectText(index, effect)).join('; ');

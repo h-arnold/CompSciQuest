@@ -478,18 +478,21 @@ describe('variant text adapter (conditional-text.md §Content pipeline)', () => 
     expect(item?.unlockText).toEqual(itemBlockValue);
   });
 
-  it('CT-VAL-11: malformed blocks fall back in the adapter without crashing, leaving the schema finding as the report', async () => {
+  it('CT-VAL-11: variant-array blocks are preserved by the adapter and other malformed blocks fall back without crashing, leaving the schema finding as the report', async () => {
     const { variantTextOf } = await loadVariantAdapt();
-    const malformedValues: readonly Data[] = [
-      { default: 42, variants: [] },
-      { default: 'Base text.', variants: 'not-an-array' },
-    ];
-    for (const malformed of malformedValues) {
-      const fallback = variantTextOf(malformed);
-      expect(
-        fallback === '' || fallback === undefined,
-        'a malformed block yields the existing empty fallback, never the malformed value',
-      ).toBe(true);
+    // UD adapt rule (2026-12-11): a variants-array record is preserved
+    // even with a non-string default; no-array records fall back.
+    const cases = [
+      [{ default: 42, variants: [] }, true],
+      [{ default: 'Base text.', variants: 'not-an-array' }, false],
+    ] as const;
+    for (const [malformed, preserved] of cases) {
+      const adapted = variantTextOf(malformed);
+      if (preserved) {
+        expect(adapted).toEqual(malformed);
+      } else {
+        expect(adapted === '' || adapted === undefined).toBe(true);
+      }
 
       const bundle = bundleOf(
         variantRoomCards({
@@ -497,10 +500,17 @@ describe('variant text adapter (conditional-text.md §Content pipeline)', () => 
           itemOverrides: { refusalText: malformed, unlockText: malformed },
         }),
       );
-      expect(bundle.rooms.getById('room-alpha')?.description).toBe('');
       const item = bundle.items.getById('item-alpha');
-      expect(item).not.toHaveProperty('refusalText');
-      expect(item).not.toHaveProperty('unlockText');
+      const roomDescription = bundle.rooms.getById('room-alpha')?.description;
+      if (preserved) {
+        expect(roomDescription).toEqual(malformed);
+        expect(item?.refusalText).toEqual(malformed);
+        expect(item?.unlockText).toEqual(malformed);
+      } else {
+        expect(roomDescription).toBe('');
+        expect(item).not.toHaveProperty('refusalText');
+        expect(item).not.toHaveProperty('unlockText');
+      }
     }
   });
 

@@ -17,6 +17,7 @@ import {
   type RenderRun,
 } from '../fixtures/questRender';
 import type { MemoryContentIo } from '../fixtures/contentToolchain';
+import { r2Io, selectionQuest } from '../fixtures/questRenderR2';
 
 function render(argv: readonly string[], io: MemoryContentIo): RenderRun {
   return runCli(argv, io);
@@ -205,8 +206,8 @@ describe('content:render modes (quests.md §8, P §5.10)', () => {
     expect(out).toContain(
       '#### Put the whole number in its bin. (step-integer-sample)',
     );
-    // A full slice render prints the item artefact section, not the ID list.
-    expect(out).toContain('###### sort plate (item-sort-plate)');
+    // A full slice render prints the item artefact bold lead-in, not the ID list.
+    expect(out.split('\n')).toContain('**sort plate (item-sort-plate)**');
     expect(out).toContain('A plate that sorts samples.');
     expect(out).not.toContain('Items: item-sort-plate, item-register-cache');
     expect(out).not.toContain(
@@ -323,7 +324,7 @@ function unroutedGroupQuest(): Data {
 }
 
 describe('content:render group presentation (F3, F6)', () => {
-  it('QR-MODE-04: full, refs-only and outline-only print group and chain trace lines with a literal in-any-order marker (F3)', () => {
+  it('QR-MODE-04/QR-UNCH-05: full, refs-only and outline-only print group and chain trace lines with a literal in-any-order marker (F3)', () => {
     for (const flags of [[], ['--refs-only'], ['--outline-only']] as const) {
       const result = render(['render', AREA_ID, ...flags], renderIo());
       expectOk(result);
@@ -396,5 +397,100 @@ describe('content:render group presentation (F3, F6)', () => {
         ),
       );
     }
+  });
+});
+
+function headingLinesOf(out: string): string[] {
+  return out.split('\n').filter((line) => /^#{1,6} /.test(line));
+}
+
+describe('quest render format: headings and mode overrides (P0, P1, P3)', () => {
+  it('QR-FMT-01: a blank line precedes and follows every heading and variant header', () => {
+    const result = render(['render', AREA_ID], renderIo());
+    expectOk(result);
+    const lines = stdoutOf(result).split('\n');
+    expect(lines[0]).toMatch(/^# /);
+    for (const [index, line] of lines.entries()) {
+      if (/^#{1,6} /.test(line)) {
+        if (index > 0) expect(lines[index - 1], line).toBe('');
+        if (index < lines.length - 1) expect(lines[index + 1], line).toBe('');
+      }
+      if (!line.startsWith('**Variant')) {
+        continue;
+      }
+
+      expect(index, line).toBeGreaterThan(0);
+      expect(lines[index - 1], line).toBe('');
+    }
+    expect(lines.some((line) => line.startsWith('**Variant'))).toBe(true);
+    expect(lines.some((line) => line.startsWith('#'))).toBe(true);
+  });
+
+  it('QR-FMT-06: headings exist only for quest, group, chain and step at levels 1, 2, 3 and 2 or 4', () => {
+    const full = render(['render', AREA_ID], renderIo());
+    expectOk(full);
+    expect(headingLinesOf(stdoutOf(full))).toEqual([
+      '# The Binary Hall (quest-binary-hall)',
+      '## The sorting group (group-bins)',
+      '### Sort the whole-number samples. (chain-integers)',
+      '#### Put the whole number in its bin. (step-integer-sample)',
+      '#### Pass the integer quiz. (step-integer-quiz)',
+      '### Sort the text samples. (chain-strings)',
+      '#### Put the text in its bin. (step-string-sample)',
+      '## Take the key from its nail. (step-take-key)',
+    ]);
+
+    const stepped = render(
+      ['render', AREA_ID, '--step', 'step-integer-sample'],
+      renderIo(),
+    );
+    expectOk(stepped);
+    expect(headingLinesOf(stdoutOf(stepped))).toEqual([
+      '# The Binary Hall (quest-binary-hall)',
+      '## The sorting group (group-bins)',
+      '### Sort the whole-number samples. (chain-integers)',
+      '#### Put the whole number in its bin. (step-integer-sample)',
+    ]);
+
+    const grouped = render(
+      ['render', AREA_ID, '--group', 'group-bins'],
+      renderIo(),
+    );
+    expectOk(grouped);
+    const groupedHeadings = headingLinesOf(stdoutOf(grouped));
+    for (const line of groupedHeadings) {
+      expect(line).not.toMatch(/^#{5,6} /);
+    }
+    expect(groupedHeadings).toHaveLength(7);
+  });
+
+  it('QR-VAR-16: mode flags override slices so no variant text prints under refs-only or outline-only', () => {
+    const referencesSliced = render(
+      ['render', AREA_ID, '--refs-only', '--step', 'step-select-consume'],
+      r2Io([selectionQuest()]),
+    );
+    expectOk(referencesSliced);
+    const referencesOut = stdoutOf(referencesSliced);
+    expect(referencesOut).toContain('Items: item-select-plate');
+    expect(referencesOut).not.toContain('The sibling flag selects this plate.');
+    expect(referencesOut).not.toContain('A plain select plate.');
+    expect(referencesOut).not.toContain('**Variant');
+    expect(referencesOut).not.toContain('**Default**');
+
+    const outlinePlain = render(
+      ['render', AREA_ID, '--outline-only'],
+      r2Io([selectionQuest()]),
+    );
+    const outlineSliced = render(
+      ['render', AREA_ID, '--outline-only', '--step', 'step-select-consume'],
+      r2Io([selectionQuest()]),
+    );
+    expectOk(outlinePlain);
+    expectOk(outlineSliced);
+    expect(stdoutOf(outlineSliced)).toBe(stdoutOf(outlinePlain));
+    expect(stdoutOf(outlineSliced)).not.toContain(
+      'The sibling flag selects this plate.',
+    );
+    expect(stdoutOf(outlineSliced)).not.toContain('**Variant');
   });
 });

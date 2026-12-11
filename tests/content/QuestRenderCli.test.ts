@@ -20,6 +20,26 @@ import {
   type RenderRun,
 } from '../fixtures/questRender';
 import type { MemoryContentIo } from '../fixtures/contentToolchain';
+import {
+  HINT_LONG,
+  ITEM_LONG,
+  longProseQuest,
+  QUESTION_LONG,
+  r2Io,
+  sectionOf,
+  segmentBetween,
+  STATE_LONG,
+} from '../fixtures/questRenderR2';
+import {
+  EXACT_WIDTH_TEXT,
+  LONG_BULLET,
+  LONG_HINT_TEXT,
+  LONG_ITEM_DEFAULT,
+  LONG_ITEM_VARIANT,
+  LONG_Q_EXPLANATION,
+  LONG_SPECIAL_DESC,
+  LONG_TOKEN,
+} from '../fixtures/questRenderFormatCards';
 
 function render(argv: readonly string[], io: MemoryContentIo): RenderRun {
   return runCli(argv, io);
@@ -28,6 +48,25 @@ function render(argv: readonly string[], io: MemoryContentIo): RenderRun {
 function expectOk(run: RenderRun): void {
   expect(run.stderr).toEqual([]);
   expect(run.exitCode).toBe(0);
+}
+
+const VARIANT_HEADER = '**Variant**';
+
+function mustSection(section: string): string {
+  expect(section).not.toBe('');
+  return section;
+}
+
+function collapse(text: string): string {
+  return text.replaceAll(/\s+/gu, ' ').trim();
+}
+
+function longRootPremise(): string {
+  return (
+    'The archive premise holds that every sample belongs beside its label ' +
+    'while the archivist reads the notice twice and the bins wait in the ' +
+    'low light of the hall for sorting to begin in earnest today.'
+  );
 }
 
 // Finding prose is not pinned (branch-matrix gap 4): assert the ID and the
@@ -57,20 +96,21 @@ describe('content:render CLI (quests.md §8, P §5.1)', () => {
     expect(out).toContain('# The Binary Hall (quest-binary-hall)');
     expect(out).toContain('Premise: The bins are unsorted.');
     expect(out).toContain(`Room: Binary Hall (${ROOM_HALL})`);
-    // R2 prints the item artefact section in full mode and drops the
+    // R2 prints the item artefact entry in full mode and drops the
     // refs-only ID list for slots with printers (P §5.10, quests.md §8).
-    expect(out).toContain('###### sort plate (item-sort-plate)');
+    expect(out.split('\n')).toContain('**sort plate (item-sort-plate)**');
     expect(out).toContain('A plate that sorts samples.');
     expect(out).not.toContain('Items: item-sort-plate, item-register-cache');
     // R2 expands card prose and prints the entry/exit state blocks. R3
     // derives Actions from card rows only: this step refs a targetedUses
-    // item, a targetedPuts item and a topic, so the block prints as an H5
-    // step block (P §5.7, §5.10; Q §8).
+    // item, a targetedPuts item and a topic, so the block prints under its
+    // bold label (P §5.7, §5.10; Q §8).
     expect(out).toContain('A hall of five type bins.');
     expect(out).toContain('A bay of sorting plates.');
-    expect(out).toContain('Entry state');
-    expect(out).toMatch(/^##### Actions$/m);
-    expect(out).toContain('Exit state');
+    expect(out.split('\n')).toContain('**Entry state**');
+    expect(out.split('\n')).toContain('**Actions**');
+    expect(out).not.toMatch(/^#{1,6} Actions$/m);
+    expect(out.split('\n')).toContain('**Exit state**');
   });
 
   it('QR-CLI-01: a step with no targeted row and no topic prints no Actions block', () => {
@@ -84,7 +124,7 @@ describe('content:render CLI (quests.md §8, P §5.1)', () => {
     expectOk(result);
     const out = stdoutOf(result);
     expect(out).toContain('(step-integer-quiz)');
-    expect(out).not.toContain('Actions');
+    expect(out.split('\n')).not.toContain('**Actions**');
   });
 
   const grammarCases: [string, string[]][] = [
@@ -248,7 +288,7 @@ describe('content:render CLI (quests.md §8, P §5.1)', () => {
 
       expectOk(result);
       expect(stdoutOf(result)).toBe(
-        `# ${AREA_ID}\nNo quests authored for this area.`,
+        `# ${AREA_ID}\n\nNo quests authored for this area.`,
       );
     }
   });
@@ -295,8 +335,10 @@ describe('content:render CLI (quests.md §8, P §5.1)', () => {
     expect(positions).toEqual(positions.toSorted((a, b) => a - b));
     expect(lines[positions[6] ?? -1]).toBe(`Room: Binary Hall (${ROOM_HALL})`);
     expect(lines[positions[7] ?? -1]).toBe(
-      `Spec topic: Data types (${SPEC_TOPIC}) · §1.2.1 · covered`,
+      `Spec topic: Data types (${SPEC_TOPIC})`,
     );
+    expect(lines[(positions[7] ?? -1) + 1]).toBe('Spec reference: §1.2.1');
+    expect(lines[(positions[7] ?? -1) + 2]).toBe('Status: covered');
     expect(lines[positions[8] ?? -1]).toBe(
       'Teaching: data-types, AO1 taught, AO2 assessed.',
     );
@@ -352,5 +394,143 @@ describe('content:render CLI (quests.md §8, P §5.1)', () => {
 
     expectOk(result);
     expect(stdoutOf(result)).not.toContain('Teaching:');
+  });
+
+  it('QR-FMT-14: root fields print as consecutive labelled lines in canonical order with the spec topic split across its own lines', () => {
+    const result = render(['render', AREA_ID], renderIo());
+    expectOk(result);
+    const lines = stdoutOf(result).split('\n');
+    const at = lines.indexOf('Premise: The bins are unsorted.');
+    expect(at).toBeGreaterThanOrEqual(0);
+    expect(lines.slice(at, at + 12)).toEqual([
+      'Premise: The bins are unsorted.',
+      'Goal: The samples are sorted.',
+      'Outline: Sort the samples and pass the quiz.',
+      'Starting point: The player arrives in the hall.',
+      'Midpoint: The samples disagree with the labels.',
+      'Payoff: The archive is ordered.',
+      `Room: Binary Hall (${ROOM_HALL})`,
+      `Spec topic: Data types (${SPEC_TOPIC})`,
+      'Spec reference: §1.2.1',
+      'Status: covered',
+      'Teaching: data-types, AO1 taught, AO2 assessed.',
+      `Completes with: ${QUIZ}`,
+    ]);
+
+    const outline = render(['render', AREA_ID, '--outline-only'], renderIo());
+    expectOk(outline);
+    const outlineLines = stdoutOf(outline).split('\n');
+    const outlineAt = outlineLines.indexOf('Premise: The bins are unsorted.');
+    expect(outlineAt).toBeGreaterThanOrEqual(0);
+    expect(outlineLines.slice(outlineAt, outlineAt + 3)).toEqual([
+      'Premise: The bins are unsorted.',
+      'Goal: The samples are sorted.',
+      'Outline: Sort the samples and pass the quiz.',
+    ]);
+    expect(stdoutOf(outline)).not.toContain('Spec reference:');
+    expect(stdoutOf(outline)).not.toContain('Status:');
+  });
+
+  it('QR-FMT-18: long prose wraps at width 100 and joining reproduces the card prose at every prose site', () => {
+    const quest = longProseQuest();
+    const premise = longRootPremise();
+    quest['premise'] = premise;
+    const run = runCli(['render', AREA_ID], r2Io([quest]));
+    expectOk(run);
+    const out = stdoutOf(run);
+    const step = mustSection(sectionOf(out, 'step-long-first'));
+    const outLines = out.split('\n');
+
+    // Covered variant text.
+    const item = mustSection(sectionOf(step, ITEM_LONG));
+    const itemLines = item.split('\n');
+    const variantAt = itemLines.indexOf(VARIANT_HEADER);
+    const defaultAt = itemLines.indexOf('**Default**');
+    expect(variantAt).toBeGreaterThanOrEqual(0);
+    expect(defaultAt).toBeGreaterThan(variantAt);
+    const variantText = itemLines
+      .slice(variantAt + 3, defaultAt)
+      .filter((line) => line !== '');
+    expect(variantText.length).toBeGreaterThan(1);
+    expect(variantText.every((line) => line.length <= 100)).toBe(true);
+    expect(collapse(variantText.join(' '))).toBe(collapse(LONG_ITEM_VARIANT));
+
+    // Root field line.
+    const premiseAt = outLines.findIndex((line) => line.startsWith('Premise:'));
+    const goalAt = outLines.findIndex((line) => line.startsWith('Goal:'));
+    const premiseLines = outLines.slice(premiseAt, goalAt);
+    expect(premiseLines.length).toBeGreaterThan(1);
+    expect(premiseLines.every((line) => line.length <= 100)).toBe(true);
+    expect(collapse(premiseLines.join(' '))).toBe(`Premise: ${premise}`);
+
+    // Hint level line.
+    const hint = mustSection(sectionOf(step, HINT_LONG));
+    const hintLines = hint.split('\n');
+    const levelAt = hintLines.findIndex((line) => line.startsWith('Level 1:'));
+    const unlockAt = hintLines.findIndex((line) => line.startsWith('Unlock:'));
+    const levelLines = hintLines.slice(levelAt, unlockAt);
+    expect(levelLines.length).toBeGreaterThan(1);
+    expect(levelLines.every((line) => line.length <= 100)).toBe(true);
+    expect(collapse(levelLines.join(' '))).toBe(`Level 1: ${LONG_HINT_TEXT}`);
+
+    // Quiz explanation line for the long question.
+    const stepLines = step.split('\n');
+    const explanationAt = stepLines.findIndex((line) =>
+      line.startsWith('Explanation: An integer is a whole number and a string'),
+    );
+    const onPassAt = stepLines.findIndex((line) => line.startsWith('On pass:'));
+    expect(explanationAt).toBeGreaterThanOrEqual(0);
+    const explanationLines = stepLines.slice(explanationAt, onPassAt);
+    expect(explanationLines.length).toBeGreaterThan(1);
+    expect(explanationLines.every((line) => line.length <= 100)).toBe(true);
+    expect(collapse(explanationLines.join(' '))).toBe(
+      `Explanation: ${LONG_Q_EXPLANATION}`,
+    );
+    expect(step).toContain(QUESTION_LONG);
+
+    // Actor-state specialDesc line.
+    const state = mustSection(sectionOf(step, STATE_LONG));
+    const stateLines = state.split('\n');
+    const descAt = stateLines.indexOf('The long state waits.');
+    expect(descAt).toBeGreaterThanOrEqual(0);
+    const specialLines = stateLines
+      .slice(descAt + 1)
+      .filter((line) => line !== '');
+    expect(specialLines.length).toBeGreaterThan(1);
+    expect(specialLines.every((line) => line.length <= 100)).toBe(true);
+    expect(collapse(specialLines.join(' '))).toBe(collapse(LONG_SPECIAL_DESC));
+  });
+
+  it('QR-FMT-20: an exact-width paragraph stays intact, an over-long token is unsplit, and paragraph breaks and bullets survive wrapping', () => {
+    const longRun = runCli(['render', AREA_ID], r2Io([longProseQuest()]));
+    expectOk(longRun);
+    const out = stdoutOf(longRun);
+    const item = mustSection(sectionOf(out, ITEM_LONG));
+    const lines = item.split('\n');
+
+    expect(EXACT_WIDTH_TEXT).toHaveLength(100);
+    expect(lines).toContain(EXACT_WIDTH_TEXT);
+
+    const tokenLine = lines.find((line) => line.includes(LONG_TOKEN)) ?? '';
+    expect(tokenLine).not.toBe('');
+    expect(tokenLine.length).toBeGreaterThan(100);
+    expect(collapse(item)).toContain(LONG_TOKEN);
+    expect(collapse(item)).toContain(collapse(LONG_ITEM_DEFAULT));
+
+    const defaultSegment = segmentBetween(item, '**Default**', [
+      '**Use text (success)**',
+    ]);
+    expect(defaultSegment).not.toBe('');
+    expect(defaultSegment).toContain('\n\n');
+    const bulletAt = lines.findIndex((line) =>
+      line.startsWith('- The first long bullet'),
+    );
+    expect(bulletAt).toBeGreaterThanOrEqual(0);
+    expect(lines[bulletAt + 1]).toMatch(/^ {2}\S/);
+    const shortAt = lines.indexOf('- A short bullet stays short.');
+    expect(shortAt).toBeGreaterThan(bulletAt);
+    expect(collapse(lines.slice(bulletAt, shortAt).join(' '))).toBe(
+      collapse(`- ${LONG_BULLET}`),
+    );
   });
 });

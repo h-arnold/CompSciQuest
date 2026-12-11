@@ -6,6 +6,7 @@ import { MemoryContentIo } from './contentToolchain';
 import {
   ITEM_CACHE,
   ITEM_PLATE,
+  HINTS_PATH,
   NPCS_PATH,
   PUZZLES_PATH,
   QUIZZES_PATH,
@@ -42,7 +43,15 @@ import {
   SCENERY_CARD,
   TOPIC_LEARN,
   TOPIC_PLAIN,
+  QUESTION_LONG,
 } from './questRenderR2Ids';
+import {
+  extendFormatHints,
+  formatExtraItems,
+  formatExtraPuzzles,
+  longActorState,
+  longQuestion,
+} from './questRenderFormatCards';
 
 function marker(kind: string, id: string): string {
   return `\${${kind}:${id}}`;
@@ -462,16 +471,17 @@ function parseCard(path: string): Data {
 
 function extendRooms(data: Data): void {
   (data['rooms'] as Data[]).push(galleryRoom());
-  (data['items'] as Data[]).push(...extraItems());
+  (data['items'] as Data[]).push(...extraItems(), ...formatExtraItems());
 }
 
 function extendNpcs(data: Data): void {
+  (data['actorStates'] as Data[]).push(longActorState());
   (data['conversationTopics'] as Data[]).push(...extraTopics());
   (data['conversationNodes'] as Data[]).push(...extraNodes());
 }
 
 function extendPuzzles(data: Data): void {
-  (data['puzzles'] as Data[]).push(...extraPuzzles());
+  (data['puzzles'] as Data[]).push(...extraPuzzles(), ...formatExtraPuzzles());
 }
 
 function extendQuizzes(data: Data): void {
@@ -481,6 +491,8 @@ function extendQuizzes(data: Data): void {
   const onFail = (quiz?.['onFail'] ?? []) as Data[];
   onFail.push({ kind: 'set-flag', flag: 'quiz-failed', value: true });
   if (quiz !== undefined) quiz['onFail'] = onFail;
+  (data['questions'] as Data[]).push(longQuestion());
+  (quiz?.['questionIds'] as string[] | undefined)?.push(QUESTION_LONG);
 }
 
 function extendedCard(path: string, extend: (data: Data) => void): string {
@@ -496,6 +508,7 @@ export function r2Io(quests: readonly Data[]): MemoryContentIo {
     [NPCS_PATH, extendedCard(NPCS_PATH, extendNpcs)],
     [PUZZLES_PATH, extendedCard(PUZZLES_PATH, extendPuzzles)],
     [QUIZZES_PATH, extendedCard(QUIZZES_PATH, extendQuizzes)],
+    [HINTS_PATH, extendedCard(HINTS_PATH, extendFormatHints)],
   ]);
   return new MemoryContentIo(
     base.listFiles('').map((path) => ({

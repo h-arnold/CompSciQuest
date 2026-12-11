@@ -1,6 +1,44 @@
-// Output accessors shared by the R2a renderer tests. They read the Markdown
+// Output accessors shared by the R2 renderer tests. They read the Markdown
 // the renderer prints and never import the renderer itself, so an assertion
 // cannot become vacuous by reusing the implementation's own helpers.
+//
+// Form note (quest-render-format slice): artefact and block titles are now
+// bold lead-in labels, not headings. These accessors therefore find entries
+// by their bold lead-in (`**<label> (<id>)**`, or `**<id>**` when the label
+// already is the ID) and end an artefact section at the next heading, bold
+// artefact lead-in, or bold block/slot label — never at a field label
+// (**Description** and kin) or a variant header. Step, quest, group and
+// chain sections are still headings (levels 1-4 only) and keep the original
+// next-heading-at-the-same-or-higher-level end rule.
+
+const BLOCK_OR_SLOT_LABELS = new Set([
+  'Entry state',
+  'Actions',
+  'Exit state',
+  'Rooms',
+  'Items',
+  'Scenery',
+  'Topics',
+  'Actors',
+  'ActorStates',
+  'Nodes',
+  'Puzzles',
+  'Quizzes',
+  'Hazards',
+  'Hints',
+]);
+
+const FIELD_LABELS = new Set([
+  'Description',
+  'Refusal',
+  'Unlock text',
+  'Use text (success)',
+  'Use text (blocked)',
+  'Interaction text (success)',
+  'Interaction text (blocked)',
+  'Targeted uses',
+  'Targeted puts',
+]);
 
 function headingLevel(line: string): number {
   const match = /^(#{1,6}) /.exec(line);
@@ -12,36 +50,91 @@ function headingIdOf(line: string): string | undefined {
   return match?.[1];
 }
 
-// The step or artefact section headed by `<label> (<id>)`: from its heading to
-// the next heading of the same or a higher level.
+function headingBareIdOf(line: string): string | undefined {
+  const match = /^(#{1,6}) ([^ ]+)$/.exec(line);
+  return match?.[2];
+}
+
+function boldInner(line: string): string | undefined {
+  const match = /^\*\*(.+)\*\*$/.exec(line);
+  return match?.[1];
+}
+
+// The ID carried by a bold artefact lead-in, or undefined for a bold line
+// that is a block, slot, field or variant label rather than an artefact.
+export function boldArtefactIdOf(line: string): string | undefined {
+  const inner = boldInner(line);
+  if (inner === undefined) return undefined;
+  if (inner === 'Default' || /^Variant(?: —|$)/.test(inner)) return undefined;
+  if (BLOCK_OR_SLOT_LABELS.has(inner) || FIELD_LABELS.has(inner)) {
+    return undefined;
+  }
+  const suffixed = /^.* \(([^()]+)\)(?: \(default\))?$/.exec(inner);
+  if (suffixed?.[1] !== undefined) return suffixed[1];
+  return /^[^\s()]+$/.test(inner) ? inner : undefined;
+}
+
+function isBlockOrSlotLabel(line: string): boolean {
+  const inner = boldInner(line);
+  return inner !== undefined && BLOCK_OR_SLOT_LABELS.has(inner);
+}
+
+function isArtefactTerminator(line: string): boolean {
+  return (
+    headingLevel(line) > 0 ||
+    isBlockOrSlotLabel(line) ||
+    boldArtefactIdOf(line) !== undefined
+  );
+}
+
+function artefactSectionEnd(lines: readonly string[], start: number): number {
+  for (let index = start + 1; index < lines.length; index += 1) {
+    if (isArtefactTerminator(lines[index] ?? '')) return index;
+  }
+  return lines.length;
+}
+
+// The step, quest, group, chain or artefact section for `<id>`: a heading
+// section ends at the next heading of the same or a higher level; a bold
+// artefact section ends at the next heading, artefact lead-in or block or
+// slot label.
 export function sectionOf(output: string, id: string): string {
   const lines = output.split('\n');
-  const start = lines.findIndex((line) => headingIdOf(line) === id);
+  const start = lines.findIndex((line) => {
+    const level = headingLevel(line);
+    const isHeading =
+      level >= 1 &&
+      level <= 4 &&
+      (headingIdOf(line) === id || headingBareIdOf(line) === id);
+    return isHeading || boldArtefactIdOf(line) === id;
+  });
   if (start === -1) return '';
-  const level = headingLevel(lines[start] ?? '');
+  const startLine = lines[start] ?? '';
+  const level = headingLevel(startLine);
   let end = lines.length;
-  for (let index = start + 1; index < lines.length; index += 1) {
-    const next = headingLevel(lines[index] ?? '');
-    if (next > 0 && next <= level) {
-      end = index;
-      break;
+  if (level === 0) {
+    end = artefactSectionEnd(lines, start);
+  } else {
+    for (let index = start + 1; index < lines.length; index += 1) {
+      const next = headingLevel(lines[index] ?? '');
+      if (next > 0 && next <= level) {
+        end = index;
+        break;
+      }
     }
   }
   return lines.slice(start, end).join('\n');
 }
 
-// The lines under the first heading whose label starts with `label`, up to the
-// next heading of any level (entry/exit/actions blocks hold no sub-headings).
+// The lines under the first block label (`**<label>**`) up to the next
+// heading, block or slot label, or artefact lead-in.
 export function blockUnder(section: string, label: string): string {
   const lines = section.split('\n');
-  const start = lines.findIndex((line) => {
-    const level = headingLevel(line);
-    return level > 0 && line.slice(level + 1).startsWith(label);
-  });
+  const start = lines.indexOf(`**${label}**`);
   if (start === -1) return '';
   let end = lines.length;
   for (let index = start + 1; index < lines.length; index += 1) {
-    if (headingLevel(lines[index] ?? '') > 0) {
+    if (isArtefactTerminator(lines[index] ?? '')) {
       end = index;
       break;
     }
@@ -49,19 +142,70 @@ export function blockUnder(section: string, label: string): string {
   return lines.slice(start + 1, end).join('\n');
 }
 
-// The nearest variant/default heading above a printed variant text, so an
-// annotation assertion can never read another variant's heading.
+// The nearest variant or default label above a printed variant text, so an
+// annotation assertion can never read another variant's label.
 export function headingBefore(output: string, text: string): string {
   const lines = output.split('\n');
   const index = lines.findIndex((line) => line.includes(text));
   if (index === -1) return '';
   for (let cursor = index; cursor >= 0; cursor -= 1) {
     const line = lines[cursor] ?? '';
-    if (line.includes('Variant when') || line.includes('Default')) return line;
+    if (/^\*\*(?:Variant(?:\*\*| — )|Default\*\*)/.test(line)) return line;
   }
   return '';
 }
 
 export function lineWith(block: string, token: string): string {
   return block.split('\n').find((line) => line.includes(token)) ?? '';
+}
+
+export function headingLinesOf(output: string): string[] {
+  return output.split('\n').filter((line) => headingLevel(line) > 0);
+}
+
+// Lines from the first line exactly equal to `startLine` up to (excluding)
+// the next line exactly equal to one of `endLines`, or the end of the block.
+export function segmentBetween(
+  block: string,
+  startLine: string,
+  endLines: readonly string[] = [],
+): string {
+  const lines = block.split('\n');
+  const start = lines.indexOf(startLine);
+  if (start === -1) return '';
+  let end = lines.length;
+  for (let index = start + 1; index < lines.length; index += 1) {
+    if (endLines.includes(lines[index] ?? '')) {
+      end = index;
+      break;
+    }
+  }
+  return lines.slice(start, end).join('\n');
+}
+
+// Lines from the variant or default label governing `text` through the
+// first line containing `text`.
+export function variantBlockOf(section: string, text: string): string[] {
+  const lines = section.split('\n');
+  const textIndex = lines.findIndex((line) => line.includes(text));
+  if (textIndex === -1) return [];
+  let start = -1;
+  for (let cursor = textIndex; cursor >= 0; cursor -= 1) {
+    const line = lines[cursor] ?? '';
+    if (/^\*\*(?:Variant(?:\*\*| — )|Default\*\*)/.test(line)) {
+      start = cursor;
+      break;
+    }
+  }
+  return start === -1 ? [] : lines.slice(start, textIndex + 1);
+}
+
+// GitHub-style anchor for a heading text, derived here from the Markdown
+// rule (lower-case, punctuation dropped, spaces to hyphens) so dedupe
+// expectations do not reuse the renderer's own anchor helper.
+export function anchorOfHeading(headingText: string): string {
+  return headingText
+    .toLowerCase()
+    .replaceAll(/[^\p{L}\p{N} -]/gu, '')
+    .replaceAll(' ', '-');
 }

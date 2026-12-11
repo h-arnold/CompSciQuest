@@ -2,12 +2,18 @@
 // literal so one test can mutate a field without touching another.
 import type { Data } from './questRender';
 import {
+  HINT_LONG,
+  ITEM_ALL,
   ITEM_CLUE,
   ITEM_CONTAINER,
+  ITEM_DEFAULTLESS,
+  ITEM_LONG,
   ITEM_ENTRY,
   ITEM_KEY,
   ITEM_KNOWLEDGE,
   ITEM_LOCKED,
+  ITEM_MULTI,
+  ITEM_NEGATED,
   ITEM_NODE,
   ITEM_PLAIN,
   ITEM_SELECT,
@@ -17,6 +23,8 @@ import {
   PUZZLE,
   PUZZLE_CLEARER,
   PUZZLE_CONSUMER,
+  PUZZLE_MULTI,
+  PUZZLE_NEGATED,
   PUZZLE_PRODUCER,
   PUZZLE_SAME,
   PUZZLE_SIBLING,
@@ -26,6 +34,7 @@ import {
   ROOM_HALL,
   SCENERY_CARD,
   SPEC_TOPIC,
+  STATE_LONG,
   STATE_READY,
   TOPIC_LEARN,
   TOPIC_PLAIN,
@@ -281,6 +290,108 @@ export function dedupeQuest(): Data {
       'step-dup-second',
       { items: [ITEM_PLAIN, ITEM_VARIANT] },
       { narrativePoint: 'payoff', room: ROOM_GALLERY },
+    ),
+  ]);
+}
+
+// --- quest-render-format slice builders -------------------------------------
+// Each is one fresh literal per call, like the builders above.
+
+export function allConditionQuest(): Data {
+  return questOf('quest-all-condition', 'The All Condition Quest', [
+    stepEntry('step-all-first', { items: [ITEM_ALL] }),
+  ]);
+}
+
+export function multiSelectedQuest(): Data {
+  return questOf('quest-multi', 'The Multi Selected Quest', [
+    stepEntry('step-multi-produce', { puzzles: [PUZZLE_MULTI] }),
+    stepEntry(
+      'step-multi-consume',
+      { items: [ITEM_MULTI] },
+      { narrativePoint: 'midpoint' },
+    ),
+    stepEntry(
+      'step-multi-repeat',
+      { items: [ITEM_MULTI] },
+      { narrativePoint: 'payoff' },
+    ),
+  ]);
+}
+
+export function defaultlessQuest(): Data {
+  return questOf('quest-defaultless', 'The Defaultless Quest', [
+    stepEntry('step-defaultless-first', { items: [ITEM_DEFAULTLESS] }),
+    stepEntry(
+      'step-defaultless-repeat',
+      { items: [ITEM_DEFAULTLESS] },
+      { narrativePoint: 'midpoint' },
+    ),
+    stepEntry(
+      'step-defaultless-third',
+      { items: [ITEM_DEFAULTLESS] },
+      { narrativePoint: 'payoff' },
+    ),
+  ]);
+}
+
+export function negatedQuest(): Data {
+  return questOf('quest-negated', 'The Negated Quest', [
+    stepEntry('step-negated-produce', { puzzles: [PUZZLE_NEGATED] }),
+    stepEntry(
+      'step-negated-consume',
+      { items: [ITEM_NEGATED] },
+      { narrativePoint: 'midpoint' },
+    ),
+    stepEntry(
+      'step-negated-repeat',
+      { items: [ITEM_NEGATED] },
+      { narrativePoint: 'payoff' },
+    ),
+  ]);
+}
+
+export function scenerySelectionQuest(): Data {
+  return questOf('quest-scenery-select', 'The Scenery Selecting Quest', [
+    stepEntry(
+      'step-scenery-produce',
+      { puzzles: [PUZZLE_PRODUCER] },
+      { room: ROOM_GALLERY },
+    ),
+    stepEntry(
+      'step-scenery-consume',
+      { scenery: [SCENERY_CARD] },
+      { room: ROOM_GALLERY, narrativePoint: 'midpoint' },
+    ),
+  ]);
+}
+
+export function roomSelectionQuest(): Data {
+  return questOf('quest-room-select', 'The Room Selecting Quest', [
+    stepEntry(
+      'step-room-select-produce',
+      { puzzles: [PUZZLE_PRODUCER] },
+      { room: ROOM_GALLERY },
+    ),
+    stepEntry(
+      'step-room-select-consume',
+      { items: [ITEM_PLAIN] },
+      { room: ROOM_GALLERY, narrativePoint: 'midpoint' },
+    ),
+  ]);
+}
+
+export function longProseQuest(): Data {
+  return questOf('quest-long-prose', 'The Long Prose Quest', [
+    stepEntry(
+      'step-long-first',
+      {
+        items: [ITEM_LONG],
+        actorStates: [STATE_LONG],
+        hints: [HINT_LONG],
+        quizzes: [QUIZ],
+      },
+      { room: ROOM_GALLERY },
     ),
   ]);
 }

@@ -10,9 +10,11 @@ import {
   HAZARD_QUEST,
   HINT,
   ITEM_CACHE,
+  NODE_ORDER,
   NODE_TYPES,
   PUZZLE,
   PUZZLE_MESSAGE,
+  PUZZLE_ORDER_ACTIVE,
   PUZZLE_REQUIRED,
   QUIZ,
   ROOM_BAY,
@@ -22,6 +24,7 @@ import {
   SPEC_TOPIC_TWO,
   STATE_READY,
   STATE_RECRUITED,
+  TOPIC_BARE,
   TOPIC_ORDER_A,
   TOPIC_ORDER_B,
   TOPIC_TYPES,
@@ -105,7 +108,7 @@ export function actorsQuest(): Data {
 
 export function topicsQuest(): Data {
   const topicStep = stepEntry('step-topic-print', {
-    topics: [TOPIC_ORDER_A, TOPIC_ORDER_B],
+    topics: [TOPIC_ORDER_A, TOPIC_ORDER_B, TOPIC_BARE],
     nodes: [NODE_TYPES],
   });
   const group = groupEntry('group-topic', 'Topics in order', [
@@ -175,6 +178,45 @@ export function allSlotsQuest(): Data {
     idleChain('chain-slots-idle'),
   ]);
   return questOf('quest-all-slots', 'The Every Slot Quest', [group]);
+}
+
+export function topicSelectionQuest(): Data {
+  return questOf('quest-topic-select', 'The Topic Selecting Quest', [
+    stepEntry('step-topic-produce', { puzzles: [PUZZLE_ORDER_ACTIVE] }),
+    stepEntry(
+      'step-topic-consume',
+      { topics: [TOPIC_ORDER_A] },
+      { narrativePoint: 'midpoint' },
+    ),
+  ]);
+}
+
+// Revision 2 (finding 3): TOPIC_ORDER_A prints standalone at the first step
+// and embedded in NODE_ORDER at the second; one group so a group slice can
+// pin the slice guard on the same quest.
+export function embeddedTopicQuest(): Data {
+  const standalone = stepEntry('step-topic-first', {
+    topics: [TOPIC_ORDER_A],
+  });
+  const embedded = stepEntry('step-topic-embedded', { nodes: [NODE_ORDER] });
+  const group = groupEntry('group-embedded-topic', 'Embedded topics', [
+    chainEntry('chain-embedded-topic', [standalone, embedded]),
+    idleChain('chain-embedded-idle'),
+  ]);
+  return questOf('quest-embedded-topic', 'The Embedded Topic Quest', [group]);
+}
+
+// Reverse order: the topic is embedded in the node first, then refed
+// standalone at a later step.
+export function embeddedFirstQuest(): Data {
+  return questOf('quest-embedded-first', 'The Embedded First Quest', [
+    stepEntry('step-node-first', { nodes: [NODE_ORDER] }),
+    stepEntry(
+      'step-topic-after',
+      { topics: [TOPIC_ORDER_A] },
+      { narrativePoint: 'midpoint' },
+    ),
+  ]);
 }
 
 export function specTopicsQuest(): Data {

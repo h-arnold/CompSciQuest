@@ -49,7 +49,8 @@ function expectOk(run: RenderRun): string {
   return stdoutOf(run);
 }
 
-const SELECTED = '(selected at this step)';
+const SELECTED_HEADER = '**Variant — selected at this step**';
+const VARIANT_HEADER = '**Variant**';
 
 describe('quest render facts (quests.md §6, §8, P §5.5)', () => {
   it('QR-ENTRY-01: entry state lists consumed atoms with their producing step and artefact, or no producer', () => {
@@ -59,17 +60,13 @@ describe('quest render facts (quests.md §6, §8, P §5.5)', () => {
 
     expect(entry).not.toBe('');
     // Entry state is item 1, before the artefact entries. F8: the puzzle
-    // carries no name, so its heading is the bare ID; find that heading
-    // line instead of the old `(id)` suffix.
+    // carries no name, so its bold lead-in is the bare ID.
     const consumerLines = consumer.split('\n');
-    const entryLine = consumerLines.findIndex((line) =>
-      line.includes('Entry state'),
-    );
-    const puzzleHeadingLine = consumerLines.findIndex(
-      (line) => line.startsWith('#') && line.includes(PUZZLE_CONSUMER),
-    );
-    expect(puzzleHeadingLine).toBeGreaterThanOrEqual(0);
-    expect(entryLine).toBeLessThan(puzzleHeadingLine);
+    const entryLine = consumerLines.indexOf('**Entry state**');
+    const puzzleLine = consumerLines.indexOf(`**${PUZZLE_CONSUMER}**`);
+    expect(entryLine).toBeGreaterThanOrEqual(0);
+    expect(puzzleLine).toBeGreaterThanOrEqual(0);
+    expect(entryLine).toBeLessThan(puzzleLine);
 
     const produced = (token: string) => {
       const line = lineWith(entry, token);
@@ -115,15 +112,16 @@ describe('quest render facts (quests.md §6, §8, P §5.5)', () => {
     const second = sectionOf(out, 'step-room-second');
 
     expect(first).toContain('The bay entry is marked.');
-    expect(headingBefore(first, 'The bay entry is marked.')).not.toContain(
-      SELECTED,
+    expect(headingBefore(first, 'The bay entry is marked.')).toBe(
+      VARIANT_HEADER,
     );
     expect(blockUnder(first, 'Entry state')).not.toContain('bay-entered');
 
-    expect(headingBefore(second, 'The bay entry is marked.')).toContain(
-      SELECTED,
+    expect(headingBefore(second, 'The bay entry is marked.')).toBe(
+      SELECTED_HEADER,
     );
     const secondEntry = blockUnder(second, 'Entry state');
+    expect(secondEntry).not.toBe('');
     expect(secondEntry).toContain('bay-entered');
     expect(lineWith(secondEntry, 'bay-entered')).toContain('step-room-first');
   });
@@ -135,19 +133,23 @@ describe('quest render facts (quests.md §6, §8, P §5.5)', () => {
 
     expect(first).toContain('The token knowledge is marked.');
     expect(first).toContain('The types knowledge is marked.');
-    expect(
-      headingBefore(first, 'The token knowledge is marked.'),
-    ).not.toContain(SELECTED);
-
-    expect(headingBefore(second, 'The token knowledge is marked.')).toContain(
-      SELECTED,
+    expect(headingBefore(first, 'The token knowledge is marked.')).toBe(
+      VARIANT_HEADER,
     );
-    // NODE_SELF learns this topic in the same step, so it never selects it.
-    expect(
-      headingBefore(second, 'The types knowledge is marked.'),
-    ).not.toContain(SELECTED);
+
+    expect(headingBefore(second, 'The token knowledge is marked.')).toBe(
+      SELECTED_HEADER,
+    );
+    // NODE_SELF learns the types topic in the same step, so it never
+    // selects it; at this selected repeat the unselected types text and
+    // the default do not print (P3).
+    const secondItem = sectionOf(second, 'item-node-plate');
+    expect(secondItem).not.toBe('');
+    expect(secondItem).not.toContain('The types knowledge is marked.');
+    expect(secondItem).not.toContain('A plain node plate.');
 
     const secondEntry = blockUnder(second, 'Entry state');
+    expect(secondEntry).not.toBe('');
     const tokenLine = lineWith(secondEntry, TOPIC_TOKEN);
     expect(tokenLine).toContain('step-node-first');
     expect(tokenLine).not.toContain('step-node-second');
@@ -157,8 +159,9 @@ describe('quest render facts (quests.md §6, §8, P §5.5)', () => {
     const out = expectOk(render([exitQuest()]));
     const grouped = sectionOf(out, 'step-exit-producer');
 
-    // H5 for a grouped step, H3 for an ungrouped one (§5.10).
-    expect(grouped).toMatch(/^##### Exit state/m);
+    // Bold block label at grouped and ungrouped steps alike (P1 demotion).
+    expect(grouped.split('\n')).toContain('**Exit state**');
+    expect(grouped).not.toMatch(/^#{1,6} Exit state$/m);
     const groupedExit = blockUnder(grouped, 'Exit state');
     expect(groupedExit).not.toBe('');
     expect(groupedExit).toContain('types-sorted');
@@ -178,24 +181,31 @@ describe('quest render facts (quests.md §6, §8, P §5.5)', () => {
     expect(grouped).toContain('A wrong answer costs a life.');
     expect(grouped).toContain('plate-aligned');
     // Exit state is the last step block (Q §8 item 5).
-    expect(grouped.indexOf('Exit state')).toBeGreaterThan(
-      grouped.indexOf(`(${PUZZLE})`),
+    expect(grouped.indexOf('**Exit state**')).toBeGreaterThan(
+      grouped.indexOf(`**${PUZZLE}**`),
     );
 
     const plain = sectionOf(out, 'step-exit-plain');
-    expect(plain).toMatch(/^### Exit state/m);
+    expect(plain).not.toBe('');
+    expect(plain.split('\n')).toContain('**Exit state**');
+    expect(plain).not.toMatch(/^#{1,6} Exit state$/m);
 
-    // A quiz onFail effect prints but never feeds a later entry variant.
+    // A quiz onFail effect prints but never feeds a later entry variant:
+    // at this no-selection repeat the quiz-failure variant text is absent
+    // and the description default prints instead (P3).
     const after = sectionOf(out, 'step-exit-after');
-    expect(after).toContain('The quiz failure is marked.');
-    expect(headingBefore(after, 'The quiz failure is marked.')).not.toContain(
-      SELECTED,
-    );
+    const afterItem = sectionOf(after, ITEM_VARIANT);
+    expect(afterItem).not.toBe('');
+    expect(afterItem).not.toContain('The quiz failure is marked.');
+    expect(afterItem).toContain('The variant plate rests here.');
     const afterExit = blockUnder(after, 'Exit state');
+    expect(afterExit).not.toBe('');
     expect(afterExit).toContain('plate-bayed');
     expect(afterExit).not.toContain('topic-opened');
     expect(afterExit).not.toContain('bay-entered');
-    expect(blockUnder(after, 'Entry state')).not.toContain('quiz-failed');
+    const afterEntry = blockUnder(after, 'Entry state');
+    expect(afterEntry).not.toBe('');
+    expect(afterEntry).not.toContain('quiz-failed');
   });
 
   it('QR-ENTRY-01: a topic condition atom is listed from the topic’s isActive tree', () => {
@@ -205,6 +215,7 @@ describe('quest render facts (quests.md §6, §8, P §5.5)', () => {
       'Entry state',
     );
 
+    expect(entry).not.toBe('');
     // TOPIC_TYPES.isActive is `not { flag-set data-types-known }`: the atom
     // can only appear when the walk recurses through the `not` tree.
     const line = lineWith(entry, 'data-types-known');
@@ -295,54 +306,76 @@ function sharedStateQuest(): Data {
 }
 
 describe('quest render production credit (F1, F2, F9)', () => {
-  it('QR-CREDIT-01: a targetedUses row credits only the first refing step whose entry facts satisfy its requires (F1)', () => {
+  it('QR-CREDIT-01/QR-UNCH-03: a targetedUses row credits only the first refing step whose entry facts satisfy its requires (F1)', () => {
     const out = expectOk(render([creditUseQuest()]));
     const examine = sectionOf(out, 'step-examine-variant');
     const produce = sectionOf(out, 'step-produce-variant');
     const use = sectionOf(out, 'step-use-variant');
+    expect(examine).not.toBe('');
+    expect(produce).not.toBe('');
+    expect(use).not.toBe('');
 
-    // Examination before the requirement exists: no USE line, no exit
-    // effects, and no early variant selection.
+    // Examination is the first appearance with no selection: every variant
+    // prints unselected (the QR-VAR-07 baseline), but the row earns no USE
+    // line and no exit effect before its requirement exists.
+    const examineItem = sectionOf(examine, ITEM_VARIANT);
+    expect(examineItem).not.toBe('');
+    expect(examineItem).toContain('The labelled variant plate shines.');
+    expect(
+      headingBefore(examineItem, 'The labelled variant plate shines.'),
+    ).toBe(VARIANT_HEADER);
     expect(blockUnder(examine, 'Actions')).not.toContain('plate-aligned');
     expect(blockUnder(examine, 'Exit state')).not.toContain('plate-aligned');
-    expect(
-      headingBefore(examine, 'The labelled variant plate shines.'),
-    ).not.toContain(SELECTED);
 
-    // The producing step itself never selects its own variant (same-step
-    // producers do not select, quests.md section 6), and does not credit
-    // the row: its entry facts do not yet satisfy `requires`.
-    expect(
-      headingBefore(produce, 'The labelled variant plate shines.'),
-    ).not.toContain(SELECTED);
+    // The producing step is a no-selection repeat (same-step producers do
+    // not select, quests.md section 6): conditioned variant texts are
+    // absent, the default and other-variants line print, and the row is
+    // not credited because its entry facts do not yet satisfy `requires`.
+    const produceItem = sectionOf(produce, ITEM_VARIANT);
+    expect(produceItem).not.toBe('');
+    expect(produceItem).not.toContain('The labelled variant plate shines.');
+    expect(produceItem).toContain('The variant plate rests here.');
+    expect(produceItem).toContain(
+      'Other variants at first appearance: flag `bins-labelled` set',
+    );
     expect(blockUnder(produce, 'Actions')).not.toContain('plate-aligned');
     expect(blockUnder(produce, 'Exit state')).not.toContain('plate-aligned');
 
     // The use step: the row credits here, its effects print in the exit
     // state, the entry state names the earlier producing step, and the
-    // variant now annotates as selected.
+    // selected variant prints alone.
+    const useItem = sectionOf(use, ITEM_VARIANT);
+    expect(useItem).not.toBe('');
+    expect(useItem).toContain('The labelled variant plate shines.');
+    expect(useItem).not.toContain('The variant plate rests here.');
     const useActions = blockUnder(use, 'Actions');
+    expect(useActions).not.toBe('');
     expect(useActions).toContain('plate-aligned');
     expect(useActions).toMatch(/USE\b/);
-    expect(blockUnder(use, 'Exit state')).toContain('plate-aligned');
-    expect(lineWith(blockUnder(use, 'Entry state'), 'bins-labelled')).toContain(
+    const useExit = blockUnder(use, 'Exit state');
+    expect(useExit).not.toBe('');
+    expect(useExit).toContain('plate-aligned');
+    const useEntry = blockUnder(use, 'Entry state');
+    expect(useEntry).not.toBe('');
+    expect(lineWith(useEntry, 'bins-labelled')).toContain(
       'step-produce-variant',
     );
-    expect(headingBefore(use, 'The labelled variant plate shines.')).toContain(
-      SELECTED,
+    expect(headingBefore(useItem, 'The labelled variant plate shines.')).toBe(
+      SELECTED_HEADER,
     );
   });
 
-  it('QR-CREDIT-03: a shared initial state names the actor each step refs (F2)', () => {
+  it('QR-CREDIT-03/QR-UNCH-04: a shared initial state names the actor each step refs (F2)', () => {
     const out = expectOk(renderR2b([sharedStateQuest()]));
-    const archivistEntry = blockUnder(
-      sectionOf(out, 'step-shared-archivist'),
-      'Entry state',
-    );
-    const envoyEntry = blockUnder(
-      sectionOf(out, 'step-shared-envoy'),
-      'Entry state',
-    );
+    const archivistSection = sectionOf(out, 'step-shared-archivist');
+    const envoySection = sectionOf(out, 'step-shared-envoy');
+    expect(archivistSection).not.toBe('');
+    expect(envoySection).not.toBe('');
+    expect(archivistSection.split('\n')).toContain('**Actors**');
+    const archivistEntry = blockUnder(archivistSection, 'Entry state');
+    const envoyEntry = blockUnder(envoySection, 'Entry state');
+    expect(archivistEntry).not.toBe('');
+    expect(envoyEntry).not.toBe('');
 
     expect(lineWith(archivistEntry, STATE_READY)).toContain(ACTOR);
     const envoyLine = lineWith(envoyEntry, STATE_READY);
@@ -350,9 +383,12 @@ describe('quest render production credit (F1, F2, F9)', () => {
     expect(envoyLine).not.toContain(ACTOR);
   });
 
-  it('QR-EXIT-02: quiz exit-state effects are labelled by branch (F9)', () => {
+  it('QR-EXIT-02/QR-UNCH-07: quiz exit-state and artefact effects are labelled by branch (F9)', () => {
     const out = expectOk(render([exitQuest()]));
-    const exit = blockUnder(sectionOf(out, 'step-exit-producer'), 'Exit state');
+    const producer = sectionOf(out, 'step-exit-producer');
+    expect(producer).not.toBe('');
+    const exit = blockUnder(producer, 'Exit state');
+    expect(exit).not.toBe('');
     const passLine = lineWith(exit, `quiz-passed:${QUIZ}`);
     const failLine = lineWith(exit, 'quiz-failed');
 
@@ -361,5 +397,67 @@ describe('quest render production credit (F1, F2, F9)', () => {
     expect(passLine).toContain('On pass');
     expect(failLine).toContain('On fail');
     expect(exit.indexOf(passLine)).toBeLessThan(exit.indexOf(failLine));
+
+    // The quiz artefact entry keeps both labelled branches (the slice from
+    // its bare-ID lead-in to the Exit state label is the quiz entry plus
+    // its nested question labels).
+    const quizAt = producer.indexOf(`**${QUIZ}**`);
+    const exitAt = producer.indexOf('**Exit state**');
+    expect(quizAt).toBeGreaterThanOrEqual(0);
+    expect(exitAt).toBeGreaterThan(quizAt);
+    const quizEntry = producer.slice(quizAt, exitAt);
+    expect(quizEntry).toContain('On pass');
+    expect(quizEntry).toContain('On fail');
+    expect(quizEntry.indexOf('On pass')).toBeLessThan(
+      quizEntry.indexOf('On fail'),
+    );
+  });
+});
+
+describe('quest render format: demoted block labels and bullet blocks (P1, P2)', () => {
+  it('QR-FMT-07: entry state, actions and exit state are bold labels never headings at grouped and ungrouped steps', () => {
+    const out = expectOk(render([exitQuest()]));
+    const grouped = sectionOf(out, 'step-exit-producer');
+    expect(grouped).not.toBe('');
+    for (const label of ['**Entry state**', '**Actions**', '**Exit state**']) {
+      expect(grouped.split('\n')).toContain(label);
+      expect(grouped).not.toMatch(
+        new RegExp(`^#{1,6} ${label.slice(2, -2)}$`, 'm'),
+      );
+    }
+    expect(blockUnder(grouped, 'Actions')).not.toBe('');
+
+    const plain = sectionOf(out, 'step-exit-plain');
+    expect(plain).not.toBe('');
+    expect(plain.split('\n')).toContain('**Exit state**');
+    expect(plain).not.toMatch(/^#{1,6} Exit state$/m);
+  });
+
+  it('QR-FMT-15: entry and exit state stay producer-first and branch-ordered bullet lists under their bold labels', () => {
+    const entryOut = expectOk(render([entryQuest()]));
+    const consumer = sectionOf(entryOut, 'step-entry-consumer');
+    expect(consumer.split('\n')).toContain('**Entry state**');
+    const entry = blockUnder(consumer, 'Entry state');
+    expect(entry).not.toBe('');
+    const produced = lineWith(entry, 'bins-labelled');
+    expect(produced.startsWith('- produced by step-entry-producer')).toBe(true);
+    expect(produced.indexOf('step-entry-producer')).toBeLessThan(
+      produced.indexOf('bins-labelled'),
+    );
+    const unproduced = lineWith(entry, 'master-set');
+    expect(unproduced).not.toBe('');
+    expect(unproduced).toContain('(no effectively earlier producer)');
+
+    const exitOut = expectOk(render([exitQuest()]));
+    const exit = blockUnder(
+      sectionOf(exitOut, 'step-exit-producer'),
+      'Exit state',
+    );
+    expect(exit).not.toBe('');
+    const exitLines = exit.split('\n').filter((line) => line !== '');
+    expect(exitLines.every((line) => line.startsWith('- '))).toBe(true);
+    expect(exit.indexOf('On pass')).toBeLessThan(exit.indexOf('On fail'));
+    expect(exitLines.some((line) => line.startsWith('- On pass:'))).toBe(true);
+    expect(exitLines.some((line) => line.startsWith('- On fail:'))).toBe(true);
   });
 });

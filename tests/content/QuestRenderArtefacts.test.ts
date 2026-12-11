@@ -31,11 +31,15 @@ import {
   ITEM_KEY,
   ITEM_LOCKED,
   ITEM_PLATE,
+  ITEM_VARIANT,
+  knowledgeQuest,
+  TOPIC_PLAIN,
   r2Io,
   ROOM_GALLERY,
   ROOM_HALL,
   SCENERY_CARD,
-  sectionOf as fixtureSectionOf,
+  sectionOf,
+  segmentBetween,
 } from '../fixtures/questRenderR2';
 import {
   ACTOR_ALIASED,
@@ -45,6 +49,7 @@ import {
   PUZZLE_MESSAGE,
   PUZZLE_REQUIRED,
   SPEC_TOPIC_TWO,
+  TOPIC_BARE,
   TOPIC_ORDER_A,
   TOPIC_ORDER_B,
   actorsQuest,
@@ -55,32 +60,16 @@ import {
   specTopicsQuest,
   topicsQuest,
 } from '../fixtures/questRenderR2b';
-import { lineWith } from '../fixtures/questRenderR2Output';
-import { r3Io, sceneryQuest } from '../fixtures/questRenderR3';
+import { headingLinesOf, lineWith } from '../fixtures/questRenderR2Output';
+import {
+  ITEM_PROSE,
+  proseQuest,
+  r3Io,
+  sceneryQuest,
+} from '../fixtures/questRenderR3';
 
-// The shared sectionOf helper keys on the `(id)` heading suffix; F8
-// suppresses that suffix when the label already equals the ID, so fall
-// back to a bare-ID heading here.
-function sectionOf(output: string, id: string): string {
-  const suffixed = fixtureSectionOf(output, id);
-  if (suffixed !== '') return suffixed;
-  const lines = output.split('\n');
-  const start = lines.findIndex((line) => {
-    const match = /^#{1,6} (.+)$/.exec(line);
-    return match?.[1] === id;
-  });
-  if (start === -1) return '';
-  const level = /^#{1,6} /.exec(lines[start] ?? '')?.[0].length ?? 0;
-  let end = lines.length;
-  for (let index = start + 1; index < lines.length; index += 1) {
-    const next = /^#{1,6} /.exec(lines[index] ?? '')?.[0].length ?? 0;
-    if (next > 0 && next <= level) {
-      end = index;
-      break;
-    }
-  }
-  return lines.slice(start, end).join('\n');
-}
+// sectionOf (shared helper) finds artefact entries by their bold lead-in,
+// including the bare-ID form F8 suppresses the `(id)` suffix for.
 
 function render(quests: readonly Data[]) {
   return runCli(['render', AREA_ID], r2Io(quests));
@@ -100,13 +89,6 @@ function expectOk(run: RenderRun): string {
   return stdoutOf(run);
 }
 
-// CommonMark parses at most six heading levels (H1-H6). A seventh hash run
-// renders as literal `####### text`, so no heading line may go deeper.
-function expectNoHeadingDeeperThanSix(markdown: string): void {
-  const overDeep = markdown.split('\n').filter((line) => /^#{7,} /u.test(line));
-  expect(overDeep).toEqual([]);
-}
-
 // A nested entry (a node's embedded topic, a quiz's question) is a bold
 // non-heading label that carries its ID, not an H7 heading.
 function expectBoldIdLabel(section: string, id: string): void {
@@ -120,21 +102,24 @@ function expectBoldIdLabel(section: string, id: string): void {
 }
 
 describe('quest render artefact printers (quests.md §6, §8, P §5.6)', () => {
-  it('QR-ART-01: rooms print description variants and exits with preconditions, blockedText and stateText', () => {
+  it('QR-ART-01/QR-UNCH-01: rooms print description variants and exits with preconditions, blockedText and stateText', () => {
     const out = expectOk(render([artefactsQuest()]));
     const gallery = sectionOf(out, ROOM_GALLERY);
+    expect(gallery).not.toBe('');
+    expect(gallery.split('\n', 1)[0]).toBe(
+      `**Variant Gallery (${ROOM_GALLERY})**`,
+    );
 
-    expect(gallery).toContain('Variant Gallery');
-    // Variants in authored order, default last under its own heading.
+    // Variants in authored order, default last under its bold label.
     expect(gallery).toContain('The cases are labelled.');
     expect(gallery).toContain('The plate glints.');
     expect(gallery.indexOf('The cases are labelled.')).toBeLessThan(
       gallery.indexOf('The plate glints.'),
     );
     expect(gallery.indexOf('The plate glints.')).toBeLessThan(
-      gallery.indexOf('Default'),
+      gallery.indexOf('**Default**'),
     );
-    expect(gallery.indexOf('Default')).toBeLessThan(
+    expect(gallery.indexOf('**Default**')).toBeLessThan(
       gallery.indexOf('A gallery where'),
     );
 
@@ -174,7 +159,7 @@ describe('quest render artefact printers (quests.md §6, §8, P §5.6)', () => {
     });
   });
 
-  it('QR-ART-02: items print every covered text field, the lock summary and full targeted rows', () => {
+  it('QR-ART-02/QR-FMT-10: items print every covered text field with use success and blocked under separate labels, the lock summary and full targeted rows', () => {
     const out = expectOk(render([artefactsQuest()]));
 
     const coveredItemTexts = [
@@ -195,22 +180,38 @@ describe('quest render artefact printers (quests.md §6, §8, P §5.6)', () => {
     ];
     for (const text of coveredItemTexts) expect(out).toContain(text);
 
-    // Lock summary: the fixture is locked and names its unlocker.
     const locked = sectionOf(out, ITEM_LOCKED);
     expect(locked).toMatch(/locked/iu);
     expect(locked).toContain('brass key');
     expect(locked).toContain(ITEM_KEY);
 
-    // targetedUses row in full: target, room, requires and effects.
     expect(out).toContain('register cache');
     expect(out).toContain(ITEM_CACHE);
     expect(out).toContain('bins-labelled');
     expect(out).toContain('plate-aligned');
 
-    // Wildcard targetedPuts row on the container: room and effects.
     const container = sectionOf(out, ITEM_CONTAINER);
     expect(container).toContain(`Variant Gallery (${ROOM_GALLERY})`);
     expect(container).toContain('bin-filled');
+
+    const item = sectionOf(out, ITEM_VARIANT);
+    expect(item).not.toBe('');
+    const success = segmentBetween(item, '**Use text (success)**', [
+      '**Use text (blocked)**',
+    ]);
+    expect(success).not.toBe('');
+    expect(success).toContain('The labelled plate turns.');
+    const blocked = segmentBetween(item, '**Use text (blocked)**', [
+      '**Interaction text (success)**',
+    ]);
+    expect(blocked).not.toBe('');
+    expect(blocked).toContain('The labelled plate sticks.');
+
+    const proseOut = expectOk(renderR3([proseQuest()]));
+    const prose = sectionOf(proseOut, ITEM_PROSE);
+    expect(prose).not.toBe('');
+    expect(prose).toContain('**Use text (success)**');
+    expect(prose).not.toContain('**Use text (blocked)**');
   });
 
   it('QR-ART-03: scenery prints owning room, aliases and variants, and its raw put row reaches the step', () => {
@@ -221,8 +222,6 @@ describe('quest render artefact printers (quests.md §6, §8, P §5.6)', () => {
     expect(scenery).toContain('gallery card');
     expect(scenery).toContain('A card of gallery rules.');
     expect(scenery).toContain('The gallery card is annotated.');
-    // sceneryOf() drops card targetedPuts rows, so only the index overlay can
-    // make this row's effect reachable from the refed scenery.
     expect(out).toContain('card-filed');
   });
 
@@ -239,8 +238,11 @@ describe('quest render artefact printers (quests.md §6, §8, P §5.6)', () => {
   });
 
   it('QR-ART-01: entity markers resolve to name and ID and unknown markers stay raw', () => {
-    const out = expectOk(render([artefactsQuest()]));
-    const gallery = sectionOf(out, ROOM_GALLERY);
+    // P4 wrap may split the long default paragraph, so markers are read
+    // from the whitespace-collapsed text.
+    const raw = expectOk(render([artefactsQuest()]));
+    const gallery = sectionOf(raw, ROOM_GALLERY).replaceAll(/\s+/gu, ' ');
+    expect(gallery).not.toBe('');
 
     expect(gallery).toContain(`sort plate (${ITEM_PLATE})`);
     expect(gallery).toContain(`the archivist (${ACTOR})`);
@@ -250,35 +252,34 @@ describe('quest render artefact printers (quests.md §6, §8, P §5.6)', () => {
 });
 
 describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)', () => {
-  it('QR-ART-04: actor entries print heading, aliases and initial state, and refed states print in ref order', () => {
+  it('QR-ART-04/QR-UNCH-06: actor entries print bold lead-ins, aliases and initial state, and refed states print in ref order', () => {
     const out = expectOk(renderR2b([actorsQuest()]));
     const grouped = sectionOf(out, 'step-actor-print');
-
-    // Per-kind sub-headings sit at the step block level (H5 grouped),
-    // beside Entry state and Exit state; artefact headings are one deeper.
-    expect(grouped).toContain('##### Actors');
-    expect(grouped).toContain('##### ActorStates');
-    // Heading name is the display name, else the first alias, else the ID.
-    expect(grouped).toContain(`###### the archivist (${ACTOR})`);
-    expect(grouped).toContain(`###### the envoy (${ACTOR_ALIASED})`);
-    // F8: a nameless actor's heading label already is its ID, so no
+    expect(grouped).not.toBe('');
+    const groupedLines = grouped.split('\n');
+    expect(groupedLines).toContain('**Actors**');
+    expect(groupedLines).toContain('**ActorStates**');
+    expect(grouped).not.toMatch(/^#{1,6} Actors$/m);
+    expect(groupedLines).toContain(`**the archivist (${ACTOR})**`);
+    expect(groupedLines).toContain(`**the envoy (${ACTOR_ALIASED})**`);
+    // F8: a nameless actor's lead-in label already is its ID, so no
     // `(id)` suffix prints.
-    expect(grouped).toContain(`###### ${ACTOR_NAMELESS}`);
-    expect(grouped).not.toContain(
-      `###### ${ACTOR_NAMELESS} (${ACTOR_NAMELESS})`,
-    );
+    expect(groupedLines).toContain(`**${ACTOR_NAMELESS}**`);
+    expect(grouped).not.toContain(`**${ACTOR_NAMELESS} (${ACTOR_NAMELESS})**`);
 
     const archivist = sectionOf(grouped, ACTOR);
+    expect(archivist).not.toBe('');
     expect(archivist).toContain('Aliases: archivist');
     expect(archivist).toContain(STATE_READY);
     const envoy = sectionOf(grouped, ACTOR_ALIASED);
+    expect(envoy).not.toBe('');
     expect(envoy).toContain('Aliases: the envoy');
     expect(envoy).toContain(STATE_READY);
     const nameless = sectionOf(grouped, ACTOR_NAMELESS);
+    expect(nameless).not.toBe('');
     expect(nameless).toContain(STATE_READY);
 
-    // State entries print stateDesc and specialDesc in ref order
-    // (STATE_RECRUITED is refed before STATE_READY).
+    // State entries print in ref order (STATE_RECRUITED first).
     expect(grouped.indexOf('Recruited.')).toBeGreaterThanOrEqual(0);
     expect(grouped.indexOf('Ready to explain.')).toBeGreaterThan(
       grouped.indexOf('Recruited.'),
@@ -287,63 +288,68 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
       grouped.indexOf('An archivist waits.'),
     );
 
-    // Ungrouped step: H3 sub-heading, H4 artefact heading.
     const ungrouped = sectionOf(out, 'step-actor-ungrouped');
-    expect(ungrouped).toContain('### Actors');
-    expect(ungrouped).toContain(`#### the archivist (${ACTOR})`);
+    expect(ungrouped).not.toBe('');
+    expect(ungrouped.split('\n')).toContain('**Actors**');
+    expect(ungrouped.split('\n')).toContain(`**the archivist (${ACTOR})**`);
+    expect(ungrouped).not.toMatch(/^#{1,6} Actors$/m);
   });
 
   it('QR-ART-05: topics print in listed order with match, gating and variants, and the node prints its topics in order with the default marked', () => {
     const out = expectOk(renderR2b([topicsQuest()]));
-    expectNoHeadingDeeperThanSix(out);
     const step = sectionOf(out, 'step-topic-print');
 
-    expect(step).toContain('##### Topics');
-    expect(step).toContain('##### Nodes');
-    // Listed order, prompt included.
+    expect(step).not.toBe('');
+    expect(step.split('\n')).toContain('**Topics**');
+    expect(step.split('\n')).toContain('**Nodes**');
+    expect(step).not.toMatch(/^#{1,6} Topics$/m);
     expect(step.indexOf(TOPIC_ORDER_A)).toBeGreaterThanOrEqual(0);
     expect(step.indexOf(TOPIC_ORDER_A)).toBeLessThan(
       step.indexOf(TOPIC_ORDER_B),
     );
     expect(step).toContain('(You could ask about the cache.)');
     expect(step).toContain('(You could ask about the archivist.)');
-    // askTell objectIds resolve through the index, ID always shown.
     expect(step).toContain(`register cache (${ITEM_CACHE})`);
     expect(step).toContain(`the archivist (${ACTOR})`);
-    // isActive gating in words, including npc-knows.
     expect(step).toContain('order-a-active');
     expect(step).toContain('knows topic');
     expect(step).toContain(TOPIC_TOKEN);
-    // Every response goes through the variant printer.
     expect(step).toContain('The first response.');
     expect(step).toContain('The gated first response.');
     expect(step).toContain('The second response.');
 
-    // Node: embedded topics in declared order, default marked by suffix,
-    // and only the node ID plus its topics named.
-    const node = sectionOf(step, NODE_TYPES);
-    expect(node).toContain(NODE_TYPES);
-    expect(node.indexOf(TOPIC_TYPES)).toBeGreaterThanOrEqual(0);
-    expect(node.indexOf(TOPIC_TYPES)).toBeLessThan(node.indexOf(TOPIC_TOKEN));
-    expect(node).toContain(`(${TOPIC_TYPES}) (default)`);
-    // Embedded topics are bold non-heading labels, never an H7 heading.
-    expectBoldIdLabel(node, TOPIC_TYPES);
+    // Node: embedded topics are bold labels inside the node entry (they end
+    // a sectionOf artefact section by the helper rule), so ordering and the
+    // default mark are read from the step section after the node lead-in.
+    const nodeLeadIn = `**${NODE_TYPES}**`;
+    expect(step.split('\n')).toContain(nodeLeadIn);
+    const nodeOnward = step.slice(step.indexOf(nodeLeadIn));
+    expect(nodeOnward.indexOf(TOPIC_TYPES)).toBeGreaterThanOrEqual(0);
+    expect(nodeOnward.indexOf(TOPIC_TYPES)).toBeLessThan(
+      nodeOnward.indexOf(TOPIC_TOKEN),
+    );
+    expect(nodeOnward).toContain(`(${TOPIC_TYPES}) (default)`);
+    expectBoldIdLabel(nodeOnward, TOPIC_TYPES);
     const tokenHeading =
-      node.split('\n').find((line) => line.includes(`(${TOPIC_TOKEN})`)) ?? '';
+      nodeOnward
+        .split('\n')
+        .find((line) => line.includes(`(${TOPIC_TOKEN})`)) ?? '';
     expect(tokenHeading).not.toContain('(default)');
-    expect(node).not.toContain(`the archivist (${ACTOR})`);
+    expect(nodeOnward).not.toContain(`the archivist (${ACTOR})`);
   });
 
   it('QR-ART-06: puzzles print requirements, dependsOn, solve effects, topic and score, and quizzes print questions and both effect lists', () => {
     const out = expectOk(renderR2b([proofsQuest()]));
-    expectNoHeadingDeeperThanSix(out);
     const step = sectionOf(out, 'step-proof-print');
 
-    expect(step).toContain('##### Puzzles');
-    expect(step).toContain('##### Quizzes');
+    expect(step).not.toBe('');
+    expect(step.split('\n')).toContain('**Puzzles**');
+    expect(step.split('\n')).toContain('**Quizzes**');
+    expect(step).not.toMatch(/^#{1,6} Puzzles$/m);
 
     const required = sectionOf(step, PUZZLE_REQUIRED);
-    // Humanised requirements resolve names and keep IDs.
+    expect(required).not.toBe('');
+    expect(required.split('\n', 1)[0]).toBe(`**${PUZZLE_REQUIRED}**`);
     expect(required).toContain('bins-labelled');
     expect(required).toContain(`solved ${PUZZLE}`);
     expect(required).toContain(`passed ${QUIZ}`);
@@ -351,30 +357,31 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
     expect(required).toContain(ITEM_CACHE);
     expect(required).toContain('knows topic');
     expect(required).toContain(TOPIC_TOKEN);
-    // onSolve effects, including message text.
     expect(required).toContain('The required message.');
     expect(required).toContain('required-solved');
-    // topicId and score.
     expect(required).toContain(SPEC_TOPIC);
     expect(required).toMatch(/score\D*2/iu);
 
     const message = sectionOf(step, PUZZLE_MESSAGE);
-    // dependsOn resolves through the index (no requirement repeats the ID).
+    expect(message).not.toBe('');
     expect(message).toContain(PUZZLE_REQUIRED);
     expect(message).toContain('The message from the puzzle.');
     expect(message).toContain('message-solved');
     expect(message).toContain(SPEC_TOPIC);
     expect(message).toMatch(/score\D*3/iu);
 
-    const quiz = sectionOf(step, QUIZ);
-    // Questions are bold non-heading labels carrying their ID, never H7.
+    // Quiz questions are bold labels nested in the quiz entry (they end a
+    // sectionOf artefact section), so quiz content is read from the quiz
+    // lead-in to the end of the step section.
+    const quizLeadIn = `**${QUIZ}**`;
+    expect(step.split('\n')).toContain(quizLeadIn);
+    const quiz = step.slice(step.indexOf(quizLeadIn));
     expectBoldIdLabel(quiz, QUESTION_ONE);
     expectBoldIdLabel(quiz, QUESTION_TWO);
     expect(quiz).toContain('the archivist');
     expect(quiz).toContain(SPEC_TOPIC);
     expect(quiz).toMatch(/pass mark\D*1/iu);
     expect(quiz).toMatch(/score\D*1/iu);
-    // questionIds order is read from the printed prompts.
     expect(
       quiz.indexOf('Which type holds a whole number?'),
     ).toBeGreaterThanOrEqual(0);
@@ -396,47 +403,60 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
     expect(wrongLine).not.toMatch(/correct/iu);
     expect(quiz).toContain('An integer is a whole number.');
     expect(quiz).toContain('A string holds a sequence of characters.');
-    // Both effect lists.
     expect(quiz).toContain(`quiz-passed:${QUIZ}`);
     expect(quiz).toContain('changes lives by -1');
     expect(quiz).toContain('A wrong answer costs a life.');
   });
 
-  it('QR-ART-07: hazards print trigger, when, effects and once, hints print targets, levels and cooldown, and level hazards sit under their headings', () => {
+  it('QR-ART-07/QR-FMT-07/QR-FMT-08: hazards print trigger, when, effects and once, hints print targets, levels and cooldown, and level hazards are bold lead-ins before the steps they press on', () => {
     const out = expectOk(renderR2b([hazardQuest()]));
+    const outLines = out.split('\n');
 
-    // Quest-charged hazard: H2 `Hazards`, H3 hazard, before the entries.
-    expect(out).toMatch(/^## Hazards$/m);
-    expect(out.indexOf('## Hazards')).toBeLessThan(
+    // Only quest, group, chain and step headings remain (max depth 4), so
+    // level 3 can mean only a chain (QR-FMT-08).
+    expect(headingLinesOf(out)).toEqual([
+      '# The Hazard Quest (quest-hazard-printers)',
+      '## The Hazard Group (group-hazards)',
+      '### Chain chain-hazard. (chain-hazard)',
+      '#### Beat step-hazard-print. (step-hazard-print)',
+      '### Chain chain-hazard-idle. (chain-hazard-idle)',
+      '#### Beat chain-hazard-idle-step. (chain-hazard-idle-step)',
+    ]);
+
+    expect(outLines).toContain('**Hazards**');
+    expect(outLines).toContain(`**${HAZARD_QUEST}**`);
+    expect(out.indexOf('**Hazards**')).toBeLessThan(
       out.indexOf('(group-hazards)'),
     );
     expect(out.indexOf(`(${HAZARD_QUEST})`)).toBeLessThan(
       out.indexOf('(chain-hazard)'),
     );
+    expect(out).not.toMatch(/^#{1,6} Hazards$/m);
     const questHazard = sectionOf(out, HAZARD_QUEST);
-    expect(questHazard.split('\n', 1)[0]).toMatch(/^### /);
+    expect(questHazard).not.toBe('');
+    expect(questHazard.split('\n', 1)[0]).toBe(`**${HAZARD_QUEST}**`);
     expect(questHazard).toContain('every turn');
     expect(questHazard).toContain('hunt-active');
     expect(questHazard).toContain('The hunt catches you.');
     expect(questHazard).toMatch(/once/iu);
 
-    // Group-charged hazard: H3 `Hazards`, H4 hazard, inside the group and
-    // before its chains.
     const group = sectionOf(out, 'group-hazards');
-    expect(group).toContain('### Hazards');
-    expect(group).toContain(`#### ${HAZARD_GROUP}`);
-    expect(group).not.toContain(`#### ${HAZARD_GROUP} (${HAZARD_GROUP})`);
-    expect(group.indexOf('### Hazards')).toBeLessThan(
+    expect(group).not.toBe('');
+    expect(group.split('\n')).toContain('**Hazards**');
+    expect(group.split('\n')).toContain(`**${HAZARD_GROUP}**`);
+    expect(group).not.toContain(`**${HAZARD_GROUP} (${HAZARD_GROUP})**`);
+    expect(group.indexOf('**Hazards**')).toBeLessThan(
       group.indexOf('(chain-hazard)'),
     );
     const groupHazard = sectionOf(out, HAZARD_GROUP);
+    expect(groupHazard).not.toBe('');
     expect(groupHazard).toContain('using');
     expect(groupHazard).toContain(ITEM_CACHE);
     expect(groupHazard).toContain('group-hazard-fired');
     expect(groupHazard).toMatch(/once/iu);
 
-    // Step-refed hazard: humanised trigger, when, effects and once.
     const stepHazard = sectionOf(out, HAZARD);
+    expect(stepHazard).not.toBe('');
     expect(stepHazard).toContain('entering');
     expect(stepHazard).toContain('Sort Bay');
     expect(stepHazard).toContain(ROOM_BAY);
@@ -447,6 +467,7 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
     // Hint sequence: targets by name and ID, levels in order with unlock
     // condition and text, cooldown.
     const hint = sectionOf(out, HINT);
+    expect(hint).not.toBe('');
     for (const target of [PUZZLE, QUIZ, TOPIC_TYPES, ROOM_BAY, SPEC_TOPIC]) {
       expect(hint).toContain(target);
     }
@@ -461,23 +482,29 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
     expect(hint).toMatch(/cooldown\D*2/iu);
   });
 
-  it('QR-ART-08: the quest root prints one line per spec topic in authored order with title, reference, status and no evidence note', () => {
+  it('QR-ART-08: each spec topic prints on its own lines with title, reference and status in authored order and no evidence note', () => {
     const out = expectOk(renderR2b([specTopicsQuest()]));
-    const lines = out
-      .split('\n')
-      .filter((line) => line.startsWith('Spec topic: '));
+    const lines = out.split('\n');
+    const specLines = lines.filter(
+      (line) =>
+        line.startsWith('Spec topic: ') ||
+        line.startsWith('Spec reference: ') ||
+        line.startsWith('Status: '),
+    );
 
-    expect(lines).toEqual([
-      `Spec topic: Data types (${SPEC_TOPIC}) · §1.2.1 · covered`,
-      `Spec topic: Number conversion (${SPEC_TOPIC_TWO}) · §1.2.2 · in progress`,
+    expect(specLines).toEqual([
+      `Spec topic: Data types (${SPEC_TOPIC})`,
+      'Spec reference: §1.2.1',
+      'Status: covered',
+      `Spec topic: Number conversion (${SPEC_TOPIC_TWO})`,
+      'Spec reference: §1.2.2',
+      'Status: in progress',
     ]);
-    // The R1 prefix survives the extension.
-    expect(out).toContain(`Spec topic: Data types (${SPEC_TOPIC})`);
-    // The default one-line form prints no evidence note.
+    expect(out).not.toContain('§1.2.1 · covered');
     expect(out).not.toContain('The hall teaches the five types.');
   });
 
-  it('QR-ART-04..08: full mode prints no refs ID list for the printed slots, refs-only mode still does', () => {
+  it('QR-ART-04..08/QR-FMT-07: full mode prints bold slot lead-ins and no refs ID list, refs-only mode still prints the ID lists', () => {
     const full = expectOk(renderR2b([allSlotsQuest()]));
     const referencesOnly = expectOk(
       renderR2b([allSlotsQuest()], ['--refs-only']),
@@ -500,5 +527,72 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
       expect(full).not.toContain(line);
       expect(referencesOnly).toContain(line);
     }
+
+    const step = sectionOf(full, 'step-slots');
+    expect(step).not.toBe('');
+    const stepLines = step.split('\n');
+    for (const label of [
+      'Rooms',
+      'Items',
+      'Scenery',
+      'Actors',
+      'ActorStates',
+      'Topics',
+      'Nodes',
+      'Puzzles',
+      'Quizzes',
+      'Hazards',
+      'Hints',
+    ]) {
+      expect(stepLines, `slot ${label} lead-in`).toContain(`**${label}**`);
+      expect(full).not.toMatch(new RegExp(`^#{1,6} ${label}$`, 'm'));
+    }
+    expect(stepLines).toContain(`**register cache (${ITEM_CACHE})**`);
+  });
+
+  it('QR-FMT-13: topic match and active-when share one meta line, responses are blank-separated, and absent meta prints no line', () => {
+    const out = expectOk(renderR2b([topicsQuest()]));
+    const step = sectionOf(out, 'step-topic-print');
+    expect(step).not.toBe('');
+
+    const topicA = sectionOf(step, TOPIC_ORDER_A);
+    expect(topicA).not.toBe('');
+    const metaA =
+      'Match: askTell register cache (item-register-cache) · ' +
+      'Active when: flag `order-a-active` set';
+    expect(topicA.split('\n')).toContain(metaA);
+    const metaAt = topicA.split('\n').indexOf(metaA);
+    expect(topicA.split('\n')[metaAt + 1]).toBe('');
+
+    const topicB = sectionOf(step, TOPIC_ORDER_B);
+    expect(topicB).not.toBe('');
+    const metaB =
+      topicB.split('\n').find((line) => line.startsWith('Match:')) ?? '';
+    expect(metaB).toContain('Active when:');
+    expect(metaB).toContain('knows topic');
+    const bLines = topicB.split('\n');
+    const secondAt = bLines.indexOf('The second response.');
+    expect(secondAt).toBeGreaterThanOrEqual(0);
+    expect(bLines[secondAt + 1]).toBe('');
+    expect(bLines[secondAt + 2]).toBe('The closing response.');
+
+    const bare = sectionOf(step, TOPIC_BARE);
+    expect(bare).not.toBe('');
+    expect(bare).not.toContain('Match:');
+    expect(bare).not.toContain('Active when:');
+    const bareLines = bare.split('\n').filter((line) => line !== '');
+    expect(bareLines).toContain('Bare first response.');
+    expect(bare).toContain('Bare first response.\n\nBare second response.');
+
+    const plainOut = expectOk(render([knowledgeQuest()]));
+    const plainStep = sectionOf(plainOut, 'step-topic-plain');
+    const plainTopic = sectionOf(plainStep, TOPIC_PLAIN);
+    expect(plainTopic).not.toBe('');
+    const plainLines = plainTopic.split('\n');
+    const plainMeta =
+      plainLines.find((line) => line.startsWith('Match:')) ?? '';
+    expect(plainMeta).toBe(`Match: askTell Data types (${SPEC_TOPIC})`);
+    expect(plainMeta).not.toContain('Active when:');
+    expect(plainTopic).not.toContain('Active when:');
   });
 });
