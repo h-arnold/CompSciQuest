@@ -34,7 +34,7 @@ hintSequences:
           }
       - level: 3
         text: |-
-          If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, `talk-to Priya` and choose "Which font should the poster use, Priya?". Then choose "You're a good person, Priya. You know what the right answer…" from her menu. Then `take gill sans font`. Then `use gill sans font on poster`. Once the four pupil records are signed and the audit has not been passed, `talk-to ai` starts the audit. If the audit is open, `answer N`, a bare `N`, or the exact option text for each question. Once the audit is passed, `use calibration dial`. Then `west` to leave.
+          If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, `talk-to Priya` and choose "Which font should the poster use, Priya?". Then choose "You're a good person, Priya. You know what the right answer is." from her menu. Then `take gill sans font`. Then `use gill sans font on poster`. Once the four pupil records are signed and the audit has not been passed, `talk-to ai` starts the audit. If the audit is open, `answer N`, a bare `N`, or the exact option text for each question. Once the audit is passed, `use calibration dial`. Then `west` to leave.
         unlock:
           {
             kind: counter-at-least,
@@ -61,10 +61,10 @@ hintSequences:
         carries the pinned sequence from the plan, including Priya's font
         beat, the poster use, the audit start, the answer forms, the dial
         command and the west exit. Priya's good-person line is quoted exactly
-        as rendered. The ellipsis is menuLabel truncation at 60 chars. The
-        authored prompt in npcs.yaml carries the full line. The rendered form
-        passes the hint-content gate. It contains neither "answer is" nor
-        "the answer" as a contiguous pattern.
+        as authored in npcs.yaml. The hint-content gate exempts a verbatim
+        quoted menu prompt (hints.md section 9), so the full line passes with
+        "answer is" inside the quote. The in-game menu button still truncates
+        the label for display.
         `talk-to ai` starts the audit on that command alone, so no menu pick is
         named for it. Residual risk:
         this ladder is one sequence over four targets, so the runtime shows
