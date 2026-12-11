@@ -1,0 +1,228 @@
+# quests card for assistance-ward
+# Contract: docs/developer/quests.md (D2, D4)
+# Pilot backfill from the six approved ward cards and walkthrough §2 C2.1 to C2.11.
+# Status reviewed means refs are filled (quests.md section 10). Reviewer pass pending.
+kind: quest
+areaId: assistance-ward
+status: reviewed
+authoring:
+  note: >-
+    Backfilled from the accepted cards. The bench practice chain is the
+    canonical tour and no record, audit, dial or exit depends on it. The
+    Mateo delete branch, the catch-all topics and the post-calibration
+    ward complete topic stay unrefed because refs cannot express an
+    alternative branch or a beat that only opens after the final step.
+    The dial producer is the code owned use action on the dial item, not
+    a card targetedUses row, so no USE action derives for it.
+
+quests:
+  - id: quest-assistance-ward
+    title: The Assistance Ward
+    premise: >-
+      Four pupils let the AI do their work for them and now cannot do
+      simple tasks without it. Their independence records are blank and
+      the ward cannot tell whether they can manage alone.
+    goal: >-
+      The OBSERVE, READ, REASON and OPERATE records are signed, the
+      orientation audit is passed and the calibration dial is used.
+    outline: Help four pupils do their own work, pass the audit and calibrate the dial.
+    startingPoint: >-
+      The player arrives at the Intake Bay unbriefed, with no ward record
+      signed and no score to earn. The ward is optional orientation and
+      gates no teaching port.
+    midpoint: >-
+      Each pupil waits for the AI to act first, so the player must get
+      each one to read, choose, press or reason for themselves before any
+      record can be signed.
+    payoff: >-
+      The dial calibrates, tutorial-complete is set, and the player
+      leaves west to the Network Hub with every teaching route still open.
+    room: room-assistance-intake
+    specTopics: [tutorial-mechanics]
+    teaching: >-
+      tutorial-mechanics is non-assessed orientation with maxScore 0 and
+      no assessment objective claimed. Commands are taught in the Intake
+      and Demonstration rooms and retrieved by
+      quiz-assistance-orientation.
+    completesWith: puzzle-calibrate-assistance
+    steps:
+      - id: step-ward-introduction
+        narrativePoint: startingPoint
+        outline: Hear the AI explain the ward, its four records and the dial.
+        refs:
+          actors: [npc-the-ai]
+          actorStates: [actorstate-ai-reluctant-guide]
+          topics: [topic-ai-ward-records]
+          hints: [hint-assistance-intake]
+      - id: step-interface-lessons
+        narrativePoint: startingPoint
+        room: room-assistance-intake
+        outline: Learn look, take, talk, answer, hint, failure and save commands.
+        refs:
+          items: [item-assistance-tally-token]
+          actors: [npc-the-ai]
+          actorStates: [actorstate-ai-reluctant-guide]
+          topics:
+            - topic-ai-ward-intake
+            - topic-ai-ward-conversation
+            - topic-ai-ward-answers
+            - topic-ai-ward-hints
+            - topic-ai-ward-failure
+            - topic-ai-ward-save
+      - id: group-pupil-records
+        title: The pupil recoveries
+        narrativePoint: midpoint
+        outline: Recover each pupil record in any order.
+        chains:
+          - id: chain-nia-observation
+            room: room-assistance-intake
+            outline: Nia names her song and signs OBSERVE.
+            steps:
+              - id: step-nia-lyrics
+                outline: Examine the folded lyrics sheet on the counter.
+                refs:
+                  items: [item-assistance-lyrics-sheet]
+                  actors: [npc-nia]
+                  actorStates: [actorstate-ready]
+              - id: step-nia-observation
+                outline: Ask Nia about her song and sign OBSERVE.
+                refs:
+                  items: [item-assistance-lyrics-sheet]
+                  actors: [npc-nia, npc-the-ai]
+                  actorStates: [actorstate-nia-observant]
+                  topics: [topic-nia-observation]
+          - id: chain-bench-practice
+            room: room-assistance-demonstration
+            outline: Practise the bench commands and open the practice cabinet.
+            steps:
+              - id: step-bench-lesson
+                outline: Hear the AI bench lesson at the practice cabinet.
+                refs:
+                  items:
+                    - item-assistance-practice-cabinet
+                    - item-assistance-practice-bell
+                  actors: [npc-the-ai]
+                  actorStates: [actorstate-ai-reluctant-guide]
+                  topics: [topic-ai-ward-demonstration]
+                  hints: [hint-assistance-demonstration]
+              - id: step-cat-hat
+                outline: Take the striped hat and put it on the closet cat.
+                refs:
+                  items:
+                    - item-assistance-striped-hat
+                    - item-assistance-closet-cat
+                    - item-assistance-practice-key
+              - id: step-cabinet-key
+                outline: Take the practice key, unlock and open the practice cabinet.
+                refs:
+                  items:
+                    - item-assistance-practice-key
+                    - item-assistance-practice-cabinet
+              - id: step-cabinet-block
+                outline: Put the practice block in the cabinet, take it out and show Mateo.
+                refs:
+                  items:
+                    - item-assistance-practice-block
+                    - item-assistance-practice-cabinet
+                  actors: [npc-mateo]
+                  actorStates: [actorstate-ready]
+              - id: step-clive
+                outline: Take CLIVE from inside the practice cabinet.
+                refs:
+                  items: [item-duck-clive, item-assistance-practice-cabinet]
+          - id: chain-mateo-reading
+            room: room-assistance-demonstration
+            outline: Mateo reads the screen and signs READ.
+            steps:
+              - id: step-mateo-screen
+                outline: Examine the computer screen and read its error message.
+                refs:
+                  items: [item-assistance-computer-screen]
+                  actors: [npc-mateo]
+                  actorStates: [actorstate-ready]
+              - id: step-mateo-choice
+                outline: Tell Mateo to refresh the page and sign READ.
+                refs:
+                  items: [item-assistance-computer-screen]
+                  actors: [npc-mateo]
+                  actorStates: [actorstate-mateo-reading]
+                  topics: [topic-mateo-refresh]
+          - id: chain-kofi-desktop
+            room: room-assistance-demonstration
+            outline: Kofi starts the desktop base first and signs OPERATE.
+            steps:
+              - id: step-kofi-desktop
+                outline: Examine the desktop and its BASE FIRST label.
+                refs:
+                  items: [item-assistance-desktop]
+                  actors: [npc-kofi]
+                  actorStates: [actorstate-ready]
+              - id: step-kofi-base
+                outline: Tell Kofi to press the big button first.
+                refs:
+                  items: [item-assistance-desktop]
+                  actors: [npc-kofi]
+                  topics: [topic-kofi-desktop-base]
+                  nodes: [node-kofi-desktop]
+              - id: step-kofi-screen
+                outline: Tell Kofi to press the screen button and sign OPERATE.
+                refs:
+                  items: [item-assistance-desktop]
+                  actors: [npc-kofi]
+                  actorStates: [actorstate-kofi-cycling]
+                  topics: [topic-kofi-desktop-screen]
+                  nodes: [node-kofi-desktop]
+          - id: chain-priya-reasoning
+            room: room-assistance-records
+            outline: Priya chooses a font, gives her reason and signs REASON.
+            steps:
+              - id: step-priya-board
+                outline: Read the recovery board and the five record slots.
+                refs:
+                  items:
+                    - item-assistance-recovery-board
+                    - item-priya-poster
+                    - item-assistance-gill-sans-font
+                    - item-assistance-calibration-dial
+                  actors: [npc-priya]
+                  actorStates: [actorstate-ready]
+              - id: step-priya-choice-start
+                outline: Ask Priya which font the poster should use.
+                refs:
+                  items: [item-priya-poster]
+                  actors: [npc-priya]
+                  topics: [topic-priya-choice-start]
+                  nodes: [node-priya-choice]
+              - id: step-priya-choice
+                outline: Give Priya the good-person line and hear her choice.
+                refs:
+                  actors: [npc-priya]
+                  topics: [topic-priya-choice-made]
+                  nodes: [node-priya-choice]
+              - id: step-priya-poster
+                outline: Take the Gill Sans font and use it on the poster.
+                refs:
+                  items: [item-assistance-gill-sans-font, item-priya-poster]
+                  actors: [npc-priya]
+                  actorStates: [actorstate-priya-reasoning]
+      - id: step-orientation-audit
+        narrativePoint: midpoint
+        room: room-assistance-records
+        outline: Pass the AI orientation audit with three correct answers.
+        refs:
+          actors: [npc-the-ai]
+          actorStates: [actorstate-ai-reluctant-guide]
+          topics: [topic-ai-ward-quiz]
+          quizzes: [quiz-assistance-orientation]
+          hints: [hint-assistance-orientation]
+      - id: step-calibrate-dial
+        narrativePoint: payoff
+        room: room-assistance-records
+        outline: Use the calibration dial, then leave west to the Network Hub.
+        refs:
+          rooms: [room-network-hub]
+          items: [item-assistance-calibration-dial]
+          actors: [npc-the-ai]
+          actorStates: [actorstate-ai-reluctant-guide]
+          topics: [topic-ai-ward-calibration]
+          puzzles: [puzzle-calibrate-assistance]
