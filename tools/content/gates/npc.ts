@@ -126,7 +126,7 @@ function readyStateFindings(states: readonly CardEntry[]): readonly Finding[] {
 
 // Authored topics may be declared in their own collection or nested inside a
 // conversation node. A card path plus topic id identifies one authored topic.
-function authoredTopics(cards: ParsedCardSet): readonly CardEntry[] {
+export function authoredTopics(cards: ParsedCardSet): readonly CardEntry[] {
   const found: CardEntry[] = [];
   const seen = new Set<string>();
   const add = (entry: CardEntry): void => {
