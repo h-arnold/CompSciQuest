@@ -8,12 +8,11 @@ status: reviewed
 authoring:
   note: >-
     Backfilled from the accepted cards. The bench practice chain is the
-    canonical tour and no record, audit, dial or exit depends on it. The
-    Mateo delete branch, the catch-all topics and the post-calibration
-    ward complete topic stay unrefed because refs cannot express an
-    alternative branch or a beat that only opens after the final step.
-    The dial producer is the code owned use action on the dial item, not
-    a card targetedUses row, so no USE action derives for it.
+    canonical tour and no record, audit, dial or exit depends on it.
+    Branch, catch-all and post-completion topics are refed from the step
+    whose phase activates them. The dial producer is the code owned use
+    action on the dial item, not a card targetedUses row, so no USE
+    action derives for it.
 
 quests:
   - id: quest-assistance-ward
@@ -52,7 +51,7 @@ quests:
         refs:
           actors: [npc-the-ai]
           actorStates: [actorstate-ai-reluctant-guide]
-          topics: [topic-ai-ward-records]
+          topics: [topic-ai-ward-records, topic-ai-ward-default]
           hints: [hint-assistance-intake]
       - id: step-interface-lessons
         narrativePoint: startingPoint
@@ -84,13 +83,14 @@ quests:
                   items: [item-assistance-lyrics-sheet]
                   actors: [npc-nia]
                   actorStates: [actorstate-ready]
+                  topics: [topic-nia-default]
               - id: step-nia-observation
                 outline: Ask Nia about her song, sign OBSERVE, then say bye.
                 refs:
                   items: [item-assistance-lyrics-sheet]
                   actors: [npc-nia, npc-the-ai]
                   actorStates: [actorstate-nia-observant]
-                  topics: [topic-nia-observation]
+                  topics: [topic-nia-observation, topic-nia-recovered-default]
           - id: chain-bench-practice
             room: room-assistance-demonstration
             outline: Practise the bench commands and open the practice cabinet.
@@ -126,6 +126,7 @@ quests:
                     - item-assistance-practice-cabinet
                   actors: [npc-mateo]
                   actorStates: [actorstate-ready]
+                  topics: [topic-mateo-block-shown, topic-mateo-default]
               - id: step-clive
                 outline: Take CLIVE from inside the practice cabinet.
                 refs:
@@ -141,12 +142,17 @@ quests:
                   actors: [npc-mateo]
                   actorStates: [actorstate-ready]
               - id: step-mateo-choice
-                outline: Tell Mateo to refresh the page, sign READ, then say bye.
+                outline: Tell Mateo to refresh the page or delete System32, sign READ, then say bye.
                 refs:
                   items: [item-assistance-computer-screen]
-                  actors: [npc-mateo]
+                  actors: [npc-mateo, npc-the-ai]
                   actorStates: [actorstate-mateo-reading]
-                  topics: [topic-mateo-refresh]
+                  topics:
+                    - topic-mateo-refresh
+                    - topic-mateo-delete
+                    - topic-mateo-recovered-default
+                    - topic-mateo-deleted-default
+                    - topic-ai-sadistic-streak
           - id: chain-kofi-desktop
             room: room-assistance-demonstration
             outline: Kofi starts the desktop base first and signs OPERATE.
@@ -157,12 +163,14 @@ quests:
                   items: [item-assistance-desktop]
                   actors: [npc-kofi]
                   actorStates: [actorstate-ready]
+                  topics: [topic-kofi-default]
               - id: step-kofi-base
                 outline: Tell Kofi to press the big button first.
                 refs:
                   items: [item-assistance-desktop]
                   actors: [npc-kofi]
-                  topics: [topic-kofi-desktop-base]
+                  topics:
+                    [topic-kofi-desktop-base, topic-kofi-desktop-screen-early]
                   nodes: [node-kofi-desktop]
               - id: step-kofi-screen
                 outline: Tell Kofi to press the screen button, sign OPERATE, then say bye.
@@ -170,7 +178,8 @@ quests:
                   items: [item-assistance-desktop]
                   actors: [npc-kofi]
                   actorStates: [actorstate-kofi-cycling]
-                  topics: [topic-kofi-desktop-screen]
+                  topics:
+                    [topic-kofi-desktop-screen, topic-kofi-recovered-default]
                   nodes: [node-kofi-desktop]
           - id: chain-priya-reasoning
             room: room-assistance-records
@@ -191,7 +200,7 @@ quests:
                 refs:
                   items: [item-priya-poster]
                   actors: [npc-priya]
-                  topics: [topic-priya-choice-start]
+                  topics: [topic-priya-choice-start, topic-priya-default]
                   nodes: [node-priya-choice]
               - id: step-priya-choice
                 outline: Give Priya the good-person line, hear her choice, then say bye.
@@ -205,6 +214,7 @@ quests:
                   items: [item-assistance-gill-sans-font, item-priya-poster]
                   actors: [npc-priya]
                   actorStates: [actorstate-priya-reasoning]
+                  topics: [topic-priya-recovered-default]
       - id: step-orientation-audit
         narrativePoint: midpoint
         room: room-assistance-records
@@ -212,7 +222,7 @@ quests:
         refs:
           actors: [npc-the-ai]
           actorStates: [actorstate-ai-reluctant-guide]
-          topics: [topic-ai-ward-quiz]
+          topics: [topic-ai-ward-quiz, topic-ai-ward-quiz-gate]
           quizzes: [quiz-assistance-orientation]
           hints: [hint-assistance-orientation]
       - id: step-calibrate-dial
@@ -224,5 +234,5 @@ quests:
           items: [item-assistance-calibration-dial]
           actors: [npc-the-ai]
           actorStates: [actorstate-ai-reluctant-guide]
-          topics: [topic-ai-ward-calibration]
+          topics: [topic-ai-ward-calibration, topic-ai-ward-complete]
           puzzles: [puzzle-calibrate-assistance]

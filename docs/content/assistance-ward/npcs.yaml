@@ -185,7 +185,8 @@ actors:
         of him.
       topics: >-
         topic-mateo-refresh, topic-mateo-delete, topic-mateo-default,
-        topic-mateo-recovered-default, topic-mateo-deleted-default.
+        topic-mateo-recovered-default, topic-mateo-deleted-default,
+        topic-mateo-block-shown.
 
   - id: npc-priya
     aliases: [priya]
@@ -926,6 +927,21 @@ conversationTopics:
     effects: []
     prompt: >-
       (What happened to the screen, Mateo?)
+
+  - id: topic-mateo-block-shown
+    actorId: npc-mateo
+    match: { kind: show, itemIds: [item-assistance-practice-block] }
+    isActive: { kind: in-room, roomId: room-assistance-demonstration }
+    responses:
+      - >-
+        Mateo looks at the **practice block** in your hand. 'I see it. You
+        have shown it to me, and I have looked at it properly. I have signed
+        nothing for it.' He turns back to the screen. 'Go on with the bench
+        when you are ready.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: >-
+      (Here is the practice block, Mateo.)
 
   - id: topic-priya-choice-start
     actorId: npc-priya
