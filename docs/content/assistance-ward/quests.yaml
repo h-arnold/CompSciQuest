@@ -48,7 +48,7 @@ quests:
     steps:
       - id: step-ward-introduction
         narrativePoint: startingPoint
-        outline: Hear the AI explain the ward, its four records and the dial.
+        outline: Go south from Arrival Bay to Intake, then hear the AI explain the ward, its four records and the dial.
         refs:
           actors: [npc-the-ai]
           actorStates: [actorstate-ai-reluctant-guide]
@@ -57,7 +57,7 @@ quests:
       - id: step-interface-lessons
         narrativePoint: startingPoint
         room: room-assistance-intake
-        outline: Learn look, take, talk, answer, hint, failure and save commands.
+        outline: Learn look, take, talk, answer, hint, failure and save commands, then say bye.
         refs:
           items: [item-assistance-tally-token]
           actors: [npc-the-ai]
@@ -85,7 +85,7 @@ quests:
                   actors: [npc-nia]
                   actorStates: [actorstate-ready]
               - id: step-nia-observation
-                outline: Ask Nia about her song and sign OBSERVE.
+                outline: Ask Nia about her song, sign OBSERVE, then say bye.
                 refs:
                   items: [item-assistance-lyrics-sheet]
                   actors: [npc-nia, npc-the-ai]
@@ -96,7 +96,7 @@ quests:
             outline: Practise the bench commands and open the practice cabinet.
             steps:
               - id: step-bench-lesson
-                outline: Hear the AI bench lesson at the practice cabinet.
+                outline: Hear the AI bench lesson at the practice cabinet, then say bye.
                 refs:
                   items:
                     - item-assistance-practice-cabinet
@@ -119,7 +119,7 @@ quests:
                     - item-assistance-practice-key
                     - item-assistance-practice-cabinet
               - id: step-cabinet-block
-                outline: Put the practice block in the cabinet, take it out and show Mateo.
+                outline: Put the practice block in the cabinet, take it out and show Mateo, then say bye.
                 refs:
                   items:
                     - item-assistance-practice-block
@@ -141,7 +141,7 @@ quests:
                   actors: [npc-mateo]
                   actorStates: [actorstate-ready]
               - id: step-mateo-choice
-                outline: Tell Mateo to refresh the page and sign READ.
+                outline: Tell Mateo to refresh the page, sign READ, then say bye.
                 refs:
                   items: [item-assistance-computer-screen]
                   actors: [npc-mateo]
@@ -165,7 +165,7 @@ quests:
                   topics: [topic-kofi-desktop-base]
                   nodes: [node-kofi-desktop]
               - id: step-kofi-screen
-                outline: Tell Kofi to press the screen button and sign OPERATE.
+                outline: Tell Kofi to press the screen button, sign OPERATE, then say bye.
                 refs:
                   items: [item-assistance-desktop]
                   actors: [npc-kofi]
@@ -194,7 +194,7 @@ quests:
                   topics: [topic-priya-choice-start]
                   nodes: [node-priya-choice]
               - id: step-priya-choice
-                outline: Give Priya the good-person line and hear her choice.
+                outline: Give Priya the good-person line, hear her choice, then say bye.
                 refs:
                   actors: [npc-priya]
                   topics: [topic-priya-choice-made]
