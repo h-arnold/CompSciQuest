@@ -103,7 +103,6 @@ function cleanParsedSet() {
         {
           id: 'actorstate-alpha',
           stateDesc: 'Ready.',
-          specialDesc: 'A synthetic figure waits.',
         },
       ],
       conversationTopics: [

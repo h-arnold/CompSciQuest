@@ -299,34 +299,22 @@ actorStates:
     stateDesc: >-
       The AI's indicator light burns a tired amber while its pointer rests on a
       ward clipboard.
-    specialDesc: >-
-      The AI stands with its pointer flat on the clipboard and turns one page of
-      the ward record while you wait.
   - id: actorstate-nia-observant
     stateDesc: >-
       Nia stands by the counter with the lyrics sheet open and hums the chorus
       without looking towards the AI.
-    specialDesc: >-
-      Nia reads her song and writes the OBSERVE record herself.
   - id: actorstate-mateo-reading
     stateDesc: >-
       Mateo keeps the screen in front of him, hands flat on the desk, and takes
       one line at a time.
-    specialDesc: >-
-      Mateo stays with the screen and does not look to anyone else for the next
-      word.
   - id: actorstate-priya-reasoning
     stateDesc: >-
       Priya looks from the Gill Sans poster to the font tray and back, one finger
       on the heading.
-    specialDesc: >-
-      Priya reads the poster she chose and nods.
   - id: actorstate-kofi-cycling
     stateDesc: >-
       Kofi's hands follow the desktop's two-button sequence and settle when the
       screen lights.
-    specialDesc: >-
-      Kofi watches the fan spin and the screen come up, then lets his hands rest.
 
 conversationTopics:
   - id: topic-ai-ward-records

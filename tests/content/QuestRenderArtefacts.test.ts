@@ -279,13 +279,11 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
     expect(nameless).not.toBe('');
     expect(nameless).toContain(STATE_READY);
 
-    // State entries print in ref order (STATE_RECRUITED first).
+    // State entries print stateDesc only, in ref order
+    // (STATE_RECRUITED first).
     expect(grouped.indexOf('Recruited.')).toBeGreaterThanOrEqual(0);
     expect(grouped.indexOf('Ready to explain.')).toBeGreaterThan(
       grouped.indexOf('Recruited.'),
-    );
-    expect(grouped.indexOf('The archivist sorts samples.')).toBeLessThan(
-      grouped.indexOf('An archivist waits.'),
     );
 
     const ungrouped = sectionOf(out, 'step-actor-ungrouped');

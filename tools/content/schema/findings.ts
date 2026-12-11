@@ -317,6 +317,31 @@ function retiredAliasFindings(
   return found;
 }
 
+// `specialDesc` is retired from actor states (npcs.md §2, §8): `stateDesc`
+// is the one examine text. One walk beside retiredAliasFindings rejects the
+// key so it cannot silently return; a null value stays with nullFindings as
+// any other omitted-not-null field.
+function retiredSpecialDescFindings(
+  path: string,
+  states: readonly unknown[],
+): readonly Finding[] {
+  const found: Finding[] = [];
+  for (const state of states) {
+    const record = asRecord(state);
+    const specialDesc = record?.['specialDesc'];
+    if (specialDesc === undefined || specialDesc === null) continue;
+    const label = String(record?.['id'] ?? 'actorStates');
+    found.push(
+      shapeFinding(
+        path,
+        label,
+        `Actor state '${label}' declares 'specialDesc', a retired key; remove the field`,
+      ),
+    );
+  }
+  return found;
+}
+
 function todoFindings(
   value: unknown,
   path: string,
@@ -452,5 +477,6 @@ export function cardFindings(
     ...strayFindings(path, record),
     ...blockedTextFindings(path, asArray(record['rooms'])),
     ...retiredAliasFindings(path, asArray(record['rooms'])),
+    ...retiredSpecialDescFindings(path, asArray(record['actorStates'])),
   ];
 }

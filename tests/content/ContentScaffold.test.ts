@@ -218,4 +218,20 @@ describe('content:scaffold (content-toolchain.md §3)', () => {
   it('CT-SCAFFOLD-KIND-07: quests scaffold emits the quest kind and no kind shape finding', async () => {
     await expectScaffoldKind(QUESTS_PATH, 'quest');
   });
+
+  it('SD-07: scaffolded npcs comment names id, stateDesc only', async () => {
+    const { scaffoldArea } = await loadScaffolder();
+    const io = new MemoryContentIo();
+
+    scaffoldArea(AREA_ID, {}, io);
+
+    const text = io.contentOf(NPCS_PATH);
+    const comment =
+      text.split('\n').find((line) => line.startsWith('# actorStates:')) ?? '';
+    expect(comment, 'the npcs scaffold must annotate actorStates').not.toBe('');
+    expect(comment).toContain('id, stateDesc');
+    expect(comment).not.toContain('specialDesc');
+    expect(text).not.toContain('specialDesc');
+    expect(text).toContain('actorStates: []');
+  });
 });

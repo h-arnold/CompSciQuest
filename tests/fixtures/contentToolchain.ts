@@ -339,7 +339,6 @@ actors:
 actorStates:
   - id: actorstate-ready
     stateDesc: Ready to explain.
-    specialDesc: An archivist waits.
 
 conversationTopics:
   - id: topic-data-types

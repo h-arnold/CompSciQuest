@@ -258,9 +258,6 @@ actorStates:
       restates the question for you, and thanks you for it. He begins a list,
       loses it, and begins it again in a better order. Behind him the pendulum
       keeps a beat that is almost the one the clock asked for.
-    specialDesc: >-
-      The master of the house stands by the hearth, waistcoat gleaming,
-      mid-lecture to an audience of one.
   - id: actorstate-boole-caught
     stateDesc: >-
       He holds the printed prompt the way a man holds a bill he did not
@@ -268,9 +265,6 @@ actorStates:
       furniture, the altars and the counterparts and the lists. He reads the
       sheet once, then again, and the second reading is slower. The waistcoat
       is still buttoned, and it is the only thing in the room still performing.
-    specialDesc: >-
-      The master stands at the press with his own instructions printed in
-      front of him.
   - id: actorstate-boole-unmasked
     stateDesc: >-
       The waistcoat is undone now, and he speaks in short sentences with his
@@ -278,17 +272,11 @@ actorStates:
       table an altar. "I'm going to stop performing," he says. "It turns out
       I'm not very good at it, and I'm sorry I was so convincing." He sits
       where he can see the door and not the mirror.
-    specialDesc: >-
-      The professor sits on the press step, waistcoat abandoned, answering
-      plainly.
   - id: actorstate-boole-gone
     stateDesc: >-
       The chair he was in is empty, and the cushion still holds his shape. The
       house has the sound of something that has stopped holding its breath.
       On the desk the sheet lies flat, and nobody is reading it aloud.
-    specialDesc: >-
-      An empty chair, the cushion still holding the shape of someone who has
-      gone.
 
   - id: actorstate-and-before
     stateDesc: >-
@@ -298,9 +286,6 @@ actorStates:
       board. "Two, and we are somewhere." He has been told the left cord is warm
       and the right is cold, and he has decided that is a problem for both of
       them.
-    specialDesc: >-
-      The under-butler at the double bell board, holding both cords and ringing
-      neither.
   - id: actorstate-and-recruited
     stateDesc: >-
       AND has the dot sigil in one hand and the other hand free for the first
@@ -308,9 +293,6 @@ actorStates:
       rung it," he says. "That is a pair. That is what a pair is." He looks at
       you as though you might disagree, and he would like that very much, as
       long as you did it with him.
-    specialDesc: >-
-      The under-butler, sigil in hand, standing as though he has just put
-      something down.
   - id: actorstate-and-settled
     stateDesc: >-
       AND sits on the bottom stair with his hands still, which for him is a
@@ -318,9 +300,6 @@ actorStates:
       house agrees with itself now," he says. "The master's gone, and the house
       answers once. I'd have rung twice for him and got one note anyway." He
       pats the stair beside him. "I do not have to ask it twice."
-    specialDesc: >-
-      The under-butler on the bottom stair, listening to a house that answers
-      once.
   - id: actorstate-or-before
     stateDesc: >-
       OR leans on the range with a wooden spoon and no particular plan. She
@@ -329,8 +308,6 @@ actorStates:
       whether it is warm, or she has noticed and decided it is one of the
       options. Either kettle would do, if either were hot, and that is a
       question she has decided not to settle.
-    specialDesc: >-
-      The cook at the range, stirring nothing and finding it acceptable.
   - id: actorstate-or-recruited
     stateDesc: >-
       OR has the plus sigil in her apron pocket and both burners behind her,
@@ -339,8 +316,6 @@ actorStates:
       the same as both, more or less, which is my whole point." She waves the
       spoon at the unlit ring. "I shan't be lighting you just to be thorough,
       love. Thorough is a whole other afternoon."
-    specialDesc: >-
-      The cook, one burner lit behind her, happy with whichever.
   - id: actorstate-or-settled
     stateDesc: >-
       OR sits at the scrubbed table with both hands round a cup that is finally
@@ -349,8 +324,6 @@ actorStates:
       could get used to two, mind. But one is nice." The master's chair is
       empty across from her, and she has not made a thing of it, which from her
       is a decision.
-    specialDesc: >-
-      The cook at the table with a hot cup and no decisions pending.
   - id: actorstate-xor-before
     stateDesc: >-
       XOR stands at the top of the back stairs with a tray in one hand and a
@@ -358,8 +331,6 @@ actorStates:
       answer. Then we move." The tray holds nothing, and she is holding it
       exactly level. The boiler is two answers and the door is two more, and
       she has decided not to serve either of them.
-    specialDesc: >-
-      The housekeeper on the landing, tray empty and held perfectly level.
   - id: actorstate-xor-recruited
     stateDesc: >-
       XOR has the ringed plus and one plate, and she sets the plate down with
@@ -367,8 +338,6 @@ actorStates:
       says. "Served. The rest of the tray is a rumour, and I do not serve
       rumours." She straightens the plate by a hair, checks it, and straightens
       it by the same hair again.
-    specialDesc: >-
-      The housekeeper, one plate set down and the tray put away.
   - id: actorstate-xor-settled
     stateDesc: >-
       XOR sits on the landing with her hands folded and her eyes on the clock.
@@ -377,25 +346,18 @@ actorStates:
       nobody has to argue with it." The master is gone, and she has not said
       she is glad, because she does not say things twice. Her shoulders have
       said it once.
-    specialDesc: >-
-      The housekeeper on the landing, hands folded, watching the clock.
   - id: actorstate-not-before
     stateDesc: >-
       NOT stands in front of the door with his arms folded and his chin down.
       "No," he says, before you have asked. The sign above him reads OPEN, and
       he does not look at it. "Not today." The bolt behind him is the size of
       your arm, and he agrees with the bolt.
-    specialDesc: >-
-      The porter before the bolted door, refusing the sign as well as the
-      visitor.
   - id: actorstate-not-recruited
     stateDesc: >-
       NOT turns the negation mark over in his fingers. "It is one mark," he
       says. "It means the opposite of whatever you put in. That is the only
       thing in this house that has ever made sense to me." He holds it up
       between two fingers. "One in. One out. Not two. Never two."
-    specialDesc: >-
-      The porter with the negation mark, agreeing with nothing.
   - id: actorstate-not-settled
     stateDesc: >-
       NOT sits on the bottom step of the back stairs with the door open behind
@@ -403,8 +365,6 @@ actorStates:
       made one claim and it was true. I have no objection. That is not the same
       as happy, but it will do." The impostor is gone, and he has said nothing
       about it, which is the most he has ever said about anything.
-    specialDesc: >-
-      The porter on the step, door open, registering no objection.
 
 conversationTopics:
   - id: topic-boole-confession

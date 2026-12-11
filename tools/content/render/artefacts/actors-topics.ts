@@ -42,11 +42,7 @@ export function actorStateLines(
   data: Readonly<Record<string, unknown>>,
 ): readonly string[] {
   const stateDesc = asText(data['stateDesc']);
-  const specialDesc = asText(data['specialDesc']);
-  return [
-    ...(stateDesc.length === 0 ? [] : wrapProse(stateDesc)),
-    ...(specialDesc.length === 0 ? [] : wrapProse(specialDesc)),
-  ];
+  return [...(stateDesc.length === 0 ? [] : wrapProse(stateDesc))];
 }
 
 // --- Topics ----------------------------------------------------------------

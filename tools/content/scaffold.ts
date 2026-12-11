@@ -118,7 +118,7 @@ function bodyFor(kind: string): readonly string[] {
       return [
         '# actors: id, aliases, initialStateId (C1, C6)',
         'actors: []',
-        '# actorStates: id, stateDesc, specialDesc; no greeting on ready (C6)',
+        '# actorStates: id, stateDesc; no greeting on ready (C6)',
         'actorStates: []',
         '# conversationTopics: id, actorId, match, isActive, responses, prompt (C3, C6)',
         'conversationTopics: []',

@@ -64,8 +64,8 @@ function roomLabel(index: RenderIndex, id: string): string {
 // The one reference label shared by topic menus, hint targets and quiz actors:
 // every catalogue kind resolves to its name plus ID, or the bare ID when the
 // index has no entry that differs from it. An actor state falls through to its
-// ID: stateDesc and specialDesc are presentation prose owned by the actorStates
-// artefact entry.
+// ID: stateDesc is presentation prose owned by the actorStates artefact
+// entry.
 export function referenceLabel(index: RenderIndex, id: string): string {
   if (index.rooms.has(id)) return roomLabel(index, id);
   if (index.items.has(id)) return itemLabel(index, id);

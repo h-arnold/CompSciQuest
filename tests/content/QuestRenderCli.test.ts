@@ -37,7 +37,7 @@ import {
   LONG_ITEM_DEFAULT,
   LONG_ITEM_VARIANT,
   LONG_Q_EXPLANATION,
-  LONG_SPECIAL_DESC,
+  LONG_STATE_DESC,
   LONG_TOKEN,
 } from '../fixtures/questRenderFormatCards';
 
@@ -488,17 +488,14 @@ describe('content:render CLI (quests.md §8, P §5.1)', () => {
     );
     expect(step).toContain(QUESTION_LONG);
 
-    // Actor-state specialDesc line.
+    // Actor-state stateDesc line (QR-FMT-18 as revised by SD-05/SD-13):
+    // the body under the lead-in wraps the long stateDesc at width 100.
     const state = mustSection(sectionOf(step, STATE_LONG));
     const stateLines = state.split('\n');
-    const descAt = stateLines.indexOf('The long state waits.');
-    expect(descAt).toBeGreaterThanOrEqual(0);
-    const specialLines = stateLines
-      .slice(descAt + 1)
-      .filter((line) => line !== '');
-    expect(specialLines.length).toBeGreaterThan(1);
-    expect(specialLines.every((line) => line.length <= 100)).toBe(true);
-    expect(collapse(specialLines.join(' '))).toBe(collapse(LONG_SPECIAL_DESC));
+    const descLines = stateLines.slice(1).filter((line) => line !== '');
+    expect(descLines.length).toBeGreaterThan(1);
+    expect(descLines.every((line) => line.length <= 100)).toBe(true);
+    expect(collapse(descLines.join(' '))).toBe(collapse(LONG_STATE_DESC));
   });
 
   it('QR-FMT-20: an exact-width paragraph stays intact, an over-long token is unsplit, and paragraph breaks and bullets survive wrapping', () => {

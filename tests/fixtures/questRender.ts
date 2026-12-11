@@ -185,12 +185,10 @@ function npcsCard(): Data {
       {
         id: STATE_READY,
         stateDesc: 'Ready to explain.',
-        specialDesc: 'An archivist waits.',
       },
       {
         id: STATE_RECRUITED,
         stateDesc: 'Recruited.',
-        specialDesc: 'The archivist sorts samples.',
       },
     ],
     conversationTopics: [

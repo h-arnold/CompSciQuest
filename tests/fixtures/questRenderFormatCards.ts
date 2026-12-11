@@ -27,8 +27,8 @@ export const LONG_BULLET =
   'The first long bullet follows the labelled bins while every sample waits beside the notice in the low light of the hall.';
 export const LONG_ITEM_DEFAULT = `${LONG_DEFAULT_PARA1}\n\n${LONG_DEFAULT_PARA2}\n\n- ${LONG_BULLET}\n- A short bullet stays short.`;
 export const EXACT_WIDTH_TEXT = `${'a'.repeat(60)} ${'b'.repeat(39)}`;
-export const LONG_SPECIAL_DESC =
-  'The long state special description follows the archivist through the hall while every sample waits beside the bins and the notice remains unread in the low light.';
+export const LONG_STATE_DESC =
+  'The long state description follows the archivist through the hall while every sample waits beside the bins and the notice remains unread in the low light.';
 export const LONG_HINT_TEXT =
   'Look beneath the gallery notice and read every label twice before touching the bins because the samples disagree with their labels in the low light.';
 export const LONG_QUESTION_PROMPT =
@@ -169,8 +169,7 @@ export function formatExtraPuzzles(): Data[] {
 export function longActorState(): Data {
   return {
     id: STATE_LONG,
-    stateDesc: 'The long state waits.',
-    specialDesc: LONG_SPECIAL_DESC,
+    stateDesc: LONG_STATE_DESC,
   };
 }
 

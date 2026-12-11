@@ -59,7 +59,7 @@ export function slotLabel(
       return textOr(data['displayName'], aliasNames(data['aliases'])[0] ?? id);
     }
     case 'actorStates': {
-      return textOr(data['stateDesc'], textOr(data['specialDesc'], id));
+      return textOr(data['stateDesc'], id);
     }
     case 'topics': {
       return topicPrompt(data, id);

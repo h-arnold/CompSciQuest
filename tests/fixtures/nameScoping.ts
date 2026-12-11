@@ -269,9 +269,7 @@ export function scopingScene(options: ScopingSceneOptions): ScopingScene {
     rooms: catalogueOf(rooms),
     items: catalogueOf(items),
     actors: catalogueOf(actors),
-    actorStates: catalogueOf([
-      { id: 'idle', stateDesc: 'Waiting.', specialDesc: 'A waiting figure.' },
-    ]),
+    actorStates: catalogueOf([{ id: 'idle', stateDesc: 'Waiting.' }]),
   };
 
   return { bundle, state: makeRuntimeState(base) };

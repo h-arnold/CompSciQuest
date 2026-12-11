@@ -88,7 +88,6 @@ function seamedParsedSet() {
         {
           id: 'actorstate-alpha',
           stateDesc: 'Ready.',
-          specialDesc: 'A synthetic figure waits.',
         },
       ],
       conversationTopics: [

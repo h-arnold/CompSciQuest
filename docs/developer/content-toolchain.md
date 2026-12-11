@@ -51,6 +51,12 @@ Cross-artefact meaning belongs to the gates in §4, not the schema.
   Room cards carry no `aliases` (retired; movement is by direction);
   `retiredAliasFindings()` reports a lingering key instead of passing it
   silently.
+- **Actor states.** A top-level `specialDesc` key on an `actorStates` entry
+  is retired. `retiredSpecialDescFindings()` in
+  `tools/content/schema/findings.ts` reports one `shape` finding per
+  offending entry,
+  `Actor state '<id>' declares 'specialDesc', a retired key; remove the field`,
+  and the key is never silently passed or ignored.
 - **Scenery.** `rooms[].scenery` is optional, omitted when a room declares
   none. Each entry is `{ id, aliases, description }`
   ([areas.md §7](areas.md#7-card-format)). Scenery IDs carry the `scenery-`

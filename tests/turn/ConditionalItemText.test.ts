@@ -423,7 +423,6 @@ describe('conditional item text — out-of-scope fields stay literal (CT-ITEM-18
         {
           id: GUIDE_STATE,
           stateDesc: GUIDE_LINE,
-          specialDesc: 'A waiting ct guide.',
         },
       ],
     });

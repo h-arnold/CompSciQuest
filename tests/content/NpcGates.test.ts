@@ -82,9 +82,7 @@ function npcData(overrides: Data = {}): Data {
     kind: 'npc',
     areaId: AREA_ID,
     actors: [actor()],
-    actorStates: [
-      { id: 'actorstate-ready', stateDesc: 'Ready.', specialDesc: 'Waits.' },
-    ],
+    actorStates: [{ id: 'actorstate-ready', stateDesc: 'Ready.' }],
     conversationTopics: [topic()],
     conversationNodes: [node()],
     ...overrides,
@@ -272,7 +270,6 @@ describe('npc-content gate', () => {
         {
           id: 'actorstate-ready',
           stateDesc: 'Ready.',
-          specialDesc: 'Waits.',
           onEnter: [{ kind: 'message', text: 'Hello there.' }],
         },
       ],
@@ -286,11 +283,10 @@ describe('npc-content gate', () => {
 
     const otherData = npcData({
       actorStates: [
-        { id: 'actorstate-ready', stateDesc: 'Ready.', specialDesc: 'Waits.' },
+        { id: 'actorstate-ready', stateDesc: 'Ready.' },
         {
           id: 'actorstate-talking',
           stateDesc: 'Talking.',
-          specialDesc: 'In conversation.',
           onEnter: [{ kind: 'message', text: 'Carry on.' }],
         },
       ],
