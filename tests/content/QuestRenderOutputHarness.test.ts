@@ -1,8 +1,7 @@
-// Regression test for the R2 output harness (matrix RS-14). The two room
-// description change labels are structural prose, not artefact lead-ins, so
-// boldArtefactIdOf() must ignore them even when the room name ends in a
-// parenthesised token, and sectionOf() must keep the surrounding room or
-// topic section open across them.
+// Regression test for the R2 output harness (matrix RS-14 and PF-22). The two
+// room description change labels and the player-facing `**Hint**` lead-in are
+// structural prose, not artefact lead-ins, so boldArtefactIdOf() must ignore
+// them and sectionOf() must keep the surrounding section open across them.
 import { describe, expect, it } from 'vitest';
 import { boldArtefactIdOf, sectionOf } from '../fixtures/questRenderR2Output';
 
@@ -74,5 +73,39 @@ describe('quest render output harness for room change labels (RS-14)', () => {
     const section = sectionOf(output, 'topic-open-cupboard');
     expect(section).toContain('The cupboard is open.');
     expect(section).not.toContain('**Items**');
+  });
+
+  it('PF-22: boldArtefactIdOf treats **Hint** as a structural lead-in', () => {
+    expect(boldArtefactIdOf('**Hint**')).toBeUndefined();
+  });
+
+  it('PF-22: sectionOf keeps a hint body inside the section above **Hint**', () => {
+    const output = [
+      '**Topics**',
+      '',
+      '**(You could ask about the roster.) (topic-hint-roster)**',
+      '**Action** (You could ask about the roster.)',
+      '',
+      '`choose "(You could ask about the roster.)"`',
+      '',
+      '**Reply**',
+      '',
+      'The roster names every post.',
+      '',
+      '**Hint**',
+      '',
+      'Check the roster on the wall.',
+      '',
+      '**Items**',
+      '',
+      '**register cache (item-hint-cache)**',
+      'A small cache of registers.',
+    ].join('\n');
+
+    const section = sectionOf(output, 'topic-hint-roster');
+    expect(section).not.toBe('');
+    expect(section).toContain('Check the roster on the wall.');
+    expect(section).not.toContain('**Items**');
+    expect(section).not.toContain('A small cache of registers.');
   });
 });

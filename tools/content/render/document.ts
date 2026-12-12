@@ -4,12 +4,20 @@
 // argument grammar and the render area envelope stay in render.ts.
 
 import type { Finding } from '../contracts.ts';
-import { asText, finding } from '../gates/common.ts';
+import { asText } from '../gates/common.ts';
 import type { Condition } from '../../../src/core/rules/Condition';
 import { actionEntries } from './actions.ts';
 import { hazardPlacementLines } from './artefacts/hazards-hints.ts';
 import { artefactLines } from './artefacts/rooms-items.ts';
 import { entryStateLines } from './entryState.ts';
+import { renderPlayerFacingDocument } from './playerFacing/document.ts';
+import {
+  findGroup,
+  findStep,
+  unknownSlice,
+  type GroupLocation,
+  type StepLocation,
+} from './slices.ts';
 import {
   annotationFacts,
   buildFactsWalk,
@@ -59,6 +67,8 @@ export interface DocumentSelection {
   readonly mode: RenderMode;
   readonly step?: string;
   readonly group?: string;
+  // Player-facing composes with a slice, so it is a flag rather than a mode.
+  readonly playerFacing?: boolean;
 }
 
 export interface DocumentResult {
@@ -387,71 +397,6 @@ function renderQuest(
   ];
 }
 
-interface StepLocation {
-  readonly quest: QuestNode;
-  readonly group?: GroupNode;
-  readonly chain?: ChainNode;
-  readonly step: StepNode;
-}
-
-interface GroupLocation {
-  readonly quest: QuestNode;
-  readonly group: GroupNode;
-}
-
-function stepInGroup(
-  group: GroupNode,
-  id: string,
-): { readonly chain: ChainNode; readonly step: StepNode } | undefined {
-  for (const chain of group.chains) {
-    const step = chain.steps.find((candidate) => candidate.id === id);
-    if (step !== undefined) return { chain, step };
-  }
-  return undefined;
-}
-
-function findStep(
-  quests: readonly QuestNode[],
-  id: string,
-): StepLocation | undefined {
-  for (const quest of quests) {
-    for (const entry of quest.entries) {
-      if (entry.kind === 'step') {
-        if (entry.id === id) return { quest, step: entry };
-      } else {
-        const nested = stepInGroup(entry, id);
-        if (nested !== undefined) return { quest, group: entry, ...nested };
-      }
-    }
-  }
-  return undefined;
-}
-
-function findGroup(
-  quests: readonly QuestNode[],
-  id: string,
-): GroupLocation | undefined {
-  for (const quest of quests) {
-    for (const entry of quest.entries) {
-      if (entry.kind === 'group' && entry.id === id) {
-        return { quest, group: entry };
-      }
-    }
-  }
-  return undefined;
-}
-
-function unknownSlice(selection: DocumentSelection): Finding {
-  const slice = selection.step === undefined ? 'group' : 'step';
-  const id = selection.step ?? selection.group ?? '';
-  return finding(
-    `${selection.areaId}/quests.yaml`,
-    id,
-    `unknown ${slice} '${id}'`,
-    'quest-content',
-  );
-}
-
 function stepSlice(
   found: StepLocation,
   index: RenderIndex,
@@ -554,6 +499,15 @@ export function renderDocument(
   quests: readonly QuestNode[],
   index: RenderIndex,
 ): DocumentResult {
+  // Player-facing scaffolds its own empty-area line and never emits a heading,
+  // so it dispatches before the default empty-quests branch.
+  if (selection.playerFacing === true) {
+    const playerFacing = renderPlayerFacingDocument(selection, quests, index);
+    return {
+      lines: normalizeLines(playerFacing.lines),
+      findings: playerFacing.findings,
+    };
+  }
   if (quests.length === 0) {
     if (selection.step !== undefined || selection.group !== undefined) {
       return { lines: [], findings: [unknownSlice(selection)] };

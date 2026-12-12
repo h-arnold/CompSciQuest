@@ -55,7 +55,10 @@ export function actorStateLines(
 // kind verbatim, so an unknown kind is never mapped to a known word. The word
 // `variant` marks the entries as alternatives the player may meet, not a
 // sequence of replies spoken one after another.
-function replyLeadIn(attribution: TopicAttribution, reply: TopicReply): string {
+export function replyLeadIn(
+  attribution: TopicAttribution,
+  reply: TopicReply,
+): string {
   const { strategy, replies } = attribution;
   return strategy === undefined || replies.length === 1
     ? '**Reply**'

@@ -15,13 +15,14 @@ import { walkQuestModel } from './render/model.ts';
 import { parseCardSet } from './schema.ts';
 
 export const RENDER_USAGE =
-  'usage: content:render <area-id> [--step <id> | --group <id>] [--refs-only | --outline-only] [--out <path>]';
+  'usage: content:render <area-id> [--step <id> | --group <id>] [--player-facing] [--refs-only | --outline-only] [--out <path>]';
 
 export interface RenderArguments {
   readonly areaId: string;
   readonly step?: string;
   readonly group?: string;
   readonly mode: RenderMode;
+  readonly playerFacing: boolean;
   readonly out?: string;
 }
 
@@ -32,6 +33,7 @@ export type RenderArgumentsResult =
 interface DraftArguments {
   step?: string;
   group?: string;
+  isPlayerFacing: boolean;
   isReferencesOnly: boolean;
   isOutlineOnly: boolean;
   out?: string;
@@ -42,39 +44,64 @@ interface AppliedFlag {
   readonly consumed: number;
 }
 
+function applyValueFlag(
+  draft: DraftArguments,
+  flag: string | undefined,
+  next: string | undefined,
+): AppliedFlag | undefined {
+  if (flag === undefined || !['--step', '--group', '--out'].includes(flag)) {
+    return undefined;
+  }
+  if (next === undefined) return { ok: false, consumed: 0 };
+  if (flag === '--out') {
+    draft.out = next;
+    return { ok: true, consumed: 1 };
+  }
+  if (draft.step !== undefined || draft.group !== undefined) {
+    return { ok: false, consumed: 0 };
+  }
+  if (flag === '--step') draft.step = next;
+  else draft.group = next;
+  return { ok: true, consumed: 1 };
+}
+
+function applyModeFlag(
+  draft: DraftArguments,
+  flag: string | undefined,
+): AppliedFlag | undefined {
+  if (flag === '--player-facing') {
+    if (draft.isReferencesOnly || draft.isOutlineOnly) {
+      return { ok: false, consumed: 0 };
+    }
+    draft.isPlayerFacing = true;
+    return { ok: true, consumed: 0 };
+  }
+  if (flag === '--refs-only') {
+    if (draft.isOutlineOnly || draft.isPlayerFacing) {
+      return { ok: false, consumed: 0 };
+    }
+    draft.isReferencesOnly = true;
+    return { ok: true, consumed: 0 };
+  }
+  if (flag === '--outline-only') {
+    if (draft.isReferencesOnly || draft.isPlayerFacing) {
+      return { ok: false, consumed: 0 };
+    }
+    draft.isOutlineOnly = true;
+    return { ok: true, consumed: 0 };
+  }
+  return undefined;
+}
+
 function applyFlag(
   draft: DraftArguments,
   flag: string | undefined,
   next: string | undefined,
 ): AppliedFlag {
-  if (flag === '--step' || flag === '--group') {
-    if (
-      next === undefined ||
-      draft.step !== undefined ||
-      draft.group !== undefined
-    ) {
-      return { ok: false, consumed: 0 };
-    }
-    if (flag === '--step') draft.step = next;
-    else draft.group = next;
-    return { ok: true, consumed: 1 };
-  }
-  if (flag === '--out') {
-    if (next === undefined) return { ok: false, consumed: 0 };
-    draft.out = next;
-    return { ok: true, consumed: 1 };
-  }
-  if (flag === '--refs-only') {
-    if (draft.isOutlineOnly) return { ok: false, consumed: 0 };
-    draft.isReferencesOnly = true;
-    return { ok: true, consumed: 0 };
-  }
-  if (flag === '--outline-only') {
-    if (draft.isReferencesOnly) return { ok: false, consumed: 0 };
-    draft.isOutlineOnly = true;
-    return { ok: true, consumed: 0 };
-  }
-  return { ok: false, consumed: 0 };
+  return (
+    applyValueFlag(draft, flag, next) ??
+    applyModeFlag(draft, flag) ?? { ok: false, consumed: 0 }
+  );
 }
 
 function modeOf(draft: DraftArguments): RenderMode {
@@ -91,6 +118,7 @@ export function parseRenderArguments(
 ): RenderArgumentsResult {
   if (areaId === undefined || areaId.length === 0) return { ok: false };
   const draft: DraftArguments = {
+    isPlayerFacing: false,
     isReferencesOnly: false,
     isOutlineOnly: false,
   };
@@ -104,6 +132,7 @@ export function parseRenderArguments(
     args: {
       areaId,
       mode: modeOf(draft),
+      playerFacing: draft.isPlayerFacing,
       ...(draft.step !== undefined && { step: draft.step }),
       ...(draft.group !== undefined && { group: draft.group }),
       ...(draft.out !== undefined && { out: draft.out }),
@@ -111,8 +140,10 @@ export function parseRenderArguments(
   };
 }
 
-function isExpanding(mode: RenderMode): boolean {
-  return mode === 'full';
+// A player-facing render is an expanding render for the model walk: it prints
+// card prose, so the same resolution and appearance checks apply.
+function isExpanding(arguments_: RenderArguments): boolean {
+  return arguments_.mode === 'full' || arguments_.playerFacing;
 }
 
 export function renderQuestArea(
@@ -143,9 +174,9 @@ export function renderQuestArea(
     questsPath,
     arguments_.areaId,
     {
-      resolveCompletesWith: isExpanding(arguments_.mode),
+      resolveCompletesWith: isExpanding(arguments_),
       checkFinalStepAppearance:
-        isExpanding(arguments_.mode) &&
+        isExpanding(arguments_) &&
         arguments_.step === undefined &&
         arguments_.group === undefined,
     },

@@ -29,9 +29,10 @@ const BLOCK_OR_SLOT_LABELS = new Set([
 ]);
 
 // Labels that sit above printed prose rather than naming another artefact:
-// a covered field, a targeted row, and the per-topic structural lead-ins
-// (`**Action**`, `**Reply**`). A bold line in this set never ends a section,
-// so a topic's replies stay inside the topic the reader sees them under.
+// a covered field, a targeted row, and the structural lead-ins of a topic or
+// a hint (`**Action**`, `**Reply**`, `**Hint**`). A bold line in this set
+// never ends a section, so a topic's replies and a hint's body stay inside
+// the section the reader sees them under.
 const FIELD_LABELS = new Set([
   'Description',
   'Refusal',
@@ -44,6 +45,7 @@ const FIELD_LABELS = new Set([
   'Targeted puts',
   'Action',
   'Reply',
+  'Hint',
 ]);
 
 function headingLevel(line: string): number {

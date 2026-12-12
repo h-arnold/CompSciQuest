@@ -62,7 +62,7 @@ export function coveredFields(
 
 // The bold label each covered item field prints under. Success and blocked
 // branches label separately so the two texts never merge into one block.
-const ITEM_FIELD_LABELS: Readonly<Record<string, string>> = {
+export const ITEM_FIELD_LABELS: Readonly<Record<string, string>> = {
   description: 'Description',
   refusalText: 'Refusal',
   unlockText: 'Unlock text',
@@ -84,7 +84,7 @@ function labelledItemField(
   return label === undefined ? lines : ['', blockLabel(label), '', ...lines];
 }
 
-function markerName(
+export function markerName(
   index: RenderIndex,
   kind: string,
   id: string,
@@ -111,6 +111,21 @@ export function substituteMarkers(index: RenderIndex, text: string): string {
       const name = markerName(index, kind, id);
       return name === undefined ? whole : `${name} (${id})`;
     },
+  );
+}
+
+// The player-facing reading of the same markers: the display name only, and a
+// marker whose entry does not resolve prints nothing. No raw `${...}` marker,
+// ID or invented placeholder reaches the reader, and the surrounding authored
+// prose stays.
+export function substituteMarkerNames(
+  index: RenderIndex,
+  text: string,
+): string {
+  return text.replaceAll(
+    /\$\{(item|npc):([^}]+)\}/gu,
+    (_whole: string, kind: string, id: string) =>
+      markerName(index, kind, id) ?? '',
   );
 }
 

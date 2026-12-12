@@ -80,23 +80,54 @@ export function conditionTruth(
 
 // --- Resolution -----------------------------------------------------------
 
-// The room's description text for the given state: a plain string as authored,
-// otherwise the first variant whose condition is true, otherwise the authored
+// One closed-world reading of a conditional-text value: a plain string, the
+// first authored variant whose condition is true, otherwise the authored
 // default, otherwise nothing. Closing the world is what lets a `not(...)` guard
-// resolve; the first match mirrors selectText()'s authored order.
+// resolve; the first match mirrors selectText()'s authored order. The room
+// description and every player-facing field share the reading, and the
+// resolution kind lets the arriving-state clue name the branch without a
+// second walk.
+export type TextResolution =
+  | { readonly kind: 'plain'; readonly text: string }
+  | {
+      readonly kind: 'variant';
+      readonly text: string;
+      readonly index: number;
+      readonly total: number;
+    }
+  | { readonly kind: 'default'; readonly text: string }
+  | { readonly kind: 'none'; readonly text: string };
+
+export function resolveConditionedText(
+  value: unknown,
+  atoms: ReadonlyMap<string, Atom>,
+): TextResolution {
+  if (typeof value === 'string') return { kind: 'plain', text: value };
+  if (asRecord(value) === undefined) return { kind: 'none', text: '' };
+  const variants = variantsOf(value);
+  for (const [index, variant] of variants.entries()) {
+    if (conditionTruth(atoms, variant.when) === 'true') {
+      return {
+        kind: 'variant',
+        text: variant.text,
+        index: index + 1,
+        total: variants.length,
+      };
+    }
+  }
+  const fallback = asRecord(value)?.['default'];
+  return typeof fallback === 'string' && fallback.length > 0
+    ? { kind: 'default', text: fallback }
+    : { kind: 'none', text: '' };
+}
+
+// The room's description text for the given state, for every caller that needs
+// only the prose.
 export function resolveRoomDescription(
   data: Readonly<Record<string, unknown>>,
   atoms: ReadonlyMap<string, Atom>,
 ): string {
-  const description = data['description'];
-  if (typeof description === 'string') return description;
-  const record = asRecord(description);
-  if (record === undefined) return '';
-  for (const variant of variantsOf(description)) {
-    if (conditionTruth(atoms, variant.when) === 'true') return variant.text;
-  }
-  const fallback = record['default'];
-  return typeof fallback === 'string' ? fallback : '';
+  return resolveConditionedText(data['description'], atoms).text;
 }
 
 // The context a room description needs. Structural, so ArtefactRenderOptions
@@ -174,6 +205,25 @@ function joinBlocks(blocks: readonly (readonly string[])[]): readonly string[] {
     .flatMap((block, position) => (position === 0 ? block : ['', ...block]));
 }
 
+// The step's final atoms: the entry atoms, every step source in order, then the
+// room's entry effects when this step first enters it, matching applyStep() in
+// the fact walk. The default step block and the player-facing final change
+// share this walk, so source order and entry effects cannot diverge.
+export function stepFinalAtoms(
+  step: StepNode,
+  index: RenderIndex,
+  walk: FactsWalk,
+): ReadonlyMap<string, Atom> {
+  let atoms: ReadonlyMap<string, Atom> = annotationFacts(step, index, walk);
+  for (const source of stepFactSources(step, index, walk.rowCredits)) {
+    atoms = atomsAfter(atoms, source.changes);
+  }
+  if (walk.firstEntry.get(step.effectiveRoom) === step.id) {
+    atoms = atomsAfter(atoms, roomEntryChanges(index, step.effectiveRoom));
+  }
+  return atoms;
+}
+
 // The change reporter for one step. An action block judges a single topic or
 // row source against the entry atoms; the step block applies every source in
 // order, plus the room's entry effects when this step first enters it. One
@@ -241,16 +291,8 @@ export function roomProseAttribution(
     );
   };
 
-  const stepAtoms = (): ReadonlyMap<string, Atom> => {
-    let atoms: ReadonlyMap<string, Atom> = entryAtoms;
-    for (const source of sources) atoms = atomsAfter(atoms, source.changes);
-    // Entry effects fire on entry, so only the first step in the room applies
-    // them, matching applyStep() in the fact walk.
-    if (walk.firstEntry.get(step.effectiveRoom) === step.id) {
-      atoms = atomsAfter(atoms, roomEntryChanges(index, step.effectiveRoom));
-    }
-    return atoms;
-  };
+  const stepAtoms = (): ReadonlyMap<string, Atom> =>
+    stepFinalAtoms(step, index, walk);
 
   return {
     afterAction: (action) => afterAction(action),

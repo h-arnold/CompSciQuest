@@ -262,6 +262,16 @@ function changesOfEntry(
     : atomsOfEffects(entry.data[field], producer, sourceId);
 }
 
+// A topic card's own effect changes, whatever route reached the topic. The
+// step fact walk and the player-facing topic block share this reading, so a
+// refed topic and a topic reached only through a node trace the same changes.
+export function topicChanges(
+  topicId: string,
+  index: RenderIndex,
+): readonly FactChange[] {
+  return changesOfEntry(index.topics.get(topicId), 'effects', 'topic', topicId);
+}
+
 // A step refing a lock item and at least one of its keys in the lock item's
 // initial room unlocks the lock; a container lock also opens. The lock item
 // is the recorded source, matching the flags the engine writes
@@ -318,7 +328,7 @@ export function stepFactSources(
   const topics = step.refs.topics.map((id): FactSource => ({
     kind: 'topic',
     id,
-    changes: changesOfEntry(index.topics.get(id), 'effects', 'topic', id),
+    changes: topicChanges(id, index),
   }));
   const nodes = step.refs.nodes.map((id): FactSource => ({
     kind: 'node',

@@ -4,18 +4,11 @@
 // the renderer, and live here so the artefact and dedupe suites share one
 // definition instead of duplicating it.
 import { expect } from 'vitest';
-
-// The reply lead-in for one parsed strategy: the count and the kind word
-// print only when there is more than one entry.
-export function replyLeadIn(
-  position: number,
-  total: number,
-  kind: string,
-): string {
-  return total === 1
-    ? '**Reply**'
-    : `**Reply variant ${position + 1} of ${total} · ${kind}**`;
-}
+import { replyLeadIn } from '../../tools/content/render/artefacts/actors-topics';
+import type {
+  TopicAttribution,
+  TopicReply,
+} from '../../tools/content/render/topics';
 
 export interface TopicAttributionOptions {
   readonly kind?: string;
@@ -68,9 +61,18 @@ export function expectTopicAttribution(
 
   const total = replyCount ?? responses.length;
   expect(total).toBeGreaterThan(0);
+  const attribution: TopicAttribution = {
+    prompt,
+    strategy: total === 1 ? undefined : kind,
+    replies: Array.from({ length: total }, (_, offset) => ({
+      position: offset + 1,
+      value: undefined,
+    })),
+  };
   const positions = Array.from({ length: total }, (_, offset) => offset);
   for (const position of positions) {
-    const leadIn = replyLeadIn(position, total, kind);
+    const reply: TopicReply = { position: position + 1, value: undefined };
+    const leadIn = replyLeadIn(attribution, reply);
     const at = replyAt + position * 4;
     expect(lines[at], `reply ${position + 1} lead-in`).toBe(leadIn);
     expect(lines[at + 1], 'blank after the lead-in').toBe('');

@@ -34,11 +34,19 @@ export interface ActionEntry {
   readonly line: string;
   readonly command: string;
   readonly rowKey: string;
+  // The credited row's declaring entry, field and raw record, so a
+  // player-facing renderer can build a display-name-only command and read the
+  // row's effects without a second attribution walk.
+  readonly declaringSlot: 'items' | 'scenery';
+  readonly declaringId: string;
+  readonly field: 'targetedUses' | 'targetedPuts';
+  readonly row: Readonly<Record<string, unknown>>;
 }
 
 interface DeclaredRow {
   readonly declaringId: string;
   readonly declaringSlot: 'items' | 'scenery';
+  readonly field: 'targetedUses' | 'targetedPuts';
   readonly key: string;
   readonly row: Record<string, unknown>;
 }
@@ -56,6 +64,7 @@ function declaredRows(
   return rows.map((row, rowIndex) => ({
     declaringId: entry.id,
     declaringSlot: slot,
+    field,
     key: targetedRowKey(slot, entry.id, field, rowIndex),
     row,
   }));
@@ -132,6 +141,10 @@ function useEntries(
     line: useLine(index, declared),
     command: useCommand(index, declared),
     rowKey: declared.key,
+    declaringSlot: declared.declaringSlot,
+    declaringId: declared.declaringId,
+    field: declared.field,
+    row: declared.row,
   }));
 }
 
@@ -158,6 +171,10 @@ function entryOf(index: RenderIndex, declared: DeclaredRow): ActionEntry {
     line: putLine(index, declared),
     command: putCommand(index, declared),
     rowKey: declared.key,
+    declaringSlot: declared.declaringSlot,
+    declaringId: declared.declaringId,
+    field: declared.field,
+    row: declared.row,
   };
 }
 
