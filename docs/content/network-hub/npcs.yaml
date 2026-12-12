@@ -51,8 +51,9 @@ conversationTopics:
     responses:
       - >-
         A very sensible question. The south route leads to the optional
-        Assistance Ward tutorial. East and north reach teaching areas. You may
-        start without attempting the tutorial. The west route returns you to
+        Assistance Ward tutorial. East and north reach teaching areas. The in
+        route leads through the Garden Gate to the Boole Study. You may start
+        without attempting the tutorial. The west route returns you to
         arrival. North from the ward brings you back here.
     strategy: { kind: once }
     effects: []

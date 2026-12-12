@@ -8,8 +8,8 @@ beginning work and its agent brief is only a workflow checklist.
 Rules are cited by ID from their owning documents; the W1–W7 workflow lives in
 [content-editor.md](../../.opencode/agents/content-editor.md).
 
-A ladder is designed last, after the puzzle it targets is pinned, because a
-hint's target is a puzzle ID. See the
+A ladder is designed last, after the puzzle or quiz it targets is pinned,
+where it targets one. See the
 [design stages](../../.opencode/agents/content-editor.md#design-stages-w1w2).
 
 Rule map: [write the ladder first](#write-the-ladder-first),
@@ -31,7 +31,7 @@ Apply the rules in this reading order: H2; H3; P6; N4; D1–D4.
 | H2a | Context            | Include at least one spec topic ID in `targets`, plus the puzzle or quiz ID where relevant.                                  | Name the stalled step the ladder addresses.                                                                                                                                                                         | Attach a ladder to a hazard or target only an internal ID.                         | [P1](coverage-rules.md#p1-topic-registration) |
 | H3  | Adaptive behaviour | Use only the agreed counter keys for `unlock` and set `autoOfferAfter` only where genuine stuck evidence exists.             | Use `cooldownTurns` for repeated explicit requests.                                                                                                                                                                 | Offer help on attempt one or set a threshold the player reaches while progressing. | §4                                            |
 | P6  | Score integrity    | Omit `scorePenalty` unless the brief opts in; never write score yourself.                                                    | Record the penalty rationale in the brief.                                                                                                                                                                          | Award or deduct score directly in a card.                                          | §5                                            |
-| N4  | Voice and safety   | Write plain, textContent-safe prose in the shared register.                                                                  | Keep the tone of a calm prompt rather than a rebuke.                                                                                                                                                                | Include HTML or engine vocabulary.                                                 | N9                                            |
+| N4  | Voice and safety   | Write plain, markdown-safe prose in the shared register.                                                                     | Keep the tone of a calm prompt rather than a rebuke.                                                                                                                                                                | Include HTML or engine vocabulary.                                                 | N9                                            |
 
 **Example — a three-rung ladder.** "What changes on each pass?" → "Write down
 the value after each iteration." → "Draw a table and fill one row." The final
@@ -43,36 +43,19 @@ answer is still the player's work.
 ## 1. Scope
 
 A hint ladder is a `HintSequence`: an ordered set of levels with unlock
-conditions. `HintSystem` delivers the next level on an explicit `hint` or
-automatically when a stuck counter reaches its threshold. It never writes score,
-puzzle or quiz state.
+conditions. Delivery and score interaction are owned by
+[§3](#3-commands-and-delivery), [§4](#4-adaptive-behaviour) and
+[§5](#5-score-interaction).
 
 ## 2. Model
 
-```ts
-// src/core/hints/HintSequence.ts — declarative definition
-export interface HintLevel {
-  readonly level: number; // 1-based
-  readonly text: string;
-  readonly unlock: Condition; // shared spine §3
-  readonly scorePenalty?: number; // omitted = 0; see §5
-}
-
-export interface HintSequence {
-  readonly id: string;
-  readonly targets: readonly string[]; // puzzle / quiz / topic / declared room ids
-  readonly levels: readonly HintLevel[];
-  readonly autoOfferAfter?: number; // failed attempts or stuck turns
-  readonly cooldownTurns?: number; // minimum turns between requests
-}
-```
+`HintLevel` and `HintSequence` are defined in
+[`src/core/hints/HintSequence.ts`](../../src/core/hints/HintSequence.ts).
 
 `targets` links a ladder to puzzle, quiz, room and spec-topic IDs so
 `HintSystem` can resolve context ([§3](#3-commands-and-delivery)). Hints are
 authored in `docs/content/<area>/hints.yaml` and generated into
-`src/content/authored/hints.ts` as `ContentBundle.hints`. `HintSystem` resolves
-a target by sequence ID first, then by membership in `targets` in declaration
-order.
+`src/content/authored/hints.ts` as `ContentBundle.hints`.
 
 A target counts as a room target only when it resolves to a room in
 `bundle.rooms`. A ladder with one or more room targets is reachable only from
@@ -104,21 +87,24 @@ Context resolution order:
    only from those rooms; a ladder naming no room target is reachable from a
    room that maps one of its spec topics.
 
-Within the current room, only active-puzzle ladders that pass that
-reachability test compete. A ladder with a level left to show outranks an
-exhausted one; between equally available ladders, a room-targeted ladder
-outranks a topic-only ladder, then the larger stuck counter wins, and
-declaration order breaks ties. If no active-puzzle ladder is chosen, the
-direct room fallback returns the first declared ladder naming the room that
-is not bound to a solved puzzle, whether its puzzle is unsolved or active,
-subject to that ladder's level unlocks.
-If no eligible ladder names the room, the topic fallback takes the room's
-topics in order. Within a topic, it tries the ladder whose ID equals the
-topic ID first, then ladders targeting that topic in declaration order, each
-tested against the reachability test and skipped when bound to a solved
-puzzle. A candidate that fails does not end the topic: the next candidate in
-that topic is tried, and the fallback moves to the next topic only when no
-candidate in the current topic passes.
+Within the current room, resolution continues as follows:
+
+1. **Active-puzzle competition.** Only active-puzzle ladders that pass the
+   step 3 reachability test compete. A ladder with a level left to show
+   outranks an exhausted one; between equally available ladders, a
+   room-targeted ladder outranks a topic-only ladder, then the larger stuck
+   counter wins, and declaration order breaks ties.
+2. **Direct room fallback.** If no active-puzzle ladder is chosen, the first
+   declared ladder naming the room that is not bound to a solved puzzle
+   (whether its puzzle is unsolved or active) is returned, subject to that
+   ladder's level unlocks.
+3. **Topic fallback.** If no eligible ladder names the room, the room's
+   topics are tried in order. Within a topic, ladders targeting that topic
+   are tried in declaration order, each tested against the step 3
+   reachability test and skipped when bound to a solved puzzle. A candidate
+   that fails does not end the topic: the next candidate in that topic is
+   tried, and the fallback moves to the next topic only when no candidate in
+   the current topic passes.
 
 A ladder is bound to a puzzle when the puzzle's `hintSequenceId` equals the
 ladder ID or the ladder's `targets` includes the puzzle ID. A ladder with no
@@ -141,16 +127,16 @@ levels have all been shown. Unlock keys and thresholds stay on the card
 ([§2](#2-model), [§4](#4-adaptive-behaviour)).
 
 Repeated requests are rate-limited: after a hint shown on an earlier turn, a
-request before `cooldownTurns` turns have passed gets a refusal that names the
-wait. It opens with `Think about it for a moment.`, then states the remaining
-wait once, as ordinary commands for that ladder. For the ward ladders
-(`cooldownTurns: 2`) the line reads `Think about it for a moment. That request
-used a turn, so ask this hint again after one more ordinary command.` The count
-is one fewer than `cooldownTurns` because the request used a turn. The wait is
-keyed on the ladder's `lastShownTurn`, so a differently targeted ladder keeps
-its own wait. A refusal leaves the anchor untouched and still advances the
-turn. A hint already shown this turn is not repeated: the command produces no
-new output.
+request before `cooldownTurns` turns have passed gets a refusal. It opens
+with `Think about it for a moment.` and names the true remaining wait as
+ordinary commands: `max(1, cooldownTurns − elapsed − 1)`, where `elapsed` is
+the turns since `lastShownTurn`, because the blocked request itself used a
+turn.
+
+The wait is keyed on the ladder's `lastShownTurn`, so a differently targeted
+ladder keeps its own wait. A refusal leaves the anchor untouched and still
+advances the turn. A hint already shown this turn is not repeated: the
+command produces no new output.
 
 Explicit delivery runs in **phase 4**, after the puzzle system, so a puzzle
 solved in the same turn is reported before its hint
@@ -158,18 +144,18 @@ solved in the same turn is reported before its hint
 The phase-3 dispatch for `hint` emits no effects. `hint-shown` is in the
 canonical union in
 [application-and-ui.md §6](application-and-ui.md#6-canonical-event-union-and-rendering);
-`HintPanel` renders it with `textContent`.
+`HintPanel` renders it through the markdown block channel
+([application-and-ui.md §6.1](application-and-ui.md#61-event-to-view-mapping)).
 
 A `quiz-started` for a new attempt or a change to a different room clears
 hints from the **view** only: until a fresh `hint-shown` arrives,
-`GameViewData.hints` is empty. A ladder also stops appearing once its target
-puzzle or quiz completes, while other displayed ladders stay. Persisted
-`HintStateDto` records, `hints-shown` counters, hint penalties and cooldown
-counters are unchanged, and a blocked retry that emits no `quiz-started`
-leaves the visible hint in place
+`GameViewData.hints` is empty. A ladder also stops appearing once its own
+puzzle is solved or its own quiz is passed, while other displayed ladders
+stay. A blocked retry that emits no `quiz-started` leaves the visible hint
+in place
 ([application-and-ui.md §7.2](application-and-ui.md#72-view-data),
-[combat.md §3](combat.md#3-flow)). `HintPanel` renders the list it receives and
-adds no special case for a clear.
+[combat.md §3](combat.md#3-flow)). `HintPanel` renders the list it receives
+and adds no special case for a clear.
 
 ## 4. Adaptive behaviour
 
@@ -198,9 +184,6 @@ delivered again by a later pass in the same turn. Further levels remain
 available through an explicit `hint`, subject to `cooldownTurns`. Automatic
 hints emit the same `hint-shown` event, so the UI needs no special case and they
 also lift the view suppression from §3.
-
-**There is no "reveal the answer" level**: even the final hint is a nudge or
-instruction, and the player must still supply an answer to pass a quiz.
 
 ## 5. Score interaction
 
@@ -266,8 +249,10 @@ evidence.
 - Each ladder addresses a named stalled step, follows the
   goal/observation/connection/procedure progression within its levels, and
   leaves the final answer to the player.
-- `targets` include at least one spec topic ID plus the puzzle or quiz ID;
-  `unlock` keys come only from `hints-shown:<hintId>`,
+- `targets` include at least one spec topic ID plus the puzzle or quiz ID
+  where the ladder targets a stalled puzzle or quiz step; a room-only ladder
+  needs no puzzle or quiz target. `unlock` keys come only from
+  `hints-shown:<hintId>`,
   `failed-attempts:<quizId>` or `turns-since:<puzzleId>`.
 - The card or brief names the system that increments each referenced counter;
   a counter with no producing card is flagged for the editor.
@@ -288,8 +273,13 @@ let the editor resolve it.
 ## 9. Gates
 
 The `hint-content` authoring gate checks 2–4 ascending levels, unlock keys from
-the counter namespaces, resolving targets, non-revealing text and a zero or
-absent penalty ([content-toolchain.md §4](content-toolchain.md#4-validation)).
+the counter namespaces, resolving targets, non-revealing text against the
+gate's fixed phrase pattern (`ANSWER_PATTERN` in
+`tools/content/gates/hint.ts`), and each level's zero or absent `scorePenalty`
+([content-toolchain.md §4](content-toolchain.md#4-validation)). A
+sequence-level `scorePenalty` is not a runtime field and is not checked;
+omitting level `scorePenalty` (P6) and keeping every level non-revealing (H2)
+remain manual authoring rules.
 
 The non-revealing-text check does not trip on a straight-double-quoted span in
 a level when the quoted contents equal, in full and case-preserved, the

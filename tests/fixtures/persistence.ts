@@ -228,6 +228,89 @@ export function envelopeText(state: object): string {
   return JSON.stringify({ version: 1, savedAt: FIXED_ISO, state });
 }
 
+// I23-VALIDATION builders: each DTO is shape-valid with exactly one dangling
+// catalogue reference, so only the content-reference check can reject it. The
+// unknown IDs are distinct and single-owner within their DTO, so the
+// uniqueness checks cannot mask the catalogue check.
+export function danglingStateDtos(): ReadonlyArray<
+  readonly [string, GameStateDto]
+> {
+  const visited = makeStateDto().progress.map((entry) => ({
+    ...entry,
+    visitedRooms: ['room-stub-start', 'room-missing-visited'],
+  }));
+  return [
+    [
+      'npc inventory unknown item',
+      makeStateDto({
+        npcs: {
+          'npc-1': {
+            stateId: 'idle',
+            knownTopics: [],
+            inventory: ['item-missing-npc'],
+            topicUses: {},
+          },
+        },
+      }),
+    ],
+    [
+      'room inventory unknown item',
+      makeStateDto({
+        rooms: {
+          'room-stub-start': { inventory: ['item-missing-room'] },
+          'room-stub-north': { inventory: [] },
+        },
+      }),
+    ],
+    [
+      'hazards key unknown',
+      makeStateDto({ hazards: { 'hazard-missing': { timesFired: 1 } } }),
+    ],
+    [
+      'puzzles key unknown',
+      makeStateDto({ puzzles: { 'puzzle-missing': { phase: 'unsolved' } } }),
+    ],
+    [
+      'hints key unknown',
+      makeStateDto({ hints: { 'hint-missing': { levelsShown: [] } } }),
+    ],
+    ['visitedRooms entry unknown', makeStateDto({ progress: visited })],
+  ];
+}
+
+// One shape-valid schedule entry in an otherwise valid envelope, with the
+// caller's overrides applied, for GAP-2 and I23-SCHEDULE-ID. The entry is
+// built through JSON so malformed field types reach validate() untyped.
+export function scheduleText(
+  overrides: Readonly<Record<string, unknown>> = {},
+): string {
+  const parsed = JSON.parse(envelopeText(makeStateDto())) as {
+    state: { schedule: unknown[] };
+  };
+  parsed.state.schedule = [
+    {
+      id: 'entry-1',
+      kind: 'fuse',
+      remainingTurns: 1,
+      effect: { kind: 'message', text: 'tick' },
+      ...overrides,
+    },
+  ];
+  return JSON.stringify(parsed);
+}
+
+// Each entry differs from the scheduleText() default in exactly one field.
+export function malformedScheduleOverrides(): ReadonlyArray<
+  Readonly<Record<string, unknown>>
+> {
+  return [
+    { id: 7 },
+    { kind: 'later' },
+    { remainingTurns: '1' },
+    { effect: 'boom' },
+  ];
+}
+
 // The persistence contract is specifically a JSON round-trip, so the test
 // helper names that intent instead of using structuredClone.
 export function roundTripThroughJson<T>(value: T): T {

@@ -20,7 +20,8 @@ systems documented separately sit on top of it.
 `EffectApplier` is the only code that applies effects to `GameState` (its
 delegated `move-player` helper is called only from it, §5). Scoring is
 owned by [application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic):
-`ScoreTracker` is the sole writer of score and progress.
+`ScoreTracker` is the sole writer of `AreaProgress.earnedScore`; `EffectApplier`
+records `completedTopics` when applying `complete-topic`.
 
 ## 2. Turn pipeline
 
@@ -29,8 +30,8 @@ final. This is the TADS "transcript" idea: it makes output deterministic, preven
 the UI rendering a half-updated state, and makes observer order explicit.
 
 ```
-1. Resolve     Tokenizer → Parser → NameResolver → Command
-2. Validate    RuleEngine checks preconditions
+1. Resolve     Tokenizer → Parser → NameResolver → commandResolution → Command
+2. Validate    RuleEngine gates `go` exits; handlers check their own preconditions in phase 3
 3. Execute     verb handler applies Effects; events go into a per-turn buffer
 4. React       Scheduler → Hazards → NPC reactions → Puzzles → Auto-hints
 5. Observe     ScoreTracker.observe(events) → Session.observe(events)
@@ -41,15 +42,17 @@ Notes:
 
 - `Game` (application layer) owns the buffer and the ordering. `EventBus` stays a
   simple publish/subscribe channel, but its `publish` method takes the **whole
-  batch**: `publish(events: readonly GameEvent[]): void`.
+  batch**.
 - `ScoreTracker` runs **before** `Session` so `game-over` and `game-won` carry the
   final score. Neither subscribes to the bus; both are explicit phase-5 calls.
 - Phase 4 is ordered: scheduled events, then hazards, then NPC reactions, then
   puzzle completion, then automatic hints.
 - **NPC reactions** are handled by `DialogueSystem` in phase 4. It selects the
-  conversation topic through `TopicResolver`, applies the effects and ends a
-  conversation only when the player leaves the room. Phase 1 resolves verbs and
-  nouns into a `Command` and does no topic matching. [npcs.md §4](npcs.md#4-conversation-flow)
+  conversation topic through `TopicResolver`, applies the effects and ends the
+  conversation when the player leaves the room, says `bye`, addresses another
+  actor, or the session ends. Phase 1 resolves verbs and
+  nouns into a `Command` through `commandResolution` and does no topic
+  matching. [npcs.md §4](npcs.md#4-conversation-flow)
   owns the conversation-flow rule.
 - **Auto-hints** in phase 4 only deliver hints whose counter thresholds have been
   reached. Answering a quiz question happens in phase 3 via the `answer` command;
@@ -61,48 +64,9 @@ Notes:
 ## 3. Condition
 
 A `Condition` is data, evaluated by `ConditionEvaluator` against `GameState` and
-the current turn context. It is a superset of the existing `Precondition`.
-
-```ts
-// src/core/rules/Condition.ts
-export type Condition =
-  | { readonly kind: 'flag-set'; readonly flag: string }
-  | { readonly kind: 'has-item'; readonly itemId: string }
-  | { readonly kind: 'item-open'; readonly itemId: string }
-  | { readonly kind: 'item-unlocked'; readonly itemId: string }
-  | { readonly kind: 'visited-room'; readonly roomId: string }
-  | { readonly kind: 'in-room'; readonly roomId: string }
-  | {
-      readonly kind: 'in-area';
-      readonly worldId: string;
-      readonly areaId: string;
-    }
-  | { readonly kind: 'topic-complete'; readonly topicId: string }
-  | {
-      readonly kind: 'npc-knows';
-      readonly actorId: string;
-      readonly topicId: string;
-    }
-  | {
-      readonly kind: 'actor-state';
-      readonly actorId: string;
-      readonly stateId: string;
-    }
-  | {
-      readonly kind: 'in-node';
-      readonly actorId: string;
-      readonly nodeId: string;
-    }
-  | { readonly kind: 'puzzle-solved'; readonly puzzleId: string }
-  | { readonly kind: 'quiz-passed'; readonly quizId: string }
-  | {
-      readonly kind: 'counter-at-least';
-      readonly key: string;
-      readonly value: number;
-    }
-  | { readonly kind: 'all' | 'any'; readonly of: readonly Condition[] }
-  | { readonly kind: 'not'; readonly of: Condition };
-```
+the current turn context. The union is pinned in
+[`src/core/rules/Condition.ts`](../../src/core/rules/Condition.ts). Exit gates
+use `Condition` directly (`Exit.preconditions`).
 
 `in-room` and `in-area` are the only position-sensitive kinds. They compare the
 player's **current** `Position` (`worldId`/`areaId`/`roomId`) with the named IDs:
@@ -166,16 +130,10 @@ and rejects an empty `counter-at-least` key. Per kind it checks:
 
 ## 4. Trigger
 
-```ts
-// src/core/rules/Trigger.ts
-export type Trigger =
-  | { readonly kind: 'on-room-enter'; readonly roomId: string }
-  | { readonly kind: 'on-turn' }
-  | { readonly kind: 'on-verb'; readonly verb: string }
-  | { readonly kind: 'on-item-used'; readonly itemId: string }
-  | { readonly kind: 'on-event'; readonly eventType: string }
-  | { readonly kind: 'on-schedule'; readonly eventId: string };
-```
+The union is pinned in [`src/core/rules/Trigger.ts`](../../src/core/rules/Trigger.ts).
+`Trigger` is carried by hazards only; puzzles and topics gate on conditions in
+phase 4. `on-room-enter` also matches the area start room on turn 1 only, with
+no buffered `room-entered` event ([hazards.md §3](hazards.md#3-execution)).
 
 Triggers are checked in phase 4 against the turn's buffered events, final state
 and the command being handled. The command carrier is `TurnContext.command`,
@@ -188,110 +146,22 @@ A definition may have one trigger; multiple conditions combine with `all`.
 
 ## 5. Effect and EffectApplier
 
-```ts
-// src/core/effects/Effect.ts
-export type Effect =
-  | {
-      readonly kind: 'set-flag';
-      readonly flag: string;
-      readonly value: boolean;
-    }
-  | {
-      readonly kind: 'message';
-      readonly text: string;
-      readonly roomDescription?: true; // room text from look
-    }
-  | {
-      readonly kind: 'change-lives';
-      readonly delta: number;
-      readonly reason: string;
-    }
-  | { readonly kind: 'complete-topic'; readonly topicId: string }
-  | { readonly kind: 'grant-item' | 'remove-item'; readonly itemId: string }
-  | {
-      readonly kind: 'transfer-item';
-      readonly itemId: string;
-      readonly fromOwnerId: string;
-      readonly toOwnerId: string;
-    }
-  | {
-      readonly kind: 'move-player';
-      readonly roomId: string;
-      readonly reason: string;
-    }
-  | {
-      readonly kind: 'set-actor-state';
-      readonly actorId: string;
-      readonly stateId: string;
-    }
-  | {
-      readonly kind: 'learn-topic';
-      readonly actorId: string;
-      readonly topicId: string;
-    }
-  | {
-      readonly kind: 'enter-node';
-      readonly actorId: string;
-      readonly nodeId: string;
-    }
-  | { readonly kind: 'exit-node'; readonly actorId: string }
-  | { readonly kind: 'set-puzzle-active'; readonly puzzleId: string }
-  | { readonly kind: 'set-puzzle-solved'; readonly puzzleId: string }
-  | { readonly kind: 'schedule'; readonly event: ScheduledEvent }
-  | {
-      readonly kind: 'start-quiz';
-      readonly quizId: string;
-      readonly actorId: string;
-    }
-  | {
-      readonly kind: 'show-hint';
-      readonly hintId: string;
-      readonly level: number;
-      readonly text: string;
-    }
-  | {
-      readonly kind: 'ask-question';
-      readonly quizId: string;
-      readonly questionId: string;
-      readonly prompt: string;
-      readonly options: readonly string[];
-    }
-  | {
-      readonly kind: 'evaluate-answer';
-      readonly quizId: string;
-      readonly questionId: string;
-      readonly option: number; // 0-based index into the question's options
-      readonly correct: boolean;
-      readonly explanation: string;
-    }
-  | {
-      readonly kind: 'end-quiz';
-      readonly quizId: string;
-      readonly passed: boolean;
-      readonly reason: string;
-    }
-  | {
-      readonly kind: 'announce-hazard';
-      readonly hazardId: string;
-      readonly reason: string;
-    };
-```
-
-This is the complete pinned `Effect` union. Quiz progress is carried by effects so
-phase 3 stays effects-only.
+The union is pinned in [`src/core/effects/Effect.ts`](../../src/core/effects/Effect.ts).
+Quiz progress is carried by effects so phase 3 stays effects-only.
 
 Conventions:
 
-- `EffectApplier.apply(effect): GameEvent[]` is the only mutator of these fields.
-  Handlers and domain systems **return** effects; they do not write state directly.
+- `EffectApplier` is the only mutator of these fields; each effect mutates
+  only its declared fields. Handlers and domain systems **return** effects; they
+  do not write state directly.
   Delegation stays behind this entry point: the `move-player` application in
   `src/core/effects/MovePlayerEffect.ts` (`applyMovePlayer()`, which writes the
   destination position and builds the room summary) is called only from
   `EffectApplier`'s entity-effect path, and `areaChangeEvents()` stays in
   `EffectApplier`, which appends its events, so the two modules do not import
   each other.
-  A `message` effect's optional `roomDescription` discriminator is propagated
-  unchanged to the emitted `message` event.
+  On a `roomDescription` message, `lines` are propagated unchanged to the
+  emitted `message` event.
 - `transfer-item` uses the reserved owner ID `'player'`; other owners are actor
   IDs or room IDs. It updates both inventories atomically — no separate
   remove/grant pair is needed for `give`. `show` has no built-in transfer, and
@@ -301,7 +171,8 @@ Conventions:
   ([storage-schema.md §3.3](storage-schema.md#33-invariants)).
 - `enter-node` requires a `nodeId`; `exit-node` has none. Optional properties are
   omitted, never assigned `undefined` (`exactOptionalPropertyTypes`).
-- Every effect produces at least one buffered event; the complete effect →
+- Every effect produces at least one buffered event, except a redundant
+  `start-quiz` during a live attempt, which is a no-op; the complete effect →
   event mapping is canonical in [application-and-ui.md §9](application-and-ui.md#9-effect-to-event-mapping).
   `formatEvent` suppresses internal-state events from the player-facing
   transcript, with a real score gain as the sole exception; panels carry
@@ -318,23 +189,19 @@ Conventions:
 
 ## 6. Scheduler (TADS fuse / daemon)
 
-```ts
-// src/core/scheduling/ScheduledEvent.ts
-export interface ScheduledEvent {
-  readonly id: string;
-  readonly kind: 'fuse' | 'daemon';
-  readonly remainingTurns: number;
-  readonly repeatEveryTurns?: number; // omitted when equal to remainingTurns
-  readonly effect: Effect;
-}
-```
+The shape is pinned in
+[`src/core/scheduling/ScheduledEvent.ts`](../../src/core/scheduling/ScheduledEvent.ts).
 
 - A **fuse** counts down by one each turn and fires at `0`, then is removed.
 - A **daemon** fires whenever `remainingTurns` reaches `0` and is reset to
-  `repeatEveryTurns` (defaulting to the initial `remainingTurns`).
+  `repeatEveryTurns`. An omitted `repeatEveryTurns` means the authored first
+  countdown: registration materialises it as the repeat interval, so a daemon
+  authored with `remainingTurns: 3` repeats every three turns. A daemon saved
+  without the field (from an older save) resets to 1 at its first firing; saves
+  are not migrated.
 - Authoring rejects `remainingTurns: 0`; `1` fires on the next turn's phase 4.
-- `Scheduler.tick(context: TurnContext)` runs first in phase 4 (signature pinned
-  in [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures)).
+- `Scheduler` runs first in phase 4 (signature pinned in
+  [application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures)).
   All scheduled state is serialised in `GameStateDto.schedule`, so a reload
   resumes timers accurately.
 - Fire order is array order in the save.
@@ -344,7 +211,7 @@ export interface ScheduledEvent {
 Quiz question order and varied NPC replies need randomness, but the core must
 stay deterministic for saves and tests.
 
-- Define a `Random` port: `nextInt(maxExclusive: number): number`.
+- `Random` is an injected port ([`src/core/Random.ts`](../../src/core/Random.ts)).
 - The static site supplies a small seeded LCG from `src/main.ts`; `src/core` sees
   only the `Random` port. The seed lives in `GameStateDto.rngSeed` as an unsigned
   32-bit integer and **advances on each draw and is saved**
@@ -361,53 +228,23 @@ stay deterministic for saves and tests.
 
 Rule-spine state is part of `GameStateDto`;
 [storage-schema.md §3](storage-schema.md#3-persisted-shape-canonical) owns the
-shapes. What is specific to this rule spine:
-
-- Only plain arrays, records, strings, numbers and booleans go into DTOs — no
-  `Set`, `Map`, functions or class instances. Optional properties are omitted,
-  never `undefined`.
-- `counters` uses free-form string keys (no prefix restriction at load); the
-  three prefixes and the `turns-since` rule are in
-  [storage-schema.md §4](storage-schema.md#4-counters-and-stuckness).
-- Item ownership and the kebab-case `flags` convention are owned by
-  [storage-schema.md §3.3](storage-schema.md#33-invariants).
-- `score` is not stored: `ScoreTracker` writes `AreaProgress.earnedScore` and the
-  total is derived at restore ([storage-schema.md §7](storage-schema.md#7-restore-time-derivation)).
+shapes. Spine-specific: scheduled events and counters are plain data (see §6 and
+§3).
 
 ## 9. Content registration
 
-All definitions are declarative data under `src/content/`, never hard-coded in
-engine classes. Each system has a catalogue exposing `getById(id)`, `all` and any
-targeted lookups, bundled into one injected `ContentBundle`; the concrete
-interfaces and the boot-time `validateContent` gate are canonical in
+Each system has a catalogue exposing `getById(id)`, `all` and any targeted
+lookups, bundled into one injected `ContentBundle`, except `specTopics`, which
+exposes `getById`/`getByRoomId`/`getByAreaId` and no `all`; concrete interfaces
+and the boot-time `validateContent` gate are canonical in
 [application-and-ui.md §3](application-and-ui.md#3-content-bundle-and-registration).
-The engine consumes catalogues through interfaces, so tests can inject small
-fixtures. Content validation enforces object and NPC alias identity within each
-name scope so `NameResolver` never has to guess
+
+Content validation enforces object and NPC alias identity within each name
+scope so `NameResolver` never has to guess
 ([application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)).
 
 ## 10. Determinism and ordering rules
 
-1. Definitions are evaluated in declaration order (arrays), never by object-key
-   iteration.
-2. No wall-clock reads in core; `Clock` is for `savedAt` only.
-3. No `Math.random()` in core; use the injected `Random` port.
-4. Rules that fire more than once in a turn are skipped after their first fire.
-   The skip is silent to the player.
-5. All UI text comes from events or the read-only `GameViewData` and is rendered
-   with `textContent` ([application-and-ui.md §7](application-and-ui.md#7-ui-structure-and-view-model)).
+1. Definitions are evaluated in declaration order (arrays), never by object-key iteration.
 
-## 11. Invariants the implementation must keep
-
-- Condition evaluation is pure and total: every kind and nested combinator
-  evaluates without throwing, and missing IDs are `false`. `in-room` and
-  `in-area` match only the current `Position`; `visited-room` and
-  `topic-complete` find their ID in **every** `AreaProgress` row.
-- Each effect mutates only its declared field and emits its mapped event;
-  `ScoreTracker` remains the sole score writer.
-- A fuse counts down and a daemon repeats with its declared interval, both
-  surviving save and restore mid-countdown.
-- A fixed seed reproduces the same sequence across save and restore.
-- The pipeline publishes once per turn; a hazard firing in phase 4 is visible to
-  `ScoreTracker` before UI publication; cascades stop after the second reaction
-  pass; `game-over` carries the post-score total.
+Phase ordering, cascades and publish-once are owned by §2; randomness by §7; UI text rendering by [application-and-ui.md §7](application-and-ui.md#7-ui-structure-and-view-model).

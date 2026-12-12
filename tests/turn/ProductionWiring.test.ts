@@ -69,8 +69,8 @@ describe('production game wiring (UI-BOOT-18)', () => {
 
   it('UI-BOOT-18: production reaction reuses one composed system across both passes so a repeatable hazard fires once', () => {
     // Canonical contracts: shared-rules.md §2 (one extra reaction pass, each
-    // rule ID fires at most once per turn) and §11(4) (silent cascade skip);
-    // hazards.md §3 step 5 (one bookkeeping record per fire); storage-schema.md
+    // rule ID fires at most once per turn, repeats skipped silently);
+    // hazards.md §3 step 3 (one bookkeeping record per fire); storage-schema.md
     // §4 (turns-since:<puzzleId> advances once per later phase-4 turn).
     // No phase seam is injected: Game must build the production reaction
     // itself, and the two allowed passes must share its per-instance guards.

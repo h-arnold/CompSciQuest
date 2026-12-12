@@ -5,16 +5,13 @@ three beats a covered topic needs (P2), and the evidence a topic needs before it
 counts as covered. It lists no topics and records no coverage facts —
 `docs/content/spec-topics.yaml` is the authority for those.
 
-Rule map: [topic registration](#p1-topic-registration),
-[three beats](#p2-three-beats), [evidence](#evidence-before-covered) and
-[authority](#authority-and-evidence).
-
 ## P1: topic registration
 
 Every room declares `topicIds`, every quiz declares `topicId`, every puzzle
 that maps to a spec topic declares `topicId` (a puzzle mapped to none omits
 it), and every hint sequence declares `targets`; a room with no teaching
-purpose is marked `navigation-only`. Room `topicIds` are authoring references
+purpose declares `topicIds: []` and records `navigation-only` in its
+`authoring:` block. Room `topicIds` are authoring references
 for the gates
 and coverage mapping, not a runtime field of `RoomDefinition`.
 
@@ -56,7 +53,6 @@ The coverage graph, built from `docs/`
 ([content-toolchain.md §7](content-toolchain.md#7-coverage-graph-extraction)), is
 derived evidence, not proof: check its confidence-tagged edges and the cited
 spec sections before treating a topic as covered, and an absent path is not
-proof of a gap. Room shapes are owned by
-[application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions);
-puzzle, quiz and hint shapes by [puzzles.md §2](puzzles.md#2-model),
-[combat.md §2](combat.md#2-model) and [hints.md §2](hints.md#2-model).
+proof of a gap. Build and selection pointers live in
+[content-toolchain.md §7](content-toolchain.md#7-coverage-graph-extraction) and
+the root [`AGENTS.md`](../../AGENTS.md#graphs-and-build-rules).

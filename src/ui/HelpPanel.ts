@@ -1,4 +1,4 @@
-// Read only help tab (application-and-ui.md §6.1, §7.1). The copy has exactly
+// Read only help tab (application-and-ui.md §7.1). The copy has exactly
 // one source, helpText(), and reaches the DOM through the allowlisted Markdown
 // renderer shared with the transcript. No help text is rewritten here.
 import { helpText } from '../core/commands/CommandTable';

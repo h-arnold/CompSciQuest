@@ -138,19 +138,21 @@ function targetFindings(
 }
 
 function penaltyFindings(hint: CardEntry): readonly Finding[] {
-  const penalty = hint.data['scorePenalty'];
-  if (penalty === undefined) return [];
-  const value = asNumber(penalty);
-  return value === 0 && Number.isSafeInteger(value)
-    ? []
-    : [
-        finding(
-          hint.path,
-          hint.entry,
-          'scorePenalty must default to zero',
-          'hint-content',
-        ),
-      ];
+  return asObjectArray(hint.data['levels']).flatMap((level) => {
+    const penalty = level['scorePenalty'];
+    if (penalty === undefined) return [];
+    const value = asNumber(penalty);
+    return value === 0 && Number.isSafeInteger(value)
+      ? []
+      : [
+          finding(
+            hint.path,
+            hint.entry,
+            'scorePenalty must default to zero',
+            'hint-content',
+          ),
+        ];
+  });
 }
 
 export function checkHint(cards: ParsedCardSet): readonly Finding[] {

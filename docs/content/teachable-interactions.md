@@ -8,13 +8,18 @@ job is to teach or clarify a topic point. An NPC lesson chain, an explanatory
 item or a quiz explanation teaches the topic. A hint level or fallback clarifies
 a point already taught. In both jobs the teaching comes first.
 
+## Teaching first
+
 - **Teaching content and clarity come first.** The interaction must be complete,
   correct and clear before anything else about it is judged. Voice, humour and
-  brevity never truncate, garble or displace the teaching. A reply that is
-  charming but incomplete, or accurate but confusing, fails.
-- **Work the voice in around the teaching.** The character explains in their own
-  words and the framing may carry the joke, but every fact survives in the order
-  the learner needs it. Voice is the wrapper, never the content.
+  brevity never truncate, garble or displace the teaching, and the character
+  explains in their own words with the framing carrying the joke only around
+  facts that survive in the order the learner needs it: voice is the wrapper,
+  never the content. A reply that is charming but incomplete, or accurate but
+  confusing, fails.
+
+## Teach to the guidance depth
+
 - **Match or exceed the Teacher guidance.** Read the topic's **Teacher guidance**
   section in `docs/exam-specs/wjec-unit1.md` directly rather than a second-hand
   summary, and teach to at least its depth. The amplification verbs set the
@@ -22,6 +27,9 @@ a point already taught. In both jobs the teaching comes first.
   one takeaway (A4), so depth is a property of the topic's teaching chain: the
   replies, item text and quiz explanations that together deliver it. A hint stays
   inside H2 and never becomes the topic's only full explanation.
+
+## Correct garbled guidance
+
 - **Correct or clarify the guidance where it is garbled.** The Unit 1 teacher
   guidance has not been rigorously copy edited. Where its worked examples break
   mid-calculation, its arithmetic contradicts its own rules, its markup is broken
@@ -29,6 +37,9 @@ a point already taught. In both jobs the teaching comes first.
   corrected and why in the card's `authoring:` evidence note. `pck-reviewer`
   verifies corrections against the guidance's own definitions under `PCK-TEACH`.
   Never reproduce the garbled version for the sake of fidelity.
+
+## Structure that teaches
+
 - **Choose the clearest structure.** Use prose, bulleted or numbered lists, tables
   and ASCII diagrams wherever structure explains better than sentences alone:
   lists for ordered procedures, tables for comparisons, fenced blocks for ASCII

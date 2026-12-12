@@ -7,14 +7,17 @@ design documents. You never edit `tests/**`, `e2e/**` or design docs.
 `architecture.md` owns layering and conventions; `application-and-ui.md` owns the
 `Command`/`GameEvent` unions, façade, UI contracts and effect→event mapping;
 `storage-schema.md` owns persisted shapes; `shared-rules.md` owns conditions,
-effects, triggers and scheduling; the subsystem docs own their mechanics. Never
+effects, triggers and scheduling; `content-toolchain.md` owns the validator,
+generator and interaction-graph mechanism; the subsystem docs own their
+mechanics. Never
 duplicate a canonical union, DTO, rule or contract. Do not invent behaviour
 where a document is silent.
 
 ## Acceptance
 
 - Assigned matrix IDs pass; `npm test`, `npm run typecheck`, `npm run lint` and
-  scoped `npx prettier --check` pass. `format:check` is not a gate.
+  scoped `npx prettier --check` pass. `format:check` is not a slice-close
+  gate; CI still runs it repo-wide.
 - `typescript-eslint` patterns in `eslint.config.js` and `tsconfig*.json` are
   user-owned: report a blocker instead of editing them.
 - Follow `architecture.md` §8: simple, one owner, encapsulated, explicit

@@ -17,8 +17,10 @@ import {
   makeGameDependencies,
   makeRuntimeState,
   makeStateDto,
+  makeTopic,
   MemoryStorage,
   SAVE_KEY,
+  type TopicIndexEntry,
 } from '../fixtures/persistence';
 import { installFakeDocument, restoreDocument } from '../fixtures/ui';
 
@@ -129,6 +131,77 @@ function awardFixture(hasMultipleAwards: boolean): {
 
 function progressTotal(state: GameState): number {
   return state.progress.reduce((total, entry) => total + entry.earnedScore, 0);
+}
+
+const QUIZ_ID = 'quiz-score-gate';
+const QUIZ_SCORE = 5;
+const QUIZ_TOPIC_ID = 'topic-quiz-gate';
+const ROOM_SCORE = 2;
+
+function p03Bundle(
+  topics: readonly TopicIndexEntry[],
+  quizTopicId: string = QUIZ_TOPIC_ID,
+): ContentBundle {
+  const base = makeBundle({ topics });
+  return {
+    ...base,
+    rooms: catalogueOf(
+      base.rooms.all.map((room) =>
+        room.id === SCORED_ROOM ? { ...room, score: ROOM_SCORE } : room,
+      ),
+    ),
+    quizzes: catalogueOf([
+      {
+        id: QUIZ_ID,
+        actorId: 'npc-1',
+        topicId: quizTopicId,
+        score: QUIZ_SCORE,
+        questionIds: [],
+        passMark: 1,
+        onPass: [],
+        onFail: [],
+      },
+    ]),
+  };
+}
+
+function scoreChangedOf(events: readonly GameEvent[]): readonly GameEvent[] {
+  return events.filter((event) => event.type === 'score-changed');
+}
+
+// The tracker snapshots flags at creation, so setting the pass flag after
+// creation and before observe models the production false-to-true transition
+// (set-flag applies before ScoreTracker observes).
+function observeFirstQuizPass(bundle: ContentBundle): {
+  readonly state: GameState;
+  readonly tracker: ScoreTracker;
+  readonly observed: readonly GameEvent[];
+  readonly progressBefore: string;
+} {
+  const state = scoreState();
+  const tracker = createScoreTracker(state, { bundle });
+  const progressBefore = JSON.stringify(state.progress);
+  Object.assign(state.flags, { [`quiz-passed:${QUIZ_ID}`]: true });
+  const observed = tracker.observe([
+    {
+      type: 'quiz-ended',
+      quizId: QUIZ_ID,
+      passed: true,
+      reason: 'gate test pass',
+    },
+  ]);
+  return { state, tracker, observed, progressBefore };
+}
+
+function observeFirstRoomEntry(bundle: ContentBundle): {
+  readonly state: GameState;
+  readonly tracker: ScoreTracker;
+  readonly observed: readonly GameEvent[];
+} {
+  const state = scoreState();
+  const tracker = createScoreTracker(state, { bundle });
+  const observed = tracker.observe([roomEntered(bundle)]);
+  return { state, tracker, observed };
 }
 
 afterEach(() => {
@@ -264,5 +337,229 @@ describe('W7R-SCORE-01 real ScoreTracker totals', () => {
     expect(createScoreTracker(restored, { bundle }).getTotal()).toBe(
       expectedTotal,
     );
+  });
+});
+
+describe('P-03 quiz and room covered-evidence gate', () => {
+  it('P-03: a first quiz pass on a covered topic with evidence awards the quiz score once', () => {
+    const bundle = p03Bundle([makeTopic({ id: QUIZ_TOPIC_ID })]);
+
+    const { state, tracker, observed } = observeFirstQuizPass(bundle);
+
+    expect(scoreChangedOf(observed)).toEqual([
+      {
+        type: 'score-changed',
+        delta: QUIZ_SCORE,
+        total: INITIAL_SCORE + QUIZ_SCORE,
+        reason: `quiz:${QUIZ_ID}`,
+      },
+    ]);
+    expect(state.progress[0]?.earnedScore).toBe(INITIAL_SCORE + QUIZ_SCORE);
+    expect(tracker.getTotal()).toBe(INITIAL_SCORE + QUIZ_SCORE);
+    expect(state.flags[`quiz-passed:${QUIZ_ID}`]).toBe(true);
+  });
+
+  it('P-03: a first quiz pass on a covered topic with empty evidence awards nothing and leaves earnedScore unchanged', () => {
+    const bundle = p03Bundle([
+      makeTopic({ id: QUIZ_TOPIC_ID, status: 'covered', evidence: '' }),
+    ]);
+
+    const { state, tracker, observed, progressBefore } =
+      observeFirstQuizPass(bundle);
+
+    expect(scoreChangedOf(observed)).toEqual([]);
+    expect(JSON.stringify(state.progress)).toBe(progressBefore);
+    expect(state.progress[0]?.earnedScore).toBe(INITIAL_SCORE);
+    expect(tracker.getTotal()).toBe(INITIAL_SCORE);
+
+    const replayed = tracker.observe([
+      {
+        type: 'quiz-ended',
+        quizId: QUIZ_ID,
+        passed: true,
+        reason: 'gate test pass',
+      },
+    ]);
+    expect(scoreChangedOf(replayed)).toEqual([]);
+    expect(JSON.stringify(state.progress)).toBe(progressBefore);
+  });
+
+  it('P-03: a first quiz pass on a not-covered topic awards nothing and leaves earnedScore unchanged', () => {
+    const bundle = p03Bundle([
+      makeTopic({
+        id: QUIZ_TOPIC_ID,
+        status: 'in progress',
+        evidence: 'stub evidence',
+      }),
+    ]);
+
+    const { state, tracker, observed, progressBefore } =
+      observeFirstQuizPass(bundle);
+
+    expect(scoreChangedOf(observed)).toEqual([]);
+    expect(JSON.stringify(state.progress)).toBe(progressBefore);
+    expect(state.progress[0]?.earnedScore).toBe(INITIAL_SCORE);
+    expect(tracker.getTotal()).toBe(INITIAL_SCORE);
+  });
+
+  it('P-03: a first quiz pass whose topic is absent from the catalogue awards nothing and leaves earnedScore unchanged', () => {
+    const bundle = p03Bundle(
+      [makeTopic({ id: 'topic-other' })],
+      'topic-absent',
+    );
+
+    const { state, tracker, observed, progressBefore } =
+      observeFirstQuizPass(bundle);
+
+    expect(scoreChangedOf(observed)).toEqual([]);
+    expect(JSON.stringify(state.progress)).toBe(progressBefore);
+    expect(state.progress[0]?.earnedScore).toBe(INITIAL_SCORE);
+    expect(tracker.getTotal()).toBe(INITIAL_SCORE);
+  });
+
+  it('P-03: a first quiz pass for a quiz absent from the bundle awards nothing and leaves earnedScore unchanged', () => {
+    const bundle: ContentBundle = {
+      ...p03Bundle([makeTopic({ id: QUIZ_TOPIC_ID })]),
+      quizzes: catalogueOf([]),
+    };
+
+    const { state, tracker, observed, progressBefore } =
+      observeFirstQuizPass(bundle);
+
+    expect(scoreChangedOf(observed)).toEqual([]);
+    expect(JSON.stringify(state.progress)).toBe(progressBefore);
+    expect(state.progress[0]?.earnedScore).toBe(INITIAL_SCORE);
+    expect(tracker.getTotal()).toBe(INITIAL_SCORE);
+  });
+
+  it('P-03: a retry quiz pass on a covered topic with evidence still awards nothing', () => {
+    const bundle = p03Bundle([makeTopic({ id: QUIZ_TOPIC_ID })]);
+    const state = scoreState();
+    Object.assign(state.flags, { [`quiz-passed:${QUIZ_ID}`]: true });
+    const tracker = createScoreTracker(state, { bundle });
+    const progressBefore = JSON.stringify(state.progress);
+
+    const observed = tracker.observe([
+      {
+        type: 'quiz-ended',
+        quizId: QUIZ_ID,
+        passed: true,
+        reason: 'gate test pass',
+      },
+    ]);
+
+    expect(scoreChangedOf(observed)).toEqual([]);
+    expect(JSON.stringify(state.progress)).toBe(progressBefore);
+    expect(state.progress[0]?.earnedScore).toBe(INITIAL_SCORE);
+    expect(tracker.getTotal()).toBe(INITIAL_SCORE);
+  });
+
+  it('P-03: a first room entry awards when a mapped topic is covered with evidence', () => {
+    const bundle = p03Bundle([
+      makeTopic({
+        id: 'topic-room-covered',
+        status: 'covered',
+        evidence: 'stub evidence',
+        roomIds: [SCORED_ROOM],
+      }),
+    ]);
+
+    const { state, tracker, observed } = observeFirstRoomEntry(bundle);
+
+    expect(scoreChangedOf(observed)).toEqual([
+      {
+        type: 'score-changed',
+        delta: ROOM_SCORE,
+        total: INITIAL_SCORE + ROOM_SCORE,
+        reason: `room:${SCORED_ROOM}`,
+      },
+    ]);
+    expect(state.progress[0]?.earnedScore).toBe(INITIAL_SCORE + ROOM_SCORE);
+    expect(state.progress[0]?.visitedRooms).toEqual([SCORED_ROOM]);
+    expect(tracker.getTotal()).toBe(INITIAL_SCORE + ROOM_SCORE);
+  });
+
+  it('P-03: a first room entry awards when at least one mapped topic is covered with evidence', () => {
+    const bundle = p03Bundle([
+      makeTopic({
+        id: 'topic-room-uncovered',
+        status: 'in progress',
+        evidence: 'stub evidence',
+        roomIds: [SCORED_ROOM],
+      }),
+      makeTopic({
+        id: 'topic-room-unevidenced',
+        status: 'covered',
+        evidence: '',
+        roomIds: [SCORED_ROOM],
+      }),
+      makeTopic({
+        id: 'topic-room-covered',
+        status: 'covered',
+        evidence: 'stub evidence',
+        roomIds: [SCORED_ROOM],
+      }),
+    ]);
+
+    const { state, tracker, observed } = observeFirstRoomEntry(bundle);
+
+    expect(scoreChangedOf(observed)).toEqual([
+      {
+        type: 'score-changed',
+        delta: ROOM_SCORE,
+        total: INITIAL_SCORE + ROOM_SCORE,
+        reason: `room:${SCORED_ROOM}`,
+      },
+    ]);
+    expect(state.progress[0]?.earnedScore).toBe(INITIAL_SCORE + ROOM_SCORE);
+    expect(state.progress[0]?.visitedRooms).toEqual([SCORED_ROOM]);
+    expect(tracker.getTotal()).toBe(INITIAL_SCORE + ROOM_SCORE);
+  });
+
+  it('P-03: a first room entry with only uncovered or unevidenced mapped topics awards nothing, emits no score-changed and still records the visit', () => {
+    const bundle = p03Bundle([
+      makeTopic({
+        id: 'topic-room-uncovered',
+        status: 'in progress',
+        evidence: 'stub evidence',
+        roomIds: [SCORED_ROOM],
+      }),
+      makeTopic({
+        id: 'topic-room-unevidenced',
+        status: 'covered',
+        evidence: '',
+        roomIds: [SCORED_ROOM],
+      }),
+    ]);
+
+    const { state, tracker, observed } = observeFirstRoomEntry(bundle);
+
+    expect(scoreChangedOf(observed)).toEqual([]);
+    expect(state.progress[0]?.earnedScore).toBe(INITIAL_SCORE);
+    expect(tracker.getTotal()).toBe(INITIAL_SCORE);
+    expect(state.progress[0]?.visitedRooms).toEqual([SCORED_ROOM]);
+
+    const repeated = tracker.observe([roomEntered(bundle)]);
+    expect(scoreChangedOf(repeated)).toEqual([]);
+    expect(state.progress[0]?.earnedScore).toBe(INITIAL_SCORE);
+    expect(state.progress[0]?.visitedRooms).toEqual([SCORED_ROOM]);
+  });
+
+  it('P-03: a first room entry with no mapped topics awards nothing, emits no score-changed and still records the visit', () => {
+    const bundle = p03Bundle([
+      makeTopic({
+        id: 'topic-elsewhere',
+        status: 'covered',
+        evidence: 'stub evidence',
+        roomIds: ['room-elsewhere'],
+      }),
+    ]);
+
+    const { state, tracker, observed } = observeFirstRoomEntry(bundle);
+
+    expect(scoreChangedOf(observed)).toEqual([]);
+    expect(state.progress[0]?.earnedScore).toBe(INITIAL_SCORE);
+    expect(tracker.getTotal()).toBe(INITIAL_SCORE);
+    expect(state.progress[0]?.visitedRooms).toEqual([SCORED_ROOM]);
   });
 });

@@ -6,7 +6,7 @@ game text. The [prime directive](#prime-directive) outranks every rule except th
 
 ## Prime directive
 
-**A 12 year old reader with basic inference skills understands every passage
+**A 12-year-old reader with basic inference skills understands every passage
 after one reading.** They never work out what a sentence must mean, fill in a
 missing step or guess at an unusual word. All prose must be easy and enjoyable to
 read. Students will not revise if the writing, storyline or narrative fails to
@@ -44,21 +44,27 @@ Cross-cutting rules live with the document that owns their subject:
 | H          | Hazards and hints                           | [hazards.md](../developer/hazards.md), [hints.md](../developer/hints.md)                                                                                                                         |
 | P          | Coverage and quizzes                        | [coverage-rules.md](../developer/coverage-rules.md), [combat.md](../developer/combat.md), [application-and-ui.md §10](../developer/application-and-ui.md#10-scoring-with-many-puzzles-per-topic) |
 | D          | YAML authoring                              | [content-toolchain.md](../developer/content-toolchain.md)                                                                                                                                        |
-| V          | Editor and play-tester checks               | The `content-editor` and `play-tester` instructions                                                                                                                                              |
+| V          | Editor and play-tester checks               | [content-editor](../../agents/content-editor.md) and [play-tester](../../agents/play-tester.md) instructions                                                                                     |
 
 If a principle and a rule disagree, the rule wins and the editor escalates rather
-than choosing silently. The prime directive is the exception: its readability rule
-outranks any length or brevity rule, while the harm floor still comes first.
+than choosing silently.
 
 Rule IDs are glossed where they first matter below. Follow the owner above for the
 full rule.
 
 ## 2. Register and voice
 
-- Use the full, precise technical term from the Unit 1 teacher guidance. On
-  **first use**, pair it with a short plain-English gloss in apposition; after that
-  the term stands alone. The term carries the marks, the gloss carries the
-  meaning, and neither is padded.
+- **Pair terms on first use.** For a technical term, use the full, precise term
+  from the Unit 1 teacher guidance and pair it on **first use** with a short
+  plain-English gloss in apposition; after that the term stands alone, carrying
+  the marks while the gloss carries the meaning, and neither is padded. For a
+  world term, pair the world's name with the technical term on first use, giving
+  the formal term in bold; after the pairing either may lead, but quizzes, hint
+  targets and coverage evidence always use the formal term, so the world is
+  never the only route to the marks. For craft and cultural vocabulary a pupil
+  may not know, the area, items or NPC conversation gives a one-clause, deadpan
+  explanation on first use, never a lesson (N8 discipline applies), and it never
+  displaces a technical term or becomes the joke.
 - Write in second person, present tense and one consistent deadpan register (N4).
   Failed commands, unknown topics and hint text stay in voice; a card that drifts
   is a major finding.
@@ -73,7 +79,7 @@ full rule.
   "nothing happens", including `use` on the wrong target and `answer` outside a
   quiz (N5). A response may use a setup sentence and a landing sentence; not every
   sentence needs its own clue.
-- A 12 year old reader can identify the point of the reply or passage and its
+- A 12-year-old reader can identify the point of the reply or passage and its
   bearing on the situation without authoring vocabulary or engine knowledge. A
   sentence may be setup, texture or a character beat, but the passage as a whole
   must be clear. Merely restating an instruction, listing global mechanics or
@@ -81,14 +87,6 @@ full rule.
 - Avoid repeated sentence structures and writing effects, especially clichés such
   as "It's not X, it's Y". Use a statement of what something is not at most once
   per area, and never twice in one passage.
-- **A world term rides with the formal term.** On first use, pair the world's name
-  with the technical term, giving the formal term in bold. After the pairing
-  either may lead, but quizzes, hint targets and coverage evidence always use
-  the formal term, so the world is never the only route to the marks.
-- **Explain craft and cultural vocabulary in passing.** Where a pupil may not know
-  a word, the area, items or NPC conversation gives a one-clause, deadpan
-  explanation on first use, never a lesson (N8 discipline applies). It never
-  displaces a technical term or becomes the joke.
 
 **Example:** "The fetch-decode-execute cycle, which fetches an instruction, decodes
 it and then carries it out, has stalled mid-step. The control unit is still
@@ -228,13 +226,9 @@ conversational input resolves in character (T1) and teaching beats stay diegetic
 
 ### Menu labels in the pupil's voice
 
-A numbered conversation option is the short line the pupil says to the actor,
-written inside parentheses in the authored `prompt`. It follows the plain English,
-readability and harm floor rules of other player facing text and carries no
-Markdown styling. It is not a place for NPC voice or fourth wall commentary. The
-menu shows those words without parentheses. The parenthesised line is not
-rendered in the transcript. The authoring rule is
-[npcs.md T6](../developer/npcs.md#technical-conversation-rules-t).
+A numbered conversation option is the short pupil-voice line in parentheses that
+supplies the menu label; [npcs.md T6](../developer/npcs.md#technical-conversation-rules-t)
+owns the full rule.
 
 ## 7. Harm floor
 
@@ -257,18 +251,13 @@ rendered in the transcript. The authoring rule is
 
 **Scoped tutorial exception.** The arrival interface and the Assistance Ward
 are the game's controls tutorial, and their lesson topics may name the controls
-they teach, including the save, load, download, import and restart commands and
-the lives and score terms tied to them. Those controls are the subject of the
-lesson, so this section is read with that exception in those two areas. The ward
-default, the arrival default and every other area keep this section unchanged.
-One static arrival block sits above the two-step guidance cap and shows the
-`talk-to ai` step, `south` and `east` together at the first screen. The scoped
-exception also covers the ward's six recovery handover replies and the item
-success, unlock and use texts that name only the next command. The authorised
+they teach, while the ward default, the arrival default and every other area
+keep this section unchanged. The full rule is in
+[npcs.md](../developer/npcs.md#write-the-dialogue-first), and the authorised
 topics and scope are pinned in the two cards' `authoring.conventions`
 ([entry-interface/npcs.yaml](entry-interface/npcs.yaml),
-[assistance-ward/npcs.yaml](assistance-ward/npcs.yaml)), including the ward's
-quiz handoff, calibration checklist and menu order.
+[assistance-ward/npcs.yaml](assistance-ward/npcs.yaml)), including the static
+arrival block above the cap of two guidance steps per surface.
 
 **Non-example:** "Nice try, the author never planned for that." Fun in a different
 game; forbidden here.

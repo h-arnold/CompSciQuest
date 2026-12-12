@@ -29,6 +29,22 @@ function dependencies(bundle = makeBundle()) {
   };
 }
 
+// Boot path seam: a real SaveManager over recording storage, so Continue is
+// observed through the same restore seam as load, import and slot-load.
+async function bootGame(bundle = makeBundle()) {
+  const storage = new MemoryStorage();
+  const manager = await loadSaveManager({
+    storage,
+    clock: new FixedClock(),
+    bundle,
+  });
+  const bus = new RecordingBus();
+  const game = await loadGame(
+    makeGameDependencies({ saveManager: manager, bus, storage, bundle }),
+  );
+  return { game, bus, storage };
+}
+
 describe('restore-time derivation', () => {
   it('S-PERSIST-11: maxScore is refreshed from SpecTopicCatalogue.getByAreaId, saved value is only a fallback', async () => {
     const changedContent = makeBundle({
@@ -132,5 +148,72 @@ describe('restore-time derivation', () => {
         (event) => event.type === 'game-won' || event.type === 'game-over',
       ),
     ).toBe(false);
+  });
+
+  it('I23-BOOT: continueGame refreshes stale maxScore from the catalogue', async () => {
+    const bundle = makeBundle({ topics: [makeTopic({ maxScore: 25 })] });
+    const { game } = await bootGame(bundle);
+
+    game.continueGame(makeEnvelope(makeStateDto()));
+
+    expect(game.getViewData().areas[0]?.maxScore).toBe(25);
+  });
+
+  it('I23-BOOT: continueGame derives won silently for a completed playing save', async () => {
+    const { game, bus } = await bootGame();
+    const dto = makeStateDto({ status: 'playing', quizAttempts: {} });
+
+    const before = bus.events.length;
+    game.continueGame(makeEnvelope(dto));
+
+    expect(game.getViewData().status).toBe('won');
+    const batch = bus.events.slice(before);
+    expect(batch.some((event) => event.type === 'game-won')).toBe(false);
+  });
+
+  it('I23-BOOT: continueGame preserves recorded won and lost statuses silently', async () => {
+    for (const status of ['won', 'lost'] as const) {
+      const { game, bus } = await bootGame();
+      const before = bus.events.length;
+
+      game.continueGame(makeEnvelope(makeStateDto({ status })));
+
+      expect(game.getViewData().status).toBe(status);
+      const batch = bus.events.slice(before);
+      expect(
+        batch.some(
+          (event) => event.type === 'game-won' || event.type === 'game-over',
+        ),
+      ).toBe(false);
+    }
+  });
+
+  it('I23-BOOT: continueGame keeps saved maxScore for an area with no spec topics', async () => {
+    const { game } = await bootGame();
+    const dto = makeStateDto({
+      progress: [
+        {
+          worldId: 'world-stub',
+          areaId: 'area-stub-2',
+          visitedRooms: [],
+          completedTopics: [],
+          earnedScore: 0,
+          maxScore: 7,
+        },
+      ],
+    });
+
+    game.continueGame(makeEnvelope(dto));
+
+    expect(game.getViewData().areas[0]?.maxScore).toBe(7);
+  });
+
+  it('I23-BOOT: continueGame writes no storage key', async () => {
+    const { game, storage } = await bootGame();
+
+    game.continueGame(makeEnvelope(makeStateDto()));
+
+    expect(storage.writes).toEqual([]);
+    expect(storage.snapshot()).toEqual({});
   });
 });

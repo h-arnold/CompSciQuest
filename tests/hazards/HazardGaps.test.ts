@@ -46,7 +46,7 @@ describe('hazard GAP decisions (skeleton-decisions.md)', () => {
       once: true,
       effects: [{ kind: 'message', text: TELEGRAPH_TEXT }],
     });
-    const state = mechanicsState();
+    const state = mechanicsState({ turn: 0 });
     const bundle = mechanicsBundle([definition]);
     const system = await hazardsFor([definition], state);
     const hazardEvents: GameEvent[] = [];

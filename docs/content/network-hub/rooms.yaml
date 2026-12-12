@@ -106,6 +106,7 @@ items:
       | east | LIVE | open | yes |
       | north | THE RULE MACHINE | open | yes |
       | south | OPTIONAL TUTORIAL | open | no |
+      | in | THE GARDEN GATE | open | no |
     initialRoom: room-network-hub
     authoring:
       useNotes: >-

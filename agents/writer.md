@@ -9,11 +9,11 @@ that kind before loading the next.
 
 **Mandatory reading for every kind.** Read the MUST/SHOULD/MUST NOT label
 legend in `docs/developer/content-toolchain.md` §2 (`#review-labels`),
-`docs/content/world-design.md`, `docs/developer/coverage-rules.md`,
-`docs/content/narrative-principles.md` in full and the brief. When the content
-teaches a topic point, read that point's **Teacher guidance** section in
-`docs/exam-specs/wjec-unit1.md` and teach to at least that depth
-([Teachable interactions](../../docs/content/teachable-interactions.md#teachable-interactions)).
+`docs/content/narrative-principles.md` in full, the named sections of
+`docs/content/world-design.md` and `docs/developer/coverage-rules.md`, and the
+brief. When the content teaches a topic point, read that point's
+**Teacher guidance** section in `docs/exam-specs/wjec-unit1.md` and teach to
+at least that depth (`docs/content/teachable-interactions.md`).
 The skill names the kind's contract document and any further reading for the
 kind.
 
@@ -54,8 +54,8 @@ coverage stay stable across them.
    graph before proposing an ID or alias: `explain "<entity>"` shows the
    bindings an entity already carries, and
    `affected "<id>" --relation requires-flag` names what a rename touches; see
-   [content-toolchain.md §8](../../docs/developer/content-toolchain.md#8-interaction-graph)
-   for the invocation. A proposal that resolves to an existing node is a D2
+   `docs/developer/content-toolchain.md` §8 for the invocation. A proposal
+   that resolves to an existing node is a D2
    finding, not a new artefact. Run the kind's own graph check from the skill
    before finishing.
 2. **Validate.** Run `npm run content:validate` after each batch and before

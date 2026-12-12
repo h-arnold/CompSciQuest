@@ -59,9 +59,7 @@ wrapper with no narrative fields of its own beyond a terse outline, because
 granular steps inside one causal run (read the table, pull the cords, pass
 the quiz) must keep their order while independent runs stay any-order
 relative to each other. Groups hold chains only, chains hold steps only,
-and steps hold nothing further. Nesting alone carries the order rule at
-every level: quest entries ordered, chains inside a group any-order
-relative to each other, steps inside a chain ordered.
+and steps hold nothing further.
 
 Two properties inherit down the tree:
 
@@ -93,7 +91,7 @@ express is a design smell to surface in review, not a field to add.
 
 ## 3. Card envelope
 
-One `quests.yaml` per area, beside the six existing cards in
+One `quests.yaml` per area, beside the area's existing cards in
 `docs/content/<area-id>/`. The envelope follows
 [content-toolchain.md §2](content-toolchain.md#2-authoring-format), with one
 difference: spec topics live on each quest node as `specTopics:` (§4),
@@ -141,71 +139,53 @@ renderer prints them in the same order.
 
 ### `premise`, then `goal`, then `outline`
 
-The three fields form one reasoning chain and are authored in that order:
-
-- **`premise`** poses the problem: the situation that is wrong and must be
-  put right. It stands alone without context from other files. Example:
-  "The AI is passing itself off as George Boole and has made the household
-  non-deterministic. The staff are unhappy, and strange things happen in
-  the house."
-- **`goal`** states the testable end state that resolves the premise,
-  checkable against game state: an item held, a flag set, a puzzle solved,
-  an actor in a named state. "Learn about AND" is an activity and fails.
-  "The system prompt printed and the professor unmasked" passes.
-- **`outline`** summarises what happens between them: one sentence,
-  present tense, naming the actor or subject and the change of state.
-  Example: "Catch the professor in his own tables and hear the
-  confession." The outline MUST be true of the step trace below it. If the
+- **`premise`** example: "The AI is passing itself off as George Boole and
+  has made the household non-deterministic. The staff are unhappy, and
+  strange things happen in the house."
+- **`goal`** test: a testable end state checkable against game state.
+  "Learn about AND" is an activity and fails. "The system prompt printed
+  and the professor unmasked" passes.
+- **`outline`** test: it MUST be true of the step trace below it. If the
   rendered steps do not do what the outline says, either the trace or the
-  outline is wrong. That mismatch is a reviewer finding, not a wording
-  preference.
+  outline is wrong; that mismatch is a reviewer finding, not a wording
+  preference. Example: "Catch the professor in his own tables and hear the
+  confession."
 
 ### `startingPoint`, `midpoint`, `payoff`
 
-The three-point arc the steps trace:
-
-- `startingPoint` states what the player has, knows and where they stand at
-  entry. Steps tagged `startingPoint` play out from here.
-- `midpoint` states the blocker: the misconception, obstacle or twist that
-  changes the player's approach. It MUST be discoverable in-world before it
-  is needed, under N6 in [areas.md](areas.md). Steps tagged `midpoint`
-  engage and overcome it. Inside an any-order group, a step tagged
-  `midpoint` MUST be solvable without completing any sibling step.
-- `payoff` states the end state, the reward, and what the quest unlocks
-  next. It discharges the premise. Steps tagged `payoff` deliver it.
-
-The root arc shapes the quest as a whole. It does not map mechanically
-onto any one puzzle: each puzzle keeps its own local `task`, `blocker`,
-`tools` and `clues` in its puzzle card authoring block, and its `onSolve`
-delivers that puzzle's local payoff. `narrativePoint` on a step only tags
-which phase of the root arc the beat serves. The step trace before a puzzle
-step shows that puzzle's clue route in sequence (§6).
+- `midpoint` MUST be discoverable in-world before it is needed, under N6
+  in [areas.md](areas.md). Inside an any-order group, a step tagged
+  `midpoint` MUST be solvable without completing any sibling step (§2).
+- The root arc does not map mechanically onto any one puzzle: each puzzle
+  keeps its own local `task`, `blocker`, `tools` and `clues`, and
+  `narrativePoint` only tags which phase of the root arc a step serves.
+  The step trace before a puzzle step shows that puzzle's clue route in
+  sequence (§6).
 
 ### `teaching`
 
-One line at the root naming assessment objectives and beat types across the
-quest. Example: "`logical-operators`: AO1 taught in the trials, AO2
-assessed in each operator quiz and the final press." A quest carrying no
-teaching claim states that instead, with the reason, rather than omitting
-the field. Per-step teaching detail stays in the owning cards; the steps
-trace where each beat lands in sequence.
+Example: "`logical-operators`: AO1 taught in the trials, AO2 assessed in
+each operator quiz and the final press." A quest carrying no teaching
+claim states that instead, with the reason, rather than omitting the
+field. Per-step teaching detail stays in the owning cards; the steps trace
+where each beat lands in sequence.
 
 ## 5. Group, chain and step fields
 
 Groups, chains and steps carry no premise, goal or arc fields. The root arc
 is stated once, and steps reference it through `narrativePoint:`.
 
-| Field            | Group    | Chain     | Step      | Rule                                                                                                                                                                                                                                                                          |
-| ---------------- | -------- | --------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`             | Required | Required  | Required  | Unique across the whole card set. Prefix per §2.                                                                                                                                                                                                                              |
-| `title`          | Optional | Optional  | Optional  | Short name. Required on a group when its outline needs a heading name beyond the outline itself.                                                                                                                                                                              |
-| `outline`        | Required | Required  | Required  | Terse statement of what happens at this group, chain or step.                                                                                                                                                                                                                 |
-| `narrativePoint` | Required | Inherited | Inherited | One of `startingPoint`, `midpoint`, `payoff`. A chain inherits its group's value. A grouped step inherits its chain's effective value. An ungrouped step MUST author its own, because no ancestor carries one. A chain or grouped step MUST NOT carry a different value (§9). |
-| `room`           | Optional | Optional  | Optional  | Room ID where the beat happens. Inherits from the nearest declaring ancestor when omitted (§2).                                                                                                                                                                               |
-| `chains`         | Required | None      | None      | Group entries only, at least two chains.                                                                                                                                                                                                                                      |
-| `steps`          | None     | Required  | None      | Chain entries only, at least one step.                                                                                                                                                                                                                                        |
-| `refs`           | None     | None      | Optional  | Artefact IDs carrying this beat (§6). A movement-only step may carry none.                                                                                                                                                                                                    |
-| `hazards`        | Optional | None      | In `refs` | Hazard IDs charged to the group as pressure on its steps (§6).                                                                                                                                                                                                                |
+| Field            | Group    | Chain     | Step      | Rule                                                                                             |
+| ---------------- | -------- | --------- | --------- | ------------------------------------------------------------------------------------------------ |
+| `id`             | Required | Required  | Required  | Unique across the whole card set. Prefix per §2.                                                 |
+| `title`          | Optional | Optional  | Optional  | Short name. Required on a group when its outline needs a heading name beyond the outline itself. |
+| `outline`        | Required | Required  | Required  | Terse statement of what happens at this group, chain or step.                                    |
+| `narrativePoint` | Required | Inherited | Inherited | One of `startingPoint`, `midpoint`, `payoff` (§2 owns inheritance; §9 owns the mismatch error).  |
+| `room`           | Optional | Optional  | Optional  | Room ID where the beat happens. Inherits from the nearest declaring ancestor when omitted (§2).  |
+| `chains`         | Required | None      | None      | Group entries only, at least two chains.                                                         |
+| `steps`          | None     | Required  | None      | Chain entries only, at least one step.                                                           |
+| `refs`           | None     | None      | Optional  | Artefact IDs carrying this beat (§6). A movement-only step may carry none.                       |
+| `hazards`        | Optional | None      | In `refs` | Hazard IDs charged to the group as pressure on its steps (§6).                                   |
 
 Step outlines are terse because the trace is granular. One short sentence
 or imperative fragment naming the action and its object: "Speak to AND.",
@@ -215,7 +195,8 @@ or imperative fragment naming the action and its object: "Speak to AND.",
 `completesWith` sits on the quest root only. It names the single puzzle or
 quiz whose success proves the quest goal, and it must appear in the `refs`
 of the final step in sequence. Intermediate puzzle and quiz completions are
-traced by the steps that ref them, not by further `completesWith` fields.
+traced by the steps that reference them, not by further `completesWith`
+fields.
 
 ## 6. References
 
@@ -247,7 +228,7 @@ step may both name the same proving puzzle or quiz. Repeatable kinds may
 appear in several steps where the beat genuinely reuses them, for example
 the lead actor across a confession sequence.
 
-Questions are never refed directly. A quiz ref pulls its questions through
+Questions are never referenced directly. A quiz ref pulls its questions through
 the quiz card's `questionIds` at render time.
 
 ### Variants and states
@@ -263,6 +244,13 @@ variant change in a card cannot drift from the index.
 | Item    | Covered text fields (`description`, `refusalText`, `useText`, `interactionText`, `unlockText`) may be variant blocks. Behavioural state comes from lock fields (`locked`, `unlockedBy`), from `targetedUses` rows scoped by target, room and `requires`, and from `targetedPuts` rows scoped by put item and room disposition. | `refs.items` names the item. Selection is by traced entry state: flags and items produced by effectively earlier steps (§9), and the step's effective room for targeted rows. The renderer prints only entailed-selected variants, or all variants with the labelled default when nothing is entailed at a first or slice appearance, and the default plus other-variants line at a later appearance (below; §8). Targeted rows are grouped with the effective room's rows first. |
 | Room    | `description` may be a variant block, including self-visit variants. Exits carry `blockedText` and per-state `stateText` with `preconditions` gating passage.                                                                                                                                                                  | The step's effective `room:` (declared or inherited, §2) is the room reference. `refs.rooms` is used only when the beat occupies a second room. The renderer prints description variants by the item selection rule (below; §8) and each exit with its preconditions and denial text.                                                                                                                                                                                             |
 | Scenery | `description` may be a variant block. Variants on one scenery entry are mutually exclusive by state, enforced by the `shape` gate, so at most one variant text can match at a time. Aliases are room-scoped.                                                                                                                   | `refs.scenery` names the entry at the examining step. The renderer prints variants by the room selection rule (below; §8).                                                                                                                                                                                                                                                                                                                                                        |
+
+The owning contracts stay in their cards: actor states, topics and nodes in
+[npcs.md §2](npcs.md#2-model), covered-text variants in the
+[conditional-text contract in application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions),
+exit `stateText` and item basics in
+[areas.md §3](areas.md#3-exits-and-items), and item, room and exit variants
+and targeted rows in [areas.md §7](areas.md#7-card-format).
 
 Quiz pass and fail branches and hazard once behaviour follow the same rule
 through their owning cards: `refs.quizzes` and `refs.hazards` name the
@@ -341,8 +329,8 @@ annotation into `quests.yaml`.
 ### Clue route
 
 There is no separate clues field. The discovery route N6 requires is the
-trace itself: steps before a puzzle step that ref the items, topics, rooms
-or scenery carrying its clues, in the order the player meets them. The
+trace itself: steps before a puzzle step that reference the items, topics,
+rooms or scenery carrying its clues, in the order the player meets them. The
 renderer prints a step's refs in authored order, so the route reads before
 the solution. Quoted clue evidence stays in the puzzle card's
 `authoring.clues`, where the `puzzle-graph` gate already requires at
@@ -469,11 +457,11 @@ quests:
           puzzles: [puzzle-stamp-notation]
       # The testimony and pantry steps follow in order, then a second
       # any-order group for the portraits and compound rows, then the
-      # press steps tagged payoff, ending with the step that refs
+      # press steps tagged payoff, ending with the step that references
       # puzzle-press-system-prompt named in the root completesWith. The
-      # press steps ref npc-boole through actorstate-boole-disguise, then
-      # actorstate-boole-caught and actorstate-boole-unmasked, with
-      # node-boole-confession refed on the step carrying its topic ladder
+      # press steps reference npc-boole through actorstate-boole-disguise,
+      # then actorstate-boole-caught and actorstate-boole-unmasked, with
+      # node-boole-confession referenced on the step carrying its topic ladder
       # in conversation order.
 ```
 
@@ -559,7 +547,7 @@ lines where present. Each step section prints one trace line first
    container-fixture lock, `open:<itemId>` variant-style, printed only
    when an effectively earlier step produced them.
 2. Actions: the derived expected actions for this step, from card rows
-   only. For each refed item, its `targetedUses` rows print as
+   only. For each referenced item, its `targetedUses` rows print as
    `USE <item> ON <target>` with room, `requires` and effects, and
    `targetedPuts` rows naming a refed put item or declared on a refed
    target print as `PUT <item> INTO <target>` with room and effects. A
@@ -637,26 +625,21 @@ Errors at every status, including `draft`:
   with fewer than two chains, or a chain with fewer than one step.
 - Narrative point order violated: along the ordered quest entries, the
   effective narrative points must not decrease (`startingPoint`, then
-  `midpoint`, then `payoff`). A grouped step carries its group's point, so
-  a group sits at one point in the sequence. A chain or grouped step
-  carrying a `narrativePoint` different from its inherited value is also
-  an error (§5).
+  `midpoint`, then `payoff`) (§2 owns inheritance and effective values). A
+  chain or grouped step carrying a `narrativePoint` different from its
+  inherited value is also an error.
 - Among filled refs: a ref that does not resolve or resolves to the wrong
   kind for its slot, a `specTopics` ID that does not resolve, an undeclared
   `room:`, and a sequence contradiction with the cards where both artefacts
-  are refed. Sequence is judged by effective precedence, not authored list
-  position alone. A step effectively precedes another when it sits earlier
-  in the same chain, or in an entry that completes before the other step's
-  entry begins (an earlier quest entry, or any step of a group entry that
-  ends before a later quest entry). Steps in different chains of the same
-  group never effectively precede each other. A sequence contradiction is
-  any consumed condition whose producing artefact is refed by a step that
-  does not effectively precede the consuming step: a puzzle `dependsOn`
+  are referenced. Sequence is judged by effective precedence, not authored
+  list position alone (§2 owns precedence). A sequence contradiction is
+  any consumed condition whose producing artefact is referenced by a step
+  that does not effectively precede the consuming step: a puzzle `dependsOn`
   edge, a `flag-set` condition including `quiz-passed:` flags, a
   `puzzle-solved` condition, a `has-item` condition for an item granted by
   a puzzle, quiz or topic effect, an `npc-knows` condition, or an
   actor-state condition. A card targeted row is attributed to the step
-  refing its carrying item (`targetedUses`) or its put item or target
+  referencing its carrying item (`targetedUses`) or its put item or target
   (`targetedPuts`), matching the step's effective room where the row
   carries a `roomId`. Producers inside the consuming step itself, and
   producers with no step ref (earlier areas, or producers outside this
@@ -665,7 +648,8 @@ Errors at every status, including `draft`:
 Errors additionally at `reviewed` and `approved`:
 
 - A primary-home artefact (any puzzle, quiz, hazard or hint sequence in
-  the area) refed nowhere, or refed by more than one node. Counting covers
+  the area) referenced nowhere, or referenced by more than one node.
+  Counting covers
   `refs` slots and quest and group `hazards` lists (§6).
 - Root `completesWith` not appearing in the final step's `refs.puzzles` or
   `refs.quizzes`.
@@ -685,19 +669,16 @@ Warnings:
 - `status: draft` with unfilled refs. Draft is the skeleton phase (§10), so
   the reviewed-status errors on refs completeness, `completesWith`
   resolution and `teaching` warn at draft until the card is reviewed.
-- An unrefed room, item, scenery, actor, actor state, topic or node.
-  Enrichment content legitimately sits outside the quest sequence, so this
-  warns for review rather than failing.
+- A room, item, scenery, actor, actor state, topic or node not referenced
+  by any step. Enrichment content legitimately sits outside the quest
+  sequence, so this warns for review rather than failing.
 - A root `outline` over roughly 240 characters, or a group, chain or step
   `outline` over roughly 120 characters.
 - A quest whose steps never tag a `midpoint` beat, or whose final step is
   not tagged `payoff`.
-- A puzzle step with no effectively earlier step in the quest refing an
-  item, topic, room or scenery artefact. Effectively earlier means earlier
-  in the same chain or in a completed earlier entry (§9 precedence).
-  Authored-earlier steps in sibling chains do not count, because any-order
-  completion does not guarantee the player met them first. The clue route
-  trace (§6) is missing, and the puzzle card's own `authoring.clues`
+- A puzzle step with no effectively earlier step in the quest referencing
+  an item, topic, room or scenery artefact (§2 owns precedence). The clue
+  route trace (§6) is missing, and the puzzle card's own `authoring.clues`
   remains the N6 proof.
 
 ## 10. Authoring workflow
@@ -708,8 +689,8 @@ Authoring runs outline-first, in three states matching the card `status`:
    `premise`, `goal`, `outline`, arc fields, `room`, `specTopics`), plus
    `completesWith` once the puzzle or quiz IDs are allocated, and the group,
    chain and step trace with `id` and `outline` per node, `narrativePoint`
-   authored where §5 requires it (groups and ungrouped steps; grouped steps
-   inherit), and `room` where it differs from the inherited room. Refs stay
+   authored where §5 requires it, and `room` where it differs from the
+   inherited room. Refs stay
    empty, so `completesWith` resolution and
    `teaching` are warnings at this status (§9). The skeleton is reviewed as
    a story arc: premise poses a problem the goal resolves, step outlines
@@ -743,5 +724,5 @@ skeleton first. Backfill order is per area: an area must carry a
 areas receive the file from the scaffold with their first cards. A
 `quests.yaml` for an area with a trivial sequence is a single-step quest.
 An area with no quest line carries an empty `quests:` list, and the
-completeness gate then guarantees the claim by failing on any unrefed
-puzzle, quiz, hazard or hint sequence.
+completeness gate then guarantees the claim by failing on any puzzle,
+quiz, hazard or hint sequence not referenced by any step.

@@ -6,24 +6,25 @@ installs simple).
 
 ## Environment and preinstalled tools
 
-The image pins some tools and tracks the latest release for others. The table
-names each pin source; run the reporting command to read the installed value.
+The image pins some tools and tracks the latest release for others. Reporting
+commands: `node --version`, `opencode --version`, `gh --version`,
+`uv --version`, `npm ls -g` and `uv tool list` report the installed values.
 
-| Tool                                        | Pin source or reporting command                                                                                                                                                                        |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Node.js (LTS) + npm                         | Base image tag `mcr.microsoft.com/devcontainers/javascript-node:26-bookworm` in `.devcontainer/Dockerfile`; `node --version` reports the installed patch.                                              |
-| opencode CLI (v2)                           | Official installer `https://opencode.ai/v2/install` in `.devcontainer/Dockerfile`, tracking the latest v2 release (`/install` installs legacy v1); `opencode --version` reports the installed version. |
-| Playwright                                  | Pinned version on the global `npm install -g` line in `.devcontainer/Dockerfile`, plus browsers and OS dependencies from `playwright install --with-deps`; `npm ls -g` reports the installed version.  |
-| `@playwright/mcp`                           | Not provisioned by the image. Install it globally in the container with `npm install -g @playwright/mcp@latest`; `npm ls -g` reports the installed version.                                            |
-| vite, vitest                                | Pinned versions on the global `npm install -g` line in `.devcontainer/Dockerfile` and caret ranges in the `devDependencies` of `package.json`; `npm ls -g` reports the global version.                 |
-| GitHub CLI (`gh`)                           | Official apt repo `cli.github.com/packages`, which tracks the latest release; `gh --version` reports the installed version.                                                                            |
-| uv                                          | Installer `curl -LsSf https://astral.sh/uv/install.sh \| sh`, which tracks the latest release; `uv --version` reports the installed version.                                                           |
-| Graphify CLI (`graphify`, PyPI `graphifyy`) | Pinned to an exact version on the `uv tool install` line in `.devcontainer/Dockerfile`; `uv tool list` reports the installed version.                                                                  |
+| Tool                                        | Pin source                                                                                                                          | Note                                                                        |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Node.js (LTS) + npm                         | Base image tag `mcr.microsoft.com/devcontainers/javascript-node` in `.devcontainer/Dockerfile`                                      | —                                                                           |
+| opencode CLI (v2)                           | Official installer `https://opencode.ai/v2/install` in `.devcontainer/Dockerfile`, tracking the latest v2 release                   | `/install` installs legacy v1; use the `/v2/` URL.                          |
+| Playwright                                  | Pinned version on the global `npm install -g` line in `.devcontainer/Dockerfile`                                                    | Browsers and OS dependencies come from `playwright install --with-deps`.    |
+| `@playwright/mcp`                           | Not provisioned by the image                                                                                                        | Install globally in the container: `npm install -g @playwright/mcp@latest`. |
+| vite, vitest                                | Pinned versions on the global `npm install -g` line in `.devcontainer/Dockerfile`; caret ranges in `package.json` `devDependencies` | Global installs are reported by `npm ls -g`.                                |
+| GitHub CLI (`gh`)                           | Official apt repo `cli.github.com/packages`, tracking the latest release                                                            | —                                                                           |
+| uv                                          | Installer `curl -LsSf https://astral.sh/uv/install.sh \| sh`, tracking the latest release                                           | —                                                                           |
+| Graphify CLI (`graphify`, PyPI `graphifyy`) | Pinned to an exact version on the `uv tool install` line in `.devcontainer/Dockerfile`                                              | —                                                                           |
 
 ## TypeScript and the build
 
-`typescript-7` aliases `typescript@^7.0.2` in `package.json` (the native
-compiler). `npm run typecheck` calls its `tsc` binary directly; `npm run build`
+`typescript-7` in `package.json` is the native compiler. `npm run typecheck`
+calls its `tsc` binary directly; `npm run build`
 runs that check before Vite builds. Vite is also a local devDependency so its
 `vite/client` types resolve during type-checking. `vite.config.ts` sets the base
 path to `/CompSciQuest/` for GitHub Pages project-site deployment.
@@ -36,12 +37,11 @@ See `tsconfig.json` for the strictness and unreachable-code settings.
 
 ## Graphify and OpenCode
 
-`GRAPHIFY_BACKEND=none` in `.devcontainer/Dockerfile` disables headless LLM
-backends, so `graphify extract` and `graphify update` stay offline and nothing
-is sent off the machine. It does not describe the semantic coverage-graph
-build, which needs a backend. The repository keeps three graphs with separate
-build rules; see [Graphs and build rules](../../AGENTS.md#graphs-and-build-rules)
-in the root `AGENTS.md`.
+`GRAPHIFY_BACKEND=none` keeps `extract`/`update` offline; the coverage-graph
+build from `docs/` is the exception and needs a backend (AGENTS.md). The
+repository keeps three graphs with separate build rules; see
+[Graphs and build rules](../../AGENTS.md#graphs-and-build-rules) in the root
+`AGENTS.md`.
 
 The OpenCode integration is project-scoped in this repo:
 `.opencode/skills/graphify/`, `.opencode/plugins/graphify.js`, the `## Graphify`
@@ -91,16 +91,7 @@ the global tools, not the project's own packages:
 npm install
 ```
 
-Then start the app or check the change:
-
-```sh
-npm run dev        # start the Vite dev server
-npm run typecheck  # TypeScript 7, no emit
-npm test           # Vitest
-npm run lint       # ESLint
-```
-
-See `package.json` for the full script list.
+Then start the app or check the change using the scripts in `package.json`.
 
 ## Formatting and Markdown linting
 

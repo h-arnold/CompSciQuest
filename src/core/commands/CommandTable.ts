@@ -1,6 +1,6 @@
-// Canonical command table (application-and-ui.md §5, §5.1 and §5.2). One entry
-// per canonical verb. The parser's aliases and the player-facing help reply are
-// both derived from these constants, so they cannot drift apart.
+// Command table owned by this file: one entry per canonical verb. The parser's
+// aliases and the player-facing help reply are both derived from these
+// constants, so they cannot drift apart.
 
 export type HelpGroup =
   'Movement' | 'Looking and handling' | 'People' | 'Progress' | 'Saves';

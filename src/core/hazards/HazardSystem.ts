@@ -1,6 +1,6 @@
 // Phase-4 seam from application-and-ui.md §8 / shared-rules.md §2. Each
 // matched hazard applies its effects through the injected applier before the
-// next hazard's `when` is evaluated (hazards.md §3 step 5).
+// next hazard's `when` is evaluated (hazards.md §3 step 3).
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { EffectApplier } from '../effects/EffectApplier';
 import type { GameEvent } from '../events/GameEvent';
@@ -31,10 +31,12 @@ interface FiredThisTurn {
 }
 
 // `on-room-enter` matches a buffered `room-entered` event. The very first turn
-// has no buffered entry, so the area's start room also counts: hazards.md §8
-// pins that entry hazards fire after the initial room description. A scene
-// injected into another room is not an entry and waits for a real transition.
+// has no buffered entry, so the area's start room also counts on turn 1 only:
+// the hazards.md §3 start-room paragraph pins that entry hazards fire after
+// the initial room description on that first turn. A scene injected into
+// another room is not an entry and waits for a real transition.
 function isInitialRoom(roomId: string, context: TurnContext): boolean {
+  if (context.turn !== 1) return false;
   const { position } = context.state.player;
   if (position.roomId !== roomId) return false;
   const area = context.bundle.areas.getById(position.areaId);
@@ -78,7 +80,9 @@ function isTriggerMatched(
     case 'on-schedule': {
       return events.some(
         (event) =>
-          event.type === 'scheduled' && event.eventId === trigger.eventId,
+          event.type === 'scheduled' &&
+          event.eventId === trigger.eventId &&
+          event.remainingTurns === 0,
       );
     }
   }
@@ -111,7 +115,7 @@ export function createHazardSystem(
 ): HazardSystem {
   const { bundle, evaluator, applier } = dependencies;
   // Once-per-rule tracking is per turn and per system instance, not persisted
-  // (shared-rules.md §11(4)). No other system shares these marks.
+  // (shared-rules.md §2). No other system shares these marks.
   const firedByState = new WeakMap<GameState, FiredThisTurn>();
   const hasAlreadyFired = (state: GameState, id: string): boolean =>
     firedByState.get(state)?.turn === state.turn &&

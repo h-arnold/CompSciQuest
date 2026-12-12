@@ -46,15 +46,6 @@ standard, never a mechanic:
 
 ### 2.1 Balance challenge against the player's developing skill
 
-Enjoyment comes from a balance between challenge and ability, supported by clear
-goals, immediate feedback and a sense of control. Too little challenge produces
-disengagement; too much produces anxiety. Different players need different levels
-of support, so one static difficulty curve will not suit everyone.
-
-**Practical implication:** teach one rule at a time, let players practise it
-safely, then combine familiar rules in more demanding situations. Increase the
-complexity of decisions rather than simply increasing damage or health.
-
 **CompSciQuest application:**
 
 - Sequence teaching, retrieval and application so prerequisites arrive before
@@ -68,18 +59,6 @@ complexity of decisions rather than simply increasing damage or health.
   learners.
 
 ### 2.2 Make puzzles logically fair before making them hard
-
-A fair puzzle is built on the game world's internal rules, not on guessing the
-author's private logic. The player must always be able to answer three questions:
-
-- What is my goal?
-- What is stopping me?
-- What do I have to work with?
-
-Everything needed for a required solution should exist somewhere in the game. If
-players cannot answer one of these questions, the answer is usually clearer
-feedback, better clue placement or a redesigned puzzle, not merely a harder
-puzzle.
 
 **CompSciQuest application:**
 
@@ -96,25 +75,10 @@ puzzle.
 
 ### 2.3 Remove accidental interface difficulty
 
-A "guess the verb" problem is a false puzzle: the player has the right idea but
-the interface rejects a reasonable alternative. A good implementation accepts
-variations such as "open box with key", "use key on box" and "unlock box", and
-for newer players offers either a small, clearly advertised verb set or a more
-fully supported interface. Useful techniques include:
-
-- keeping available commands visible;
-- highlighting important nouns;
-- accepting common alternative phrasings;
-- responding meaningfully to every supported command;
-- providing tutorials and dynamic hints where appropriate.
-
-A player should never lose progress because they did not know the exact wording
-the author expected.
-
 **CompSciQuest application:**
 
 - Work within the canonical command union and the aliases in the brief and
-  approved cards; the examples above do not permit new verbs or aliases.
+  approved cards.
 - Make important nouns physically present in room prose, item descriptions and
   NPC prompts.
 - Use the existing hint system and in-world teaching beats; do not assume a new
@@ -127,9 +91,6 @@ the author expected.
   [application-and-ui.md §6.2](../developer/application-and-ui.md#62-authored-markdown-affordances-n10).
 
 ### 2.4 Treat hints as part of the game's design
-
-A graduated hint ladder keeps players moving without giving answers away: it
-responds to the current situation rather than dumping a walkthrough.
 
 **CompSciQuest application:**
 
@@ -145,15 +106,6 @@ responds to the current situation rather than dumping a walkthrough.
 
 ### 2.5 Pace information and reward partial progress
 
-- Give every puzzle some reward.
-- Reward intermediate steps in long puzzles.
-- Teach a consistent world model so later puzzles apply familiar rules.
-- Avoid demanding excessive memorisation or note-taking.
-- Avoid opening too much geography at once: a workable rule of thumb is roughly
-  six or seven new rooms, fewer when they contain dense interactions.
-- Make timed challenges replayable rather than allowing one mistake to ruin the
-  game.
-
 **CompSciQuest application:**
 
 - Use the key-node spine and reconverging clusters to control geography (N2).
@@ -161,8 +113,6 @@ responds to the current situation rather than dumping a walkthrough.
 - Reward intermediate steps through clear activation feedback, useful state
   changes, access, items or authored messages. Any score follows the
   content-declared scoring contract (P6).
-- Pair a world term with its formal Computer Science term on first use, then
-  reuse both consistently.
 - Recap goals and essential clues through existing room descriptions, item text,
   NPC topics, quiz explanations and hints. No clue journal, objectives panel,
   conversation recap or map command exists; any such interface needs approval.
@@ -172,20 +122,6 @@ responds to the current situation rather than dumping a walkthrough.
   scheduled hazard, which follows the hazard contract.
 
 ### 2.6 Make combat readable, not trivial
-
-Combat readability means the player sees danger coming and knows what a
-setback means. Advance warning, consistent signals for consistent threats, a
-clear explanation of every outcome and more than one viable response belong to
-that standard. Difficulty should never come from withholding them.
-
-A concise example of readable threat framing:
-
-> The compiler locks onto your position. It will unleash a corrupting burst next
-> turn unless its connection is interrupted. Your severing tool is ready.
-
-This supports an informed decision in a way that "The enemy attacks; you lose 12
-integrity" does not. Turn-based encounters should favour clarity, determinism
-and planning over one arbitrary roll.
 
 **CompSciQuest application:**
 
@@ -202,12 +138,6 @@ status effects or weakness mechanics. Readability means:
   lives, quiz progress and messages rather than adding combat statistics.
 
 ### 2.7 Make failure informative and inexpensive
-
-Failure should help the player form a better hypothesis: what changed, what
-caused it and what to try next. Keep retry costs proportionate, avoid repeating
-lengthy exploration, never remove essential resources after a routine defeat,
-and preserve progress and learning between attempts. Where these recommendations
-conflict with a fixed contract, the contract wins.
 
 **CompSciQuest application:**
 
@@ -232,25 +162,10 @@ conflict with a fixed contract, the contract wins.
 
 ## 3. Practical difficulty model for CompSciQuest
 
-Separate fairness guarantees from optional challenge.
-
-**Always provide on the baseline path:** the rules in §1–§2 — stated goals,
-visible obstacles, clear outcome feedback, two discoverable clues per gate (N6),
-recap through existing surfaces, graduated hints, readable quiz framing and
-explanations, telegraphed hazards, and recovery through the contracted saves,
-lives, level-start returns and retries. No essential solution may depend on one
-exact verb phrase or obscure prior knowledge.
-
-**Increase difficulty through:** combinations of already-taught mechanics,
-scarcer but recoverable use of lives and items, more consequential reasoning and
-tactical choices, multiple simultaneous objectives only where the PDG and V4
-trace prove no soft-lock, and deeper AO2 and AO3 application rather than denser
-wording or hidden clues. Optional time pressure comes only from separately
-approved content such as a telegraphed scheduled hazard; quizzes remain untimed.
-
-Because CompSciQuest is educational, keep the subject challenge but remove
-accidental language and interface challenge. A pupil should not lose a life
-because they missed a clue in dense prose or did not know a parser convention.
+Multiple simultaneous objectives are allowed only where the PDG and V4 trace
+prove no soft-lock. Increase difficulty through deeper AO2 and AO3 application
+rather than denser wording or hidden clues; the baseline guarantees and other
+difficulty rules are in [§2](#2-playability-principles).
 
 ## 4. Validation guidance
 
@@ -289,24 +204,14 @@ puzzle is understandable or that difficulty is proportionate. Use the W4 content
 and PCK reviews for authored fairness and cognitive load, the V4 walkthrough for
 reachability, and a W7 content playability and effectiveness review for runtime
 behaviour, difficulty and fairness against this document
-([content-toolchain.md §4](../developer/content-toolchain.md#4-validation), `content-editor.md` Gates 2–3).
+([content-toolchain.md §4](../developer/content-toolchain.md#4-validation);
+[content-editor.md](../../agents/content-editor.md) Pass 5 and
+[Playtest dispatch](../../agents/content-editor.md#playtest-dispatch)).
 
-A W7 brief beginning `Purpose: content playability and effectiveness review`
-assesses runtime behaviour, difficulty and fairness using this document. The
-tester uses ordinary commands and treats the accepted trace as the expected
-outcome, not as a command script. The report format, severity and evidence rules
-are in `play-tester.md`; its three-question verdict asks whether the game works
-as the player sees it, whether the content played is fair for a 12-year-old with
-basic inference skills against this document and the
-[narrative-principles](narrative-principles.md) prime directive, and whether the
-player would want to play on, judged for arc clarity and puzzle satisfaction
-against [world-design.md](world-design.md). A focused run answers the third
-question for the traversed segment only; the whole-game verdict needs a
-full-playthrough brief with no `Focus:` line.
-
-A brief marked `Purpose: functional verification only` verifies only the named
-functionality. It must not assess enjoyment, fairness, clue sufficiency or
-challenge.
+- A W7 content playability and effectiveness review assesses runtime behaviour,
+  difficulty and fairness against this document.
+- Brief semantics and verdict format are owned by
+  [play-tester.md](../../agents/play-tester.md).
 
 A useful acceptance test is: **after failure or a hint, can the player explain
 what to try next and then do it?** If not, improve the feedback, clue placement,

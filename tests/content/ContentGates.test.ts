@@ -20,6 +20,7 @@ import {
   withCard,
   type Finding,
 } from '../fixtures/contentToolchain';
+import { conformingHintSet } from '../fixtures/hintGateCards';
 
 type Data = Record<string, unknown>;
 
@@ -426,9 +427,9 @@ describe('structural gates at authoring time (content-toolchain.md §4)', () => 
                   key: 'random-key',
                   value: 1,
                 },
+                scorePenalty: 2,
               },
             ],
-            scorePenalty: 2,
           },
         ],
       }),
@@ -454,44 +455,6 @@ describe('structural gates at authoring time (content-toolchain.md §4)', () => 
     // (written by the `show-hint` effect), and hints.md §2 names it as one of
     // the three defined prefixes. A verbatim-migrated card using it in an
     // unlock condition must therefore produce no hint-content finding.
-    const conformingHintSet = (unlockKey: string) =>
-      parsedSet(
-        parsedCard(HINTS_PATH, {
-          kind: 'hint',
-          hintSequences: [
-            {
-              id: 'hint-sort-types',
-              targets: ['puzzle-sort-types'],
-              levels: [
-                {
-                  level: 1,
-                  text: 'Look for the label on the first bin.',
-                  unlock: {
-                    kind: 'counter-at-least',
-                    key: unlockKey,
-                    value: 1,
-                  },
-                },
-                {
-                  level: 2,
-                  text: 'Match each sample to its type bin.',
-                  unlock: {
-                    kind: 'counter-at-least',
-                    key: 'failed-attempts:quiz-data-types',
-                    value: 2,
-                  },
-                },
-              ],
-              cooldownTurns: 2,
-            },
-          ],
-        }),
-        parsedCard(`${AREA_ID}/puzzles.yaml`, {
-          kind: 'puzzle',
-          puzzles: [{ id: 'puzzle-sort-types' }],
-        }),
-      );
-
     const agreed = conformingHintSet('hints-shown:hint-sort-types');
     const agreedBefore = JSON.stringify(agreed);
     const agreedFindings = validateCards(agreed);
@@ -512,6 +475,42 @@ describe('structural gates at authoring time (content-toolchain.md §4)', () => 
       'invented-prefix:hint-sort-types',
     );
     expect(JSON.stringify(invented)).toBe(inventedBefore);
+  });
+
+  it('P-05: per-level scorePenalty gate checks', async () => {
+    const { validateCards } = await loadValidation();
+    const cases: ReadonlyArray<
+      readonly [string, readonly unknown[], unknown, number]
+    > = [
+      ['absent', [undefined, undefined], undefined, 0],
+      ['zero', [0, 0], undefined, 0],
+      ['one non-zero', [2, undefined], undefined, 1],
+      ['two non-zero', [2, 3], undefined, 2],
+      ['non-number', ['2', undefined], undefined, 1],
+      ['non-integer', [1.5, undefined], undefined, 1],
+      ['sequence only', [undefined, undefined], 2, 0],
+    ];
+    for (const [name, levels, sequence, expected] of cases) {
+      const cards = conformingHintSet('hints-shown:hint-sort-types', {
+        levelPenalties: levels,
+        sequencePenalty: sequence,
+      });
+      const before = JSON.stringify(cards);
+      const findings = validateCards(cards);
+      const penalties = findings.filter(
+        (finding) =>
+          finding.gate === 'hint-content' && /penalty/iu.test(finding.message),
+      );
+      expect(penalties, name).toHaveLength(expected);
+      expect(
+        penalties.every((finding) => /scorepenalty/iu.test(finding.message)),
+        `${name} keeps the scorePenalty token`,
+      ).toBe(true);
+      if (expected === 0) {
+        expect(gateFindings(findings, 'hint-content'), name).toBe('');
+      }
+      expect(JSON.stringify(cards), name).toBe(before);
+    }
   });
 
   it('CT-GATE-09: hazard-content checks telegraphs, effects and the level start', async () => {

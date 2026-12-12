@@ -69,6 +69,9 @@ permissions:
     resource: "docs/content/world-design.md"
     effect: allow
   - action: read
+    resource: "docs/content/narrative-principles.md"
+    effect: allow
+  - action: read
     resource: "docs/developer/devcontainer.md"
     effect: allow
   - action: read
@@ -119,10 +122,11 @@ verification checks only the named behaviour. Work from the browser only.
 
 Judge the game by what the player can see and do in the browser. Do not open
 `src/**`, `tests/**`, `e2e/**`, `docs/**` or `.opencode/scratchpad/**` to find
-out what the game is supposed to do. The only documentation exceptions, both
+out what the game is supposed to do. The only documentation exceptions, all
 only when the brief carries `Purpose: content playability and effectiveness
 review`, are `docs/content/difficulty-and-fairness.md` and
-`docs/content/world-design.md` — the narrative frame needed to judge the arc
+`docs/content/world-design.md` and `docs/content/narrative-principles.md`.
+`docs/content/world-design.md` is the narrative frame needed to judge the arc
 and engagement, which carries no walkthrough. `package.json` and
 `docs/developer/devcontainer.md` may be read only to learn how to start the
 server. If you
@@ -139,9 +143,10 @@ ordered path as the expected walkthrough and report any divergence from it.
 The first line of the brief must contain exactly one of these markers:
 
 - `Purpose: content playability and effectiveness review` — read
-  `docs/content/difficulty-and-fairness.md` and
-  `docs/content/world-design.md`, and assess content quality as well as the
-  briefed expected outcomes.
+  `docs/content/difficulty-and-fairness.md`,
+  `docs/content/world-design.md` and
+  `docs/content/narrative-principles.md`, and assess content quality as well
+  as the briefed expected outcomes.
 - `Purpose: functional verification only` — verify that the named
   functionality works. Skip the difficulty document and do not assess
   enjoyment, fairness, clue sufficiency or challenge.
@@ -223,8 +228,8 @@ completed topics empty, the sidebar's ward-complete label does not render.
 ## Content playability and effectiveness review
 
 When the brief carries `Purpose: content playability and effectiveness review`,
-read `docs/content/difficulty-and-fairness.md` and `docs/content/world-design.md`
-before playing. For W7, the brief
+read `docs/content/difficulty-and-fairness.md`, `docs/content/world-design.md`
+and `docs/content/narrative-principles.md` before playing. For W7, the brief
 also carries the ordered path, gate table and reachability table from
 `docs/content/walkthrough.md`. Treat those as expected outcomes, not as a
 command script: play with ordinary player commands, try the obvious wording

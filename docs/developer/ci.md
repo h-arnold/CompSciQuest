@@ -21,30 +21,21 @@ matches one complete gate run.
 
 ## Gate order
 
-The `ci` job runs the full gate before any deployment. Steps run in order and
-the job fails at the first failing step:
+The `ci` job runs the full gate before any deployment, in the order the
+workflow declares: install; `content:validate`
+([content-toolchain.md §4](content-toolchain.md#4-validation)) and
+`content:generate` ([content-toolchain.md §5](content-toolchain.md#5-generation));
+then unit tests, lint, markdownlint, format check, E2E and build, in workflow
+order ([testing.md](testing.md) owns the verification rules the suites
+implement). The job fails at the first failing step.
 
-1. `npm ci` installs the locked dependency tree.
-2. `npm run content:validate` runs the authoring gates
-   ([content-toolchain.md §4](content-toolchain.md#4-validation)).
-3. `npm run content:generate` regenerates the authored TypeScript bundle
-   ([content-toolchain.md §5](content-toolchain.md#5-generation)).
-4. The **generated-content drift check** fails when regeneration changed
-   anything under `src/content/authored/`, printing the diff as the failure
-   output. The contract is that the committed generated TypeScript is exactly
-   what the generator produces from the committed cards. If the check fails,
-   run `npm run content:generate` locally and commit the regenerated files.
-5. `npm test` runs the Vitest unit suite. [testing.md](testing.md) owns the
-   verification rules the suite implements.
-6. `npm run lint` runs ESLint.
-7. `npm run lint:md` runs markdownlint.
-8. `npm run format:check` runs Prettier.
-9. `npx playwright install --with-deps chromium` installs the browser the E2E
-   suite runs against.
-10. `npm run test:e2e` runs the Playwright suite.
-11. `npm run build` typechecks and builds the site with Vite at the root base
-    path set in `vite.config.ts`. This build is the typecheck and build gate;
-    the deploy job builds what it publishes.
+One step is a contract, not a command: the **generated-content drift check**
+fails when regeneration changed anything under `src/content/authored/`,
+printing the diff as the failure output. The committed generated TypeScript
+must be exactly what the generator produces from the committed cards; if the
+check fails, run `npm run content:generate` locally and commit the regenerated
+files. The `ci` build is the typecheck and build gate; the deploy job builds
+what it publishes.
 
 Node is pinned and the npm cache enabled by `actions/setup-node` in both jobs.
 
@@ -62,11 +53,10 @@ The `deploy` job stages one merged GitHub Pages deployment from two areas:
     history so the tag resolves. The rebuild is reproducible because generation
     and the build are deterministic
     ([content-toolchain.md §5](content-toolchain.md#5-generation)).
-  - Before the first release exists, the root serves a small pointer page
-    linking to `/dev/`.
+  - Only if no `v*` tag resolves (push runs) does the root fall back to a
+    small pointer page linking to `/dev/`.
 
-The deploy job installs dependencies and runs the builds it publishes; the
-build in `ci` is the gate, not the published artefact.
+The deploy job installs dependencies and runs the builds it publishes.
 
 ## Deployment gating
 

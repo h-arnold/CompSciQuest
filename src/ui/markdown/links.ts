@@ -1,5 +1,5 @@
 // Link policy for the Markdown boundary (spec §4.3, §5.5;
-// application-and-ui.md §7.1). Only the project's own Pages site may become an
+// application-and-ui.md §6.2). Only the project's own Pages site may become an
 // anchor; every other destination is rendered by the caller as plain text.
 
 const ALLOWED_HOST = 'h-arnold.github.io';

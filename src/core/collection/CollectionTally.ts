@@ -1,6 +1,7 @@
-// Single owner of the optional collectible convention (areas.md §3,
-// storage-schema.md §3.3(2), application-and-ui.md §7.2): the authoring marker
-// value, the persisted flag key, first-acquisition recording and view tally.
+// Single owner of the optional collectible convention (areas.md §3 duck
+// collectible; storage-schema.md §3.3 invariant 3; application-and-ui.md
+// §7.2): the authoring marker value, the persisted flag key,
+// first-acquisition recording and view tally.
 // It names no content ID and awards no score or effect of its own.
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { GameEvent } from '../events/GameEvent';

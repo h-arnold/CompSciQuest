@@ -8,9 +8,8 @@ full before beginning work and its agent brief is only a workflow checklist.
 Rules are cited by ID from their owning documents; the W1–W7 workflow lives in
 [content-editor.md](../../.opencode/agents/content-editor.md).
 
-Rule map: [write the puzzle first](#write-the-puzzle-first),
-[card format](#7-card-format), [review checks](#8-reviewer-and-playtest-checks)
-and [acceptance](#9-agent-acceptance).
+Rule map: [write the puzzle first](#write-the-puzzle-first) and
+[card format](#7-card-format).
 
 ## Write the puzzle first
 
@@ -25,16 +24,17 @@ is written. See the
 [design stages](../../.opencode/agents/content-editor.md#design-stages-w1w2).
 
 Apply the rules in this reading order: N7; N6 and
-[P1/P2](coverage-rules.md#p1-topic-registration); action flags; D1–D4.
+[P1/P2](coverage-rules.md#p1-topic-registration); action flags (§3); canonical
+[D1–D4](content-toolchain.md#authoring-rules).
 
-| ID  | Test                | MUST                                                                                                                            | SHOULD                                                                                                             | MUST NOT                                                                                                             | Related                           |
-| --- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| N7  | Ancestor-only prose | Reference only plot points in the puzzle's ancestor set in the PDG.                                                             | Name the shared ancestor when branches reconverge.                                                                 | Assume a fixed solve order or say "after you solved the other branch".                                               | §4                                |
-| N6  | Fair gate           | Place at least two discoverable clues in room or NPC text before the gate is needed, and give the blocker an in-fiction reason. | Put a clue beside the thing it explains. Aim for an "of course" insight; avoid false puzzles and misleading props. | Hide a single word in a room the player has no reason to visit.                                                      | [P-c](../content/world-design.md) |
-| P1  | Topic contract      | Declare a `topicId` that resolves to a declared spec topic; omit it when the puzzle maps to no spec topic.                      | State the teaching purpose in the brief.                                                                           | Invent a topic ID.                                                                                                   | P2                                |
-| P2  | Three beats         | Pair the puzzle with a teaching beat and a retrieval beat for its topic.                                                        | Let the puzzle apply the concept the NPC taught.                                                                   | Rely on a quiz alone to cover a topic.                                                                               | P1                                |
-| D3  | Action flags        | Make every `requirements` entry an action-set flag and record the named producing action in the card.                           | Give each intermediate step useful feedback or a reward.                                                           | Use bare `has-item` for an action puzzle, or make possession the only requirement when carrying is not the solution. | §3                                |
-| D4  | Authoring metadata  | List at least two `authoring.clues` with the room or NPC text where each appears.                                               | State goal, blocker, tools and clue-discovery route in the report.                                                 | Put clues in a runtime field or write score.                                                                         | N6                                |
+| ID  | Test                | MUST                                                                                                                            | SHOULD                                                                                                             | MUST NOT                                                                                                        | Related                           |
+| --- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| N7  | Ancestor-only prose | Reference only plot points in the puzzle's ancestor set in the PDG.                                                             | Name the shared ancestor when branches reconverge.                                                                 | Assume a fixed solve order or say "after you solved the other branch".                                          | §4                                |
+| N6  | Fair gate           | Place at least two discoverable clues in room or NPC text before the gate is needed, and give the blocker an in-fiction reason. | Put a clue beside the thing it explains. Aim for an "of course" insight; avoid false puzzles and misleading props. | Hide a single word in a room the player has no reason to visit.                                                 | [P-c](../content/world-design.md) |
+| P1  | Topic contract      | Declare a `topicId` that resolves to a declared spec topic; omit it when the puzzle maps to no spec topic.                      | State the teaching purpose in the brief.                                                                           | Invent a topic ID.                                                                                              | P2                                |
+| P2  | Three beats         | Pair the puzzle with a teaching beat and a retrieval beat for its topic.                                                        | Let the puzzle apply the concept the NPC taught.                                                                   | Rely on a quiz alone to cover a topic.                                                                          | P1                                |
+| §3  | Action flags        | Make every `requirements` entry an action-set flag and record the named producing action in the card.                           | Give each intermediate step useful feedback or a reward.                                                           | Use a top-level `has-item` requirement; the `puzzle-graph` gate rejects every top-level `has-item` requirement. | §3                                |
+| —   | Authoring metadata  | List at least two `authoring.clues` with the room or NPC text where each appears.                                               | State goal, blocker, tools and clue-discovery route in the report.                                                 | Put clues in a runtime field or write score.                                                                    | N6                                |
 
 **Example — an overflow register.** Two clues: the tray under the register and
 the foreman's line about checking for a carry. `USE register` sets
@@ -54,18 +54,8 @@ it from the `puzzle-solved` event
 
 ## 2. Model
 
-```ts
-// src/core/puzzles/Puzzle.ts — declarative definition
-export interface Puzzle {
-  readonly id: string;
-  readonly requirements: readonly Condition[]; // all must hold (shared spine §3)
-  readonly onSolve: readonly Effect[]; // shared spine §5
-  readonly topicId?: string; // omitted if not a spec topic
-  readonly score: number; // first-solve award, 0 if not scoreable
-  readonly hintSequenceId?: string; // omitted when no hints
-  readonly dependsOn: readonly string[]; // ids, for the dependency graph
-}
-```
+`Puzzle` is defined in
+[`src/core/puzzles/Puzzle.ts`](../../src/core/puzzles/Puzzle.ts).
 
 State uses three phases (multi-step tasks are represented by one puzzle per step
 in the dependency graph, but a puzzle may be activated before it is solved).
@@ -75,60 +65,13 @@ in the dependency graph, but a puzzle may be activated before it is solved).
 An item still required by an unsolved puzzle is protected from the generic
 transfer paths
 ([application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs)).
-A solved puzzle is skipped, so it contributes nothing to the needed set. Every
-requirement of each unsolved puzzle seeds that set: `flag-set` adds its flag,
-`quiz-passed` adds `quiz-passed:<quizId>`
-([shared-rules.md §3](shared-rules.md#3-condition)), `has-item` protects its item
-directly, and `all`, `any` and `not` recurse. The needed set also seeds
-`quiz-passed:<quizId>` for every unpassed win-gating quiz, so an item that is
-the only way to start one stays protected; [combat.md §3](combat.md#3-flow)
-owns that flag and
-[application-and-ui.md §11](application-and-ui.md#11-win-check-owner) defines
-the win set. A win-gating quiz has at least one question and a topic in the win
-set, and a passed quiz drops out, releasing its item. The set closes to a fixed
-point over every flag-producing rule: fixed USE rows, `AUTHORED_USES` rows
-(reading `requires`, `all`, `none`, `reset` and expected-row flags), item
-`targetedUses`, TAKE rows and conversation-topic effects, including the `onPass`
-effects of a quiz a topic starts. A rule whose produced flag is needed makes
-its read flags needed too. An item is protected when its contributed flags
-intersect the set: the flags of its USE, PUT, `AUTHORED_USES`, TAKE,
-`targetedUses` and `targetedPuts` rows, plus the produced flags of every topic
-that names it through `match.itemIds` or `objectIds`
-([npcs.md §2](npcs.md#2-model)).
-
-Protection also covers exit gates. The needed set is seeded from
-the preconditions of every exit whose target room has not been visited, where
-visited is the union of every `AreaProgress.visitedRooms` entry and
-`state.player.position.roomId`
-([storage-schema.md §3.2](storage-schema.md#32-entity-and-system-state)). Each
-exit precondition is walked exactly like a puzzle requirement: `flag-set` adds
-its flag, `quiz-passed` adds `quiz-passed:<quizId>`, `has-item` protects its
-item, and `all`, `any` and `not` recurse. The seed is bundle-global, not limited
-to the player's current room or area, because a carried gate item can be
-destroyed far from its gate. Every branch of `any` and `not` is seeded
-conservatively, since over-protection can only refuse a destructive put, never
-softlock. An exit into a visited room keeps contributing while a flag producer
-scoped to that room can still produce a flag in the needed set. The producers
-are USE, `AUTHORED_USES`, TAKE and `targetedUses` rows, scoped by their
-`roomId`. A two-way gate can be left and must be re-entered to finish the
-room's interactions, so a first visit alone does not release it. Once those
-flags are no longer needed, for example when the room's puzzle is solved, that
-exit contributes nothing. This visited notion is protection-local and is not
-the `visited-room` `Condition` kind
-([shared-rules.md §3](shared-rules.md#3-condition)), which stays
-persisted-rows-only.
-
-Protection also seeds from live ownership. A not-unlocked fixture owned by a
-visited room protects every ID in its `unlockedBy` list. A `targetedPuts` row
-protects its `itemId` while any set-flag effect would still change state (an
-absent flag counts as false), except the exact put that row intends this turn,
-which stays allowed. A message-only row sets no
-flag and protects nothing, and a wildcard row names no item.
-
-An authored give transfer takes precedence over the protected refusal, and a
-matched non-destructive `put` interaction still applies, so a `give` or `show`
-topic must not carry a `transfer-item` effect for an item that is still
-required.
+`isItemRequiredByUnsolvedPuzzle` in
+[`src/core/commands/PuzzleItemProtection.ts`](../../src/core/commands/PuzzleItemProtection.ts)
+owns the protected-set algorithm. An authored give transfer takes precedence
+over the protected refusal, and a matched non-destructive `put` interaction
+still applies for the put item itself; other items that row takes from the
+player remain guarded by the same set, so a `give` or `show` topic must not
+carry a `transfer-item` effect for an item that is still required.
 
 ## 3. Completion detection
 
@@ -166,13 +109,14 @@ teleport or flag reset can revert it.
 **Critical authoring rule:** requirements must be _action-set flags_, not mere
 possession. "Has the brass key" must not auto-solve "unlock the door"; the
 `unlock key with door` handler sets `unlocked:<door-item-id>`, and _that flag_
-is a requirement. A possession check is only valid for puzzles whose solution
-genuinely is carrying something to a place.
+is a requirement. The authoring gate rejects every top-level `has-item`
+requirement. At runtime, a possession-only puzzle (every requirement
+`has-item`) is silently skipped once any flag is true anywhere.
 
 ## 4. Puzzle Dependency Graph
 
-Use Ron Gilbert / Noah Falstein's Puzzle Dependency Graph as an **authoring and
-testing tool**, not runtime machinery:
+Use the Puzzle Dependency Graph as an **authoring and testing tool**, not
+runtime machinery:
 
 - Nodes are puzzles; edges are labelled with what one puzzle produces for
   another (an item, access to a room, an NPC's cooperation, a completed topic).
@@ -185,11 +129,6 @@ testing tool**, not runtime machinery:
   `puzzle-graph` gate ([content-toolchain.md](content-toolchain.md)).
 - The graph's roots are the puzzles with no `dependsOn` entries; reachability
   means every puzzle is reachable from at least one root.
-- Topological order gives a valid solve order; layer width shows how much
-  non-linear branching exists.
-- For narrative text, only reference plot points in a puzzle's **ancestor
-  graph** — those are guaranteed to have happened. This prevents text that
-  assumes the player solved things in a fixed order.
 
 ## 5. Hints
 
@@ -254,8 +193,9 @@ concept and that reasonable wrong actions produce useful feedback.
 
 - Only `puzzles.yaml` changed; document metadata is valid and every puzzle is an
   entry in `puzzles`, with prose in block scalars.
-- Every requirement is a flag set by a named action, never bare `has-item`, and
-  the producing action is recorded in the card.
+- Every requirement is a flag set by a named action. No top-level `has-item`
+  requirement is authored — the `puzzle-graph` gate rejects it — and the
+  producing action is recorded in the card.
 - All `dependsOn` ids exist; the graph is acyclic, every puzzle is reachable from
   a root, and a topological solve order is in the report.
 - Every puzzle has at least two clues with placement; `onSolve` uses only shared

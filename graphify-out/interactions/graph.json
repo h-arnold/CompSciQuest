@@ -9384,7 +9384,9 @@
           "area-1-2-concourse",
           "area-assistance-ward",
           "area-1-2-1-data-representation",
-          "area-1-4-concourse"
+          "area-1-4-concourse",
+          "area-1-6-concourse",
+          "area-1-6-logical-operators"
         ]
       }
     },
@@ -9404,7 +9406,9 @@
           "area-1-2-concourse",
           "area-assistance-ward",
           "area-1-2-1-data-representation",
-          "area-1-4-concourse"
+          "area-1-4-concourse",
+          "area-1-6-concourse",
+          "area-1-6-logical-operators"
         ]
       }
     },
@@ -9424,7 +9428,9 @@
           "area-1-2-concourse",
           "area-assistance-ward",
           "area-1-2-1-data-representation",
-          "area-1-4-concourse"
+          "area-1-4-concourse",
+          "area-1-6-concourse",
+          "area-1-6-logical-operators"
         ]
       }
     },
@@ -9444,7 +9450,9 @@
           "area-1-2-concourse",
           "area-assistance-ward",
           "area-1-2-1-data-representation",
-          "area-1-4-concourse"
+          "area-1-4-concourse",
+          "area-1-6-concourse",
+          "area-1-6-logical-operators"
         ]
       }
     },
@@ -9464,7 +9472,9 @@
           "area-1-2-concourse",
           "area-assistance-ward",
           "area-1-2-1-data-representation",
-          "area-1-4-concourse"
+          "area-1-4-concourse",
+          "area-1-6-concourse",
+          "area-1-6-logical-operators"
         ]
       }
     },
@@ -9484,7 +9494,53 @@
           "area-1-2-concourse",
           "area-assistance-ward",
           "area-1-2-1-data-representation",
-          "area-1-4-concourse"
+          "area-1-4-concourse",
+          "area-1-6-concourse",
+          "area-1-6-logical-operators"
+        ]
+      }
+    },
+    {
+      "source": "content_world_wjec_gcse_computer_science_2025_spec",
+      "target": "content_area_1_6_concourse",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/worlds.ts",
+      "source_location": "L5",
+      "_origin": "derived",
+      "metadata": {
+        "areaId": "area-1-6-concourse",
+        "areaIds": [
+          "area-entry-interface",
+          "area-network-hub",
+          "area-1-2-concourse",
+          "area-assistance-ward",
+          "area-1-2-1-data-representation",
+          "area-1-4-concourse",
+          "area-1-6-concourse",
+          "area-1-6-logical-operators"
+        ]
+      }
+    },
+    {
+      "source": "content_world_wjec_gcse_computer_science_2025_spec",
+      "target": "content_area_1_6_logical_operators",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content/authored/worlds.ts",
+      "source_location": "L5",
+      "_origin": "derived",
+      "metadata": {
+        "areaId": "area-1-6-logical-operators",
+        "areaIds": [
+          "area-entry-interface",
+          "area-network-hub",
+          "area-1-2-concourse",
+          "area-assistance-ward",
+          "area-1-2-1-data-representation",
+          "area-1-4-concourse",
+          "area-1-6-concourse",
+          "area-1-6-logical-operators"
         ]
       }
     },

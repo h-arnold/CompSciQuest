@@ -510,7 +510,7 @@ export function createGame(dependencies: GameDependencies): Game {
       startFresh(createFreshState());
     },
     continueGame(dto: SaveDto): void {
-      publish(replaceState(createFromDto(dto.state), false));
+      publish(replaceState(dependencies.saveManager.restore(dto), false));
     },
     restart(): void {
       startFresh(createFreshState());

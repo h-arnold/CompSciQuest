@@ -2,4 +2,4 @@
 export type ResponseStrategy =
   | { readonly kind: 'once' }
   | { readonly kind: 'sequence' } // play in order, repeat the last
-  | { readonly kind: 'rotating' }; // cycle; uses injected Random if shuffled
+  | { readonly kind: 'rotating' }; // deterministic cycle by uses % responses.length; no Random draw

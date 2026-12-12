@@ -501,4 +501,40 @@ describe('SaveManager slot contracts', () => {
     expect(storage.snapshot()).toEqual(before);
     expect(storage.writes).toHaveLength(0);
   });
+
+  it('I23-CURSOR: auto writes claim the cursor before the slot, wrapping 5 to 1', async () => {
+    const storage = new MemoryStorage();
+    const manager = await loadSlotsManager(slotDependencies(storage));
+
+    for (let arrival = 1; arrival <= 6; arrival += 1) {
+      manager.saveSlot('auto', 1, makeStateDto({ turn: arrival }));
+    }
+
+    expect(storage.writes.map((write) => write.key)).toEqual([
+      CURSOR_KEY,
+      autoKey(1),
+      CURSOR_KEY,
+      autoKey(2),
+      CURSOR_KEY,
+      autoKey(3),
+      CURSOR_KEY,
+      autoKey(4),
+      CURSOR_KEY,
+      autoKey(5),
+      CURSOR_KEY,
+      autoKey(1),
+    ]);
+    const cursorValues = storage.writes
+      .filter((write) => write.key === CURSOR_KEY)
+      .map((write) => write.json);
+    expect(cursorValues).toEqual(['2', '3', '4', '5', '1', '2']);
+    expect(storage.read(CURSOR_KEY)).toBe('2');
+
+    const before = storage.snapshot();
+    expect(() => manager.saveSlot('auto', 0, makeStateDto())).toThrow(
+      RangeError,
+    );
+    expect(storage.snapshot()).toEqual(before);
+    expect(storage.writes).toHaveLength(12);
+  });
 });

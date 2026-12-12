@@ -40,13 +40,9 @@ authoring keys outside `authoring:` and unresolved `todo` placeholders.
 Cross-artefact meaning belongs to the gates in §4, not the schema.
 
 - **Aliases.** An item, actor or scenery `aliases` entry is a plain string or
-  `{ name, scope }`. A plain string means world scope for items and actors and
-  the owning room's scope for scenery. `scope` is `world`, `area`, a room ID
-  or a list of room IDs; `area` means the declaring card's area. One shape
-  (`aliasEntryShape`) serves all three owners, and the adapter parses each
-  entry once through `parseAliasEntry` into the canonical `ScopedAlias`
-  ([application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions)).
-  Alias identity is owned by
+  `{ name, scope }`; a plain string means world scope for items and actors
+  and the owning room's scope for scenery. Shape is owned by
+  `tools/content/schema/shapes.ts`; alias identity by
   [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature).
   Room cards carry no `aliases` (retired; movement is by direction);
   `retiredAliasFindings()` reports a lingering key instead of passing it
@@ -59,18 +55,15 @@ Cross-artefact meaning belongs to the gates in §4, not the schema.
   and the key is never silently passed or ignored.
 - **Scenery.** `rooms[].scenery` is optional, omitted when a room declares
   none. Each entry is `{ id, aliases, description }`
-  ([areas.md §7](areas.md#7-card-format)). Scenery IDs carry the `scenery-`
-  prefix and are unique across the card set (§4); a scenery ID may be a
-  `targetedUses`/`targetedPuts`/hint/interaction target, but is never a room
-  reference or a condition target.
+  ([areas.md §7](areas.md#7-card-format)), with a `scenery-` prefixed ID.
+  A scenery ID is never a room reference or a condition target.
 - **Covered and variant text.** A covered text field (room, scenery and item
   fields in [areas.md §7](areas.md#7-card-format); conversation-topic
-  `responses[]` entries in [npcs.md §2](npcs.md#2-model)) is a plain string or a variant
-  block `{ default, variants: [{ when, text }] }`; selection semantics are
-  owned by [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions).
-  At the schema layer `when` need only be a mapping: `conditionProblems()`
-  owns kind, known-ness and ID resolution, and block blankness belongs to
-  `VariantTextValidation` (§4).
+  `responses[]` entries in [npcs.md §2](npcs.md#2-model)) is a plain string or
+  a variant block `{ default, variants: [{ when, text }] }`; selection
+  semantics are owned by
+  [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions).
+  At the schema layer `when` need only be a mapping (§4).
 - **Prose scalars and markers.** Multi-paragraph prose uses a literal block
   (`|`); a folded scalar (`>-`) is for single paragraphs only. The Markdown
   boundary joins single newlines into spaces, so end every line except the
@@ -97,10 +90,8 @@ description: |-
   generator merge every card into one catalogue, so the layout needs no
   special handling.
 
-`spec-topics.yaml` grows as topics are created; do not enumerate the
-specification up front. Each entry follows the `SpecTopic` contract in
-[application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures),
-with `id` declared in `spec-topics.yaml` ([coverage-rules.md](coverage-rules.md)).
+Each `spec-topics.yaml` entry follows the `SpecTopic` contract in
+[application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures).
 World and area indexing stays in `SpecTopicCatalogue`; query the coverage
 graph to find declared topics and never invent one.
 
@@ -143,23 +134,14 @@ rule; the labels organise reading and never replace the cited rule.
   the schema, validator, generator, generated TypeScript, engine code, design
   documents, agent files or `opencode.json`. There is no hand conversion to
   TypeScript.
-- **D3 — Runtime data shape.** Runtime fields use exactly the names and types
-  in the subsystem docs, as YAML keys of the same names, except exit `to` →
-  `targetRoomId` and `conditions` → `preconditions` (§5). Only plain strings,
-  numbers, arrays and records are allowed; omit optional fields rather than
-  setting `undefined` or `null`
-  ([storage-schema.md §3](storage-schema.md#3-persisted-shape-canonical)).
-  Prose uses block scalars. `AreaDefinition.roomIds` is derived from the order
-  of `rooms` and `ConversationNode.topics` from the node's `topicIds`; neither
-  is authored. Each item declares `initialRoom`; after that, ownership lives
-  on Player, NPC or Room state. `refusalText`, `collection: duck` and an
-  actor's `displayName` are runtime data, not `authoring:` metadata
-  ([application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions),
-  [§5.3](application-and-ui.md#53-display-names-in-generated-lines)).
-- **D4 — Authoring metadata is separate.** Keys such as
-  `assessmentObjective`, `difficulty`, `clues`, `misconception`, `role`,
-  `voice`, `motivation`, `relationship`, `telegraph`, `interesting` and
-  `useNotes` live under an `authoring:` block on the artefact. The generator
+- **D3 — Runtime data shape.** Runtime fields use the names and types in the
+  subsystem docs as YAML keys of the same names, except exit `to` →
+  `targetRoomId` and `conditions` → `preconditions` (§5). Prose uses block
+  scalars (§2 above). `AreaDefinition.roomIds` and `ConversationNode.topics`
+  are derived, never authored; everything else follows the owning subsystem
+  doc's shape.
+- **D4 — Authoring metadata is separate.** Authoring keys named in the owning
+  contract doc live under an `authoring:` block on the artefact. The generator
   drops that block; a stray authoring key outside it is a validation finding.
   `startRoomId` is a runtime field. Room `topicIds` are an authoring reference
   for the gates only; the generator does not copy them into `RoomDefinition`.
@@ -228,30 +210,16 @@ On the CLI path a missing or empty spec-topic registry is a hard
 
 Room interaction, scenery and exit shape share one owner,
 `interactionShapeProblems()` in `src/content/validateContent.ts`, run against
-raw cards at authoring time and against the bundle at boot and in tests. It
-reports malformed interaction, scenery and `stateText` shape, an acting item
-on EXAMINE, and legacy italic direction tokens naming an undeclared direction
+raw cards at authoring time and against the bundle at boot and in tests;
+authoring findings carry gate `shape`, and target existence stays with
+`content-ids`
 ([application-and-ui.md §6.2](application-and-ui.md#62-authored-markdown-affordances-n10)).
-Authoring findings carry gate `shape`; target existence stays with
-`content-ids`.
-
-Variant-text findings report once, routed by owner: block blankness,
-duplicates, shadowing, scenery exclusivity and the room-description
-self-visit rule under `shape`; `when` defects under `content-ids`. Duplicate
-detection (deep equality on `when`) runs before shadowing, so one mistake
-yields one finding. Shadowing is reported only within `doesEntail` reach in
-`src/core/rules/ConditionEntailment.ts` (literal, `all`/`any`/`not` and
-`counter-at-least`); deeper reachability stays a review question. Scenery
-description variants must be pairwise exclusive; the proof is conservative, so
-an overlapping pair it cannot prove disjoint is still reported. Every
-`flag-set` in a variant `when` is already walked by `flag-graph`. The
-self-visit walk covers room description variants and exit preconditions.
-
-Scoped aliases for items, actors and scenery share one owner,
-`NameScoping.ts`, run by `content-ids` and by the boot mirror
+Variant-text checks are owned by `VariantTextValidation` in the same file,
+scoped-alias checks by `NameScoping` in `src/core/commands/NameScoping.ts`,
+run by `content-ids` and by the boot mirror
 ([application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)).
-A room-ID scope must name declared rooms. A scoped name equivalent to a
-world-scope name warns once per (alias entry, shadowed world name) pair.
+Their internals live in those files; this section states only the
+runtime/authoring split above.
 
 ### Gate definitions
 
@@ -259,36 +227,34 @@ Per-kind check summaries live in the owning subsystem doc; toolchain-owned
 gates are summarised here. The gate code in `tools/content/gates/` is the
 executable definition.
 
-- `content-ids`: unique artefact IDs and the fixed prefix set; scoped aliases;
-  every reference resolves (topic IDs, hint targets, exits, `move-player`,
-  `startRoomId`, item `initialRoom`, `targetedUses`/`targetedPuts` targets and
-  effect kinds, `unlockedBy` and lock fields); locked fixtures declare
-  `fixture`; room references name rooms, never scenery; room-description
-  entity markers are valid, resolve and appear only in
-  `rooms[].description` ([areas.md §6](areas.md#6-gates)).
+- `content-ids` (`tools/content/gates/contentIds.ts`): unique artefact IDs
+  and the fixed prefix set; every reference resolves; an item declaring
+  `lockable`, `locked` or `unlockedBy`, or a non-portable item owning
+  contents, declares `fixture`; room references name rooms, never scenery;
+  room-description
+  entity markers are valid, resolve and appear only in `rooms[].description`
+  ([areas.md §6](areas.md#6-gates)).
 - `quiz-content`: see [combat.md §9](combat.md#9-gates).
 - `puzzle-graph`: see [puzzles.md §10](puzzles.md#10-gates).
-- `world-graph`: exactly one `worlds` declaration per world, declared by the
-  area its `startAreaId` names; `definition.worldId`, `startAreaId` and
-  `startRoomId` resolve; with several worlds the start world is declared
-  first (boot starts at `worlds.all[0]`); every room is reachable from an
-  area's `startRoomId`; every `covered` topic with evidence has a
-  `complete-topic` source.
+- `world-graph` (`tools/content/gates/world.ts`): exactly one `worlds`
+  declaration per world from the area its `startAreaId` names; world, area and
+  room IDs resolve; every room is reachable from its area's `startRoomId`;
+  every `covered` topic with evidence has a `complete-topic` source.
 - `hint-content`: see [hints.md §9](hints.md#9-gates).
 - `hazard-content`: see [hazards.md §10](hazards.md#10-gates).
 - `npc-content`: see [npcs.md §10](npcs.md#10-structural-validation-gates),
   including the T5 overlap proof
   ([§10.1](npcs.md#101-free-text-topic-overlap-proof)).
-- `score-content`: every room, puzzle and quiz declares a non-negative integer
-  `score`; every `spec-topics.yaml` entry carries the `SpecTopic` fields
+- `score-content` (`tools/content/gates/score.ts`): a non-negative integer
+  `score` on every room, puzzle and quiz; `SpecTopic` fields
   ([application-and-ui.md §8](application-and-ui.md#8-behavioural-signatures))
-  and a non-empty evidence note; mapped scores total at most `maxScore`
-  ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic));
-  every area's `startRoomId` resolves.
-- `flag-graph`: every `flag-set` condition (variant `when` included) and every
-  `targetedUses` `requires` entry names a flag set by a card `set-flag`
-  effect, a code-owned interaction table row or the engine unlock verb.
-  `item-open` and `item-unlocked` consume `open:` and `unlocked:`, so an
+  and a non-empty evidence note on every `spec-topics.yaml` entry; mapped
+  scores total at most `maxScore`
+  ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)).
+- `flag-graph` (`tools/content/gates/flagGraph.ts`): every `flag-set`
+  condition and `targetedUses` `requires` entry names a producer — a card
+  `set-flag` effect, a code-owned interaction table row or the engine unlock
+  verb. `item-open` and `item-unlocked` consume `open:` and `unlocked:`, so an
   `open:` flag needs a card producer. A producer no card consumes is not a
   finding.
 - `quest-content`: see [quests.md §9](quests.md#9-validation).
@@ -296,11 +262,9 @@ executable definition.
 ## 5. Generation
 
 `npm run content:generate` validates first and, only on success, aggregates
-all areas and emits the generated catalogues below. Generation runs with the retired
-`special` keyword clause skipped and `topicOverlap` enabled, and emits no
-keyword matching, so a card carrying `special` match metadata still generates
-with that metadata inert. Standalone `content:validate` is the full audit and
-reports every `special` keyword against its owning card.
+all areas and emits the generated catalogues below. `special` match metadata
+is inert in generation but reported by standalone `content:validate`;
+generation runs with `topicOverlap` enabled and emits no keyword matching.
 
 `npm run content:verify` runs `content:generate`, `typecheck`, `lint`, a
 scoped Prettier check and `test`. `content-editor` may run it under the W6
@@ -340,12 +304,16 @@ keeping a topic's optional binding.
 
 ## 6. Ownership
 
-| Artefact                                                  | Owner                                                                           |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `docs/content/**/*.yaml`, `spec-topics.yaml`              | `content-editor` via writers                                                    |
-| `tools/content/**`, generated `src/content/authored/*.ts` | `code-implementer`                                                              |
-| `graphify-out/interactions/graph.json`                    | `code-implementer`; `content-editor` regenerates it under the W6 exception (§5) |
-| `package.json` dependencies (`zod`, `yaml`) and scripts   | `code-implementer`                                                              |
+| Artefact                                                | Owner                                                                             |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `docs/content/<area-id>/*.yaml` cards                   | `writer` via `content-editor`                                                     |
+| `docs/content/spec-topics.yaml` coverage facts          | `content-editor`; `docs` may edit the file, never the coverage decision           |
+| `docs/content/**` documentation                         | `docs`                                                                            |
+| `tools/content/**`                                      | `code-implementer`                                                                |
+| `tools/sync-vibe.ts`                                    | `code-implementer`                                                                |
+| generated `src/content/authored/*.ts`                   | `code-implementer`; `content-editor` regenerates them under the W6 exception (§5) |
+| `graphify-out/interactions/graph.json`                  | `code-implementer`; `content-editor` regenerates it under the W6 exception (§5)   |
+| `package.json` dependencies (`zod`, `yaml`) and scripts | `code-implementer`                                                                |
 
 Agent roles and documentation ownership are in the root
 [`AGENTS.md`](../../AGENTS.md#agents-and-ownership). Code agents never write

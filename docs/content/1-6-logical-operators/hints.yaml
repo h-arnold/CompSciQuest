@@ -1,6 +1,6 @@
 # hints card for 1-6-logical-operators: The Boole Study (playable pass).
-# Pinned by docs/content/topics/1-6-logical-operations.md §9 (stage 5,
-# user-approved: Cross Room Evidence). Every ladder targets logical-operators
+# Pinned by the area's own cards and logical-operators in
+# docs/content/spec-topics.yaml. Every ladder targets logical-operators
 # plus its puzzle (H2a). Unlocks use only turns-since and hints-shown (H3).
 # No autoOfferAfter, because the pin has no automatic offer, and no
 # scorePenalty (P6). The scaffold's `kind: hints` is replaced by `kind: hint`.

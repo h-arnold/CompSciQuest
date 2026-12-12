@@ -1,4 +1,4 @@
-// Canonical signature from application-and-ui.md §8.
+// Signature owned by this file: World.canTraverse and WorldDependencies.
 import type { ContentBundle } from '../content/ContentBundle';
 import type { GameState } from './GameState';
 import type { Exit } from './Exit';

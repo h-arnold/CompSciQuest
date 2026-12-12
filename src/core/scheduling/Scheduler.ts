@@ -1,4 +1,4 @@
-// Canonical signature from application-and-ui.md §8 / shared-rules.md §6.
+// Signature owned by this file: Scheduler.tick (shared-rules.md §6).
 import type { EffectApplier } from '../effects/EffectApplier';
 import type { GameEvent } from '../events/GameEvent';
 import type { ScheduledEvent } from './ScheduledEvent';
@@ -33,6 +33,14 @@ export function createScheduler(
           remaining.push(entry);
           continue;
         }
+        // Fire-time delivery: announce the firing at remainingTurns 0 before
+        // the fired effect's own events, in the same tick return.
+        events.push({
+          type: 'scheduled',
+          eventId: entry.id,
+          kind: entry.kind,
+          remainingTurns: 0,
+        });
         for (const event of applier.apply(entry.effect)) events.push(event);
         if (entry.kind === 'fuse') continue;
         // A daemon resets to its repeat interval, not its initial countdown.

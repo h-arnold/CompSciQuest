@@ -23,38 +23,34 @@ or docs-freeze report that records the change, with the markdownlint and
 targeted Prettier check results; no Vitest, E2E or playtest evidence is required.
 
 For a tooling hook row, record `shell: .opencode/scratchpad/slices/<slice-id>/<name>.txt`.
-The named file must state the observed command, output and outcome. Shell
-observation is limited to developer tooling hooks. It does not replace Vitest,
-E2E, playtest or documentation evidence for any other row. Deterministic core
-rows still require a red Vitest test and red report.
+The named file must state the observed command, output and outcome. It does
+not replace Vitest, E2E, playtest or documentation evidence for any other row.
+Deterministic core rows still require a red Vitest test and red report.
 
 A row whose expected result rests on a code-lead or worker reading of a silent
 specification stays `SPECIFIED` (or `GAP` when no document is named to decide it)
 even if a test passes, and its `verification evidence` cell must state that the
 evidence is a recorded reading, not a settled contract.
 
-Deterministic-core slices start from a red Vitest test; UI, browser and
-narrative slices go straight to implementation, with E2E and playtest as their
-gates. See [Sequencing](#sequencing) for when E2E is authored. A trivial
-`src/**` edit by `code-lead`, within the bounds in
-[`agents/code-lead.md`](../../agents/code-lead.md), is exempt from red-first; the
-lead records its verification. A deterministic-core slice has a red report, a
-UI or browser slice E2E/QA evidence, an accepted area W7 playtest evidence, a
-tooling hook a shell observation, and a docs-only slice a docs review note.
-
 ## Sequencing
 
 E2E tests encode confirmed behaviour, not proposed behaviour. A new E2E test is
 authored only after the behaviour it pins has been observed and its findings
-resolved. The order is:
+resolved. Each track runs in its own order:
 
-1. Deterministic core: red test → implementation → review, unchanged.
-2. UI/browser slice: implement → `browser-tester` MCP exploration and screenshots
-   → QA report → findings fixed. Author no durable E2E in this pass.
-3. Content area: W6 handoff → blind W7 playtest → findings routed to owners →
-   fixes land.
-4. Then `browser-tester` authors E2E for the confirmed command sequence and
-   state transitions, plus one focused regression per playtest bug.
+- **Deterministic core:** red test → implementation → review. A trivial
+  `src/**` edit by `code-lead`, within the bounds in
+  [`agents/code-lead.md`](../../agents/code-lead.md), is exempt from red-first;
+  the lead records its verification.
+- **Verification-led (UI/browser):** implement → `browser-tester` MCP
+  exploration and screenshots → QA report → findings fixed. Author no durable
+  E2E in this pass.
+- **Content area (W7):** W6 handoff → blind W7 playtest → findings routed to
+  owners → fixes land.
+
+For verification-led slices, `browser-tester` then authors E2E for the
+confirmed command sequence and state transitions, plus one focused regression
+per playtest bug.
 
 Conditions:
 
@@ -69,22 +65,13 @@ Conditions:
 - Pin a minimal, stable subset in E2E, not a full replay of the playthrough: a
   state transition, a persistence boundary, a bug regression or a channel/DOM
   seam. Quiz order is randomised and several paths are valid, so replaying every
-  step just moves the churn.
+  step churns the suite on every change.
 - For a known-bug fix, write the regression test first, then fix. The playtest
   ordering applies to new player-facing behaviour, not an existing failure with
   a clear reproduction.
 - Do not apply this ordering retroactively to the existing E2E suite.
-- Shell observation applies only to developer tooling hooks. A UI row stays
-  `SPECIFIED` until its E2E lands, then becomes `COVERED`, and content rows
-  remain covered by playtest evidence.
-
-### The full authored win suite is skipped
-
-The full authored win E2E suite in `e2e/w7-full-win.spec.ts` is deliberately
-skipped. It will be updated and finalised once the game is finalised. The test
-body stays in that file and the command driver stays in
-`e2e/w7-full-win-trace.ts`, ready for the suite to be enabled again. This is not
-an oversight and not a loss of coverage.
+- A UI row stays `SPECIFIED` until its E2E lands, then becomes `COVERED`;
+  content rows remain covered by playtest evidence.
 
 ## Test-value filter
 
@@ -101,9 +88,7 @@ Ask these questions in order before adding a test:
    from the source of truth or drop the assertion.
 5. Does it exist only to satisfy a process gate? Drop it.
 
-## Keep and drop
-
-Keep:
+Then apply the outcome. Keep:
 
 - deterministic core logic;
 - renderer security and invariants: raw HTML inert, images alt-only with no
@@ -117,12 +102,9 @@ Keep:
 Drop or stop creating:
 
 - fake-DOM node-shape assertions — the fake DOM is not a browser;
-- exhaustive renderer token-by-token catalogues;
-- duplicate pins of the same generated copy in several files;
 - E2E selector bookkeeping repeated across specs — centralise selectors in one
   helper and keep distinct flows;
-- weak count assertions;
-- tests created purely to satisfy a matrix row.
+- weak count assertions.
 
 ## Generated copy and shared constants
 

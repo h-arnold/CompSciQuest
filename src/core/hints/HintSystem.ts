@@ -28,10 +28,12 @@ const EXHAUSTED = 'There is nothing more to suggest just now.';
 const NOT_YET =
   'Not yet. The loom has not given you enough to offer a hint. Keep at your counts and ask again.';
 
-export function hintCooldownMessage(cooldownTurns: number): string {
-  // The hint request itself consumed a turn, so the remaining ordinary commands
-  // are one fewer than the sequence's total cooldown window.
-  const remaining = Math.max(1, cooldownTurns - 1);
+export function hintCooldownMessage(remainingTurns: number): string {
+  // `remainingTurns` is the true remaining cooldown window: cooldownTurns
+  // minus elapsed turns since the last shown level. The blocked request
+  // itself consumed a turn, so the wait named is one fewer ordinary command,
+  // never fewer than one.
+  const remaining = Math.max(1, remainingTurns - 1);
   const commands =
     remaining === 1
       ? 'one more ordinary command'
@@ -299,8 +301,9 @@ function activeCooldown(
   if (lastShownTurn === undefined || sequence.cooldownTurns === undefined) {
     return undefined;
   }
-  return context.turn - lastShownTurn < sequence.cooldownTurns
-    ? sequence.cooldownTurns
+  const elapsed = context.turn - lastShownTurn;
+  return elapsed < sequence.cooldownTurns
+    ? sequence.cooldownTurns - elapsed
     : undefined;
 }
 

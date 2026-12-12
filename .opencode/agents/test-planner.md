@@ -55,7 +55,7 @@ no tests and no implementation code.
 
 - Canonical behaviour: `docs/developer/architecture.md`,
   `application-and-ui.md`, `storage-schema.md`, `shared-rules.md`, `puzzles.md`,
-  `hazards.md`, `npcs.md`, `combat.md` and `hints.md`.
+  `hazards.md`, `npcs.md`, `combat.md`, `hints.md` and `areas.md`.
   `docs/content/spec-topics.yaml` records the current topic status and evidence;
   it is the coverage authority. A covered entry is still
   not proof of coverage without the evidence it cites.
@@ -79,8 +79,9 @@ and scheduling, `S-` save/load/quarantine, `UI-` view and UI, `E2E-` browser
 flows. Status is `SPECIFIED`, `UNMAPPED`, `GAP` or `COVERED`. `COVERED` means the
 row records verification evidence from one approved mechanism: a deterministic
 Vitest test, a browser E2E assertion, a playtest observation with a named report
-and screenshot, or a documentation review with a docs agent review note or
-docs-freeze report. Record `verification evidence` as `mechanism: path`; use
+and screenshot, a documentation review with a docs agent review note or
+docs-freeze report, or shell observation (see `docs/developer/testing.md`).
+Record `verification evidence` as `mechanism: path`; use
 `docs: path` for a documentation row. An empty cell keeps the row at `SPECIFIED`,
 `UNMAPPED` or `GAP`. The mechanisms and their evidence paths are defined in
 `docs/developer/testing.md`.
@@ -122,7 +123,7 @@ than guessing paths.
 1. Run `graphify reflect --if-stale`, then read
    `graphify-out/reflections/LESSONS.md` for preferred sources, dead ends and
    corrections.
-2. For a codebase question, expand the question into up to 12 tokens taken
+2. For a codebase question, expand the question into tokens taken
    literally from node labels in `graphify-out/graph.json` (read it directly;
    no root `.vocab.txt` is guaranteed to exist), print the expansion, then run
    `graphify query "<expanded tokens>"`. Use `graphify explain`, `graphify path`

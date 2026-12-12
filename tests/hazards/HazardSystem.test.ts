@@ -1,5 +1,5 @@
 // Red tests for hazard execution (hazards.md §3, §6, §7, §8; shared-rules.md
-// §2, §5, §11). Every collaborator is injected and the clock, storage and
+// §2, §5). Every collaborator is injected and the clock, storage and
 // randomness are fakes; no production module is edited here.
 import { describe, expect, it } from 'vitest';
 import type { Effect } from '../../src/core/effects/Effect';
@@ -24,6 +24,7 @@ import {
   SECOND_HAZARD_ID,
   snapshot,
   START_ROOM,
+  stubRoomTopics,
   turnContext,
   type ReactionSystemContract,
 } from '../fixtures/mechanics';
@@ -134,7 +135,7 @@ describe('hazard execution (hazards.md §3)', () => {
   });
 
   it('H-TRIG-04: room-entry hazards fire after the opening room description, in declaration order', async () => {
-    const state = mechanicsState({ turn: FIXED_TURN });
+    const state = mechanicsState({ turn: 1 });
     const definitions = [
       hazard({ id: 'hazard-one', once: true }),
       hazard({ id: 'hazard-two', once: true }),
@@ -351,6 +352,7 @@ describe('hazard execution (hazards.md §3)', () => {
         inventory: [],
         lives: 1,
       },
+      turn: 0,
     });
     const definition = hazard({
       once: true,
@@ -448,8 +450,8 @@ describe('hazard execution (hazards.md §3)', () => {
         },
       ],
     });
-    const state = mechanicsState();
-    const bundle = mechanicsBundle([definition], [], 2);
+    const state = mechanicsState({ turn: 0 });
+    const bundle = mechanicsBundle([definition], [], 2, stubRoomTopics);
     const system = await systemFor([definition], state, 2);
     const scorer = createScoreTracker(state, { bundle });
     const calls: string[] = [];
@@ -477,6 +479,7 @@ describe('hazard execution (hazards.md §3)', () => {
 
   it('H-EFF-05: a hazard flag reset leaves puzzle phase alone and offers no hint', async () => {
     const state = mechanicsState({
+      turn: 0,
       flags: { 'trap-armed': true },
       puzzles: { [PUZZLE_ID]: { phase: 'active' } },
     });
@@ -559,5 +562,39 @@ describe('hazard execution (hazards.md §3)', () => {
         .map((event) => event.text),
     ).toEqual(['first', 'second']);
     expect(second).toEqual([]);
+  });
+
+  it('P-02: start-room hazard fires on turn 1 with no buffered entry', async () => {
+    const state = mechanicsState({ turn: 1 });
+    const system = await systemFor([hazard()], state);
+    const events = system.react(turnContext(state), []);
+    expect(eventTypes(events)).toContain('hazard-triggered');
+    expect(state.hazards[HAZARD_ID]).toEqual({
+      timesFired: 1,
+      lastFiredTurn: 1,
+    });
+    expect(state.player.lives).toBe(2);
+  });
+
+  it('P-02: start-room hazard does not match at turn 0 or 2 with no buffered entry', async () => {
+    for (const turn of [0, 2]) {
+      const state = mechanicsState({ turn });
+      const system = await systemFor([hazard()], state);
+      const before = snapshot(state);
+      const events = system.react(turnContext(state), []);
+      expect(events, `turn ${turn} must not fire`).toEqual([]);
+      expect(snapshot(state)).toBe(before);
+      expect(state.hazards[HAZARD_ID]).toBeUndefined();
+    }
+    const bufferedState = mechanicsState({ turn: 2 });
+    const bufferedSystem = await systemFor([hazard()], bufferedState);
+    const buffered = bufferedSystem.react(turnContext(bufferedState), [
+      enteredEvent(),
+    ]);
+    expect(eventTypes(buffered)).toContain('hazard-triggered');
+    expect(bufferedState.hazards[HAZARD_ID]).toEqual({
+      timesFired: 1,
+      lastFiredTurn: 2,
+    });
   });
 });

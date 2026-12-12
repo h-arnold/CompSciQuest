@@ -26,11 +26,16 @@ export type ComposedReaction = (
 export function createComposedReaction(
   dependencies: ComposedReactionDependencies,
 ): ComposedReaction {
-  return (context, events): readonly GameEvent[] => [
-    ...dependencies.scheduler.tick(context),
-    ...dependencies.hazards.react(context, events),
-    ...dependencies.npcs.react(context, events),
-    ...dependencies.puzzles.react(context, events),
-    ...dependencies.hints.react(context, events),
-  ];
+  return (context, events): readonly GameEvent[] => {
+    const tickEvents = dependencies.scheduler.tick(context);
+    return [
+      ...tickEvents,
+      // Hazards also see this pass's fire-time scheduler events; every other
+      // system keeps receiving the original buffered batch unchanged.
+      ...dependencies.hazards.react(context, [...events, ...tickEvents]),
+      ...dependencies.npcs.react(context, events),
+      ...dependencies.puzzles.react(context, events),
+      ...dependencies.hints.react(context, events),
+    ];
+  };
 }

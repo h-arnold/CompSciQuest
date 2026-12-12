@@ -1,5 +1,5 @@
-// Friendly copy for every canonical LoadFailureReason (application-and-ui.md
-// §7.2, storage-schema.md §8.2). This table is UI copy only; it never changes
+// Friendly copy for every canonical LoadFailureReason (storage-schema.md
+// §8.2). This table is UI copy only; it never changes
 // state and no other reason message may be invented.
 import type { LoadFailureReason } from '../application/SaveDto';
 

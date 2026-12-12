@@ -1,81 +1,56 @@
 # Writer skill and contract document pattern
 
-Content writing uses three layers: one skill per content kind, loaded by the
-single `writer` agent one at a time; one contract document per content kind that
-owns every rule for that kind; and cross-cutting documents that hold only rules
-shared by all writing. This doc owns that structure and its templates; the
-[documentation style guide](documentation-style-guide.md) owns general writing
-and ownership rules.
+Content writing uses three layers: the single `writer` body plus one skill per
+kind, loaded one at a time; one contract document per kind owning every rule
+for that kind; and cross-cutting documents holding only shared rules. This doc
+owns the structure and templates; the
+[style guide](documentation-style-guide.md) owns general writing rules.
 
 ## The three layers
 
-| Layer         | Location                                                                                                         | Owns                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Writer skill  | `.agents/skills/<kind>-writing/SKILL.md`                                                                         | The kind's workflow mapped onto the thin, playable and enrichment passes, the mandatory-reading pointer, the graph queries the kind needs, a short operational checklist of rules that bear repeating, and the definition-of-done pointer.                                                                                                                                                                                            |
-| Contract doc  | `docs/developer/<kind>.md`                                                                                       | Every authoring and technical rule for the kind, card format, gates, reviewer checks, definition of done and hard constraints. The single source of truth.                                                                                                                                                                                                                                                                            |
-| Cross-cutting | `narrative-principles.md`, `pattern-log.md`, `teachable-interactions.md`, `world-design.md`, `coverage-rules.md` | Rules and guidance for all writing: the prime directive, the harm floor, the register, the tonal modes and the shared N rules in the narrative principles; prose patterns and their status in `pattern-log.md`; the teaching contract in `teachable-interactions.md`; the game-wide frame (premise, pillars, spine, topology) in `world-design.md`; the shared P1/P2 rules in `coverage-rules.md`; and P6 in `application-and-ui.md`. |
+| Layer               | Location                                                                                                                                                                            | Owns                                                                                                                                                                                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Writer body + skill | `agents/writer.md`; `.agents/skills/<kind>-writing/SKILL.md`                                                                                                                        | Body: the generic reading list, the pass definitions and the ideation rule. Skill: only its contract-doc pointer, kind-specific further reading, kind-specific pass completion criteria, kind graph check, short checklist and definition-of-done pointer. |
+| Contract doc        | `docs/developer/<kind>.md`                                                                                                                                                          | Every authoring and technical rule for the kind, card format, gates, reviewer checks, definition of done and hard constraints. The single source of truth.                                                                                                 |
+| Cross-cutting       | `docs/content/narrative-principles.md`, `docs/content/pattern-log.md`, `docs/content/teachable-interactions.md`, `docs/content/world-design.md`, `docs/developer/coverage-rules.md` | Shared rules for all writing; see each document.                                                                                                                                                                                                           |
 
-The `writer` agent (`agents/writer.md`) is the single dispatch target for all
-content work. It loads one skill at a time and finishes a kind before loading
-the next; the brief names the skill. A skill never restates a rule table, a
-research section or a worked example. It names the rule ID and links to the
-owning section. If a line in a skill would still be true when shortened to a
-link, shorten it.
+The `writer` agent (`agents/writer.md`) is the single dispatch target; it loads
+one skill at a time and the brief names it. A skill never restates a rule
+table, research section or worked example: it names the rule ID and links the
+owner, shortening to a link any line that would still be true as one.
 
 ## Mandatory reading
 
-The writer reads its contract document **in full before any other action**, and
-reads `docs/content/narrative-principles.md` in full before writing. The brief
-supplies workflow and a short operational checklist; it never replaces the
-contract doc. Alongside those two documents, the writer reads the named sections
-of the other cross-cutting documents, `docs/content/world-design.md` for the
-game-wide frame, `docs/developer/coverage-rules.md` for the coverage rules, any
-difficulty document named by its kind, and the brief. When the brief includes
-teachable interactions, the writer also reads the relevant **Teacher guidance**
-sections of `docs/exam-specs/wjec-unit1.md` directly and teaches to at least
-their depth
+The writer body owns the generic reading list (`agents/writer.md`, "Mandatory
+reading for every kind"), including the MUST/SHOULD/MUST NOT label legend in
+[content-toolchain.md §2](content-toolchain.md#review-labels). When the content
+teaches a topic point, the writer also reads that point's **Teacher guidance**
+section in `docs/exam-specs/wjec-unit1.md` and teaches to at least that depth
 ([Teachable interactions](../content/teachable-interactions.md#teachable-interactions)).
-Every skill names the same reading list.
+Every skill defers to that list and names only the contract doc and any
+kind-specific further reading.
 
-Authoring rules come first in each contract doc: the reader starts with the
-exchange, scene or mechanic the player should experience, then meets the
-technical contract that delivers it. Code and data tables serve the narrative;
-they do not define it.
+This doc adds one rule: the writer reads its contract document **in full
+before any other action**; the brief never replaces it.
 
 ## The three passes
 
-Each skill maps the area-level passes onto its kind:
-
-- **Thin.** Write a structurally valid card with real IDs and real
-  dependencies: every gate passes, flags have producers, puzzles carry two
-  discoverable clues, quizzes carry AO1 and AO2, hints carry 2–4 levels. Prove
-  the game logic works and the right elements happen in the right order. Terse,
-  never draft.
-- **Playable.** Expand prose to finished quality for quest and task content
-  only: NPCs, items, rooms, narrative and flair. Establish each actor's voice
-  here. Add no incidental content, and change no IDs, flags, edges, clue
-  placements, topic IDs, scores or coverage claims.
-- **Enrichment.** After acceptance, add incidental scenery, conversations and
-  interactive items not tied to the main quest, and check new dialogue stays
-  in the voice established in playable. Add no flag, puzzle, quiz content,
-  topic ID, score or coverage claim.
+The writer body owns the pass definitions — thin, playable and enrichment —
+and the invariant that IDs, flags, edges and coverage stay stable across them
+(`agents/writer.md`, "Passes"). Each skill states only what complete means for
+its kind at each pass, citing the contract-doc rules those criteria rest on.
+Skills do not restate the pass definitions.
 
 ## Ideation briefs
 
-A writer may be briefed to propose rather than to author. The editor runs the
-area design stages
-([`content-editor.md`](../../.opencode/agents/content-editor.md#design-stages-w1w2))
-and briefs the writer with the stage's skill for options. An ideation brief
-names no output path: the writer returns two or three options in its final
-message, edits no file, and allocates no ID or alias, because the editor
-curates, the user selects and the editor pins the choice. Each skill says this
-in one short paragraph, so the writer knows the difference between a design
-stage and a card job.
-
-A stage may depend on an earlier one: the profile stage profiles the roster the
-cast stage pinned. The brief names the artefacts in scope and every option
-covers all of them, so the writer never fills in a character the design has not
-chosen.
+The editor runs the area design stages
+([`content-editor.md`](../../agents/content-editor.md#design-stages-w1w2)) and
+briefs the writer with the stage's skill. The writer body owns the ideation
+rule (`agents/writer.md`, "Ideation briefs") — no output path, no edits, no ID
+allocation; the editor curates, the user selects, the editor pins. Skills do
+not restate it. A stage may depend on an earlier one (the profile stage
+profiles the roster the cast stage pinned), so the brief names every artefact
+in scope and every option covers all of them.
 
 ## Writer skill template
 
@@ -88,43 +63,26 @@ description: '<one line: what the skill writes and for which pass>'
 ---
 
 You are writing the <kind> content for CompSciQuest. <One sentence of role.>
+This skill covers <rule IDs> in `<contract doc>`.
 
-**Mandatory reading.** Before any other action, read `<contract doc>` in full.
-It owns every <kind> content and technical rule; the brief adds only workflow
-and a short operational checklist and never replaces the document. Read
-`docs/content/narrative-principles.md` in full, along with <other cross-cutting
-sections>, `docs/content/world-design.md`, `docs/developer/coverage-rules.md`,
-<difficulty doc where relevant> and the brief. When the brief includes
-teachable interactions, read the relevant **Teacher guidance** sections in
-`docs/exam-specs/wjec-unit1.md` directly and teach to at least their depth
-([Teachable interactions](../content/teachable-interactions.md#teachable-interactions)).
-In a card brief the output path is given in the brief and always ends in
-`<file>.yaml`; write only that file. Use block scalars for prose, keep authoring
-metadata under `authoring:`, and never edit the schema, validator, generator or
-generated TypeScript.
+## Mandatory reading
 
-**The passes.** The brief names the pass:
+Read `<contract doc>` in full before any other action; the writer body's
+reading list applies. Also read <kind-specific further reading, if any>.
 
-- Thin — write a structurally valid card with real IDs and real dependencies;
-  every gate passes. Prove the logic works and the right elements happen in
-  the right order. Terse, never draft.
-- Playable — expand prose to finished quality for quest and task content only;
-  establish NPC voice and narrative flair. Add no incidental content and change
-  no IDs, flags, edges or coverage claims.
-- Enrichment — after acceptance, add incidental scenery, conversations and
-  interactive items not tied to the main quest; check new dialogue stays in
-  the established voice. Add no flags, puzzles, quiz content, topic IDs,
-  scores or coverage claims.
+## Passes
 
-**Ideation briefs.** When the brief asks for options and names no output path,
-this is a design stage, not a card job. Return two or three options in your
-final message, edit no file, and allocate no ID or alias: the editor curates,
-the user selects, and the editor pins the choice. Each option must reach the
-depth the brief asks for. Name the rule IDs each option depends on.
+<Kind-specific completion criteria per pass, tied to `<contract doc>` rules;
+the writer body owns the pass definitions.>
 
-Rules you own: <rule IDs> in `<contract doc>`, plus the shared N rules in
-`narrative-principles.md` and `world-design.md` and the shared P rules in
-`coverage-rules.md`.
+## Graph check
+
+<Kind graph check; see the writer body and
+[content-toolchain.md §8](../../../docs/developer/content-toolchain.md#8-interaction-graph).>
+
+## Checklist
+
+<Short kind-specific checklist.>
 
 ## Finish
 
@@ -132,10 +90,9 @@ Use the [definition of done](<contract doc anchor>). <Report contents.>
 
 ## Constraints and escalation
 
-<Kind-specific hard limits.> For every other blocker and for the review loop,
-follow <contract doc escalation anchor>: return `BLOCKED: <reason> — needs
-<owner>` rather than guessing, revise only your own card for at most two rounds,
-then escalate to the editor.
+<Kind-specific hard limits.> Otherwise follow <contract doc escalation
+anchor>: return `BLOCKED: <reason> — needs <owner>` rather than guessing;
+revise your own card at most two rounds, then escalate.
 ```
 
 ## Contract document template

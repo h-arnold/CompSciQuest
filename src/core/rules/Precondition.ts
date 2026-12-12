@@ -1,4 +1,4 @@
-// Canonical precondition subset from application-and-ui.md §8.
+// Precondition subset owned by this file: a narrower named subset of Condition.
 import type { Condition } from './Condition';
 
 export type Precondition = Condition & {

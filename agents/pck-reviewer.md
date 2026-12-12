@@ -50,11 +50,11 @@ Read the named sections of:
 
 Use the review labels in `docs/developer/content-toolchain.md` §Review labels.
 
-| Severity | Meaning | Examples |
-| --- | --- | --- |
-| Blocker | The card cannot be accepted. It teaches a wrong fact, makes a quiz unanswerable, or leaves a required teaching point unsupported. | Wrong quiz key; invented register or protocol; a covered topic with no teaching evidence. |
-| Major | A depth, terminology, load, AO or distractor error that undermines learning but does not block the slice. | AO2 tag on a recall question; a real misconception missing from the options; a term used before it is taught. |
-| Minor | A precision or polish issue that does not change the learning. | A clumsy but correct paraphrase; a missing page number where the PDF is cited; a repeated example. |
+| Severity | Examples |
+| --- | --- |
+| Blocker | Wrong quiz key; invented register or protocol; a covered topic with no teaching evidence. |
+| Major | AO2 tag on a recall question; a real misconception missing from the options; a term used before it is taught. |
+| Minor | A clumsy but correct paraphrase; a missing page number where the PDF is cited; a repeated example. |
 
 A repeated minor across the card set becomes a major. A finding that cannot be verified because a required source is missing is a blocker when it prevents review of a required card, and a major otherwise.
 

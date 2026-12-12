@@ -1,4 +1,4 @@
-// Canonical signature from application-and-ui.md §8. One evaluator powers both
+// Signature owned by this file: ConditionEvaluator.evaluate. One evaluator powers both
 // pre-turn validation and post-turn reaction checks (shared-rules.md §3).
 import type { GameState } from '../GameState';
 import type { TurnContext } from '../TurnContext';

@@ -1,4 +1,4 @@
-// Canonical signature from application-and-ui.md §8.
+// Signature owned by this file: TurnContext.
 import type { ContentBundle } from '../content/ContentBundle';
 import type { Command } from './commands/Command';
 import type { GameState } from './GameState';

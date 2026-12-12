@@ -1,5 +1,4 @@
-// Red tests for the persistence slice, matrix IDs S-PERSIST-01..29 (except the
-// UI/browser rows 22/26/27 and the separate download/type/restore files).
+// SaveManager persistence contracts (S-PERSIST series and I23/GAP-2).
 import { describe, expect, it } from 'vitest';
 import {
   FIXED_ISO,
@@ -11,6 +10,7 @@ import {
   SAVE_KEY,
   SEED,
   asRuntime,
+  danglingStateDtos,
   envelopeText,
   importModule,
   loadEffectApplier,
@@ -22,8 +22,10 @@ import {
   makeEnvelope,
   makeGameDependencies,
   makeRuntimeState,
+  malformedScheduleOverrides,
   makeStateDto,
   roundTripThroughJson,
+  scheduleText,
 } from '../fixtures/persistence';
 import {
   CHEST_ID,
@@ -41,17 +43,6 @@ function managerDependencies(
 }
 
 describe('SaveManager persistence contracts', () => {
-  it('S-PERSIST-01: save envelope carries version 1, injected clock timestamp and state', async () => {
-    const state = makeStateDto();
-    const manager = await loadSaveManager(managerDependencies());
-
-    const dto = manager.buildDto(state);
-
-    expect(dto.version).toBe(1);
-    expect(dto.savedAt).toBe(FIXED_ISO);
-    expect(dto.state).toEqual(state);
-  });
-
   it('S-PERSIST-02: buildDto adds version and savedAt to the DTO and JSON.stringify yields the stored text', async () => {
     const state = makeStateDto();
     const manager = await loadSaveManager(managerDependencies());
@@ -253,6 +244,10 @@ describe('SaveManager persistence contracts', () => {
       ok: false,
       reason: 'newer-version',
     });
+    const farText = JSON.stringify({ ...makeEnvelope(), version: 99 });
+    const farNewer = manager.validate(farText);
+    expect(farNewer).toEqual({ ok: false, reason: 'newer-version' });
+    expect(farNewer).not.toHaveProperty('dto');
     expect(storage.snapshot()).toEqual({});
   });
 
@@ -399,21 +394,6 @@ describe('SaveManager persistence contracts', () => {
       ok: false,
       reason: 'invalid-content',
     });
-  });
-
-  it('S-PERSIST-25: unknown versions are rejected without migration or a partial DTO', async () => {
-    const storage = new MemoryStorage();
-    const manager = await loadSaveManager(managerDependencies(storage));
-
-    const newVersion = JSON.stringify({ ...makeEnvelope(), version: 99 });
-    const oldVersion = JSON.stringify({ ...makeEnvelope(), version: 0 });
-    const tooNew = manager.validate(newVersion);
-    const tooOld = manager.validate(oldVersion);
-
-    expect(tooNew).toEqual({ ok: false, reason: 'newer-version' });
-    expect(tooOld).toEqual({ ok: false, reason: 'wrong-version' });
-    expect(tooNew).not.toHaveProperty('dto');
-    expect(storage.snapshot()).toEqual({});
   });
 
   it('S-PERSIST-28: a room absent from rooms has an empty inventory and no entry is created lazily', async () => {
@@ -580,5 +560,40 @@ describe('SaveManager persistence contracts', () => {
 
     expect(storage.read(QUARANTINE_KEY)).toBeNull();
     expect(result).toMatchObject({ ok: true });
+  });
+
+  it('I23-VALIDATION: dangling references are invalid-content', async () => {
+    const storage = new MemoryStorage();
+    const manager = await loadSaveManager(managerDependencies(storage));
+    for (const [label, dto] of danglingStateDtos()) {
+      const result = manager.validate(envelopeText(dto));
+      expect(result, label).toEqual({ ok: false, reason: 'invalid-content' });
+      expect(result, label).not.toHaveProperty('dto');
+    }
+    const control = manager.validate(envelopeText(makeStateDto()));
+    expect(control.ok).toBe(true);
+    expect(storage.snapshot()).toEqual({});
+  });
+  it('GAP-2: repeatEveryTurns must be absent or a number', async () => {
+    const storage = new MemoryStorage();
+    const manager = await loadSaveManager(managerDependencies(storage));
+    const bad = manager.validate(scheduleText({ repeatEveryTurns: '3' }));
+    expect(bad).toEqual({ ok: false, reason: 'invalid-shape' });
+    for (const overrides of [{ repeatEveryTurns: 3 }, {}]) {
+      expect(manager.validate(scheduleText(overrides)).ok).toBe(true);
+    }
+    expect(storage.snapshot()).toEqual({});
+  });
+
+  it('I23-SCHEDULE-ID: arbitrary string ids are accepted', async () => {
+    const storage = new MemoryStorage();
+    const manager = await loadSaveManager(managerDependencies(storage));
+    const accepted = manager.validate(scheduleText({ id: 'no-catalogue' }));
+    expect(accepted.ok).toBe(true);
+    for (const overrides of malformedScheduleOverrides()) {
+      const result = manager.validate(scheduleText(overrides));
+      expect(result).toEqual({ ok: false, reason: 'invalid-shape' });
+    }
+    expect(storage.snapshot()).toEqual({});
   });
 });

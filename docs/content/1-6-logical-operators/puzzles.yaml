@@ -1,5 +1,5 @@
 # puzzles card for 1-6-logical-operators — The Boole Study (playable pass).
-# Pinned by docs/content/topics/1-6-logical-operations.md §5 (stage 2, user-approved).
+# Pinned by the area's own cards and logical-operators in docs/content/spec-topics.yaml (stage 2, user-approved).
 # Ten puzzles, all topicId logical-operators. Every requirement is an action-set
 # flag (D3). Sigils are never consumed. PDG roots: the four trials.
 # testimony waits on the AND trial (amended 2026-12-06), stamp-notation on the
@@ -389,8 +389,7 @@ puzzles:
       note: >-
         Puzzle ID, requirement flags and onSolve flag are pinned in the brief.
         PDG amended 2026-12-06: testimony now depends on the AND trial, so the
-        puzzle can be active and its hint counter can run
-        (docs/content/topics/1-6-logical-operations.md §5). and-recruited is
+        puzzle can be active and its hint counter can run; and-recruited is
         set by puzzle-and-trial's onSolve in this card.
       clues:
         - >-

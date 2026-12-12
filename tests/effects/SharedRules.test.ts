@@ -1,4 +1,4 @@
-// Red tests for the shared rule spine (shared-rules.md §2, §5, §6, §11, §13;
+// Red tests for the shared rule spine (shared-rules.md §2, §5, §6;
 // application-and-ui.md §6.1, §9). All phase systems are injected fakes.
 import { describe, expect, it } from 'vitest';
 import { createEffectApplier } from '../../src/core/effects/EffectApplier';
@@ -7,7 +7,6 @@ import type { GameEvent } from '../../src/core/events/GameEvent';
 import { FakeRandom } from '../fixtures/persistence';
 import {
   eventTypes,
-  FIXED_TURN,
   HAZARD_ID,
   hazard,
   loadConditionEvaluatorFactory,
@@ -64,6 +63,7 @@ describe('shared reaction pipeline (shared-rules.md §2, §5)', () => {
     const createHazards = await loadHazardSystemFactory();
     const createPuzzles = await loadPuzzleSystemFactory();
     const state = mechanicsState({
+      turn: 1,
       flags: { 'door-unlocked': true },
       puzzles: { [PUZZLE_ID]: { phase: 'unsolved' } },
       schedule: [
@@ -122,6 +122,7 @@ describe('shared reaction pipeline (shared-rules.md §2, §5)', () => {
 
     expect(trace).toEqual(['npcs', 'hints']);
     expect(eventTypes(events)).toEqual([
+      'scheduled',
       'message',
       'hazard-triggered',
       'message',
@@ -130,9 +131,15 @@ describe('shared reaction pipeline (shared-rules.md §2, §5)', () => {
       'puzzle-solved',
       'topic-completed',
     ]);
-    expect(events.every((event) => 'type' in event && !('kind' in event))).toBe(
-      true,
-    );
+    // Every returned item is a GameEvent (carries `type`, never an Effect's
+    // bare `kind`); the one canonical event whose payload includes `kind` is
+    // the fire-time `scheduled` event (P-16: {eventId, kind, remainingTurns}).
+    expect(
+      events.every(
+        (event) =>
+          'type' in event && (event.type === 'scheduled' || !('kind' in event)),
+      ),
+    ).toBe(true);
     expect(state.player.lives).toBe(2);
   });
 
@@ -194,7 +201,7 @@ describe('shared reaction pipeline (shared-rules.md §2, §5)', () => {
     const createComposedReaction = await loadComposedReactionFactory();
     const createEvaluator = await loadConditionEvaluatorFactory();
     const createHazards = await loadHazardSystemFactory();
-    const state = mechanicsState({ turn: FIXED_TURN });
+    const state = mechanicsState({ turn: 0 });
     const sourceId = 'hazard-cascade-source';
     const enabledId = 'hazard-cascade-enabled';
     // The first hazard's set-flag emits a non-message event, which is the only

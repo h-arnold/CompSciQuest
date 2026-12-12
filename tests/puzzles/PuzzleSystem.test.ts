@@ -1,5 +1,5 @@
 // Red tests for puzzle phases, action-flag requirements, completion and
-// cascades (puzzles.md §3, §5, §7; shared-rules.md §2, §11, §13;
+// cascades (puzzles.md §3, §5, §7; shared-rules.md §2;
 // application-and-ui.md §9, §10). Every collaborator is an injected fake.
 import { describe, expect, it } from 'vitest';
 import type { ContentBundle } from '../../src/content/ContentBundle';
@@ -460,6 +460,7 @@ describe('puzzle completion and ordering (puzzles.md §3)', () => {
 
   it('Z-STATE-01: a hazard teleport and flag reset leave an active puzzle active', async () => {
     const state = mechanicsState({
+      turn: 0,
       flags: { 'trap-armed': true },
       puzzles: { [PUZZLE_ID]: { phase: 'active' } },
     });

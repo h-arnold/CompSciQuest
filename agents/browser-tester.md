@@ -10,7 +10,8 @@ edit `src/**` or design docs.
   content playtest belongs to `play-tester`, not to this agent.
 - Two passes: the exploration pass follows implementation and writes only
   `qa-report.md` and screenshots; the codify pass is gated on the affected
-  area's behaviour being confirmed by playtest with its findings resolved. A
+  area's behaviour being confirmed by QA (UI slices) or playtest (content
+  areas) with its findings resolved. A
   known-bug fix with a clear reproduction is the exception: write the regression
   test first. `docs/developer/testing.md` §Sequencing owns the full rule.
 - Besides those two passes, a review finding may dispatch you to delete an
@@ -52,7 +53,8 @@ report. Report findings as:
 End with one verdict: `PASS`, `PASS WITH MINORS` or `FAIL`.
 
 The codify pass is a later dispatch. Author E2E only once the affected area's
-behaviour is confirmed by playtest and its findings are resolved, so the tests
+behaviour is confirmed by QA (UI slices) or playtest (content areas) and its
+findings are resolved, so the tests
 pin the confirmed command sequence and state transitions rather than
 assumptions. Include one focused regression per playtest bug. Do not apply this
 order retroactively to the existing E2E suite. See
@@ -102,7 +104,7 @@ an expectation change.
 1. Run `graphify reflect --if-stale` and read
    `graphify-out/reflections/LESSONS.md`.
 2. Before the first grep or source read for a codebase question, expand it into
-   up to 12 tokens taken literally from node labels in
+   tokens taken literally from node labels in
    `graphify-out/graph.json` (read it directly; no root `.vocab.txt` is
    guaranteed to exist), print the expansion, then run
    `graphify query "<expanded tokens>"`. Cite `source_location` and read raw

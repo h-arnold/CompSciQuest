@@ -471,7 +471,7 @@ topics:
       their Boolean notation (the study's truth table and the operators' trial
       clues), assess them in seven quizzes (24 questions) and apply them in ten
       puzzles. The full prose and PCK reviews passed and the V4 trace records
-      the completion path in walkthrough.md section 8.
+      the completion path in walkthrough.md section 6.
     roomIds:
       [
         room-entrance-hall,

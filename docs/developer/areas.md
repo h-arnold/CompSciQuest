@@ -5,7 +5,7 @@ the authoring rules for that content: the scene the player should experience
 comes first, and the runtime contract serves it. The `writer` must read it
 in full before beginning work; its brief is only a workflow checklist.
 Rules are cited by ID from their owning documents; the W1–W7 workflow lives in
-[content-editor.md](../../.opencode/agents/content-editor.md). [Narrative
+[content-editor.md](../../agents/content-editor.md). [Narrative
 principles](../content/narrative-principles.md) owns readability, the
 shared register and the harm floor; [pattern-log.md](../content/pattern-log.md)
 owns confirmed prose patterns.
@@ -22,41 +22,35 @@ description and the affordances before writing exits, flags or `topicIds`; those
 fields must serve the scene. The MUST/SHOULD/MUST NOT labels and finding severity
 are defined under [review labels](content-toolchain.md#review-labels).
 
-Apply the rules in this reading order: N4/N5; N8; N6; N1/N2/N11; D2/D3/D4.
-Resolve a conflict in favour of the rule earlier in that order.
+Apply the rules in this reading order: N4/N5; N8; N6;
+N1/N2/N3/N11; D2/D3/D4. N3 is owned by
+[Pillars (N3)](../content/world-design.md#pillars-n3). Resolve a conflict in
+favour of the rule earlier in that order.
 
-A brief must supply the area premise at this depth: physical logic, pillars
-served, the room cluster and each room's purpose, the resident cast or its
-absence, the sensory palette, the spec topics or the statement that it teaches
-none, the area's problem and its first signpost, the arc statement and each
-room's beat (N11,
-[world-design.md](../content/world-design.md#area-narrative-arcs-n11)), and the
-hazard selection. A one-line index purpose is not enough to brief a writer.
+A brief missing the premise items listed under design stages (W1) in
+[content-editor.md](../../agents/content-editor.md#design-stages-w1w2) is
+`BLOCKED` (§9.2).
 
-The area is designed before it is written. The premise, the room cluster and
-the area's hazards are settled in the area design stage, and the key items
-follow the pinned puzzle goals, so a writer is never asked to invent the shape
-of the place. See the
-[design stages](../../.opencode/agents/content-editor.md#design-stages-w1w2).
-
-| ID  | Test                   | MUST                                                                                                                                                                                           | SHOULD                                                                                                                                                                                                                                              | MUST NOT                                                                   | Related |
-| --- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------- |
-| N4  | Voice                  | Write in second person, present tense and the shared register. Failure text, refusals and unmatched commands stay in voice.                                                                    | Give each room one concrete image rather than a stack of adjectives; bind each exit to a named landmark and keep a room's description stable across state changes, with a variant only where the base prose would otherwise assert something false. | Use first person, past tense, or a labelled inventory in place of a scene. | N5, A1  |
-| N5  | Feedback for every act | Give every submitted command text with new information: a clue, a sensory detail or a character reaction.                                                                                      | Make a wrong-target `use` answer in world and point back to a clue.                                                                                                                                                                                 | Write a bare "you can't", "nothing happens" or parser-style refusal.       | N4      |
-| N8  | Prose length           | Keep each room description to at most two paragraphs.                                                                                                                                          | Aim for 150–200 words as the usual case. Add extra detail and texture through items and NPC comments, not by lengthening the room description.                                                                                                      | Pad a room to hit a word count or write a wall of text in a key node.      | N4      |
-| N6  | Fair gates             | Give each locked exit an in-fiction justification and at least two clues discoverable before the gate is needed, placed in room, item or NPC text. Use only agreed verbs and registered nouns. | Put a clue where the player naturally looks next to the blocker.                                                                                                                                                                                    | Build a maze, a guess-the-verb trap or a guess-the-noun trap.              | N7, D2  |
-| D2  | IDs and aliases        | Take every ID and alias from the brief and authored cards; propose new ones for editor approval; `content-ids` enforces unique IDs, scoped aliases and the fixed prefix set.                   | Group aliases with the artefact they name; [application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature) owns alias identity.                                                                                             | Reuse an alias from another area or invent an id outside the brief.        | D1      |
-| D3  | Runtime shape          | Use the exact field names from [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions); omit optional fields. Prose uses block scalars.                    | Set `portable` from real-world plausibility.                                                                                                                                                                                                        | Set `null` or `undefined` on an optional field, or author `roomIds`.       | D4      |
-| D4  | Authoring metadata     | Keep `interesting`, `useNotes` and clues under `authoring:`. A room's `topicIds` stay beside the room, not under `authoring:`.                                                                 | State in `useNotes` which action sets which flag.                                                                                                                                                                                                   | Expect authoring keys to reach the runtime bundle.                         | D3      |
+| ID  | Test                   | MUST                                                                                                                                                 | SHOULD                                                               | MUST NOT                                                                   | Related |
+| --- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------- |
+| N4  | Voice                  | Write in second person, present tense and the shared register, including failure text, refusals and unmatched commands.                              | Give each room one concrete image rather than a stack of adjectives. | Use first person, past tense, or a labelled inventory in place of a scene. | N5, A1  |
+| N5  | Feedback for every act | Give every submitted command text with new information: a clue, a sensory detail or a character reaction.                                            | Make a wrong-target `use` answer in world and point back to a clue.  | Write a bare "you can't", "nothing happens" or parser-style refusal.       | N4      |
+| N8  | Prose length           | Keep each room description to at most two paragraphs.                                                                                                | Aim for 150–200 words as the usual case.                             | Pad a room to hit a word count or write a wall of text in a key node.      | N4      |
+| N6  | Fair gates             | Give each locked exit at least two clues discoverable before the gate is needed, placed in room, item or NPC text.                                   | Put a clue where the player naturally looks next to the blocker.     | Build a maze, a guess-the-verb trap or a guess-the-noun trap.              | N7, D2  |
+| D2  | IDs and aliases        | Take every ID and alias from the brief and authored cards.                                                                                           | Group aliases with the artefact they name.                           | Reuse an alias from another area or invent an id outside the brief.        | D1      |
+| D3  | Runtime shape          | Use the exact field names from [application-and-ui.md §3.2](application-and-ui.md#32-world-area-room-and-item-definitions) and omit optional fields. | Set `portable` from real-world plausibility.                         | Set `null` or `undefined` on an optional field, or author `roomIds`.       | D4      |
+| D4  | Authoring metadata     | Keep `interesting`, `useNotes` and clues under `authoring:`, with a room's `topicIds` beside the room.                                               | State in `useNotes` which action sets which flag.                    | Expect authoring keys to reach the runtime bundle.                         | D3      |
 
 A room description may open with a setup sentence or a character beat before the
 technical payload. The room must be clear as a whole. Do not force every
-sentence to carry a clue.
+sentence to carry a clue. Bind each exit to a named landmark in the description
+and keep the description stable across state changes.
 
 **Example — a gate with two placed clues.** The notice reads "Storfa — staff
 only" and a sticky key is pinned beside it; `EXAMINE key` says it fits the
 cupboard; `USE key on cupboard` sets `store-open`, the gate's requirement. The
-player has two things to try without a menu label.
+player has two things to try without a menu label. The notice is the locked
+exit's in-fiction justification, stated before the gate is needed.
 
 **Non-example — a labelled inventory.** "Items here: switch gauge, foreman. You
 can talk to the foreman." That names interactables out of character and breaks
@@ -112,9 +106,9 @@ A room description should name several concrete things worth looking at. Some
 items exist only to be examined: they earn their place with a vivid, specific
 description and must not obscure a gate clue, use an unregistered noun or imply
 they are required (D2, N6). Decorative items are never scoreable and never gate
-progress. Set `portable` from real-world plausibility — fixed scenery stays put,
-small props can be carried — and answer a refused `TAKE` in world (N5), never
-with a parser-style denial.
+progress. Add extra detail and texture through items and NPC comments, not by
+lengthening the room description, and use only agreed verbs and registered
+nouns (N6).
 
 The writer may add further examinable props that do not conflict with the
 plot, puzzles, gates or existing aliases. Mark each new ID and alias
@@ -126,17 +120,9 @@ so an unapproved collision fails validation.
 
 ### Confirmed patterns
 
-The two patterns below are confirmed in
-[pattern-log.md](../content/pattern-log.md)
-and must be applied in room briefs.
-
-- **Flair before the fact.** Give one concrete sensory or character beat before
-  the technical payload, so the reader has a reason to stay.
-- **Presence, not labels.** `describeRoom()` emits only the title and
-  description, so prose is the only in-world route to an interactable. Name a
-  registered noun in a physical clause and show an NPC doing something in the
-  scene; never add an "Items here" line. Keep H1 telegraph strings and N6 clue
-  strings byte-identical when a room is re-briefed.
+Apply the confirmed patterns in [pattern-log.md](../content/pattern-log.md):
+[Flair before the fact](../content/pattern-log.md#flair-before-the-fact) and
+[Presence, not labels](../content/pattern-log.md#presence-not-labels).
 
 ## 1. Scope
 
@@ -169,7 +155,9 @@ remains the in-world denial shown when the player tries a shut exit. An item's
 its starting owner; afterwards ownership lives on Player, NPC or Room state. A
 portable item or an undeclared ID fails `content-ids`
 ([content-toolchain.md §4](content-toolchain.md#4-validation)). `refusalText` is
-optional and omitted when the default refusal is enough.
+optional and omitted when the default refusal is enough. `describeRoom()` emits
+the title, description and the exits list — never items or NPCs, so prose is the
+only in-world route to an interactable.
 
 ### The duck collectible
 
@@ -185,10 +173,11 @@ fact.
 
 - Every teaching area carries exactly one unique, collectable duck: a named
   item with a one- or two-sentence description. Navigation-only concourse
-  areas carry no duck.
-- The collection varies in material (rubber, resin, wood) and feature (wellies,
-  wheels), so the ducks read as one teacher's hoard rather than a repeated
-  prop.
+  areas carry no duck. Areas authored before this rule (`entry-interface`,
+  `network-hub`) currently carry none.
+- The collection varies in material (rubber, resin, wood) and features such as
+  wellies or wheels, so the ducks read as one teacher's hoard rather than a
+  repeated prop.
 - A duck is delivered in one of three ways: hidden in a container that must be
   opened, handed over by an NPC, or left in a room to be found. The item, its
   aliases, its description and its `authoring:` block live in the card of the
@@ -207,7 +196,8 @@ by [storage-schema.md §3.3](storage-schema.md#33-invariants).
 
 Room `topicIds` are authoring references used by the gates and coverage mapping;
 the generator does not copy them into `RoomDefinition`. A room scores on first
-visit through its own `score`; authors declare the value but never award it
+visit through its own `score` only when at least one room-mapped topic is
+covered with evidence; authors declare the value but never award it
 ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)).
 
 ## 5. Integration points
@@ -231,65 +221,63 @@ raw cards and the generated bundle. Target existence stays with `content-ids`.
 
 `rooms.yaml` holds the area `definition`, at most one `worlds` entry, and the
 `rooms` and `items` collections. One file per area; an artefact goes in the card
-of the area that uses it. This is a partial excerpt; generation is owned by
+of the area that uses it. This is a partial excerpt from the approved
+`network-hub` card (`docs/content/network-hub/rooms.yaml`), with long
+descriptions shortened; generation is owned by
 [content-toolchain.md](content-toolchain.md).
 
 ```yaml
 kind: area
-areaId: 1-1-computer-architecture
-status: draft
-topicIds: [cpu-components, fetch-decode-execute]
+areaId: network-hub
+status: approved
 
 definition:
-  id: area-1-1-computer-architecture
-  worldId: world-1-computer-architecture
-  name: Computer Architecture
-  startRoomId: room-cpu-lab # runtime level start for hazards and quiz failures
+  id: area-network-hub
+  worldId: world-wjec-gcse-computer-science-2025-spec
+  name: The Network Hub
+  startRoomId: room-network-hub
   lives: 3
-  authoring:
-    arc: >-
-      The problem, the stakes, the key NPC or place, and the signpost.
 
-worlds:
-  - id: world-1-computer-architecture
-    name: Computer Architecture
-    areaIds: [area-1-1-computer-architecture]
-    startAreaId: area-1-1-computer-architecture
-    lives: 3
+# A world is declared once, by the area whose startAreaId it names (D3).
+# This area is not that owner: it sets only definition.worldId and omits worlds.
 
 rooms:
-  - id: room-cpu-lab
-    title: The CPU Lab
-    description: >-
-      ... # at most two paragraphs, usually 150–200 words, second person present (N4, N8)
-    topicIds: [cpu-components]
+  - id: room-network-hub
+    title: The Network Hub
+    description: |
+      Around you, brass sockets crowd the hub, each with a little label, all
+      humming one low note. ...
+    topicIds: []
     exits:
-      - direction: north
-        to: room-memory-vault
       - direction: west
-        to: room-bus-way
-        conditions:
-          - { kind: flag-set, flag: bus-mapped }
-    score: 0 # first-visit award; 0 when not scoreable
-    scenery:
-      - id: scenery-cpu-rack
-        aliases: [rack, server rack]
-        description: >-
-          A rack of server units, their status lights blinking in the dark.
+        to: room-arrival
+      - direction: east
+        to: room-1-2-concourse
+      - direction: north
+        to: room-1-4-concourse
+      - direction: south
+        to: room-assistance-intake
+        stateText: { open: Optional tutorial }
+      - direction: in
+        to: room-1-6-concourse
+    score: 0
     authoring:
-      interesting: The sensory and affordance hook.
+      interesting: >-
+        A worn bank of labelled sockets hums beneath the AI's 'on the record'
+        boast. ...
 
 items:
-  - id: item-register-cache
-    name: register cache
-    aliases: [cache, registers]
-    portable: true
-    # refusalText: ... # optional; omit when absent or empty
+  - id: item-port-label
+    name: port label
+    aliases: [port label, live port]
+    portable: false
     description: >-
-      ...
-    initialRoom: room-cpu-lab # starting owner; ownership is a Player/NPC/Room property
+      A small port label fixed to the east socket, its paper yellowed at the
+      corners. ...
+    initialRoom: room-network-hub
     authoring:
-      useNotes: Which action sets which flag.
+      useNotes: >-
+        Purely decorative and examinable only. ...
 ```
 
 `scenery` is a room-card field, optional and omitted when a room declares none.
@@ -338,16 +326,13 @@ enumerator, with no new selection mechanism. The runtime contract is owned by
 the card shape by [content-toolchain.md §2](content-toolchain.md#2-authoring-format).
 
 An item may also carry an optional `targetedUses` array for a targeted
-`use <item> on <target>` that applies authored effects. The item card author supplies
-the entries and their prose. Each entry has a `targetId` naming an item ID and
-a `roomId`, may list `requires` flag names and supplies an `effects` array drawn
-from the pinned `Effect` union
-([shared-rules.md §5](shared-rules.md#5-effect-and-effectapplier)). The field shape
-is fixed by the schema ([content-toolchain.md §2](content-toolchain.md#2-authoring-format))
-and the runtime behaviour is owned by
+`use <item> on <target>` that applies authored effects. Declare each entry on
+the item card with IDs from the brief; the example identifiers are
+placeholders. Shape:
+[`targetedUseShape` in `tools/content/schema/shapes.ts`](../../tools/content/schema/shapes.ts)
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)); runtime
+behaviour:
 [application-and-ui.md §5.1](application-and-ui.md#51-door-and-container-verbs).
-The identifiers in the example are placeholders. Authored cards use their own
-IDs from the brief.
 
 ```yaml
 targetedUses:
@@ -359,50 +344,39 @@ targetedUses:
 ```
 
 An item may also carry an optional `targetedPuts` array for a
-`put <item> into <target>` interaction. Every row is declared on the target
-item: `itemId` names the put item and an omitted `itemId` matches any item, and
-`roomId` is required. A row may carry `effects`, `text`, `speaksItemText`,
-`speaksTargetText` and `destroysItem`. The schema fixes the shape
+`put <item> into <target>` interaction. Declare every row on the target item;
+an omitted `itemId` matches any item. Shape:
+[`targetedPutShape` in `tools/content/schema/shapes.ts`](../../tools/content/schema/shapes.ts)
 ([content-toolchain.md §2](content-toolchain.md#2-authoring-format));
-resolution and precedence are owned by
-[application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature)
-and item protection by [§5.1](application-and-ui.md#51-door-and-container-verbs).
+resolution and precedence:
+[application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature),
+item protection:
+[§5.1](application-and-ui.md#51-door-and-container-verbs).
 
-An item may also declare an openable fixture. `fixture` is `door` or
-`container`: a container reveals its held contents when opened, while a door
-speaks the plain open line. A fixture is lockable by default (`lockable: true`)
-and a lockable fixture starts locked (`locked: true`). `lockable: false` removes
-the lock and wins over `locked: true`; `locked: false` starts it unlocked at new
-game. `unlockedBy` lists the carried items that turn the lock: omit it and any
-carried item unlocks, declare `[]` and the lock accepts nothing. Every listed ID
-names a declared item other than the declaring item, with no duplicates.
-`unlockText` is the success line. `unlockNudge` is the reply for a bare
-`unlock <target>` and is valid only on an item that declares `unlockedBy`.
+An item may also declare an openable fixture (`door` or `container`). Keep the
+lock fields coherent: `lockable: false` wins over `locked: true`; omit
+`unlockedBy` and any carried item unlocks, declare `[]` and the lock accepts
+nothing; `unlockNudge` is valid only on an item that declares `unlockedBy`.
+Shape:
+[`itemShape` in `tools/content/schema/shapes.ts`](../../tools/content/schema/shapes.ts)
+([content-toolchain.md §2](content-toolchain.md#2-authoring-format)); handler
+and reply contract:
+[application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature).
 
 ```yaml
 fixture: container
 unlockedBy: [<accepted-key-item-id>]
 ```
 
-The schema fixes the shape
-([content-toolchain.md §2](content-toolchain.md#2-authoring-format)); the
-handler and reply contract are owned by
-[application-and-ui.md §5.2](application-and-ui.md#52-verb-table-and-handler-signature).
-
 ## 8. Reviewer and playtest checks
 
-`content-critic` applies the table above, checks that every gate has two clues
-placed where the player can find them, that the start room or first cluster
-signposts the area's problem (N11), and verifies the V4 trace names every room
-and exit. It also retells the arc from `definition.authoring.arc` and the rooms:
-every room changes something, the pressure escalates rather than repeats, the
-problem signposted is the one resolved, the payoff was planted, and the ending
-is a scene rather than a flag. `pck-reviewer` checks course facts and flags prose
-that garbles or truncates the teaching; sentence-level readability is
-`content-critic`'s. `play-tester` confirms in W7 that clue locations are
-discoverable, that no room relies on a label or a guess-the-noun trap, that the
-problem is understood before the first gate and that the ending reads as a
-changed place.
+`content-critic` applies the rule table in
+[Write the room first](#write-the-room-first), verifies the V4 trace names
+every room and exit, and retells the arc from `definition.authoring.arc`
+against the rooms (see [Plan the area arc](#plan-the-area-arc-n11)).
+`pck-reviewer` checks course facts and flags prose that garbles or truncates
+the teaching; sentence-level readability is `content-critic`'s. `play-tester`
+confirms clue discoverability in W7.
 
 ## 9. Agent acceptance
 
@@ -411,28 +385,14 @@ changed place.
 - Only `rooms.yaml` changed; document metadata is valid and every artefact is
   an entry in `definition`, `rooms` or `items` (and `worlds` where the area owns
   the world).
-- Each room has an id, title, second-person present-tense block-scalar
-  description of at most two paragraphs, usually 150–200 words unless extra
-  detail is warranted, `authoring.interesting`, at least one
-  `topicIds` entry (or `navigation-only`), and exits whose directions and
-  targets exist; optional fields are omitted.
-- Every gate names at least two discoverable clue placements; no maze and no
-  guess-the-verb or guess-the-noun trap.
-- The start room or first cluster signposts the area's problem (N11) through
-  room prose, a key NPC or an item, in plain in-world terms. The hook test
-  passes: after that room or cluster and any key NPC met there, a player can
-  say what is wrong and why they should care, without being told what the first
-  gate wants.
-- `definition.authoring.arc` records the arc statement: the problem, the
-  stakes, the key NPC or place, and the signpost. The rooms deliver the briefed
-  beat map (a small area may combine beats in one room), the pressure escalates,
-  the problem signposted is the one resolved, the player causes the turn, and the
-  aftermath is a scene rather than a flag.
+- Each room has an `id`, `title`, a block-scalar `description`,
+  `authoring.interesting`, at least one `topicIds` entry (or `topicIds: []`
+  with the navigation-only mark in `authoring:`), and exits whose directions
+  and targets exist; optional fields are omitted.
+- `definition.authoring.arc` is recorded.
 - `definition.startRoomId` is declared once and names an existing room; there is
   no `levelStart` key.
-- Every item sets `portable` by real-world plausibility and records in
-  `authoring.useNotes` the action that sets its flag; decorative items say so.
-  `refusalText` appears only where it adds in-world refusal text.
+- Every item sets `portable` and declares `authoring.useNotes`.
 - The final report names the file path, room and topic IDs, flagged assumptions
   and every proposed extra item with its ID, aliases and `portable` value.
 

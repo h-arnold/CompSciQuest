@@ -1,4 +1,4 @@
-// Canonical signature from application-and-ui.md §8.
+// Signature owned by this file: RuleEngine.check.
 // An empty array means the command is allowed.
 import type { ContentBundle } from '../../content/ContentBundle';
 import type { GameState } from '../GameState';

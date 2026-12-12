@@ -16,7 +16,7 @@ import {
   UNKNOWN_COMMAND_MESSAGE,
 } from './worldHandlers';
 
-// Canonical verb table (architecture.md §4, application-and-ui.md §5.1/§5.2).
+// Handler registry owned by this file (architecture.md §4).
 // One handler per command kind; handlers return effects and never mutate state.
 const HANDLERS: { readonly [K in Command['kind']]: CommandHandler } = {
   go: goHandler,

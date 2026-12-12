@@ -70,8 +70,8 @@ One slice at a time:
 1. `test-writer`: red tests and a red report for deterministic-core rows.
 2. `code-implementer`: the smallest green change, then `graphify update .`.
 3. You: `npm test`, `npm run typecheck`, `npm run lint` and scoped
-   `npx prettier --check`. `format:check` is not a gate. A red baseline stops
-   the slice.
+   `npx prettier --check`. `format:check` is not a slice-close gate; CI still
+   runs it repo-wide. A red baseline stops the slice.
 4. `code-reviewer`: `review.md`.
 5. `browser-tester` for a UI slice: QA report and screenshots. No E2E yet.
 6. Fix findings through the owner and re-run the affected check.

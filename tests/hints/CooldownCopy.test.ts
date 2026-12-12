@@ -4,8 +4,11 @@
 // anchor, counters and the rest of the state untouched.
 import { describe, expect, it } from 'vitest';
 import type { GameViewData } from '../../src/application/GameViewData';
+import { catalogueOf } from '../../src/content/Catalogue';
+import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { Command } from '../../src/core/commands/Command';
 import type { GameEvent } from '../../src/core/events/GameEvent';
+import type { HintSequence } from '../../src/core/hints/HintSequence';
 import {
   authoredBundle,
   authoredGame,
@@ -136,5 +139,138 @@ describe('W7F-HINT — ward ladder cooldown refusal copy', () => {
     expect(after.turn).toBe(before.turn + 1);
     expect(hasEvent(batch, 'hint-shown')).toBe(false);
     expect(hasEvent(batch, 'hint-penalty-applied')).toBe(false);
+  });
+});
+
+// P-06 (hints.md §3): a blocked refusal must name the true remaining wait,
+// max(1, N - (C - T) - 1), not the full window minus one. Seam justification:
+// the lowest reliable player-visible seam is the Game.submit path used above
+// and in HintFlow.test.ts (catalogueOf bundle override + resolve override), so
+// these cases pin emitted message text and persisted hint state, never the
+// private hintCooldownMessage/activeCooldown signatures. Shipped ladders are
+// N=2 in the ward (checked above) and N=3 in four 1-6 ladders; the synthetic
+// sequence below only varies cooldownTurns so N=3 and the N=1 boundary can be
+// driven deterministically.
+const P06_HINT_ID = 'hint-cooldown-test';
+
+function cooldownFixture(
+  cooldownTurns: number,
+  shownTurn: number,
+  currentTurn: number,
+): {
+  readonly batch: readonly GameEvent[];
+  readonly before: StateDto;
+  readonly after: StateDto;
+} {
+  const sequence: HintSequence = {
+    id: P06_HINT_ID,
+    targets: ['tutorial-mechanics'],
+    levels: [
+      {
+        level: 1,
+        text: 'First nudge text.',
+        unlock: { kind: 'all', of: [] },
+      },
+      {
+        level: 2,
+        text: 'Second nudge text.',
+        unlock: { kind: 'all', of: [] },
+      },
+    ],
+    cooldownTurns,
+  };
+  const bundle: ContentBundle = {
+    ...authoredBundle,
+    hints: catalogueOf([sequence]),
+  };
+  const command: Command = { kind: 'hint', targetId: P06_HINT_ID };
+  const state = authoredState({
+    roomId: 'room-relay-hall',
+    // Game.submit advances the turn before HintSystem reacts, so seed one
+    // turn behind the request turn under test.
+    turn: currentTurn - 1,
+    hints: {
+      [P06_HINT_ID]: { levelsShown: [1], lastShownTurn: shownTurn },
+    },
+    counters: { [`hints-shown:${P06_HINT_ID}`]: 1 },
+  });
+  const { game, storage } = authoredGame({
+    bundle,
+    state,
+    overrides: { resolve: () => command },
+  });
+  const before = readSave(game, storage).dto.state;
+  const batch = game.submit('hint');
+  const after = readSave(game, storage).dto.state;
+  return { batch, before, after };
+}
+
+function expectBlockedRefusal(
+  result: ReturnType<typeof cooldownFixture>,
+  shownTurn: number,
+): string {
+  const messages = messageEvents(result.batch);
+  expect(messages).toHaveLength(1);
+  const text = messages[0]?.text ?? '';
+  expect(text).toContain('one more ordinary command');
+  expect(hasEvent(result.batch, 'hint-shown')).toBe(false);
+  expect(hasEvent(result.batch, 'hint-penalty-applied')).toBe(false);
+  expect(result.after.hints).toEqual(result.before.hints);
+  expect(result.after.hints[P06_HINT_ID]?.lastShownTurn).toBe(shownTurn);
+  expect(result.after.hints[P06_HINT_ID]?.levelsShown).toEqual([1]);
+  expect(result.after.counters[`hints-shown:${P06_HINT_ID}`]).toBe(1);
+  return text;
+}
+
+describe('P-06 — hint cooldown true remaining wait (hints.md §3)', () => {
+  const T = 10;
+
+  it('P-06: N=3 at T+1 names one more ordinary command, not two', () => {
+    const result = cooldownFixture(3, T, T + 1);
+    const text = expectBlockedRefusal(result, T);
+    expect(text).not.toContain('2 more ordinary commands');
+    expect(text.match(/ordinary command/giu) ?? []).toHaveLength(1);
+  });
+
+  it('P-06: N=3 at T+2 still names the minimum one more ordinary command', () => {
+    const result = cooldownFixture(3, T, T + 2);
+    const text = expectBlockedRefusal(result, T);
+    expect(text).not.toContain('2 more ordinary commands');
+  });
+
+  it('P-06: N=3 at T+3 shows the next level with no refusal', () => {
+    const result = cooldownFixture(3, T, T + 3);
+    expect(result.batch).toContainEqual({
+      type: 'hint-shown',
+      hintId: P06_HINT_ID,
+      level: 2,
+      text: 'Second nudge text.',
+    });
+    expect(messageTexts(result.batch).join(' ')).not.toContain(
+      'Think about it for a moment.',
+    );
+    expect(result.after.hints[P06_HINT_ID]?.levelsShown).toEqual([1, 2]);
+    expect(result.after.hints[P06_HINT_ID]?.lastShownTurn).toBe(T + 3);
+  });
+
+  it('P-06 boundary: N=2 at elapsed 1 keeps the existing refusal text', () => {
+    const result = cooldownFixture(2, T, T + 1);
+    const text = expectBlockedRefusal(result, T);
+    expect(text).toBe(REFUSAL);
+  });
+
+  it('P-06 boundary: N=1 never blocks the next turn', () => {
+    const result = cooldownFixture(1, T, T + 1);
+    expect(result.batch).toContainEqual({
+      type: 'hint-shown',
+      hintId: P06_HINT_ID,
+      level: 2,
+      text: 'Second nudge text.',
+    });
+    expect(messageTexts(result.batch).join(' ')).not.toContain(
+      'Think about it for a moment.',
+    );
+    expect(result.after.hints[P06_HINT_ID]?.levelsShown).toEqual([1, 2]);
+    expect(result.after.hints[P06_HINT_ID]?.lastShownTurn).toBe(T + 1);
   });
 });

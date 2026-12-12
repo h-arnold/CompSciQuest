@@ -28,11 +28,11 @@ worth promoting.
 - First noticed in: `hints.yaml` and arrival and NPC prose.
 - Why it works: one concrete sensory or character beat before the technical
   payload gives the reader a reason to stay, while the term still carries the
-  marks and the gloss carries the meaning. It also stops the "not X, but Y" frame
-  becoming the world's default rhythm.
-- Example: "One paper finger taps the mark beside your name." The beat closes the
-  `room-arrival` description, ahead of the generated location line that carries
-  the wayfinding.
+  marks and the gloss carries the meaning. See the repetition rule in
+  [narrative-principles.md §2](narrative-principles.md#2-register-and-voice).
+- Example: "One paper finger taps the mark." The beat sits in the prose
+  paragraph of the `room-arrival` description, before the static guidance
+  bullets that follow it.
 - Non-example: "It offers an east route, not a door." / "The machine offers routes
   through the work, not around it." The contrast does all the work and the scene
   stays flat.
@@ -41,16 +41,19 @@ worth promoting.
 ## Presence, not labels
 
 - Status: confirmed
-- First noticed in: Switchyard rooms whose resident item or NPC was absent from
-  the room description, including `room-switch-floor` and `room-hex-deck`.
-- Why it works: `describeRoom()` emits only the room title and description, so the
-  prose is the player's only in-world way to find an interactable. A registered
+- First noticed in: Relay Tower rooms whose resident items and NPCs are named
+  in the room description prose, including `room-relay-hall`.
+- Why it works: `describeRoom()` emits the title, description and exits list,
+  never items or NPCs, so the prose is the player's only in-world route to an
+  interactable. A registered
   noun in a physical clause, and an NPC doing something in the scene, make them
   discoverable without a menu or an out-of-character label.
-- Example: "A brass gauge hangs by the belt, needle at red. The foreman checks the
-  clicks." The player has two things to try, with no "Items here" line.
-- Non-example: "Items here: switch gauge, foreman. You can talk to the foreman."
-  That is a labelled inventory, not a world.
+- Example: "Beside the bins, the bin warden holds a type legend and says, 'A
+  switch is a Boolean, a whole number is an integer. Right bin, right sample.'
+  The legend names five kinds, one for every sample." The player has two things
+  to try, with no "Items here" line.
+- Non-example: "Items here: type legend, bin warden. You can talk to the bin
+  warden." That is a labelled inventory, not a world.
 - Use in: all room descriptions. Keep H1 telegraph strings and N6 clue strings
   byte-identical. Room length follows
   [areas.md N8](../developer/areas.md#write-the-room-first). Formatting
@@ -59,12 +62,11 @@ worth promoting.
 
 ## Cross room concept links
 
-- Status: provisional
+- Status: confirmed
 - First noticed in: the Relay Tower reauthoring brief.
-- Why it works: one decision so far, not yet through a playtest, so this is an
-  observation rather than a confirmed pattern. A resident may send the player to
-  another room to connect two spec topics, so teaching and retrieval are not
-  confined to that actor's own room.
+- Why it works: A resident may send the player to another room to connect two
+  spec topics, so teaching and retrieval are not confined to that actor's own
+  room.
 - Example: a `room-mark-racks` resident sends the player back to the earlier
   `room-counting-deck` to connect a stored character code to the binary pattern
   taught there. The trip teaches a real link between `character-representation`
@@ -73,8 +75,7 @@ worth promoting.
 - Non-example: sending the player to an earlier room to fetch a token that opens
   a gate back in the current room. Nothing is taught about how the two topics
   connect. That is a fetch errand, not a concept link.
-- Use in: Relay Tower room, NPC and puzzle cards. The pattern stays provisional
-  until W7 playtest.
+- Use in: Relay Tower room, NPC and puzzle cards.
 
 Additional constraints for a cross room task:
 

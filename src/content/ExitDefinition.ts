@@ -1,6 +1,7 @@
 // DESIGN-OWNED GAP: referenced by application-and-ui.md §3.2 (RoomDefinition)
 // but not defined there; the design docs own a later canonical definition.
-// Mirrors the canonical Exit contract in §8: direction, target and preconditions.
+// Contract owned by this file: mirrors Exit in src/core/Exit.ts
+// (direction, target and preconditions).
 import type { Direction } from '../types/domain';
 import type { Condition } from '../core/rules/Condition';
 import type { LocationState } from '../core/locations/LocationState';

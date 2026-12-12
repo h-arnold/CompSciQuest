@@ -1,4 +1,4 @@
-// Canonical view-model from application-and-ui.md §7.2.
+// View-model owned by this file: the DTOs panels read via Game.getViewData().
 // The UI presents these values; it never computes scores or resolves rules.
 import type { Position } from '../types/domain';
 import type { SpecStatus } from '../core/scoring/SpecTopic';

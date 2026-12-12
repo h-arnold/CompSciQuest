@@ -1,11 +1,7 @@
 # AGENTS.md
 
 CompSciQuest is a Zork-style text adventure shipped as a **static HTML site on
-GitHub Pages**. All game state and saves live in **browser storage**; there is
-no backend and no server-side state. Saves must import and export as a JSON file
-containing the full save details. Vite builds the site, Vitest covers game logic
-and Playwright covers browser flows, especially storage and JSON save/load. Code
-lives in `src/`, unit tests in `tests/` and browser flows in `e2e/`.
+GitHub Pages**.
 
 `package.json` is the source of truth for commands; never invent a build or test
 command. Linked docs own their subjects; this file states only what an agent
@@ -15,13 +11,15 @@ must apply while acting.
 
 - **Static output only.** No runtime server and no server-side saves.
   Persistence is browser storage plus JSON import/export.
-- **All game content is authored in `docs/content/`.** If code must hold new content to make something work, **you must** stop and hand back to the user to design a content-generator extension.
+- **All game content is authored in `docs/content/`.**
+- If code must hold new content to make something work, **you must** stop and
+  hand back to the user to design a content-generator extension.
 - Code holds only generated catalogues, never hand-authored game content.
 - **Cap source and test files at 600 lines**, enforced by the `max-lines` ESLint
   rule. Split by domain or responsibility, never by line count, and never
   suppress the rule. If one domain needs more than two files, put them in a
-  subfolder where the original lived (for example, `src/core/Hazards.ts` becomes
-  `src/core/hazards/`).
+  subfolder where the original lived (a module file becomes a same-named
+  subfolder).
 - **Use the flat ESLint config** (`eslint.config.js`); never add `.eslintrc*`
   files.
 - **Match Vite `base` to the GitHub Pages subpath** (`/CompSciQuest/`), or built
@@ -48,15 +46,20 @@ must apply while acting.
 
 ### Agents and ownership
 
-| Agent              | Owns                                                                                                              | Scratchpad output                                   |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `test-planner`     | `branch-matrix.md` only                                                                                           | `branch-matrix.md`                                  |
-| `test-writer`      | `tests/**` (deterministic-core slices)                                                                            | `slices/<id>/red-report.md`                         |
-| `code-implementer` | `src/**`, `index.html`, `package.json`, `vite.config.ts`, `tools/content/**`                                      | `slices/<id>/implementation.md`                     |
-| `code-reviewer`    | None; read-only                                                                                                   | `slices/<id>/review.md`                             |
-| `browser-tester`   | `e2e/**`, `playwright.config.ts`                                                                                  | `slices/<id>/qa-report.md` and screenshots          |
-| `play-tester`      | Root `PLAYTEST*.md` and `playtest-*.png`; W7 playtest report and screenshots named in the brief                   | playtest findings and screenshots                   |
-| `docs`             | All documentation: `docs/developer/**`, `docs/content/**`, root `README.md`, `AGENTS.md`, agent instruction files | `docs-audit/` findings and reviews (reconcile only) |
+| Agent              | Owns                                                                                                                                                                                                                                           | Scratchpad output                                   |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `code-lead`        | Slice order, dispatch, acceptance and commit; trivial `src/**` edit (≤5 lines)                                                                                                                                                                 | —                                                   |
+| `content-editor`   | Content facts in `spec-topics.yaml`, `walkthrough.md`, `topics/`, `world-design.md` and `pattern-log.md`; content workflow                                                                                                                     | `content/<area-id>/<kind>-status.md`                |
+| `test-planner`     | `branch-matrix.md` only                                                                                                                                                                                                                        | `branch-matrix.md`                                  |
+| `test-writer`      | `tests/**` (deterministic-core slices)                                                                                                                                                                                                         | `slices/<id>/red-report.md`                         |
+| `code-implementer` | `src/**`, `index.html`, `package.json`, `vite.config.ts`, `tools/content/**`, `tools/sync-vibe.ts`                                                                                                                                             | `slices/<id>/implementation.md`                     |
+| `code-reviewer`    | None; read-only                                                                                                                                                                                                                                | `slices/<id>/review.md`                             |
+| `browser-tester`   | `e2e/**`, `playwright.config.ts`                                                                                                                                                                                                               | `slices/<id>/qa-report.md` and screenshots          |
+| `play-tester`      | Root `PLAYTEST*.md` and `playtest-*.png`; W7 playtest report and screenshots named in the brief                                                                                                                                                | playtest findings and screenshots                   |
+| `writer`           | Brief-named `docs/content/**/*.yaml` only                                                                                                                                                                                                      | —                                                   |
+| `content-critic`   | None; read-only                                                                                                                                                                                                                                | Review report in the brief-named scratchpad path    |
+| `pck-reviewer`     | None; read-only                                                                                                                                                                                                                                | Review report in the brief-named scratchpad path    |
+| `docs`             | All documentation: `docs/developer/**`, `docs/content/**`, root `README.md`, `AGENTS.md`, agent instruction files; except coverage facts in `docs/content/spec-topics.yaml` (content-editor's decision) and design decisions in cards (user's) | `docs-audit/` findings and reviews (reconcile only) |
 
 Agent instructions are single-sourced in `agents/<name>.md`; shared config in
 `opencode.json`, which is user-owned: propose changes, never apply them.
@@ -77,24 +80,24 @@ its exact output path; no agent invents one.
 
 1. `code-lead` dispatches `test-planner` to create or extend the branch matrix.
    Every row must cite a canonical document section; no behaviour is invented.
-2. Brief workers in order: `test-writer` (red Vitest tests for named matrix IDs,
-   deterministic-core slices only), `code-implementer` (smallest compliant
-   change, then `graphify update .`), `code-reviewer` (independent findings) and
-   `browser-tester` for UI-affecting slices (MCP exploration, screenshots,
-   accessibility and aesthetics, QA report). UI and browser slices skip
-   `test-writer`: they get the QA report immediately, and E2E follows once
-   playtest confirms the affected behaviour and findings are resolved. See
+2. Brief workers in order: `test-writer`, `code-implementer`, `code-reviewer`
+   and `browser-tester` for UI-affecting slices. UI and browser slices skip
+   `test-writer`: they get the QA report immediately, and E2E follows once QA
+   (UI slices) or playtest (content areas) confirms the affected behaviour and
+   findings are resolved. See
    [testing.md](docs/developer/testing.md#sequencing).
 3. For an accepted content area, `content-editor` dispatches `play-tester`
    directly for W7 with `Purpose: content playability and effectiveness review`.
-   It plays with ordinary commands, checks actual outcomes against the trace,
-   assesses difficulty and fairness, captures screenshots and writes the report
-   and screenshots to the briefed paths. Content findings go to
+   It plays with ordinary commands, checks actual outcomes against the expected
+   outcomes in its brief (path, gate and reachability tables derived from the
+   trace), assesses difficulty and fairness, captures screenshots and writes
+   the report and screenshots to the briefed paths. Content findings go to
    `content-editor`, never to a writer directly. A `code-lead` dispatch uses
    `Purpose: functional verification only` and skips the assessment.
-4. Briefs must be self-contained: child agents have fresh context. Include the
-   slice ID, exact matrix IDs, document sections, permitted file paths, output
-   path and definition of done.
+4. **Code-slice** briefs must be self-contained: child agents have fresh
+   context. Include the slice ID, exact matrix IDs, document sections,
+   permitted file paths, output path and definition of done. Content and
+   playtest briefs follow their owning agent files.
 5. If a dispatched worker stops before completing its brief, resume with a
    freshly dispatched worker carrying a self-contained brief for the remaining
    work. Continue the same session only when the previous run failed or the
@@ -110,21 +113,17 @@ its exact output path; no agent invents one.
    `npm test`, `npm run typecheck` and `npm run lint`, plus
    `npx prettier --check` on the changed files, then commit the green slice and
    never push. The repo-wide `npm run format:check` may be red on user-owned docs
-   and configuration and is not a gate.
+   and configuration and is not a slice-close gate; CI still runs it repo-wide
+   (`docs/developer/ci.md` gate order step 8).
 8. Mark a matrix row `COVERED` only with recorded verification evidence from an
    approved mechanism, naming the mechanism and evidence path in the row. See
    [testing.md](docs/developer/testing.md) for the mechanisms and test-value
    filter.
 
-**Sequencing.** The workflow is contract-first. Scaffolding (TypeScript lint
-support, `playwright.config.ts` and DTO types) and a trivial `src/**` edit by
-`code-lead` within the bounds of `agents/code-lead.md` are exempt from
-red-first; red-first is mandatory for the deterministic core. UI, browser and
-narrative work is verification-led, with E2E and playtest as the primary gates.
-[testing.md](docs/developer/testing.md) owns the sequencing, evidence,
-test-value and copy-pinning rules. `code-lead` sequences slices against
-[architecture.md](docs/developer/architecture.md) §§4–5. V5 requires a W7
-playtest for every accepted area (`play-tester.md`).
+**Sequencing.** Red-first scope and verification-led exceptions:
+[testing.md](docs/developer/testing.md#sequencing). `code-lead` sequences
+slices against [architecture.md](docs/developer/architecture.md) §§4–5. V5
+requires a W7 playtest for every accepted area (`play-tester.md`).
 
 ## Graphify
 
@@ -133,15 +132,17 @@ before doing anything else.
 
 Use the graphs before raw search. When `graphify-out/graph.json` exists, run
 `graphify query "<question>"` before the first grep, search or source read for a
-codebase question, and put this rule in every subagent prompt that explores
-code. Read raw files only for lines the graph or an earlier read located. Use
+codebase question. Read raw files only for lines the graph or an earlier read
+located. Use
 `graphify path "<A>" "<B>"` for relationships, `graphify explain "<concept>"`
 for focused concepts, `graphify section "<heading>"` to print a Markdown section
 without opening the file, `graphify affected` for change impact and
 `graphify god-nodes` for hubs.
 
 Start with `graphify reflect --if-stale` and read
-`graphify-out/reflections/LESSONS.md` when present. Expand the question into
+`graphify-out/reflections/LESSONS.md` when present, except read-only reviewers
+(`code-reviewer`, `content-critic`, `pck-reviewer`), who read `LESSONS.md` if
+present and run neither `reflect` nor `save-result`. Expand the question into
 tokens taken literally from node labels of the relevant graph (there is no
 guaranteed root `.vocab.txt`), print the expansion, then query. A query returns
 a scoped subgraph, usually smaller than raw grep output.
@@ -162,25 +163,25 @@ code, run `graphify update .` (AST-only, no API cost).
 path and explain do not surface enough context; if
 `graphify-out/wiki/index.md` exists, use it for broad navigation. Use
 `graphify save-result --outcome useful|dead_end|corrected` to feed lessons back,
-except from the read-only reviewer.
+except from read-only reviewers (`code-reviewer`, `content-critic`,
+`pck-reviewer`).
 
 A committed `graphify-out/graph.json` is rewritten whole on every build; never
 flag the diff as churn or suggest skipping the rebuild or its hooks.
 
 ### Graphs and build rules
 
-| Graph       | Path                                   | MCP namespace        | Use                                                                  | Build                                                     |
-| ----------- | -------------------------------------- | -------------------- | -------------------------------------------------------------------- | --------------------------------------------------------- |
-| Codebase    | `graphify-out/graph.json`              | `graphify-local`     | Code structure, call paths and toolchain.                            | `graphify update .` (or git hooks); AST-only.             |
-| Coverage    | `docs/graphify-out/graph.json`         | `coverage-local`     | Specification topics and how they map to rooms and game content.     | From `docs/`; semantic backend; absent until first build. |
-| Interaction | `graphify-out/interactions/graph.json` | `interactions-local` | Authored entity chains, conversation flow and gameplay reachability. | Generated from validated cards.                           |
+| Graph       | Path                                   | MCP namespace        | Use                                                                  | Build                                         |
+| ----------- | -------------------------------------- | -------------------- | -------------------------------------------------------------------- | --------------------------------------------- |
+| Codebase    | `graphify-out/graph.json`              | `graphify-local`     | Code structure, call paths and toolchain.                            | `graphify update .` (or git hooks); AST-only. |
+| Coverage    | `docs/graphify-out/graph.json`         | `coverage-local`     | Specification topics and how they map to rooms and game content.     | From `docs/`; semantic backend.               |
+| Interaction | `graphify-out/interactions/graph.json` | `interactions-local` | Authored entity chains, conversation flow and gameplay reachability. | Generated from validated cards.               |
 
 - **Build the coverage graph only from `docs/`.** Change directory to `docs/`
   first (the graphify skill writes `graphify-out/` relative to the current
   directory), then use the skill on that folder. It indexes the spec PDFs and
   content docs, needs a semantic backend (the session model via the graphify
-  skill, or Ollama) and does not exist until the first build. Never build from
-  the repo root: it would overwrite the
+  skill, or Ollama). Never build from the repo root: it would overwrite the
   codebase graph. For offline extraction, `cd docs` then
   `graphify extract . --backend ollama --max-concurrency 1` (requires the
   `ollama` extra; CLI flags override `GRAPHIFY_BACKEND=none`). Rebuild only when
@@ -216,25 +217,26 @@ flag the diff as churn or suggest skipping the rebuild or its hooks.
   This binds `code-lead` and `content-editor`.
 - `docs` owns all documentation — `docs/developer/**`, `docs/content/**`, root
   `README.md`, `AGENTS.md` and agent instruction files — and edits it without
-  clearance; design decisions stay with the user. It may update `AGENTS.md` when
-  a workflow or delegation change requires it.
-- **Content W6 exception.** `content-editor` may run the mechanical W6 commands
-  (`npm run content:validate`, `content:generate`, `content:graph`,
-  `content:verify`) for accepted content. Generation and the graph build write
-  `src/content/authored/*.ts` and `graphify-out/interactions/graph.json`.
-  `content-editor` must not author toolchain code or hand-edit generated files;
-  toolchain, generator or verification failures it cannot fix as content go to
-  `code-lead`.
-- Authored content lives in `docs/content/<area-id>/*.yaml` and
-  `docs/content/spec-topics.yaml`. Cards record implemented content and the
-  intent in their `authoring:` blocks; `docs/content/topics/*.md` records
-  user-approved zone design made before cards exist. Once a card exists, the
-  card wins for implemented content.
-- `docs/content/spec-topics.yaml` is the coverage authority, authored by
-  `content-editor`. The coverage graph built from `docs/` is derived evidence,
-  not a record.
-- Keep `agents/code-reviewer.md`'s "Key documentation references" and
-  `docs/developer/README.md` synchronised with the documentation you maintain.
+  clearance, except coverage facts in `docs/content/spec-topics.yaml`
+  (content-editor's decision) and design decisions in cards (user's); design
+  decisions stay with the user. It may update `AGENTS.md` when a workflow or
+  delegation change requires it.
+- **Content W6 exception.** `content-editor` may run `npm run content:validate`
+  and `npm run content:graph` during review, and the mechanical W6 commands
+  (`npm run content:generate`, `content:verify`) for accepted content.
+  Generation and the graph build write `src/content/authored/*.ts` and
+  `graphify-out/interactions/graph.json`. `content-editor` must not author
+  toolchain code or hand-edit generated files; toolchain, generator or
+  verification failures it cannot fix as content go to `code-lead`.
+- Card/topic-file precedence: `content-toolchain.md` §2.
+- Coverage facts and authority: `coverage-rules.md` (`spec-topics.yaml`
+  authored by `content-editor`).
+- `docs` must keep `agents/code-reviewer.md`'s "Key documentation references",
+  every agent file's documentation-reference list (content-editor Rule owners,
+  critics' Read first, writer Mandatory reading, test-planner,
+  code-implementer and browser-tester authority lists), the Documentation
+  Landscape in `agents/docs.md` and `docs/developer/README.md` synchronised
+  with the documentation `docs` maintains.
 
 ## Language and tone
 
@@ -247,7 +249,6 @@ flag the diff as churn or suggest skipping the rebuild or its hooks.
 
 - Always follow
   [narrative-principles.md](docs/content/narrative-principles.md).
-- Hyphenated compounds such as "9th-century" and "eight-pointed" are allowed.
 - Never use semicolons, dashes or em dashes
   ([prime directive](docs/content/narrative-principles.md#prime-directive)).
 
@@ -264,13 +265,8 @@ Docs, comments and chat responses must be:
 [devcontainer.md](docs/developer/devcontainer.md) owns the image, pinned tools,
 setup and check commands. Rules that bite during work:
 
-- ESLint, Prettier, markdownlint-cli2 and Husky are local devDependencies;
-  plugins must resolve from the project. `npm install` installs the hooks.
-- Use the package scripts as needed: `npm run lint` (or `npm run lint:fix`),
-  `npm run format`, `npm run format:check`, `npm run lint:md` and
-  `npm run lint:md:fix`. Never rely on a global copy. Generated Graphify output
-  is excluded from ESLint, Prettier and Markdownlint; imported exam-spec Markdown
-  and `.opencode/` files are excluded from formatting.
+- Use local package scripts, never a global copy (scripts and exclusions:
+  `package.json`, devcontainer §Formatting).
 - opencode v2 installs from `https://opencode.ai/v2/install`. The plain
   `/install` URL installs legacy v1; never substitute it when rebuilding or
   reinstalling.
@@ -286,19 +282,7 @@ setup and check commands. Rules that bite during work:
   commit made with explicit paths. It needs GNU or BSD `find` with `-maxdepth`
   and `-iname`, which the devcontainer provides.
 
-Beyond rejecting path-limited commits, the `pre-commit` hook has four duties:
-
-1. Delete top-level `PLAYTEST*` files and `playtest*` directories, case
-   insensitive, from the repository root. Tracked matches are removed and
-   staged; untracked matches are removed from the worktree. Only paths directly
-   under the repository root are matched.
-2. Run `npm run sync:vibe` and stage the regenerated `.opencode/agents/` and
-   `.vibe/config.toml` when `agents/`, `opencode.json` or `tools/sync-vibe.ts`
-   are staged.
-3. Format staged regular files with Prettier and restage them. Staged symlinks
-   are skipped because Prettier refuses a symlink operand; a symlink's content
-   is linted when staged at its target path.
-4. Lint staged Markdown with markdownlint and staged `.js` and `.ts` files from
-   staged blob content with ESLint, through `.husky/lint-staged.sh`.
-
-The hook blocks the commit when Prettier or either linter fails.
+The `pre-commit` hook deletes root `PLAYTEST*`/`playtest*` files, runs
+`sync:vibe` when canonical agent/config sources are staged, formats and lints
+staged files, and blocks the commit on failure (`.husky/pre-commit`,
+`.husky/lint-staged.sh`).

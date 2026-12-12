@@ -1,4 +1,5 @@
-// Bounded command history and input (application-and-ui.md §7.2). The Terminal
+// Bounded command history and input, owned by this file (DOM placement in
+// application-and-ui.md §7.1). The Terminal
 // owns only input, history and the Enter button; echoing, meta interception
 // and batch rendering are supplied by GameWindow as one callback.
 const HISTORY_LIMIT = 50;

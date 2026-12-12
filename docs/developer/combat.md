@@ -23,16 +23,17 @@ the misconception each wrong option targets and the explanation before writing
 `correctOptionIds`, `passMark` or effects. The MUST/SHOULD/MUST NOT labels and
 finding severity are defined under [review labels](content-toolchain.md#review-labels).
 
-Apply the rules in this reading order: P4; P3; P5; N3/N4/N5; D1–D4.
+Apply the rules in this reading order: P4; P3; P5; N3/N4/N5;
+[D1–D4](content-toolchain.md#authoring-rules).
 
 | ID  | Test              | MUST                                                                                                                                                                                          | SHOULD                                                                                                                                                  | MUST NOT                                                                             | Related        |
 | --- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------- |
 | P4  | Plausible options | Build every distractor from a real misconception in the spec and record it under `authoring.misconception`. Give every answer an explanation of the key and, where useful, the chosen option. | Keep options equal in length, grammar and format; keep the stem lean. Let difficulty come from a misconception or a small scenario, not obscure trivia. | Use nonsense options, a giveaway length or grammar cue, or leak the key in the stem. | PCK-DISTRACTOR |
 | P3  | Objectives        | Tag every question `authoring.assessmentObjective` (AO1/AO2/AO3) and `authoring.difficulty`; each quiz has at least one AO1 and one AO2.                                                      | Use AO3 only for design/evaluation topics such as algorithms and SDLC.                                                                                  | Ask an evaluation question of a recall topic.                                        | PCK-AO         |
-| P5  | Retrieval loop    | Use a `passMark` count between 1 and the question count, unlimited retries unless the brief assigns `attemptsAllowed`, and no timer.                                                          | Let failure cost one life and return to `definition.startRoomId` without resetting topic or puzzle progress.                                            | Imply a clock, reset progress, or invent a retry policy.                             | §3             |
+| P5  | Retrieval loop    | Use a `passMark` count between 1 and the question count, unlimited retries unless the brief assigns `attemptsAllowed`, and no timer.                                                          | Let failure cost one life and return to `definition.startRoomId`, unless the brief assigns otherwise, without resetting topic or puzzle progress.       | Imply a clock, reset progress, or invent a retry policy.                             | §3             |
 | N3  | Diegetic learning | Frame the challenge as an in-world character's question.                                                                                                                                      | Let the explanation improve the next attempt.                                                                                                           | Stop the story to ask a bare question.                                               | N4             |
 | N4  | Voice             | Keep the prompt and explanation in second person, present tense and the shared register.                                                                                                      | Aim command words at the tagged objective.                                                                                                              | Use parser or engine vocabulary.                                                     | N5             |
-| D3  | Data shape        | Use 0-based `correctOptionIds` within range and effects only from the shared union; `onPass` sets `quiz-passed:<quizId>` and emits `complete-topic`.                                          | Check `1 <= passMark <= questionIds.length` before finishing.                                                                                           | Write score, use a percentage pass mark, or invent an effect kind.                   | §2             |
+| §2  | Data shape        | Use 0-based `correctOptionIds` within range and effects only from the shared union; `onPass` sets `quiz-passed:<quizId>` and emits `complete-topic`.                                          | Check `1 <= passMark <= questionIds.length` before finishing.                                                                                           | Write score, use a percentage pass mark, or invent an effect kind.                   | §2             |
 
 **Example — a binary distractor set.** For denary 13 in 4-bit binary, options
 `1011`, `1101`, `1110`, `1100`: each wrong option is a real reversed-bit or
@@ -45,45 +46,28 @@ pupil who knows nothing guess by elimination.
 
 A quiz starts from a `ConversationNode` special topic through the `start-quiz`
 effect, reusing the [conversation plumbing](npcs.md). Enough correct answers
-completes the mapped spec topic and scores points; failing costs a life and can
-return the player to the start of the level.
+completes the mapped spec topic and scores points; failing by default costs
+one life and returns the player to the area's `definition.startRoomId`,
+unless the brief assigns otherwise.
 
 ## 2. Model
 
-```ts
-// src/core/combat/Quiz.ts — declarative definition
-export interface Quiz {
-  readonly id: string;
-  readonly actorId: string; // who is asking
-  readonly topicId: string; // SpecTopic id declared in spec-topics.yaml
-  readonly score: number; // awarded once on pass, 0 if not scoreable
-  readonly questionIds: readonly string[]; // content order; shuffled with Random
-  readonly passMark: number; // count, 1..questionIds.length
-  readonly onPass: readonly Effect[]; // complete-topic + set-flag + message
-  readonly onFail: readonly Effect[]; // change-lives + move-player + message
-  readonly hintSequenceId?: string; // omitted when no hints
-  readonly attemptsAllowed?: number; // omitted for unlimited retries
-}
+`Quiz` and `QuizQuestion` are defined in
+[`src/core/combat/Quiz.ts`](../../src/core/combat/Quiz.ts) and
+[`src/core/combat/QuizQuestion.ts`](../../src/core/combat/QuizQuestion.ts).
+`passMark` is a count, not a percentage. `onPass` follows the gate contract in
+[§9](#9-gates).
 
-// src/core/combat/QuizQuestion.ts
-export interface QuizQuestion {
-  readonly id: string;
-  readonly prompt: string;
-  readonly options: readonly string[]; // shown numbered 1..n
-  readonly correctOptionIds: readonly number[]; // 0-based indices into options
-  readonly explanation: string; // shown after every answer
-}
-```
-
-`passMark` is a count, not a percentage. Quizzes are authored in
-`docs/content/<area>/quizzes.yaml` and generated into
+Quizzes are authored in `docs/content/<area>/quizzes.yaml` and generated into
 `src/content/authored/quizzes.ts` as `ContentBundle.quizzes`; the
 [content toolchain](content-toolchain.md) owns generation of the bundles.
 
 The authoring gates (`content-ids` for the topic reference, `quiz-content` for
 the marks and options) reject a quiz with `passMark < 1`, a `passMark` above
 `questionIds.length`, a question with no correct option, or an unknown
-`topicId` (`npm run content:validate`). The runtime mirrors are deferred.
+`topicId` (`npm run content:validate`). At runtime the bundle is not
+re-checked for pass marks; `npm run content:validate` is the enforcement
+point.
 
 `QuizStateDto` is defined in
 [storage-schema.md §3.2](storage-schema.md#32-entity-and-system-state).
@@ -91,14 +75,16 @@ the marks and options) reject a quiz with `passMark < 1`, a `passMark` above
 ## 3. Flow
 
 1. A conversation topic applies `start-quiz`, which exits the current node.
-   `start-quiz` compares `quizAttempts[quizId]` with `attemptsAllowed`: when the
-   attempts are exhausted it emits a friendly message and starts nothing, and
-   otherwise it increments the count
-   ([storage-schema.md §5](storage-schema.md#5-quiz-attempts)). A `start-quiz`
-   effect begins an attempt only when no quiz is active: a repeated or mid-quiz
-   `start-quiz` neither replaces the active attempt nor increments
-   `quizAttempts`. After `end-quiz` clears the active attempt, the same quiz may
-   be started again.
+   `start-quiz` then applies the following rules:
+   - It begins an attempt only when no quiz is active: a repeated or mid-quiz
+     `start-quiz` neither replaces the active attempt nor increments
+     `quizAttempts`.
+   - It compares `quizAttempts[quizId]` with `attemptsAllowed`: when the
+     attempts are exhausted it emits a friendly message and starts nothing;
+     otherwise it increments the count
+     ([storage-schema.md §5](storage-schema.md#5-quiz-attempts)).
+   - After `end-quiz` clears the active attempt, the same quiz may be started
+     again.
 2. `start-quiz` creates `QuizStateDto`, shuffles `questionIds` with the injected
    `Random`, and emits `quiz-started`. Question order is fixed for the attempt;
    [shared-rules.md §7](shared-rules.md#7-random-port) owns the seed contract.
@@ -107,27 +93,26 @@ the marks and options) reject a quiz with `passMark < 1`, a `passMark` above
    [application-and-ui.md §7.2](application-and-ui.md#72-view-data)).
 3. Emit `question-asked` with the prompt and numbered options. The UI's
    `QuizPanel` renders them as text.
-4. The player answers using an accepted form (§4), for example `answer 2`. The
-   command carries the **1-based** option; `QuizSystem` converts it to the 0-based
-   choice index before evaluating. `EffectApplier` records the choice and
-   emits `answer-evaluated` with `correct` and `explanation`. Let
-   `correctCount` include the answer just recorded and `remainingQuestions` be
-   the unanswered questions left after it. The handler returns `ask-question`
-   only while a question remains and
-   `correctCount + remainingQuestions >= passMark`. It returns `end-quiz` when
-   the questions are exhausted or `correctCount + remainingQuestions < passMark`;
-   the latter is the early finish, where the authored `passMark` is unreachable
-   ([application-and-ui.md §9](application-and-ui.md#9-effect-to-event-mapping)).
-   An out-of-range answer gets a friendly message and does not advance the quiz.
-   The `QuizView` wrong-answer allowance is derived from `passMark` and the
-   live attempt's `answers`/`correctCount`
-   ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)).
+4. The player answers using an accepted form (§4), for example `answer 2`.
+   Evaluation then applies the following rules:
+   - The command carries the **1-based** option; `QuizSystem` converts it to
+     the 0-based choice index before evaluating. `EffectApplier` records the
+     choice and emits `answer-evaluated` with `correct` and `explanation`.
+   - `correctCount` includes the answer just recorded, and
+     `remainingQuestions` is the unanswered questions left after it.
+   - The handler returns `ask-question` only while a question remains and
+     `correctCount + remainingQuestions >= passMark`.
+   - It returns `end-quiz` when the questions are exhausted or
+     `correctCount + remainingQuestions < passMark`; the latter is the early
+     finish, where the authored `passMark` is unreachable
+     ([application-and-ui.md §9](application-and-ui.md#9-effect-to-event-mapping)).
+   - An out-of-range answer gets a friendly message and does not advance the
+     quiz.
 5. On finish, emit `quiz-ended` with `passed`, then omit `activeQuizId` and
    reset `index`, `correctCount` and `answers` for the next attempt. Apply
-   `onPass` or `onFail` effects through `EffectApplier`. An unreachable-pass
-   finish takes the failed path: one `quiz-ended` with `passed: false` and
-   `onFail` applied once on that answer. The cleared attempt emits no second
-   end event and applies `onFail` no second time on a later turn.
+   `onPass` or `onFail` effects through `EffectApplier`. The finish is single:
+   one `quiz-ended`, with `onPass` or `onFail` applied once on that answer.
+   An unreachable-pass finish takes the failed path (`passed: false`).
 6. `onPass` normally includes `complete-topic` for `topicId` and
    `set-flag('quiz-passed:<quizId>', true)`; the flag backs the `quiz-passed`
    condition ([shared-rules.md §3](shared-rules.md#3-condition)). A pass scores
@@ -135,9 +120,12 @@ the marks and options) reject a quiz with `passMark < 1`, a `passMark` above
    evidenced topics are scoreable
    ([application-and-ui.md §10](application-and-ui.md#10-scoring-with-many-puzzles-per-topic)).
    Content that can be retried must set `quiz-passed:<quizId>` in `onPass`.
-7. `onFail` normally includes `change-lives` and `move-player` back to the level
-   start declared in content. When lives reach zero, `Session` emits `game-over`.
-   Partial topic progress is not reset — only position and lives change.
+7. `onFail` includes a `change-lives` effect. By default the delta is -1 with
+   a `move-player` to `definition.startRoomId`, unless the brief assigns no
+   life loss, no move, or a different destination. When lives reach zero,
+   `Session` emits `game-over`. Topic and puzzle progress persist. By
+   default only position and lives change, plus any brief-assigned effects
+   such as `set-actor-state` (step 8).
 8. On `quiz-ended`, the actor returns to its declared `initialStateId`. Content
    that needs a different state applies `set-actor-state` in
    `onPass`/`onFail`.
@@ -148,12 +136,15 @@ The `answer` variant is defined in the canonical `Command` union in
 [application-and-ui.md §5](application-and-ui.md#5-canonical-command-union-and-verbs).
 The accepted forms are `answer N`, a bare `N`, and exact option text, where `N`
 is the 1-based number shown beside each option (the answer step in [§3](#3-flow)).
-While a quiz is active, a token of ASCII digits that is a safe integer is
-matched as the 1-based option number before option text, so an option whose
-text is the same digits is not selectable by text. Otherwise exact option text
-still applies.
-Only these forms are accepted: there are no letter shortcuts. A bare number
-outside a quiz takes the `unknown` path.
+Exact option text is matched after trimming and case-folding; internal
+punctuation and spacing must match. While a quiz is active, a token of ASCII
+digits that is a safe integer is matched as the 1-based option number before
+option text, so an option whose text is the same digits is not selectable by
+text. Otherwise exact option text still applies.
+Only these forms are accepted: there are no letter shortcuts. A safe-integer
+bare number outside a quiz takes the `unknown` path only when no conversation
+session is open; with a session open it selects a topic
+([application-and-ui.md §5](application-and-ui.md#5-canonical-command-union-and-verbs)).
 
 `answer` outside a quiz is allowed and emits the in-world line `That attempt is
 closed. Ask the AI about the orientation to begin again.`, telling the player
@@ -164,20 +155,15 @@ The quiz events (`quiz-started`, `question-asked`, `answer-evaluated`,
 `quiz-ended`) belong to the canonical union in
 [application-and-ui.md §6](application-and-ui.md#6-canonical-event-union-and-rendering);
 their rendering is specified in
-[§6.1](application-and-ui.md#61-event-to-view-mapping). All text is rendered
-with `textContent`; option lists are built from data, never HTML strings, and
-`QuizPanel` offers no clickable buttons
+[§6.1](application-and-ui.md#61-event-to-view-mapping): prompt and options
+render through the markdown block and inline channels there, never as HTML
+strings, and `QuizPanel` offers no clickable buttons
 ([application-and-ui.md §7.2](application-and-ui.md#72-view-data)).
 
 ## 5. Hints
 
-If `hintSequenceId` is set, the `hint` command ([hints](hints.md)) is available
-during a quiz. A wrong answer increments `failed-attempts:<quizId>`
-([storage-schema.md §4](storage-schema.md#4-counters-and-stuckness)), which can
-unlock a level or trigger an automatic hint in phase 4. A `show-hint` effect
-emits `hint-penalty-applied`, which `ScoreTracker` applies
-([application-and-ui.md §9](application-and-ui.md#9-effect-to-event-mapping)); a
-hint never awards score.
+Quiz hints are owned by [hints.md](hints.md) §3–§5, including the
+`failed-attempts:<quizId>` counter a wrong answer increments.
 
 ## 6. Card format
 
@@ -241,8 +227,9 @@ feedback and retry friction give a fair challenge.
   `authoring.assessmentObjective` and `authoring.difficulty`; each quiz has at
   least one AO1 and one AO2 question.
 - `onPass` sets `quiz-passed:<quizId>` with `set-flag` and emits
-  `complete-topic`; `onFail` includes `change-lives` and `move-player` to
-  `definition.startRoomId`.
+  `complete-topic`; `onFail` includes `change-lives`. By default `onFail`
+  applies delta -1 and `move-player` to `definition.startRoomId`, unless
+  the brief assigns otherwise.
 - Every factual claim and key cites a section or page of
   `docs/exam-specs/wjec-unit1.md`; no timer is implied and no answer is revealed
   before selection.

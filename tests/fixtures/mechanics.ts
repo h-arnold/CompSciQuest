@@ -20,6 +20,8 @@ import {
   makeBundle,
   makeRuntimeState,
   makeStateDto,
+  makeTopic,
+  type TopicIndexEntry,
 } from './persistence';
 
 // A missing module or export becomes a named assertion, never a raw import
@@ -232,12 +234,19 @@ export function scheduled(
   };
 }
 
+// Covered topic with evidence mapped to both stub rooms (makeTopic defaults),
+// for cases whose intent is room-scoring mechanics on either room.
+export const stubRoomTopics: readonly TopicIndexEntry[] = [
+  makeTopic({ roomIds: [START_ROOM, NORTH_ROOM] }),
+];
+
 export function mechanicsBundle(
   hazards: readonly Hazard[] = [],
   puzzles: readonly Puzzle[] = [],
   roomScore = 0,
+  topics?: readonly TopicIndexEntry[],
 ): ContentBundle {
-  const base = makeBundle();
+  const base = topics === undefined ? makeBundle() : makeBundle({ topics });
   return {
     ...base,
     hazards: catalogueOf(hazards),
@@ -252,6 +261,24 @@ export function mechanicsState(
   overrides: Partial<GameStateDto> = {},
 ): GameState {
   return makeRuntimeState(makeStateDto(overrides));
+}
+
+// Builds a hazard system over the given definitions with the real evaluator
+// and applier bound to the supplied state, so scheduler/hazard seam tests
+// outside HazardSystem.test.ts share one wiring.
+export async function hazardSystemFor(
+  definitions: readonly Hazard[],
+  state: GameState,
+  roomScore = 0,
+): Promise<ReactionSystemContract> {
+  const createEvaluator = await loadConditionEvaluatorFactory();
+  const createHazards = await loadHazardSystemFactory();
+  return createHazards({
+    bundle: mechanicsBundle(definitions, [], roomScore),
+    evaluator: createEvaluator(),
+    random: new FakeRandom([0]),
+    applier: createEffectApplier(state, { random: new FakeRandom([0]) }),
+  });
 }
 
 export function applierFor(

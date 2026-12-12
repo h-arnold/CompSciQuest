@@ -75,7 +75,8 @@ function transferItem(
 
 // First acquisition is recorded at this single hub, never by a verb handler
 // or a panel. A record follows real movement into the player's inventory, not
-// a transfer whose destination merely says 'player' (storage-schema.md §3.3(2)).
+// a transfer whose destination merely says 'player' (areas.md §3 duck
+// collectible; storage-schema.md §3.3 invariant 3).
 function acquisitionEvents(
   state: GameState,
   bundle: ContentBundle | undefined,
@@ -180,7 +181,17 @@ function applyStateEffect(
     return [{ type: 'topic-completed', topicId: effect.topicId }];
   }
   if (effect.kind === 'schedule') {
-    (state.schedule as unknown[]).push(effect.event);
+    // A daemon without an explicit repeat materialises its authored first
+    // countdown as the repeat interval at registration (shared-rules.md §6).
+    const entry =
+      effect.event.kind === 'daemon' &&
+      effect.event.repeatEveryTurns === undefined
+        ? {
+            ...effect.event,
+            repeatEveryTurns: effect.event.remainingTurns,
+          }
+        : effect.event;
+    (state.schedule as unknown[]).push(entry);
     return [
       {
         type: 'scheduled',

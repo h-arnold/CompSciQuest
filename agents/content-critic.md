@@ -49,11 +49,11 @@ Read the named sections of `docs/developer/application-and-ui.md` §6.2 (N10) an
 
 Use the review labels in `docs/developer/content-toolchain.md` §Review labels.
 
-| Severity | Meaning | Examples |
-| --- | --- | --- |
-| Blocker | The card cannot be accepted. The player cannot follow a required passage, a required action is impossible, or the card contradicts itself in a way that blocks play. | Prime-directive failure on a required instruction; no discoverable clue for a gate; a quiz explanation that contradicts its own key. |
-| Major | A rule violation that damages learning, fairness or playability but does not block the slice. | A4 reply with two takeaways; H2 hint reveals the answer; T5 overlap; a clue that exists only in `authoring:`. |
-| Minor | A SHOULD-level default or local polish issue. | Clumsy but clear prose; a missing `authoring.useNotes` detail; a repeated sentence pattern. |
+| Severity | Examples |
+| --- | --- |
+| Blocker | Prime-directive failure on a required instruction; no discoverable clue for a gate; a quiz explanation that contradicts its own key. |
+| Major | A4 reply with two takeaways; H2 hint reveals the answer; T5 overlap; a clue that exists only in `authoring:`. |
+| Minor | Clumsy but clear prose; a missing `authoring.useNotes` detail; a repeated sentence pattern. |
 
 A repeated minor across the card set becomes a major. A finding that cannot be verified because a required source is missing is a blocker when it prevents review of a required card, and a major otherwise.
 

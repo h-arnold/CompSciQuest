@@ -106,7 +106,7 @@ finding names. The evidence rule and test-value filter are owned by
 1. Run `graphify reflect --if-stale` and read
    `graphify-out/reflections/LESSONS.md`.
 2. Before the first grep or source read for a codebase question, expand the
-   question into up to 12 tokens taken literally from node labels in
+   question into tokens taken literally from node labels in
    `graphify-out/graph.json` (read it directly; no root `.vocab.txt` is
    guaranteed to exist), print the expansion, then run
    `graphify query "<expanded tokens>"`. Cite `source_location`; read raw files
