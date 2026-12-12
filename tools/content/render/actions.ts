@@ -244,14 +244,3 @@ export function actionEntries(
     ...putEntries(step, index, credits),
   ];
 }
-
-// The Actions block body, or nothing when the step has no targeted row, in
-// which case the caller omits the heading entirely (P §5.7). A step that refs
-// only topics prints no block: each topic carries its own action line.
-export function actionLines(
-  step: StepNode,
-  index: RenderIndex,
-  credits: RowCredits,
-): readonly string[] {
-  return actionEntries(step, index, credits).map((entry) => `- ${entry.line}`);
-}
