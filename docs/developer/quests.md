@@ -240,7 +240,7 @@ variant change in a card cannot drift from the index.
 
 | Kind    | How it varies                                                                                                                                                                                                                                                                                                                  | How the step references the state                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actor   | Actor states (`actorStates`) change which topics are offered and what the actor looks like. Conversation topics carry variant response blocks and `isActive` conditions, including `npc-knows` knowledge gating. `ConvNode` sequences order topic ladders.                                                                     | `refs.actorStates` pins the exact states in entry and exit for the step. `refs.topics` in conversation order traces a ladder, where each successive topic is the variant the previous topic's knowledge flag unlocks. `refs.nodes` pins a node sequence. The renderer prints the refed states' descriptions and each topic's responses with gating visible.                                                                                                                       |
+| Actor   | Actor states (`actorStates`) change which topics are offered and what the actor looks like. Conversation topics carry variant response blocks and `isActive` conditions, including `npc-knows` knowledge gating. `ConvNode` sequences order topic ladders.                                                                     | `refs.actorStates` pins the exact states in entry and exit for the step. `refs.topics` in conversation order traces a ladder, where each successive topic is the variant the previous topic's knowledge flag unlocks. `refs.nodes` pins a node sequence. The renderer prints the refed states' descriptions and each topic's action, gating and replies with the reply strategy visible.                                                                                          |
 | Item    | Covered text fields (`description`, `refusalText`, `useText`, `interactionText`, `unlockText`) may be variant blocks. Behavioural state comes from lock fields (`locked`, `unlockedBy`), from `targetedUses` rows scoped by target, room and `requires`, and from `targetedPuts` rows scoped by put item and room disposition. | `refs.items` names the item. Selection is by traced entry state: flags and items produced by effectively earlier steps (§9), and the step's effective room for targeted rows. The renderer prints only entailed-selected variants, or all variants with the labelled default when nothing is entailed at a first or slice appearance, and the default plus other-variants line at a later appearance (below; §8). Targeted rows are grouped with the effective room's rows first. |
 | Room    | `description` may be a variant block, including self-visit variants. Exits carry `blockedText` and per-state `stateText` with `preconditions` gating passage.                                                                                                                                                                  | The step's effective `room:` (declared or inherited, §2) is the room reference. `refs.rooms` is used only when the beat occupies a second room. The renderer prints description variants by the item selection rule (below; §8) and each exit with its preconditions and denial text.                                                                                                                                                                                             |
 | Scenery | `description` may be a variant block. Variants on one scenery entry are mutually exclusive by state, enforced by the `shape` gate, so at most one variant text can match at a time. Aliases are room-scoped.                                                                                                                   | `refs.scenery` names the entry at the examining step. The renderer prints variants by the room selection rule (below; §8).                                                                                                                                                                                                                                                                                                                                                        |
@@ -553,11 +553,11 @@ lines where present. Each step section prints one trace line first
    target print as `PUT <item> INTO <target>` with room and effects. A
    `targetedPuts` row with no `itemId` is a wildcard row declared on its
    target. It prints as `PUT <any item> INTO <target>` and is attributed
-   to the step refing that target in the row's room (§9). Topics print as
-   menu choices with their prompts. The block prints when the step has any
-   targeted row or refs any topic. Only a step with neither prints no
-   Actions block, and its bare `useText` fallback prose still prints with
-   the item in item 3.
+   to the step refing that target in the row's room (§9). Each refed topic
+   prints its prompt, one bullet per topic. The block prints when the step
+   has any targeted row or refs any topic. Only a step with neither prints
+   no Actions block, and its bare `useText` fallback prose still prints
+   with the item in item 3.
 3. Artefacts in `refs` slot order (§6 table order, so clue-bearing slots
    print before puzzle and quiz solutions): room descriptions and exits,
    item and scenery text fields and targeted rows, actor entries (name,
@@ -576,15 +576,36 @@ Item text fields print under bold labels: **Description**, **Refusal**,
 absent branch prints no label. **Targeted uses** and **Targeted puts** print
 as labelled bullets in the item entry.
 
-Each topic prints one meta line, `Match: ... · Active when: ...` (an absent
-part is omitted, and no meta line prints when both are absent), then a blank,
-then blank-separated responses.
+Each topic with an authored `responses` entry prints as:
+
+1. **Action:** the topic's prompt under the bold lead-in **Action**, falling
+   back to the topic ID when no prompt is authored.
+2. **Gating:** the `Active when:` condition on its own line beneath the
+   action, printed only when the topic declares `isActive`. The match text
+   (match kind and its referenced IDs) never prints.
+3. **Replies:** one block per `responses` entry, each a reply lead-in, a blank,
+   the response prose in authored order (a variant block keeps its own
+   header spacing), and a blank.
+
+The reply lead-in is `**Reply**` for a single entry, or when the topic
+declares no `strategy`. Several entries under an authored strategy print
+`**Reply <n> of <total> · <kind>**`, where `<kind>` is the declared strategy
+kind printed raw, so an unknown kind prints as authored. A topic with no
+authored `responses` prints no entry at all, action and gating included.
+[npcs.md](npcs.md) owns the strategy and its runtime semantics. The render
+prints every authored entry, not the reply the live turn chooses: a `once`
+topic with three entries still prints all three.
 
 Prose wraps greedily at 100 characters at these sites: covered texts, root
 prose field lines, hint level lines, quiz explanations and actor-state
-descriptions. Code-like lines never wrap or split mid-token: headings, bold
+descriptions. A word is never split, so a word longer than the remaining
+width overflows on its own line past the limit. Action lead-ins wrap the same
+way, with continuation lines taking a two-space hanging indent, and a prompt
+that opens with a list marker or a strong-emphasis run prints verbatim after
+the lead-in. Code-like lines never wrap or split mid-token: headings, bold
 lead-ins, trace lines, When bullets, Entry/Actions/Exit bullets, targeted
-rows, condition lines and other-variants lines.
+rows, condition lines, Active when lines, reply lead-ins and other-variants
+lines.
 
 Each printed variant prints under a bold lead-in, **Variant — selected at
 this step** when selected and **Variant** otherwise, then a `When:` bullet
@@ -602,8 +623,10 @@ in a `--step` or `--group` render, where the slice expands in full subject
 to the mode flags above. Artefacts refed by an early step as discovery
 surfaces (before the puzzle step that needs them) print in full at that
 first step, which is the clue-route trace in §6. Actors print in full at
-every appearance. Variant-bearing fields print by the §6 display rule
-rather than by pointer reduction of their text, because the selected
+every appearance. A repeated topic entry reduces to its bold lead-in, the
+pointer and, when it carries variants, the repeat variant form, with no
+action line or reply lead-in. Variant-bearing fields print by the §6 display
+rule rather than by pointer reduction of their text, because the selected
 variant depends on the entry state of the step printing it.
 
 Room description markers render as the referenced name plus its ID in
@@ -617,10 +640,15 @@ A tenth authoring-only gate, `quest-content`, runs inside
 card generates nothing. Severity labels follow
 [content-toolchain.md](content-toolchain.md#review-labels).
 
-Errors at every status, including `draft`:
+Errors at every status, including `draft`. The `quest-content` gate owns every
+rule below except the topic `strategy` shape:
 
 - A blank `title`, root narrative field, or group, chain or step `outline`,
   or a missing or invalid `narrativePoint` value.
+- A conversation topic whose `strategy` is not an object with a string
+  `kind`. A scalar or list `strategy` is a shape finding naming the topic
+  entry, and the shape gate owns it. Any `kind` string passes, including
+  one outside the `ResponseStrategy` union.
 - Depth violation: a group inside a group, a chain outside a group, a group
   with fewer than two chains, or a chain with fewer than one step.
 - Narrative point order violated: along the ordered quest entries, the

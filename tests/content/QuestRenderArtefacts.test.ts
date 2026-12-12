@@ -49,7 +49,6 @@ import {
   PUZZLE_MESSAGE,
   PUZZLE_REQUIRED,
   SPEC_TOPIC_TWO,
-  TOPIC_BARE,
   TOPIC_ORDER_A,
   TOPIC_ORDER_B,
   actorsQuest,
@@ -61,6 +60,11 @@ import {
   topicsQuest,
 } from '../fixtures/questRenderR2b';
 import { headingLinesOf, lineWith } from '../fixtures/questRenderR2Output';
+import {
+  expectTopicAttribution,
+  expectTopicRow,
+  ORDER_TOPIC_ROWS,
+} from '../fixtures/questRenderTopicShape';
 import {
   ITEM_PROSE,
   proseQuest,
@@ -293,7 +297,7 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
     expect(ungrouped).not.toMatch(/^#{1,6} Actors$/m);
   });
 
-  it('QR-ART-05: topics print in listed order with match, gating and variants, and the node prints its topics in order with the default marked', () => {
+  it('QR-ART-05: topics print in listed order with prompts, the retained active-when line and variants, and the node prints its topics in order with the default marked', () => {
     const out = expectOk(renderR2b([topicsQuest()]));
     const step = sectionOf(out, 'step-topic-print');
 
@@ -307,8 +311,13 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
     );
     expect(step).toContain('(You could ask about the cache.)');
     expect(step).toContain('(You could ask about the archivist.)');
-    expect(step).toContain(`register cache (${ITEM_CACHE})`);
+    // The `Match:` half is gone by user decision; its only ID reference
+    // (`register cache (item-...)`) therefore stops printing. The gating
+    // condition stays, on its own `Active when:` line under the action.
     expect(step).toContain(`the archivist (${ACTOR})`);
+    expect(step).not.toContain(`register cache (${ITEM_CACHE})`);
+    expect(step).not.toContain('Match:');
+    expect(step).toContain('Active when: flag `order-a-active` set');
     expect(step).toContain('order-a-active');
     expect(step).toContain('knows topic');
     expect(step).toContain(TOPIC_TOKEN);
@@ -316,23 +325,26 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
     expect(step).toContain('The gated first response.');
     expect(step).toContain('The second response.');
 
-    // Node: embedded topics are bold labels inside the node entry (they end
-    // a sectionOf artefact section by the helper rule), so ordering and the
-    // default mark are read from the step section after the node lead-in.
+    // Node: embedded topics are bold labels inside the node entry, each
+    // findable by its own ID now that the ` (default)` suffix is stripped
+    // before the ID match (F4).
     const nodeLeadIn = `**${NODE_TYPES}**`;
     expect(step.split('\n')).toContain(nodeLeadIn);
-    const nodeOnward = step.slice(step.indexOf(nodeLeadIn));
-    expect(nodeOnward.indexOf(TOPIC_TYPES)).toBeGreaterThanOrEqual(0);
-    expect(nodeOnward.indexOf(TOPIC_TYPES)).toBeLessThan(
-      nodeOnward.indexOf(TOPIC_TOKEN),
+    const defaultTopic = sectionOf(step, TOPIC_TYPES);
+    const tokenTopic = sectionOf(step, TOPIC_TOKEN);
+    expect(defaultTopic, 'default node topic').not.toBe('');
+    expect(tokenTopic, 'token node topic').not.toBe('');
+    expect(lineWith(defaultTopic, `(${TOPIC_TYPES})`)).toContain(
+      `(${TOPIC_TYPES}) (default)`,
     );
-    expect(nodeOnward).toContain(`(${TOPIC_TYPES}) (default)`);
-    expectBoldIdLabel(nodeOnward, TOPIC_TYPES);
-    const tokenHeading =
-      nodeOnward
-        .split('\n')
-        .find((line) => line.includes(`(${TOPIC_TOKEN})`)) ?? '';
-    expect(tokenHeading).not.toContain('(default)');
+    // Declared order: the default topic is printed before the second one.
+    const nodeOnward = step.slice(step.indexOf(nodeLeadIn));
+    expect(nodeOnward.indexOf(`(${TOPIC_TYPES})`)).toBeGreaterThanOrEqual(0);
+    expect(nodeOnward.indexOf(`(${TOPIC_TYPES})`)).toBeLessThan(
+      nodeOnward.indexOf(`(${TOPIC_TOKEN})`),
+    );
+    expectBoldIdLabel(defaultTopic, TOPIC_TYPES);
+    expect(lineWith(tokenTopic, `(${TOPIC_TOKEN})`)).not.toContain('(default)');
     expect(nodeOnward).not.toContain(`the archivist (${ACTOR})`);
   });
 
@@ -548,49 +560,36 @@ describe('quest render remaining artefact printers (quests.md §6, §8, P §5.6)
     expect(stepLines).toContain(`**register cache (${ITEM_CACHE})**`);
   });
 
-  it('QR-FMT-13: topic match and active-when share one meta line, responses are blank-separated, and absent meta prints no line', () => {
+  // QR-FMT-13 (re-pinned by QR-ATT-16): the action sits above the reply or
+  // replies, one indexed lead-in per entry, the gating condition stays on its
+  // own `Active when:` line under the action, and the `Match:` text is gone.
+  it('QR-FMT-13: each topic prints its action above the replies, the retained active-when line under it and no Match text', () => {
     const out = expectOk(renderR2b([topicsQuest()]));
     const step = sectionOf(out, 'step-topic-print');
     expect(step).not.toBe('');
 
-    const topicA = sectionOf(step, TOPIC_ORDER_A);
-    expect(topicA).not.toBe('');
-    const metaA =
-      'Match: askTell register cache (item-register-cache) · ' +
-      'Active when: flag `order-a-active` set';
-    expect(topicA.split('\n')).toContain(metaA);
-    const metaAt = topicA.split('\n').indexOf(metaA);
-    expect(topicA.split('\n')[metaAt + 1]).toBe('');
+    for (const row of ORDER_TOPIC_ROWS) {
+      const topic = sectionOf(step, row.id);
+      expect(topic, row.id).not.toBe('');
+      // Spread the declared options only, so an absent `activeWhen` or
+      // `replyCount` means "no gating line" / "plain prose" rather than an
+      // explicit `undefined` (exactOptionalPropertyTypes).
+      expectTopicRow(topic, row);
+      expect(topic).not.toContain('Match:');
+    }
 
-    const topicB = sectionOf(step, TOPIC_ORDER_B);
-    expect(topicB).not.toBe('');
-    const metaB =
-      topicB.split('\n').find((line) => line.startsWith('Match:')) ?? '';
-    expect(metaB).toContain('Active when:');
-    expect(metaB).toContain('knows topic');
-    const bLines = topicB.split('\n');
-    const secondAt = bLines.indexOf('The second response.');
-    expect(secondAt).toBeGreaterThanOrEqual(0);
-    expect(bLines[secondAt + 1]).toBe('');
-    expect(bLines[secondAt + 2]).toBe('The closing response.');
-
-    const bare = sectionOf(step, TOPIC_BARE);
-    expect(bare).not.toBe('');
-    expect(bare).not.toContain('Match:');
-    expect(bare).not.toContain('Active when:');
-    const bareLines = bare.split('\n').filter((line) => line !== '');
-    expect(bareLines).toContain('Bare first response.');
-    expect(bare).toContain('Bare first response.\n\nBare second response.');
-
+    // knowledgeQuest's TOPIC_PLAIN authors no isActive: no gating line, and
+    // the single entry prints the bare lead-in.
     const plainOut = expectOk(render([knowledgeQuest()]));
-    const plainStep = sectionOf(plainOut, 'step-topic-plain');
-    const plainTopic = sectionOf(plainStep, TOPIC_PLAIN);
+    const plainTopic = sectionOf(
+      sectionOf(plainOut, 'step-topic-plain'),
+      TOPIC_PLAIN,
+    );
     expect(plainTopic).not.toBe('');
-    const plainLines = plainTopic.split('\n');
-    const plainMeta =
-      plainLines.find((line) => line.startsWith('Match:')) ?? '';
-    expect(plainMeta).toBe(`Match: askTell Data types (${SPEC_TOPIC})`);
-    expect(plainMeta).not.toContain('Active when:');
+    expectTopicAttribution(plainTopic, '(You could ask about sorting.)', {
+      responses: ['The sort is plain.'],
+    });
+    expect(plainTopic).not.toContain('Match:');
     expect(plainTopic).not.toContain('Active when:');
   });
 });

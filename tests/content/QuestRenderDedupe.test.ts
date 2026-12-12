@@ -33,6 +33,7 @@ import {
   STATE_READY,
   TOPIC_ORDER_A,
 } from '../fixtures/questRenderR2b';
+import { expectTopicAttribution } from '../fixtures/questRenderTopicShape';
 
 function render(quests: readonly Data[], flags: readonly string[] = []) {
   return runCli(['render', AREA_ID, ...flags], r2Io(quests));
@@ -153,16 +154,18 @@ describe('quest render dedupe (quests.md §6, §8, P §5.10)', () => {
   // Revision 2 (review finding 3): the repeat rule keys on the artefact,
   // not the slot, so a topic seen standalone and again node-embedded (or
   // the reverse) reduces at the second appearance. TOPIC_ORDER_A carries
-  // one variant response plus match/active meta, so the repeat form is
-  // observable: pointer, default and the other-variants line, with the
-  // variant text and the meta line absent.
-  const ORDER_A_META =
-    'Match: askTell register cache (item-register-cache) · ' +
-    'Active when: flag `order-a-active` set';
+  // one variant response, so the repeat form is observable: pointer,
+  // default and the other-variants line, with the variant text absent.
+  // The first appearance prints the card-authored action, its retained
+  // `Active when:` line (user decision) and the reply lead-in
+  // (QR-ATT-01/03/08); the `Match:` text is gone.
+  const ORDER_A_PROMPT = '(You could ask about the cache.)';
+  const ORDER_A_ACTION = `**Action** ${ORDER_A_PROMPT}`;
   const ORDER_A_OTHER =
     'Other variants at first appearance: flag `order-a-active` set';
   const ORDER_A_GATED = 'The gated first response.';
   const ORDER_A_DEFAULT = 'The first response.';
+  const ORDER_A_ACTIVE = 'flag `order-a-active` set';
 
   it('QR-DUP-01/QR-VAR-08/QR-VAR-12: a topic printed standalone then embedded in a first-appearing node reduces to pointer plus repeat variant form', () => {
     const out = expectOk(renderR2b([embeddedTopicQuest()]));
@@ -173,7 +176,14 @@ describe('quest render dedupe (quests.md §6, §8, P §5.10)', () => {
 
     const standalone = sectionOf(firstStep, TOPIC_ORDER_A);
     expect(standalone).not.toBe('');
-    expect(standalone.split('\n')).toContain(ORDER_A_META);
+    expect(standalone).not.toContain('Match:');
+    expect(standalone).toContain(`Active when: ${ORDER_A_ACTIVE}`);
+    // The one response prints a variant block (the selected gated text), so
+    // only its lead-in is asserted here; the block is pinned below.
+    expectTopicAttribution(standalone, ORDER_A_PROMPT, {
+      activeWhen: ORDER_A_ACTIVE,
+      replyCount: 1,
+    });
     expect(standalone).toContain(ORDER_A_GATED);
     expect(standalone).toContain(ORDER_A_DEFAULT);
     expect(standalone).not.toContain('Full text under');
@@ -202,6 +212,8 @@ describe('quest render dedupe (quests.md §6, §8, P §5.10)', () => {
     expect(embedded).not.toContain(ORDER_A_GATED);
     expect(embedded).not.toContain('Match:');
     expect(embedded).not.toContain('Active when:');
+    expect(embedded).not.toContain('**Action**');
+    expect(embedded).not.toContain('**Reply');
   });
 
   it('QR-DUP-01/QR-VAR-08: a topic first embedded in a node then printed standalone reduces at the standalone repeat', () => {
@@ -213,7 +225,12 @@ describe('quest render dedupe (quests.md §6, §8, P §5.10)', () => {
 
     const embedded = sectionOf(nodeStep, TOPIC_ORDER_A);
     expect(embedded).not.toBe('');
-    expect(embedded.split('\n')).toContain(ORDER_A_META);
+    expect(embedded).not.toContain('Match:');
+    expect(embedded).toContain(`Active when: ${ORDER_A_ACTIVE}`);
+    expectTopicAttribution(embedded, ORDER_A_PROMPT, {
+      activeWhen: ORDER_A_ACTIVE,
+      replyCount: 1,
+    });
     expect(embedded).toContain(ORDER_A_GATED);
     expect(embedded).toContain(ORDER_A_DEFAULT);
     expect(embedded).not.toContain('Full text under');
@@ -234,6 +251,8 @@ describe('quest render dedupe (quests.md §6, §8, P §5.10)', () => {
     expect(standalone).not.toContain(ORDER_A_GATED);
     expect(standalone).not.toContain('Match:');
     expect(standalone).not.toContain('Active when:');
+    expect(standalone).not.toContain('**Action**');
+    expect(standalone).not.toContain('**Reply');
   });
 
   it('QR-DUP-01: a step slice and a group slice expand standalone and embedded topics in full', () => {
@@ -242,7 +261,12 @@ describe('quest render dedupe (quests.md §6, §8, P §5.10)', () => {
     );
     const embedded = sectionOf(stepSliced, TOPIC_ORDER_A);
     expect(embedded).not.toBe('');
-    expect(embedded.split('\n')).toContain(ORDER_A_META);
+    expect(embedded).not.toContain('Match:');
+    expect(embedded).toContain(`Active when: ${ORDER_A_ACTIVE}`);
+    expectTopicAttribution(embedded, ORDER_A_PROMPT, {
+      activeWhen: ORDER_A_ACTIVE,
+      replyCount: 1,
+    });
     expect(embedded).toContain(ORDER_A_GATED);
     expect(embedded).toContain(ORDER_A_DEFAULT);
     expect(stepSliced).not.toContain('Full text under');
@@ -263,7 +287,10 @@ describe('quest render dedupe (quests.md §6, §8, P §5.10)', () => {
     expect(groupedEmbedded).not.toBe('');
     expect(standalone).toContain(ORDER_A_GATED);
     expect(groupedEmbedded).toContain(ORDER_A_GATED);
-    expect(groupedEmbedded.split('\n')).toContain(ORDER_A_META);
+    for (const expanded of [standalone, groupedEmbedded]) {
+      expect(expanded).not.toContain('Match:');
+      expect(expanded.split('\n')).toContain(ORDER_A_ACTION);
+    }
     expect(groupSliced).not.toContain('Full text under');
     expect(groupSliced).not.toContain('Other variants at first appearance:');
   });

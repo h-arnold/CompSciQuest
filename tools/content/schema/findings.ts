@@ -441,8 +441,13 @@ function schemaFindings(
         typeof segment === 'string' && VARIANT_PATH_SEGMENTS.has(segment),
     );
     // An alias array sits on a collection entry too, so its issue names that
-    // entry like a variant field.
-    const namesOwner = touchesVariant || issue.path.includes('aliases');
+    // entry like a variant field. So does a topic `strategy` field: it is not
+    // a variant text path, so it is named here rather than through the set
+    // above, which keeps that set's null-walk suppression scoped to variants.
+    const namesOwner =
+      touchesVariant ||
+      issue.path.includes('aliases') ||
+      issue.path.includes('strategy');
     // A null that is a record value is reported by nullFindings() alone; a
     // bare array-element null has no other reporter, so it stays a schema
     // finding. A string last segment marks the record-value position.

@@ -2,17 +2,20 @@
 // (quests.md §6, §8; quests-renderer plan §5.6). Every printer is total over
 // malformed catalogue data: absent fields print nothing and never throw.
 
+import { asObjectArray, asText } from '../../gates/common.ts';
+import { conditionText } from '../conditions.ts';
 import {
-  asObjectArray,
-  asRecord,
-  asText,
-  stringList,
-} from '../../gates/common.ts';
-import { conditionText, referenceLabel } from '../conditions.ts';
-import { boldLabel, seenEarlierLine, wrapProse } from '../markdown.ts';
-import type { RenderIndex } from '../index.ts';
+  boldLabel,
+  seenEarlierLine,
+  wrapLabelledLeadIn,
+  wrapProse,
+} from '../markdown.ts';
 import {
-  coveredFields,
+  attributedTopic,
+  type TopicAttribution,
+  type TopicReply,
+} from '../topics.ts';
+import {
   variantLines,
   variantOnlyLines,
   type VariantTextOptions,
@@ -47,67 +50,65 @@ export function actorStateLines(
 
 // --- Topics ----------------------------------------------------------------
 
-const ASK_TELL_KINDS = new Set(['ask', 'tell', 'askTell']);
-
-function matchText(
-  index: RenderIndex,
-  match: Readonly<Record<string, unknown>>,
-): string {
-  const kind = asText(match['kind']);
-  if (ASK_TELL_KINDS.has(kind)) {
-    const ids = stringList(match['objectIds']);
-    return ids.length === 0
-      ? kind
-      : `${kind} ${ids.map((id) => referenceLabel(index, id)).join(', ')}`;
-  }
-  if (kind === 'give' || kind === 'show') {
-    const ids = stringList(match['itemIds']);
-    return ids.length === 0
-      ? kind
-      : `${kind} ${ids.map((id) => referenceLabel(index, id)).join(', ')}`;
-  }
-  if (kind === 'special') {
-    const keywords = stringList(match['keywords']);
-    return keywords.length === 0 ? 'special' : `special ${keywords.join(', ')}`;
-  }
-  return kind;
+// One reply's lead-in: a single entry, or an absent strategy, prints the bare
+// `**Reply**`; several entries under an authored kind print the count and the
+// kind verbatim, so an unknown kind is never mapped to a known word.
+function replyLeadIn(attribution: TopicAttribution, reply: TopicReply): string {
+  const { strategy, replies } = attribution;
+  return strategy === undefined || replies.length === 1
+    ? '**Reply**'
+    : `**Reply ${reply.position} of ${replies.length} · ${strategy}**`;
 }
 
+// One reply block: the lead-in, a blank, the response prose through the
+// variant renderer (so a variant block keeps its own header spacing) and a
+// blank. A response that renders no lines still prints its lead-in, so the
+// authored ladder stays visible.
+function replyLines(
+  attribution: TopicAttribution,
+  reply: TopicReply,
+  variantOptions: VariantTextOptions,
+): readonly string[] {
+  return [
+    replyLeadIn(attribution, reply),
+    '',
+    ...variantLines(reply.value, variantOptions),
+    '',
+  ];
+}
+
+// The action, then the topic's gating condition when it authors one, then one
+// reply block per authored response, or nothing when the topic authors no
+// responses: the action sits above the replies it produces.
 export function topicBodyLines(
   data: Readonly<Record<string, unknown>>,
   options: ArtefactRenderOptions,
-  isRepeat: boolean = false,
 ): readonly string[] {
-  const lines: string[] = [];
-  // Match and active-when share one meta line (a single present field
-  // prints alone; neither present prints no meta line), then a blank.
-  const meta: string[] = [];
-  const match = asRecord(data['match']);
-  if (match !== undefined) {
-    const text = matchText(options.index, match);
-    if (text.length > 0) meta.push(`Match: ${text}`);
-  }
-  if (data['isActive'] !== undefined) {
-    meta.push(`Active when: ${conditionText(options.index, data['isActive'])}`);
-  }
-  if (meta.length > 0) lines.push(meta.join(' · '), '');
-  // Responses are blank-separated per covered field, so rotating plain
-  // responses read as separate paragraphs and variant responses keep
-  // their own header spacing.
+  const attribution = attributedTopic(data, asText(data['id']));
+  if (attribution.replies.length === 0) return [];
   const variantOptions: VariantTextOptions = {
     index: options.index,
     isSelected: options.isSelected,
     isSlice: options.isSlice,
-    ...(isRepeat && { isRepeat: true }),
   };
-  const blocks = coveredFields('topic', data)
-    .map((covered) => variantLines(covered.value, variantOptions))
-    .filter((block) => block.length > 0);
-  for (const [position, block] of blocks.entries()) {
-    if (position > 0) lines.push('');
-    lines.push(...block);
-  }
-  return lines;
+  // wrapLabelledLeadIn() already indents every continuation line, and an
+  // action with no words prints no block at all.
+  const action = wrapLabelledLeadIn('Action', attribution.prompt);
+  // The gating condition is the only meta line the default render keeps: an
+  // absent `isActive` prints no line, and the match text never prints.
+  const gating =
+    data['isActive'] === undefined
+      ? []
+      : [`Active when: ${conditionText(options.index, data['isActive'])}`, ''];
+  return [
+    '',
+    ...action,
+    '',
+    ...gating,
+    ...attribution.replies.flatMap((reply) =>
+      replyLines(attribution, reply, variantOptions),
+    ),
+  ];
 }
 
 // --- Nodes -----------------------------------------------------------------

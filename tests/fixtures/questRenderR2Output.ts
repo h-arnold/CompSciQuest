@@ -28,6 +28,10 @@ const BLOCK_OR_SLOT_LABELS = new Set([
   'Hints',
 ]);
 
+// Labels that sit above printed prose rather than naming another artefact:
+// a covered field, a targeted row, and the per-topic structural lead-ins
+// (`**Action**`, `**Reply**`). A bold line in this set never ends a section,
+// so a topic's replies stay inside the topic the reader sees them under.
 const FIELD_LABELS = new Set([
   'Description',
   'Refusal',
@@ -38,6 +42,8 @@ const FIELD_LABELS = new Set([
   'Interaction text (blocked)',
   'Targeted uses',
   'Targeted puts',
+  'Action',
+  'Reply',
 ]);
 
 function headingLevel(line: string): number {
@@ -69,7 +75,13 @@ export function boldArtefactIdOf(line: string): string | undefined {
   if (BLOCK_OR_SLOT_LABELS.has(inner) || FIELD_LABELS.has(inner)) {
     return undefined;
   }
-  const suffixed = /^.* \(([^()]+)\)(?: \(default\))?$/.exec(inner);
+  // A reply lead-in carries its count and strategy kind, so it never matches
+  // the plain label set above; it is structural, like `Reply` itself.
+  if (/^Reply \d+ of \d+ · [^\s()]+$/u.test(inner)) return undefined;
+  // Strip ` (default)` first: the ID regex's greedy `.*` would otherwise
+  // capture the suffix itself as the ID.
+  const unsuffixed = inner.replace(/ \(default\)$/u, '');
+  const suffixed = /^.* \(([^()]+)\)$/.exec(unsuffixed);
   if (suffixed?.[1] !== undefined) return suffixed[1];
   return /^[^\s()]+$/.test(inner) ? inner : undefined;
 }

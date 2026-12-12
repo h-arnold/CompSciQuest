@@ -136,11 +136,17 @@ const roomShape = entryShape.extend({
   scenery: z.array(sceneryShape).optional(),
 });
 const roomsShape = z.array(roomShape).optional();
+// The response strategy is deliberately an object with any string `kind`, not
+// a closed enum: the renderer prints an unknown kind verbatim (QR-ATT-13), so
+// an out-of-union kind stays reachable while a scalar or list `strategy` is a
+// shape finding naming the topic entry (npcs.md §8, QR-ATT-17).
+const strategyShape = z.object({ kind: z.string() }).passthrough().optional();
 // A topic response element is a covered text field, so the same variant shape
 // applies to each responses[] entry (plan §4.3, conditional-text.md
 // §Content pipeline).
 const conversationTopicShape = entryShape.extend({
   responses: z.array(variantTextShape).optional(),
+  strategy: strategyShape,
 });
 
 // One envelope covers every kind; the kind-specific collections are optional

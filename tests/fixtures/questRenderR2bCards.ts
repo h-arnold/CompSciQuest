@@ -85,7 +85,8 @@ function extendNpcs(data: Data): void {
       prompt: '(You could ask about the archivist.)',
     },
     {
-      // No match and no isActive: QR-FMT-13 pins the no-meta-line form.
+      // No match and no isActive, two entries under one `once` strategy:
+      // QR-FMT-13 pins the action-plus-indexed-reply form with no meta line.
       id: TOPIC_BARE,
       actorId: ACTOR,
       responses: ['Bare first response.', 'Bare second response.'],
