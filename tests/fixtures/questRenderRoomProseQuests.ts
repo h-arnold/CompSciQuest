@@ -264,6 +264,57 @@ export function repeatRowQuest(): Data {
   ]);
 }
 
+// RS-08/RS-12 spacing: a repeated effective room followed by a refs.rooms
+// room must leave one blank line between the repeat body and the next room's
+// bold lead-in.
+export type MultiRoomRepeatKind =
+  'description-row' | 'rows-only' | 'description-only';
+
+interface MultiRoomRepeatShape {
+  readonly room: string;
+  readonly firstStep: string;
+  readonly returnStep: string;
+  readonly returnItems: readonly string[];
+}
+
+const MULTI_ROOM_REPEAT_SHAPES: Readonly<
+  Record<MultiRoomRepeatKind, MultiRoomRepeatShape>
+> = {
+  'description-row': {
+    room: ROOM_REPEAT_ROW,
+    firstStep: 'step-multi-row-first',
+    returnStep: 'step-multi-row-return',
+    returnItems: [ITEM_CLOTH, ITEM_PLATE],
+  },
+  'rows-only': {
+    room: ROOM_ROWS_ONLY,
+    firstStep: 'step-multi-rows-first',
+    returnStep: 'step-multi-rows-return',
+    returnItems: [ITEM_LEVER, ITEM_PLATE],
+  },
+  'description-only': {
+    room: ROOM_REPEAT,
+    firstStep: 'step-multi-desc-first',
+    returnStep: 'step-multi-desc-return',
+    returnItems: [ITEM_PLATE],
+  },
+};
+
+// RS-08/RS-12 spacing: the return step repeats its effective room and also
+// prints ROOM_HALL from refs.rooms, so the repeat body sits directly before a
+// second room entry. The first step occupies the room but never credits a row.
+export function multiRoomRepeatQuest(kind: MultiRoomRepeatKind): Data {
+  const shape = MULTI_ROOM_REPEAT_SHAPES[kind];
+  return questOf('quest-multi-room-repeat', 'The Multi-room Repeat Quest', [
+    stepOf(shape.firstStep, { items: [ITEM_PLATE] }, { room: shape.room }),
+    stepOf(
+      shape.returnStep,
+      { rooms: [ROOM_HALL], items: [...shape.returnItems] },
+      { room: shape.room, narrativePoint: 'midpoint' },
+    ),
+  ]);
+}
+
 // RS-08: a malformed no-default room body whose only text is a credited row.
 export function rowsOnlyQuest(): Data {
   return questOf('quest-rows-only', 'The Rows Only Quest', [

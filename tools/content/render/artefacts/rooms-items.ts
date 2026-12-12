@@ -231,8 +231,9 @@ function repeatedLines(
   // since the first appearance. A plain string adds nothing. A credited row's
   // change block follows that prose beside its cause, exactly as the room's
   // first appearance prints it. The entry and change blocks are prose, so one
-  // blank separates them from the pointer and from each other. A room with
-  // neither prints the pointer alone.
+  // blank separates them from the pointer, from each other, and from the next
+  // room's bold lead-in, mirroring the first appearance's trailing blank. A
+  // room with neither prints the pointer alone.
   if (slot === 'rooms') {
     const description = roomDescriptionLines(entry.data, options, true);
     const rowChanges = options.roomProse?.afterRowsForRoom(id) ?? [];
@@ -240,7 +241,7 @@ function repeatedLines(
       description.length === 0
         ? [...rowChanges]
         : [...description, '', ...rowChanges];
-    if (body.length > 0) lines.push('', ...body);
+    if (body.length > 0) lines.push('', ...body, '');
   } else {
     lines.push(
       ...variantOnlyLines(ownerKind, entry.data, variantOptions(options, true)),

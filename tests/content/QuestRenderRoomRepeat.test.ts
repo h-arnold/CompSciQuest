@@ -19,11 +19,13 @@ import {
   sectionOf,
 } from '../fixtures/questRenderR2';
 import {
+  multiRoomRepeatQuest,
   plainRepeatQuest,
   repeatQuest,
   repeatRowQuest,
   ROOM_REPEAT,
   ROOM_REPEAT_ROW,
+  ROOM_ROWS_ONLY,
   roomProseIo,
   sliceQuest,
 } from '../fixtures/questRenderRoomProse';
@@ -140,6 +142,90 @@ describe('repeated and sliced room prose (quests.md §8; design.md §Repeated ro
 
     // The row block already printed the after-row text, so no step block.
     expect(step).not.toContain('Room description after this step:');
+  });
+
+  it('RS-08/RS-12: a repeated room leaves a blank after its credited row block before a later refs.rooms room', () => {
+    const out = expectOk(render([multiRoomRepeatQuest('description-row')]));
+    const step = mustSection(sectionOf(out, 'step-multi-row-return'));
+    const lines = step.split('\n');
+    const pointer = pointerTo(
+      'step-multi-row-first',
+      'Beat step-multi-row-first. (step-multi-row-first)',
+    );
+    const lead = `**Repeat Workroom (${ROOM_REPEAT_ROW})**`;
+    const start = lines.indexOf(lead);
+    expect(start, 'repeat room lead-in').toBeGreaterThanOrEqual(0);
+
+    // The existing repeat order still holds: lead-in, pointer, blank, entry
+    // prose, blank, row label, blank, after-row prose.
+    expect(lines.slice(start, start + 8)).toEqual([
+      lead,
+      pointer,
+      '',
+      'The repeat workroom is shuttered.',
+      '',
+      '**Room description after USE cloth ON sort plate: Repeat Workroom**',
+      '',
+      'The repeat workroom stands open and the bench is clear.',
+    ]);
+
+    // The change block is followed by the required blank before the next
+    // room's bold lead-in and its prose.
+    expect(lines[start + 8]).toBe('');
+    expect(lines[start + 9]).toBe(`**Binary Hall (${ROOM_HALL})**`);
+    expect(lines[start + 10]).toBe('A hall of five type bins.');
+  });
+
+  it('RS-08/RS-12: a repeated rows-only room leaves a blank after its row block before a later refs.rooms room', () => {
+    const out = expectOk(render([multiRoomRepeatQuest('rows-only')]));
+    const step = mustSection(sectionOf(out, 'step-multi-rows-return'));
+    const lines = step.split('\n');
+    const pointer = pointerTo(
+      'step-multi-rows-first',
+      'Beat step-multi-rows-first. (step-multi-rows-first)',
+    );
+    const lead = `**Rows Only Niche (${ROOM_ROWS_ONLY})**`;
+    const start = lines.indexOf(lead);
+    expect(start, 'repeat room lead-in').toBeGreaterThanOrEqual(0);
+
+    // Lead-in, pointer, blank, row label, blank, row prose.
+    expect(lines.slice(start, start + 6)).toEqual([
+      lead,
+      pointer,
+      '',
+      '**Room description after USE lever ON sort plate: Rows Only Niche**',
+      '',
+      'The rows-only niche stands open.',
+    ]);
+
+    // The row block is followed by the required blank before the next room's
+    // bold lead-in and its prose.
+    expect(lines[start + 6]).toBe('');
+    expect(lines[start + 7]).toBe(`**Binary Hall (${ROOM_HALL})**`);
+    expect(lines[start + 8]).toBe('A hall of five type bins.');
+  });
+
+  it('RS-12: a repeated description-only room keeps its blank before a later refs.rooms room', () => {
+    const out = expectOk(render([multiRoomRepeatQuest('description-only')]));
+    const step = mustSection(sectionOf(out, 'step-multi-desc-return'));
+    const lines = step.split('\n');
+    const pointer = pointerTo(
+      'step-multi-desc-first',
+      'Beat step-multi-desc-first. (step-multi-desc-first)',
+    );
+    const start = lines.indexOf(`**Repeat Hall (${ROOM_REPEAT})**`);
+    expect(start, 'repeat room lead-in').toBeGreaterThanOrEqual(0);
+
+    // Lead-in, pointer, blank, repeat prose, blank, next lead-in, next prose.
+    expect(lines.slice(start, start + 7)).toEqual([
+      `**Repeat Hall (${ROOM_REPEAT})**`,
+      pointer,
+      '',
+      'The repeat hall is dim.',
+      '',
+      `**Binary Hall (${ROOM_HALL})**`,
+      'A hall of five type bins.',
+    ]);
   });
 
   it('RS-12: a repeated plain-string room reduces to the pointer alone', () => {
