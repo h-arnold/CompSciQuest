@@ -192,14 +192,17 @@ describe('quest render actions (quests.md §6, §8, P §5.7)', () => {
     // The same target in another room: neither row prints here. The
     // wildcard row belongs to the step refing the target in the row's
     // room, and the named row to the step refing its put item in that
-    // room; this bay step refs neither in the hall (F1).
+    // room; this bay step refs neither in the hall (F1). It also refs no
+    // item that declares a credited use row, so the block is omitted.
     const bay = sectionOf(out, 'step-actions-puts-bay');
     const bayActions = blockUnder(bay, 'Actions');
-    expect(bayActions, 'the topic keeps the block non-vacuous').not.toBe('');
-    expect(bayActions).toContain(PROMPT_TYPES);
-    expect(bayActions).not.toContain('put-cache-stored');
-    expect(bayActions).not.toContain('put-any-filed');
-    expect(bayActions).not.toContain('any item');
+    expect(bayActions).toBe('');
+    expect(bay.split('\n')).not.toContain('**Actions**');
+    // The prompt still prints under Topics, but never as an Actions bullet.
+    expect(bay).not.toContain(`- ${PROMPT_TYPES}`);
+    expect(bay).not.toContain('put-cache-stored');
+    expect(bay).not.toContain('put-any-filed');
+    expect(bay).not.toContain('any item');
   });
 
   it('QR-ACT-01: a message effect is summarised as presence in Actions, never its full text', () => {
@@ -259,7 +262,7 @@ describe('quest render actions (quests.md §6, §8, P §5.7)', () => {
     expect(row).not.toMatch(new RegExp(`ON ${SCENERY_HANGERS}(?: |$)`));
   });
 
-  it('QR-ACT-03: useText-only prose yields no Actions line, the block is omitted with no topic, and a code-owned AUTHORED_USES row yields no line either', () => {
+  it('QR-ACT-03: useText-only prose and a topic-only step both print no Actions block, and a code-owned AUTHORED_USES row yields no line either', () => {
     expect(
       AUTHORED_USES.some(
         (row) =>
@@ -272,16 +275,18 @@ describe('quest render actions (quests.md §6, §8, P §5.7)', () => {
 
     const out = expectOk(render([proseQuest()]));
 
-    // Negative control: the burner's only row is code-owned. The topic keeps
-    // the Actions block present, so the absence of a burner line is meaningful.
+    // Negative control: the burner's only row is code-owned, and its step
+    // refs a topic with no targeted row. Topics never print under Actions,
+    // so the block is omitted entirely and no row line can appear at all.
     const burner = sectionOf(out, 'step-actions-burner');
     const burnerActions = blockUnder(burner, 'Actions');
-    expect(burnerActions).not.toBe('');
-    expect(burnerActions).toContain(PROMPT_TYPES);
-    expect(burnerActions).not.toContain('left burner');
-    expect(burnerActions).not.toContain(BURNER_ITEM);
-    expect(burnerActions).not.toContain(BURNER_FLAG);
-    expect(linesMatching(burnerActions, /\bUSE\b/)).toHaveLength(0);
+    expect(burnerActions).toBe('');
+    expect(burner.split('\n')).not.toContain('**Actions**');
+    // No Actions bullet and no item targeted-row bullet: the burner's only
+    // row is code-owned, so nothing prints under a `- ` marker at all.
+    expect(linesMatching(burner, /^- /)).toHaveLength(0);
+    expect(burner).not.toContain(BURNER_FLAG);
+    expect(linesMatching(burner, /\bUSE\b/)).toHaveLength(0);
 
     // Only useText prose, no targeted row and no topic: no Actions block at
     // all, while the fallback prose still prints with the item.
@@ -293,23 +298,24 @@ describe('quest render actions (quests.md §6, §8, P §5.7)', () => {
     expect(prose.split('\n')).not.toContain('**Actions**');
   });
 
-  it('QR-ACT-04: refed topics print in Actions as menu choices with their prompts', () => {
+  it('QR-ACT-04: refed topics never print in Actions, a topic-only step prints no Actions block, and each prompt prints under its own topic entry', () => {
     const out = expectOk(render([topicsQuest()]));
-    const actions = blockUnder(
-      sectionOf(out, 'step-actions-topics'),
-      'Actions',
-    );
+    const step = sectionOf(out, 'step-actions-topics');
 
-    expect(actions).not.toBe('');
-    const types = actions.indexOf(PROMPT_TYPES);
-    const token = actions.indexOf(PROMPT_TOKEN);
-    expect(types, 'the first topic prompt must print').toBeGreaterThanOrEqual(
+    // No targeted row: the block is omitted, not printed empty.
+    expect(blockUnder(step, 'Actions')).toBe('');
+    expect(step.split('\n')).not.toContain('**Actions**');
+    expect(step).not.toContain(`- ${PROMPT_TYPES}`);
+    expect(step).not.toContain(`- ${PROMPT_TOKEN}`);
+
+    // The prompts still reach the reader: one action line per topic, in
+    // conversation order, under the Topics artefact entry.
+    const types = step.indexOf(`**Action** ${PROMPT_TYPES}`);
+    const token = step.indexOf(`**Action** ${PROMPT_TOKEN}`);
+    expect(types, 'the first topic action must print').toBeGreaterThanOrEqual(
       0,
     );
-    expect(token, 'the second topic prompt must print').toBeGreaterThan(types);
-    // Menu choices are lines, not headings.
-    expect(lineWith(actions, PROMPT_TYPES)).not.toMatch(/^#/);
-    expect(lineWith(actions, PROMPT_TOKEN)).not.toMatch(/^#/);
+    expect(token, 'the second topic action must print').toBeGreaterThan(types);
   });
 
   it('QR-ACT-01/02/04: the Actions bold label sits between Entry state and the per-kind slot labels, before Exit state', () => {
@@ -339,24 +345,15 @@ describe('quest render actions (quests.md §6, §8, P §5.7)', () => {
 
     const plain = sectionOf(out, 'step-actions-plain');
     expect(plain).not.toBe('');
-    for (const label of [
-      'Entry state',
-      'Actions',
-      'Items',
-      'Topics',
-      'Exit state',
-    ]) {
+    // This step has no credited targeted row: its refed topic keeps its own
+    // action line under Topics, so the Actions block is omitted.
+    for (const label of ['Entry state', 'Items', 'Topics', 'Exit state']) {
       expect(plain.split('\n')).toContain(`**${label}**`);
       expect(plain).not.toMatch(new RegExp(`^#{1,6} ${label}$`, 'm'));
     }
-    expect(blockUnder(plain, 'Actions')).not.toBe('');
-    expectBlockOrder(plain, [
-      'Entry state',
-      'Actions',
-      'Items',
-      'Topics',
-      'Exit state',
-    ]);
+    expect(blockUnder(plain, 'Actions')).toBe('');
+    expect(plain.split('\n')).not.toContain('**Actions**');
+    expectBlockOrder(plain, ['Entry state', 'Items', 'Topics', 'Exit state']);
   });
 });
 

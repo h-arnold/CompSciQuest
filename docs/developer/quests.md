@@ -492,7 +492,7 @@ steps:
 card set into Markdown. It is a reading view for writers and reviewers,
 not a record: rendered output is a working artefact and the cards remain
 the source. Expected actions derive from card `targetedUses` and
-`targetedPuts` rows and from refed topics' prompts. Code-owned interaction
+`targetedPuts` rows. Code-owned interaction
 tables are never consulted, and a producer that lives only in code shows no
 action line until it migrates to a card row (§7 burner note).
 
@@ -553,11 +553,12 @@ lines where present. Each step section prints one trace line first
    target print as `PUT <item> INTO <target>` with room and effects. A
    `targetedPuts` row with no `itemId` is a wildcard row declared on its
    target. It prints as `PUT <any item> INTO <target>` and is attributed
-   to the step refing that target in the row's room (§9). Each refed topic
-   prints its prompt, one bullet per topic. The block prints when the step
-   has any targeted row or refs any topic. Only a step with neither prints
-   no Actions block, and its bare `useText` fallback prose still prints
-   with the item in item 3.
+   to the step refing that target in the row's room (§9). The block prints
+   only when the step has a credited targeted row: a refed topic never
+   prints here, because each topic carries its own **Action** line under
+   item 3. A step with no credited targeted row therefore prints no
+   Actions block, and its bare `useText` fallback prose still prints with
+   the item in item 3.
 3. Artefacts in `refs` slot order (§6 table order, so clue-bearing slots
    print before puzzle and quiz solutions): room descriptions and exits,
    item and scenery text fields and targeted rows, actor entries (name,
@@ -582,15 +583,21 @@ Each topic with an authored `responses` entry prints as:
    back to the topic ID when no prompt is authored.
 2. **Gating:** the `Active when:` condition on its own line beneath the
    action, printed only when the topic declares `isActive`. The match text
-   (match kind and its referenced IDs) never prints.
+   (match kind and its referenced IDs) never prints. An ungated topic
+   prints no gating line at all, and that blank is deliberate: it tells the
+   reader the topic is ungated, which is usually a construction mistake
+   worth noticing. Never replace the blank with an always-true line.
 3. **Replies:** one block per `responses` entry, each a reply lead-in, a blank,
    the response prose in authored order (a variant block keeps its own
    header spacing), and a blank.
 
 The reply lead-in is `**Reply**` for a single entry, or when the topic
 declares no `strategy`. Several entries under an authored strategy print
-`**Reply <n> of <total> · <kind>**`, where `<kind>` is the declared strategy
-kind printed raw, so an unknown kind prints as authored. A topic with no
+`**Reply variant <n> of <total> · <kind>**`, where `<kind>` is the declared
+strategy kind printed raw, so an unknown kind prints as authored. The word
+`variant` marks the entries as alternatives the player may meet rather than
+a sequence of replies spoken one after another, and the count makes the
+size of that set explicit. A topic with no
 authored `responses` prints no entry at all, action and gating included.
 [npcs.md](npcs.md) owns the strategy and its runtime semantics. The render
 prints every authored entry, not the reply the live turn chooses: a `once`

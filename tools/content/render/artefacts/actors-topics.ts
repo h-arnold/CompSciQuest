@@ -52,12 +52,14 @@ export function actorStateLines(
 
 // One reply's lead-in: a single entry, or an absent strategy, prints the bare
 // `**Reply**`; several entries under an authored kind print the count and the
-// kind verbatim, so an unknown kind is never mapped to a known word.
+// kind verbatim, so an unknown kind is never mapped to a known word. The word
+// `variant` marks the entries as alternatives the player may meet, not a
+// sequence of replies spoken one after another.
 function replyLeadIn(attribution: TopicAttribution, reply: TopicReply): string {
   const { strategy, replies } = attribution;
   return strategy === undefined || replies.length === 1
     ? '**Reply**'
-    : `**Reply ${reply.position} of ${replies.length} · ${strategy}**`;
+    : `**Reply variant ${reply.position} of ${replies.length} · ${strategy}**`;
 }
 
 // One reply block: the lead-in, a blank, the response prose through the

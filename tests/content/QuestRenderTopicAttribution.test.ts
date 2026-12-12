@@ -198,7 +198,11 @@ describe('quest renderer topic attribution (quests.md §8, npcs.md §2)', () => 
     const out = expectOk(render([mixedQuest()]));
     const lines = topicLines(out, TOPIC_ROTATING);
     expect(lines[0]).toBe(`**${PROMPTS[TOPIC_ROTATING]} (${TOPIC_ROTATING})**`);
-    expectActionAbove(lines, TOPIC_ROTATING, '**Reply 1 of 3 · rotating**');
+    expectActionAbove(
+      lines,
+      TOPIC_ROTATING,
+      '**Reply variant 1 of 3 · rotating**',
+    );
     const block = lines.join('\n');
     expect(block).not.toContain('Match:');
     expect(block).not.toContain('Active when:');
@@ -246,9 +250,9 @@ describe('quest renderer topic attribution (quests.md §8, npcs.md §2)', () => 
     expect(lines[at + 3]).toBe('');
     expect(lines[at + 4]).toBe('I know the right answer.');
     expect(leadInsOf(lines)).toEqual(['**Reply**']);
-    expect(lines.filter((line) => line.startsWith('**Reply 1 of 1'))).toEqual(
-      [],
-    );
+    expect(
+      lines.filter((line) => line.startsWith('**Reply variant 1 of 1')),
+    ).toEqual([]);
   });
 
   it('QR-ATT-04: a three-entry rotating topic prints each reply with its index and the strategy word', () => {
@@ -256,9 +260,9 @@ describe('quest renderer topic attribution (quests.md §8, npcs.md §2)', () => 
     const lines = topicLines(out, TOPIC_ROTATING);
     const leadIns = leadInsOf(lines);
     expect(leadIns).toEqual([
-      '**Reply 1 of 3 · rotating**',
-      '**Reply 2 of 3 · rotating**',
-      '**Reply 3 of 3 · rotating**',
+      '**Reply variant 1 of 3 · rotating**',
+      '**Reply variant 2 of 3 · rotating**',
+      '**Reply variant 3 of 3 · rotating**',
     ]);
     for (const [position, leadIn] of leadIns.entries()) {
       const at = lines.indexOf(leadIn);
@@ -273,13 +277,13 @@ describe('quest renderer topic attribution (quests.md §8, npcs.md §2)', () => 
     const out = expectOk(render([mixedQuest()]));
     const lines = topicLines(out, TOPIC_SEQUENCE);
     expect(leadInsOf(lines)).toEqual([
-      '**Reply 1 of 2 · sequence**',
-      '**Reply 2 of 2 · sequence**',
+      '**Reply variant 1 of 2 · sequence**',
+      '**Reply variant 2 of 2 · sequence**',
     ]);
-    const first = lines.indexOf('**Reply 1 of 2 · sequence**');
+    const first = lines.indexOf('**Reply variant 1 of 2 · sequence**');
     expect(lines[first + 1]).toBe('');
     expect(lines[first + 2]).toBe('Count the columns from zero.');
-    const second = lines.indexOf('**Reply 2 of 2 · sequence**');
+    const second = lines.indexOf('**Reply variant 2 of 2 · sequence**');
     expect(lines[second + 1]).toBe('');
     expect(lines[second + 2]).toBe('Then count the rows from one.');
   });
@@ -290,9 +294,9 @@ describe('quest renderer topic attribution (quests.md §8, npcs.md §2)', () => 
     );
     const lines = topicLines(out, TOPIC_ONCE);
     expect(leadInsOf(lines)).toEqual([
-      '**Reply 1 of 3 · once**',
-      '**Reply 2 of 3 · once**',
-      '**Reply 3 of 3 · once**',
+      '**Reply variant 1 of 3 · once**',
+      '**Reply variant 2 of 3 · once**',
+      '**Reply variant 3 of 3 · once**',
     ]);
     expect(lines).not.toContain('**Reply**');
   });
@@ -360,10 +364,14 @@ describe('quest renderer topic attribution (quests.md §8, npcs.md §2)', () => 
     expect(embeddedB[0]).toBe(
       `**${PROMPTS[TOPIC_ORDER_B]} (${TOPIC_ORDER_B}) (default)**`,
     );
-    expectActionAbove(embeddedB, TOPIC_ORDER_B, '**Reply 1 of 2 · once**');
+    expectActionAbove(
+      embeddedB,
+      TOPIC_ORDER_B,
+      '**Reply variant 1 of 2 · once**',
+    );
     expect(leadInsOf(embeddedB)).toEqual([
-      '**Reply 1 of 2 · once**',
-      '**Reply 2 of 2 · once**',
+      '**Reply variant 1 of 2 · once**',
+      '**Reply variant 2 of 2 · once**',
     ]);
   });
 
@@ -463,15 +471,15 @@ describe('quest renderer topic attribution (quests.md §8, npcs.md §2)', () => 
     const out = expectOk(render([unknownKindQuest()]));
     const multi = topicLines(out, TOPIC_UNKNOWN);
     expect(leadInsOf(multi)).toEqual([
-      `**Reply 1 of 2 · ${UNKNOWN_KIND}**`,
-      `**Reply 2 of 2 · ${UNKNOWN_KIND}**`,
+      `**Reply variant 1 of 2 · ${UNKNOWN_KIND}**`,
+      `**Reply variant 2 of 2 · ${UNKNOWN_KIND}**`,
     ]);
     expect(multi.join('\n')).not.toContain('rotating');
 
     const single = topicLines(out, TOPIC_UNKNOWN_SINGLE);
     expect(leadInsOf(single)).toEqual(['**Reply**']);
     expect(single.join('\n')).not.toContain('rotating');
-    expect(single.join('\n')).not.toMatch(/Reply 1 of 1/u);
+    expect(single.join('\n')).not.toMatch(/Reply(?: variant)? 1 of 1/u);
   });
 
   it('QR-ATT-14: a task-list prompt prints verbatim after the action lead-in with no HTML and no escaping', () => {

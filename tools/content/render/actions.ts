@@ -1,8 +1,8 @@
 // Actions derivation for the quest renderer (quests.md §6, §8;
 // quests-renderer plan §5.7). Every line comes from card rows on artefacts the
-// step refs, or from a refed topic's prompt: no code-owned interaction table is
-// ever consulted, so a producer that lives only in code shows no action line
-// until it migrates to a card row.
+// step refs: no code-owned interaction table is ever consulted, so a producer
+// that lives only in code shows no action line until it migrates to a card row.
+// A refed topic prints its prompt under its own artefact entry, never here.
 
 import {
   asObjectArray,
@@ -17,7 +17,7 @@ import {
   type IndexEntry,
   type RenderIndex,
 } from './index.ts';
-import { targetLabel, topicPrompt } from './artefacts/labels.ts';
+import { targetLabel } from './artefacts/labels.ts';
 import type { StepNode } from './modelTypes.ts';
 import { targetedRowKey, type RowCredits } from './producers.ts';
 
@@ -195,21 +195,9 @@ function putLines(
   ];
 }
 
-// A refed topic prints as the menu choice the player sees: its prompt, in
-// conversation order.
-function topicLines(step: StepNode, index: RenderIndex): readonly string[] {
-  const seen = new Set<string>();
-  const lines: string[] = [];
-  for (const id of step.refs.topics) {
-    if (seen.has(id)) continue;
-    seen.add(id);
-    lines.push(topicPrompt(index.topics.get(id)?.data ?? {}, id));
-  }
-  return lines;
-}
-
-// The Actions block body, or nothing when the step has neither a targeted row
-// nor a topic, in which case the caller omits the heading entirely (P §5.7).
+// The Actions block body, or nothing when the step has no targeted row, in
+// which case the caller omits the heading entirely (P §5.7). A step that refs
+// only topics prints no block: each topic carries its own action line.
 export function actionLines(
   step: StepNode,
   index: RenderIndex,
@@ -218,6 +206,5 @@ export function actionLines(
   return [
     ...useLines(step, index, credits),
     ...putLines(step, index, credits),
-    ...topicLines(step, index),
   ].map((line) => `- ${line}`);
 }

@@ -14,7 +14,7 @@ export function replyLeadIn(
 ): string {
   return total === 1
     ? '**Reply**'
-    : `**Reply ${position + 1} of ${total} · ${kind}**`;
+    : `**Reply variant ${position + 1} of ${total} · ${kind}**`;
 }
 
 export interface TopicAttributionOptions {

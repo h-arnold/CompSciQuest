@@ -77,7 +77,7 @@ export function boldArtefactIdOf(line: string): string | undefined {
   }
   // A reply lead-in carries its count and strategy kind, so it never matches
   // the plain label set above; it is structural, like `Reply` itself.
-  if (/^Reply \d+ of \d+ · [^\s()]+$/u.test(inner)) return undefined;
+  if (/^Reply variant \d+ of \d+ · [^\s()]+$/u.test(inner)) return undefined;
   // Strip ` (default)` first: the ID regex's greedy `.*` would otherwise
   // capture the suffix itself as the ID.
   const unsuffixed = inner.replace(/ \(default\)$/u, '');
