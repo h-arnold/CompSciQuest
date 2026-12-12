@@ -4,7 +4,9 @@
 import { ITEM_PLATE, ROOM_HALL, SPEC_TOPIC, type Data } from './questRender';
 import {
   ITEM_BRUSH,
+  ITEM_CLOTH,
   ITEM_CUPBOARD,
+  ITEM_LEVER,
   ITEM_TRAY,
   PUZZLE_CUPBOARD,
   PUZZLE_DIAL,
@@ -23,6 +25,8 @@ import {
   ROOM_PLAIN_ANNEX,
   ROOM_RECORDS,
   ROOM_REPEAT,
+  ROOM_REPEAT_ROW,
+  ROOM_ROWS_ONLY,
   ROOM_SUPPLY,
   TOPIC_CUPBOARD,
 } from './questRenderRoomProseIds';
@@ -236,6 +240,39 @@ export function repeatQuest(): Data {
       'step-repeat-third',
       { items: [ITEM_PLATE] },
       { room: ROOM_REPEAT, narrativePoint: 'payoff' },
+    ),
+  ]);
+}
+
+// RS-08/RS-12: the repeat appearance's entry prose is the default, and a
+// credited USE row makes the later variant true, so the row block's text
+// differs from both the entry text and the first appearance.
+export function repeatRowQuest(): Data {
+  return questOf('quest-repeat-row', 'The Repeat Row Quest', [
+    stepOf(
+      'step-repeat-row-first',
+      { items: [ITEM_PLATE] },
+      {
+        room: ROOM_REPEAT_ROW,
+      },
+    ),
+    stepOf(
+      'step-repeat-row-return',
+      { items: [ITEM_CLOTH, ITEM_PLATE] },
+      { room: ROOM_REPEAT_ROW, narrativePoint: 'midpoint' },
+    ),
+  ]);
+}
+
+// RS-08: a malformed no-default room body whose only text is a credited row.
+export function rowsOnlyQuest(): Data {
+  return questOf('quest-rows-only', 'The Rows Only Quest', [
+    stepOf(
+      'step-rows-only',
+      { items: [ITEM_LEVER, ITEM_PLATE] },
+      {
+        room: ROOM_ROWS_ONLY,
+      },
     ),
   ]);
 }

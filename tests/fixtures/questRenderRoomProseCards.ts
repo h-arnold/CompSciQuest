@@ -4,6 +4,7 @@
 // filesystem, clock, randomness or network is touched.
 import { MemoryContentIo } from './contentToolchain';
 import {
+  ITEM_CACHE,
   ITEM_PLATE,
   NPCS_PATH,
   PUZZLES_PATH,
@@ -15,7 +16,9 @@ import {
 import { ACTOR, r2Io } from './questRenderR2';
 import {
   ITEM_BRUSH,
+  ITEM_CLOTH,
   ITEM_CUPBOARD,
+  ITEM_LEVER,
   ITEM_TRAY,
   LAMP_VARIANT_TEXT,
   PLAIN_ANNEX_TEXT,
@@ -36,6 +39,8 @@ import {
   ROOM_PLAIN_ANNEX,
   ROOM_RECORDS,
   ROOM_REPEAT,
+  ROOM_REPEAT_ROW,
+  ROOM_ROWS_ONLY,
   ROOM_SUPPLY,
   SUPPLY_OPEN_TEXT,
   TOPIC_CUPBOARD,
@@ -192,7 +197,7 @@ function roomProseRooms(): Data[] {
         variants: [
           {
             when: { kind: 'flag-set', flag: 'cupboard-open' },
-            text: 'The overflow store stands open beside the office.',
+            text: `The overflow store stands open and \${item:${ITEM_CACHE}} waits inside.`,
           },
         ],
       },
@@ -276,6 +281,35 @@ function roomProseRooms(): Data[] {
       score: 0,
     },
     {
+      id: ROOM_REPEAT_ROW,
+      title: 'Repeat Workroom',
+      description: {
+        default: 'The repeat workroom is shuttered.',
+        variants: [
+          {
+            when: { kind: 'flag-set', flag: 'workroom-open' },
+            text: 'The repeat workroom stands open and the bench is clear.',
+          },
+        ],
+      },
+      exits: [],
+      score: 0,
+    },
+    {
+      id: ROOM_ROWS_ONLY,
+      title: 'Rows Only Niche',
+      description: {
+        variants: [
+          {
+            when: { kind: 'flag-set', flag: 'rows-only-open' },
+            text: 'The rows-only niche stands open.',
+          },
+        ],
+      },
+      exits: [{ direction: 'west', targetRoomId: ROOM_HALL }],
+      score: 0,
+    },
+    {
       id: ROOM_MALFORMED,
       title: 'Malformed Niche',
       description: {
@@ -328,6 +362,35 @@ function roomProseItems(): Data[] {
           itemId: ITEM_TRAY,
           roomId: ROOM_BENCH,
           effects: [{ kind: 'set-flag', flag: 'bench-swept', value: true }],
+        },
+      ],
+    },
+    {
+      id: ITEM_CLOTH,
+      name: 'cloth',
+      aliases: ['cloth'],
+      portable: true,
+      description: 'A folded cloth.',
+      initialRoom: ROOM_REPEAT_ROW,
+      targetedUses: [
+        {
+          targetId: ITEM_PLATE,
+          roomId: ROOM_REPEAT_ROW,
+          effects: [{ kind: 'set-flag', flag: 'workroom-open', value: true }],
+        },
+      ],
+    },
+    {
+      id: ITEM_LEVER,
+      name: 'lever',
+      aliases: ['lever'],
+      description: 'A short lever.',
+      initialRoom: ROOM_ROWS_ONLY,
+      targetedUses: [
+        {
+          targetId: ITEM_PLATE,
+          roomId: ROOM_ROWS_ONLY,
+          effects: [{ kind: 'set-flag', flag: 'rows-only-open', value: true }],
         },
       ],
     },

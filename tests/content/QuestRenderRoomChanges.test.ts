@@ -8,6 +8,8 @@ import { describe, expect, it } from 'vitest';
 import { runCli } from '../../tools/content/cli';
 import {
   AREA_ID,
+  ROOM_BAY,
+  ROOM_HALL,
   stdoutOf,
   type Data,
   type RenderRun,
@@ -15,14 +17,20 @@ import {
 import { blockUnder, roomEntryOf, sectionOf } from '../fixtures/questRenderR2';
 import {
   entryEffectQuest,
+  malformedQuest,
+  OVERFLOW_OPEN_TEXT,
   plainAnnexQuest,
+  plainRepeatQuest,
   putRowQuest,
   ROOM_BENCH,
   ROOM_ENTRY_ANNEX,
   ROOM_LAB_A,
   ROOM_LAB_B,
+  ROOM_MALFORMED,
+  ROOM_ROWS_ONLY,
   ROOM_SUPPLY,
   roomProseIo,
+  rowsOnlyQuest,
   stepFactsQuest,
   SUPPLY_OPEN_TEXT,
   TOPIC_CUPBOARD,
@@ -88,9 +96,13 @@ describe('room description change blocks (quests.md §8; design.md §State-chang
       expect(line.length).toBeLessThanOrEqual(100);
     expect(lines[supplyAt + 2 + supplyProse.length]).toBe('');
     expect(lines[overflowAt + 1]).toBe('');
-    expect(lines[overflowAt + 2]).toBe(
-      'The overflow store stands open beside the office.',
+    expect(lines[overflowAt + 2]).toBe(OVERFLOW_OPEN_TEXT);
+    // The block pins the marker path too: the authored `${item:...}` marker
+    // resolves to `<name> (<id>)` before wrapping.
+    expect(lines[overflowAt + 2]).toContain(
+      'register cache (item-register-cache)',
     );
+    expect(lines[overflowAt + 2]).not.toContain('${item:');
     expect(lines[overflowAt + 3]).toBe('');
 
     // The entry prose is still the pre-action state, above the action.
@@ -111,6 +123,10 @@ describe('room description change blocks (quests.md §8; design.md §State-chang
     const labelAt = lines.indexOf(label);
 
     expect(labelAt, label).toBeGreaterThanOrEqual(0);
+    // The description-to-change-block separator: exactly one blank between
+    // the room's entry prose and the row label, the first-appearance
+    // counterpart of the repeated room's blank before its row block.
+    expect(lines[labelAt - 1]).toBe('');
     const entryEnd = lines.findIndex(
       (line, index) => index > 0 && line.startsWith('**'),
     );
@@ -122,6 +138,10 @@ describe('room description change blocks (quests.md §8; design.md §State-chang
       'The bench is swept clean and the vice waits.',
     );
     expect(lines[labelAt + 3]).toBe('');
+    // Exactly one blank separates the row prose from the room's first exit.
+    expect(lines[labelAt + 4]).toBe(
+      `Exit east: Supply Office (${ROOM_SUPPLY})`,
+    );
 
     const exitAt = lines.findIndex((line) => line.startsWith('Exit east:'));
     expect(exitAt).toBeGreaterThan(labelAt);
@@ -245,5 +265,46 @@ describe('room description change blocks (quests.md §8; design.md §State-chang
     const plainOut = expectOk(render([plainAnnexQuest()]));
     const plainStep = mustSection(sectionOf(plainOut, 'step-plain-annex'));
     expect(plainStep).not.toContain('Room description after this step:');
+  });
+});
+
+describe('room body spacing (quests.md §8; design.md §State-change display)', () => {
+  it('RS-16: a malformed no-default room prints its exits immediately after the lead-in', () => {
+    const out = expectOk(render([malformedQuest()]));
+    const niche = mustSection(sectionOf(out, ROOM_MALFORMED));
+    const lines = niche.split('\n');
+
+    expect(lines[0]).toBe(`**Malformed Niche (${ROOM_MALFORMED})**`);
+    expect(lines[1]).toBe('Exit south: Binary Hall (room-binary-hall)');
+  });
+
+  it('RS-08: exactly one blank separates a room description from its exits', () => {
+    const out = expectOk(render([plainRepeatQuest()]));
+    const hall = mustSection(
+      sectionOf(sectionOf(out, 'step-plain-first'), ROOM_HALL),
+    );
+    const lines = hall.split('\n');
+
+    expect(lines[0]).toBe(`**Binary Hall (${ROOM_HALL})**`);
+    expect(lines[1]).toBe('A hall of five type bins.');
+    expect(lines[2]).toBe('');
+    expect(lines[3]).toBe(`Exit east: Sort Bay (${ROOM_BAY})`);
+  });
+
+  it('RS-08: a rows-only room body prints the row block, one blank, then the exits', () => {
+    const out = expectOk(render([rowsOnlyQuest()]));
+    const step = mustSection(sectionOf(out, 'step-rows-only'));
+    const niche = mustSection(sectionOf(step, ROOM_ROWS_ONLY));
+    const lines = niche.split('\n');
+
+    expect(lines[0]).toBe(`**Rows Only Niche (${ROOM_ROWS_ONLY})**`);
+    expect(lines[1]).toBe(
+      '**Room description after USE lever ON sort plate: Rows Only Niche**',
+    );
+    expect(lines[2]).toBe('');
+    expect(lines[3]).toBe('The rows-only niche stands open.');
+    expect(lines[4]).toBe('');
+    expect(lines[5]).toBe('Exit west: Binary Hall (room-binary-hall)');
+    expect(step).not.toContain('Room description after this step:');
   });
 });

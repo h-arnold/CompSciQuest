@@ -14,13 +14,16 @@ import {
 } from '../fixtures/questRender';
 import {
   anchorOfHeading,
+  blockUnder,
   roomEntryOf,
   sectionOf,
 } from '../fixtures/questRenderR2';
 import {
   plainRepeatQuest,
   repeatQuest,
+  repeatRowQuest,
   ROOM_REPEAT,
+  ROOM_REPEAT_ROW,
   roomProseIo,
   sliceQuest,
 } from '../fixtures/questRenderRoomProse';
@@ -84,6 +87,12 @@ describe('repeated and sliced room prose (quests.md §8; design.md §Repeated ro
       'Beat step-repeat-first. (step-repeat-first)',
     );
     expect(third.split('\n')).toContain(pointer);
+    // Exactly one blank separates the pointer from the resolved prose.
+    const thirdLines = third.split('\n');
+    const pointerAt = thirdLines.indexOf(pointer);
+    expect(pointerAt, pointer).toBeGreaterThanOrEqual(0);
+    expect(thirdLines[pointerAt + 1]).toBe('');
+    expect(thirdLines[pointerAt + 2]).toBe('The repeat hall is lit.');
     expect(collapse(expectBareEntry(third))).toContain(
       'The repeat hall is lit.',
     );
@@ -96,6 +105,41 @@ describe('repeated and sliced room prose (quests.md §8; design.md §Repeated ro
       .split('\n')
       .filter((line) => line.startsWith('*Full text under '));
     expect(repeats).toEqual([pointer]);
+  });
+
+  it('RS-08/RS-12: a repeated room prints its credited row block after the resolved prose and suppresses the step block', () => {
+    const out = expectOk(render([repeatRowQuest()]));
+    const step = mustSection(sectionOf(out, 'step-repeat-row-return'));
+    const room = roomOf(out, 'step-repeat-row-return', ROOM_REPEAT_ROW);
+    const lines = room.split('\n');
+    const pointer = pointerTo(
+      'step-repeat-row-first',
+      'Beat step-repeat-row-first. (step-repeat-row-first)',
+    );
+    const label =
+      '**Room description after USE cloth ON sort plate: Repeat Workroom**';
+
+    // The row is credited to this step, so it prints in Actions.
+    expect(blockUnder(step, 'Actions')).toContain(
+      'USE cloth (item-cloth) ON sort plate (item-sort-plate)',
+    );
+
+    // The whole ordered shape: lead-in, pointer, blank, entry prose, blank,
+    // row label, blank, after-row prose. The entry text is the default and
+    // the row text is the later variant, so the two cannot be confused.
+    expect(lines[0]).toBe(`**Repeat Workroom (${ROOM_REPEAT_ROW})**`);
+    expect(lines[1]).toBe(pointer);
+    expect(lines[2]).toBe('');
+    expect(lines[3]).toBe('The repeat workroom is shuttered.');
+    expect(lines[4]).toBe('');
+    expect(lines[5], label).toBe(label);
+    expect(lines[6]).toBe('');
+    expect(lines[7]).toBe(
+      'The repeat workroom stands open and the bench is clear.',
+    );
+
+    // The row block already printed the after-row text, so no step block.
+    expect(step).not.toContain('Room description after this step:');
   });
 
   it('RS-12: a repeated plain-string room reduces to the pointer alone', () => {

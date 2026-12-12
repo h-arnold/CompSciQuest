@@ -238,12 +238,12 @@ own card, and the step context is the reference that selects among them.
 `quests.yaml` records no variant IDs and restates no conditions, so a
 variant change in a card cannot drift from the index.
 
-| Kind    | How it varies                                                                                                                                                                                                                                                                                                                  | How the step references the state                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actor   | Actor states (`actorStates`) change which topics are offered and what the actor looks like. Conversation topics carry variant response blocks and `isActive` conditions, including `npc-knows` knowledge gating. `ConvNode` sequences order topic ladders.                                                                     | `refs.actorStates` pins the exact states in entry and exit for the step. `refs.topics` in conversation order traces a ladder, where each successive topic is the variant the previous topic's knowledge flag unlocks. `refs.nodes` pins a node sequence. The renderer prints the refed states' descriptions and each topic's action, gating and replies with the reply strategy visible.                                                                                          |
-| Item    | Covered text fields (`description`, `refusalText`, `useText`, `interactionText`, `unlockText`) may be variant blocks. Behavioural state comes from lock fields (`locked`, `unlockedBy`), from `targetedUses` rows scoped by target, room and `requires`, and from `targetedPuts` rows scoped by put item and room disposition. | `refs.items` names the item. Selection is by traced entry state: flags and items produced by effectively earlier steps (§9), and the step's effective room for targeted rows. The renderer prints only entailed-selected variants, or all variants with the labelled default when nothing is entailed at a first or slice appearance, and the default plus other-variants line at a later appearance (below; §8). Targeted rows are grouped with the effective room's rows first. |
-| Room    | `description` may be a variant block, including self-visit variants. Exits carry `blockedText` and per-state `stateText` with `preconditions` gating passage.                                                                                                                                                                  | The step's effective `room:` (declared or inherited, §2) is the room reference. `refs.rooms` is used only when the beat occupies a second room. The renderer prints description variants by the item selection rule (below; §8) and each exit with its preconditions and denial text.                                                                                                                                                                                             |
-| Scenery | `description` may be a variant block. Variants on one scenery entry are mutually exclusive by state, enforced by the `shape` gate, so at most one variant text can match at a time. Aliases are room-scoped.                                                                                                                   | `refs.scenery` names the entry at the examining step. The renderer prints variants by the room selection rule (below; §8).                                                                                                                                                                                                                                                                                                                                                        |
+| Kind    | How it varies                                                                                                                                                                                                                                                                                                                  | How the step references the state                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Actor   | Actor states (`actorStates`) change which topics are offered and what the actor looks like. Conversation topics carry variant response blocks and `isActive` conditions, including `npc-knows` knowledge gating. `ConvNode` sequences order topic ladders.                                                                     | `refs.actorStates` pins the exact states in entry and exit for the step. `refs.topics` in conversation order traces a ladder, where each successive topic is the variant the previous topic's knowledge flag unlocks. `refs.nodes` pins a node sequence. The renderer prints the refed states' descriptions and each topic's action, gating and replies with the reply strategy visible.                                                                                                                                                                                                                                                                                                                                                                                 |
+| Item    | Covered text fields (`description`, `refusalText`, `useText`, `interactionText`, `unlockText`) may be variant blocks. Behavioural state comes from lock fields (`locked`, `unlockedBy`), from `targetedUses` rows scoped by target, room and `requires`, and from `targetedPuts` rows scoped by put item and room disposition. | `refs.items` names the item. Selection is by traced entry state: flags and items produced by effectively earlier steps (§9), and the step's effective room for targeted rows. The renderer prints only entailed-selected variants, or all variants with the labelled default when nothing is entailed at a first or slice appearance, and the default plus other-variants line at a later appearance (below; §8). Targeted rows are grouped with the effective room's rows first.                                                                                                                                                                                                                                                                                        |
+| Room    | `description` may be a variant block, including self-visit variants. Exits carry `blockedText` and per-state `stateText` with `preconditions` gating passage.                                                                                                                                                                  | The step's effective `room:` (declared or inherited, §2) is the room reference. `refs.rooms` is used only when the beat occupies a second room. A `description` resolves to the step's entry state: a plain string prints as authored; a variant block prints the first variant in authored order whose `when` is true, otherwise the authored `default`, otherwise nothing. Truth is closed world over the entry atoms: an atom in the set is true and an absent atom is false, so a negated guard resolves; a condition kind outside the atom vocabulary is unknown and does not match. Item, scenery and topic variants keep the selection display below. Each exit prints with its preconditions and denial text. §8 owns the room resolution and its change blocks. |
+| Scenery | `description` may be a variant block. Variants on one scenery entry are mutually exclusive by state, enforced by the `shape` gate, so at most one variant text can match at a time. Aliases are room-scoped.                                                                                                                   | `refs.scenery` names the entry at the examining step. The renderer prints variants by the item selection rule (below; §8).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 The owning contracts stay in their cards: actor states, topics and nodes in
 [npcs.md §2](npcs.md#2-model), covered-text variants in the
@@ -263,9 +263,13 @@ by effectively earlier steps, the actor in a refed state, or a room
 effectively entered earlier in the trace (§9 precedence). A producer
 inside the same step never marks that step's own variants selected. It
 selects from the next effectively later step. Conditions the trace cannot
-settle, such as counters, stay unmarked.
+settle, such as counters, stay unmarked. This entailment reading governs
+item, scenery and topic covered fields. A room `description` uses the
+closed-world first-match resolution in §8 instead, where an absent atom is
+false and a `not(...)` guard can match.
 
-Display follows mode and appearance:
+For item, scenery and topic covered fields, display follows mode and
+appearance:
 
 - **Full render, first appearance:** only entailed-selected variants print
   (several, if several are entailed), with the default and unselected
@@ -282,21 +286,23 @@ Display follows mode and appearance:
 - **Defaultless blocks:** a no-selection later appearance prints an empty
   **Default** label plus the other-variants line. No-selection first and
   slice appearances print variants only, with no Default label.
-- Selection applies per covered field (room, item, scenery, topic
-  registry entries). Embedded node topics visit the same dedupe registry
+- Selection applies per covered field (item, scenery and topic registry
+  entries). Embedded node topics visit the same dedupe registry
   as standalone topics, slot-independently, so a repeat in either slot
   reduces to the pointer plus the repeat variant form (§8).
 
 Two limits bound the traced-entry-state derivation:
 
-- **Negation:** conditions containing `not(...)` stay unselected where the
-  negation can only be proved by absence from the register: the fact
-  register holds positive atoms only, so a negated flag, held item,
-  completed topic, quiz or puzzle fact has no atom to entail it. Negated
-  condition atoms contribute no Entry state line. Negations print only
-  where the consumed condition itself prints: the topic Active-when meta
-  line, variant When bullets, and puzzle requirements under the artefact
-  entry.
+- **Negation:** for item, scenery and topic covered fields, conditions
+  containing `not(...)` stay unselected where the negation can only be
+  proved by absence from the register: the fact register holds positive
+  atoms only, so a negated flag, held item, completed topic, quiz or
+  puzzle fact has no atom to entail it. Room descriptions read the entry
+  atoms closed world, so a negated guard there resolves when its atom is
+  absent (§8). Negated condition atoms contribute no Entry state line.
+  Negations print only where the consumed condition itself prints: the
+  topic Active-when meta line, variant When bullets, and puzzle
+  requirements under the artefact entry.
 - **Transfer:** `transfer-item` effects are not traced as facts. A card
   put that transfers an item therefore produces no `has-item` atom for
   the recipient, and a held-item variant is never selected on that basis.
@@ -468,7 +474,7 @@ quests:
 The Boole cards declare no scenery entries, so a short Relay Tower excerpt
 shows the scenery slot and a room-exit state. The gallery scenery here
 carries plain descriptions. Scenery with a variant-block description
-follows the room selection rule (§6).
+follows the item selection rule (§6).
 
 ```yaml
 # Relay Tower excerpt, inside a quest root whose room is room-relay-dock.
@@ -529,7 +535,8 @@ parse findings instead.
 Headings are the model nodes only: quest H1, group H2, chain H3, ungrouped
 step H2, grouped step H4. Maximum depth is 4. Entry/Actions/Exit blocks,
 slot titles, artefact names and level-hazard titles print as bold lead-ins,
-not headings. Blank lines surround headings and variant header blocks.
+not headings. Blank lines surround headings, change blocks and variant header
+blocks.
 
 Quest root fields print as labelled own lines, definition-list style, in
 file order: premise, goal, outline, starting point, midpoint, payoff, room,
@@ -558,18 +565,62 @@ lines where present. Each step section prints one trace line first
    prints here, because each topic carries its own **Action** line under
    item 3. A step with no credited targeted row therefore prints no
    Actions block, and its bare `useText` fallback prose still prints with
-   the item in item 3.
+   the item in item 3. A credited row's room description change block
+   prints under the room entry, not here.
 3. Artefacts in `refs` slot order (§6 table order, so clue-bearing slots
    print before puzzle and quiz solutions): room descriptions and exits,
    item and scenery text fields and targeted rows, actor entries (name,
    aliases and initial state as carded), actor state descriptions for the
    refed states, topic entries, node topic order, then puzzle requirements
    and solve output and quiz questions with options, correct answers and
-   explanations plus pass and fail effects.
+   explanations plus pass and fail effects. A room's resolved description
+   prints as bare prose, followed by any credited targeted row's change
+   block and then the room's `Exit` lines.
 4. Charged hazards with trigger, condition and effects, then hint ladders
    with unlock conditions.
 5. Exit state: what the step's puzzle, quiz or targeted row produces, taken
-   from the card.
+   from the card. A step whose fact sources change a room's resolved prose
+   prints its change block after this block, or at the end of the step when
+   no Exit state prints.
+
+Room descriptions resolve to the step's entry state and print as bare prose.
+A plain string prints as authored. A variant block prints the first variant in
+authored order whose `when` is true, otherwise the authored `default`,
+otherwise nothing. Truth is closed world over the step's entry atoms (§6): an
+atom in the set is true, an absent atom is false, and a condition kind outside
+the atom vocabulary (`in-area`, `in-node`, `counter-at-least`, `item-open`,
+`item-unlocked`) is unknown and does not match. `all` is false when any child
+is false and unknown when a child is unknown with none false, `any` is true
+when any child is true and unknown when a child is unknown with none true, and
+`not` flips true and false and preserves unknown. The authored order and the
+closed-world reading mirror runtime `selectText()`. Room prose resolves under
+this rule, while item, scenery and topic fields keep the
+`isVariantSelected()`/`doesEntail()` entailment reading. A room description
+prints no `**Variant**` lead-in, no `**Default**` label, no `When:` bullet
+list and no `Other variants at first appearance:` line.
+
+A state change that alters a room's resolved prose prints the new prose beside
+its cause: the label, a blank line, then the prose wrapped at 100 columns.
+Markers substitute before wrapping. Each change source prints one block per
+changed room, in the step's room order. A text already printed for that room
+is not reprinted, and a block prints only when the resolved text changes. A
+flag change with no room-prose consequence prints no block, while the flag
+still appears in the topic effects or `**Exit state**` lines.
+
+- **Credited targeted row:** after the room's entry prose in `**Rooms**` and
+  before that room's `Exit` lines, labelled
+  `**Room description after USE <item> ON <target>: <room name>**` or
+  `**Room description after PUT <item> INTO <target>: <room name>**`. The label
+  names the command in bare display names with no ID suffixes; the
+  `**Actions**` line above keeps its `name (id)` labels.
+- **Refed topic:** after its `**Action**` line and after its `Active when:`
+  line when authored, before the first `**Reply**` block, labelled
+  `**Room description after this action: <room name>**`.
+- **Step:** after `**Exit state**`, or at the end of the step when there is
+  none, labelled `**Room description after this step: <room name>**`. Step
+  facts apply in source order, plus the effective room's `entryEffects` only
+  on the first step in that room. The block is suppressed when a topic or row
+  block already printed the final text.
 
 Item text fields print under bold labels: **Description**, **Refusal**,
 **Unlock text**, **Use text (success)**, **Use text (blocked)**,
@@ -587,7 +638,11 @@ Each topic with an authored `responses` entry prints as:
    prints no gating line at all, and that blank is deliberate: it tells the
    reader the topic is ungated, which is usually a construction mistake
    worth noticing. Never replace the blank with an always-true line.
-3. **Replies:** one block per `responses` entry, each a reply lead-in, a blank,
+3. **Room change:** when the topic's effects change a room's resolved prose,
+   one block per changed room prints here, after the action and its gating
+   line and before the replies. The label is
+   **Room description after this action: <room name>**.
+4. **Replies:** one block per `responses` entry, each a reply lead-in, a blank,
    the response prose in authored order (a variant block keeps its own
    header spacing), and a blank.
 
@@ -603,10 +658,12 @@ authored `responses` prints no entry at all, action and gating included.
 prints every authored entry, not the reply the live turn chooses: a `once`
 topic with three entries still prints all three.
 
-Prose wraps greedily at 100 characters at these sites: covered texts, root
-prose field lines, hint level lines, quiz explanations and actor-state
-descriptions. A word is never split, so a word longer than the remaining
-width overflows on its own line past the limit. Action lead-ins wrap the same
+Prose wraps greedily at 100 characters at these sites: covered texts, room
+descriptions and their change blocks, root prose field lines, hint level
+lines, quiz explanations and actor-state descriptions. A word is never split,
+so a word longer than the remaining width overflows on its own line past the
+limit. Entity markers substitute before wrapping, so a substituted name never
+straddles a line break. Action lead-ins wrap the same
 way, with continuation lines taking a two-space hanging indent, and a prompt
 that opens with a list marker or a strong-emphasis run prints verbatim after
 the lead-in. Code-like lines never wrap or split mid-token: headings, bold
@@ -614,27 +671,37 @@ lead-ins, trace lines, When bullets, Entry/Actions/Exit bullets, targeted
 rows, condition lines, Active when lines, reply lead-ins and other-variants
 lines.
 
-Each printed variant prints under a bold lead-in, **Variant — selected at
-this step** when selected and **Variant** otherwise, then a `When:` bullet
-list (an `all` splits per top-level child, a nested `all` flattens, and
-`any`/`not` stay as a single bullet), then the text. The default prints
-under **Default**.
+Each printed item, scenery or topic variant prints under a bold lead-in,
+**Variant — selected at this step** when selected and **Variant** otherwise,
+then a `When:` bullet list (an `all` splits per top-level child, a nested
+`all` flattens, and `any`/`not` stay as a single bullet), then the text. The
+default prints under **Default**. Room descriptions print none of these
+labels or lists: they resolve to one text under the room rule above.
 
 Level-charged hazards (§4) print under their quest or group heading, before
 the steps they press on. Where an artefact appears in several steps, the
-first appearance in the render carries full text (variant-bearing fields
-follow the §6 display rule). Later appearances print
-the name, the ID and the shortened pointer
-`*Full text under [<first step/quest/group id>](#<heading anchor>).*` — except
-in a `--step` or `--group` render, where the slice expands in full subject
-to the mode flags above. Artefacts refed by an early step as discovery
-surfaces (before the puzzle step that needs them) print in full at that
-first step, which is the clue-route trace in §6. Actors print in full at
+first appearance in the render carries full text: variant-bearing item,
+scenery and topic fields follow the §6 display rule, and a room resolves its
+description under the room rule above. Later appearances print the name, the
+ID and the shortened pointer
+`*Full text under [<first step/quest/group id>](#<heading anchor>).*` except
+in a `--step` or `--group` render, where the slice expands in full with no
+pointer, subject to the mode flags above. Artefacts refed by an early step as
+discovery surfaces (before the puzzle step that needs them) print in full at
+that first step, which is the clue-route trace in §6. Actors print in full at
 every appearance. A repeated topic entry reduces to its bold lead-in, the
 pointer and, when it carries variants, the repeat variant form, with no
-action line or reply lead-in. Variant-bearing fields print by the §6 display
-rule rather than by pointer reduction of their text, because the selected
-variant depends on the entry state of the step printing it.
+action line or reply lead-in. A repeated room keeps the pointer. When its
+description is a variant block, it also prints the resolved prose for that
+appearance, because the state may have changed; a plain-string description
+reduces to the pointer alone. A room never prints an
+`Other variants at first appearance:` line. A repeated room's credited row
+change block prints after that resolved prose, in the same form and order as
+a first appearance, and the step block is suppressed when that row block
+already printed the final text. Variant-bearing item, scenery and topic
+fields print by the §6 display rule rather than by pointer reduction of
+their text, because the selected variant depends on the entry state of the
+step printing it.
 
 Room description markers render as the referenced name plus its ID in
 brackets, such as "the professor (npc-boole)", so player text and reference
