@@ -20,6 +20,7 @@ import {
   type DedupeContext,
 } from '../markdown.ts';
 import { referenceMap, roomName, type ReferenceSlot } from '../index.ts';
+import { roomDescriptionLines } from '../roomProse.ts';
 import {
   coveredTextLines,
   variantOnlyLines,
@@ -58,14 +59,12 @@ function ownerKindOf(slot: ReferenceSlot): VariantOwnerKind | undefined {
 
 function variantOptions(
   options: ArtefactRenderOptions,
-  shouldResolveMarkers: boolean,
   isRepeat: boolean = false,
 ): VariantTextOptions {
   return {
     index: options.index,
     isSelected: options.isSelected,
     isSlice: options.isSlice,
-    ...(shouldResolveMarkers && { resolveMarkers: true }),
     ...(isRepeat && { isRepeat: true }),
   };
 }
@@ -106,9 +105,17 @@ function roomLines(
   data: Readonly<Record<string, unknown>>,
   options: ArtefactRenderOptions,
 ): readonly string[] {
-  const lines: string[] = [
-    ...coveredTextLines('room', data, variantOptions(options, true)),
-  ];
+  const rowChanges =
+    options.roomProse?.afterRowsForRoom(asText(data['id'])) ?? [];
+  // The description is a prose block, so a blank separates it from whatever
+  // follows: a row change block, the exits, or nothing. A room with neither a
+  // description nor a row change still prints its exits with no leading blank.
+  const description = roomDescriptionLines(data, options);
+  const body =
+    description.length === 0
+      ? [...rowChanges]
+      : [...description, '', ...rowChanges];
+  const lines: string[] = body.length === 0 ? [] : [...body, ''];
   const exits = asObjectArray(data['exits']);
   for (const exit of exits) {
     lines.push(...exitLines(exit, options));
@@ -178,7 +185,7 @@ function itemLines(
   return [
     ...(aliases.length === 0 ? [] : [`Aliases: ${aliases.join(', ')}`]),
     ...(summary.length === 0 ? [] : [`Item: ${summary.join(' · ')}`]),
-    ...coveredTextLines('item', data, variantOptions(options, false)),
+    ...coveredTextLines('item', data, variantOptions(options)),
     // Targeted rows print as labelled bullets in the item entry (never as
     // a trailing unlabelled paragraph); an empty kind prints no label.
     ...(uses.length === 0 ? [] : ['', blockLabel('Targeted uses'), ...uses]),
@@ -198,9 +205,7 @@ function sceneryLines(
   ];
   const aliases = aliasNames(data['aliases']);
   if (aliases.length > 0) lines.push(`Aliases: ${aliases.join(', ')}`);
-  lines.push(
-    ...coveredTextLines('scenery', data, variantOptions(options, false)),
-  );
+  lines.push(...coveredTextLines('scenery', data, variantOptions(options)));
   return lines;
 }
 
@@ -221,13 +226,18 @@ function repeatedLines(
   const ownerKind = ownerKindOf(slot);
   const entry = referenceMap(options.index, slot).get(id);
   if (ownerKind === undefined || entry === undefined) return lines;
-  lines.push(
-    ...variantOnlyLines(
-      ownerKind,
-      entry.data,
-      variantOptions(options, slot === 'rooms', true),
-    ),
-  );
+  // A repeated room keeps the pointer and, only when its description is a
+  // variant block, prints the resolved prose again: the state may have changed
+  // since the first appearance. A plain string adds nothing. The prose is a
+  // block, so a blank separates it from the pointer.
+  if (slot === 'rooms') {
+    const description = roomDescriptionLines(entry.data, options, true);
+    if (description.length > 0) lines.push('', ...description);
+  } else {
+    lines.push(
+      ...variantOnlyLines(ownerKind, entry.data, variantOptions(options, true)),
+    );
+  }
   return lines;
 }
 

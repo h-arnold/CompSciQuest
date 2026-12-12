@@ -10,16 +10,31 @@ import {
   isPutDestructive,
   stringList,
 } from '../gates/common.ts';
-import { conditionText, effectText, itemLabel } from './conditions.ts';
+import {
+  conditionText,
+  effectText,
+  itemLabel,
+  itemName,
+} from './conditions.ts';
 import {
   referenceMap,
   roomName,
   type IndexEntry,
   type RenderIndex,
 } from './index.ts';
-import { targetLabel } from './artefacts/labels.ts';
+import { targetLabel, targetName } from './artefacts/labels.ts';
 import type { StepNode } from './modelTypes.ts';
 import { targetedRowKey, type RowCredits } from './producers.ts';
+
+// One Actions line with the command a room-prose change block labels itself
+// by. The line keeps its ID-bearing labels; the command uses the bare display
+// names, because its label is a human-facing lead-in under the room heading
+// and the ID-bearing line already sits in the Actions block above it.
+export interface ActionEntry {
+  readonly line: string;
+  readonly command: string;
+  readonly rowKey: string;
+}
 
 interface DeclaredRow {
   readonly declaringId: string;
@@ -86,15 +101,19 @@ function useLine(index: RenderIndex, declared: DeclaredRow): string {
   return `USE ${itemLabel(index, declaringId)} ON ${targetLabel(index, targetId)} in ${roomName(index, roomId)} (${roomId})${requirementText(index, row['requires'])}${effectSummary(index, row)}`;
 }
 
+function useCommand(index: RenderIndex, declared: DeclaredRow): string {
+  return `USE ${itemName(index, declared.declaringId)} ON ${targetName(index, asText(declared.row['targetId']))}`;
+}
+
 // targetedUses rows print only at their credited producing step (F1):
 // the first refing step in the row room whose entry facts satisfy the
 // row's `requires`. Credited rows sit in the step's effective room, so the
 // effective-room-first ordering below only ever reorders within that room.
-function useLines(
+function useEntries(
   step: StepNode,
   index: RenderIndex,
   credits: RowCredits,
-): readonly string[] {
+): readonly ActionEntry[] {
   const rows: DeclaredRow[] = [];
   const seen = new Set<string>();
   for (const id of step.refs.items) {
@@ -109,7 +128,11 @@ function useLines(
   const elsewhere = rows.filter(
     ({ row }) => asText(row['roomId']) !== step.effectiveRoom,
   );
-  return [...here, ...elsewhere].map((declared) => useLine(index, declared));
+  return [...here, ...elsewhere].map((declared) => ({
+    line: useLine(index, declared),
+    command: useCommand(index, declared),
+    rowKey: declared.key,
+  }));
 }
 
 // A put row can be declared on an item or a scenery entry (P §5.3, §5.6), so
@@ -124,14 +147,28 @@ function putLine(index: RenderIndex, declared: DeclaredRow): string {
   return `PUT ${putItem} INTO ${targetLabel(index, declaringId)} in ${roomName(index, roomId)} (${roomId})${effectSummary(index, row)}`;
 }
 
+function putCommand(index: RenderIndex, declared: DeclaredRow): string {
+  const itemId = asText(declared.row['itemId']);
+  const putItem = itemId.length === 0 ? 'any item' : itemName(index, itemId);
+  return `PUT ${putItem} INTO ${targetName(index, declared.declaringId)}`;
+}
+
+function entryOf(index: RenderIndex, declared: DeclaredRow): ActionEntry {
+  return {
+    line: putLine(index, declared),
+    command: putCommand(index, declared),
+    rowKey: declared.key,
+  };
+}
+
 // Rows declared on a refed target, printing only at their credited step
 // (F1): a named row credits the first step refing its put item in the row
 // room, a wildcard row the first step refing its target there.
-function putTargetLines(
+function putTargetEntries(
   step: StepNode,
   index: RenderIndex,
   credits: RowCredits,
-): readonly string[] {
+): readonly ActionEntry[] {
   const refedItems = new Set(step.refs.items);
   const refedScenery = new Set(step.refs.scenery);
   const targets: Array<{ slot: 'items' | 'scenery'; id: string }> = [
@@ -140,35 +177,35 @@ function putTargetLines(
       .filter((id) => !refedItems.has(id))
       .map((id) => ({ slot: 'scenery' as const, id })),
   ];
-  const lines: string[] = [];
+  const entries: ActionEntry[] = [];
   for (const { slot, id } of targets) {
     const entry = referenceMap(index, slot).get(id);
     for (const declared of declaredRows(entry, 'targetedPuts', slot)) {
       if (credits.get(declared.key) !== step.id) continue;
-      lines.push(putLine(index, declared));
+      entries.push(entryOf(index, declared));
     }
   }
-  return lines;
+  return entries;
 }
 
 // Rows on an unrefed target that name a refed put item still count, at the
 // step the credit map assigns them to (F1).
-function putNamedLines(
+function putNamedEntries(
   step: StepNode,
   index: RenderIndex,
   credits: RowCredits,
-): readonly string[] {
+): readonly ActionEntry[] {
   const refedItems = new Set(step.refs.items);
   const refedScenery = new Set(step.refs.scenery);
-  const lines: string[] = [];
+  const entries: ActionEntry[] = [];
   const declaringTargets: ReadonlyArray<
     readonly ['items' | 'scenery', ReadonlyMap<string, IndexEntry>]
   > = [
     ['items', index.items],
     ['scenery', index.scenery],
   ];
-  for (const [slot, entries] of declaringTargets) {
-    for (const [declaringId, entry] of entries) {
+  for (const [slot, entriesOfSlot] of declaringTargets) {
+    for (const [declaringId, entry] of entriesOfSlot) {
       if (refedItems.has(declaringId) || refedScenery.has(declaringId))
         continue;
       for (const declared of declaredRows(entry, 'targetedPuts', slot)) {
@@ -176,22 +213,35 @@ function putNamedLines(
           refedItems.has(asText(declared.row['itemId'])) &&
           credits.get(declared.key) === step.id
         ) {
-          lines.push(putLine(index, declared));
+          entries.push(entryOf(index, declared));
         }
       }
     }
   }
-  return lines;
+  return entries;
 }
 
-function putLines(
+function putEntries(
   step: StepNode,
   index: RenderIndex,
   credits: RowCredits,
-): readonly string[] {
+): readonly ActionEntry[] {
   return [
-    ...putTargetLines(step, index, credits),
-    ...putNamedLines(step, index, credits),
+    ...putTargetEntries(step, index, credits),
+    ...putNamedEntries(step, index, credits),
+  ];
+}
+
+// Every Actions entry for a step: uses then puts, each in the order the
+// crediting walk assigned them.
+export function actionEntries(
+  step: StepNode,
+  index: RenderIndex,
+  credits: RowCredits,
+): readonly ActionEntry[] {
+  return [
+    ...useEntries(step, index, credits),
+    ...putEntries(step, index, credits),
   ];
 }
 
@@ -203,8 +253,5 @@ export function actionLines(
   index: RenderIndex,
   credits: RowCredits,
 ): readonly string[] {
-  return [
-    ...useLines(step, index, credits),
-    ...putLines(step, index, credits),
-  ].map((line) => `- ${line}`);
+  return actionEntries(step, index, credits).map((entry) => `- ${entry.line}`);
 }

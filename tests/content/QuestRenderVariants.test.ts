@@ -77,19 +77,18 @@ function collapse(text: string): string {
 describe('quest render variants (quests.md §6, §8, P §5.9)', () => {
   it('QR-VAR-01/QR-FMT-04/QR-FMT-05: variants print in authored order, default last under its bold label with blank lines around variant blocks, and plain strings verbatim', () => {
     const out = expectOk(render([artefactsQuest()]));
+    // Re-pinned for the state-resolved room contract: the room description
+    // now prints one bare resolved prose. This step has no earlier producer,
+    // so the authored default prints with no variant headers.
     const gallery = mustSection(sectionOf(out, ROOM_GALLERY));
     expect(gallery.split('\n', 1)[0]).toBe(
       `**Variant Gallery (${ROOM_GALLERY})**`,
     );
-
-    const first = gallery.indexOf('The cases are labelled.');
-    const second = gallery.indexOf('The plate glints.');
-    const defaultHeading = gallery.indexOf('**Default**');
-    const defaultText = gallery.indexOf('A gallery where');
-    expect(first).toBeGreaterThanOrEqual(0);
-    expect(second).toBeGreaterThan(first);
-    expect(defaultHeading).toBeGreaterThan(second);
-    expect(defaultText).toBeGreaterThan(defaultHeading);
+    expect(gallery).toContain('A gallery where');
+    expect(gallery).not.toContain('The cases are labelled.');
+    expect(gallery).not.toContain('The plate glints.');
+    expect(gallery).not.toContain('**Default**');
+    expect(gallery).not.toContain('**Variant**');
 
     const item = mustSection(sectionOf(out, ITEM_VARIANT));
     expect(item.indexOf('The labelled plate turns.')).toBeLessThan(
@@ -98,12 +97,6 @@ describe('quest render variants (quests.md §6, §8, P §5.9)', () => {
 
     expect(out).toContain('A note with a line.\n\nAnd a second paragraph.');
 
-    const galleryLines = gallery.split('\n');
-    const defaultAt = galleryLines.indexOf('**Default**');
-    expect(galleryLines[defaultAt + 1]).toBe('');
-    const casesAt = galleryLines.indexOf('The cases are labelled.');
-    expect(galleryLines[casesAt + 1]).toBe('');
-    expect(galleryLines[casesAt + 2]).toBe(VARIANT_HEADER);
     const itemLines = item.split('\n');
     // Authored order: bins-labelled variant, then quiz-failed variant, then
     // the default. Each text is followed by a blank line, so the labelled
@@ -209,16 +202,8 @@ describe('quest render variants (quests.md §6, §8, P §5.9)', () => {
   });
 
   it('QR-FMT-02: variant headers carry a When bullet list; all() splits and flattens, any/not stay whole', () => {
-    const out = expectOk(render([artefactsQuest()]));
-    const gallery = mustSection(sectionOf(out, ROOM_GALLERY));
-    expect(variantBlockOf(gallery, 'The cases are labelled.')).toEqual([
-      VARIANT_HEADER,
-      'When:',
-      '- flag `bins-labelled` set',
-      '',
-      'The cases are labelled.',
-    ]);
-
+    // The room description no longer prints a When bullet list: its prose is
+    // state-resolved (this slice). The item field keeps the header contract.
     const allOut = expectOk(render([allConditionQuest()]));
     const item = mustSection(sectionOf(allOut, ITEM_ALL));
     expect(variantBlockOf(item, 'The all-composite plate aligns.')).toEqual([
@@ -336,11 +321,13 @@ describe('quest render variants (quests.md §6, §8, P §5.9)', () => {
 
   it('QR-VAR-07: a first appearance with no selection prints every variant and the default', () => {
     const out = expectOk(render([artefactsQuest()]));
+    // Re-pinned for the state-resolved room contract: a room prints one
+    // resolved text, so with no true variant the default prints bare.
     const gallery = mustSection(sectionOf(out, ROOM_GALLERY));
-    expect(gallery).toContain('The cases are labelled.');
-    expect(gallery).toContain('The plate glints.');
-    expect(headingBefore(gallery, 'The plate glints.')).toBe(VARIANT_HEADER);
     expect(gallery).toContain('A gallery where');
+    expect(gallery).not.toContain('The cases are labelled.');
+    expect(gallery).not.toContain('The plate glints.');
+    expect(gallery).not.toContain('When:');
     const item = mustSection(sectionOf(out, ITEM_VARIANT));
     expect(item).toContain('The labelled variant plate shines.');
     expect(item).toContain('The variant plate rests here.');
@@ -405,15 +392,19 @@ describe('quest render variants (quests.md §6, §8, P §5.9)', () => {
   });
 
   it('QR-VAR-12: selected-only display applies per covered field for room, item, scenery and topic owners', () => {
+    // Re-pinned for the state-resolved room contract: the room prints the
+    // first true variant as bare prose, with no selected-at-this-step header.
     const roomOut = expectOk(render([roomSelectionQuest()]));
-    const room = mustSection(
-      sectionOf(sectionOf(roomOut, 'step-room-select-consume'), ROOM_GALLERY),
+    const roomStep = mustSection(
+      sectionOf(roomOut, 'step-room-select-consume'),
     );
-    expect(headingBefore(room, 'The cases are labelled.')).toBe(
-      SELECTED_HEADER,
-    );
+    const room = mustSection(sectionOf(roomStep, ROOM_GALLERY));
+    expect(room).toContain('The cases are labelled.');
     expect(room).not.toContain('The plate glints.');
     expect(room).not.toContain('A gallery where');
+    expect(room.split('\n')).not.toContain(VARIANT_HEADER);
+    expect(room).not.toContain(SELECTED_HEADER);
+    expect(room).not.toContain('**Default**');
 
     const sceneryOut = expectOk(render([scenerySelectionQuest()]));
     const scenery = mustSection(

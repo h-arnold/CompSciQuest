@@ -5,7 +5,7 @@
 // missing or malformed catalogue entry.
 
 import { asRecord, asText } from '../../gates/common.ts';
-import { itemLabel } from '../conditions.ts';
+import { itemLabel, itemName } from '../conditions.ts';
 import {
   kindOf,
   referenceMap,
@@ -73,6 +73,15 @@ export function slotLabel(
   }
 }
 
+// A target's bare display name, with no ID suffix: the room-prose change label
+// is a human-facing lead-in, so it drops the ID the Actions line carries.
+export function targetName(index: RenderIndex, id: string): string {
+  const slot = kindOf(index, id);
+  return slot === undefined || slot === 'items'
+    ? itemName(index, id)
+    : slotLabel(slot, id, referenceMap(index, slot).get(id));
+}
+
 // A target row can be declared on one slot and name another (a use row on an
 // item targeting scenery), so resolve the target through the slot that owns
 // it. The item label keeps its ID suffix; every other slot uses the shared
@@ -81,5 +90,5 @@ export function targetLabel(index: RenderIndex, id: string): string {
   const slot = kindOf(index, id);
   return slot === undefined || slot === 'items'
     ? itemLabel(index, id)
-    : slotLabel(slot, id, referenceMap(index, slot).get(id));
+    : targetName(index, id);
 }

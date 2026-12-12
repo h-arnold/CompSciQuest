@@ -102,11 +102,18 @@ export function topicBodyLines(
     data['isActive'] === undefined
       ? []
       : [`Active when: ${conditionText(options.index, data['isActive'])}`, ''];
+  // A topic whose effects change a room's resolved prose prints the change
+  // beside the action that causes it, above the replies it also produces.
+  const roomChange =
+    options.roomProse?.afterAction({ kind: 'topic', id: asText(data['id']) }) ??
+    [];
   return [
     '',
     ...action,
     '',
     ...gating,
+    ...roomChange,
+    ...(roomChange.length === 0 ? [] : ['']),
     ...attribution.replies.flatMap((reply) =>
       replyLines(attribution, reply, variantOptions),
     ),

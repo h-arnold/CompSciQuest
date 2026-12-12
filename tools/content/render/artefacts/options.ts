@@ -4,8 +4,10 @@
 // selection without a second context shape.
 
 import type { Condition } from '../../../../src/core/rules/Condition';
+import type { Atom } from '../facts.ts';
 import type { RenderIndex } from '../index.ts';
 import type { DedupeContext, DedupeRegistry } from '../markdown.ts';
+import type { RoomProseAttribution } from '../roomProse.ts';
 
 export interface ArtefactRenderOptions {
   readonly index: RenderIndex;
@@ -15,4 +17,10 @@ export interface ArtefactRenderOptions {
   readonly dedupeContext: DedupeContext;
   readonly isSlice: boolean;
   readonly isSelected: (when: Condition) => boolean;
+  // The step's entry atoms, so a room description resolves against the state
+  // the step starts in. Absent outside a full step render.
+  readonly roomAtoms?: ReadonlyMap<string, Atom>;
+  // The step's room-prose change reporter. Absent when the caller prints no
+  // change blocks.
+  readonly roomProse?: RoomProseAttribution;
 }

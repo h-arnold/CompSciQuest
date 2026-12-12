@@ -30,8 +30,14 @@ function named(name: string, id: string): string {
   return name === id || name.length === 0 ? id : `${name} (${id})`;
 }
 
+// The item's bare display name, with no ID suffix, for a lead-in that already
+// sits under the ID-bearing line it describes.
+export function itemName(index: RenderIndex, id: string): string {
+  return entryName(index.items.get(id), id, ['name']);
+}
+
 export function itemLabel(index: RenderIndex, id: string): string {
-  return named(entryName(index.items.get(id), id, ['name']), id);
+  return named(itemName(index, id), id);
 }
 
 function actorLabel(index: RenderIndex, id: string): string {

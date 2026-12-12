@@ -72,6 +72,14 @@ export function boldArtefactIdOf(line: string): string | undefined {
   const inner = boldInner(line);
   if (inner === undefined) return undefined;
   if (inner === 'Default' || /^Variant(?: —|$)/.test(inner)) return undefined;
+  // The room-description change labels are structural prose even when the
+  // room name ends in a parenthesised token, which the artefact-ID rule
+  // below would otherwise read as an ID (RS-14).
+  if (
+    /^Room description after (?:this (?:action|step)|USE |PUT )/u.test(inner)
+  ) {
+    return undefined;
+  }
   if (BLOCK_OR_SLOT_LABELS.has(inner) || FIELD_LABELS.has(inner)) {
     return undefined;
   }
@@ -152,6 +160,19 @@ export function blockUnder(section: string, label: string): string {
     }
   }
   return lines.slice(start + 1, end).join('\n');
+}
+
+// The prose under an artefact lead-in up to the next bold label, the next
+// Exit line or the end of the section. Room descriptions print bare prose
+// under the state-resolved contract, so this reads the entry alone and never
+// a following change block or artefact.
+export function roomEntryOf(section: string): string {
+  const lines = section.split('\n');
+  const end = lines.findIndex(
+    (line, index) =>
+      index > 0 && (boldInner(line) !== undefined || line.startsWith('Exit ')),
+  );
+  return lines.slice(1, end === -1 ? lines.length : end).join('\n');
 }
 
 // The nearest variant or default label above a printed variant text, so an

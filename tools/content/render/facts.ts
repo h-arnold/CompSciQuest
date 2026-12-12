@@ -207,6 +207,8 @@ export interface FactsWalk {
   // The single producing step per targeted row (F1), shared by the fact
   // register, Actions, exit states and selection annotations.
   readonly rowCredits: RowCredits;
+  // The first step to occupy each room, so entry effects fire once.
+  readonly firstEntry: ReadonlyMap<string, string>;
 }
 
 function emptyRegister(): FactRegister {
@@ -320,6 +322,7 @@ interface WalkRun {
   readonly snapshots: ReadonlyMap<string, FactSnapshot>;
   readonly steps: ReadonlyMap<string, StepNode>;
   readonly ordered: readonly OrderedStep[];
+  readonly firstEntry: ReadonlyMap<string, string>;
 }
 
 function runWalk(
@@ -365,7 +368,7 @@ function runWalk(
     }
     carried = afterGroup ?? groupBase;
   }
-  return { snapshots, steps, ordered };
+  return { snapshots, steps, ordered, firstEntry };
 }
 
 // The flags a step's traced entry facts hold, by step ID. A targetedUses
@@ -528,6 +531,27 @@ export function actorOfState(
     if (asText(entry.data['initialStateId']) === stateId) return actorId;
   }
   return linked[0];
+}
+
+// --- Atom snapshots --------------------------------------------------------
+
+// The atoms a change list produces from a starting set: a removal retracts an
+// atom, an addition sets it. The input map is never mutated, so a caller can
+// judge each change source against the same entry snapshot.
+export function atomsAfter(
+  atoms: ReadonlyMap<string, Atom>,
+  changes: readonly FactChange[],
+): Map<string, Atom> {
+  const next = new Map(atoms);
+  for (const change of changes) {
+    const key = atomKey(change.atom);
+    if (change.isRemoval) {
+      next.delete(key);
+    } else {
+      next.set(key, change.atom);
+    }
+  }
+  return next;
 }
 
 // --- Annotation facts ------------------------------------------------------

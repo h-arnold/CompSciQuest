@@ -106,7 +106,7 @@ function expectBoldIdLabel(section: string, id: string): void {
 }
 
 describe('quest render artefact printers (quests.md §6, §8, P §5.6)', () => {
-  it('QR-ART-01/QR-UNCH-01: rooms print description variants and exits with preconditions, blockedText and stateText', () => {
+  it('QR-ART-01/QR-UNCH-01: rooms print the state-resolved description and exits with preconditions, blockedText and stateText', () => {
     const out = expectOk(render([artefactsQuest()]));
     const gallery = sectionOf(out, ROOM_GALLERY);
     expect(gallery).not.toBe('');
@@ -114,18 +114,15 @@ describe('quest render artefact printers (quests.md §6, §8, P §5.6)', () => {
       `**Variant Gallery (${ROOM_GALLERY})**`,
     );
 
-    // Variants in authored order, default last under its bold label.
-    expect(gallery).toContain('The cases are labelled.');
-    expect(gallery).toContain('The plate glints.');
-    expect(gallery.indexOf('The cases are labelled.')).toBeLessThan(
-      gallery.indexOf('The plate glints.'),
-    );
-    expect(gallery.indexOf('The plate glints.')).toBeLessThan(
-      gallery.indexOf('**Default**'),
-    );
-    expect(gallery.indexOf('**Default**')).toBeLessThan(
-      gallery.indexOf('A gallery where'),
-    );
+    // Re-pinned for the state-resolved room contract: this step has no
+    // earlier producer, so the authored default prints as bare prose with no
+    // variant header, Default label or When bullet.
+    expect(gallery).toContain('A gallery where');
+    expect(gallery).not.toContain('The cases are labelled.');
+    expect(gallery).not.toContain('The plate glints.');
+    expect(gallery).not.toContain('**Default**');
+    expect(gallery).not.toContain('**Variant**');
+    expect(gallery).not.toContain('When:');
 
     // Exit: direction, target name and ID, humanised nested preconditions,
     // denial prose and every stateText entry, in that order.

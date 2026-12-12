@@ -214,19 +214,39 @@ function rowChanges(
 // exactly one step and nowhere else.
 export type RowCredits = ReadonlyMap<string, string>;
 
-function targetedRowChanges(
+// One fact-producing artefact a step refs, with its own changes. A room's
+// entry effects stay all-or-nothing (roomEntryChanges) rather than becoming
+// a source, and a lock item's unlock flags form a source of their own, so
+// this list is ProducerKind without `room` plus `lock`.
+export type FactSourceKind =
+  'puzzle' | 'quiz' | 'topic' | 'node' | 'row' | 'lock';
+
+export interface FactSource {
+  readonly kind: FactSourceKind;
+  // The artefact ID, or the targeted row key for a row.
+  readonly id: string;
+  readonly changes: readonly FactChange[];
+}
+
+function rowSources(
   step: StepNode,
   index: RenderIndex,
   credits: RowCredits,
-): readonly FactChange[] {
-  return targetedRows(index).flatMap((row) =>
+): readonly FactSource[] {
+  return targetedRows(index).flatMap((row): readonly FactSource[] =>
     credits.get(row.key) === step.id
-      ? rowChanges(
-          row.row,
-          step.effectiveRoom,
-          row.declaringId,
-          row.field === 'targetedPuts',
-        )
+      ? [
+          {
+            kind: 'row',
+            id: row.key,
+            changes: rowChanges(
+              row.row,
+              step.effectiveRoom,
+              row.declaringId,
+              row.field === 'targetedPuts',
+            ),
+          },
+        ]
       : [],
   );
 }
@@ -246,11 +266,11 @@ function changesOfEntry(
 // initial room unlocks the lock; a container lock also opens. The lock item
 // is the recorded source, matching the flags the engine writes
 // (`unlocked:<id>` and, for containers, `open:<id>`).
-function lockChanges(
+function lockSources(
   step: StepNode,
   index: RenderIndex,
-): readonly FactChange[] {
-  const changes: FactChange[] = [];
+): readonly FactSource[] {
+  const sources: FactSource[] = [];
   for (const id of step.refs.items) {
     const entry = index.items.get(id);
     if (entry === undefined) continue;
@@ -261,47 +281,70 @@ function lockChanges(
     ) {
       continue;
     }
-    changes.push(added({ kind: 'flag', flag: `unlocked:${id}` }, id));
+    const changes: FactChange[] = [
+      added({ kind: 'flag', flag: `unlocked:${id}` }, id),
+    ];
     if (asText(entry.data['fixture']) === 'container') {
       changes.push(added({ kind: 'flag', flag: `open:${id}` }, id));
     }
+    sources.push({ kind: 'lock', id, changes });
   }
-  return changes;
+  return sources;
 }
 
+// Every fact source a step contributes, in the documented producer order:
+// puzzles, quizzes, topics, nodes, credited rows, locks.
+export function stepFactSources(
+  step: StepNode,
+  index: RenderIndex,
+  credits: RowCredits,
+): readonly FactSource[] {
+  const puzzles = step.refs.puzzles.map((id): FactSource => ({
+    kind: 'puzzle',
+    id,
+    changes: [
+      added({ kind: 'puzzle-solved', puzzleId: id }, id),
+      ...changesOfEntry(index.puzzles.get(id), 'onSolve', 'puzzle', id),
+    ],
+  }));
+  const quizzes = step.refs.quizzes.map((id): FactSource => ({
+    kind: 'quiz',
+    id,
+    changes: [
+      added({ kind: 'quiz-passed', quizId: id }, id),
+      ...changesOfEntry(index.quizzes.get(id), 'onPass', 'quiz', id),
+    ],
+  }));
+  const topics = step.refs.topics.map((id): FactSource => ({
+    kind: 'topic',
+    id,
+    changes: changesOfEntry(index.topics.get(id), 'effects', 'topic', id),
+  }));
+  const nodes = step.refs.nodes.map((id): FactSource => ({
+    kind: 'node',
+    id,
+    changes: changesOfEntry(index.nodes.get(id), 'onEnterEffects', 'node', id),
+  }));
+  return [
+    ...puzzles,
+    ...quizzes,
+    ...topics,
+    ...nodes,
+    ...rowSources(step, index, credits),
+    ...lockSources(step, index),
+  ];
+}
+
+// The step's changes in one flat list: the same order stepFactSources()
+// returns them in.
 export function stepFactChanges(
   step: StepNode,
   index: RenderIndex,
   credits: RowCredits,
 ): readonly FactChange[] {
-  const changes: FactChange[] = [];
-  for (const id of step.refs.puzzles) {
-    changes.push(
-      added({ kind: 'puzzle-solved', puzzleId: id }, id),
-      ...changesOfEntry(index.puzzles.get(id), 'onSolve', 'puzzle', id),
-    );
-  }
-  for (const id of step.refs.quizzes) {
-    changes.push(
-      added({ kind: 'quiz-passed', quizId: id }, id),
-      ...changesOfEntry(index.quizzes.get(id), 'onPass', 'quiz', id),
-    );
-  }
-  for (const id of step.refs.topics) {
-    changes.push(
-      ...changesOfEntry(index.topics.get(id), 'effects', 'topic', id),
-    );
-  }
-  for (const id of step.refs.nodes) {
-    changes.push(
-      ...changesOfEntry(index.nodes.get(id), 'onEnterEffects', 'node', id),
-    );
-  }
-  changes.push(
-    ...targetedRowChanges(step, index, credits),
-    ...lockChanges(step, index),
+  return stepFactSources(step, index, credits).flatMap(
+    (source) => source.changes,
   );
-  return changes;
 }
 
 export function roomEntryChanges(

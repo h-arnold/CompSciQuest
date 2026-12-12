@@ -6,7 +6,7 @@
 import type { Finding } from '../contracts.ts';
 import { asText, finding } from '../gates/common.ts';
 import type { Condition } from '../../../src/core/rules/Condition';
-import { actionLines } from './actions.ts';
+import { actionEntries } from './actions.ts';
 import { hazardPlacementLines } from './artefacts/hazards-hints.ts';
 import { artefactLines } from './artefacts/rooms-items.ts';
 import { entryStateLines } from './entryState.ts';
@@ -15,6 +15,7 @@ import {
   buildFactsWalk,
   exitStateLines,
   isVariantSelected,
+  type Atom,
   type FactsWalk,
 } from './facts.ts';
 import {
@@ -44,6 +45,10 @@ import {
   type QuestNode,
   type StepNode,
 } from './modelTypes.ts';
+import {
+  roomProseAttribution,
+  type RoomProseAttribution,
+} from './roomProse.ts';
 
 export type RenderMode = 'full' | 'refs-only' | 'outline-only';
 
@@ -150,6 +155,8 @@ function artefactBlock(
   step: StepNode,
   context: QuestRenderContext,
   isSelected: (when: Condition) => boolean,
+  atoms: ReadonlyMap<string, Atom>,
+  roomProse: RoomProseAttribution,
 ): readonly string[] {
   const stepContext = dedupeContextFor(
     labelOf(step.title, step.outline),
@@ -171,6 +178,8 @@ function artefactBlock(
           dedupeContext: stepContext,
           isSlice: context.isSlice,
           isSelected,
+          roomAtoms: atoms,
+          roomProse,
         }),
       );
     }
@@ -185,20 +194,35 @@ function expandedStepLines(
   const atoms = annotationFacts(step, context.index, context.facts);
   const isSelected = (when: Condition): boolean =>
     isVariantSelected(atoms, when);
+  const actions = actionEntries(step, context.index, context.facts.rowCredits);
+  const roomProse = roomProseAttribution(
+    step,
+    context.index,
+    context.facts,
+    new Map(actions.map((entry) => [entry.rowKey, entry.command])),
+  );
   const lines: string[] = [];
   const entry = entryStateLines(step, context.index, context.facts);
   if (entry.length > 0) {
     lines.push('', blockLabel('Entry state'), '', ...entry);
   }
-  const actions = actionLines(step, context.index, context.facts.rowCredits);
   if (actions.length > 0) {
-    lines.push('', blockLabel('Actions'), '', ...actions);
+    lines.push(
+      '',
+      blockLabel('Actions'),
+      '',
+      ...actions.map((action) => `- ${action.line}`),
+    );
   }
-  lines.push(...artefactBlock(step, context, isSelected));
+  lines.push(...artefactBlock(step, context, isSelected, atoms, roomProse));
   const exit = exitStateLines(step, context.index, context.facts);
   if (exit.length > 0) {
     lines.push('', blockLabel('Exit state'), '', ...exit);
   }
+  // The step's own effect on the room prose closes the step, after the exit
+  // state that records those same effects.
+  const stepChange = roomProse.afterStep();
+  if (stepChange.length > 0) lines.push('', ...stepChange, '');
   return lines;
 }
 
