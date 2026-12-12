@@ -62,7 +62,8 @@ and writing rules.
   reply, item text, quiz explanation or hint teaches a topic point.
 - [pattern-log.md](../content/pattern-log.md) records prose patterns and their
   status.
-- [walkthrough.md](../content/walkthrough.md) — V4 trace.
+- [walkthrough.md](../content/walkthrough.md) — V4 trace: chosen path, gates and
+  reachability.
 - `docs/content/topics/<section>.md` — zone design for areas with no cards.
 - `docs/content/spec-topics.yaml` — the coverage authority
   ([coverage-rules.md](coverage-rules.md)); the coverage graph built from

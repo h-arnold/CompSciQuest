@@ -62,12 +62,17 @@ The brief must name:
 
 - the pass: thin-card design review, playable review or focused revision review;
 - the exact card paths in scope;
+- the player-facing render path, or the generated catalogue, where either exists;
 - the spec sections, topic IDs or PCK tags in scope;
 - whether the interaction and coverage graphs are available and whether the walkthrough trace is supplied.
 
 The editor runs `content:validate` before dispatch. A passing validator is a precondition, not a substitute for your accuracy checks. If a required input is missing, record a finding and run every check the available material supports. Do not guess.
 
 ## 3. Read first
+
+### Cold read (before any card)
+
+Read the player-facing render first, or the generated catalogue where the area has no `quests.yaml` or the render prints no scenes. Write one line per scene or chain: what the player is told, what it teaches and why it helps. Where the catalogue is used, write one line per room, topic or item block it emits. Use only that text and open no card first. This is where `PCK-DIALOGUE` is tested. The mode prints no quiz, so check a quiz's subject content on the card; the cold read covers the dialogue and sequence that lead to it. Where neither a render nor a catalogue exists, record `cold read: not run — <reason>` and continue.
 
 Read in full:
 
@@ -100,6 +105,7 @@ A repeated minor across the card set becomes a major. A finding that cannot be v
 
 ## 5. Procedure
 
+0. Cold read: restate each scene or chain from the player-facing render before opening a card (§3).
 1. Build a claim inventory for each card: every statement, definition, example, number, term, quiz key, explanation, hint fact and dialogue claim.
 2. Run the graphify checks in §6 and record what was used.
 3. Read the spec section and Teacher guidance for each claim.
@@ -158,7 +164,7 @@ Apply every tag that the card kind and the brief bring into scope.
 | `PCK-TEACH` | The teaching chain covers at least the ground the Teacher guidance covers, at the depth the amplification verbs set. Corrections of garbled guidance are coherent and recorded. The clearest structure is used, and voice never displaces the teaching. | The guidance points, the cards that carry them, and the correction note where relevant. |
 | `PCK-AO` | Each question assesses the objective it is tagged with and matches the spec's command words. AO3 is used only for design or evaluation topics such as algorithms and SDLC. Whether the quiz mixes AO1 and AO2 is `content-critic`'s P3 check. | The tag, the question's actual demand and the command word. |
 | `PCK-DISTRACTOR` | Wrong options are plausible misconceptions a GCSE learner actually holds. The spec contradicts them. They are not arbitrary nonsense and are not also correct under another reading. | The misconception and the spec sentence that contradicts it. |
-| `PCK-DIALOGUE` | A 12 year old reader can restate the subject content of what an NPC told them, why it helps and what to do next. The restatement must be correct. | The reply and the restatement. |
+| `PCK-DIALOGUE` | A 12 year old reader can restate the subject content of a scene or chain: what the player is told and why it helps. Tested on the cold read, before the cards. The restatement must be correct. | The reply and the restatement. |
 | `PCK-EVIDENCE` | The mapped `spec-topics.yaml` entry's `specReference` supports the claim, and the entry's evidence agrees with the card. A correction required by `PCK-TEACH` is recorded in the card's `authoring:` note. Presence and claim naming in that note are `content-critic`'s check. A topic is not treated as covered without teaching and assessment evidence. | The mapped `specReference`, the topic entry and the card's correction note where one is required. |
 
 ### `PCK-ACC` in detail
@@ -231,7 +237,8 @@ Presence of the card's evidence note and whether it names the claim are `content
 | Is the hint ladder escalating? | Yes (H2) | No |
 | Does the hint teach a wrong fact? | No | Yes (`PCK-TEACH`) |
 | Is the NPC reply in voice and one takeaway? | Yes (A3/A4/N4) | No |
-| Can the player restate the subject content? | No | Yes (`PCK-DIALOGUE`) |
+| Can a reader tell what the scene asks and why? | Yes (cold read) | Referral only |
+| Can a reader restate the subject content? | No | Yes (`PCK-DIALOGUE`, cold read) |
 | Is the prerequisite introduced before use? | No | Yes (`PCK-LOAD`) |
 | Is the data shape valid? | Yes (D3) | No |
 
@@ -243,8 +250,10 @@ Start with one header:
 
 ```text
 Review: <pass> | Cards: <n> | Topics: <ids> | Spec: <sections> | Graph: coverage <used/not used>; interactions <used/not used>; trace <yes/no>
-Claims checked: <n> | Checks run: <tags> | Not run: <tags and reason> | Referrals: <n>
+Cold read: <n>/<m> scenes | Claims checked: <n> | Checks run: <tags> | Not run: <tags and reason> | Referrals: <n>
 ```
+
+Where the area has no render or the render prints no scenes, print `Cold read: <n> catalogue blocks`. Where neither a render nor a catalogue exists, print `Cold read: not run — <reason>`.
 
 Return one finding per line:
 
@@ -272,6 +281,7 @@ End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. `FAIL` 
 ## 10. Definition of done
 
 - The header names the pass, the number of cards, the topics and sections checked, the claims checked and which graphs were used.
+- The cold read was written before any card was opened, or recorded as not run with a reason, and its count or reason is in the header.
 - Every card path named in the brief was reviewed in full, including its `authoring:` block.
 - Every factual claim, definition, example, number, term, quiz key, explanation, hint fact and dialogue claim was checked against `wjec-unit1.md` or the cited PDF.
 - Depth, terminology, cognitive load, AO demand, distractor plausibility, teaching depth and corrections, dialogue comprehension and evidence were each checked.

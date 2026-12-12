@@ -24,6 +24,7 @@ The brief must name:
 
 - the pass: thin-card design review, playable review, final whole-card-set trace review or focused revision review;
 - the exact card paths in scope;
+- the player-facing render path, or the generated catalogue, where either exists;
 - the rule IDs in scope and the contract docs to read;
 - the spec sections or topic IDs in scope;
 - whether the interaction and coverage graphs are available and whether the walkthrough trace is supplied.
@@ -31,6 +32,12 @@ The brief must name:
 The editor runs `content:validate` before dispatch. A passing validator is a precondition, not a substitute for this review. If a required input is missing, record a finding and run every check the available material supports. Do not guess.
 
 ## 3. Read first
+
+### Cold read (before any card)
+
+Read the player-facing render first, or the generated catalogue where the area has no `quests.yaml` or the render prints no scenes. Write one line per scene: what the scene asks the player to do and why. Where the catalogue is used, write one line per room, topic or item block it emits. Use only that text. Do not open a card, an `authoring:` block or the trace until the restatement is written, because knowing the intent invalidates the test.
+
+Still before opening a card, add the C11 restatement: one line per NPC (what is wrong, why, what the player does to help), one for the area's premise and goal, and one per resident actor's want and relationship, using only words the game used. Keep it for C11. Where neither a render nor a catalogue exists, record `cold read: not run — <reason>` and continue.
 
 Read in full:
 
@@ -60,6 +67,7 @@ A repeated minor across the card set becomes a major. A finding that cannot be v
 
 ## 5. Procedure
 
+0. Cold read: restate each scene from the player-facing render before opening a card (§3).
 1. Build the card inventory: path, kind, pass, status, entry IDs, `authoring:` fields and every referenced ID.
 2. Run the graphify checks in §6 and record what was used.
 3. Apply the prime-directive gate to every player-facing passage.
@@ -239,11 +247,10 @@ A clue or teaching fact that exists only in `authoring:` is not discoverable. Re
 
 ### C11 — Player-visible narrative (deletion test)
 
-Generation and `content:render` strip every `authoring:` block, so authoring notes never reach the player. Run the deletion test on the card set:
+Generation and `content:render` strip every `authoring:` block, so authoring notes never reach the player. The cold read supplies the scene narrative. Read quiz, puzzle, hazard and hint text from the card's player-facing fields, still ignoring every `authoring:` block, and run the deletion test against that.
 
-1. Read only the player-visible text: room, item, actor-state, topic, node, quiz, puzzle, hazard and hint fields as the render or the generated catalogue emits them. Ignore every `authoring:` block and the quest arc header (`Premise`, `Outline`, `Starting point`, `Midpoint`, `Payoff`), which is not shown in game.
-2. From that text alone, write one sentence per NPC — what is wrong with them, why, and what the player does to help — using only words the game used. Write one sentence for the area's premise and goal, and one per resident actor's want and relationship.
-3. Compare against the cards' `authoring:` blocks. A premise, motivation, relationship, cause, stakes or sensory beat whose only copy sits in `authoring:` is a major finding: the player never sees it. Negative constraints that must never be spoken (for example "truths they never say") and contract fields (proofs, ID ratification, evidence notes) are exempt by design.
+1. Take the cold-read restatement (§3), which already holds the scene purposes, the NPC lines, the premise and goal, and each actor's want and relationship. Add the card's player-facing fields for quizzes, puzzles, hazards and hints.
+2. Compare against the cards' `authoring:` blocks. A premise, motivation, relationship, cause, stakes or sensory beat whose only copy sits in `authoring:` is a major finding: the player never sees it. A scene whose purpose the restatement cannot state is also a finding: name the scene and what the reader could not tell. Negative constraints that must never be spoken (for example "truths they never say") and contract fields (proofs, ID ratification, evidence notes) are exempt by design.
 
 Report the missing player-facing surface and the `authoring:` field holding the only copy.
 
@@ -270,8 +277,10 @@ Start with one header:
 
 ```text
 Review: <pass> | Cards: <n> | Topics: <ids> | Spec: <sections> | Graph: interactions <used/not used>; coverage <used/not used>; trace <yes/no>
-Checks run: <C1–C9, C11 or C1–C11> | Not run: <checks and reason> | Referrals: <n>
+Cold read: <n>/<m> scenes | Checks run: <C1–C9, C11 or C1–C11> | Not run: <checks and reason> | Referrals: <n>
 ```
+
+Where the area has no render or the render prints no scenes, print `Cold read: <n> catalogue blocks`. Where neither a render nor a catalogue exists, print `Cold read: not run — <reason>`.
 
 Return one finding per line:
 
@@ -292,6 +301,7 @@ End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. `FAIL` 
 ## 9. Definition of done
 
 - The header names the pass, the number of cards, the checks run and not run, and which graphs were used.
+- The cold read was written before any card was opened, or recorded as not run with a reason, and its count or reason is in the header.
 - Every card path named in the brief was reviewed in full, including its `authoring:` block.
 - C1–C9 and C11 were applied to every card; C10 was applied when the brief supplied the whole card set and the trace.
 - The prime-directive gate was applied to every player-facing passage and recorded.

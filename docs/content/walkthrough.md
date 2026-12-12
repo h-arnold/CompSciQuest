@@ -11,7 +11,12 @@ This trace is the editor's ordered, complete path from the world's start area an
 `startRoomId` to `game-won`. It proves that each gate condition can be satisfied
 in-world, that every declared room, exit, item, NPC topic, quiz, puzzle, hazard trigger
 and hint target is reachable or triggerable, and that no dependency creates a
-soft-lock. It is built from the accepted cards only, for the traced areas under
+soft-lock. It records the command, the gate and the expected outcome at each
+step. Scene prose stays in the render or the card; the only prose quoted here
+is a clue whose wording is the evidence. Where the area has a `quests.yaml`,
+its scenes are the reading view (`npm run content:render -- <area-id>
+--player-facing`). It is built from the
+accepted cards only, for the traced areas under
 `docs/content/`: `entry-interface`, `network-hub`, `1-2-concourse`,
 `1-4-concourse`, `assistance-ward`, `1-2-1-data-representation`,
 `1-6-concourse` and `1-6-logical-operators`. The remaining files under `docs/content/topics/`
@@ -243,9 +248,8 @@ cabinet`, `open practice cabinet` (reveals `CLIVE`), `take clive` (records
 
 1. **`room-relay-dock`.** Enter from the Lexicon Dome's ungated east port. The
    dome is reached from the hub east port (C2.12 and C2.13). The tape carries the heat-haze telegraph `Heat haze off the racks and
-faster clicks.` Read it, then take `item-clock-key`. Its brass bow staying
-   cool while the racks breathe heat makes it the obvious thing to carry up.
-   `west` returns to the Lexicon Dome and `up` leads to the gallery.
+faster clicks.` Read it, then take `item-clock-key`. `west` returns to the
+   Lexicon Dome and `up` leads to the gallery.
 2. **Up → `room-switch-gallery` (first entry).** Carrying the clock key prevents
    `hazard-relay-overheat`, whose `when` requires both no `gallery-cooled` and no
    carried key. No life is lost. Talk to `npc-relay-engineer`:
@@ -474,14 +478,10 @@ win set.
 Step numbers are retained trace identifiers, and step 18 was a deleted summary beat.
 
 - **19 — Hub hand-off.** From `room-network-hub`, `in` → `room-1-6-concourse`
-  (area change; lives reset). The Garden Gate: the walled front garden, wet
-  gravel, box hedges clipped into a Venn of circles, four iron operator marks
-  on the gate, warm windows and the wrong-beat pendulum heard through the wall.
-  `out` is the way back and `north` enters the house. No cast, item, topic or
-  score.
+  (area change; lives reset). `out` is the way back and `north` enters the
+  house. No cast, item, topic or score.
 - **20 — North → `room-entrance-hall`** (area change into Zone B; lives reset;
-  the area's `startRoomId`). The grand hall: the Boole portrait and its plaque,
-  the pendulum clock, the Welsh blanket on the settle. Talk to `npc-boole` (his
+  the area's `startRoomId`). Talk to `npc-boole` (his
   default topics). Four exits: south to the Garden Gate, north to the study, up
   to the back stairs, down to the servants' hall. No gate.
 - **21 — Down → `room-servants-hall`.** AND and OR. **TAKE the valve key** and

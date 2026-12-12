@@ -181,7 +181,7 @@ Review the thin cards as a design, not final prose.
 1. Run `npm run content:validate`. Any finding returns to the writer first (D5, V1).
 2. Build the interaction graph with `npm run content:graph`; it writes no graph while validation has a finding. Never hand-edit `graphify-out/interactions/graph.json`.
 3. Pre-verify against the graph. Every cited ID must resolve; every required flag must have an extracted `sets-flag` edge (`graphify path "<item>" "<flag>" --graph graphify-out/interactions/graph.json`, or `affected "<id>" --relation requires-flag` for blast radius). A dangling reference is a finding for the writer, not a reviewer question. Query reachability from the start room to every quest destination and check orphan signals before dispatch, so the checklist's "no orphans" item confirms what you found.
-4. Dispatch `content-critic` on the exact card paths with the checklist below, and `pck-reviewer` on each assessed topic's teaching, application, assessment and coverage mapping and whether the progression assesses the right thing. Give each the rule/PCK IDs and spec sections in scope.
+4. Dispatch `content-critic` on the exact card paths with the checklist below, and `pck-reviewer` on each assessed topic's teaching, application, assessment and coverage mapping and whether the progression assesses the right thing. Give each the rule/PCK IDs and spec sections in scope. Where the area has player-facing scenes, attach the render as the first reading; otherwise attach the generated catalogue. Where neither exists, the reviewers record the cold read as not run.
 5. Resolve every finding ([Resolve every finding](#resolve-every-finding)); for cross-artefact contradictions, update the owning record and re-brief.
 6. Put the reviewed design to the user for approval before expanding prose ([Approval gate](#approval-gate)); this fixes the design for Pass 4.
 
@@ -211,13 +211,13 @@ Run when the playable pass covers the area.
 #### Full review
 
 1. Run `npm run content:validate` first. Any finding returns to the writer before either reviewer runs (D5, V1).
-2. Dispatch `content-critic` (rules, prose, data shape) and `pck-reviewer` (Unit 1 accuracy, GCSE scope, terminology, cognitive load) in parallel on the exact card paths (V2). This is the prose review thin cards skipped. Give each the rule/PCK IDs and spec sections in scope.
+2. Dispatch `content-critic` (rules, prose, data shape) and `pck-reviewer` (Unit 1 accuracy, GCSE scope, terminology, cognitive load) in parallel on the exact card paths (V2). This is the prose review thin cards skipped. Give each the rule/PCK IDs and spec sections in scope. Attach the area's player-facing render, written with `npm run content:render -- <area-id> --player-facing --out <path>`, or the generated catalogue where the area has no `quests.yaml` or the render prints no scenes, and name that path as the first reading: each reviewer writes its cold-read restatement before opening a card.
 3. Resolve every finding ([Resolve every finding](#resolve-every-finding)). For cross-artefact contradictions, update the owning record and re-brief.
 
 #### Trace and coverage
 
-4. When every card kind for the area is accepted, draft the walkthrough trace (V4) from the `world-design.md` spine, exits, PDG and win set, then run a final `content-critic` pass over the whole card set and trace with V4, N2, N6, N7 and D3 plus the relevant `world-design.md` and topic-file sections. Route findings to the writer for the owning card, or into the owning record with a re-brief.
-5. Write the accepted trace to `docs/content/walkthrough.md` (V4): the ordered path from boot or `startRoomId` to `game-won`, every gate and its in-world satisfaction, and a reachability table for rooms, exits, items, NPC topics, quizzes, puzzles, hazard triggers and hint targets. Prove no soft-lock or unreachable option and state how each `covered` topic with evidence can be completed. For the last zone, extend the trace across all areas, record a whole-game verdict, and dispatch one final `play-tester` review with no `Focus:` so the three-question verdict covers the whole game.
+4. When every card kind for the area is accepted, draft the walkthrough trace (V4) from the `world-design.md` spine, exits, PDG and win set: the chosen path, gate table and reachability table. Record commands, gates, expected outcomes and reachability; do not restate scene prose. Where a step has a player-facing scene, cite `content:render -- <area-id> --step <step-id> --player-facing` instead of restating the text. Then run a final `content-critic` pass over the whole card set, trace and player-facing render with V4, N2, N6, N7 and D3 plus the relevant `world-design.md` and topic-file sections. Route findings to the writer for the owning card, or into the owning record with a re-brief.
+5. Write the accepted trace to `docs/content/walkthrough.md` (V4): the ordered path from boot or `startRoomId` to `game-won`, every gate and its in-world satisfaction, and a reachability table for rooms, exits, items, NPC topics, quizzes, puzzles, hazard triggers and hint targets. Do not retell room, item or dialogue prose: cite the step's player-facing scene where one exists, and the card otherwise. Prove no soft-lock or unreachable option and state how each `covered` topic with evidence can be completed. For the last zone, extend the trace across all areas, record a whole-game verdict, and dispatch one final `play-tester` review with no `Focus:` so the three-question verdict covers the whole game.
 6. Declare each integrated area's topics in `docs/content/spec-topics.yaml`: one `SpecTopic` per ID with spec reference, status, evidence, room IDs and the score budget the `score-content` gate needs (`docs/developer/content-toolchain.md` §2). Mark `covered` only when a card provides real teaching and retrieval or application evidence (V3), and rebuild the coverage graph from `docs/` after coverage facts change.
 
 #### Handoff
@@ -250,7 +250,7 @@ Treat every finding as open until closed, however minor: validation output, revi
 
 Generation and `content:render` strip every `authoring:` block, so the render is exactly what the player can read. Before dispatching reviewers on a batch, and again before handing an area back, run the deletion test and address anything it shows:
 
-1. Render the area (`npm run content:render -- <area-id>`; for an area with no `quests.yaml`, read the generated catalogues under `src/content/authored/` after `content:generate`).
+1. Render the area's player-facing scenes (`npm run content:render -- <area-id> --player-facing`; for an area with no `quests.yaml` or a render with no scenes, read the generated catalogues under `src/content/authored/` after `content:generate`).
 2. From that output alone, write one line per NPC (what is wrong, why, what the player does to help) and one line for the area premise and goal. Treat the quest arc header (`Premise`, `Outline`, `Starting point`, `Midpoint`, `Payoff`) as deleted too: it is not shown in game.
 3. Compare against the cards' `authoring:` blocks. Any premise, motivation, relationship, cause, stakes or sensory beat whose only copy is in `authoring:` is a finding: route it to the writer for the owning card, or correct the owning record, and re-run the gate before reviewers dispatch. Negative constraints that must never be spoken and contract fields are exempt, as in the critic's C11 (`agents/content-critic.md`).
 
@@ -268,6 +268,7 @@ The trigger is changed player-facing prose, changed conditions or effects, or ch
 
 - Dispatch `content-critic` on the changed cards only: the deltas and their immediate context, not the whole set.
 - Dispatch `pck-reviewer` too when the change touches teaching, assessment or spec-topic content.
+- Attach the area's player-facing render, or the generated catalogue where the area has no `quests.yaml` or the render prints no scenes (after `content:generate`).
 - Resolve every finding and record the focused verdicts in the round's status file ([Per-task status files](#per-task-status-files)).
 
 Pass 5's full review and the final trace pass still apply; this covers rounds outside them.
@@ -321,7 +322,7 @@ A task is done when its gate has passed, every accepted area meets [When an area
 - Topic files were approved before first brief and deleted at first card ([Topic-file lifecycle](#topic-file-lifecycle)).
 - W6 `content:verify` passed, or its failure went to `code-lead` with command, error and files.
 - The coverage graph was rebuilt after coverage facts changed.
-- The deletion test ran on the area's render before reporting, with zero unresolved narrative content whose only copy is in `authoring:`.
+- The deletion test ran on the area's player-facing render or generated catalogue before reporting, with zero unresolved narrative content whose only copy is in `authoring:`.
 - The report lists changes, blocks, open questions and any out-of-slice finding awaiting a decision.
 
 ## Stop and ask

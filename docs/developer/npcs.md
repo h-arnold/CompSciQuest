@@ -557,7 +557,7 @@ cover evidence that the tables cannot carry alone.
 - Check location scope, catch-all scope, conformance with the brief and cards and the
   `npc-content` gate ([§10](#10-structural-validation-gates)); T5 has no
   same-input overlap.
-- Check the recorded player takeaway for each key NPC beat in the V4 trace.
+- Check the player takeaway for each key NPC beat against the card's reply and the cold-read restatement.
 - Keep parser-error phrasing and one-takeaway discipline under A4/A5 and N4/N8.
 
 `content-critic` SHOULD note a cover-test pass that depends on one phrase rather
@@ -567,8 +567,9 @@ edit a card or invent course facts.
 
 `pck-reviewer` follows the format and shared tags in
 [pck-reviewer.md](../../.opencode/agents/pck-reviewer.md). `PCK-DIALOGUE` is an
-authoring comprehension test: a 12 year old reader can restate what an NPC told them,
-why it helps and what to do next. Internal mechanics, parser vocabulary and
+authoring comprehension test: a 12 year old reader can restate the subject
+content of a scene or chain, what it teaches and why it helps. Internal
+mechanics, parser vocabulary and
 authoring constraints are not course knowledge; register and comic timing stay
 with `content-critic`. Teaching depth against the topic's **Teacher guidance**
 and the correction of garbled guidance are checked under `PCK-TEACH`
