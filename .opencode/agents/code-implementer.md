@@ -12,9 +12,6 @@ permissions:
     resource: "tools/content/**"
     effect: allow
   - action: edit
-    resource: "tools/sync-vibe.ts"
-    effect: allow
-  - action: edit
     resource: "vite.config.ts"
     effect: allow
   - action: edit

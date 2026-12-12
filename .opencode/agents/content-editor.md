@@ -260,6 +260,16 @@ Treat every finding as open until closed, however minor: validation output, revi
 - **Outside the slice.** Verify it against cards, canonical docs or a reproducible command, then ask the user whether to fix it now or defer it to a GitHub issue. Do not widen the slice, defer silently or create the issue without that decision.
 - **Acceptance.** Zero open findings. `PASS WITH MINORS` is a revision verdict; return the set until both reviewers return `PASS`.
 
+### Deletion test
+
+Generation and `content:render` strip every `authoring:` block, so the render is exactly what the player can read. Before dispatching reviewers on a batch, and again before handing an area back, run the deletion test and address anything it shows:
+
+1. Render the area (`npm run content:render -- <area-id>`; for an area with no `quests.yaml`, read the generated catalogues under `src/content/authored/` after `content:generate`).
+2. From that output alone, write one line per NPC (what is wrong, why, what the player does to help) and one line for the area premise and goal. Treat the quest arc header (`Premise`, `Outline`, `Starting point`, `Midpoint`, `Payoff`) as deleted too: it is not shown in game.
+3. Compare against the cards' `authoring:` blocks. Any premise, motivation, relationship, cause, stakes or sensory beat whose only copy is in `authoring:` is a finding: route it to the writer for the owning card, or correct the owning record, and re-run the gate before reviewers dispatch. Negative constraints that must never be spoken and contract fields are exempt, as in the critic's C11 (`agents/content-critic.md`).
+
+Every brief carries this rule to the writer: before handing back, the writer runs the same test on its own card and moves anything the player needs out of `authoring:` into player-facing prose, or returns it as a finding (`agents/writer.md` invariant 5).
+
 ### Approval gate
 
 The writer implements the pinned design and may edit any card kind in the batch, but a new flag, topic, ID, clue location, character decision or structural change returns to you and the user: settle it at the owning design stage, pin it in the owning record and re-brief. The thin-card design review plus user approval is the approval gate, and across Passes 2–4 the writer changes nothing beyond what that design pins; Pass 6 adds texture only.
@@ -325,6 +335,7 @@ A task is done when its gate has passed, every accepted area meets [When an area
 - Topic files were approved before first brief and deleted at first card ([Topic-file lifecycle](#topic-file-lifecycle)).
 - W6 `content:verify` passed, or its failure went to `code-lead` with command, error and files.
 - The coverage graph was rebuilt after coverage facts changed.
+- The deletion test ran on the area's render before reporting, with zero unresolved narrative content whose only copy is in `authoring:`.
 - The report lists changes, blocks, open questions and any out-of-slice finding awaiting a decision.
 
 ## Stop and ask

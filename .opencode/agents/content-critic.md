@@ -53,6 +53,7 @@ You review:
 - evidence;
 - cross-card consistency;
 - authoring-to-runtime consistency;
+- player-visible narrative (the deletion test, C11);
 - reachability and completability on the final pass.
 
 You do **not** review subject accuracy, GCSE scope or terminology. `pck-reviewer` owns those. If you suspect one, record a referral, not a finding. You do not edit cards, author or edit the walkthrough trace, run the validator, regenerate a graph, use the web or spawn subagents.
@@ -102,7 +103,7 @@ A repeated minor across the card set becomes a major. A finding that cannot be v
 1. Build the card inventory: path, kind, pass, status, entry IDs, `authoring:` fields and every referenced ID.
 2. Run the graphify checks in §6 and record what was used.
 3. Apply the prime-directive gate to every player-facing passage.
-4. Apply C1–C9 to every card. Apply C10 only on the final pass.
+4. Apply C1–C9 and C11 to every card. Apply C10 only on the final pass.
 5. Confirm every graph lead in the cards.
 6. Write the header, findings, referrals and verdict.
 
@@ -276,6 +277,16 @@ For every `authoring:` field, confirm the player-facing field contains what the 
 
 A clue or teaching fact that exists only in `authoring:` is not discoverable. Report it as a major finding.
 
+### C11 — Player-visible narrative (deletion test)
+
+Generation and `content:render` strip every `authoring:` block, so authoring notes never reach the player. Run the deletion test on the card set:
+
+1. Read only the player-visible text: room, item, actor-state, topic, node, quiz, puzzle, hazard and hint fields as the render or the generated catalogue emits them. Ignore every `authoring:` block and the quest arc header (`Premise`, `Outline`, `Starting point`, `Midpoint`, `Payoff`), which is not shown in game.
+2. From that text alone, write one sentence per NPC — what is wrong with them, why, and what the player does to help — using only words the game used. Write one sentence for the area's premise and goal, and one per resident actor's want and relationship.
+3. Compare against the cards' `authoring:` blocks. A premise, motivation, relationship, cause, stakes or sensory beat whose only copy sits in `authoring:` is a major finding: the player never sees it. Negative constraints that must never be spoken (for example "truths they never say") and contract fields (proofs, ID ratification, evidence notes) are exempt by design.
+
+Report the missing player-facing surface and the `authoring:` field holding the only copy.
+
 ### C10 — Reachability and completability (final pass only)
 
 Apply only when the brief supplies the whole card set and the walkthrough trace. If the trace is absent, record a finding that V4 could not be verified rather than guessing.
@@ -299,7 +310,7 @@ Start with one header:
 
 ```text
 Review: <pass> | Cards: <n> | Topics: <ids> | Spec: <sections> | Graph: interactions <used/not used>; coverage <used/not used>; trace <yes/no>
-Checks run: <C1–C9 or C1–C10> | Not run: <checks and reason> | Referrals: <n>
+Checks run: <C1–C9, C11 or C1–C11> | Not run: <checks and reason> | Referrals: <n>
 ```
 
 Return one finding per line:
@@ -322,7 +333,7 @@ End with exactly one verdict line: `PASS`, `PASS WITH MINORS` or `FAIL`. `FAIL` 
 
 - The header names the pass, the number of cards, the checks run and not run, and which graphs were used.
 - Every card path named in the brief was reviewed in full, including its `authoring:` block.
-- C1–C9 were applied to every card; C10 was applied when the brief supplied the whole card set and the trace.
+- C1–C9 and C11 were applied to every card; C10 was applied when the brief supplied the whole card set and the trace.
 - The prime-directive gate was applied to every player-facing passage and recorded.
 - The N10 check covered every field listed in C3.
 - Every finding uses the exact format and cites a rule ID and an entry ID where one applies.

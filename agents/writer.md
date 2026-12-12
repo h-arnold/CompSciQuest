@@ -68,6 +68,14 @@ coverage stay stable across them.
    than guessing. After a review round, revise only your own card for at most
    two rounds; then return `BLOCKED: <finding> requires <owner>` to the editor
    with the owning agent named.
+5. **Deletion test before handing back.** Generation and `content:render` strip
+   every `authoring:` block, so authoring notes never reach the player.
+   Before returning, read only the player-facing fields of your card and
+   confirm the premise, the goal, and each actor's want, struggle, cause and
+   relationship are conveyed there in prose the player actually reads. Anything
+   the player needs that exists only under `authoring:` must be moved into a
+   player-facing field or returned as a finding; never rely on the reader
+   seeing the notes.
 
 ## Finish
 
