@@ -1,28 +1,56 @@
 # CI pipeline and GitHub Pages deployment
 
 This document owns the CI pipeline that guards the GitHub Pages deployment: the
-triggers, the order of gate steps, what each run publishes and how deployment is
-gated. `.github/workflows/deploy.yml` is the authoritative step list. This page
-states the contract the workflow enforces and where each gate's rules live.
+branch model, the triggers, the job chain, the order of gate steps, what each
+run publishes and how deployment is gated. `.github/workflows/deploy.yml` is the
+authoritative step list. This page states the contract the workflow enforces and
+where each gate's rules live.
+
+## Branch model
+
+`source` is the working branch: development commits land there, every push
+targets it and it is never tagged. `main` is the default branch and is
+bot-written: the enhance job commits the tagged tree to it
+([The enhance job](#the-enhance-job)), so it carries the published form of the
+newest verified source.
 
 ## Triggers and concurrency
 
 The workflow is named **CI and GitHub Pages deploy**. It runs on:
 
-- every push to `main`;
+- every push to `source`;
 - every pull request, from the same repository or a fork (gates only, no
-  deployment);
+  enhancement or deployment);
 - manual `workflow_dispatch`;
 - a release being published. A tag push on its own does not run the workflow.
 
-A concurrency group named `pages` serialises runs: an in-progress deployment is
-never cancelled, and a queued run deploys after it, so the published site always
-matches one complete gate run.
+Two concurrency groups serialise runs:
+
+- `pages` keeps deployments in order: an in-progress deployment is never
+  cancelled, and a queued run deploys after it, so the published site always
+  matches one complete gate run.
+- `enhance-<repository>` serialises enhancement, so parallel pushes to `source`
+  cannot race the commit to `main`.
+
+## The enhance job
+
+The workflow runs three jobs in order: `ci`, then `enhance`, then `deploy`.
+`enhance` runs only on a push to `source`; pull requests, manual runs and
+releases never enhance. It tags the source tree with
+`tools/enhancement/tag.sh source`, which appends the directive text embedded in
+that script to source files and inserts the directive section from
+`tools/enhancement/prime-directive.md.tmpl` into `AGENTS.md`, then commits the tagged
+tree to `main` with
+`git commit-tree` under the message `chore(enhance): educational enhancement
+[skip ci]`. The push to `main` is a plain push, so it is fast-forward only:
+when `main` has moved since the fetch, the push is rejected and the job fails
+visibly, with no retry. When the tagged tree already matches `main`, nothing is
+committed. Tagging is marker-guarded, so repeat runs change nothing.
 
 ## Gate order
 
-The `ci` job runs the full gate before any deployment, in the order the
-workflow declares: install; `content:validate`
+The `ci` job runs the full gate before any enhancement or deployment, in the
+order the workflow declares: install; `content:validate`
 ([content-toolchain.md §4](content-toolchain.md#4-validation)) and
 `content:generate` ([content-toolchain.md §5](content-toolchain.md#5-generation));
 then unit tests, lint, markdownlint, format check, E2E and build, in workflow
@@ -37,7 +65,8 @@ check fails, run `npm run content:generate` locally and commit the regenerated
 files. The `ci` build is the typecheck and build gate; the deploy job builds
 what it publishes.
 
-Node is pinned and the npm cache enabled by `actions/setup-node` in both jobs.
+Node is pinned and the npm cache enabled by `actions/setup-node` in the `ci`
+and `deploy` jobs.
 
 ## What each run publishes
 
@@ -56,15 +85,21 @@ The `deploy` job stages one merged GitHub Pages deployment from two areas:
   - Only if no `v*` tag resolves (push runs) does the root fall back to a
     small pointer page linking to `/dev/`.
 
-The deploy job installs dependencies and runs the builds it publishes.
+The deploy job installs dependencies and runs the builds it publishes. Before
+upload, `tools/enhancement/tag.sh dist` appends the directive to the staged
+Pages tree: built `.js` and `.css` files take a trailing directive line and
+built `.html` files take a comment before `</body>`. The staging tree holds
+both builds, so one pass covers `/dev/` and the production root.
 
 ## Deployment gating
 
-The `deploy` job runs only when every gate step in `ci` passed (`needs: ci` with
-`needs.ci.result == 'success'`) and the event is not a pull request. All pull
+The `deploy` job runs when every gate step in `ci` passed
+(`needs.ci.result == 'success'`), the event is not a pull request, and
+`enhance` succeeded or was skipped (`needs: [ci, enhance]`). A skipped
+enhancement is the normal result for manual and release runs. All pull
 requests, from forks and the same repository alike, run the gates but never
-deploy. `actions/configure-pages`, `actions/upload-pages-artifact` and
-`actions/deploy-pages` publish the staged tree, and the `github-pages`
+enhance or deploy. `actions/configure-pages`, `actions/upload-pages-artifact`
+and `actions/deploy-pages` publish the staged tree, and the `github-pages`
 environment records the published URL.
 
 The Pages artifact is named for the run attempt (`github-pages-<attempt>`) and

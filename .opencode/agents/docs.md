@@ -346,7 +346,7 @@ Provide a concise handoff summary including:
 │   │   ├── architecture.md                              # Layer boundaries and dependency direction, module layout, module responsibilities and code conventions.
 │   │   ├── agent-config-sync.md                         # How `npm run sync:vibe` keeps agent instructions and shared config single-sourced across OpenCode and Vibe.
 │   │   ├── testing.md                                   # Testing strategy: verification evidence, red-first scope, test-value filter, generated-copy pinning and committed save fixtures.
-│   │   ├── ci.md                                        # CI pipeline and Pages deployment: triggers, gate order, generated-content drift check, what each run publishes, and how deployment is gated.
+│   │   ├── ci.md                                        # CI pipeline and Pages deployment: branch model, triggers, the enhance job, gate order, generated-content drift check, what each run publishes, and how deployment is gated.
 │   │   ├── shared-rules.md                              # Conditions, triggers, effects, scheduler, seeded `Random`; owns the turn-pipeline contract.
 │   │   ├── content-toolchain.md                         # YAML authoring format, review labels, D/V1 rules, scaffolds, Zod shapes, validator, generator, committed generated TypeScript and the derived interaction graph.
 │   │   ├── application-and-ui.md                        # Application shell and content bundle: boot, Game façade, Command/GameEvent unions, UI view model, behavioural signatures, effect/event mapping, win check and Markdown affordances (N10).

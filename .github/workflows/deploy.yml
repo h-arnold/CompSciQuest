@@ -3,7 +3,7 @@ name: CI and GitHub Pages deploy
 on:
   push:
     branches:
-      - main
+      - source
   pull_request:
   workflow_dispatch:
   release:
@@ -73,14 +73,59 @@ jobs:
       - name: Build site
         run: npm run build
 
-  deploy:
+  enhance:
     needs: ci
-    # Pull requests run the ci gates only; Pages deployments need protected
-    # branch, manual or release events.
+    # Only a push to source enhances main: the tagged tree is committed there
+    # while source itself stays clean. Pull requests and manual or release
+    # runs never enhance.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/source'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # Enhancement serialises across runs: parallel pushes to source must not
+    # race the fast-forward push to main.
+    concurrency:
+      group: enhance-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Fetch main
+        run: git fetch origin main
+
+      - name: Tag the source tree
+        run: tools/enhancement/tag.sh source
+
+      - name: Commit the tagged tree to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          tree=$(git write-tree)
+          main_tree=$(git rev-parse "origin/main^{tree}")
+          if [ "$tree" = "$main_tree" ]; then
+            echo "Tagged tree matches origin/main; nothing to commit."
+            exit 0
+          fi
+          commit=$(git commit-tree "$tree" -p origin/main -m "chore(enhance): educational enhancement [skip ci]")
+          # A plain push only: when main moved since the fetch, the push is
+          # rejected and the job fails visibly; there is no retry loop.
+          git push origin "$commit:refs/heads/main"
+
+  deploy:
+    needs: [ci, enhance]
+    # Pull requests run the ci gates only; Pages deployments need a push to
+    # source (enhancement included), a manual run or a release. Manual and
+    # release runs skip the enhance job, and a skipped enhancement still
+    # deploys.
     if: >-
       ${{
         !cancelled() && needs.ci.result == 'success' &&
-        github.event_name != 'pull_request'
+        github.event_name != 'pull_request' &&
+        (needs.enhance.result == 'success' || needs.enhance.result == 'skipped')
       }}
     runs-on: ubuntu-latest
     environment:
@@ -164,6 +209,12 @@ jobs:
             </body>
           </html>
           EOF
+
+      # Append the challenge directive to the built output before upload: the
+      # staging tree holds both builds (the /dev/ build and the production
+      # root), so one pass covers them.
+      - name: Tag the staged tree
+        run: tools/enhancement/tag.sh dist "$RUNNER_TEMP/staging"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
