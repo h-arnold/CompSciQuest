@@ -547,7 +547,7 @@ what does A AND B give on this row?
 
 **Explanation**
 
-1. AND gives 1 only when both inputs are 1. The row completes like this:
+0. AND gives 1 only when both inputs are 1. The row completes like this:
 
 | A   | B   | A AND B |
 | --- | --- | ------- |
@@ -576,7 +576,7 @@ What does 1 and 0 give?
 
 **Explanation**
 
-1. 1 . 0 = 0. The table fills in like this:
+0. 1 . 0 = 0. The table fills in like this:
 
 | A   | B   | A AND B |
 | --- | --- | ------- |
@@ -1049,7 +1049,7 @@ one I want to get right.
 
 **Explanation**
 
-1. OR gives 0 only when neither input is 1. The table completes like
+0. OR gives 0 only when neither input is 1. The table completes like
    this:
 
 | A   | B   | A OR B |
@@ -1550,7 +1550,7 @@ What is NOT A? No second column. Do not look for one.
 
 **Explanation**
 
-1. NOT flips one bit, so 1 becomes 0. The column completes like this:
+0. NOT flips one bit, so 1 becomes 0. The column completes like this:
 
 | A   | NOT A |
 | --- | ----- |
@@ -1929,7 +1929,7 @@ I want exactly one, and I count to one aloud. What does A XOR B give?
 
 **Explanation**
 
-1. XOR gives 1 only when exactly one input is 1. The row completes like
+0. XOR gives 1 only when exactly one input is 1. The row completes like
    this:
 
 | A   | B   | A XOR B |
@@ -2657,7 +2657,7 @@ does A AND B give?
 
 **Explanation**
 
-1. AND gives 1 only when both inputs are 1. The row completes like this:
+0. AND gives 1 only when both inputs are 1. The row completes like this:
 
 | A   | B   | A AND B |
 | --- | --- | ------- |
@@ -2683,7 +2683,7 @@ What does NOT A give? Only A is asked, whatever B may think.
 
 **Explanation**
 
-1. NOT flips one bit. The column completes like this:
+0. NOT flips one bit. The column completes like this:
 
 | A   | NOT A |
 | --- | ----- |
@@ -3180,7 +3180,7 @@ What is A . B? The plus outside can wait. It will still be there.
 
 **Explanation**
 
-1. The bracket is A . B, which is AND. The bracket completes like this:
+0. The bracket is A . B, which is AND. The bracket completes like this:
 
 | A   | B   | A . B |
 | --- | --- | ----- |
@@ -3231,7 +3231,7 @@ What comes out?
 
 **Explanation**
 
-1. The row completes like this:
+0. The row completes like this:
 
 | A   | B   | A . B | NOT A | (A . B) + NOT A |
 | --- | --- | ----- | ----- | --------------- |
@@ -4054,7 +4054,7 @@ What does A AND B give on this row?
 
 **Explanation**
 
-1. AND gives 1 only when both inputs are 1. The row completes like this:
+0. AND gives 1 only when both inputs are 1. The row completes like this:
 
 | A   | B   | A AND B |
 | --- | --- | ------- |
@@ -4176,7 +4176,7 @@ A pantry rule uses the expression A . NOT B. A is 1 and B is 1. What is the valu
 
 **Explanation**
 
-1. Flip B first. NOT 1 is 0. Then work the AND. 1 . 0 is 0. The tempting 1 ignores the flip and uses
+0. Flip B first. NOT 1 is 0. Then work the AND. 1 . 0 is 0. The tempting 1 ignores the flip and uses
    A alone.
 
 **Question 8 of 9**

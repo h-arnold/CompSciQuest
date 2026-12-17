@@ -20,6 +20,8 @@
     "coverage/**",
     "dist/**",
     "docs/exam-specs/**",
+    "docs/content/*/full-render.md",
+    "docs/content/*/player-facing-render.md",
     "**/graphify-out/**",
     "node_modules/**",
     "playwright-report/**",

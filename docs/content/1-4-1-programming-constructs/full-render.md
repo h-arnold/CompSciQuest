@@ -81,9 +81,9 @@ selection, iteration, counts and rogue values).
 Exit south: The Network Hub (room-network-hub)
 Exit north: Market Square (room-vine-archway)
 
-## See the duck ask the baker for grapes and waddle on, hear his account and examine the bread duck prints. (step-bread-duck-observation)
+## See the duck ask for grapes, refuse the bread and waddle on, hear the baker and examine the bread duck prints. (step-bread-duck-observation)
 
-Room: Bread Stall (room-bread-stall) · Narrative point: startingPoint · Outline: See the duck ask the baker for grapes and waddle on, hear his account and examine the bread duck prints.
+Room: Bread Stall (room-bread-stall) · Narrative point: startingPoint · Outline: See the duck ask for grapes, refuse the bread and waddle on, hear the baker and examine the bread duck prints.
 
 **Entry state**
 
@@ -102,7 +102,8 @@ The baker's face darkens. It is clearly not the first time.
 
 'No! I don't sell grapes, as you well know. Buy some bread or be off with you.'
 
-The duck waddles away, waddle-waddle, up the lane to harass the next stall owner. The queue shuffles
+The baker holds out a loaf. The duck refuses it with a wing flick and stamps one webbed foot. Then
+he waddles away, waddle-waddle, up the lane to harass the next stall owner. The queue shuffles
 forward.
 
 The ticket post (scenery-bread-ticket-post) at the front holds the dough ticket (item-dough-peg),
@@ -174,11 +175,19 @@ South, the market square leads back toward the House of Wisdom.
 
 **Reply**
 
-'Right, oven door's shut and the next batch is in. Sequence is instructions one after another, each
-step done before the next starts. Ask for two bits of data and the first answer comes back before
-the second. Dough, oven, cart, that's my order, and the cart waits on the oven same as the oven
-waits on the dough. The duck wants grapes at a bread stall and won't touch a loaf, so he asks wrong
-and I keep baking. Go north to the lemonade stall next and mind the order there.'
+'He came asking for grapes, and my loaf did not please him. He has been working the lane since dawn,
+and my queue pays for it.'
+
+**(What does sequence mean?) (topic-bread-seller-sequence-rule)**
+
+**Action** (What does sequence mean?)
+
+Active when: all(in room Bread Stall (room-bread-stall), flag `duck-observed-bread` set, not(bread seller (npc-bread-seller) knows topic (What does sequence mean?) (topic-bread-seller-sequence-rule)))
+
+**Reply**
+
+'Sequence is instructions done one after another, each step finished before the next starts. Asking
+for two pieces of data works the same way: the first answer comes back before the second.'
 
 **(Will you test me on sequence and selection?) (topic-bread-seller-quiz-waiting)**
 
@@ -194,7 +203,7 @@ When:
 - flag `duck-observed-bread` set
 - not(flag `duck-observed-lemonade` set)
 
-'Bread's watched, so follow it. The duck asks for grapes at the lemonade stall, and that's the next
+'Bread's watched, so follow the duck. He asks for grapes at the lemonade stall, and that's the next
 watch before my questions.'
 
 **Variant**
@@ -255,12 +264,12 @@ after another, and the tickets on the post carry that order.'
 
 **Reply variant 2 of 2 · rotating**
 
-'That duck turns from bread to grapes while my loaves cool in the queue. I wish he would eat bread
-and go away bloated, and I'd get my morning back.'
+'Dough is proving under the cloth, and the oven is hot for the next batch. That duck turns from
+bread to grapes while my loaves cool and the queue waits.'
 
-## See the duck ask the lemonade seller for grapes and waddle on, hear her account and examine the prints. (step-lemonade-duck-observation)
+## See the duck ask the lemonade seller for grapes, refuse the jug and waddle on, hear her account and examine the prints. (step-lemonade-duck-observation)
 
-Room: Lemonade Stall (room-lemonade-stall) · Narrative point: startingPoint · Outline: See the duck ask the lemonade seller for grapes and waddle on, hear her account and examine the prints.
+Room: Lemonade Stall (room-lemonade-stall) · Narrative point: startingPoint · Outline: See the duck ask the lemonade seller for grapes, refuse the jug and waddle on, hear her account and examine the prints.
 
 **Entry state**
 
@@ -280,8 +289,9 @@ The seller's jaw sets. She has heard this before.
 'No! I sell lemonade, as you well know. I have walked you to the grape stall once already. Buy a jug
 or be off with you.'
 
-The duck waddles away, waddle-waddle, up the lane to harass the next stall owner. The queue shuffles
-forward.
+The seller lifts a jug from behind the counter. The duck refuses the lemonade with a wing flick and
+stamps one webbed foot. Then he waddles away, waddle-waddle, up the lane to harass the next stall
+owner. The queue shuffles forward.
 
 The mint bunch (item-mint-bunch) hangs wilted by its twine, and the plain jug (item-plain-jug) and
 mint jug (item-mint-jug) stand ready behind the lemonade counter (item-lemonade-counter), one pale
@@ -351,12 +361,41 @@ to the grape stall's hanging vine.
 
 **Reply**
 
-'Leaves wilted before noon, and here he is asking me for grapes. I prepared both jugs before dawn
-and the morning turned my mint, so read the stock before you pour. Selection is decision making, and
-the next instruction depends on a condition. A condition is a test that comes out true or false. If
-the mint's fresh, mint lemonade, else plain. That's an if, and a switch with cases does the same job
-by matching one case. The duck left my lemonade standing and asked for grapes, so climb north to the
-grape stall next and hear what he makes of the bunch.'
+'Grapes he wants, and a jug of my lemonade going to waste. I poured it before dawn and he turned his
+bill away. I have walked him to the grape stall once already.'
+
+**(What is selection?) (topic-lemonade-seller-selection-meaning)**
+
+**Action** (What is selection?)
+
+Active when: all(in room Lemonade Stall (room-lemonade-stall), flag `duck-observed-lemonade` set, not(lemonade seller (npc-lemonade-seller) knows topic (What is selection?) (topic-lemonade-seller-selection-meaning)))
+
+**Reply**
+
+'From the stock in front of me, selection is decision making. The next instruction depends on a
+condition, and a condition is a test that comes out true or false.'
+
+**(How does the mint decide which jug?) (topic-lemonade-seller-selection-mint)**
+
+**Action** (How does the mint decide which jug?)
+
+Active when: all(in room Lemonade Stall (room-lemonade-stall), lemonade seller (npc-lemonade-seller) knows topic (What is selection?) (topic-lemonade-seller-selection-meaning), not(lemonade seller (npc-lemonade-seller) knows topic (How does the mint decide which jug?) (topic-lemonade-seller-selection-mint)))
+
+**Reply**
+
+'If the mint is fresh, I serve mint lemonade. If it is wilted, I serve plain lemonade. Check the
+mint first, then choose.'
+
+**(Are there other ways to write a choice?) (topic-lemonade-seller-selection-forms)**
+
+**Action** (Are there other ways to write a choice?)
+
+Active when: all(in room Lemonade Stall (room-lemonade-stall), lemonade seller (npc-lemonade-seller) knows topic (How does the mint decide which jug?) (topic-lemonade-seller-selection-mint), not(lemonade seller (npc-lemonade-seller) knows topic (Are there other ways to write a choice?) (topic-lemonade-seller-selection-forms)))
+
+**Reply**
+
+'An if statement runs its instructions when its condition is true. A switch statement compares a
+value with several cases and runs only the matching case.'
 
 **(Take what I carry for the duck.) (topic-lemonade-seller-give-bunch)**
 
@@ -390,16 +429,16 @@ to sell him. Put that away before you wear it out showing it to people who sell 
 'I've a counter to run, not a show to watch. The bunch belongs to the hunter after her test, and the
 wilted mint is fit for nothing. Neither fills a jug of lemonade.'
 
-**(What stands on your back shelf?) (topic-lemonade-seller-default)**
+**(What should I make of your stock?) (topic-lemonade-seller-default)**
 
-**Action** (What stands on your back shelf?)
+**Action** (What should I make of your stock?)
 
 Active when: in room Lemonade Stall (room-lemonade-stall)
 
 **Reply variant 1 of 2 · rotating**
 
-'Leaves wilted this morning, so condition first and choice second. The note on my shelf says it
-plainer than I will. Read what you have, then decide.'
+'Mint's wilted this morning, so read the note and check the leaves before you choose a jug. The
+counter is waiting on the right one.'
 
 **Reply variant 2 of 2 · rotating**
 
@@ -428,8 +467,8 @@ The seller's smile tightens. He has heard this before too.
 
 'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
 
-The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away.
-The queue waits.
+The seller holds out a bunch. The duck refuses the grapes with a wing flick and stamps one webbed
+foot. He does not waddle away. The queue waits.
 
 The sample grapes (item-sample-grapes) sit on the front counter with the tasting card
 (item-iteration-card) beside them. The grape vine (item-grape-vine) hangs overhead, and the vine
@@ -485,24 +524,30 @@ Active when: all(in room Grape Stall (room-grape-stall), not(flag `duck-observed
 
 **Reply**
 
-Behold the real stock, and a duck that turns his bill from it. The branch tests the demand against
-what the stall holds: the duck asks for lemonade, the stall holds grapes, and the test comes out
-false. On a false test the seller offers what is really there, the duck refuses it, and the same
-demand returns. Grapes are here and lemonade is demanded, so the crossed branch runs again before
-your eyes. Hear my warning before you think of reasoning with him.
+Behold a duck who demands lemonade under a vine of grapes. I offered him my finest bunch and he
+turned his bill from it.
+
+**(Why does he keep asking?) (topic-grape-seller-duck-repeat)**
+
+**Action** (Why does he keep asking?)
+
+Active when: all(in room Grape Stall (room-grape-stall), flag `duck-observed-grape` set, not(grape seller (npc-grape-seller) knows topic (Why does he keep asking?) (topic-grape-seller-duck-repeat)))
+
+**Reply**
+
+Behold a demand that will not change. He asks for lemonade, I hold grapes, and he asks again. The
+same ask goes round while the stock stays the same.
 
 **(Should I try to reason with the duck?) (topic-grape-seller-duck-warning)**
 
 **Action** (Should I try to reason with the duck?)
 
-Active when: all(in room Grape Stall (room-grape-stall), flag `duck-observed-grape` set, not(flag `duck-warning-heard` set))
+Active when: all(in room Grape Stall (room-grape-stall), flag `duck-observed-grape` set, grape seller (npc-grape-seller) knows topic (Why does he keep asking?) (topic-grape-seller-duck-repeat), not(flag `duck-warning-heard` set))
 
 **Reply**
 
-Do not reason with that duck. He repeats the same wrong ask while demand does not match stock, and
-he has all morning to outlast your argument. Behold a creature with no ear for eloquence and a
-webbed foot made for stamping on yours. Walk away south, and leave him to win an argument with no
-one.
+Behold a creature who will not hear reason. He has all morning to outlast your argument, and a
+webbed foot made for stamping on your toes. Walk away south and leave him to it.
 
 **(Take what I am carrying back.) (topic-grape-seller-give-bunch)**
 
@@ -544,8 +589,8 @@ Active when: in room Grape Stall (room-grape-stall)
 
 **Reply variant 1 of 2 · rotating**
 
-Every bunch at this stall was picked and tied by these hands, and the display is mine from vine to
-pyramid. Read the card beside the bowl, and the repeat behind the count will explain itself.
+Grapes grow over this stall, picked and tied by these hands. Read the card beside the bowl, and it
+will tell you what to do with the samples.
 
 **Reply variant 2 of 2 · rotating**
 
@@ -576,8 +621,8 @@ The seller's smile tightens. He has heard this before too.
 
 'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
 
-The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away.
-The queue waits.
+The seller holds out a bunch. The duck refuses the grapes with a wing flick and stamps one webbed
+foot. He does not waddle away. The queue waits.
 
 The sample grapes (item-sample-grapes) sit on the front counter with the tasting card
 (item-iteration-card) beside them. The grape vine (item-grape-vine) hangs overhead, and the vine
@@ -607,7 +652,7 @@ Active when: all(in room Grape Stall (room-grape-stall), flag `duck-warning-hear
 **Reply**
 
 'Hey! Got any lemonade?' The duck stamps one webbed foot beside the bowl and turns his head toward
-the lemonade side of the lane. Dust lifts off the boards. The lane south stays open behind you.
+the lemonade side of the lane. Dust lifts off the boards.
 
 **(You still want the wrong thing.) (topic-duck-demand-two)**
 
@@ -618,7 +663,7 @@ Active when: all(in room Grape Stall (room-grape-stall), flag `duck-warning-hear
 **Reply**
 
 'Hey! Got any lemonade?' The duck stamps both webbed feet and the sample bowl rattles on its board.
-His bill stays turned toward the lemonade side of the lane. The lane south stays open behind you.
+His bill stays turned toward the lemonade side of the lane.
 
 **(Stop blocking the bowl.) (topic-duck-demand-three)**
 
@@ -630,7 +675,7 @@ Active when: all(in room Grape Stall (room-grape-stall), flag `duck-warning-hear
 
 'Hey! Got any lemonade?' The duck spreads his wings across the stall edge and drums until the board
 jumps, with the bowl hidden behind him. His head swings from the grapes to the lemonade side and
-back. The lane south lies open behind you.
+back.
 
 **(That is enough.) (topic-duck-frustration-final)**
 
@@ -749,7 +794,7 @@ Room: Bread Stall (room-bread-stall) · Narrative point: startingPoint · Outlin
 **Rooms**
 
 **Bread Stall (room-bread-stall)**
-_Full text under [step-bread-duck-observation](#see-the-duck-ask-the-baker-for-grapes-and-waddle-on-hear-his-account-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
+_Full text under [step-bread-duck-observation](#see-the-duck-ask-for-grapes-refuse-the-bread-and-waddle-on-hear-the-baker-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the bread stall shuffles forward. The bread
 seller (npc-bread-seller) works the counter with flour to his elbows, sliding loaves into a row and
@@ -773,7 +818,7 @@ Initial state: actorstate-bread-seller-ready
 **ActorStates**
 
 **Bread seller at the bread stall, flour to the elbows and one eye on the oven. (actorstate-bread-seller-ready)**
-_Full text under [step-bread-duck-observation](#see-the-duck-ask-the-baker-for-grapes-and-waddle-on-hear-his-account-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
+_Full text under [step-bread-duck-observation](#see-the-duck-ask-for-grapes-refuse-the-bread-and-waddle-on-hear-the-baker-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
 
 **Topics**
 
@@ -785,10 +830,9 @@ Active when: all(in room Bread Stall (room-bread-stall), flag `duck-observed-bre
 
 **Reply variant 1 of 2 · rotating**
 
-'Right, you've seen the duck ask wrong at all three stalls, so you know a crossed want when you see
-one. My early questions cover sequence and selection. Sequence walks down the list, one step at a
-time, and selection reads the condition before it picks a branch. Read each question to the end and
-trace its order before you answer. Ready when you are.'
+'Right, you've seen the duck ask for the wrong stock at all three stalls. My early questions cover
+sequence and selection. Read each question to the end, then trace the order or test the condition
+before you answer. Ready when you are.'
 
 **Reply variant 2 of 2 · rotating**
 
@@ -820,7 +864,8 @@ Score: 1
   Explanation: Selection is decision making, so the next instruction depends on a condition, here
   whether the customer wants the loaf sliced. Sequence runs every line in turn with no choice,
   iteration repeats lines, and reverse order is only an order with no condition in it. Selection is
-  normally written with an if statement, or a switch such as case select.
+  normally written with an if statement, or a switch statement with cases where one matching case
+  runs.
   **The seller hands you a training card, not his real morning card. It reads: first lift the shutter, second slide the tray out, third ring the small bell, fourth close the shutter. Follow it from the top. Which move runs second? (q-bread-early-3)**
 - Lift the shutter
 - correct: Slide the tray out
@@ -839,9 +884,9 @@ Score: 1
   otherwise line. The two lines never run together, and an empty shelf is not the condition the rule
   states.
   On pass: completes topic programming-constructs; sets flag `quiz-passed:quiz-bread-early`; message:
-  One after another. Sequence goes down the list one line at a time, and selection reads the condition before it picks a branch. You gave me both plain, so that's the pair answered.
+  Sequence and selection stand answered. Both plain, both right.
   On fail: changes lives by -1: Sequence and selection answers went wrong at the bread stall.; moves the player to Market Square (room-vine-archway): A failed attempt sends you back to the market square at the lane mouth.; message:
-  One after another, and the order slipped somewhere. One life lighter, and the lane puts you back in the market square. Read each question to the end before you answer, then come back to my counter and we'll run the early questions from the top.
+  Sequence and selection, and something slipped somewhere. One life lighter, and the lane puts you back in the market square. Read each question to the end before you answer, then come back to my counter and we'll run the early questions from the top.
 
 **Hints**
 
@@ -863,11 +908,11 @@ Cooldown: 2 turns
 - On pass: completes topic programming-constructs
 - On pass: sets flag `quiz-passed:quiz-bread-early`
 - On pass: message:
-  One after another. Sequence goes down the list one line at a time, and selection reads the condition before it picks a branch. You gave me both plain, so that's the pair answered.
+  Sequence and selection stand answered. Both plain, both right.
 - On fail: changes lives by -1: Sequence and selection answers went wrong at the bread stall.
 - On fail: moves the player to Market Square (room-vine-archway): A failed attempt sends you back to the market square at the lane mouth.
 - On fail: message:
-  One after another, and the order slipped somewhere. One life lighter, and the lane puts you back in the market square. Read each question to the end before you answer, then come back to my counter and we'll run the early questions from the top.
+  Sequence and selection, and something slipped somewhere. One life lighter, and the lane puts you back in the market square. Read each question to the end before you answer, then come back to my counter and we'll run the early questions from the top.
 
 ## Hear the bread seller describe the three order tickets at the post. (step-bread-peg-guidance)
 
@@ -876,6 +921,7 @@ Room: Bread Stall (room-bread-stall) · Narrative point: startingPoint · Outlin
 **Entry state**
 
 - produced by step-bread-duck-observation (topic-bread-seller-sequence-pass): flag `duck-observed-bread` set
+- produced by step-bread-duck-observation (topic-bread-seller-sequence-rule): bread seller (npc-bread-seller) knows topic (What does sequence mean?) (topic-bread-seller-sequence-rule)
 - in room Bread Stall (room-bread-stall) (no effectively earlier producer)
 - bread seller (npc-bread-seller) in state actorstate-bread-seller-ready (no effectively earlier producer)
 
@@ -886,7 +932,7 @@ Room: Bread Stall (room-bread-stall) · Narrative point: startingPoint · Outlin
 **Rooms**
 
 **Bread Stall (room-bread-stall)**
-_Full text under [step-bread-duck-observation](#see-the-duck-ask-the-baker-for-grapes-and-waddle-on-hear-his-account-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
+_Full text under [step-bread-duck-observation](#see-the-duck-ask-for-grapes-refuse-the-bread-and-waddle-on-hear-the-baker-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the bread stall shuffles forward. The bread
 seller (npc-bread-seller) works the counter with flour to his elbows, sliding loaves into a row and
@@ -999,10 +1045,8 @@ Wrong ticket. Dough comes first.
 
 **Description**
 
-Baker's recipe card. Sequence is a set of instructions processed one after another, each step
-finished before the next begins. A program asking for two pieces of data to be inputted works the
-same way: the first answer arrives before the second. Recipe: 1 knead the dough, 2 heat the oven, 3
-load the cart.
+Baker's recipe card. Recipe: 1 knead the dough, 2 heat the oven, 3 load the cart. Each step finishes
+before the next begins.
 
 **Refusal**
 
@@ -1099,7 +1143,7 @@ Initial state: actorstate-bread-seller-ready
 **ActorStates**
 
 **Bread seller at the bread stall, flour to the elbows and one eye on the oven. (actorstate-bread-seller-ready)**
-_Full text under [step-bread-duck-observation](#see-the-duck-ask-the-baker-for-grapes-and-waddle-on-hear-his-account-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
+_Full text under [step-bread-duck-observation](#see-the-duck-ask-for-grapes-refuse-the-bread-and-waddle-on-hear-the-baker-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
 
 **Topics**
 
@@ -1107,7 +1151,7 @@ _Full text under [step-bread-duck-observation](#see-the-duck-ask-the-baker-for-g
 
 **Action** (What do the order tickets at your post show?)
 
-Active when: all(in room Bread Stall (room-bread-stall), flag `duck-observed-bread` set)
+Active when: all(in room Bread Stall (room-bread-stall), flag `duck-observed-bread` set, bread seller (npc-bread-seller) knows topic (What does sequence mean?) (topic-bread-seller-sequence-rule))
 
 **Reply**
 
@@ -1149,7 +1193,7 @@ Room: Bread Stall (room-bread-stall) · Narrative point: startingPoint · Outlin
 **Rooms**
 
 **Bread Stall (room-bread-stall)**
-_Full text under [step-bread-duck-observation](#see-the-duck-ask-the-baker-for-grapes-and-waddle-on-hear-his-account-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
+_Full text under [step-bread-duck-observation](#see-the-duck-ask-for-grapes-refuse-the-bread-and-waddle-on-hear-the-baker-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the bread stall shuffles forward. The bread
 seller (npc-bread-seller) works the counter with flour to his elbows, sliding loaves into a row and
@@ -1203,7 +1247,7 @@ Room: Bread Stall (room-bread-stall) · Narrative point: startingPoint · Outlin
 **Rooms**
 
 **Bread Stall (room-bread-stall)**
-_Full text under [step-bread-duck-observation](#see-the-duck-ask-the-baker-for-grapes-and-waddle-on-hear-his-account-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
+_Full text under [step-bread-duck-observation](#see-the-duck-ask-for-grapes-refuse-the-bread-and-waddle-on-hear-the-baker-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the bread stall shuffles forward. The bread
 seller (npc-bread-seller) works the counter with flour to his elbows, sliding loaves into a row and
@@ -1255,7 +1299,7 @@ Room: Bread Stall (room-bread-stall) · Narrative point: startingPoint · Outlin
 **Rooms**
 
 **Bread Stall (room-bread-stall)**
-_Full text under [step-bread-duck-observation](#see-the-duck-ask-the-baker-for-grapes-and-waddle-on-hear-his-account-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
+_Full text under [step-bread-duck-observation](#see-the-duck-ask-for-grapes-refuse-the-bread-and-waddle-on-hear-the-baker-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the bread stall shuffles forward. The bread
 seller (npc-bread-seller) works the counter with flour to his elbows, sliding loaves into a row and
@@ -1303,7 +1347,7 @@ Room: Bread Stall (room-bread-stall) · Narrative point: startingPoint · Outlin
 **Rooms**
 
 **Bread Stall (room-bread-stall)**
-_Full text under [step-bread-duck-observation](#see-the-duck-ask-the-baker-for-grapes-and-waddle-on-hear-his-account-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
+_Full text under [step-bread-duck-observation](#see-the-duck-ask-for-grapes-refuse-the-bread-and-waddle-on-hear-the-baker-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the bread stall shuffles forward. The bread
 seller (npc-bread-seller) works the counter with flour to his elbows, sliding loaves into a row and
@@ -1380,6 +1424,7 @@ Room: Lemonade Stall (room-lemonade-stall) · Narrative point: startingPoint · 
 **Entry state**
 
 - produced by step-lemonade-duck-observation (topic-lemonade-seller-selection-pass): flag `duck-observed-lemonade` set
+- produced by step-lemonade-duck-observation (topic-lemonade-seller-selection-forms): lemonade seller (npc-lemonade-seller) knows topic (Are there other ways to write a choice?) (topic-lemonade-seller-selection-forms)
 - in room Lemonade Stall (room-lemonade-stall) (no effectively earlier producer)
 - lemonade seller (npc-lemonade-seller) in state actorstate-lemonade-seller-ready (no effectively earlier producer)
 
@@ -1392,7 +1437,7 @@ Room: Lemonade Stall (room-lemonade-stall) · Narrative point: startingPoint · 
 **Rooms**
 
 **Lemonade Stall (room-lemonade-stall)**
-_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
+_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-refuse-the-jug-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the lemonade stall shuffles forward. The
 lemonade seller (npc-lemonade-seller) keeps the stall, sleeves rolled, wiping the same glass ring
@@ -1448,7 +1493,7 @@ Set plain jug on counter first.
 **Targeted uses**
 
 - Use on lemonade counter (item-lemonade-counter) in Lemonade Stall (room-lemonade-stall): message:
-  Plain jug on counter. Variation confirmed.; sets flag `lemonade-variation-confirmed`
+  Plain jug on counter. Today's mint condition matched.; sets flag `lemonade-variation-confirmed`
 - Use in Lemonade Stall (room-lemonade-stall): message:
   Fiercely sour. Head cleared.; sets flag `lemonade-sampled`; changes lives by 1: lemonade sample
   **mint jug (item-mint-jug)**
@@ -1496,10 +1541,8 @@ Aliases: jug note, selection note
 
 **Description**
 
-Seller's note, in a sharp hand. Selection is decision making: the next instruction follows a
-condition, written as an if statement or a switch statement with cases. If the mint is fresh, serve
-mint lemonade. If the mint is wilted, serve plain lemonade. Check the mint first, then choose the
-jug.
+Seller's note, in a sharp hand. If the mint is fresh, serve mint lemonade. If the mint is wilted,
+serve plain lemonade. Check the mint first, then choose the jug.
 
 **Refusal**
 
@@ -1525,7 +1568,7 @@ Initial state: actorstate-lemonade-seller-ready
 **ActorStates**
 
 **Lemonade seller behind the counter, sleeves rolled and jaw set, wiping the same glass ring twice between glances at the lane. (actorstate-lemonade-seller-ready)**
-_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
+_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-refuse-the-jug-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
 
 **Topics**
 
@@ -1533,18 +1576,17 @@ _Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade
 
 **Action** (Which jug should stand on the counter today?)
 
-Active when: all(in room Lemonade Stall (room-lemonade-stall), flag `duck-observed-lemonade` set)
+Active when: all(in room Lemonade Stall (room-lemonade-stall), flag `duck-observed-lemonade` set, lemonade seller (npc-lemonade-seller) knows topic (Are there other ways to write a choice?) (topic-lemonade-seller-selection-forms))
 
 **Reply**
 
-'Check the mint before you trust either jug, because leaves don't bargain. I made both before dawn,
-so one of them is wasted already. Read the note on my shelf, compare it with what hangs by its
-twine, and choose by today's condition. Which jug goes on the counter today?'
+'The mint hangs by its twine, and the note is pinned to my shelf. Read the mint first, compare it
+with the note, and choose the jug that suits today's mint.'
 
 **Exit state**
 
 - message:
-  Plain jug on counter. Variation confirmed.
+  Plain jug on counter. Today's mint condition matched.
 - sets flag `lemonade-variation-confirmed`
 - message:
   Fiercely sour. Head cleared.
@@ -1567,7 +1609,7 @@ Room: Lemonade Stall (room-lemonade-stall) · Narrative point: startingPoint · 
 **Rooms**
 
 **Lemonade Stall (room-lemonade-stall)**
-_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
+_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-refuse-the-jug-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the lemonade stall shuffles forward. The
 lemonade seller (npc-lemonade-seller) keeps the stall, sleeves rolled, wiping the same glass ring
@@ -1624,11 +1666,11 @@ Score: 1
 Targets: Programming constructs (programming-constructs), puzzle-lemonade-variation, Lemonade Stall (room-lemonade-stall)
 Level 1: The mint has seen better mornings, and the two jugs wait at the back of the stall.
 Selection means the next step is chosen by a condition, a test that comes out true or false. The
-goal is to set the jug that suits today's condition on the counter, so check the mint first.
+goal is to set the jug that suits the mint today on the counter, so check the mint first.
 Unlock: counter `turns-since:puzzle-lemonade-variation` at least 8
 Level 2: Both jugs stand ready, one clear and one clouded. A condition is a test with two outcomes,
 true or false, and the next instruction follows the outcome it gets. An if statement chooses from
-that outcome and a switch with cases matches a case, so only the matching branch fits today.
+that outcome and a switch with cases matches a case, so only the matching case fits today.
 Unlock: counter `hints-shown:hint-lemonade-variation` at least 1
 Level 3: Study the mint bunch and put its present state into your own words, then decide which jug
 that state rules out. Compare each stocked jug against the condition, one at a time, using its look
@@ -1655,7 +1697,7 @@ Room: Lemonade Stall (room-lemonade-stall) · Narrative point: startingPoint · 
 **Rooms**
 
 **Lemonade Stall (room-lemonade-stall)**
-_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
+_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-refuse-the-jug-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the lemonade stall shuffles forward. The
 lemonade seller (npc-lemonade-seller) keeps the stall, sleeves rolled, wiping the same glass ring
@@ -1710,7 +1752,7 @@ Room: Lemonade Stall (room-lemonade-stall) · Narrative point: startingPoint · 
 **Rooms**
 
 **Lemonade Stall (room-lemonade-stall)**
-_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
+_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-refuse-the-jug-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the lemonade stall shuffles forward. The
 lemonade seller (npc-lemonade-seller) keeps the stall, sleeves rolled, wiping the same glass ring
@@ -1733,7 +1775,7 @@ Initial state: actorstate-lemonade-seller-ready
 **ActorStates**
 
 **Lemonade seller behind the counter, sleeves rolled and jaw set, wiping the same glass ring twice between glances at the lane. (actorstate-lemonade-seller-ready)**
-_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
+_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-refuse-the-jug-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
 
 **Topics**
 
@@ -1745,9 +1787,9 @@ Active when: all(in room Lemonade Stall (room-lemonade-stall), flag `lemonade-sa
 
 **Reply**
 
-'No sugar needed. I am sweet enough. That's plain stock and it's fiercely sour, so brace yourself.
-The cold clears your head and puts a step back in your feet, and one glass does all of it. A second
-glass is just sour for sour's sake.'
+'No sugar needed. I am sweet enough. That plain stock is fiercely sour, and it has done its work.
+Your head is clear and your feet are ready for the lane. One glass does all of it, and a second is
+just sour for sour's sake.'
 
 ## Taste the counted samples with the grape seller in order to completion, then say bye. (step-grape-samples)
 
@@ -1757,6 +1799,7 @@ Room: Grape Stall (room-grape-stall) · Narrative point: startingPoint · Outlin
 
 - produced by step-grape-duck-observation (topic-grape-seller-duck-pass): flag `duck-observed-grape` set
 - produced by step-lemonade-variation-guidance (item-plain-jug): flag `lemonade-variation-confirmed` set
+- produced by step-grape-duck-observation (topic-grape-seller-duck-repeat): grape seller (npc-grape-seller) knows topic (Why does he keep asking?) (topic-grape-seller-duck-repeat)
 - in room Grape Stall (room-grape-stall) (no effectively earlier producer)
 - grape seller (npc-grape-seller) in state actorstate-grape-seller-ready (no effectively earlier producer)
 
@@ -1774,8 +1817,8 @@ The seller's smile tightens. He has heard this before too.
 
 'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
 
-The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away.
-The queue waits.
+The seller holds out a bunch. The duck refuses the grapes with a wing flick and stamps one webbed
+foot. He does not waddle away. The queue waits.
 
 The sample grapes (item-sample-grapes) sit on the front counter with the tasting card
 (item-iteration-card) beside them. The grape vine (item-grape-vine) hangs overhead, and the vine
@@ -1801,10 +1844,8 @@ Aliases: tasting card, count card
 
 **Description**
 
-Seller's card. Iteration repeats instructions based on a condition, a set number of loops or until a
-condition is met, with for and while loops. A count is a variable rising by one each repeat: count =
-count + 1. A loop ends at its count, or at a rogue value, an abnormal value that ends it. Taste one
-sample grape, add one to the count, repeat. Stop at three.
+Seller's card. Taste one sample grape, add one to the count, then repeat. Stop when the count
+reaches three.
 
 **Refusal**
 
@@ -1827,13 +1868,12 @@ _Full text under [step-grape-duck-observation](#see-the-duck-ask-for-lemonade-an
 
 **Action** (Taste one sample grape.)
 
-Active when: all(in room Grape Stall (room-grape-stall), flag `duck-observed-grape` set, flag `lemonade-variation-confirmed` set, not(flag `grape-sample-1` set))
+Active when: all(in room Grape Stall (room-grape-stall), flag `duck-observed-grape` set, flag `lemonade-variation-confirmed` set, grape seller (npc-grape-seller) knows topic (Why does he keep asking?) (topic-grape-seller-duck-repeat), not(flag `grape-sample-1` set))
 
 **Reply**
 
-One. The first sample is tasted, and the count is a variable, a value that keeps tally of the
-samples. Each taste adds one to it. Behold the number rising. Taste another, and let the tally
-climb.
+One. The first sample is tasted, and the count moves to one. Each taste adds one, so take another
+and let the tally climb.
 
 **(Taste a second sample grape.) (topic-grape-seller-sample-two)**
 
@@ -1854,8 +1894,7 @@ Active when: all(in room Grape Stall (room-grape-stall), flag `grape-sample-2` s
 
 **Reply**
 
-Three. The count stands at the number three, and the tasting card beside the bowl says so plainly.
-Hear the set finish next, and hold your appetite.
+Three. The count stands at three, the number on the tasting card. The tasting stops there.
 
 **(You counted every sample grape.) (topic-grape-seller-sample-complete)**
 
@@ -1865,10 +1904,8 @@ Active when: all(in room Grape Stall (room-grape-stall), flag `grape-sample-3` s
 
 **Reply**
 
-One. Two. Three. Behold a loop complete: the same tasting step repeated while the count stayed below
-the set number, three, and it stopped the moment the count reached it. Some loops run a set number
-of times, and some run until a condition is met, and this one ran a set number. The vine bunch is
-ready next.
+One. Two. Three. You repeated the same tasting step three times and stopped when the count reached
+the set number. That is a loop.
 
 **(Is the vine bunch ready to take?) (topic-grape-seller-bunch-ready)**
 
@@ -1908,8 +1945,8 @@ The seller's smile tightens. He has heard this before too.
 
 'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
 
-The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away.
-The queue waits.
+The seller holds out a bunch. The duck refuses the grapes with a wing flick and stamps one webbed
+foot. He does not waddle away. The queue waits.
 
 The sample grapes (item-sample-grapes) sit on the front counter with the tasting card
 (item-iteration-card) beside them. The grape vine (item-grape-vine) hangs overhead, and the vine
@@ -1928,8 +1965,8 @@ The seller's smile tightens. He has heard this before too.
 
 'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
 
-The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away.
-The queue waits.
+The seller holds out a bunch. The duck refuses the grapes with a wing flick and stamps one webbed
+foot. He does not waddle away. The queue waits.
 
 The sample grapes (item-sample-grapes) sit on the front counter with the tasting card
 (item-iteration-card) beside them. The grape vine (item-grape-vine) hangs overhead in a warm tangle,
@@ -2026,8 +2063,8 @@ The seller's smile tightens. He has heard this before too.
 
 'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
 
-The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away.
-The queue waits.
+The seller holds out a bunch. The duck refuses the grapes with a wing flick and stamps one webbed
+foot. He does not waddle away. The queue waits.
 
 The sample grapes (item-sample-grapes) sit on the front counter with the tasting card
 (item-iteration-card) beside them. The grape vine (item-grape-vine) hangs overhead in a warm tangle,
@@ -2066,8 +2103,8 @@ Score: 1
 **hint-grape-sample-count**
 Targets: Programming constructs (programming-constructs), puzzle-grape-sample-count, Grape Stall (room-grape-stall)
 Level 1: Two jobs wait at the grape stall: work the tasting loop to its set number, and keep the
-bunch errand separate. Iteration means one step repeated while a condition holds, and here the
-condition is a count. Start by tasting one sample and listening to what the seller says.
+bunch errand separate. Iteration means one step repeated while a condition holds, and here the count
+is tested against the set number. Start by tasting one sample and listening to what the seller says.
 Unlock: counter `turns-since:puzzle-grape-sample-count` at least 8
 Level 2: The count is a variable, a value that keeps tally, and each taste adds one to it. The loop
 repeats the same tasting step until that tally reaches the set number. The bunch on the vine is a
@@ -2101,7 +2138,7 @@ Room: Bread Stall (room-bread-stall) · Narrative point: midpoint · Outline: Co
 **Rooms**
 
 **Bread Stall (room-bread-stall)**
-_Full text under [step-bread-duck-observation](#see-the-duck-ask-the-baker-for-grapes-and-waddle-on-hear-his-account-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
+_Full text under [step-bread-duck-observation](#see-the-duck-ask-for-grapes-refuse-the-bread-and-waddle-on-hear-the-baker-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the bread stall shuffles forward. The bread
 seller (npc-bread-seller) works the counter with flour to his elbows, sliding loaves into a row and
@@ -2149,7 +2186,7 @@ Initial state: actorstate-bread-seller-ready
 **ActorStates**
 
 **Bread seller at the bread stall, flour to the elbows and one eye on the oven. (actorstate-bread-seller-ready)**
-_Full text under [step-bread-duck-observation](#see-the-duck-ask-the-baker-for-grapes-and-waddle-on-hear-his-account-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
+_Full text under [step-bread-duck-observation](#see-the-duck-ask-for-grapes-refuse-the-bread-and-waddle-on-hear-the-baker-and-examine-the-bread-duck-prints-step-bread-duck-observation)._
 
 **Topics**
 
@@ -2161,8 +2198,8 @@ Active when: all(in room Bread Stall (room-bread-stall), flag `peg-dough-set` se
 
 **Reply**
 
-'Sacks are shifted from the side gate, and warm stale air comes up the lane behind them. Count one
-confirmed. Go north to the lemonade stall and give the next count there.'
+'Sacks are shifted clear of the side gate, and the lane north is open. Count one confirmed. Go north
+to the lemonade stall and tell her the count stands at one.'
 
 ## Confirm count two with the lemonade seller and clear the vinegar crates at the lane mouth. (step-lemonade-count-two)
 
@@ -2179,7 +2216,7 @@ Room: Lemonade Stall (room-lemonade-stall) · Narrative point: midpoint · Outli
 **Rooms**
 
 **Lemonade Stall (room-lemonade-stall)**
-_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
+_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-refuse-the-jug-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
 
 The duck has waddled on up the lane, and the queue at the lemonade stall shuffles forward. The
 lemonade seller (npc-lemonade-seller) keeps the stall, sleeves rolled, wiping the same glass ring
@@ -2226,7 +2263,7 @@ Initial state: actorstate-lemonade-seller-ready
 **ActorStates**
 
 **Lemonade seller behind the counter, sleeves rolled and jaw set, wiping the same glass ring twice between glances at the lane. (actorstate-lemonade-seller-ready)**
-_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
+_Full text under [step-lemonade-duck-observation](#see-the-duck-ask-the-lemonade-seller-for-grapes-refuse-the-jug-and-waddle-on-hear-her-account-and-examine-the-prints-step-lemonade-duck-observation)._
 
 **Topics**
 
@@ -2238,9 +2275,9 @@ Active when: all(in room Lemonade Stall (room-lemonade-stall), flag `count-one-c
 
 **Reply**
 
-'You read the leaves right, and the plain jug earns its counter. The vinegar crates are off the lane
-mouth now, every one, and their sharp smell goes with them. Count two confirmed. Head north to the
-grape stall.'
+'You read the mint right, and the plain jug earns its counter. The vinegar crates are shifted clear
+of the lane mouth. Count two confirmed. Head north to the grape stall and tell the seller the count
+stands at two.'
 
 ## Confirm count three with the grape seller and clear the vine curtain at the back street mouth. (step-grape-count-three)
 
@@ -2268,8 +2305,8 @@ The seller's smile tightens. He has heard this before too.
 
 'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
 
-The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away.
-The queue waits.
+The seller holds out a bunch. The duck refuses the grapes with a wing flick and stamps one webbed
+foot. He does not waddle away. The queue waits.
 
 The sample grapes (item-sample-grapes) sit on the front counter with the tasting card
 (item-iteration-card) beside them. The grape vine (item-grape-vine) hangs overhead in a warm tangle,
@@ -2343,9 +2380,8 @@ Active when: all(in room Grape Stall (room-grape-stall), flag `count-two-confirm
 
 **Reply**
 
-Behold, the third confirmation, and the counted pass closes on its set number. Three stalls, three
-confirmations, and count three confirmed. The vine curtain is tied back, and the way east stands
-open. Head east into the office, and take that bunch to the hunter.
+Behold, three stalls and three confirmations: count three confirmed. The vine curtain is tied back,
+and the way east stands open. Head east into the office, and take that bunch to the hunter.
 
 ## Prove the counted market route at the grape stall. (step-market-count-route)
 
@@ -2372,8 +2408,8 @@ The seller's smile tightens. He has heard this before too.
 
 'Behold! A grape stall, not a lemonade stand, as you well know. Buy a bunch or be off with you.'
 
-The duck refuses the grapes with a wing flick and stamps one webbed foot. He does not waddle away.
-The queue waits.
+The seller holds out a bunch. The duck refuses the grapes with a wing flick and stamps one webbed
+foot. He does not waddle away. The queue waits.
 
 The sample grapes (item-sample-grapes) sit on the front counter with the tasting card
 (item-iteration-card) beside them. The grape vine (item-grape-vine) hangs overhead in a warm tangle,
@@ -2474,9 +2510,9 @@ paper. The lamp under its green shade does the morning's work, and her eyes do t
 
 **Topics**
 
-**(What does this hide need next?) (topic-rogue-value-default)**
+**(What does this office need next?) (topic-rogue-value-default)**
 
-**Action** (What does this hide need next?)
+**Action** (What does this office need next?)
 
 Active when: in room Shady Office (room-back-street-hide)
 
@@ -2495,8 +2531,8 @@ When:
 - not(flag `grapes-given-to-rogue` set)
 - not(Rogue Value (npc-rogue-value) knows topic (Is Rogue Value just your nickname?) (topic-rogue-value-meaning))
 
-Formalisation is missing. Learn iteration, count and rogue value first. The desk waits on plain
-names.
+Plain names first. Learn iteration, count and rogue value before the handover. The desk waits on
+plain names.
 
 **Variant**
 When:
@@ -2505,7 +2541,7 @@ When:
 - not(not(Rogue Value (npc-rogue-value) knows topic (Is Rogue Value just your nickname?) (topic-rogue-value-meaning)))
 - not(passed quiz-rogue-final)
 
-Final quiz is missing. The test comes next. Pass it and the bunch moves.
+The final test comes before the handover. Pass it and the bunch moves.
 
 **Variant**
 When:
@@ -2559,7 +2595,7 @@ No bunch in hand. The handover takes the vine bunch. Bring the vine bunch back.
 
 **Default**
 
-Bring the matter to its next plain step. The desk does not hurry.
+Names and test are done. Hand over the vine bunch when you are ready.
 
 **(Take this bunch at once.) (topic-rogue-value-give-early-formal)**
 
@@ -2576,9 +2612,9 @@ changes hands.
 
 Plain names first, bunch after. Come back when the three names are on the ledger.
 
-## Hear Rogue Value teach iteration, count and rogue value meaning in order. (step-rogue-value-teaching)
+## Hear Rogue Value teach iteration, loop forms, loop exit, count and rogue value meaning in order. (step-rogue-value-teaching)
 
-Room: Shady Office (room-back-street-hide) · Narrative point: midpoint · Outline: Hear Rogue Value teach iteration, count and rogue value meaning in order.
+Room: Shady Office (room-back-street-hide) · Narrative point: midpoint · Outline: Hear Rogue Value teach iteration, loop forms, loop exit, count and rogue value meaning in order.
 
 **Entry state**
 
@@ -2637,23 +2673,41 @@ Active when: all(in room Shady Office (room-back-street-hide), not(Rogue Value (
 
 **Reply**
 
-Plain words first. Iteration is repeating instructions based on a condition. It repeats a set number
-of times, as a for loop does, or until a condition is met, as a while loop does. Your grape tasting
-repeated one step to a set count, three and out. A loop leaves by a count or by a rogue value, and
-the rogue name is my department. Count is the next name on the ledger.
+Plain words first. Iteration is repeating instructions based on a condition. Your grape tasting
+repeated one step until the count reached three.
+
+**(What kinds of loop are there?) (topic-rogue-value-iteration-forms)**
+
+**Action** (What kinds of loop are there?)
+
+Active when: all(in room Shady Office (room-back-street-hide), Rogue Value (npc-rogue-value) knows topic (How did the grape samples repeat?) (topic-rogue-value-iteration), not(Rogue Value (npc-rogue-value) knows topic (What kinds of loop are there?) (topic-rogue-value-iteration-forms)))
+
+**Reply**
+
+A loop can repeat a set number of times, which is a for loop. Or it can repeat until a condition is
+met, which is a while loop.
+
+**(How does a loop end?) (topic-rogue-value-iteration-exit)**
+
+**Action** (How does a loop end?)
+
+Active when: all(in room Shady Office (room-back-street-hide), Rogue Value (npc-rogue-value) knows topic (What kinds of loop are there?) (topic-rogue-value-iteration-forms), not(Rogue Value (npc-rogue-value) knows topic (How does a loop end?) (topic-rogue-value-iteration-exit)))
+
+**Reply**
+
+A loop can end when its count is reached, or when a rogue value, a value that would not normally
+turn up, arrives. Count is the next name on the ledger.
 
 **(How did the samples move the count?) (topic-rogue-value-count)**
 
 **Action** (How did the samples move the count?)
 
-Active when: all(in room Shady Office (room-back-street-hide), Rogue Value (npc-rogue-value) knows topic (How did the grape samples repeat?) (topic-rogue-value-iteration), not(Rogue Value (npc-rogue-value) knows topic (How did the samples move the count?) (topic-rogue-value-count)))
+Active when: all(in room Shady Office (room-back-street-hide), Rogue Value (npc-rogue-value) knows topic (How does a loop end?) (topic-rogue-value-iteration-exit), not(Rogue Value (npc-rogue-value) knows topic (How did the samples move the count?) (topic-rogue-value-count)))
 
 **Reply**
 
-Count, then. A count is a variable that tallies values to satisfy a condition. Incremental means it
-climbs by one, and it writes as count = count + 1. Your samples went one, two, three, the same step
-repeated. The stall confirmations went one, two, three across different stalls. Each stall confirmed
-the next number, so the tally and the lane order agreed. Rogue value is next.
+Count, then. A count is a variable that tallies values to satisfy a condition. An incremental count
+climbs by one, written count = count + 1, as your samples did.
 
 **(Is Rogue Value just your nickname?) (topic-rogue-value-meaning)**
 
@@ -2665,8 +2719,7 @@ Active when: all(in room Shady Office (room-back-street-hide), Rogue Value (npc-
 
 Rogue Value is my nickname and the formal name both. Normal loop values are the values a loop
 usually expects. A rogue value is an abnormal value entered into a loop that would not normally
-arise. It terminates the loop. Grade of -1 is the plain example, a value no grade would take. The
-bunch handover is a separate errand after the final test.
+arise. It terminates the loop. A grade of -1 is the plain example.
 
 ## Pass Rogue Value final questions in the office after the formal names. (step-rogue-final-quiz)
 
@@ -2744,25 +2797,25 @@ Actor: Rogue Value (npc-rogue-value)
 Topic: Programming constructs (programming-constructs)
 Pass mark: 3
 Score: 1
-**Rogue Value sets a loop on the desk and you watch it run. It keeps asking the duck one question while the answer stays crossed, and it would stop only when the answer changes. Which sentence states what iteration means in an algorithm? (q-rogue-final-1)**
+**Rogue Value sets a loop on the desk and you watch it run. It keeps asking the duck one question while his answer stays the same, and it would stop only when the answer changes. Which sentence states what iteration means in an algorithm? (q-rogue-final-1)**
 
 - Each instruction is processed once, in order, with nothing repeated
 - correct: Instructions repeat based on a condition or a set count
 - One condition chooses the next instruction a single time
 - A counted value rises by one and then stops
   Explanation: Iteration is the process of repeating instructions based on a condition, either for a
-  set number of loops or until a condition is met. The crossed answers meet the condition, so the
-  question repeats. You can rule out option 1, which is sequence with no repeat, option 3, which is
-  selection, and option 4, which names a count but leaves out the repeat.
+  set number of loops or until a condition is met. The answer stays the same, so the condition holds
+  and the question repeats. You can rule out option 1, which is sequence with no repeat, option 3,
+  which is selection, and option 4, which names a count but leaves out the repeat.
   **You watch a loop read grape entries at the market. Normal entries are whole numbers from 1 to 40, and it reads 12, 7 and 31 before it reads 99, which ends the loop. Which entry is the rogue value? (q-rogue-final-2)**
-- 12, a normal entry that keeps the loop going
-- 7, the smallest normal entry
-- correct: 99, an abnormal entered value that terminates the loop
-- The set number of entries the loop must read
+- 12, the first normal entry the loop reads
+- 7, the smallest normal entry in the list
+- correct: 99, the abnormal entry that ends the loop
+- 31, the last normal entry before it ends
   Explanation: A rogue value is the value entered into a loop for it to terminate, and it must be a
   value which would not normally arise. Entries from 1 to 40 are normal, so the loop keeps going,
-  while 99 is outside that set and ends it. Options 1 and 2 are only normal entries, and option 4 is a
-  set count, the other way a loop can end.
+  while 99 is outside that set and ends it. Options 1, 2 and 4 are only normal entries, and option 4
+  is the last normal entry, not an abnormal one.
   **You watch a bowl of 4 samples. Each sample lifted adds one to the count, written count = count + 1, and the count starts at 0. The loop ends when the count reaches 4, so what is count when it ends? (q-rogue-final-3)**
 - 3, after three increments of one
 - 5, after five increments of one
@@ -2772,17 +2825,17 @@ Score: 1
   3, then 4. The loop ends when the count reaches the set number of 4. Option 1 stops one sample
   early, option 2 runs one sample late, and option 3 treats the set number as a reset rather than a
   finish.
-  **You watch a counted pass show each normal entry as it goes. Normal entries are whole numbers from 0 to 100, and the entries are 45, 45, 45, then 250. What does the pass show before it ends? (q-rogue-final-4)**
+  **You watch a loop work through a list and show each normal entry as it goes. Normal entries are whole numbers from 0 to 100, and the entries are 45, 45, 45, then 250. What does the loop show before it ends? (q-rogue-final-4)**
 - 45 once, then it ends because the entry has not changed
 - 45 three times, then 250 shown as a normal entry
 - correct: 45 three times, then it ends at the rogue value 250
 - 250, then 45 three times
   Explanation: Each 45 is normal, so it is shown each time, and a repeated entry alone does not end
-  the pass. The entry 250 is outside the normal range from 0 to 100, so it is the rogue value that
+  the loop. The entry 250 is outside the normal range from 0 to 100, so it is the rogue value that
   ends the loop without being shown. Option 1 ends too early, option 2 shows the rogue value as
   normal, and option 4 reverses the order.
   On pass: completes topic programming-constructs; sets flag `quiz-passed:quiz-rogue-final`; message:
-  Plain names, plain answers. Iteration, count and rogue value stand answered. The loop closed on a value that did not belong, and that is a clean close.
+  Plain names, plain answers. Iteration, count and rogue value stand answered.
   On fail: changes lives by -1: Iteration, count and rogue value answers went wrong in the office.; moves the player to Market Square (room-vine-archway): A failed attempt sends you back to the market square at the lane mouth.; message:
   One life lighter, and the lane puts you back in the market square. The desk keeps your progress, so come back when you are ready. Ask again and I run the three names from the top.
 
@@ -2811,7 +2864,7 @@ Cooldown: 2 turns
 - On pass: completes topic programming-constructs
 - On pass: sets flag `quiz-passed:quiz-rogue-final`
 - On pass: message:
-  Plain names, plain answers. Iteration, count and rogue value stand answered. The loop closed on a value that did not belong, and that is a clean close.
+  Plain names, plain answers. Iteration, count and rogue value stand answered.
 - On fail: changes lives by -1: Iteration, count and rogue value answers went wrong in the office.
 - On fail: moves the player to Market Square (room-vine-archway): A failed attempt sends you back to the market square at the lane mouth.
 - On fail: message:
