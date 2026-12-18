@@ -14,17 +14,25 @@ topicIds:
 
 authoring:
   notes: >-
-    Two stage entry faults. Each fault room carries a warning hazard declared
-    after its penalty hazard, so a first careless entry warns and no life is
-    lost, and a second careless entry costs exactly one life. In the gallery
-    and the vault the warning also returns the player, because each
-    countermeasure lives outside the room, the clock key on the dock bench and
-    the capacity rule on the mark racks. The counting deck has no carried arm,
-    so its disarm is the deck's own `counting-done` action and its warning is
-    given in place: the player keeps the deck and can act at the lamp, and only
-    a player who leaves and re-enters without the proof meets the penalty. Both
-    entries are spent afterwards, so the room's own lesson stays reachable and
-    no progress is blocked. The warning sets the warned flag that the penalty
+    Three stage entry faults: the gallery and vault are carried-tool faults,
+    and the counting deck is an in-place fault. Each fault room carries a
+    warning hazard declared after its penalty hazard, so a first careless entry
+    warns and no life is lost, and a second careless entry costs exactly one
+    life. In the vault the warning also returns the player, because the
+    capacity rule lives outside the room on the mark racks. In the gallery
+    the warning and penalty leave the player in the gallery, where the free
+    stair reaches the clock key on the dock bench. The counting deck has
+    no carried arm, so its disarm is the deck's own `counting-done` action and
+    its warning is given in place: the player keeps the deck and can act at the
+    lamp, and only a player who leaves and re-enters without the proof meets
+    the penalty. All three entry hazards are spent afterwards and no progress
+    is blocked. Persistent
+    review remains available through `topic-surveyor-conversion-review` and its
+    rotating responses, `scenery-counting-deck-addition-sheet` for the addition
+    rule and corrected worked sum, `item-tally-rod` for place-value and
+    carry-destination review, the counting-deck room prose, and rotating
+    `topic-surveyor-default`. `topic-surveyor-lamp-clue` is `once` and is not a
+    persistent review surface. The warning sets the warned flag that the penalty
     reads, and the penalty is declared first so a first entry cannot fire both
     in one turn. `HazardSystem` iterates `bundle.hazards.all` in declaration
     order and applies effects before the next hazard's `when` is evaluated
@@ -67,11 +75,11 @@ hazards:
     authoring:
       telegraph: >-
         H1. The line "Heat haze off the racks and faster clicks from above."
-        opens the room-relay-dock description (rooms.yaml line 56), read in the
+        opens the room-relay-dock description (rooms.yaml line 57), read in the
         area's first room before the stair up to room-switch-gallery can be
         climbed, so the warning arrives before this trigger can fire.
         room-switch-gallery repeats the fault on entry as "Heat haze off the
-        racks and faster clicks." (line 131), one phrase shorter. The clock key
+        racks and faster clicks." (line 157), one phrase shorter. The clock key
         lies on the dock bench in that same first room, so the countermeasure is
         visible before the fault room.
       counterplay: >-
@@ -128,11 +136,12 @@ hazards:
     authoring:
       telegraph: >-
         H1. The pinned tape beside the north arch in room-relay-hall reads "A
-        stuck lamp drips carried ones into a tray." (rooms.yaml lines 235 to
-        236), read in the hub before the north exit reaches room-counting-deck,
+        stuck lamp drips carried ones into a tray." (rooms.yaml lines 285 to
+        286), read in the hub before the north exit reaches room-counting-deck,
         which is this trigger room. room-counting-deck repeats the line on entry
-        (line 324) and the next sentence, "A carried one is the extra one that
-        moves into the next column.", names the fault behind the drip.
+        (line 438) and the next sentence, "A carried one is the extra one that
+        moves into the next column.", names the fault behind the drip (lines
+        438 to 439).
       counterplay: >-
         H1a. No carried item disarms this fault, because the cut carry link
         token is gone, so the only disarm is the deck's own action. Using
@@ -192,10 +201,11 @@ hazards:
     authoring:
       telegraph: >-
         H1. "Labels flake. Shelf labels must be sealed with the capacity rule."
-        is read beside the south arch in room-relay-hall (rooms.yaml lines 235
-        to 236) and again on item-compliance-notice (line 740), before the south
-        exit reaches room-signal-vault, which is this trigger room.
-        room-signal-vault opens with the same line (line 451) as reinforcement.
+        is read beside the south arch in room-relay-hall (rooms.yaml lines 286
+        to 287) and again on item-compliance-notice (lines 1032 to 1034),
+        before the south exit reaches room-signal-vault, which is this trigger
+        room. room-signal-vault opens with the same line (line 642) as
+        reinforcement.
         The capacity rule lies on the rack shelf in room-mark-racks, and the
         east arch to the racks opens before the south arch to the vault.
       counterplay: >-
@@ -250,9 +260,9 @@ hazards:
     authoring:
       telegraph: >-
         H1. The dock line "Heat haze off the racks and faster clicks from
-        above." (rooms.yaml line 56) is read before the stair up, and
+        above." (rooms.yaml line 57) is read before the stair up, and
         room-switch-gallery repeats the fault on entry as "Heat haze off the
-        racks and faster clicks." (line 131). This entry is the first stage of
+        racks and faster clicks." (line 157). This entry is the first stage of
         the pair, and the key on the dock bench is the countermeasure the
         warning names.
       counterplay: >-
@@ -294,11 +304,12 @@ hazards:
     authoring:
       telegraph: >-
         H1. The pinned tape beside the north arch in room-relay-hall reads "A
-        stuck lamp drips carried ones into a tray." (rooms.yaml lines 235 to
-        236), read before the north exit reaches room-counting-deck.
-        room-counting-deck repeats the line on entry (line 324) and its next
+        stuck lamp drips carried ones into a tray." (rooms.yaml lines 285 to
+        286), read before the north exit reaches room-counting-deck.
+        room-counting-deck repeats the line on entry (line 438) and its next
         sentence, "A carried one is the extra one that moves into the next
-        column.", names the fault. This entry is the first stage of the pair.
+        column.", names the fault (lines 438 to 439). This entry is the first
+        stage of the pair.
       counterplay: >-
         H1a. The warning costs nothing, and it is given in place on the deck
         where the player can act on it at once. No carried item disarms
@@ -352,11 +363,12 @@ hazards:
     authoring:
       telegraph: >-
         H1. "Labels flake. Shelf labels must be sealed with the capacity rule."
-        is read beside the south arch in room-relay-hall (rooms.yaml lines 235
-        to 236) and on item-compliance-notice (line 740), before the south exit
-        reaches room-signal-vault. room-signal-vault opens with the same line
-        (line 451). This entry is the first stage of the pair, and the capacity
-        rule in room-mark-racks is the countermeasure the warning names.
+        is read beside the south arch in room-relay-hall (rooms.yaml lines 286
+        to 287) and on item-compliance-notice (lines 1032 to 1034), before the
+        south exit reaches room-signal-vault. room-signal-vault opens with the
+        same line (line 642). This entry is the first stage of the pair, and
+        the capacity rule in room-mark-racks is the countermeasure the warning
+        names.
       counterplay: >-
         H1a. Carrying item-capacity-rule skips this entry and its penalty, and
         laying the rule on item-capacity-ladder sets capacity-sealed for good
@@ -387,15 +399,15 @@ hazards:
     effects:
       - kind: message
         text: >-
-          Grey dust puffs from the stamp pad. The corner of a glyph crumbles
-          under your hand, and a grey flake lands on the registrar's neat row.
-          Her ruler stops halfway down the line, and she covers the tile with a
-          palm and says nothing at all. You are back in the relay hall, with the
-          dust still on your fingers.
+          Your bare or wrong-target press sheds grey dust from the stamp pad,
+          just as the registrar warned. A grey flake lands on her neat row, and
+          her ruler stops halfway down the line. She covers the tile with a palm
+          and says nothing at all. You are back in the relay hall, with the dust
+          still on your fingers.
       - {
           kind: change-lives,
           delta: -1,
-          reason: 'a glyph flaked under the unsealed mark tool',
+          reason: 'a bare or wrong-target press shed grey dust from the stamp pad',
         }
       - {
           kind: move-player,
@@ -406,18 +418,21 @@ hazards:
     authoring:
       telegraph: >-
         H1. "A tile has a chipped corner covered in grey dust." is printed along
-        the edge of item-glyph-tile (rooms.yaml lines 955 to 956), read before
-        any use of item-stamp-pad, and room-mark-racks shows the same tile as
-        "one tile in them has a chipped corner covered in grey dust." (line
-        394). The pad says it presses cleanly even on a chipped and dusty
-        corner, so the tile and the tool both warn before the act.
+        the edge of item-glyph-tile (rooms.yaml line 1279), read before any use
+        of item-stamp-pad. The genuine pre-trigger warning against the bare or
+        wrong-target press is the registrar's reply in
+        `topic-registrar-glyph-clue` (npcs.yaml lines 1260 to 1265): "Use the
+        pad only where I show you. A bare press or a press on the wrong tile
+        sheds grey dust and costs one life." The tile and the registrar both
+        warn before the act.
       counterplay: >-
         H1a. Using item-stamp-pad on item-glyph-tile in room-mark-racks sets
         glyphs-verified and disarms this hazard (rooms card). That row carries
         no requirement, so the correct stamp always holds. The registrar owns
         that same action, and leaving the pad alone avoids the hazard too. The
-        character-code-binary link now sits on the frame row, so the deck trip
-        gates the marks and never the stamp. H1b. The once cap bounds a careless
+        `character-code-binary` link is set by the counting-deck tally-rod row
+        and required by the frame row, so the deck trip gates the marks and
+        never the stamp. H1b. The once cap bounds a careless
         use to one life, and the return is room-relay-hall, the definition
         startRoomId, with puzzle phase intact.
       assumption: >-
@@ -472,15 +487,15 @@ hazards:
     once: true
     authoring:
       telegraph: >-
-        H1. The room-relay-hall sentence "and a notice on the wall calls
-        unauthorised font use a breach." (rooms.yaml lines 225 to 226) reads
-        before the cartridge is used, and item-compliance-notice repeats the
-        same line as "A notice on the hall wall calls unauthorised font use a
-        breach." (line 738). The cartridge sticker reads "Unauthorised font use
-        is a compliance infringement. Leave it in its paper sleeve." (lines 762
-        to 763), which differs from the notice wording by design. The room line
-        and the sticker are both read before any use, and both say what is
-        wrong, not what to do.
+        H1. The room-relay-hall sentence "A notice on the wall calls
+        unauthorised font use a breach." (rooms.yaml lines 280 to 281, resolved
+        from the item marker) reads before the cartridge is used, and
+        item-compliance-notice repeats the same line as "A notice on the hall
+        wall calls unauthorised font use a breach." (line 1031). The cartridge
+        sticker reads "Unauthorised font use is a compliance infringement.
+        Leave it in its paper sleeve." (lines 1055 to 1056), which differs from
+        the notice wording by design. The room line and the sticker are both
+        read before any use, and both say what is wrong, not what to do.
       counterplay: >-
         H1a. The cartridge is expendable and required by no puzzle, so leaving
         it in its sleeve avoids this hazard entirely. There is no disarm flag by

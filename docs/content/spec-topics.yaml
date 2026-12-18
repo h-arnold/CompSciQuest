@@ -32,7 +32,7 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the carry lamp and tally rod in `room-counting-deck` with the surveyor's conversion lesson at `topic-surveyor-conversion-lesson`. Retrieval — `quiz-relay-conversion` (`q-relay-con-1` to `q-relay-con-7`). Application — `puzzle-tally-the-carries` after the carry action sets `counting-done`, and `puzzle-shift-the-tally` after the marker move sets `shift-demonstrated`; the hall east arch requires both. Shift, overflow and underflow stay qualitative with no invented result.
+      Teaching — the surveyor's nine rungs in `room-counting-deck`: `topic-surveyor-conversion-lesson`, `topic-surveyor-binary-conversion`, `topic-surveyor-binary-hex`, `topic-surveyor-hex-denary`, `topic-surveyor-addition-rules`, `topic-surveyor-addition-application`, `topic-surveyor-arithmetic-shifts`, `topic-surveyor-shift-application` and `topic-surveyor-overflow-underflow`, using the eight-bit place-value grid, nibble split and join, approved reverse path through binary and the grid, five binary addition column rules with guided practice `00001011 + 00000011 = 00001110` (11 + 3 = 14), qualitative arithmetic shifts and approved numeric left-shift application `00001011` to `00010110` (11 to 22). Retrieval — rotating nine-response `topic-surveyor-conversion-review` and the single handoff `topic-surveyor-conversion-quiz` lead to `quiz-relay-conversion` (`q-relay-con-1` to `q-relay-con-9`, 2 AO1 and 7 AO2, pass mark 5). `scenery-counting-deck-addition-sheet` carries `1 + 1 = 10` and the corrected sum `01101011 + 00010101 = 10000000`; the tally rod and deck prose retain carry-destination review. Application — `puzzle-tally-the-carries` after the carry action sets `counting-done`, and `puzzle-shift-the-tally` after the marker move sets `shift-demonstrated`; the hall east arch requires both. Assessment includes `00010101 + 00000111 = 00011100` (21 + 7 = 28) and left shift `00100101` to `01001010` (37 to 74). Overflow and underflow remain qualitative with no invented limit.
     roomIds: [room-counting-deck]
     maxScore: 3
 
@@ -54,7 +54,7 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the mosaic frame and framer at `room-mark-racks` with `topic-framer-graphics-lesson`, covering resolution, bit depth and colour depth in bits per channel, and the quality and file-size effects of each. Retrieval — `quiz-relay-graphics` (`q-relay-gra-1` to `q-relay-gra-5`). Application — the frame action sets `mosaic-framed` and writes `marks-done` after the stamped, numbered tile is set, and the bare frame read sets `storage-units-image` for the picture-size chain. The decision at the frame tests the character rule (a tile needs a number and a set name); the graphics quality and storage assessment is carried by `quiz-relay-graphics`. Colour depth is taught in bits per channel and bit depth as bits for the whole pixel; 24 bits per pixel appears only as the derived 8 + 8 + 8 figure.
+      Teaching — the mosaic frame and framer at `room-mark-racks` with four rungs: `topic-framer-graphics-lesson` for vector and raster storage, `topic-framer-resolution` for pixel counts and their quality and file-size effects, `topic-framer-colour-bit-depth` for colour depth as bits per channel and bit depth as bits for the whole pixel, and `topic-framer-storage-calculation` for the pixel, bit, byte and kilobyte chain. Retrieval — rotating `topic-framer-graphics-review` and the single handoff `topic-framer-graphics-quiz` lead to `quiz-relay-graphics` (`q-relay-gra-1` to `q-relay-gra-5`). Application — the frame action sets `mosaic-framed` and writes `marks-done` after the stamped, numbered tile is set, and the bare frame read sets `storage-units-image` for the picture-size chain. The decision at the frame tests the character rule (a tile needs a number and a set name); the graphics quality and storage assessment is carried by `quiz-relay-graphics`. Colour depth is taught in bits per channel and bit depth as bits for the whole pixel; 24 bits per pixel appears only as the derived 8 + 8 + 8 figure.
     roomIds: [room-mark-racks]
     maxScore: 2
 
@@ -65,7 +65,7 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the sound bench and sampler at `room-signal-vault` with `topic-sampler-sound-lesson`, covering the sample definition, sample rate and bit depth. Retrieval — `quiz-relay-sound` (`q-relay-sou-1` to `q-relay-sou-5`). Application — `puzzle-sample-the-wave` after sampling sets `wave-sampled`. `puzzle-climb-the-ladder` writes `signals-done` after the storage seal. No Nyquist, aliasing or codec internals appear.
+      Teaching — the sound bench and sampler at `room-signal-vault` with four rungs: `topic-sampler-sound-lesson` for samples and sample rate, `topic-sampler-bit-rate` for bit depth and bit rate, `topic-sampler-channels` for mono and stereo, and `topic-sampler-storage-formula` for sample rate times bit depth times channels times duration. Retrieval — rotating `topic-sampler-sound-review` and the single handoff `topic-sampler-sound-quiz` lead to `quiz-relay-sound` (`q-relay-sou-1` to `q-relay-sou-5`). Application — `puzzle-sample-the-wave` after sampling sets `wave-sampled`. `puzzle-climb-the-ladder` writes `signals-done` after the storage seal. No Nyquist, aliasing or codec internals appear.
     roomIds: [room-signal-vault]
     maxScore: 2
 
@@ -87,7 +87,7 @@ topics:
     codeLocation: src/content/authored/rooms.ts
     status: covered
     evidence: >-
-      Teaching — the bale press and packer at `room-archive-loft` with `topic-packer-compression-lesson`, separating lossless from lossy and stating the ratio as original size divided by compressed size. Retrieval — `quiz-relay-compression` (`q-relay-com-1` to `q-relay-com-5`). Application — `puzzle-bale-the-archive` after baling sets `archive-packed`; the bale cord on the rejected bales is a refused wrong choice that teaches the lossless test. No codec internals appear.
+      Teaching — the bale press and packer at `room-archive-loft` with `topic-packer-compression-lesson` separating lossless from lossy and `topic-packer-compression-ratio` teaching original size divided by compressed size, the ratio value and both file-size workings. Retrieval — rotating `topic-packer-compression-review` and the single handoff `topic-packer-compression-quiz` lead to `quiz-relay-compression` (`q-relay-com-1` to `q-relay-com-5`). Application — `puzzle-bale-the-archive` after baling sets `archive-packed`; the bale cord on the rejected bales is a refused wrong choice that teaches the lossless test. No codec internals appear.
     roomIds: [room-archive-loft]
     maxScore: 2
 
