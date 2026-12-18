@@ -24,6 +24,10 @@ export interface StepNode {
   readonly effectiveRoom: string;
   readonly effectiveNarrativePoint?: NarrativePoint;
   readonly refs: References;
+  // Item IDs the step takes by a plain take (quests.md §5, §6). Not a ref
+  // slot: shape and item resolution are the walk's findings, placement and
+  // the portability, membership and duplicate rules belong to the gate.
+  readonly plainTakes: readonly string[];
 }
 
 export interface ChainNode {

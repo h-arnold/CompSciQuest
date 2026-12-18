@@ -341,6 +341,50 @@ function stepNoReferencesFindings(
   return found;
 }
 
+// Gate-only plainTakes rules (quests.md §9): each ID is a portable item,
+// appears in the same step's `refs.items` and is not repeated. Shape and
+// resolution are the shared walk's findings, so an ID that does not resolve
+// to an item is skipped here and reports once.
+function plainTakeFindings(
+  path: string,
+  step: StepNode,
+  index: RenderIndex,
+): readonly Finding[] {
+  const found: Finding[] = [];
+  const seen = new Set<string>();
+  for (const id of step.plainTakes) {
+    const entry = index.items.get(id);
+    if (entry === undefined) continue;
+    if (entry.data['portable'] !== true) {
+      found.push(
+        finding(
+          path,
+          step.id,
+          `plain take '${id}' is not a portable item`,
+          GATE,
+        ),
+      );
+    }
+    if (!step.refs.items.includes(id)) {
+      found.push(
+        finding(
+          path,
+          step.id,
+          `plain take '${id}' is not refed in this step's 'refs.items'`,
+          GATE,
+        ),
+      );
+    }
+    if (seen.has(id)) {
+      found.push(
+        finding(path, step.id, `plain take '${id}' repeats in this step`, GATE),
+      );
+    }
+    seen.add(id);
+  }
+  return found;
+}
+
 function outlineWarnings(
   path: string,
   id: string,
@@ -448,6 +492,11 @@ function cardFindings(
     ),
     ...repeatableFindings(path, cardArea, cards, index, refedSlots(quests)),
     ...stepNoReferencesFindings(path, quests, isDraft),
+    ...quests.flatMap((quest) =>
+      stepsWithParents(quest).flatMap(({ step }) =>
+        plainTakeFindings(path, step, index),
+      ),
+    ),
     ...quests.flatMap((quest) => outlineAndBeatFindings(path, quest)),
   ];
 }

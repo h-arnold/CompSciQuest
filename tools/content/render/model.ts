@@ -166,20 +166,35 @@ function roomOf(
   return declared;
 }
 
-// One slot's ids as written. A bare-string slot and each object, boolean
-// or null entry in a slot list are one finding per malformed entry; finite
-// numbers keep the stringList stringify behaviour and then fail to resolve
-// below like any other unresolvable id.
-function referenceSlotIds(
+// Finding text for one authored id list. Ref slots keep their established
+// 'ref slot'/'ref entry' wording; plainTakes is not a slot.
+interface IdListLabels {
+  // The subject of '<list> must be a list of ids'.
+  readonly list: string;
+  // The subject of '<entry> must be an id string'.
+  readonly entry: string;
+  // Ref slots report only a non-empty bare string, their existing contract.
+  // plainTakes declares takes, so every non-list value is malformed.
+  readonly reportAnyNonList: boolean;
+}
+
+// One authored id list as written, shared by the ref slots and plainTakes. A
+// bare-string list and each object, boolean or null entry in a list are one
+// finding per malformed entry; finite numbers keep the stringList stringify
+// behaviour and then fail to resolve below like any other unresolvable id.
+function idListOf(
   context: Context,
   entry: string,
-  slot: string,
   value: unknown,
+  labels: IdListLabels,
 ): readonly string[] {
   if (value === undefined) return [];
   if (!Array.isArray(value)) {
-    if (typeof value === 'string' && value.length > 0) {
-      report(context, entry, `${slot} ref slot must be a list of ids`);
+    if (
+      labels.reportAnyNonList ||
+      (typeof value === 'string' && value.length > 0)
+    ) {
+      report(context, entry, `${labels.list} must be a list of ids`);
     }
     return [];
   }
@@ -190,7 +205,7 @@ function referenceSlotIds(
     } else if (typeof item === 'number' && Number.isFinite(item)) {
       ids.push(String(item));
     } else {
-      report(context, entry, `${slot} ref entry must be an id string`);
+      report(context, entry, `${labels.entry} must be an id string`);
     }
   }
   return ids;
@@ -204,7 +219,11 @@ function referencesOf(
   const source = asRecord(raw['refs']) ?? {};
   const references: Record<string, readonly string[]> = {};
   for (const slot of REF_SLOTS) {
-    const ids = referenceSlotIds(context, entry, slot, source[slot]);
+    const ids = idListOf(context, entry, source[slot], {
+      list: `${slot} ref slot`,
+      entry: `${slot} ref entry`,
+      reportAnyNonList: false,
+    });
     for (const id of ids) {
       if (referenceMap(context.index, slot).has(id)) continue;
       const other = kindOf(context.index, id);
@@ -219,6 +238,40 @@ function referencesOf(
     references[slot] = ids;
   }
   return references as References;
+}
+
+// A step's plain takes: the shared id-list shape check, then item-only
+// resolution (quests.md §5, §9). Not a ref slot (§6): each ID is action
+// metadata on an item the step already references, so a wrong-kind ID reports
+// once here and the gate's portability, membership and duplicate checks skip
+// it.
+function plainTakesOf(
+  context: Context,
+  raw: Record<string, unknown>,
+  entry: string,
+): readonly string[] {
+  const value = raw['plainTakes'];
+  // An empty list declares no take, so it is malformed; an absent field is not.
+  if (Array.isArray(value) && value.length === 0) {
+    report(context, entry, 'plainTakes must not be an empty list');
+  }
+  const ids = idListOf(context, entry, value, {
+    list: 'plainTakes',
+    entry: 'plainTakes entry',
+    reportAnyNonList: true,
+  });
+  for (const id of ids) {
+    if (context.index.items.has(id)) continue;
+    const other = kindOf(context.index, id);
+    report(
+      context,
+      entry,
+      other === undefined
+        ? `plainTakes '${id}' does not resolve`
+        : `plainTakes '${id}' resolves as a ${other} entry`,
+    );
+  }
+  return ids;
 }
 
 // Quest- and group-charged hazards are primary homes like step refs, so an
@@ -301,6 +354,7 @@ function walkStep(
     effectiveRoom: room,
     ...(point !== undefined && { effectiveNarrativePoint: point }),
     refs: referencesOf(context, raw, entry),
+    plainTakes: plainTakesOf(context, raw, entry),
   };
 }
 

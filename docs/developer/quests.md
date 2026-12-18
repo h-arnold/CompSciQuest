@@ -30,7 +30,9 @@ Rule map: [purpose and limits](#1-purpose-and-limits), [model](#2-model),
 - **No runtime data is restated.** Conditions, effects, scores, pass marks
   and `dependsOn` edges stay in the puzzle, quiz, hazard, room and item
   cards. The `quest-content` gate cross-checks the step sequence against
-  those cards instead of trusting a second copy.
+  those cards instead of trusting a second copy. A step's `plainTakes`
+  records authoring intent for a plain take, not a runtime inventory
+  snapshot, a second copy of an effect or a new source of course facts (§6).
 - **The file generates nothing.** It is an authoring-only card. Generation
   produces no `src/content/authored/` output for it and the runtime bundle
   never contains it.
@@ -180,17 +182,18 @@ where each beat lands in sequence.
 Groups, chains and steps carry no premise, goal or arc fields. The root arc
 is stated once, and steps reference it through `narrativePoint:`.
 
-| Field            | Group    | Chain     | Step      | Rule                                                                                             |
-| ---------------- | -------- | --------- | --------- | ------------------------------------------------------------------------------------------------ |
-| `id`             | Required | Required  | Required  | Unique across the whole card set. Prefix per §2.                                                 |
-| `title`          | Optional | Optional  | Optional  | Short name. Required on a group when its outline needs a heading name beyond the outline itself. |
-| `outline`        | Required | Required  | Required  | Terse statement of what happens at this group, chain or step.                                    |
-| `narrativePoint` | Required | Inherited | Inherited | One of `startingPoint`, `midpoint`, `payoff` (§2 owns inheritance; §9 owns the mismatch error).  |
-| `room`           | Optional | Optional  | Optional  | Room ID where the beat happens. Inherits from the nearest declaring ancestor when omitted (§2).  |
-| `chains`         | Required | None      | None      | Group entries only, at least two chains.                                                         |
-| `steps`          | None     | Required  | None      | Chain entries only, at least one step.                                                           |
-| `refs`           | None     | None      | Optional  | Artefact IDs carrying this beat (§6). A movement-only step may carry none.                       |
-| `hazards`        | Optional | None      | In `refs` | Hazard IDs charged to the group as pressure on its steps (§6).                                   |
+| Field            | Group    | Chain     | Step      | Rule                                                                                               |
+| ---------------- | -------- | --------- | --------- | -------------------------------------------------------------------------------------------------- |
+| `id`             | Required | Required  | Required  | Unique across the whole card set. Prefix per §2.                                                   |
+| `title`          | Optional | Optional  | Optional  | Short name. Required on a group when its outline needs a heading name beyond the outline itself.   |
+| `outline`        | Required | Required  | Required  | Terse statement of what happens at this group, chain or step.                                      |
+| `narrativePoint` | Required | Inherited | Inherited | One of `startingPoint`, `midpoint`, `payoff` (§2 owns inheritance; §9 owns the mismatch error).    |
+| `room`           | Optional | Optional  | Optional  | Room ID where the beat happens. Inherits from the nearest declaring ancestor when omitted (§2).    |
+| `chains`         | Required | None      | None      | Group entries only, at least two chains.                                                           |
+| `steps`          | None     | Required  | None      | Chain entries only, at least one step.                                                             |
+| `refs`           | None     | None      | Optional  | Artefact IDs carrying this beat (§6). A movement-only step may carry none.                         |
+| `plainTakes`     | None     | None      | Optional  | Item IDs the step takes by a plain take. Each ID must appear in the same step's `refs.items` (§6). |
+| `hazards`        | Optional | None      | In `refs` | Hazard IDs charged to the group as pressure on its steps (§6).                                     |
 
 Step outlines are terse because the trace is granular. One short sentence
 or imperative fragment naming the action and its object: "Speak to AND.",
@@ -236,6 +239,15 @@ the lead actor across a confession sequence.
 Questions are never referenced directly. A quiz ref pulls its questions through
 the quiz card's `questionIds` at render time.
 
+`plainTakes` is not a ref slot. It is action metadata on an item the step
+already references, so every ID must appear in the same step's
+`refs.items`. It asserts a successful plain take on the authored action
+route. The take room is never inferred from the item's `initialRoom`:
+items move and can sit in containers. `refs.items` covers items used,
+examined, granted or gated on, so the reference never implies a take by
+itself: a step that only examines an item declares nothing, and outline
+prose is never parsed for actions.
+
 ### Variants and states
 
 Refs name artefacts, never variants. Every kind that can vary does so in its
@@ -264,8 +276,8 @@ artefact, and the renderer expands both branches under the step.
 Selection annotation is a render-time derivation, never authored data. The
 renderer marks a variant selected only where the traced entry state
 entails its `when`: flags set by effectively earlier steps, items granted
-by effectively earlier steps, the actor in a refed state, or a room
-effectively entered earlier in the trace (§9 precedence). A producer
+or plainly taken by effectively earlier steps, the actor in a refed state,
+or a room effectively entered earlier in the trace (§9 precedence). A producer
 inside the same step never marks that step's own variants selected. It
 selects from the next effectively later step. Conditions the trace cannot
 settle, such as counters, stay unmarked. Outside player-facing mode, this
@@ -326,6 +338,12 @@ Entry state tracing also follows these rules:
   effect prints as an Exit state outcome and does not enter the traced
   entry facts for later steps. Puzzle, quiz and topic `set-actor-state`
   effects remain traced entry facts.
+- **Plain takes:** each ID in a step's `plainTakes` contributes one
+  `take` fact source with a single `has-item` addition, sourced to the
+  item ID. The atom enters the trace after this step, so it affects
+  only effectively later steps; the step's own entry snapshot is
+  unchanged. A targeted use does not retract it: only a traced
+  `remove-item` or destructive put does.
 - **Lock state:** an item declaring `unlockedBy` keys traces the flag
   `unlocked:<itemId>` at a step that refs the item together with at
   least one declared key while in the item's `initialRoom`, credited to
@@ -334,6 +352,8 @@ Entry state tracing also follows these rules:
   both flags variant-style, printed only when an effectively earlier
   step produced them. Both are ordinary flag facts using the engine
   flag names.
+- **Source order:** a step's fact sources apply as puzzles, quizzes,
+  topics, nodes, credited targeted rows, plain takes, then lock state.
 
 A reviewer who disagrees with an annotation has a finding against the
 step trace or the card condition, recorded in review, not by editing the
@@ -607,8 +627,9 @@ An authored empty `quests:` list renders `# <area-id>` and
 unknown slice ID. An unresolved or wrong-kind reference, or an unknown slice
 ID, is a render failure too: the command
 prints `quest-content` findings in the `content:validate` format and exits
-non-zero without writing output. A `quests.yaml` parse error fails with its
-parse findings instead.
+non-zero without writing output. A `plainTakes` field outside a step is not a
+render failure: the `quest-content` gate reports it (§9). A `quests.yaml`
+parse error fails with its parse findings instead.
 
 ### Output structure
 
@@ -706,9 +727,11 @@ still appears in the topic effects or `**Exit state**` lines.
   `**Room description after this action: <room name>**`.
 - **Step:** after `**Exit state**`, or at the end of the step when there is
   none, labelled `**Room description after this step: <room name>**`. Step
-  facts apply in source order, plus the effective room's `entryEffects` only
-  on the first step in that room. The block is suppressed when a topic or row
-  block already printed the final text.
+  facts apply in the source order of §6, then the effective room's
+  `entryEffects` on the first step in that room. A plain take is one
+  such source, so a plain-take step that changes the resolved prose prints
+  this block. The block is suppressed when a topic or row block already
+  printed the final text.
 
 Item text fields print under bold labels: **Description**, **Refusal**,
 **Unlock text**, **Use text (success)**, **Use text (blocked)**,
@@ -954,7 +977,13 @@ passed**` and the `onPass` effect prose print, then `**If failed**` and the
    never matches. A step-level room change prints after the commands as one
    block for the arriving room only. A change to another room's prose does not
    print. The block is suppressed when an earlier block already printed the
-   final text.
+   final text. The step-level block leaves out plain-take contributions: at a
+   step declaring `plainTakes`, the take sources print nothing here, while
+   every other contribution stays visible, including arriving prose and row,
+   topic, lock and room-entry changes. The suppression compares the displayed
+   final text, with plain takes excluded, against the text the scene has
+   already printed. A plain take prints no player command line and no speech
+   or topic block.
 
 6. **Puzzle prose.** Each refed puzzle's `onSolve` effect prose prints after
    the step change, in step ref order and effect order: each non-blank
@@ -1076,7 +1105,8 @@ stage onward the rules below apply in full.
 
 Errors at every validated status, including `draft` once the card is fleshed
 out. The `quest-content` gate owns every rule below except the topic
-`strategy` shape:
+`strategy` shape and the plain-take shape and resolution findings, which the
+shared model walk owns so the renderer and the gate agree:
 
 - A blank `title`, root narrative field, or group, chain or step `outline`,
   or a missing or invalid `narrativePoint` value.
@@ -1100,14 +1130,26 @@ out. The `quest-content` gate owns every rule below except the topic
   that does not effectively precede the consuming step: a puzzle `dependsOn`
   edge, a `flag-set` condition including `quiz-passed:` flags, a
   `puzzle-solved` condition, a `has-item` condition for an item granted by
-  a puzzle, quiz or topic effect, an `npc-knows` condition, or an
+  a puzzle, quiz or topic effect or asserted by a plain take, an `npc-knows`
+  condition, or an
   actor-state condition. A card targeted row is attributed to the step
   referencing its carrying item (`targetedUses`), its declaring taken item
   (`targetedTakes`), or its put item or target (`targetedPuts`), matching
   the step's effective room where the row carries a `roomId`. Producers
   inside the consuming step itself, and
   producers with no step ref (earlier areas, or producers outside this
-  quest's cards), are exempt.
+  quest's cards), are exempt. A plain take of an already-held item is still
+  a producer here and for the unprovable-condition warnings below.
+- A `plainTakes` field outside a step: on the quest, a group or a chain.
+  The gate reports this; the renderer does not reject the card.
+- A malformed `plainTakes` list or entry, including an empty list, an ID
+  that does not resolve, or an ID that resolves as a non-item entry. The
+  shared model walk reports these, so the renderer and this gate reject the
+  same card.
+- A `plainTakes` ID that is not portable, that does not appear in the same
+  step's `refs.items`, or that repeats within the list. When an ID does not
+  resolve to an item, only the resolution finding above is reported:
+  portability, membership and duplicate checks are skipped for that ID.
 
 Errors additionally at `reviewed` and `approved`:
 
@@ -1144,6 +1186,12 @@ Warnings:
   an item, topic, room or scenery artefact (§2 owns precedence). The clue
   route trace (§6) is missing, and the puzzle card's own `authoring.clues`
   remains the N6 proof.
+- An unprovable condition at a genuine site: a negated traced atom with no
+  producer anywhere in the quest trace, a `has-item` provable only by a
+  `transfer-item` effect and never by a traced grant, or a
+  `counter-at-least` with no traced settlement. Plain takes are producers
+  in this analysis like any other source, so they can silence a `has-item`
+  warning.
 
 ## 10. Authoring workflow
 

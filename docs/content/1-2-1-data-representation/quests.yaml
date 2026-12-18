@@ -65,6 +65,7 @@ quests:
           items:
             [item-paper-tape, item-clock-key, item-assistance-interface-plaque]
           scenery: [scenery-relay-dock-bench, scenery-relay-dock-lift]
+        plainTakes: [item-clock-key]
 
       - id: step-relay-gallery-lesson
         narrativePoint: startingPoint
