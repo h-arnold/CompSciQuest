@@ -159,8 +159,11 @@ strip_ownline() {
 
 # Insert the directive as its own line at "head" or "middle". A leading
 # shebang or frontmatter block stays first, and the middle lands on the last
-# unindented line at or before the midpoint so block scalars and indented
-# constructs are not split. An empty file still receives the directive.
+# top-level line at or before the midpoint so block scalars and indented
+# constructs are not split. Blank lines are not anchors: a blank line inside a
+# block scalar would take a column-one comment into the scalar and break YAML.
+# A file with no top-level anchor falls back to the head. An empty file still
+# receives the directive.
 insert_ownline() {
   file=$1
   where=$2
@@ -185,14 +188,17 @@ insert_ownline() {
         at = int(n / 2) + 1
         if (at < start) at = start
         probe = at
-        while (probe > start && buf[probe] ~ /^[[:space:]]/) probe--
-        if (buf[probe] !~ /^[[:space:]]/) at = probe
+        while (probe > start && !anchor(buf[probe])) probe--
+        at = anchor(buf[probe]) ? probe : start
       }
       for (i = 1; i <= n; i++) {
         if (i == at) print line
         print buf[i]
       }
       if (at > n) print line
+    }
+    function anchor(line) {
+      return (line != "" && line !~ /^[[:space:]]/ && line !~ /^#/)
     }
   ' "$file" >"$new"; then
     cat "$new" >"$file"
