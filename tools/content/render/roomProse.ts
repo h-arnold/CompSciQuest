@@ -19,7 +19,12 @@ import {
 import { roomName, type RenderIndex } from './index.ts';
 import { blockLabel, wrapProse } from './markdown.ts';
 import type { StepNode } from './modelTypes.ts';
-import { roomEntryChanges, stepFactSources } from './producers.ts';
+import {
+  roomEntryChanges,
+  stepFactSources,
+  type FactSourceKind,
+} from './producers.ts';
+
 import {
   coveredTextLines,
   substituteMarkers,
@@ -209,13 +214,23 @@ function joinBlocks(blocks: readonly (readonly string[])[]): readonly string[] {
 // room's entry effects when this step first enters it, matching applyStep() in
 // the fact walk. The default step block and the player-facing final change
 // share this walk, so source order and entry effects cannot diverge.
+export interface StepFinalAtomsOptions {
+  // Display-only exclusions, default none. Player-facing mode leaves `take`
+  // out of its step change block while the full render keeps it (quests.md §8
+  // player-facing item 5), and no other caller filters.
+  readonly omitSourceKinds?: readonly FactSourceKind[];
+}
+
 export function stepFinalAtoms(
   step: StepNode,
   index: RenderIndex,
   walk: FactsWalk,
+  options: StepFinalAtomsOptions = {},
 ): ReadonlyMap<string, Atom> {
+  const omitted = options.omitSourceKinds ?? [];
   let atoms: ReadonlyMap<string, Atom> = annotationFacts(step, index, walk);
   for (const source of stepFactSources(step, index, walk.rowCredits)) {
+    if (omitted.includes(source.kind)) continue;
     atoms = atomsAfter(atoms, source.changes);
   }
   if (walk.firstEntry.get(step.effectiveRoom) === step.id) {

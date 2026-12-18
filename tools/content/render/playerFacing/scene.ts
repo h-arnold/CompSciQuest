@@ -199,7 +199,10 @@ export function sceneLines(
       index,
       roomId,
       tracker,
-      stepFinalAtoms(step, index, walk),
+      // The step-level block leaves out plain-take contributions; every other
+      // source stays, and the dedupe compares the displayed filtered text
+      // against what the scene already printed (quests.md §8, D1).
+      stepFinalAtoms(step, index, walk, { omitSourceKinds: ['take'] }),
     ),
     ...playerPuzzleLines(step, index),
     ...playerHazardLines(index, plan.remaining.get(step.id)),

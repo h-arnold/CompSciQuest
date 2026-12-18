@@ -224,9 +224,9 @@ export type RowCredits = ReadonlyMap<string, string>;
 // One fact-producing artefact a step refs, with its own changes. A room's
 // entry effects stay all-or-nothing (roomEntryChanges) rather than becoming
 // a source, and a lock item's unlock flags form a source of their own, so
-// this list is ProducerKind without `room` plus `lock`.
+// this list is ProducerKind without `room` plus `take` and `lock`.
 export type FactSourceKind =
-  'puzzle' | 'quiz' | 'topic' | 'node' | 'row' | 'lock';
+  'puzzle' | 'quiz' | 'topic' | 'node' | 'row' | 'take' | 'lock';
 
 export interface FactSource {
   readonly kind: FactSourceKind;
@@ -309,8 +309,19 @@ function lockSources(
   return sources;
 }
 
+// A plain take is one source per declared item, sourced to that item ID. It
+// only ever adds: taking an already-held item is still a producer, and only a
+// traced remove-item or destructive put retracts the atom (quests.md §6, §9).
+function plainTakeSources(step: StepNode): readonly FactSource[] {
+  return step.plainTakes.map((itemId) => ({
+    kind: 'take',
+    id: itemId,
+    changes: [added({ kind: 'has-item', itemId }, itemId)],
+  }));
+}
+
 // Every fact source a step contributes, in the documented producer order:
-// puzzles, quizzes, topics, nodes, credited rows, locks.
+// puzzles, quizzes, topics, nodes, credited rows, plain takes, locks.
 export function stepFactSources(
   step: StepNode,
   index: RenderIndex,
@@ -348,6 +359,7 @@ export function stepFactSources(
     ...topics,
     ...nodes,
     ...rowSources(step, index, credits),
+    ...plainTakeSources(step),
     ...lockSources(step, index),
   ];
 }
