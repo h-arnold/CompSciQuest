@@ -39,6 +39,5 @@ export const actorStates: readonly ActorState[] = [
   {"id":"actorstate-priya-reasoning","stateDesc":"Priya looks from the Gill Sans poster to the font tray and back, one finger on the heading."},
   {"id":"actorstate-kofi-cycling","stateDesc":"Kofi's hands follow the desktop's two-button sequence and settle when the screen lights."},
   {"id":"actorstate-ai-cold","stateDesc":"A shape made from the attendance record waits for you. It looks pleased to see you. You're owed a proper welcome, and it means to give you one."},
-  {"id":"actorstate-ai-grudging","stateDesc":"The revised entry is being written again in your favour. It'll go through every line, happily, if you ask."},
   {"id":"actorstate-custodian-ready","stateDesc":"The Custodian stands behind the tray with a stamp on a chain around one wrist. The face is patient. The tray is full."}
 ];

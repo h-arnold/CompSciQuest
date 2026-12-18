@@ -19,7 +19,7 @@ import { CHEST_ID, loadVerbTable, makeTurnContext } from '../fixtures/parser';
 
 const AI_ID = 'npc-the-ai';
 const AI_COLD = 'actorstate-ai-cold';
-const AI_GRUDGING = 'actorstate-ai-grudging';
+const AI_RELUCTANT_GUIDE = 'actorstate-ai-reluctant-guide';
 
 // Derive the expected line from the generated catalogue, the source of truth
 // for authored prose (testing.md §"Generated copy and shared constants").
@@ -71,7 +71,7 @@ describe('examine on an NPC (describeTarget)', () => {
   it('P-EXAMINE-NPC-STATEDESC-01: x and look at print the NPC stateDesc for its current state, not a fixed initial line', () => {
     const state = authoredState({
       roomId: 'room-arrival',
-      npcs: { [AI_ID]: authoredNpc(AI_ID, { stateId: AI_GRUDGING }) },
+      npcs: { [AI_ID]: authoredNpc(AI_ID, { stateId: AI_RELUCTANT_GUIDE }) },
     });
     const before = snapshot(state);
     const { game } = authoredGame({ state });
@@ -80,8 +80,8 @@ describe('examine on an NPC (describeTarget)', () => {
     const long = game.submit('look at ai');
     const batches = [...short, ...long];
 
-    expect(eventMessages(short)).toEqual([stateDescOf(AI_GRUDGING)]);
-    expect(eventMessages(long)).toEqual([stateDescOf(AI_GRUDGING)]);
+    expect(eventMessages(short)).toEqual([stateDescOf(AI_RELUCTANT_GUIDE)]);
+    expect(eventMessages(long)).toEqual([stateDescOf(AI_RELUCTANT_GUIDE)]);
     expect(batches.filter((event) => event.type === 'npc-spoke')).toHaveLength(
       0,
     );

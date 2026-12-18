@@ -14,6 +14,7 @@ import {
   makeEnvelope,
   makeStateDto,
 } from '../fixtures/persistence';
+import { instructionFields } from '../fixtures/instruction';
 import {
   CURSOR_KEY,
   SequenceRandom,
@@ -50,7 +51,7 @@ function seededSlotStorage(invalidText: string): MemoryStorage {
 }
 
 describe('SaveManager slot contracts', () => {
-  it('S-01: a fresh manual write stores the v1 envelope with the clock timestamp and no extra field', async () => {
+  it('S-01: a fresh manual write stores the v1 envelope with the clock timestamp and the canonical envelope fields', async () => {
     const storage = new MemoryStorage();
     const manager = await loadSlotsManager(slotDependencies(storage));
     const state = makeStateDto();
@@ -376,8 +377,9 @@ describe('SaveManager slot contracts', () => {
       string,
       unknown
     >;
+    const directiveKeys = Object.keys(instructionFields());
     expect(new Set(Object.keys(parsed))).toEqual(
-      new Set(['version', 'savedAt', 'state']),
+      new Set(['version', 'savedAt', 'state', ...directiveKeys]),
     );
     expect(parsed['version']).toBe(1);
     expect(manager.loadSlot('manual', 1)).toEqual({

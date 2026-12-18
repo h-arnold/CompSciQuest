@@ -21,6 +21,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "sync:vibe": "node tools/sync-vibe.ts",
+    "generate:save-directive": "node tools/enhancement/generate-save-directive.mjs",
     "content:validate": "node tools/content/cli.ts validate",
     "content:scaffold": "node tools/content/cli.ts scaffold",
     "content:generate": "node tools/content/cli.ts generate",

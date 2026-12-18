@@ -168,10 +168,6 @@ actorStates:
     stateDesc: >-
       A shape made from the attendance record waits for you. It looks pleased to
       see you. You're owed a proper welcome, and it means to give you one.
-  - id: actorstate-ai-grudging
-    stateDesc: >-
-      The revised entry is being written again in your favour. It'll go through
-      every line, happily, if you ask.
 conversationTopics:
   - id: topic-ai-why-here
     actorId: npc-the-ai

@@ -3344,23 +3344,10 @@
       }
     },
     {
-      "id": "content_actorstate_ai_grudging",
-      "label": "actorstate-ai-grudging",
-      "source_file": "src/content/authored/actor-states.ts",
-      "source_location": "L42",
-      "file_type": "code",
-      "_origin": "derived",
-      "metadata": {
-        "node_type": "actor-state",
-        "card_path": "entry-interface/npcs.yaml",
-        "area_id": "entry-interface"
-      }
-    },
-    {
       "id": "content_actorstate_custodian_ready",
       "label": "actorstate-custodian-ready",
       "source_file": "src/content/authored/actor-states.ts",
-      "source_location": "L43",
+      "source_location": "L42",
       "file_type": "code",
       "_origin": "derived",
       "metadata": {

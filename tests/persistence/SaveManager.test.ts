@@ -50,11 +50,7 @@ describe('SaveManager persistence contracts', () => {
     const dto = manager.buildDto(state);
     const text = JSON.stringify(dto);
 
-    expect(JSON.parse(text)).toEqual({
-      version: 1,
-      savedAt: FIXED_ISO,
-      state,
-    });
+    expect(JSON.parse(text)).toEqual(makeEnvelope(state));
     expect(dto.state).toEqual(state);
   });
 

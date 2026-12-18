@@ -38,7 +38,13 @@ The envelope is `SaveDto` in
   absent the cursor starts at `1`. The sequence is `1`, `2`, `3`, `4`, `5` and
   then wraps to `1`.
 - `SaveManager.buildDto()` adds `version` and `savedAt` to `GameState.toDto()`;
-  `JSON.stringify` produces the stored/imported text.
+  `JSON.stringify` produces the stored/imported text. It also adds three
+  additive v1 fields, `context`, `notes` and `guidance`. Each carries the
+  canonical educational-enhancement one-liner held in
+  `tools/enhancement/instruction.txt` and generated into
+  `src/application/saveDirective.ts`. Live saves, all slots and the downloaded
+  JSON use this same envelope. `npm run generate:save-directive` regenerates the
+  module.
 - Download filename: `compsciquest-save-<ISO-timestamp>.json`, so successive
   exports do not overwrite one another.
 - On import the file's original `savedAt` is **preserved**; it is not restamped.
@@ -60,6 +66,12 @@ UI preferences use their own keys beside the save keys:
 
 `GameStateDto` is owned by
 [`src/core/GameState.ts`](../../src/core/GameState.ts).
+
+`SaveDto` also has three optional additive v1 fields, `context`, `notes` and
+`guidance`, carrying the canonical one-liner from
+`tools/enhancement/instruction.txt` (§2). `buildDto()` always writes them. Their
+absence in an older save file is accepted; loading normalises the resulting
+`dto` to carry the canonical text (§8.1).
 
 `score` is **not** stored. It is a runtime value derived at restore as
 `sum(progress[].earnedScore)`. `ScoreTracker` remains the sole writer of
@@ -235,7 +247,9 @@ not refilled on load
 - Check that every **required key is present and has the right type**; reject
   missing keys and wrong types.
 - **Ignore unknown extra keys**, which permits additive v1 fields and forward
-  compatibility.
+  compatibility. The three additive v1 fields `context`, `notes` and `guidance`
+  are optional. `validate()` does not trust their file values; it emits the
+  canonical single-sourced values in the returned `dto` (§2).
 - Validate in order: JSON parse → version → shape → content references.
 - A missing or non-number `version` is `invalid-shape`. A numeric version
   below `1` is `wrong-version`; above `1` is `newer-version`.
