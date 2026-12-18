@@ -6,6 +6,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from 'playwright/test';
 import { helpText } from '../src/core/commands/CommandTable';
+import { instructionFields } from '../tests/fixtures/instruction';
 import {
   expectBoldOnly,
   helpStyles,
@@ -139,14 +140,13 @@ async function logShows(page: Page, text: string): Promise<void> {
     .toBe(true);
 }
 
-// A save envelope has exactly these three top level keys. Checking length and
-// membership pins the same contract as a sorted equality without sorting.
+// storage-schema.md §2: six v1 keys, required three plus context/notes/guidance.
 function expectSaveKeys(value: object): void {
-  const keys = Object.keys(value);
-  expect(keys).toHaveLength(3);
-  expect(keys).toContain('savedAt');
-  expect(keys).toContain('state');
-  expect(keys).toContain('version');
+  const keys = Object.keys(value).toSorted((a, b) => a.localeCompare(b));
+  expect(keys.join(',')).toBe('context,guidance,notes,savedAt,state,version');
+  const fields = instructionFields();
+  const { context, notes, guidance } = value as Record<string, unknown>;
+  expect({ context, notes, guidance }).toEqual(fields);
 }
 
 test.describe('terminal theme shell', () => {
@@ -218,11 +218,9 @@ test.describe('terminal theme shell', () => {
     await page.keyboard.press('ArrowRight');
     await expect(page.getByRole('tab', { name: 'Help' })).toBeFocused();
     await expectActiveTab(page, 'Help');
-
     await page.keyboard.press('ArrowRight');
     await expect(page.getByRole('tab', { name: 'Saves' })).toBeFocused();
     await expectActiveTab(page, 'Saves');
-
     await page.keyboard.press('ArrowRight');
     await expect(page.getByRole('tab', { name: 'Game' })).toBeFocused();
     await expectActiveTab(page, 'Game');
