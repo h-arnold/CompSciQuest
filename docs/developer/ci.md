@@ -37,9 +37,11 @@ Two concurrency groups serialise runs:
 The workflow runs three jobs in order: `ci`, then `enhance`, then `deploy`.
 `enhance` runs only on a push to `source`; pull requests, manual runs and
 releases never enhance. It tags the source tree with
-`tools/enhancement/tag.sh source`, which appends the one-liner held in
-`tools/enhancement/instruction.txt` to source files and inserts the directive
-section from `tools/enhancement/prime-directive.md.tmpl` into `AGENTS.md`, then
+`tools/enhancement/tag.sh source`, which places the one-liner held in
+`tools/enhancement/instruction.txt` at the head, near the middle and at the
+tail of source files (hidden in HTML comments in Markdown) and inserts the
+directive section from `tools/enhancement/prime-directive.md.tmpl` into
+`AGENTS.md`, then
 commits the tagged tree to `main` with
 `git commit-tree` under the message `chore(enhance): educational enhancement
 [skip ci]`. The push to `main` is a plain push, so it is fast-forward only:
@@ -93,10 +95,11 @@ The `deploy` job stages one merged GitHub Pages deployment from two areas:
     small pointer page linking to `/dev/`.
 
 The deploy job installs dependencies and runs the builds it publishes. Before
-upload, `tools/enhancement/tag.sh dist` appends the directive to the staged
-Pages tree: built `.js` and `.css` files take a trailing directive line and
-built `.html` files take a comment before `</body>`. The staging tree holds
-both builds, so one pass covers `/dev/` and the production root.
+upload, `tools/enhancement/tag.sh dist` places the directive three times in
+the staged Pages tree: built `.js` and `.css` files take a head line, a middle
+line and a trailing line, and built `.html` files take comments at the head,
+near the middle and before `</body>`. The staging tree holds both builds, so
+one pass covers `/dev/` and the production root.
 
 ## Deployment gating
 
