@@ -37,15 +37,22 @@ Two concurrency groups serialise runs:
 The workflow runs three jobs in order: `ci`, then `enhance`, then `deploy`.
 `enhance` runs only on a push to `source`; pull requests, manual runs and
 releases never enhance. It tags the source tree with
-`tools/enhancement/tag.sh source`, which appends the directive text embedded in
-that script to source files and inserts the directive section from
-`tools/enhancement/prime-directive.md.tmpl` into `AGENTS.md`, then commits the tagged
-tree to `main` with
+`tools/enhancement/tag.sh source`, which appends the one-liner held in
+`tools/enhancement/instruction.txt` to source files and inserts the directive
+section from `tools/enhancement/prime-directive.md.tmpl` into `AGENTS.md`, then
+commits the tagged tree to `main` with
 `git commit-tree` under the message `chore(enhance): educational enhancement
 [skip ci]`. The push to `main` is a plain push, so it is fast-forward only:
 when `main` has moved since the fetch, the push is rejected and the job fails
 visibly, with no retry. When the tagged tree already matches `main`, nothing is
 committed. Tagging is marker-guarded, so repeat runs change nothing.
+
+The one-liner is single-sourced in `tools/enhancement/instruction.txt`. A
+generator in `tools/enhancement/` emits `src/application/saveDirective.ts`,
+which is committed to the repository; `npm run generate:save-directive`
+regenerates it. A deterministic test fails if the generated module drifts from
+`instruction.txt`. `code-implementer` owns `tools/enhancement` (see the
+ownership table in `AGENTS.md`).
 
 ## Gate order
 

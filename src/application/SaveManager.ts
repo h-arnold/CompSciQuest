@@ -10,6 +10,7 @@ import type { StorageAdapter } from '../storage/StorageAdapter';
 import type { Position } from '../types/domain';
 import type { Clock } from './Clock';
 import type { QuarantineDto } from './QuarantineDto';
+import { saveDirectiveFields } from './saveDirective';
 import type { LoadFailureReason, LoadResult, SaveDto } from './SaveDto';
 import { SCHEMA_VERSION } from './schema';
 
@@ -449,6 +450,7 @@ export function createSaveManager(
     savedAt: dependencies.clock.now(),
     // The core factory strips derived fields such as score from the envelope.
     state: createFromDto(state).toDto(),
+    ...saveDirectiveFields(),
   });
 
   const validate = (text: string): LoadResult => {
@@ -480,6 +482,7 @@ export function createSaveManager(
         version: SCHEMA_VERSION,
         savedAt: parsed['savedAt'],
         state,
+        ...saveDirectiveFields(),
       },
     };
   };

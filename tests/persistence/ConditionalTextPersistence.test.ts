@@ -25,7 +25,7 @@ import {
   lookMessageOf,
   roomEnteredOf,
 } from '../fixtures/conditionalRooms';
-import { catalogueOf } from '../fixtures/persistence';
+import { catalogueOf, makeEnvelope } from '../fixtures/persistence';
 
 const PERSIST_ITEM_ID = 'item-ct-persist-lamp';
 const ROOM_VARIANT = 'Same room, lamp lit.';
@@ -134,11 +134,9 @@ describe('conditional text persistence (feature-32 S5a)', () => {
 
     // Inspect the DTO the real save path produced, via readSave.
     const { dto } = readSave(game, storage);
-    expect(Object.keys(dto).toSorted((a, b) => a.localeCompare(b))).toEqual([
-      'savedAt',
-      'state',
-      'version',
-    ]);
+    expect(Object.keys(dto).toSorted((a, b) => a.localeCompare(b))).toEqual(
+      Object.keys(makeEnvelope()).toSorted((a, b) => a.localeCompare(b)),
+    );
     expect(dto.version).toBe(1);
     expect(
       Object.keys(dto.state).toSorted((a, b) => a.localeCompare(b)),

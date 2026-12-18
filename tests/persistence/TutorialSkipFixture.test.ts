@@ -22,6 +22,7 @@ import {
   FixedClock,
   MemoryStorage,
 } from '../fixtures/persistence';
+import { instructionFields } from '../fixtures/instruction';
 
 const HUB_ROOM_ID = 'room-network-hub';
 // The single flag the ward completion sets (puzzle-calibrate-assistance
@@ -132,11 +133,17 @@ describe('tutorial-complete save fixture', () => {
     });
     const dto = expectOk(saveManager.validate(FIXTURE_TEXT));
     const restored = asRuntime(saveManager.restore(dto));
-    expect(saveManager.buildDto(restored.toDto())).toEqual(FIXTURE);
+    expect(saveManager.buildDto(restored.toDto())).toEqual({
+      ...FIXTURE,
+      ...instructionFields(),
+    });
   });
 
   it('equals the state the game persistence code derives', () => {
-    expect(deriveSkipEnvelope()).toEqual(FIXTURE);
+    expect(deriveSkipEnvelope()).toEqual({
+      ...FIXTURE,
+      ...instructionFields(),
+    });
   });
 
   it('keeps the full live shape the command resolver needs', () => {

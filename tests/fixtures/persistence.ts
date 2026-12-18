@@ -23,6 +23,7 @@ import type { Random } from '../../src/core/Random';
 import type { SpecTopic } from '../../src/core/scoring/SpecTopic';
 import type { SpecTopicCatalogue } from '../../src/core/scoring/SpecTopicCatalogue';
 import type { StorageAdapter } from '../../src/storage/StorageAdapter';
+import { instructionFields } from './instruction';
 import { localBundle } from './localBundle';
 
 export const FIXED_ISO = '2026-11-24T12:06:00.000Z';
@@ -203,7 +204,7 @@ export function makeEnvelope(
   state: GameStateDto = makeStateDto(),
   savedAt: string = FIXED_ISO,
 ): SaveDto {
-  return { version: 1, savedAt, state };
+  return { version: 1, savedAt, state, ...instructionFields() };
 }
 
 export function makeRuntimeState(
@@ -225,7 +226,12 @@ export function makeRuntimeState(
 }
 
 export function envelopeText(state: object): string {
-  return JSON.stringify({ version: 1, savedAt: FIXED_ISO, state });
+  return JSON.stringify({
+    version: 1,
+    savedAt: FIXED_ISO,
+    state,
+    ...instructionFields(),
+  });
 }
 
 // I23-VALIDATION builders: each DTO is shape-valid with exactly one dangling

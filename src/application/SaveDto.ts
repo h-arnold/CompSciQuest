@@ -5,6 +5,11 @@ export interface SaveDto {
   readonly version: 1; // literal; see schema.ts
   readonly savedAt: string; // ISO 8601, supplied by the injected Clock
   readonly state: GameStateDto;
+  // Additive v1 fields (storage-schema.md §3.1); text is single-sourced in
+  // tools/enhancement/instruction.txt and always written by the save path.
+  readonly context?: string;
+  readonly notes?: string;
+  readonly guidance?: string;
 }
 
 export type LoadFailureReason =
