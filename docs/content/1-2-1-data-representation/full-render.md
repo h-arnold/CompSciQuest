@@ -70,7 +70,7 @@ The stair up climbs to the switch gallery, where the relay clicks run \
 faster. West goes back to the concourse. Covered here: 1.2.1 Data \
 types, including representation, storage and compression.
 
-Exit west: The Lexicon Dome (room-1-2-concourse)
+Exit west: room-1-2-concourse (room-1-2-concourse)
 Exit up: The Switch Gallery (room-switch-gallery)
 
 **Items**
@@ -3301,7 +3301,7 @@ size. West stands the dark port to the concourse. The way out returns \
 to the hall.
 
 Exit out: The Relay Hall (room-relay-hall)
-Exit west: The Lexicon Dome (room-1-2-concourse)
+Exit west: room-1-2-concourse (room-1-2-concourse)
 Preconditions: flag `archive-packed` set
 Blocked: The west port stays dark. The archive is not packed.
 State open: West port open to the concourse
