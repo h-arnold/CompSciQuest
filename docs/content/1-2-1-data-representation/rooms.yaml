@@ -54,65 +54,20 @@ rooms:
     title: The Relay Dock
     description:
       default: |-
-        Heat haze off the racks and faster clicks from above. The bay smells \
-        of warm dust and old cable. Behind a brass \
-        rail a ${scenery:scenery-relay-dock-lift} stands shut and parked, its \
-        gate breathing warm air through a gap in the mesh. The \
-        ${item:item-paper-tape} loops along the wall in a loose run, its newest \
-        strip headed CROESO, a welcome for anyone who arrives. Below the \
-        greeting your own name is printed, and halfway through it the letters \
-        crowd and stop, as if the feed gave up on you. A \
-        ${scenery:scenery-relay-dock-bench} stands under the bay arch, its wood \
-        worn pale where hands have rested. A brass \
-        ${item:item-clock-key} lies on the seat with a paper tag reading For \
-        the master switch above. A steel \
-        ${item:item-assistance-interface-plaque} is bolted under the arch on \
-        four rusted bolts, one corner painted over so often the paint stands \
-        proud.
+        Heat haze off the racks and faster clicks from above. The bay smells of warm dust and old cable. Behind a brass rail a ${scenery:scenery-relay-dock-lift} stands shut and parked, its gate breathing warm air through a gap in the mesh. The ${item:item-paper-tape} loops along the wall in a loose run, its newest strip headed CROESO, a welcome for anyone who arrives. Below the greeting your own name is printed, and halfway through it the letters crowd and stop, as if the feed gave up on you. A ${scenery:scenery-relay-dock-bench} stands under the bay arch, its wood worn pale where hands have rested. A brass ${item:item-clock-key} lies on the seat with a paper tag reading For the master switch above. A steel ${item:item-assistance-interface-plaque} is bolted under the arch on four rusted bolts, one corner painted over so often the paint stands proud.
 
-        The stair up climbs to the switch gallery, where the relay clicks run \
-        faster. West goes back to the concourse. Covered here: 1.2.1 Data \
-        types, including representation, storage and compression.
+        The stair up climbs to the switch gallery, where the relay clicks run faster. West goes back to the concourse. Covered here: 1.2.1 Data types, including representation, storage and compression.
       variants:
         - when: { kind: flag-set, flag: archive-packed }
           text: |-
-            The racks have cooled, and the clicks from above have settled. The \
-            bay smells of cool metal and clean paper, and a faint draft turns \
-            the tape's loose end. Behind a brass rail a \
-            ${scenery:scenery-relay-dock-lift} stands \
-            shut and parked, its gate breathing cool air through a gap in the \
-            mesh. The ${item:item-paper-tape} loops along the wall in a loose \
-            run, its newest strip headed CROESO, a welcome for anyone who \
-            arrives. This time the arrival line finishes whole. Your entry \
-            reads entire beside a restored entry printed under the name Rhys, \
-            and the paper smells of fresh ink instead of hot dust. A \
-            ${scenery:scenery-relay-dock-bench} stands under the bay arch, its \
-            wood worn pale where hands have rested, and a steel \
-            ${item:item-assistance-interface-plaque} stays bolted on four \
-            rusted bolts.
+            The racks have cooled, and the clicks from above have settled. The bay smells of cool metal and clean paper, and a faint draft turns the tape's loose end. Behind a brass rail a ${scenery:scenery-relay-dock-lift} stands shut and parked, its gate breathing cool air through a gap in the mesh. The ${item:item-paper-tape} loops along the wall in a loose run, its newest strip headed CROESO, a welcome for anyone who arrives. This time the arrival line finishes whole. Your entry reads entire beside Bit's restored entry, printed under his real name Rhys, and the paper smells of fresh ink instead of hot dust. A ${scenery:scenery-relay-dock-bench} stands under the bay arch, its wood worn pale where hands have rested, and a steel ${item:item-assistance-interface-plaque} stays bolted on four rusted bolts.
 
-            The stair up climbs to the switch gallery. West goes back to the \
-            concourse. Covered here: 1.2.1 Data types, including \
-            representation, storage and compression.
+            The stair up climbs to the switch gallery. West goes back to the concourse. Covered here: 1.2.1 Data types, including representation, storage and compression.
         - when: { kind: has-item, itemId: item-clock-key }
           text: |-
-            Heat haze off the racks and faster clicks from above. The bay smells \
-            of warm dust and old cable. Behind a brass \
-            rail a ${scenery:scenery-relay-dock-lift} stands shut and parked, its \
-            gate breathing warm air through a gap in the mesh. The \
-            ${item:item-paper-tape} loops along the wall in a loose run, its newest \
-            strip headed CROESO, a welcome for anyone who arrives. Below the \
-            greeting your own name is printed, and halfway through it the letters \
-            crowd and stop, as if the feed gave up on you. A \
-            ${scenery:scenery-relay-dock-bench} stands under the bay arch, its wood \
-            worn pale where hands have rested. A steel \
-            ${item:item-assistance-interface-plaque} is bolted under the arch on \
-            four rusted bolts, one corner painted over so often the paint stands \
-            proud.
+            Heat haze off the racks and faster clicks from above. The bay smells of warm dust and old cable. Behind a brass rail a ${scenery:scenery-relay-dock-lift} stands shut and parked, its gate breathing warm air through a gap in the mesh. The ${item:item-paper-tape} loops along the wall in a loose run, its newest strip headed CROESO, a welcome for anyone who arrives. Below the greeting your own name is printed, and halfway through it the letters crowd and stop, as if the feed gave up on you. A ${scenery:scenery-relay-dock-bench} stands under the bay arch, its wood worn pale where hands have rested. A steel ${item:item-assistance-interface-plaque} is bolted under the arch on four rusted bolts, one corner painted over so often the paint stands proud.
 
-            The stair up climbs to the switch gallery, where the relay clicks run \
-            faster. West goes back to the concourse. Covered here: 1.2.1 Data \
-            types, including representation, storage and compression.
+            The stair up climbs to the switch gallery, where the relay clicks run faster. West goes back to the concourse. Covered here: 1.2.1 Data types, including representation, storage and compression.
     topicIds: []
     exits:
       - { direction: west, to: room-1-2-concourse }
@@ -154,50 +109,15 @@ rooms:
     title: The Switch Gallery
     description:
       default: |-
-        Heat haze off the racks and faster clicks. The air smells of hot dust \
-        and warm brass. A \
-        ${scenery:scenery-switch-gallery-rail} runs the length of the gallery, \
-        polished warm by hands. Beside it a ${item:item-training-bit-switch} \
-        flops loosely on a ${scenery:scenery-switch-gallery-stand} screwed to \
-        the rail, between two marks, on and off, its brass ball handle \
-        polished by thumbs. Tucked into a \
-        ${scenery:scenery-switch-gallery-bin} at your feet, stamped strips \
-        curl, one blank and flaking at the top, the rest crowded with old \
-        switch counts. The ${npc:npc-relay-engineer} stands at the \
-        ${scenery:scenery-switch-gallery-master}, one hand near the \
-        ${item:item-master-switch-lever}. A \
-        ${scenery:scenery-switch-gallery-case} glazed against the wall holds a \
-        label from the days of vacuum tubes, its glass clouded along the top \
-        edge, and its ${scenery:scenery-switch-gallery-card} explains that each \
-        transistor is a tiny switch deciding whether a line carries a one or a \
-        zero. Modern switches arrive packed onto chips.
+        Heat haze off the racks and faster clicks. The air smells of hot dust and warm brass. A ${scenery:scenery-switch-gallery-rail} runs the length of the gallery, polished warm by hands. Beside it a ${item:item-training-bit-switch} flops loosely on a ${scenery:scenery-switch-gallery-stand} screwed to the rail, between two marks, on and off, its brass ball handle polished by thumbs. Tucked into a ${scenery:scenery-switch-gallery-bin} at your feet, stamped strips curl, one blank and flaking at the top, the rest crowded with old switch counts. The ${npc:npc-relay-engineer} stands at the ${scenery:scenery-switch-gallery-master}, one hand near the ${item:item-master-switch-lever}. A ${scenery:scenery-switch-gallery-case} glazed against the wall holds a label from the days of vacuum tubes, its glass clouded along the top edge, and its ${scenery:scenery-switch-gallery-card} explains that each transistor is a tiny switch deciding whether a line carries a one or a zero. Modern switches arrive packed onto chips.
 
-        Above the lever a ${scenery:scenery-switch-gallery-stair} climbs to the \
-        relay hall, and the way down returns to the dock.
+        Above the lever a ${scenery:scenery-switch-gallery-stair} climbs to the relay hall, and the way down returns to the dock.
       variants:
         - when: { kind: flag-set, flag: gallery-cooled }
           text: |-
-            The racks have cooled, and the clicks have settled to a dry tick. \
-            The air smells of cool dust and clean brass, and the bin strips lie \
-            still. A ${scenery:scenery-switch-gallery-rail} runs the length of \
-            the gallery, polished warm by hands. Beside it a \
-            ${item:item-training-bit-switch} flops loosely on a \
-            ${scenery:scenery-switch-gallery-stand} screwed to the rail, \
-            between two marks, on and off. Tucked into a \
-            ${scenery:scenery-switch-gallery-bin} at your feet, stamped strips \
-            curl, one blank and flaking at the top. The \
-            ${npc:npc-relay-engineer} stands at the \
-            ${scenery:scenery-switch-gallery-master} with his log closed and a \
-            satisfied set to his shoulders, one hand near the \
-            ${item:item-master-switch-lever}. A \
-            ${scenery:scenery-switch-gallery-case} glazed against the wall \
-            holds a label from the days of vacuum tubes, and its \
-            ${scenery:scenery-switch-gallery-card} explains that each \
-            transistor is a tiny switch deciding whether a line carries a one \
-            or a zero. Modern switches arrive packed onto chips.
+            The racks have cooled, and the clicks have settled to a dry tick. The air smells of cool dust and clean brass, and the bin strips lie still. A ${scenery:scenery-switch-gallery-rail} runs the length of the gallery, polished warm by hands. Beside it a ${item:item-training-bit-switch} flops loosely on a ${scenery:scenery-switch-gallery-stand} screwed to the rail, between two marks, on and off. Tucked into a ${scenery:scenery-switch-gallery-bin} at your feet, stamped strips curl, one blank and flaking at the top. The ${npc:npc-relay-engineer} stands at the ${scenery:scenery-switch-gallery-master} with his log closed and a satisfied set to his shoulders, one hand near the ${item:item-master-switch-lever}. A ${scenery:scenery-switch-gallery-case} glazed against the wall holds a label from the days of vacuum tubes, and its ${scenery:scenery-switch-gallery-card} explains that each transistor is a tiny switch deciding whether a line carries a one or a zero. Modern switches arrive packed onto chips.
 
-            Above the lever a ${scenery:scenery-switch-gallery-stair} climbs \
-            to the relay hall, and the way down returns to the dock.
+            Above the lever a ${scenery:scenery-switch-gallery-stair} climbs to the relay hall, and the way down returns to the dock.
     topicIds: [switch-to-bit]
     exits:
       - { direction: down, to: room-relay-dock }
@@ -269,78 +189,122 @@ rooms:
     title: The Relay Hall
     description:
       default: |-
-        An old stencilled word on the ${scenery:scenery-relay-hall-shaft} reads \
-        Tŵr, tower. Five ${item:item-bin-rack} stand open in a row under the \
-        shaft, each bin labelled on a flaking \
-        ${scenery:scenery-relay-hall-shelf}, and every label has lifted at one \
-        corner. The bins smell of ink and warm dust. A draft moves the flaking \
-        labels. A folded ${item:item-type-legend} card is propped against the \
-        first bin, and a ${item:item-comic-sans-cartridge} hums in its paper \
-        sleeve beside it. A \
-        ${item:item-compliance-notice} on the wall calls unauthorised font use \
-        a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the floor \
-        shows five ways out, its brass names worn smooth at the edges.
+        An old stencilled word on the ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five ${item:item-bin-rack} stand open in a row under the shaft, each bin labelled on a flaking ${scenery:scenery-relay-hall-shelf}, and every label has lifted at one corner. The bins smell of ink and warm dust. A draft moves the flaking labels. A folded ${item:item-type-legend} card is propped against the first bin, and a ${item:item-comic-sans-cartridge} hums in its paper sleeve beside it. A ${item:item-compliance-notice} on the wall calls unauthorised font use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the floor shows five ways out, its brass names worn smooth at the edges.
 
-        Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} \
-        holds a pinned strip of tape. It reads A stuck lamp drips carried ones \
-        into a tray. Beside the south arch a notice reads Labels flake. Shelf \
-        labels must be sealed with the capacity rule. \
-        ${npc:npc-predecessor} stands by the \
-        ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the bins \
-        the ${npc:npc-bin-warden} watches the samples and says, 'Right bin, \
-        right sample.' The stair down to the switch gallery stands open behind \
-        you.
+        Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} holds a pinned strip of tape. It reads A stuck lamp drips carried ones into a tray. Beside the south arch a notice reads Labels flake. Shelf labels must be sealed with the capacity rule. A small yellow feather shows above Bit's ${item:item-bit-pocket}. ${npc:npc-predecessor} stands by the ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the bins the ${npc:npc-bin-warden} watches the samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open behind you.
       variants:
         - when:
             kind: all
             of:
-              - { kind: has-item, itemId: item-comic-sans-cartridge }
+              - { kind: flag-set, flag: unlocked:item-bit-pocket }
+              - { kind: flag-set, flag: type-sorted }
+          text: |-
+            An old stencilled word on the ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five ${item:item-bin-rack} stand open in a row under the shaft, each bin labelled on a flaking ${scenery:scenery-relay-hall-shelf}. The bins smell of ink and warm dust. The shelf wood is pale where labels have lifted, and a draft turns one loose corner. The samples sit sorted under their kinds, and your file sits under its true type. A ${item:item-compliance-notice} on the wall calls unauthorised font use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the floor shows five ways out, its brass names worn smooth at the edges.
+
+            Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} holds a pinned strip of old tape. Beside the south arch a notice reads Labels flake. Shelf labels must be sealed with the capacity rule. Bit's ${item:item-bit-pocket} hangs empty. ${npc:npc-predecessor} stands by the ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the bins the ${npc:npc-bin-warden} watches the sorted samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open behind you.
+        - when:
+            kind: all
+            of:
+              - kind: not
+                of: { kind: flag-set, flag: unlocked:item-bit-pocket }
+              - { kind: flag-set, flag: type-sorted }
+          text: |-
+            An old stencilled word on the ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five ${item:item-bin-rack} stand open in a row under the shaft, each bin labelled on a flaking ${scenery:scenery-relay-hall-shelf}. The bins smell of ink and warm dust. The shelf wood is pale where labels have lifted, and a draft turns one loose corner. The samples sit sorted under their kinds, and your file sits under its true type. A ${item:item-compliance-notice} on the wall calls unauthorised font use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the floor shows five ways out, its brass names worn smooth at the edges.
+
+            Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} holds a pinned strip of old tape. Beside the south arch a notice reads Labels flake. Shelf labels must be sealed with the capacity rule. A small yellow feather shows above Bit's ${item:item-bit-pocket}. ${npc:npc-predecessor} stands by the ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the bins the ${npc:npc-bin-warden} watches the sorted samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open behind you.
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: unlocked:item-bit-pocket }
               - kind: not
                 of: { kind: flag-set, flag: type-sorted }
+              - { kind: has-item, itemId: item-type-legend }
+              - { kind: has-item, itemId: item-comic-sans-cartridge }
           text: |-
-            An old stencilled word on the \
-            ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five \
-            ${item:item-bin-rack} stand open in a row under the shaft, each bin \
-            labelled on a flaking ${scenery:scenery-relay-hall-shelf}, and every \
-            label has lifted at one corner. The bins smell of ink and warm dust. \
-            A draft moves the flaking labels. A \
-            ${item:item-compliance-notice} on the wall calls unauthorised font \
-            use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the \
-            floor shows five ways out, its brass names worn smooth at the edges.
+            An old stencilled word on the ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five ${item:item-bin-rack} stand open in a row under the shaft, each bin labelled on a flaking ${scenery:scenery-relay-hall-shelf}, and every label has lifted at one corner. The bins smell of ink and warm dust. A draft moves the flaking labels. A ${item:item-compliance-notice} on the wall calls unauthorised font use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the floor shows five ways out, its brass names worn smooth at the edges.
 
-            Beside the north arch a shallow \
-            ${scenery:scenery-relay-hall-tray} holds a pinned strip of tape. It \
-            reads A stuck lamp drips carried ones into a tray. Beside the south \
-            arch a notice reads Labels flake. Shelf labels must be sealed with \
-            the capacity rule. ${npc:npc-predecessor} stands by the \
-            ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the \
-            bins the ${npc:npc-bin-warden} watches the samples and says, 'Right \
-            bin, right sample.' The stair down to the switch gallery stands open \
-            behind you.
-        - when: { kind: flag-set, flag: type-sorted }
+            Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} holds a pinned strip of tape. It reads A stuck lamp drips carried ones into a tray. Beside the south arch a notice reads Labels flake. Shelf labels must be sealed with the capacity rule. Bit's ${item:item-bit-pocket} hangs empty. ${npc:npc-predecessor} stands by the ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the bins the ${npc:npc-bin-warden} watches the samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open behind you.
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: unlocked:item-bit-pocket }
+              - kind: not
+                of: { kind: flag-set, flag: type-sorted }
+              - { kind: has-item, itemId: item-type-legend }
+              - kind: not
+                of: { kind: has-item, itemId: item-comic-sans-cartridge }
           text: |-
-            An old stencilled word on the \
-            ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five \
-            ${item:item-bin-rack} stand open in a row under the shaft, each bin \
-            labelled on a flaking \
-            ${scenery:scenery-relay-hall-shelf}. The bins smell of ink and warm \
-            dust. The shelf wood is pale where labels have lifted, and a draft \
-            turns one loose corner. The samples sit sorted under their kinds, \
-            and your file sits under its true type. A \
-            ${item:item-compliance-notice} on the wall calls unauthorised font \
-            use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the \
-            floor shows five ways out, its brass names worn smooth at the \
-            edges.
+            An old stencilled word on the ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five ${item:item-bin-rack} stand open in a row under the shaft, each bin labelled on a flaking ${scenery:scenery-relay-hall-shelf}, and every label has lifted at one corner. The bins smell of ink and warm dust. A draft moves the flaking labels. A ${item:item-comic-sans-cartridge} hums in its paper sleeve beside the first bin. A ${item:item-compliance-notice} on the wall calls unauthorised font use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the floor shows five ways out, its brass names worn smooth at the edges.
 
-            Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} \
-            holds a pinned strip of old tape. Beside the south arch a notice \
-            reads Labels flake. Shelf labels must be sealed with the capacity \
-            rule. \
-            ${npc:npc-predecessor} stands by the \
-            ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the \
-            bins the ${npc:npc-bin-warden} watches the sorted samples and says, \
-            'Right bin, right sample.' The stair down to the switch gallery \
-            stands open behind you.
+            Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} holds a pinned strip of tape. It reads A stuck lamp drips carried ones into a tray. Beside the south arch a notice reads Labels flake. Shelf labels must be sealed with the capacity rule. Bit's ${item:item-bit-pocket} hangs empty. ${npc:npc-predecessor} stands by the ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the bins the ${npc:npc-bin-warden} watches the samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open behind you.
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: unlocked:item-bit-pocket }
+              - kind: not
+                of: { kind: flag-set, flag: type-sorted }
+              - kind: not
+                of: { kind: has-item, itemId: item-type-legend }
+              - { kind: has-item, itemId: item-comic-sans-cartridge }
+          text: |-
+            An old stencilled word on the ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five ${item:item-bin-rack} stand open in a row under the shaft, each bin labelled on a flaking ${scenery:scenery-relay-hall-shelf}, and every label has lifted at one corner. The bins smell of ink and warm dust. A draft moves the flaking labels. A folded ${item:item-type-legend} card is propped against the first bin. A ${item:item-compliance-notice} on the wall calls unauthorised font use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the floor shows five ways out, its brass names worn smooth at the edges.
+
+            Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} holds a pinned strip of tape. It reads A stuck lamp drips carried ones into a tray. Beside the south arch a notice reads Labels flake. Shelf labels must be sealed with the capacity rule. Bit's ${item:item-bit-pocket} hangs empty. ${npc:npc-predecessor} stands by the ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the bins the ${npc:npc-bin-warden} watches the samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open behind you.
+        - when:
+            kind: all
+            of:
+              - { kind: flag-set, flag: unlocked:item-bit-pocket }
+              - kind: not
+                of: { kind: flag-set, flag: type-sorted }
+              - kind: not
+                of: { kind: has-item, itemId: item-type-legend }
+              - kind: not
+                of: { kind: has-item, itemId: item-comic-sans-cartridge }
+          text: |-
+            An old stencilled word on the ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five ${item:item-bin-rack} stand open in a row under the shaft, each bin labelled on a flaking ${scenery:scenery-relay-hall-shelf}, and every label has lifted at one corner. The bins smell of ink and warm dust. A draft moves the flaking labels. A folded ${item:item-type-legend} card is propped against the first bin, and a ${item:item-comic-sans-cartridge} hums in its paper sleeve beside it. A ${item:item-compliance-notice} on the wall calls unauthorised font use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the floor shows five ways out, its brass names worn smooth at the edges.
+
+            Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} holds a pinned strip of tape. It reads A stuck lamp drips carried ones into a tray. Beside the south arch a notice reads Labels flake. Shelf labels must be sealed with the capacity rule. Bit's ${item:item-bit-pocket} hangs empty. ${npc:npc-predecessor} stands by the ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the bins the ${npc:npc-bin-warden} watches the samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open behind you.
+        - when:
+            kind: all
+            of:
+              - kind: not
+                of: { kind: flag-set, flag: unlocked:item-bit-pocket }
+              - kind: not
+                of: { kind: flag-set, flag: type-sorted }
+              - { kind: has-item, itemId: item-type-legend }
+              - { kind: has-item, itemId: item-comic-sans-cartridge }
+          text: |-
+            An old stencilled word on the ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five ${item:item-bin-rack} stand open in a row under the shaft, each bin labelled on a flaking ${scenery:scenery-relay-hall-shelf}, and every label has lifted at one corner. The bins smell of ink and warm dust. A draft moves the flaking labels. A ${item:item-compliance-notice} on the wall calls unauthorised font use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the floor shows five ways out, its brass names worn smooth at the edges.
+
+            Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} holds a pinned strip of tape. It reads A stuck lamp drips carried ones into a tray. Beside the south arch a notice reads Labels flake. Shelf labels must be sealed with the capacity rule. A small yellow feather shows above Bit's ${item:item-bit-pocket}. ${npc:npc-predecessor} stands by the ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the bins the ${npc:npc-bin-warden} watches the samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open behind you.
+        - when:
+            kind: all
+            of:
+              - kind: not
+                of: { kind: flag-set, flag: unlocked:item-bit-pocket }
+              - kind: not
+                of: { kind: flag-set, flag: type-sorted }
+              - { kind: has-item, itemId: item-type-legend }
+              - kind: not
+                of: { kind: has-item, itemId: item-comic-sans-cartridge }
+          text: |-
+            An old stencilled word on the ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five ${item:item-bin-rack} stand open in a row under the shaft, each bin labelled on a flaking ${scenery:scenery-relay-hall-shelf}, and every label has lifted at one corner. The bins smell of ink and warm dust. A draft moves the flaking labels. A ${item:item-comic-sans-cartridge} hums in its paper sleeve beside the first bin. A ${item:item-compliance-notice} on the wall calls unauthorised font use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the floor shows five ways out, its brass names worn smooth at the edges.
+
+            Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} holds a pinned strip of tape. It reads A stuck lamp drips carried ones into a tray. Beside the south arch a notice reads Labels flake. Shelf labels must be sealed with the capacity rule. A small yellow feather shows above Bit's ${item:item-bit-pocket}. ${npc:npc-predecessor} stands by the ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the bins the ${npc:npc-bin-warden} watches the samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open behind you.
+        - when:
+            kind: all
+            of:
+              - kind: not
+                of: { kind: flag-set, flag: unlocked:item-bit-pocket }
+              - kind: not
+                of: { kind: flag-set, flag: type-sorted }
+              - kind: not
+                of: { kind: has-item, itemId: item-type-legend }
+              - { kind: has-item, itemId: item-comic-sans-cartridge }
+          text: |-
+            An old stencilled word on the ${scenery:scenery-relay-hall-shaft} reads Tŵr, tower. Five ${item:item-bin-rack} stand open in a row under the shaft, each bin labelled on a flaking ${scenery:scenery-relay-hall-shelf}, and every label has lifted at one corner. The bins smell of ink and warm dust. A draft moves the flaking labels. A folded ${item:item-type-legend} card is propped against the first bin. A ${item:item-compliance-notice} on the wall calls unauthorised font use a breach. A ${scenery:scenery-relay-hall-diagram} inlaid in the floor shows five ways out, its brass names worn smooth at the edges.
+
+            Beside the north arch a shallow ${scenery:scenery-relay-hall-tray} holds a pinned strip of tape. It reads A stuck lamp drips carried ones into a tray. Beside the south arch a notice reads Labels flake. Shelf labels must be sealed with the capacity rule. A small yellow feather shows above Bit's ${item:item-bit-pocket}. ${npc:npc-predecessor} stands by the ${scenery:scenery-relay-hall-bench}, watching the bins. Beside the bins the ${npc:npc-bin-warden} watches the samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open behind you.
     topicIds: [data-types]
     exits:
       - { direction: down, to: room-switch-gallery }
@@ -419,77 +383,33 @@ rooms:
         cue: data-types, the five kinds at the bins. Welsh: Tŵr on the lift
         door, glossed as tower in narration, never a joke target. Bit stands
         present as the pupil the machine filed wrong, unnamed beyond his
-        tower nickname in player-facing prose.
+        tower nickname in player-facing prose until the finished tape names
+        Rhys as his restored entry. The yellow feather above his
+        coat pocket is the visible setup for the approved duck-handover
+        prompt, and the pocket opening and duck reveal remain the payoff.
       telegraph: A notice calls unauthorised font use a breach.
       clues:
         - A stuck lamp drips carried ones into a tray.
-        - A carried one is the extra one that moves into the next column.
-        - Every mark gets a number before it can travel.
-        - One corner is chipped, and grey dust clings to it.
         - Labels flake. Shelf labels must be sealed with the capacity rule.
-        - Without the wedge the measurement can drift, meaning it is measured inaccurately.
 
   - id: room-counting-deck
     title: The Counting Deck
     description:
       default: |-
-        A stuck lamp drips carried ones into a tray. A carried one is the extra \
-        one that moves into the next column. A ${item:item-carry-lamp} hangs \
-        above a ${scenery:scenery-counting-deck-tray} and lets drops fall one \
-        after another, each one ringing the tin. The tray's rim is worn bright \
-        under the drips. The deck smells of hot oil and chalk. The \
-        ${npc:npc-carry-surveyor} crouches at the bench marking place \
-        values on a ${item:item-tally-rod}, each twice the one before, and \
-        chalk marks one ${scenery:scenery-counting-deck-sleeve}. On the \
-        ${scenery:scenery-counting-deck-bench}, the surveyor's \
-        ${scenery:scenery-counting-deck-sheets} show denary 37 as binary \
-        100101, denary 213 as hexadecimal D5, and the pattern 10100101 grouped \
-        in fours as A5.
+        A stuck lamp drips carried ones into a tray. A carried one is the extra one that moves into the next column. A ${item:item-carry-lamp} hangs above a ${scenery:scenery-counting-deck-tray} and lets drops fall one after another, each one ringing the tin. The tray's rim is worn bright under the drips. The deck smells of hot oil and chalk. The ${npc:npc-carry-surveyor} crouches at the bench marking place values on a ${item:item-tally-rod}, each twice the one before, and chalk marks one ${scenery:scenery-counting-deck-sleeve}. On the ${scenery:scenery-counting-deck-bench}, the surveyor's ${scenery:scenery-counting-deck-sheets} lie beside his ${scenery:scenery-counting-deck-addition-sheet}.
 
-        The surveyor says, 'It is just a carry,' each time a drop lands in the \
-        tray. He wants the carry proved rather than guessed. Turn the tally \
-        rod to move the marker one groove before the east arch in the hall \
-        opens. The marker rests one groove short of the tray rim. The way \
-        south returns to the hall.
+        The surveyor says, 'It is just a carry,' each time a drop lands in the tray. He wants the carry proved rather than guessed. Turn the tally rod to move the marker one groove before the east arch in the hall opens. The marker rests one groove short of the tray rim. The way south returns to the hall.
       variants:
         - when: { kind: flag-set, flag: shift-demonstrated }
           text: |-
-            The lamp hangs still above the dry catch tray, its valve closed. A \
-            carried one is the extra one that moves into the next column. The \
-            tray's rim is worn bright, and no drop rings the tin. The deck \
-            smells of cool oil and chalk. The bench wood is warm under his \
-            hand, and chalk dust hangs in the air. The tray's damp rings are \
-            fading. A thin draught crosses the deck. The deck is still. The \
-            ${npc:npc-carry-surveyor} stands at the bench beside the \
-            ${item:item-tally-rod}, chalk in hand, each mark twice the one \
-            before. On the ${scenery:scenery-counting-deck-bench}, the \
-            surveyor's ${scenery:scenery-counting-deck-sheets} show denary 37 \
-            as binary 100101, denary 213 as hexadecimal D5, and the pattern \
-            10100101 grouped in fours as A5.
+            The lamp hangs still above the dry catch tray, its valve closed. A carried one is the extra one that moves into the next column. The tray's rim is worn bright, and no drop rings the tin. The deck smells of cool oil and chalk. The bench wood is warm under his hand, and chalk dust hangs in the air. The tray's damp rings are fading. A thin draught moves the chalk dust across the deck. The ${npc:npc-carry-surveyor} stands at the bench beside the ${item:item-tally-rod}, chalk in hand, each mark twice the one before. On the ${scenery:scenery-counting-deck-bench}, the surveyor's ${scenery:scenery-counting-deck-sheets} lie beside his ${scenery:scenery-counting-deck-addition-sheet}.
 
-            The surveyor says, 'It is just a carry,' and the dry tray does not \
-            answer. The marker now sits moved one groove along the rod. The \
-            tray rim stands clear. The east arch from the hall stands open, \
-            and the way south returns to the hall.
+            The surveyor says, 'It is just a carry,' and the dry tray does not answer. The marker now sits moved one groove along the rod. The tray rim stands clear. The east arch from the hall stands open, and the way south returns to the hall.
         - when: { kind: flag-set, flag: counting-done }
           text: |-
-            The lamp hangs still above the dry catch tray, its valve closed. A \
-            carried one is the extra one that moves into the next column. The \
-            tray's rim is worn bright, and no drop rings the tin. The deck \
-            smells of cool oil and chalk. The bench wood is warm under his \
-            hand, and chalk dust hangs in the air. The tray's damp rings are \
-            fading. A thin draught crosses the deck. The deck is still. The \
-            ${npc:npc-carry-surveyor} stands at the bench beside the \
-            ${item:item-tally-rod}, chalk in hand, each mark twice the one \
-            before. On the ${scenery:scenery-counting-deck-bench}, the \
-            surveyor's ${scenery:scenery-counting-deck-sheets} show denary 37 \
-            as binary 100101, denary 213 as hexadecimal D5, and the pattern \
-            10100101 grouped in fours as A5.
+            The lamp hangs still above the dry catch tray, its valve closed. A carried one is the extra one that moves into the next column. The tray's rim is worn bright, and no drop rings the tin. The deck smells of cool oil and chalk. The bench wood is warm under his hand, and chalk dust hangs in the air. The tray's damp rings are fading. A thin draught moves the chalk dust across the deck. The ${npc:npc-carry-surveyor} stands at the bench beside the ${item:item-tally-rod}, chalk in hand, each mark twice the one before. On the ${scenery:scenery-counting-deck-bench}, the surveyor's ${scenery:scenery-counting-deck-sheets} lie beside his ${scenery:scenery-counting-deck-addition-sheet}.
 
-            The surveyor says, 'It is just a carry,' and the dry tray does not \
-            answer. Turn the tally rod to move the marker one groove along \
-            the rod. The marker sits where he left it, and the way south \
-            returns to the hall.
+            The surveyor says, 'It is just a carry,' and the dry tray does not answer. Turn the tally rod to move the marker one groove along the rod. The marker sits where he left it, and the way south returns to the hall.
     topicIds: [number-conversion]
     exits:
       - { direction: south, to: room-relay-hall }
@@ -499,10 +419,15 @@ rooms:
         aliases: [worked sheets, sheets]
         description: >-
           The surveyor's worked sheets lie on the bench, thumbed soft at the
-          corners, showing denary 37 written in binary as 100101, worked by
-          dividing by two and reversing the remainders. Another shows denary
-          213 written in hexadecimal as D5, and a third groups 10100101 in
-          fours as A5.
+          corners, their grids blank but for a few faint chalk guides.
+      - id: scenery-counting-deck-addition-sheet
+        aliases: [addition sheet, sum sheet]
+        description: >-
+          A single sheet lies on the bench beside the worked sheets, ruled
+          into columns for a binary sum. At the top it reads: 1 + 1 = 10,
+          which is 0 in the column and a carry of 1 to the next column.
+          Below the rule a worked sum shows the carry moving across the
+          columns. 01101011 + 00010101 = 10000000
       - id: scenery-counting-deck-tray
         aliases: [catch tray, tray]
         description: >-
@@ -511,8 +436,8 @@ rooms:
       - id: scenery-counting-deck-bench
         aliases: [bench]
         description: >-
-          The bench holds the surveyor's worked sheets, with a chalk stub
-          resting in a groove at one end.
+          The bench holds the surveyor's worked sheets and his addition sheet,
+          with a chalk stub resting in a groove at one end.
       - id: scenery-counting-deck-sleeve
         aliases: [sleeve]
         description: >-
@@ -527,36 +452,21 @@ rooms:
         on a bench. Sound: drips and clacks down the rod. Smell: hot oil and
         chalk. Texture: hot glass and a wooden rod. Topic cue:
         number-conversion, both directions and binary addition with the carried
-        one proved on the lamp. PCK: spec worked examples only, with no
-        invented shift or overflow result.
+        one proved on the lamp. PCK: addition and numeric shift applications
+        include the user-approved derived examples from 2026-12-18. Overflow
+        and underflow remain qualitative, and the addition sheet and its
+        corrected worked sum stay unchanged.
       telegraph: A stuck lamp drips carried ones into a tray.
       clues:
         - A stuck lamp drips carried ones into a tray.
+        - A carried one is the extra one that moves into the next column.
         - In binary addition, a carried one is added to the next column.
 
   - id: room-mark-racks
     title: The Mark Racks
     description:
       default: |-
-        The ${scenery:scenery-mark-racks-racks} hold a shallow \
-        ${scenery:scenery-mark-racks-tray} of tiles, their felt thin at the \
-        corners. The air smells of ink and dry dust. The racks run from the type \
-        side to the frame side, their wood worn pale where hands pull out the \
-        trays. The trays are shallow, and their felt lining is thin at the \
-        corners. The ${item:item-stamp-pad} lies open in its dented tin at the \
-        tray edge, and a chipped ${item:item-glyph-tile} sits in the felt \
-        beside a ${item:item-spare-tile}. The ${item:item-capacity-rule} rests \
-        on the shelf above, and the ${item:item-ascii-sheet} is pinned flat at \
-        the type end of the tray. The registrar's ruler taps the tray edge, and \
-        the frame glass catches the light. At the type side the \
-        ${npc:npc-character-registrar} lines tiles up with a neat little ruler \
-        and says, 'Lovely. Every mark gets a number before it can travel.' At \
-        the frame side the ${npc:npc-mosaic-framer} kneels by a \
-        ${item:item-mosaic-frame} leaning against the wall, wiping its glass \
-        and apologising to it under her breath. She says a vector outline \
-        scales, while a raster grid holds its pixels, and a coarse grid stays \
-        coarse however carefully it is framed. The way west returns to the \
-        hall.
+        The ${scenery:scenery-mark-racks-racks} hold a shallow ${scenery:scenery-mark-racks-tray} of tiles, their felt thin at the corners. The air smells of ink and dry dust. The racks run from the type side to the frame side, their wood worn pale where hands pull out the trays. The ${item:item-stamp-pad} lies open in its dented tin at the tray edge, and a chipped ${item:item-glyph-tile} sits in the felt beside a ${item:item-spare-tile}. The ${item:item-capacity-rule} rests on the shelf above, and the ${item:item-ascii-sheet} is pinned flat at the type end of the tray. The registrar's ruler taps the tray edge, and the frame glass catches the light. At the type side the ${npc:npc-character-registrar} lines tiles up with a neat little ruler and says, 'Lovely. Every mark gets a number before it can travel.' At the frame side the ${npc:npc-mosaic-framer} kneels by a ${item:item-mosaic-frame} leaning against the wall, wiping its glass and apologising to it under her breath. She says a vector outline scales, while a raster grid holds its pixels, and a coarse grid stays coarse however carefully it is framed. The way west returns to the hall.
       variants:
         - when:
             kind: all
@@ -565,39 +475,10 @@ rooms:
               - kind: not
                 of: { kind: flag-set, flag: marks-done }
           text: |-
-            The ${scenery:scenery-mark-racks-racks} hold a shallow \
-            ${scenery:scenery-mark-racks-tray} of tiles, their felt thin at the \
-            corners. The air smells of ink and dry dust. The racks run from the \
-            type side to the frame side, their wood worn pale where hands pull \
-            out the trays. The trays are shallow, and their felt lining is thin \
-            at the corners. The felt shows a pale empty patch. The \
-            ${item:item-ascii-sheet} is pinned flat at the type end of the \
-            tray. The registrar's ruler taps the tray edge, and the frame glass \
-            catches the light. At the type side the \
-            ${npc:npc-character-registrar} lines tiles up with a neat little \
-            ruler and says, 'Lovely. Every mark gets a number before it can \
-            travel.' At the frame side the ${npc:npc-mosaic-framer} kneels by a \
-            ${item:item-mosaic-frame} leaning against the wall, wiping its \
-            glass and apologising to it under her breath. She says a vector \
-            outline scales, while a raster grid holds its pixels, and a coarse \
-            grid stays coarse however carefully it is framed. The way west \
-            returns to the hall.
+            The ${scenery:scenery-mark-racks-racks} hold a shallow ${scenery:scenery-mark-racks-tray} of tiles, their felt thin at the corners. The air smells of ink and dry dust. The racks run from the type side to the frame side, their wood worn pale where hands pull out the trays. The felt shows a pale empty patch. The ${item:item-ascii-sheet} is pinned flat at the type end of the tray. The registrar's ruler taps the tray edge, and the frame glass catches the light. At the type side the ${npc:npc-character-registrar} lines tiles up with a neat little ruler and says, 'Lovely. Every mark gets a number before it can travel.' At the frame side the ${npc:npc-mosaic-framer} kneels by a ${item:item-mosaic-frame} leaning against the wall, wiping its glass and apologising to it under her breath. She says a vector outline scales, while a raster grid holds its pixels, and a coarse grid stays coarse however carefully it is framed. The way west returns to the hall.
         - when: { kind: flag-set, flag: marks-done }
           text: |-
-            The ${scenery:scenery-mark-racks-racks} hold a shallow \
-            ${scenery:scenery-mark-racks-tray} of tiles, their felt thin at the \
-            corners. The air smells of ink and dry dust. The shelf wood shows \
-            pale where tiles have been lifted. The frame's lower rail is \
-            dusted clean, and its glass \
-            catches the room's light. At the type side the \
-            ${npc:npc-character-registrar} stands with her ruler at rest, every \
-            mark filed in its row. The registrar's row runs straight to the \
-            tray edge, and her ruler lies still. At the frame side the \
-            ${item:item-mosaic-frame} stands set, its glass bright and the \
-            stamped tile held in the completed grid. The frame glass holds a \
-            faint handprint near the lower rail, and the dust there has been \
-            wiped away. The trays are tidy, and the shelves are straight. The \
-            room is settled and still, and the way west returns to the hall.
+            The ${scenery:scenery-mark-racks-racks} hold a shallow ${scenery:scenery-mark-racks-tray} of tiles, their felt thin at the corners. The air smells of ink and dry dust. The shelf wood shows pale where tiles have been lifted. The frame's lower rail is dusted clean, and its glass catches the room's light. At the type side the ${npc:npc-character-registrar} stands with her ruler at rest, every mark filed in its row. The registrar's row runs straight to the tray edge, and her ruler lies still. At the frame side the ${item:item-mosaic-frame} stands set, its glass bright and the stamped tile held in the completed grid. The frame glass holds a faint handprint near the lower rail, and the dust there has been wiped away. The trays are tidy, and the shelves are straight. The room is settled and still, and the way west returns to the hall.
     topicIds: [character-representation, graphics-representation]
     exits:
       - { direction: west, to: room-relay-hall }
@@ -634,40 +515,15 @@ rooms:
     title: The Signal Vault
     description:
       default: |-
-        Labels flake. Shelf labels must be sealed with the capacity rule. The \
-        vault sits warmer than the storeys above, under ladder shelves with \
-        peeling labels. The air tastes of dry paper and warm metal. A \
-        ${item:item-sound-bench} stands on one side with a row of empty slots \
-        along its edge, the felt worn smooth. A \
-        ${item:item-capacity-ladder} leans on the other side, a label at every \
-        rung in a small brass clip and the top labels curling away like dry \
-        leaves. A single held tone hums from the bench, so low it is felt in \
-        the teeth.
+        Labels flake. Shelf labels must be sealed with the capacity rule. The vault sits warmer than the storeys above, under ladder shelves with peeling labels. The air tastes of dry paper and warm metal. A ${item:item-sound-bench} stands on one side with a row of empty slots along its edge, the felt worn smooth. A ${item:item-capacity-ladder} leans on the other side, a label at every rung in a small brass clip and the top labels curling away like dry leaves. A single held tone hums from the bench, so low it is felt in the teeth.
 
-        The ${npc:npc-wave-sampler} sits at the bench, barely moving, one hand \
-        flat on the metal, and says, 'Noted.' The \
-        ${npc:npc-capacity-auditor} walks a pencil along the ladder rungs, \
-        stops at a missing label, and says, 'I already checked. Your file grew \
-        on the ladder because each rung was read as a thousand times the last.' \
-        The way north returns to the hall.
+        The ${npc:npc-wave-sampler} sits at the bench, barely moving, one hand flat on the metal, and says, 'Noted.' The ${npc:npc-capacity-auditor} walks a pencil along the ladder rungs, stops at a missing label, and says, 'I already checked. Your file grew on the ladder because each rung was read as a thousand times the last.' The way north returns to the hall.
       variants:
         - when: { kind: flag-set, flag: capacity-sealed }
           text: |-
-            The labels sit sealed under the capacity rule, and the shelves are \
-            still. The vault sits warmer than the storeys above, under ladder \
-            shelves whose labels lie flat in their brass clips. The air tastes \
-            of dry paper and warm metal. A ${item:item-sound-bench} stands on \
-            one side with a row of empty slots along its edge, the felt worn \
-            smooth. A ${item:item-capacity-ladder} leans on the other side, \
-            every label sealed and no corner curling. The brass clips are cold, \
-            and the ladder's rungs show pale where feet have climbed. The held \
-            tone has stopped, and the bench metal is cool. The sampler's pen \
-            rests on the page, and the auditor's pencil is still.
+            The labels sit sealed under the capacity rule, and the shelves are still. The vault sits warmer than the storeys above, under ladder shelves whose labels lie flat in their brass clips. The air tastes of dry paper and warm metal. A ${item:item-sound-bench} stands on one side with a row of empty slots along its edge, the felt worn smooth. A ${item:item-capacity-ladder} leans on the other side, every label sealed and no corner curling. The brass clips are cold, and the ladder's rungs show pale where feet have climbed. The held tone has stopped, and the bench metal is cool. The sampler's pen rests on the page, and the auditor's pencil is still.
 
-            The ${npc:npc-wave-sampler} sits at the bench with her hand flat \
-            and says, 'Noted.' The ${npc:npc-capacity-auditor} stands with his \
-            pencil at rest and says, 'I already checked. The chain holds from \
-            the byte upward.' The way north returns to the hall.
+            The ${npc:npc-wave-sampler} sits at the bench with her hand flat and says, 'Noted.' The ${npc:npc-capacity-auditor} stands with his pencil at rest and says, 'I already checked. The chain holds from the byte upward.' The way north returns to the hall.
     topicIds: [sound-representation, data-storage-units]
     exits:
       - { direction: north, to: room-relay-hall }
@@ -693,22 +549,9 @@ rooms:
     title: The Archive Loft
     description:
       default: |-
-        In the gloom a ${item:item-bale-press} stands bolted to the floor, its \
-        flywheel greasy and its handle worn bright. Paper tape hangs in \
-        festoons from the rafters, every strip stamped the same, and the loops \
-        stir in the draught from the west port. The loft smells of hemp, dust \
-        and cold iron. A plate on the press reads The press rejects loose \
-        files. The press plate is cold to the touch. A coil of \
-        ${item:item-bale-cord} hangs from a nail beside the press.
+        In the gloom a ${item:item-bale-press} stands bolted to the floor, its flywheel greasy and its handle worn bright. Paper tape hangs in festoons from the rafters, every strip stamped the same, and the loops stir in the draught from the west port. The loft smells of hemp, dust and cold iron. A plate on the press reads The press rejects loose files. The press plate is cold to the touch. A plate beside the press reads: A failed compression check costs one life and returns you to the Relay Hall. Finished work stays as it is. A coil of ${item:item-bale-cord} hangs from a nail beside the press.
 
-        The ${npc:npc-archive-packer} waits by the press, one hand on the \
-        plate, and mutters, 'It will never fit.' A shelf of \
-        ${item:item-rejected-bales} leans sideways in the gloom, every bale \
-        tagged with a ratio the press refused and every tag curling at the \
-        corner. The packer says a smaller file helps only if it still opens \
-        whole, and the ratio is the original size divided by the compressed \
-        size. West stands the dark port to the concourse. The way out returns \
-        to the hall.
+        The ${npc:npc-archive-packer} waits by the press, one hand on the plate, and mutters, 'It will never fit.' A shelf of ${item:item-rejected-bales} leans sideways in the gloom, every bale tagged with a ratio the press refused and every tag curling at the corner. The packer says a smaller file helps only if it still opens whole. West stands the dark port to the concourse. The way out returns to the hall.
       variants:
         - when:
             kind: all
@@ -717,38 +560,14 @@ rooms:
               - kind: not
                 of: { kind: flag-set, flag: archive-packed }
           text: |-
-            In the gloom a ${item:item-bale-press} stands bolted to the floor, \
-            its flywheel greasy and its handle worn bright. Paper tape hangs in \
-            festoons from the rafters, every strip stamped the same, and the \
-            loops stir in the draught from the west port. The loft smells of \
-            hemp, dust and cold iron. A plate on the press reads The press \
-            rejects loose files. The press plate is cold to the touch.
+            In the gloom a ${item:item-bale-press} stands bolted to the floor, its flywheel greasy and its handle worn bright. Paper tape hangs in festoons from the rafters, every strip stamped the same, and the loops stir in the draught from the west port. The loft smells of hemp, dust and cold iron. A plate on the press reads The press rejects loose files. The press plate is cold to the touch. A plate beside the press reads: A failed compression check costs one life and returns you to the Relay Hall. Finished work stays as it is.
 
-            The ${npc:npc-archive-packer} waits by the press, one hand on the \
-            plate, and mutters, 'It will never fit.' A shelf of \
-            ${item:item-rejected-bales} leans sideways in the gloom, every bale \
-            tagged with a ratio the press refused and every tag curling at the \
-            corner. The packer says a smaller file helps only if it still opens \
-            whole, and the ratio is the original size divided by the compressed \
-            size. West stands the dark port to the concourse. The way out \
-            returns to the hall.
+            The ${npc:npc-archive-packer} waits by the press, one hand on the plate, and mutters, 'It will never fit.' A shelf of ${item:item-rejected-bales} leans sideways in the gloom, every bale tagged with a ratio the press refused and every tag curling at the corner. The packer says a smaller file helps only if it still opens whole. West stands the dark port to the concourse. The way out returns to the hall.
         - when: { kind: flag-set, flag: archive-packed }
           text: |-
-            The bale sits tied beneath the ${item:item-bale-press}, and the \
-            press has settled with its handle down. Paper tape hangs in \
-            festoons from the rafters, every strip stamped the same, and the \
-            loops hang still in the draught from the west port. The loft smells \
-            of hemp, dust and cold iron. The press plate is cold, and the tied \
-            bale sighs as the cord settles. A plate on the press reads The press \
-            rejects loose files. The rejected tags curl in the draught. The loft \
-            is still and cold.
+            The bale sits tied beneath the ${item:item-bale-press}, and the press has settled with its handle down. Paper tape hangs in festoons from the rafters, every strip stamped the same, and the loops hang still in the draught from the west port. The loft smells of hemp, dust and cold iron. The press plate is cold, and the tied bale sighs as the cord settles. A plate on the press reads The press rejects loose files. The rejected tags curl in the draught. The loft is still and cold.
 
-            The ${npc:npc-archive-packer} stands over the tied bale and mutters, \
-            'It fit.' A shelf of ${item:item-rejected-bales} still leans in the \
-            gloom, every tag curling at the corner. The packer says the archive \
-            packs whole now, and the ratio is the original size divided by the \
-            compressed size. West the port stands open to the concourse. The \
-            way out returns to the hall.
+            The ${npc:npc-archive-packer} stands over the tied bale and mutters, 'It fit.' A shelf of ${item:item-rejected-bales} still leans in the gloom, every tag curling at the corner. The packer says the archive packs whole now. West the port stands open to the concourse. The way out returns to the hall.
     topicIds: [data-compression]
     exits:
       - { direction: out, to: room-relay-hall }
@@ -769,12 +588,12 @@ rooms:
         bales. Sound: press creaks and cord squeak. Smell: hemp and dust.
         Texture: rough bale cloth and taut cord. Topic cue: data-compression,
         lossy packing threatened in the loft and the archive packed truly as
-        the decisive act. PCK: ratio is original divided by compressed. The
-        archive packs losslessly so pupil entries return whole. No codec
-        internal is claimed.
+        the decisive act. PCK: the ratio rung and ratio review own the ratio
+        teaching. The archive packs losslessly so pupil entries return whole.
+        No codec internal is claimed.
       clues:
         - The press rejects loose files.
-        - The ratio is the original size divided by the compressed size.
+        - A failed compression check costs one life and returns you to the Relay Hall. Finished work stays as it is.
 
 items:
   - id: item-assistance-interface-plaque
@@ -814,21 +633,22 @@ items:
       loop in place.
     description:
       default: >-
-        A strip of paper tape threads the wall in a loose loop, feeding
-        through a brass eyelet with a dry rasp. Its newest length is headed
-        CROESO, a welcome printed for anyone who arrives. Below the greeting
-        your name is printed, and halfway through it the letters crowd and
-        stop, as if the feed gave up on you.
+        A strip of paper tape threads the wall in a loose loop, copying your
+        pupil file from storey to storey. Every copy so far has gone wrong,
+        and the archive will make those errors permanent unless you correct
+        them. Its newest length is headed CROESO, a welcome printed for anyone
+        who arrives. Below the greeting your name is printed, and halfway
+        through it the letters crowd and stop, as if the feed gave up on you.
       variants:
         - when: { kind: flag-set, flag: archive-packed }
           text: >-
-            A strip of paper tape threads the wall in a loose loop, feeding
-            through a brass eyelet with a dry rasp. The loop hangs slack and
+            A strip of paper tape threads the wall in a loose loop, and every
+            storey has copied your pupil file truly. The loop hangs slack and
             stopped, and the paper is warm from the feed. Its newest length is
             headed CROESO, a welcome printed for anyone who arrives. The
             arrival line has finished whole this time. Your entry reads entire
-            beside an entry headed Rhys, and the words that were never his have
-            gone.
+            beside Bit's restored entry, printed under his real name Rhys, and
+            the words that were never his have gone.
     initialRoom: room-relay-dock
     authoring:
       useNotes: >-
@@ -858,15 +678,9 @@ items:
       success: >-
         The key turns over in your fingers, its teeth clean and its tag
         pointing up the stair. The paper smells of dock dust.
-      blocked:
-        default: >-
-          The engineer's questions in the gallery come before the key can be
-          wound. He waits by the lever with his log open.
-        variants:
-          - when: { kind: quiz-passed, quizId: quiz-relay-prologue }
-            text: >-
-              The key fits the one clean notch on the operating lever in the
-              gallery. There is no other lock for it here.
+      blocked: >-
+        The engineer's questions in the gallery come before the key can be
+        wound. He waits by the lever with his log open.
     initialRoom: room-relay-dock
     targetedUses:
       - targetId: item-master-switch-lever
@@ -879,6 +693,14 @@ items:
             text: >-
               The key turns in the lever with a clean click. The stair up to
               the hall stands open.
+      - targetId: item-training-bit-switch
+        roomId: room-switch-gallery
+        requires: [quiz-passed:quiz-relay-prologue]
+        effects:
+          - kind: message
+            text: >-
+              The key fits the one clean notch on the operating lever in the
+              gallery. There is no other lock for it here.
     verbAliases:
       - verb: wind
         pattern: impliedTarget
@@ -887,11 +709,12 @@ items:
       useNotes: >-
         Using the clock key on the master switch lever in
         `room-switch-gallery`, after `quiz-passed:quiz-relay-prologue`, sets
-        `master-set` and `gallery-cooled` in one row. The `wind` alias
-        rewrites to that targeted row. Taking the key sets no flag. The
-        blocked line names the engineer's questions and the lever. The key
-        carries it because an unmet targeted use speaks the acting item's
-        blocked text.
+        `master-set` and `gallery-cooled` in one row. Using it on the training
+        bit switch in the same room after the prologue names the operating
+        lever and changes nothing. The `wind` alias rewrites to the lever row.
+        Taking the key sets no flag. The blocked line names the engineer's
+        questions and the lever. The key carries it because an unmet targeted
+        use speaks the acting item's blocked text.
       clues:
         - A paper tag tied to the bow reads For the master switch above.
 
@@ -930,13 +753,16 @@ items:
       A small switch on a screwed down bracket beside the brass rail. Its
       lever flops loosely between two marks, on and off, and its brass ball
       handle is worn bright. A single switch holding a one or a zero is one
-      bit, and a switch of this kind belongs in the Boolean bin in the hall
-      above.
+      bit.
     initialRoom: room-switch-gallery
     authoring:
       useNotes: >-
         Fixed lesson prop for `switch-to-bit`, taught in place by the engineer.
-        It is the target of no targeted row and examining it sets no flag.
+        In `room-switch-gallery` after `quiz-passed:quiz-relay-prologue`, the
+        clock key's targeted use on this switch answers with a message naming
+        the operating lever and changes no flag. Before the prologue the same
+        wrong-target use speaks the key's blocked line. Examining the switch
+        sets no flag.
 
   - id: item-bin-rack
     name: type bins
@@ -948,16 +774,16 @@ items:
     description:
       default: >-
         Five open bins bolted together in a row, each with a flaking shelf label
-        and a rim worn smooth by handling. A switch sample, a whole number, a
-        decimal, a single letter and a sequence of characters wait in separate
-        compartments for their kinds.
+        and a rim worn smooth by handling. A true or false condition, a whole
+        number, a decimal, a single letter and a sequence of characters wait in
+        the wrong compartments for their kinds.
       variants:
         - when: { kind: flag-set, flag: type-sorted }
           text: >-
             Five open bins bolted together in a row, each with a flaking shelf
             label and a rim worn smooth. Each sample sits under its kind now: a
-            switch state, a whole number, a decimal, a single letter and a run
-            of characters.
+            true or false condition, a whole number, a decimal, a single letter
+            and a run of characters.
     initialRoom: room-relay-hall
     authoring:
       useNotes: >-
@@ -970,14 +796,14 @@ items:
       [type legend, bin legend, legend card, type legend card, folded card]
     portable: true
     description: |-
-      A folded card, soft at the creases and marked with a thumbprint in the \
-      margin. Printed across it are the words: The legend names five kinds, \
-      one for every sample. Below them, five lines.\
-      Boolean: a switch state, true or false.\
-      Character: one mark, such as a single digit, one letter or one symbol.\
-      Integer: a whole number.\
-      Real: a decimal number.\
-      String: a run of characters.\
+      A folded card, soft at the creases and marked with a thumbprint in the margin. Printed across it are the words: The legend names five kinds, one for every sample. Below them, five lines.
+
+      - Boolean: true or false, used in logical comparisons and conditions such as if statements.
+      - Character: one mark, such as a single digit, one letter or one symbol.
+      - Integer: a whole number.
+      - Real: a decimal number.
+      - String: a run of characters.
+
       The folded card is creased along its middle.
     useText:
       success: >-
@@ -1195,8 +1021,9 @@ items:
               travel.
       blocked:
         default: >-
-          The surveyor's lesson on carries comes first. He waits by the lamp
-          with the rod card in hand.
+          The surveyor's conversion check comes first. Ask him to check your
+          number patterns, hear his review line, and read the addition sheet
+          on the bench.
         variants:
           - when: { kind: quiz-passed, quizId: quiz-relay-conversion }
             text: >-
@@ -1232,8 +1059,9 @@ items:
         `shift-demonstrated` as the sole bare row on this item. The rod marks
         place values, each twice the one before. The `counting-done` success
         variant points at the empty groove and the tray rim. The blocked line
-        names the surveyor's lesson and the lamp. The rod carries it because
-        an unmet targeted use speaks the acting item's blocked text.
+        names the surveyor's conversion check, his review line and the
+        addition sheet. The rod carries it because an unmet targeted use
+        speaks the acting item's blocked text.
       clues:
         - In binary addition, a carried one is added to the next column.
 
@@ -1372,7 +1200,7 @@ items:
             A deep frame propped against the wall, its glass bright and its
             lower rail dusted clean. Behind the glass the coarse grid is
             complete, the stamped tile held in its square. After the
-            auditor's lesson, `use mosaic frame` reads the picture's size
+            auditor's lesson, the mosaic frame reads the picture's size
             against the ladder chain.
     useText:
       success: >-
@@ -1510,8 +1338,8 @@ items:
         The wedge's edge is machined flat, and its label is still legible.
       blocked:
         default: >-
-          The sampler's lesson on samples comes first. She waits by the bench
-          with her dial set.
+          The sampler's sound check comes first. Ask her to check your
+          recording, and hear her review line by the bench.
         variants:
           - when: { kind: flag-set, flag: wave-sampled }
             text: >-
@@ -1536,10 +1364,10 @@ items:
       useNotes: >-
         Using the tone wedge on the sound bench in `room-signal-vault`, after
         `quiz-passed:quiz-relay-sound`, sets `wave-sampled`. Taking the wedge
-        sets no flag. Blocked variants name the sampler's lesson, then the
-        filled slot after the sample, then the bench slot after the quiz. The
-        wedge carries them because an unmet targeted use speaks the acting
-        item's blocked text.
+        sets no flag. Blocked variants name the sampler's sound check and
+        review line, then the filled slot after the sample, then the bench
+        slot after the quiz. The wedge carries them because an unmet targeted
+        use speaks the acting item's blocked text.
       clues:
         - Without the wedge the measurement can drift, meaning it is measured inaccurately.
 
@@ -1604,8 +1432,8 @@ items:
         The ladder holds under your hand, its rungs worn bright and its labels
         within reach.
       blocked: >-
-        The packer's lesson on ratios comes first. His tally sheet waits by
-        the press.
+        The packer's compression check comes first. Ask him to check your bale
+        before the press takes it, and hear his ratio review.
     initialRoom: room-signal-vault
     targetedUses:
       - roomId: room-signal-vault
@@ -1628,7 +1456,8 @@ items:
         after `quiz-passed:quiz-relay-compression`, sets `ratio-size-units`
         as the packer's vault link. Fixed target of the capacity rule row,
         which sets `capacity-sealed`. The `seal` alias on this ladder
-        rewrites to that row.
+        rewrites to that row. The blocked line names the packer's compression
+        check, the ratio rung and the ratio review.
       clues:
         - Labels flake on the upper shelves. Bytes climb in steps of 1024.
 
@@ -1643,8 +1472,8 @@ items:
         The cord runs through your fingers, rough and dry.
       blocked:
         default: >-
-          The packer's lesson on ratios comes first. He waits by the press with
-          his tally sheet.
+          The packer's compression check comes first. Ask him to check your
+          bale before the press takes it, and hear his ratio review.
         variants:
           - when:
               kind: not
@@ -1652,7 +1481,8 @@ items:
             text: >-
               The ladder in the vault has not given up the size side. Its rungs
               wait for the size reading. Use the capacity ladder in the
-              signal vault after the compression lesson to read the sizes.
+              signal vault after the packer's compression check and ratio
+              review to read the sizes.
     initialRoom: room-archive-loft
     targetedUses:
       - targetId: item-bale-press
@@ -1678,8 +1508,9 @@ items:
         passed, sets `archive-packed`. Using it on the rejected bales in the
         same room answers with a refusal and no flag, so the wrong target costs
         nothing. Taking the cord sets no flag. Blocked variants run the
-        ladder's size side, then the packer's lesson. The cord carries them
-        because an unmet targeted use speaks the acting item's blocked text.
+        ladder's size side, then the packer's compression check and ratio
+        review. The cord carries them because an unmet targeted use speaks the
+        acting item's blocked text.
       clues:
         - The press rejects loose files.
 
@@ -1715,9 +1546,10 @@ items:
         Examining it sets no flag. Bare use of the bale press in
         `room-archive-loft` before `archive-packed` is set answers with
         guidance to use the baling cord on the bale press and sets no flag.
+        The packer's compression check, ratio rung and ratio review own the
+        ratio teaching.
       clues:
         - The press rejects loose files.
-        - The ratio is the original size divided by the compressed size.
 
   - id: item-rejected-bales
     name: rejected bales

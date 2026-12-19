@@ -8,9 +8,14 @@ authoring:
     The trace is linear because the gates force the order, and the only
     backtracking is the three ancestor link trips: the tile to the counting
     deck, the picture size to the mark racks, and the size units to the signal
-    vault. The bale is the final step: the tape's finished variant selects on
-    entry state after `archive-packed`, and the walk down to Bit and the tape
-    is recorded in `refs.rooms` rather than as a false loft-only aftermath.
+    vault. The final group keeps the bale, restored Bit and finished tape in
+    one ordered main chain so each room prints its own payoff prose. A second
+    independent chain carries the optional dock plaque, which can be read
+    before or after the main chain. It is listed first so the reading view
+    prints the unpacked plaque visit before the restored payoff. The completing
+    puzzle remains in the loft step where it solves. The user ratified the six
+    final-group IDs and the independent optional plaque chain under D2 on
+    2026-12-18, then approved listing the optional chain first on 2026-12-18.
 
 quests:
   - id: quest-relay-tower
@@ -23,7 +28,8 @@ quests:
       pupil of his name and is fading out of the machine's file.
     goal: >-
       Every storey copies truly, the archive is packed whole, and two entries
-      print complete on the dock tape: Bit's under his own name, and yours.
+      print complete on the dock tape: Bit's restored entry under his real
+      name Rhys, and yours.
     outline: >-
       Repair the tower's copying storey by storey and pack the archive before
       Bit's entry fades.
@@ -36,8 +42,8 @@ quests:
       permanent.
     payoff: >-
       The archive packs losslessly, the tape finishes the arrival line, Bit's
-      entry reads whole as Rhys beside yours, and the west port opens to the
-      Lexicon Dome.
+      restored entry reads whole under his real name Rhys beside yours, and
+      the west port opens to the Lexicon Dome.
     room: room-relay-dock
     specTopics:
       [
@@ -135,12 +141,17 @@ quests:
       - id: step-relay-hall-bins
         narrativePoint: startingPoint
         room: room-relay-hall
-        outline: Match the legend to the five bin labels and sort the samples until the warden nods.
+        outline: Hear the warden's next step, then match the legend to the bins and sort the samples.
         refs:
           items: [item-type-legend, item-bin-rack]
           actors: [npc-bin-warden]
           actorStates: [actorstate-warden-ready]
-          topics: [topic-warden-legend-clue, topic-warden-bin-values-complete]
+          topics:
+            [
+              topic-warden-legend-clue,
+              topic-warden-bin-values-next,
+              topic-warden-bin-values-complete,
+            ]
           puzzles: [puzzle-bin-the-values]
           hints: [hint-bin-values]
 
@@ -170,12 +181,13 @@ quests:
       - id: step-relay-deck-lesson
         narrativePoint: startingPoint
         room: room-counting-deck
-        outline: Hear the surveyor's conversion lesson beside the dripping lamp and pass his quiz.
+        outline: Hear the surveyor's nine conversion rungs and review, examine the addition sheet, then pass his quiz.
         refs:
           items: [item-tally-rod]
           scenery:
             [
               scenery-counting-deck-sheets,
+              scenery-counting-deck-addition-sheet,
               scenery-counting-deck-tray,
               scenery-counting-deck-bench,
               scenery-counting-deck-sleeve,
@@ -185,6 +197,16 @@ quests:
           topics:
             [
               topic-surveyor-conversion-lesson,
+              topic-surveyor-binary-conversion,
+              topic-surveyor-binary-hex,
+              topic-surveyor-hex-denary,
+              topic-surveyor-addition-rules,
+              topic-surveyor-addition-application,
+              topic-surveyor-arithmetic-shifts,
+              topic-surveyor-shift-application,
+              topic-surveyor-overflow-underflow,
+              topic-surveyor-conversion-review,
+              topic-surveyor-conversion-quiz,
               topic-surveyor-lamp-clue,
               topic-surveyor-default,
             ]
@@ -241,13 +263,18 @@ quests:
       - id: step-relay-racks-framer
         narrativePoint: midpoint
         room: room-mark-racks
-        outline: Hear the framer's graphics lesson at the leaning frame and pass her quiz.
+        outline: Hear the framer's four graphics rungs and review, then pass her quiz.
         refs:
           actors: [npc-mosaic-framer]
           actorStates: [actorstate-framer-ready]
           topics:
             [
               topic-framer-graphics-lesson,
+              topic-framer-resolution,
+              topic-framer-colour-bit-depth,
+              topic-framer-storage-calculation,
+              topic-framer-graphics-review,
+              topic-framer-graphics-quiz,
               topic-framer-frame-clue,
               topic-framer-default,
             ]
@@ -275,13 +302,18 @@ quests:
       - id: step-relay-vault-lesson
         narrativePoint: midpoint
         room: room-signal-vault
-        outline: Hear the sampler's sound lesson at the bench and pass her quiz.
+        outline: Hear the sampler's four sound rungs and review, then pass her quiz.
         refs:
           actors: [npc-wave-sampler]
           actorStates: [actorstate-sampler-ready]
           topics:
             [
               topic-sampler-sound-lesson,
+              topic-sampler-bit-rate,
+              topic-sampler-channels,
+              topic-sampler-storage-formula,
+              topic-sampler-sound-review,
+              topic-sampler-sound-quiz,
               topic-sampler-bench-clue,
               topic-sampler-default,
             ]
@@ -349,13 +381,16 @@ quests:
       - id: step-relay-loft-lesson
         narrativePoint: payoff
         room: room-archive-loft
-        outline: Hear the packer's compression lesson at the press and pass his quiz.
+        outline: Hear the packer's two compression rungs and review, then pass his quiz.
         refs:
           actors: [npc-archive-packer]
           actorStates: [actorstate-packer-ready]
           topics:
             [
               topic-packer-compression-lesson,
+              topic-packer-compression-ratio,
+              topic-packer-compression-review,
+              topic-packer-compression-quiz,
               topic-packer-press-clue,
               topic-packer-quest-c7,
               topic-packer-default,
@@ -369,20 +404,56 @@ quests:
         refs:
           items: [item-capacity-ladder]
 
-      - id: step-relay-loft-bale
+      - id: group-relay-payoff
+        title: The payoff walk
         narrativePoint: payoff
         room: room-archive-loft
-        outline: Choose the press over the rejected shelf, tie the bale, then walk down to Bit and the finished tape.
-        refs:
-          rooms: [room-relay-hall, room-relay-dock]
-          items: [item-bale-cord, item-bale-press, item-rejected-bales]
-          actors: [npc-archive-packer]
-          actorStates: [actorstate-packer-ready]
-          topics:
-            [
-              topic-packer-press-clue,
-              topic-packer-default,
-              topic-packer-bale-archive-complete,
-            ]
-          puzzles: [puzzle-bale-the-archive]
-          hints: [hint-bale-archive]
+        outline: Pack the archive, restore Bit and finish the tape, with the ward plaque optional.
+        chains:
+          - id: chain-relay-payoff-optional
+            room: room-relay-dock
+            outline: Read the optional Assistance Ward plaque.
+            steps:
+              - id: step-relay-plaque-optional
+                narrativePoint: payoff
+                room: room-relay-dock
+                outline: Read the optional ward plaque.
+                refs:
+                  items: [item-assistance-interface-plaque]
+
+          - id: chain-relay-payoff-main
+            room: room-archive-loft
+            outline: Pack the archive, then walk down to Bit and the finished tape.
+            steps:
+              - id: step-relay-loft-bale
+                narrativePoint: payoff
+                room: room-archive-loft
+                outline: Choose the press over the rejected shelf and tie the bale.
+                refs:
+                  items: [item-bale-cord, item-bale-press, item-rejected-bales]
+                  actors: [npc-archive-packer]
+                  actorStates: [actorstate-packer-ready]
+                  topics:
+                    [
+                      topic-packer-press-clue,
+                      topic-packer-default,
+                      topic-packer-bale-archive-complete,
+                    ]
+                  puzzles: [puzzle-bale-the-archive]
+                  hints: [hint-bale-archive]
+
+              - id: step-relay-hall-payoff
+                narrativePoint: payoff
+                room: room-relay-hall
+                outline: Hear Bit's restored entry and say bye before returning to the dock.
+                refs:
+                  actors: [npc-predecessor]
+                  actorStates: [actorstate-predecessor-ready]
+                  topics: [topic-predecessor-default]
+
+              - id: step-relay-dock-payoff
+                narrativePoint: payoff
+                room: room-relay-dock
+                outline: Read the finished tape with Bit's restored entry, named Rhys, and yours whole.
+                refs:
+                  items: [item-paper-tape]

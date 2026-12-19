@@ -48,10 +48,11 @@ worth promoting.
   interactable. A registered
   noun in a physical clause, and an NPC doing something in the scene, make them
   discoverable without a menu or an out-of-character label.
-- Example: "Beside the bins, the bin warden holds a type legend and says, 'A
-  switch is a Boolean, a whole number is an integer. Right bin, right sample.'
-  The legend names five kinds, one for every sample." The player has two things
-  to try, with no "Items here" line.
+- Example: "A folded type legend card is propped against the first bin, and a
+  comic sans cartridge hums in its paper sleeve beside it." Later in the same
+  description, "Beside the bins the bin warden watches the samples and says,
+  'Right bin, right sample.'" The player has three things to try, with no
+  "Items here" line.
 - Non-example: "Items here: type legend, bin warden. You can talk to the bin
   warden." That is a labelled inventory, not a world.
 - Use in: all room descriptions. Keep H1 telegraph strings and N6 clue strings

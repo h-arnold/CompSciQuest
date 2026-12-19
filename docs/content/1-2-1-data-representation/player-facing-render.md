@@ -18,10 +18,11 @@ concourse. Covered here: 1.2.1 Data types, including representation, storage and
 
 **Description**
 
-A strip of paper tape threads the wall in a loose loop, feeding through a brass eyelet with a dry
-rasp. Its newest length is headed CROESO, a welcome printed for anyone who arrives. Below the
-greeting your name is printed, and halfway through it the letters crowd and stop, as if the feed
-gave up on you.
+A strip of paper tape threads the wall in a loose loop, copying your pupil file from storey to
+storey. Every copy so far has gone wrong, and the archive will make those errors permanent unless
+you correct them. Its newest length is headed CROESO, a welcome printed for anyone who arrives.
+Below the greeting your name is printed, and halfway through it the letters crowd and stop, as if
+the feed gave up on you.
 
 **Refusal**
 
@@ -115,7 +116,7 @@ its temper.
 
 A small switch on a screwed down bracket beside the brass rail. Its lever flops loosely between two
 marks, on and off, and its brass ball handle is worn bright. A single switch holding a one or a zero
-is one bit, and a switch of this kind belongs in the Boolean bin in the hall above.
+is one bit.
 
 **Refusal**
 
@@ -249,8 +250,9 @@ clean click, and the log can close. Then I can stop counting under my breath.'
 
 **Reply variant 2 of 2 · rotating**
 
-He glances at the training switch, then at your hands. 'That trainer flops between on and off. Tidy
-work starts with one clean switch, and yours are still in your pockets.'
+He glances at the training switch, then at your hands. 'That training switch flops between on and
+off. Tidy work starts with one clean switch. You cannot make a clean click with your hands in your
+pockets. Put them on the lever and show me one.'
 
 Arriving state: The Switch Gallery. Room text: default.
 
@@ -288,8 +290,8 @@ smells of dock dust.
 
 **Use text (blocked)**
 
-The key fits the one clean notch on the operating lever in the gallery. There is no other lock for
-it here.
+The engineer's questions in the gallery come before the key can be wound. He waits by the lever with
+his log open.
 
 **operating lever**
 
@@ -331,8 +333,9 @@ clean click, and the log can close. Then I can stop counting under my breath.'
 
 **Reply variant 2 of 2 · rotating**
 
-He glances at the training switch, then at your hands. 'That trainer flops between on and off. Tidy
-work starts with one clean switch, and yours are still in your pockets.'
+He glances at the training switch, then at your hands. 'That training switch flops between on and
+off. Tidy work starts with one clean switch. You cannot make a clean click with your hands in your
+pockets. Put them on the lever and show me one.'
 
 **engineer**
 
@@ -360,6 +363,11 @@ line carries a one or a zero. Modern switches arrive packed onto chips.
 
 Above the lever a stair climbs to the relay hall, and the way down returns to the dock.
 
+`use winding key on training bit switch`
+
+The key fits the one clean notch on the operating lever in the gallery. There is no other lock for
+it here.
+
 Arriving state: The Relay Hall. Room text: default.
 
 An old stencilled word on the lift door reads Tŵr, tower. Five type bins stand open in a row under
@@ -371,9 +379,9 @@ out, its brass names worn smooth at the edges.
 
 Beside the north arch a shallow tray holds a pinned strip of tape. It reads A stuck lamp drips
 carried ones into a tray. Beside the south arch a notice reads Labels flake. Shelf labels must be
-sealed with the capacity rule. Bit stands by the bench, watching the bins. Beside the bins the bin
-warden watches the samples and says, 'Right bin, right sample.' The stair down to the switch gallery
-stands open behind you.
+sealed with the capacity rule. A small yellow feather shows above Bit's coat pocket. Bit stands by
+the bench, watching the bins. Beside the bins the bin warden watches the samples and says, 'Right
+bin, right sample.' The stair down to the switch gallery stands open behind you.
 
 **Exit east**
 
@@ -404,10 +412,15 @@ The lift door stays shut. The signals from the vault are not settled yet.
 **Description**
 
 A folded card, soft at the creases and marked with a thumbprint in the margin. Printed across it are
-the words: The legend names five kinds, one for every sample. Below them, five lines. Boolean: a
-switch state, true or false. Character: one mark, such as a single digit, one letter or one symbol.
-Integer: a whole number. Real: a decimal number. String: a run of characters. The folded card is
-creased along its middle.
+the words: The legend names five kinds, one for every sample. Below them, five lines.
+
+- Boolean: true or false, used in logical comparisons and conditions such as if statements.
+- Character: one mark, such as a single digit, one letter or one symbol.
+- Integer: a whole number.
+- Real: a decimal number.
+- String: a run of characters.
+
+The folded card is creased along its middle.
 
 **Use text (success)**
 
@@ -452,16 +465,18 @@ her thumb.
 
 **Reply variant 1 of 2 · sequence**
 
-She pats the first bin rim, and the tin gives a soft note. 'Croeso, cariad. A Boolean holds true or
-false, an integer holds a whole number, a real holds a decimal number, a character holds one mark,
-such as a single digit, one letter or one symbol, and a string holds a run of characters. The type
-decides how the machine treats a value, so your file sits in the wrong bin until its type is known.
-Right bin, right sample.'
+She pats the first bin rim, and the tin gives a soft note. 'Croeso, cariad. A Boolean is true or
+false, used in logical comparisons and conditions such as if statements. An integer holds a whole
+number, a real holds a decimal number, a character holds one mark, such as a single digit, one
+letter or one symbol, and a string holds a run of characters. The type decides how the machine
+treats a value, so your file sits in the wrong bin until its type is known. Right bin, right
+sample.'
 
 **Reply variant 2 of 2 · sequence**
 
 She checks each bin in turn, lifting one flaking label with a thumb. 'One kind to a bin, cariad. A
-switch state is Boolean, a whole number is integer, and a decimal is real. Right bin, right sample.'
+Boolean is true or false, used in logical comparisons and conditions such as if statements. A whole
+number is an integer, and a decimal is real. Right bin, right sample.'
 
 **Question 1 of 4**
 
@@ -477,8 +492,8 @@ marked age equals 15. Which data type fits a whole number like that?
 
 The warden points to the sample in the bin, and the label flutters under her finger. Age 15 is an
 integer, a whole number that may be positive or negative. A real has a decimal point. A character
-holds one mark, such as a single digit, one letter or one symbol. A Boolean holds a switch state,
-true or false.
+holds one mark, such as a single digit, one letter or one symbol. A Boolean is true or false, used
+in logical comparisons and conditions such as if statements.
 
 **Question 2 of 4**
 
@@ -492,9 +507,10 @@ deep into the paper. Which data type fits that logical condition?
 
 **Explanation**
 
-The warden points to the sample in the bin. If Valid equals True is a Boolean, used for logical
-comparisons and conditions. An integer holds a whole number. A string holds a sequence of
-characters. A real holds a number with a decimal point. None of those is a condition.
+The warden points to the sample in the bin. If Valid equals True is a Boolean, which is true or
+false and is used in logical comparisons and conditions such as if statements. An integer holds a
+whole number. A string holds a sequence of characters. A real holds a number with a decimal point.
+None of those is a condition.
 
 **Question 3 of 4**
 
@@ -526,18 +542,21 @@ temperature equals 36.4. Which type fits it while age equals 15 uses a different
 
 The warden points to the decimal point in the sample marked temperature equals 36.4. Temperature
 36.4 is a real, a number with a decimal point. Age 15 is the integer, because it is a whole number.
-A character holds one mark, such as a single digit, one letter or one symbol. A Boolean holds a
-switch state, true or false. Being a measurement does not make 36.4 an integer.
+A character holds one mark, such as a single digit, one letter or one symbol. A Boolean is true or
+false, used in logical comparisons and conditions such as if statements. Being a measurement does
+not make 36.4 an integer.
 
 **If passed**
 
-The bin warden checks each sample and pats the right bin. Bore da. Right bin, right sample. Take the
-type legend card, then use the type legend on the bin rack so each sample settles into its kind.
+The bin warden checks each sample and pats the right bin. Bore da. Right bin, right sample. If you
+are not already carrying the type legend card, take it from beside the bins. Use it on the bin rack
+so each sample settles into its kind.
 
 **If failed**
 
 The bin warden sets the wrong sample back on the bench. Right bin, right sample. The samples have
-not moved. The legend card names each kind. Take it and try the bins again when you are ready.
+not moved. The legend card names each kind. Ask her to explain the five kinds again when you are
+ready.
 
 **bin warden**
 
@@ -578,9 +597,9 @@ out, its brass names worn smooth at the edges.
 
 Beside the north arch a shallow tray holds a pinned strip of tape. It reads A stuck lamp drips
 carried ones into a tray. Beside the south arch a notice reads Labels flake. Shelf labels must be
-sealed with the capacity rule. Bit stands by the bench, watching the bins. Beside the bins the bin
-warden watches the samples and says, 'Right bin, right sample.' The stair down to the switch gallery
-stands open behind you.
+sealed with the capacity rule. A small yellow feather shows above Bit's coat pocket. Bit stands by
+the bench, watching the bins. Beside the bins the bin warden watches the samples and says, 'Right
+bin, right sample.' The stair down to the switch gallery stands open behind you.
 
 **Exit east**
 
@@ -611,10 +630,15 @@ The lift door stays shut. The signals from the vault are not settled yet.
 **Description**
 
 A folded card, soft at the creases and marked with a thumbprint in the margin. Printed across it are
-the words: The legend names five kinds, one for every sample. Below them, five lines. Boolean: a
-switch state, true or false. Character: one mark, such as a single digit, one letter or one symbol.
-Integer: a whole number. Real: a decimal number. String: a run of characters. The folded card is
-creased along its middle.
+the words: The legend names five kinds, one for every sample. Below them, five lines.
+
+- Boolean: true or false, used in logical comparisons and conditions such as if statements.
+- Character: one mark, such as a single digit, one letter or one symbol.
+- Integer: a whole number.
+- Real: a decimal number.
+- String: a run of characters.
+
+The folded card is creased along its middle.
 
 **Use text (success)**
 
@@ -629,8 +653,8 @@ The legend is ready for the five bins in the hall. Hold it beside their labels t
 **Description**
 
 Five open bins bolted together in a row, each with a flaking shelf label and a rim worn smooth by
-handling. A switch sample, a whole number, a decimal, a single letter and a sequence of characters
-wait in separate compartments for their kinds.
+handling. A true or false condition, a whole number, a decimal, a single letter and a sequence of
+characters wait in the wrong compartments for their kinds.
 
 **Refusal**
 
@@ -655,6 +679,18 @@ sample.'
 
 **bin warden**
 
+**Action** (The samples still wait. What now?)
+
+`choose "(The samples still wait. What now?)"`
+
+**Reply**
+
+She pats a bin rim and straightens a sample that has slipped. 'Come here, cariad. The samples still
+wait in the wrong bins. If you are not already carrying the type legend card, take it from beside
+the bins. Use it on the bin rack here. Right bin, right sample.'
+
+**bin warden**
+
 **Action** (Are all five samples sorted?)
 
 `choose "(Are all five samples sorted?)"`
@@ -676,9 +712,10 @@ use a breach. A floor diagram inlaid in the floor shows five ways out, its brass
 at the edges.
 
 Beside the north arch a shallow tray holds a pinned strip of old tape. Beside the south arch a
-notice reads Labels flake. Shelf labels must be sealed with the capacity rule. Bit stands by the
-bench, watching the bins. Beside the bins the bin warden watches the sorted samples and says, 'Right
-bin, right sample.' The stair down to the switch gallery stands open behind you.
+notice reads Labels flake. Shelf labels must be sealed with the capacity rule. A small yellow
+feather shows above Bit's coat pocket. Bit stands by the bench, watching the bins. Beside the bins
+the bin warden watches the sorted samples and says, 'Right bin, right sample.' The stair down to the
+switch gallery stands open behind you.
 
 The warden checks each bin in turn. Right bin, right sample. Your file sits under its true type now.
 
@@ -697,7 +734,7 @@ different kinds. Read one legend line, then find that same word on a bin.
 Take one sample at a time. Read its kind on the legend, find the bin whose label carries the same
 word, and let the warden check it. Right bin, right sample.
 
-Arriving state: The Relay Hall. Room text 2 of 2.
+Arriving state: The Relay Hall. Room text 2 of 9.
 
 An old stencilled word on the lift door reads Tŵr, tower. Five type bins stand open in a row under
 the shaft, each bin labelled on a flaking shelf. The bins smell of ink and warm dust. The shelf wood
@@ -707,9 +744,10 @@ use a breach. A floor diagram inlaid in the floor shows five ways out, its brass
 at the edges.
 
 Beside the north arch a shallow tray holds a pinned strip of old tape. Beside the south arch a
-notice reads Labels flake. Shelf labels must be sealed with the capacity rule. Bit stands by the
-bench, watching the bins. Beside the bins the bin warden watches the sorted samples and says, 'Right
-bin, right sample.' The stair down to the switch gallery stands open behind you.
+notice reads Labels flake. Shelf labels must be sealed with the capacity rule. A small yellow
+feather shows above Bit's coat pocket. Bit stands by the bench, watching the bins. Beside the bins
+the bin warden watches the sorted samples and says, 'Right bin, right sample.' The stair down to the
+switch gallery stands open behind you.
 
 **Exit east**
 
@@ -790,9 +828,22 @@ Bit stands by the hall bench, watching the room.
 
 **Bit**
 
-**Action** (What duck have you saved for me?)
+**Action** (What is that yellow feather?)
 
-`choose "(What duck have you saved for me?)"`
+`choose "(What is that yellow feather?)"`
+
+An old stencilled word on the lift door reads Tŵr, tower. Five type bins stand open in a row under
+the shaft, each bin labelled on a flaking shelf. The bins smell of ink and warm dust. The shelf wood
+is pale where labels have lifted, and a draft turns one loose corner. The samples sit sorted under
+their kinds, and your file sits under its true type. A notice on the wall calls unauthorised font
+use a breach. A floor diagram inlaid in the floor shows five ways out, its brass names worn smooth
+at the edges.
+
+Beside the north arch a shallow tray holds a pinned strip of old tape. Beside the south arch a
+notice reads Labels flake. Shelf labels must be sealed with the capacity rule. Bit's coat pocket
+hangs empty. Bit stands by the bench, watching the bins. Beside the bins the bin warden watches the
+sorted samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open
+behind you.
 
 **Reply**
 
@@ -804,9 +855,9 @@ The engineer lets me keep one here, as long as I never touch his key rack.'
 
 **Bit**
 
-**Action** (Which cartridge did you use on every label?)
+**Action** (What is wrong with that cartridge?)
 
-`choose "(Which cartridge did you use on every label?)"`
+`choose "(What is wrong with that cartridge?)"`
 
 **Reply**
 
@@ -817,20 +868,21 @@ someone to touch it.'
 
 **Bit**
 
-**Action** (Are you the pupil who came before me?)
+**Action** (Who are you?)
 
-`choose "(Are you the pupil who came before me?)"`
+`choose "(Who are you?)"`
 
 **Reply variant 1 of 2 · rotating**
 
-He pats his coat pocket, and the pocket shifts under his hand. 'You are the new pupil, and I am...
-someone filed that tally for me before I got here. The form says... no, the form is wrong. Duck,
-definitely duck.'
+He pats his coat pocket, and the pocket shifts under his hand. 'I am Bit, and I was the pupil before
+you. The machine merged my entry with every other pupil of my name, and now it is fading. If the
+archive packs us wrong, yours could fade too. Duck, definitely duck.'
 
 **Reply variant 2 of 2 · rotating**
 
-He counts ducks on his fingers and borrows the next words from somewhere behind your shoulder. 'That
-one goes... the form says... ah, forget the form. Duck, definitely duck.'
+He counts ducks on his fingers and borrows the next words from somewhere behind your shoulder. 'I am
+Bit, and I came before you. The form merged my entry with the others of my name. My entry is fading,
+and yours could fade too if the archive packs us wrong. Duck, definitely duck.'
 
 **Hazard**
 
@@ -846,8 +898,8 @@ A stuck lamp drips carried ones into a tray. A carried one is the extra one that
 column. A carry lamp hangs above a catch tray and lets drops fall one after another, each one
 ringing the tin. The tray's rim is worn bright under the drips. The deck smells of hot oil and
 chalk. The carry surveyor crouches at the bench marking place values on a tally rod, each twice the
-one before, and chalk marks one sleeve. On the bench, the surveyor's worked sheets show denary 37 as
-binary 100101, denary 213 as hexadecimal D5, and the pattern 10100101 grouped in fours as A5.
+one before, and chalk marks one sleeve. On the bench, the surveyor's worked sheets lie beside his
+addition sheet.
 
 The surveyor says, 'It is just a carry,' each time a drop lands in the tray. He wants the carry
 proved rather than guessed. Turn the tally rod to move the marker one groove before the east arch in
@@ -891,13 +943,19 @@ You run a thumb along the rod's marks and leave it clipped to the bench.
 
 **Use text (blocked)**
 
-The surveyor's lesson on carries comes first. He waits by the lamp with the rod card in hand.
+The surveyor's conversion check comes first. Ask him to check your number patterns, hear his review
+line, and read the addition sheet on the bench.
 
 **worked sheets**
 
-The surveyor's worked sheets lie on the bench, thumbed soft at the corners, showing denary 37
-written in binary as 100101, worked by dividing by two and reversing the remainders. Another shows
-denary 213 written in hexadecimal as D5, and a third groups 10100101 in fours as A5.
+The surveyor's worked sheets lie on the bench, thumbed soft at the corners, their grids blank but
+for a few faint chalk guides.
+
+**addition sheet**
+
+A single sheet lies on the bench beside the worked sheets, ruled into columns for a binary sum. At
+the top it reads: 1 + 1 = 10, which is 0 in the column and a carry of 1 to the next column. Below
+the rule a worked sum shows the carry moving across the columns. 01101011 + 00010101 = 10000000
 
 **catch tray**
 
@@ -906,7 +964,8 @@ where the carried ones have landed.
 
 **bench**
 
-The bench holds the surveyor's worked sheets, with a chalk stub resting in a groove at one end.
+The bench holds the surveyor's worked sheets and his addition sheet, with a chalk stub resting in a
+groove at one end.
 
 **sleeve**
 
@@ -923,45 +982,205 @@ The carry surveyor stands by the tally rod on the counting deck, chalk in hand.
 
 `choose "(How do denary, binary and hexadecimal differ?)"`
 
-**Reply variant 1 of 2 · sequence**
+**Reply**
 
-He runs a thumb along the tally rod and taps it twice. 'Easy. Denary uses base 10 with digits 0 to
-9, binary uses base 2 with only 0 and 1, and hexadecimal uses base 16 with 0 to 9 and A to F. To
-change denary to binary, divide by 2 and reverse the remainders, and to change back, multiply each
-bit by its power of 2 and add the results. Each hexadecimal digit is four bits, so 9D is 1001 1101.
-In hexadecimal, B stands for 11, so 9B is 9 times 16 plus 11, which is 155. In binary addition, 1
-plus 1 makes 10, which leaves 0 here and carries 1 to the next column. Set 01101011 over 00010101,
-and the sum is 10000000. A carry is obvious until it is not.'
+He runs a thumb along the tally rod and taps it twice. 'Easy. Denary is base 10 with digits 0 to 9.
+Binary is base 2 with only 0 and 1. Hexadecimal is base 16 with 0 to 9 and A to F. Three systems for
+one count, and I've read all three since breakfast.'
 
-**Reply variant 2 of 2 · sequence**
+**carry surveyor**
 
-He rights the lamp with one hand, and a drop lands on his cuff. 'It is just a carry. A left shift
-moves bits left and multiplies by 2 for each place, and a right shift moves bits right and divides
-by 2 for each place. Overflow leaves a number too large to hold accurately in its bits, and
-underflow leaves it too small to hold accurately. A shift is still just places, and the tray is the
-only part that never bluffs.'
+**Action** (How do I change denary to binary and back?)
 
-**Question 1 of 7**
+`choose "(How do I change denary to binary and back?)"`
 
-The surveyor writes denary 37 on the tally rod, his chalk squeaking over the brass. Which bit
-pattern comes from dividing by two and reversing the remainders?
+**Reply**
 
-1. 101001
-2. 100110
-3. 100101
-4. 100100
+He chalks eight place values along the tally rod, 128, 64, 32, 16, 8, 4, 2, 1, and the chalk squeaks
+on the last one. 'To turn denary into binary, set 1 beneath each value your number uses and 0
+beneath the rest. To turn binary back into denary, add the place values beneath each 1. Take 37. It
+uses 32, 4 and 1, so the byte reads 00100101, and 32 + 4 + 1 makes 37.'
+
+**carry surveyor**
+
+**Action** (How do binary and hexadecimal connect?)
+
+`choose "(How do binary and hexadecimal connect?)"`
+
+**Reply**
+
+He wipes the rod clean with his sleeve and chalks two groups of four beside the last row. 'Each
+hexadecimal digit is four bits, a nibble, and A to F stand for 10 to 15, so B is 11. Split a byte
+into two nibbles to read it in hexadecimal, or join two nibbles to make a byte. 10100101 splits as
+1010 0101, which is A5, and 9D joins 1001 and 1101 into 10011101.'
+
+**carry surveyor**
+
+**Action** (How do I change denary to hexadecimal and back?)
+
+`choose "(How do I change denary to hexadecimal and back?)"`
+
+**Reply**
+
+He leans both hands on the tally rod and looks along the chalk row. 'Denary to hexadecimal goes
+through binary. Make the byte on the grid, split it into two nibbles, then convert each nibble. 213
+makes 11010101, which splits as 1101 0101, and that is D5. The way back reverses it. Convert each
+digit to four bits, join the nibbles, then add the place values beneath each 1. 9B becomes 1001
+1011, then 10011011, and 128 + 16 + 8 + 2 + 1 makes 155.'
+
+**carry surveyor**
+
+**Action** (What are the binary addition rules?)
+
+`choose "(What are the binary addition rules?)"`
+
+**Reply**
+
+He taps the ruled columns on the addition sheet. 'Easy. Zero plus zero gives 0. Zero plus one gives
+1, and one plus zero gives 1. One plus one gives 10 in binary, so write 0 and carry 1. One plus one
+plus one gives 11 in binary, so write 1 and carry 1. Add each carry to the next column. Now we can
+work a sum.'
+
+**carry surveyor**
+
+**Action** (Can we work a binary sum together?)
+
+`choose "(Can we work a binary sum together?)"`
+
+**Reply**
+
+He chalks 00001011 above 00000011 on a fresh row. 'Easy. Work this sum with me from the right. The
+units column gives 0 and a carry. The 2s column has 1 + 1 + 1, so it gives 1 and another carry. The
+4s column gives 1, and the 8s column gives 1. The remaining columns give 0. The pattern is 00001110,
+which is 14. Next we can look at shifts.'
+
+**carry surveyor**
+
+**Action** (What do arithmetic shifts do?)
+
+`choose "(What do arithmetic shifts do?)"`
+
+**Reply**
+
+He slides the rod marker one groove left, then one groove right. 'A left shift moves every bit one
+place left and multiplies by 2 for each place. A right shift moves every bit one place right and
+divides by 2 for each place. Places, nothing more, and the count follows them.'
+
+**carry surveyor**
+
+**Action** (Can you show me a shift on a number?)
+
+`choose "(Can you show me a shift on a number?)"`
+
+**Reply**
+
+He chalks 00001011 on a fresh row. 'Easy. I'll show you a left shift on 11. Move every bit one place
+left and fill the rightmost place with 0. The pattern becomes 00010110, so the denary value doubles
+from 11 to 22. Next we can look at what happens when the bits run out.'
+
+**carry surveyor**
+
+**Action** (What are overflow and underflow?)
+
+`choose "(What are overflow and underflow?)"`
+
+**Reply**
+
+He holds the rod marker at the last groove and lets it rest there. 'Overflow leaves a number too
+large to hold accurately in its bits. Underflow leaves it too small to hold accurately. The bits run
+out at both ends, and no amount of chalk extends them.'
+
+**carry surveyor**
+
+**Action** (Can you talk through the counting with me?)
+
+`choose "(Can you talk through the counting with me?)"`
+
+**Reply variant 1 of 9 · rotating**
+
+He sets the chalk down and nods at the rod. 'Denary is base 10 with digits 0 to 9, binary is base 2
+with 0 and 1, and hexadecimal is base 16 with 0 to 9 and A to F. Say which system a number is
+written in before you convert it.'
+
+**Reply variant 2 of 9 · rotating**
+
+He taps the eight chalked values in order. 'The grid runs 128, 64, 32, 16, 8, 4, 2, 1. Set 1 beneath
+each value used and 0 beneath the rest, and add the values beneath each 1 to come back. Try 37 again
+and tell me the byte.'
+
+**Reply variant 3 of 9 · rotating**
+
+He draws a chalk line between the fourth and fifth bits. 'Four bits make a nibble, and one
+hexadecimal digit is one nibble, with A to F standing for 10 to 15. Tell me what 10100101 splits
+into, and what 9D joins up to make.'
+
+**Reply variant 4 of 9 · rotating**
+
+He points at the grid, then at the nibble split. 'Denary to hexadecimal goes through the grid and
+then the two nibbles, and hexadecimal to denary walks back through the nibbles and the grid. Talk me
+through 213 as D5, and 9B back to 155.'
+
+**Reply variant 5 of 9 · rotating**
+
+He sets the chalk stub down beside the addition sheet and folds his arms. 'Talk me through a column
+that makes 2 and one that makes 3. What goes in the column, and where does any carry go?'
+
+**Reply variant 6 of 9 · rotating**
+
+He wipes a clear space beside the tray and writes 00001011 + 00000011 across it. 'What eight-bit
+answer belongs at the end of that line, and what denary number is it?'
+
+**Reply variant 7 of 9 · rotating**
+
+He slides the marker left, then right. 'Left multiplies by 2 for each place, and right divides by 2
+for each place. Tell me which way the marker moves when a number doubles.'
+
+**Reply variant 8 of 9 · rotating**
+
+He sets 00001011 on a fresh line and draws an arrow beside it pointing left. 'Send every bit one
+place that way. What eight-bit value and denary total do you get?'
+
+**Reply variant 9 of 9 · rotating**
+
+He rests his hand on the end groove. 'Overflow is too large to hold accurately in the bits, and
+underflow is too small. Tell me which end of the rod each one falls off.'
+
+**carry surveyor**
+
+**Action** (Will you check my number patterns?)
+
+`choose "(Will you check my number patterns?)"`
+
+**Reply variant 1 of 2 · rotating**
+
+He clears the rod and sets out a fresh chalk row. 'Easy. Read these patterns for me.'
+
+**Reply variant 2 of 2 · rotating**
+
+He taps the chalk row. 'Say what each pattern means. Another row is ready.'
+
+**Question 1 of 9**
+
+The surveyor chalks the eight place values along the rod, 128, 64, 32, 16, 8, 4, 2, 1, his chalk
+squeaking on the last. Which eight-bit pattern does denary 37 make on that grid?
+
+1. 00101001
+2. 00100110
+3. 00100101
+4. 00100100
 
 **Explanation**
 
-The surveyor points to the tally rod, and a drop rings the tray below. Denary is everyday base ten.
-Divide by two and record each remainder, then reverse the order. The remainders give 100101. The
-pattern 101001 leaves them unreversed. The patterns 100110 and 100100 slip by one at the last
-remainder.
+The surveyor points to the chalk row, and a drop rings the tray below. On the grid, 37 uses 32, 4
+and 1, so a 1 sits beneath each of those values and a 0 beneath the rest, giving the eight-bit
+pattern 00100101. The grid sum is 32 + 4 + 1 = 37. The pattern 00101001 gives 32 + 8 + 1 = 41
+because the 1 sits under 8 instead of 4. The pattern 00100110 places the 1 under 2 instead of 1,
+giving 32 + 4 + 2 = 38. The pattern 00100100 misses the units place altogether, giving 32 + 4 = 36.
 
-**Question 2 of 7**
+**Question 2 of 9**
 
-The surveyor groups 10100101 into fours from the right, his thumbnail splitting the pattern on the
-worked sheet. Which hexadecimal value results?
+The surveyor chalks 10100101 on a fresh row and draws his thumbnail between the fourth and fifth
+bits. Which hexadecimal value does the byte give?
 
 1. 5A
 2. A5
@@ -970,13 +1189,13 @@ worked sheet. Which hexadecimal value results?
 
 **Explanation**
 
-The surveyor groups the bits on the worked sheet, and the paper curls at one damp corner. Reading
-from the right, 1010 is ten, written A, and 0101 is five. Together they give A5. The value 5A swaps
-the two groups. AA reads both as 1010. 55 reads both as 0101.
+The surveyor taps each nibble in turn, and the chalk dust lifts. Splitting the byte gives the
+nibbles 1010 and 0101. 1010 is 10, written A, and 0101 is 5, so the byte reads A5. The value 5A
+reverses the two nibbles. AA reads both nibbles as 1010, and 55 reads both as 0101.
 
-**Question 3 of 7**
+**Question 3 of 9**
 
-The surveyor points to the worked sheets on the bench, one corner curled by the damp. What does 1
+The surveyor taps the addition sheet on the bench, its columns ruled for a binary sum. What does 1
 plus 1 give in binary addition?
 
 1. 10 in the column, carry 0 to the next
@@ -986,11 +1205,12 @@ plus 1 give in binary addition?
 
 **Explanation**
 
-The surveyor points to the worked sheets, and a fresh drop rings the tin tray. They show 1 plus 1 is 10. That means 0 in the column and a carry of 1 into the next one. Writing 10 inside one column
-misses the carry. Putting 1 there with no carry drops it. Putting 1 there with a carry uses the rule
-for three ones instead.
+The surveyor points to the addition sheet, and a fresh drop rings the tin tray. The sheet reads 1
+plus 1 is 10. That means 0 in the column and a carry of 1 into the next one. Writing 10 inside one
+column misses the carry. Putting 1 there with no carry drops it. Putting 1 there with a carry uses
+the rule for three ones instead.
 
-**Question 4 of 7**
+**Question 4 of 9**
 
 The surveyor moves every bit in a binary pattern one place to the right. The pattern keeps its
 width, but a 1 bit shifted out is worth less than the smallest place the pattern can hold. The tray
@@ -1009,27 +1229,28 @@ Overflow is the top end, where a value will not fit above the highest place. A c
 the next column during addition, which a right shift does not do. Rounding adjusts a value to a
 nearby place. Neither of those names the below-range condition here.
 
-**Question 5 of 7**
+**Question 5 of 9**
 
-The surveyor works denary 213 into hexadecimal by dividing by 16, filling the margin of the worked
-sheet. Which pattern comes when the remainders are read in reverse order?
+The surveyor works denary 213 on the eight-bit grid, chalk squeaking along the rod, then splits the
+byte into two nibbles on a fresh row. Which hexadecimal value does he read?
 
 1. 5D
 2. D5
 3. C5
-4. 135
+4. D4
 
 **Explanation**
 
-The surveyor divides 213 by 16 and gets 13 remainder 5, his chalk resting on the margin. Dividing 13
-by 16 then gives 0 remainder 13, and 13 is D. So the remainders read in reverse give D5. Reading
-them in order gives 5D. Taking 13 as C slips one letter early, because C is 12. Writing 135 just
-joins the remainders as denary digits.
+The surveyor points to the grid, then to the split nibbles. On the grid, 213 uses 128, 64, 16, 4 and
+1, so the byte is 11010101, and 128 + 64 + 16 + 4 + 1 = 213. Split into two nibbles, the byte reads
+1101 0101. 1101 is 13, written D, and 0101 is 5, so the value is D5. The value 5D reverses the
+nibbles, giving 93. C5 reads the high nibble 1101 as C, which is 12, giving 197. D4 drops the units
+bit, reading 11010100, giving 212.
 
-**Question 6 of 7**
+**Question 6 of 9**
 
-The surveyor points to the hexadecimal pattern 9B, chalk under his thumbnail. What denary value does
-it stand for?
+The surveyor chalks 9B on a fresh row, the chalk squeaking under his thumbnail. What denary value
+does the pattern stand for?
 
 1. 99
 2. 144
@@ -1038,12 +1259,15 @@ it stand for?
 
 **Explanation**
 
-9B is 9 times 16 plus 11, which is 155, and the surveyor taps the rod once for the result. Reading
-the digits as denary gives 99. Forgetting B gives 144, and taking B as 1 gives 145. B stands for 11.
+The surveyor taps each digit, then the joined byte. 9 is 1001, and B is 11, which is 1011, so 9B
+joins as 1001 1011, the byte 10011011. On the grid, the 1 bits sit beneath 128, 16, 8, 2 and 1, and
+128 + 16 + 8 + 2 + 1 = 155. Reading the digits as denary gives 99. Dropping B leaves the low nibble
+as 0000, giving 10010000, which is 144. Taking B as 1 gives the low nibble 0001, so the byte is
+10010001, which is 145.
 
-**Question 7 of 7**
+**Question 7 of 9**
 
-The surveyor writes 9D on the sheet. What is 9D in binary?
+The surveyor chalks 9D on a fresh row, and the chalk squeaks on the D. What is 9D in binary?
 
 1. 1001 1101
 2. 1001 1100
@@ -1052,9 +1276,49 @@ The surveyor writes 9D on the sheet. What is 9D in binary?
 
 **Explanation**
 
-Each hex digit is four bits. 9 is 1001 and D is 1101, so 9D is 1001 1101. The pattern 1001 1100
-changes the last bit. The pattern 1101 1001 reverses the two nibbles. The pattern 1001 1110 changes
-D from 1101 to 1110.
+The surveyor taps each digit in turn. Each hexadecimal digit is four bits, so 9 is 1001 and D is 13,
+which is 1101. Joined into a byte, the nibbles read 1001 1101. The pattern 1001 1100 misreads D as
+C, which is 12. The pattern 1101 1001 reverses the two nibbles. The pattern 1001 1110 misreads D as
+E, which is 14.
+
+**Question 8 of 9**
+
+The surveyor chalks 00010101 and 00000111 on a fresh row. He taps the carry columns and waits for
+you to work the sum. Which eight-bit pattern should he chalk as the result?
+
+1. 00011000
+2. 00011110
+3. 00011100
+4. 00010100
+
+**Explanation**
+
+The surveyor checks the columns from the right. In the units column, 1 + 1 gives 0 and a carry. The
+2s column has 0 + 1 + 1, giving 0 and another carry. The 4s column has 1 + 1 + 1, giving 1 and
+another carry. The 8s column has only the incoming carry, so it gives 1. The 16s column has 1 + 0
+and gives 1. The remaining columns have 0 + 0 and give 0. The result is 00011100, which is 16 + 8 +
+4 = 28. The pattern 00011000 is 24 and writes 0 instead of 1 in the 4s column while still carrying.
+The pattern 00011110 is 30 and sends the first carry past the 2s column into the 4s column. The
+pattern 00010100 is 20 and writes 1 in the 4s column but drops the carry that should reach the 8s
+column.
+
+**Question 9 of 9**
+
+The surveyor chalks 00100101 on a fresh row and moves every bit one place left. The row keeps eight
+bits, and the leftmost bit is 0. Which pattern and denary value does the shift produce?
+
+1. 00010010, 18
+2. 00100111, 39
+3. 01001010, 74
+4. 01001011, 75
+
+**Explanation**
+
+Moving every bit one place left turns 00100101 into 01001010. The rightmost place fills with 0. On
+the place value grid, 01001010 is 64 + 8 + 2 = 74, so the left shift doubles 37 to 74. The pattern
+00010010 with 18 comes from moving right instead of left. The pattern 00100111 with 39 adds 2
+instead of doubling the value. The pattern 01001011 with 75 leaves a 1 in the rightmost place
+instead of filling it with 0.
 
 **If passed**
 
@@ -1063,8 +1327,8 @@ marks, and the lamp settles when its carry is cleared.
 
 **If failed**
 
-The surveyor shakes his head at the wrong pattern on the worked sheet. Easy, he says. It is just a
-carry. The tally rod keeps its marks. Work the sum again.
+The surveyor shakes his head at the wrong pattern on his chalk row. Easy, he says. It is just a
+carry. The tally rod keeps its marks. Work the pattern again.
 
 **carry surveyor**
 
@@ -1074,9 +1338,9 @@ carry. The tally rod keeps its marks. Work the sum again.
 
 **Reply**
 
-He sets a finger on the catch tray under the lamp, and the tin is warm under his touch. 'The lamp
-drips carried ones because its valve is stuck. Those carried ones belong in the next column, not in
-the tray.'
+He sets a finger on the catch tray under the lamp, and the tin is warm under his touch. 'Your tally
+dropped its carry on the stairs, so your number arrived smaller than it left. The lamp drips that
+carry because its valve is stuck, and the carried one belongs in the next column, not in the tray.'
 
 **carry surveyor**
 
@@ -1102,10 +1366,9 @@ and the surveyor steadies the rod without a word.
 The lamp hangs still above the dry catch tray, its valve closed. A carried one is the extra one that
 moves into the next column. The tray's rim is worn bright, and no drop rings the tin. The deck
 smells of cool oil and chalk. The bench wood is warm under his hand, and chalk dust hangs in the
-air. The tray's damp rings are fading. A thin draught crosses the deck. The deck is still. The carry
-surveyor stands at the bench beside the tally rod, chalk in hand, each mark twice the one before. On
-the bench, the surveyor's worked sheets show denary 37 as binary 100101, denary 213 as hexadecimal
-D5, and the pattern 10100101 grouped in fours as A5.
+air. The tray's damp rings are fading. A thin draught moves the chalk dust across the deck. The
+carry surveyor stands at the bench beside the tally rod, chalk in hand, each mark twice the one
+before. On the bench, the surveyor's worked sheets lie beside his addition sheet.
 
 The surveyor says, 'It is just a carry,' and the dry tray does not answer. The marker now sits moved
 one groove along the rod. The tray rim stands clear. The east arch from the hall stands open, and
@@ -1113,23 +1376,23 @@ the way south returns to the hall.
 
 **Hint 1**
 
-Before you judge an option, name the column each digit sits in. Hexadecimal digits count in sixteens
-as well as ones, so a letter stands for a value of its own.
+Before you judge an option, name the system each pattern is written in. Each hexadecimal digit is
+four bits, two nibbles join into a byte, and a binary pattern reads on the place value grid.
 
 **Hint 2**
 
-Work the columns from the right, carry where a sum reaches the base, and check any shift direction
-before you choose. The surveyor's worked sheets on the counting deck keep the pattern.
+Read the pattern in the current question on the place value grid. For a binary sum, apply the column
+addition rules you learned and add each carry to the next column. For a shift, check which way the
+bits move before you choose.
 
 Arriving state: The Counting Deck. Room text 1 of 2.
 
 The lamp hangs still above the dry catch tray, its valve closed. A carried one is the extra one that
 moves into the next column. The tray's rim is worn bright, and no drop rings the tin. The deck
 smells of cool oil and chalk. The bench wood is warm under his hand, and chalk dust hangs in the
-air. The tray's damp rings are fading. A thin draught crosses the deck. The deck is still. The carry
-surveyor stands at the bench beside the tally rod, chalk in hand, each mark twice the one before. On
-the bench, the surveyor's worked sheets show denary 37 as binary 100101, denary 213 as hexadecimal
-D5, and the pattern 10100101 grouped in fours as A5.
+air. The tray's damp rings are fading. A thin draught moves the chalk dust across the deck. The
+carry surveyor stands at the bench beside the tally rod, chalk in hand, each mark twice the one
+before. On the bench, the surveyor's worked sheets lie beside his addition sheet.
 
 The surveyor says, 'It is just a carry,' and the dry tray does not answer. The marker now sits moved
 one groove along the rod. The tray rim stands clear. The east arch from the hall stands open, and
@@ -1181,9 +1444,9 @@ The carry surveyor stands by the tally rod on the counting deck, chalk in hand.
 
 **Reply**
 
-He sets a finger on the catch tray under the lamp, and the tin is warm under his touch. 'The lamp
-drips carried ones because its valve is stuck. Those carried ones belong in the next column, not in
-the tray.'
+He sets a finger on the catch tray under the lamp, and the tin is warm under his touch. 'Your tally
+dropped its carry on the stairs, so your number arrived smaller than it left. The lamp drips that
+carry because its valve is stuck, and the carried one belongs in the next column, not in the tray.'
 
 **carry surveyor**
 
@@ -1255,15 +1518,15 @@ Arriving state: The Mark Racks. Room text: default.
 
 The racks hold a shallow tray of tiles, their felt thin at the corners. The air smells of ink and
 dry dust. The racks run from the type side to the frame side, their wood worn pale where hands pull
-out the trays. The trays are shallow, and their felt lining is thin at the corners. The stamp pad
-lies open in its dented tin at the tray edge, and a chipped glyph tile sits in the felt beside a
-spare tile. The capacity rule rests on the shelf above, and the ASCII sheet is pinned flat at the
-type end of the tray. The registrar's ruler taps the tray edge, and the frame glass catches the
-light. At the type side the character registrar lines tiles up with a neat little ruler and says,
-'Lovely. Every mark gets a number before it can travel.' At the frame side the mosaic framer kneels
-by a mosaic frame leaning against the wall, wiping its glass and apologising to it under her breath.
-She says a vector outline scales, while a raster grid holds its pixels, and a coarse grid stays
-coarse however carefully it is framed. The way west returns to the hall.
+out the trays. The stamp pad lies open in its dented tin at the tray edge, and a chipped glyph tile
+sits in the felt beside a spare tile. The capacity rule rests on the shelf above, and the ASCII
+sheet is pinned flat at the type end of the tray. The registrar's ruler taps the tray edge, and the
+frame glass catches the light. At the type side the character registrar lines tiles up with a neat
+little ruler and says, 'Lovely. Every mark gets a number before it can travel.' At the frame side
+the mosaic framer kneels by a mosaic frame leaning against the wall, wiping its glass and
+apologising to it under her breath. She says a vector outline scales, while a raster grid holds its
+pixels, and a coarse grid stays coarse however carefully it is framed. The way west returns to the
+hall.
 
 **stamp pad**
 
@@ -1400,7 +1663,7 @@ sets, not two names for one set.
 
 The registrar holds up a single tile marked A. Which data type is it?
 
-1. Boolean: a switch state, either true or false, used in a condition
+1. Boolean: true or false, used in logical comparisons and conditions such as if statements
 2. character: one mark, such as a single digit, one letter or one symbol
 3. string: a run of characters, one after another, such as a word
 4. integer: a whole number, positive or negative, with no fractional part
@@ -1408,8 +1671,8 @@ The registrar holds up a single tile marked A. Which data type is it?
 **Explanation**
 
 The tile carries one character, A. A character is one mark, such as a single digit, one letter or
-one symbol. A string is a run of characters. An integer is a whole number. A Boolean is a switch
-state, true or false.
+one symbol. A string is a run of characters. An integer is a whole number. A Boolean is true or
+false, used in logical comparisons and conditions such as if statements.
 
 **If passed**
 
@@ -1431,7 +1694,8 @@ beside the spare tile is exactly as you left it, and it names the two sets if yo
 
 She holds a tile at the light and turns the chipped corner towards you, leaving a clean print in the
 grey dust. 'One corner is chipped, and grey dust clings to it. The stamp pad beside the ruler covers
-dust like that, and the tile waits for its stamp. I will not file a rough corner.'
+dust like that, and the tile waits for its stamp. Use the pad only where I show you. A bare press or
+a press on the wrong tile sheds grey dust and costs one life. I will not file a rough corner.'
 
 **character registrar**
 
@@ -1469,8 +1733,8 @@ filing.
 
 **Hazard**
 
-Grey dust puffs from the stamp pad. The corner of a glyph crumbles under your hand, and a grey flake
-lands on the registrar's neat row. Her ruler stops halfway down the line, and she covers the tile
+Your bare or wrong-target press sheds grey dust from the stamp pad, just as the registrar warned. A
+grey flake lands on her neat row, and her ruler stops halfway down the line. She covers the tile
 with a palm and says nothing at all. You are back in the relay hall, with the dust still on your
 fingers.
 
@@ -1506,10 +1770,9 @@ Arriving state: The Counting Deck. Room text 1 of 2.
 The lamp hangs still above the dry catch tray, its valve closed. A carried one is the extra one that
 moves into the next column. The tray's rim is worn bright, and no drop rings the tin. The deck
 smells of cool oil and chalk. The bench wood is warm under his hand, and chalk dust hangs in the
-air. The tray's damp rings are fading. A thin draught crosses the deck. The deck is still. The carry
-surveyor stands at the bench beside the tally rod, chalk in hand, each mark twice the one before. On
-the bench, the surveyor's worked sheets show denary 37 as binary 100101, denary 213 as hexadecimal
-D5, and the pattern 10100101 grouped in fours as A5.
+air. The tray's damp rings are fading. A thin draught moves the chalk dust across the deck. The
+carry surveyor stands at the bench beside the tally rod, chalk in hand, each mark twice the one
+before. On the bench, the surveyor's worked sheets lie beside his addition sheet.
 
 The surveyor says, 'It is just a carry,' and the dry tray does not answer. The marker now sits moved
 one groove along the rod. The tray rim stands clear. The east arch from the hall stands open, and
@@ -1564,15 +1827,15 @@ Arriving state: The Mark Racks. Room text: default.
 
 The racks hold a shallow tray of tiles, their felt thin at the corners. The air smells of ink and
 dry dust. The racks run from the type side to the frame side, their wood worn pale where hands pull
-out the trays. The trays are shallow, and their felt lining is thin at the corners. The stamp pad
-lies open in its dented tin at the tray edge, and a chipped glyph tile sits in the felt beside a
-spare tile. The capacity rule rests on the shelf above, and the ASCII sheet is pinned flat at the
-type end of the tray. The registrar's ruler taps the tray edge, and the frame glass catches the
-light. At the type side the character registrar lines tiles up with a neat little ruler and says,
-'Lovely. Every mark gets a number before it can travel.' At the frame side the mosaic framer kneels
-by a mosaic frame leaning against the wall, wiping its glass and apologising to it under her breath.
-She says a vector outline scales, while a raster grid holds its pixels, and a coarse grid stays
-coarse however carefully it is framed. The way west returns to the hall.
+out the trays. The stamp pad lies open in its dented tin at the tray edge, and a chipped glyph tile
+sits in the felt beside a spare tile. The capacity rule rests on the shelf above, and the ASCII
+sheet is pinned flat at the type end of the tray. The registrar's ruler taps the tray edge, and the
+frame glass catches the light. At the type side the character registrar lines tiles up with a neat
+little ruler and says, 'Lovely. Every mark gets a number before it can travel.' At the frame side
+the mosaic framer kneels by a mosaic frame leaning against the wall, wiping its glass and
+apologising to it under her breath. She says a vector outline scales, while a raster grid holds its
+pixels, and a coarse grid stays coarse however carefully it is framed. The way west returns to the
+hall.
 
 **mosaic framer**
 
@@ -1580,27 +1843,98 @@ The mosaic framer stands by the mosaic frame in the mark racks, her cloth folded
 
 **mosaic framer**
 
-**Action** (How is a vector image stored?)
+**Action** (How are vector and raster images stored?)
 
-`choose "(How is a vector image stored?)"`
+`choose "(How are vector and raster images stored?)"`
 
-**Reply variant 1 of 2 · sequence**
+**Reply**
 
-She breathes on the frame and polishes it with her sleeve until the glass fogs and clears. 'Forgive
-the frame. A vector image is stored with mathematics for lines and curves, and it scales up without
-apparent quality loss. Your picture reached us as a coarse grid, and a raster image stores a colour
-value as binary in each pixel. Resolution counts the pixels across and down, and a higher resolution
-gives more detail and a larger file. Colour depth is counted in bits per channel. More bits per
-pixel, or a higher colour depth, gives more colours and finer colour and a larger file. The bit
-depth is the bits for the whole pixel, so red, green and blue at 8 bits each give a bit depth of 24
-bits per pixel for the storage calculation. Multiply the pixels by the bits per pixel, then divide
-by 8 for bytes and by 1024 for kilobytes, since one kilobyte is 1024 bytes.'
+She breathes on the frame and polishes the glass with her sleeve until it fogs and clears. 'Forgive
+the frame. A vector image is stored with mathematics for its lines and curves, and it scales up
+without apparent quality loss. A raster image keeps a colour value as binary in each pixel, and its
+grid shows as the picture grows.'
 
-**Reply variant 2 of 2 · sequence**
+**mosaic framer**
 
-She wipes the glass again, and the cloth squeaks. 'Forgive the frame. A coarse grid stays coarse
-however carefully it is framed, so count the pixels and the channels before you count the bytes. The
-frame deserves the count.'
+**Action** (What does resolution count?)
+
+`choose "(What does resolution count?)"`
+
+**Reply**
+
+She sets her ruler across the glass and reads the marks at both edges. 'Resolution counts the pixels
+across and the pixels down. A higher resolution gives more detail, and a larger file to carry it.'
+
+**mosaic framer**
+
+**Action** (How do colour depth and bit depth differ?)
+
+`choose "(How do colour depth and bit depth differ?)"`
+
+**Reply**
+
+She holds a colour tile up to the light and turns it once. 'Colour depth is the bits per channel.
+Bit depth is the bits for the whole pixel. Red, green and blue at 8 bits each give 24 bits per
+pixel, and more bits give more colours, finer colour and a larger file.'
+
+**mosaic framer**
+
+**Action** (How do I work out image storage?)
+
+`choose "(How do I work out image storage?)"`
+
+**Reply**
+
+She lays her ruler flat and taps each mark in turn. 'Multiply the pixels by the bits per pixel,
+divide by 8 for bytes, and divide by 1024 for kilobytes, since one kilobyte is 1024 bytes. A picture
+1920 by 1080 at 24 bits per pixel has 2,073,600 pixels, which makes 49,766,400 bits, then 6,220,800
+bytes, then 6,075 KB.'
+
+**mosaic framer**
+
+**Action** (Can we look at the picture again?)
+
+`choose "(Can we look at the picture again?)"`
+
+**Reply variant 1 of 4 · rotating**
+
+She traces a curve in the air, then taps the pixel grid. 'Forgive the frame. A vector stores
+mathematics for lines and curves and scales without apparent quality loss, and a raster stores a
+binary colour value in each pixel, with its grid showing as it grows. Tell me what each one keeps,
+and how each one scales.'
+
+**Reply variant 2 of 4 · rotating**
+
+She measures the glass with her ruler again. 'Resolution counts the pixels across and down, and a
+higher count means more detail and a larger file. Tell me what happens to the file when the pixel
+count rises.'
+
+**Reply variant 3 of 4 · rotating**
+
+She holds up the colour tile once more. 'Colour depth is bits per channel, and bit depth is bits for
+the whole pixel, so red, green and blue at 8 bits each make 24 bits per pixel. Tell me which of the
+two counts the channels.'
+
+**Reply variant 4 of 4 · rotating**
+
+She taps the ruler marks in order. 'Pixels times bits per pixel, then divide by 8 for bytes and by
+1024 for kilobytes. Talk me through the 1920 by 1080 picture and its 6,075 KB.'
+
+**mosaic framer**
+
+**Action** (Can we check the picture's storage and scaling together?)
+
+`choose "(Can we check the picture's storage and scaling together?)"`
+
+**Reply variant 1 of 2 · rotating**
+
+She traces a curve, then points to the pixel grid. 'Forgive the frame. Show me what each picture
+keeps and how it scales.'
+
+**Reply variant 2 of 2 · rotating**
+
+She rests her ruler across the glass. 'Another attempt. Say what the picture keeps before you
+answer.'
 
 **Question 1 of 5**
 
@@ -1705,10 +2039,9 @@ is where you left it.
 
 **Reply**
 
-She opens the frame catch, and the hinge gives a dry click. 'Forgive the frame. A stamped tile,
-ideally also numbered, sits surer in this frame than a dusty one. Use the glyph tile on the mosaic
-frame in the mark racks to set it. The leaning glass waits for the tile with its grey corner
-covered.'
+She opens the frame catch, and the hinge gives a dry click. 'Forgive the frame. The frame needs a
+tile that has been stamped and numbered. Use the glyph tile on the mosaic frame in the mark racks. A
+dusty tile will not fit.'
 
 **mosaic framer**
 
@@ -1739,15 +2072,15 @@ Arriving state: The Mark Racks. Room text: default.
 
 The racks hold a shallow tray of tiles, their felt thin at the corners. The air smells of ink and
 dry dust. The racks run from the type side to the frame side, their wood worn pale where hands pull
-out the trays. The trays are shallow, and their felt lining is thin at the corners. The stamp pad
-lies open in its dented tin at the tray edge, and a chipped glyph tile sits in the felt beside a
-spare tile. The capacity rule rests on the shelf above, and the ASCII sheet is pinned flat at the
-type end of the tray. The registrar's ruler taps the tray edge, and the frame glass catches the
-light. At the type side the character registrar lines tiles up with a neat little ruler and says,
-'Lovely. Every mark gets a number before it can travel.' At the frame side the mosaic framer kneels
-by a mosaic frame leaning against the wall, wiping its glass and apologising to it under her breath.
-She says a vector outline scales, while a raster grid holds its pixels, and a coarse grid stays
-coarse however carefully it is framed. The way west returns to the hall.
+out the trays. The stamp pad lies open in its dented tin at the tray edge, and a chipped glyph tile
+sits in the felt beside a spare tile. The capacity rule rests on the shelf above, and the ASCII
+sheet is pinned flat at the type end of the tray. The registrar's ruler taps the tray edge, and the
+frame glass catches the light. At the type side the character registrar lines tiles up with a neat
+little ruler and says, 'Lovely. Every mark gets a number before it can travel.' At the frame side
+the mosaic framer kneels by a mosaic frame leaning against the wall, wiping its glass and
+apologising to it under her breath. She says a vector outline scales, while a raster grid holds its
+pixels, and a coarse grid stays coarse however carefully it is framed. The way west returns to the
+hall.
 
 **glyph tile**
 
@@ -1815,10 +2148,9 @@ it. After that is done, every mark is filed and the south arch opens.'
 
 **Reply**
 
-She opens the frame catch, and the hinge gives a dry click. 'Forgive the frame. A stamped tile,
-ideally also numbered, sits surer in this frame than a dusty one. Use the glyph tile on the mosaic
-frame in the mark racks to set it. The leaning glass waits for the tile with its grey corner
-covered.'
+She opens the frame catch, and the hinge gives a dry click. 'Forgive the frame. The frame needs a
+tile that has been stamped and numbered. Use the glyph tile on the mosaic frame in the mark racks. A
+dusty tile will not fit.'
 
 **mosaic framer**
 
@@ -1927,21 +2259,88 @@ The wave sampler sits at the sound bench in the signal vault, one hand flat on t
 
 `choose "(What is a sample rate?)"`
 
-**Reply variant 1 of 2 · sequence**
+**Reply**
 
 She sets one wedge on the bench, her voice so low it almost joins the held tone. 'Noted. A sample is
-one measurement of sound at a point in time, taken at intervals along the wave, and your voice
-arrived with too few of them kept. The sample rate counts those samples each second in Hz or kHz,
-and more samples keep a finer copy in a larger file. Bit depth is the bits recorded for each sample,
-and more bits give finer amplitude detail. Bit rate is the sample rate multiplied by the bit depth,
-and storage in bits is the sample rate multiplied by the bit depth, the channels and the duration in
-seconds.'
+one measurement of sound at a point in time. The sample rate counts those samples each second, in Hz
+or kHz. More samples each second keep a finer copy, in a larger file.'
 
-**Reply variant 2 of 2 · sequence**
+**wave sampler**
 
-She rests a hand flat on the bench, and the metal is warm under her palm. 'Noted. Mono has one
-channel and stereo has two. A higher rate buys a finer copy, and the file pays for every extra
-measurement. A measurement is right or it is noise.'
+**Action** (How is bit rate found?)
+
+`choose "(How is bit rate found?)"`
+
+**Reply**
+
+She writes two words on the bench pad and underlines the second. 'Noted. Bit depth is the bits
+recorded for each sample, and more bits give finer amplitude detail. Bit rate is the sample rate
+multiplied by the bit depth.'
+
+**wave sampler**
+
+**Action** (What do mono and stereo mean?)
+
+`choose "(What do mono and stereo mean?)"`
+
+**Reply**
+
+She taps the bench once with one finger, then twice. 'Noted. Mono has one channel. Stereo has two.'
+
+**wave sampler**
+
+**Action** (How do I work out total sound storage?)
+
+`choose "(How do I work out total sound storage?)"`
+
+**Reply**
+
+She rules one long line under the numbers on her pad. 'Noted. Storage in bits is the sample rate
+multiplied by the bit depth, the channels and the duration in seconds. 44,100 times 16 times 2 times
+180 makes 254,016,000 bits.'
+
+**wave sampler**
+
+**Action** (Can we go over the sampling again?)
+
+`choose "(Can we go over the sampling again?)"`
+
+**Reply variant 1 of 4 · rotating**
+
+She looks up from her pad. 'Noted. Every second of sound is measured a set number of times, and that
+count is the sample rate, in Hz or kHz. Each measurement is one sample. More measurements keep a
+finer copy, and the file grows to hold them. Tell me what the rate counts each second.'
+
+**Reply variant 2 of 4 · rotating**
+
+She underlines the second word on her pad. 'Noted. Each sample is recorded with a set number of
+bits, and that is the bit depth. The bit rate multiplies the sample rate by the bit depth. Tell me
+what the bit rate multiplies together.'
+
+**Reply variant 3 of 4 · rotating**
+
+She sets two wedges side by side on the bench. 'Noted. Mono has one channel and stereo has two. Tell
+me how many channels a stereo recording keeps.'
+
+**Reply variant 4 of 4 · rotating**
+
+She squares her pen to the edge of her pad. 'Noted. Storage in bits is the sample rate times the bit
+depth, the channels and the duration in seconds. Talk me through the 44,100 recording and its
+254,016,000 bits.'
+
+**wave sampler**
+
+**Action** (Can I have my recording checked?)
+
+`choose "(Can I have my recording checked?)"`
+
+**Reply variant 1 of 2 · rotating**
+
+She sets her pen beside the dial. 'Noted. This recording is yours to check.'
+
+**Reply variant 2 of 2 · rotating**
+
+Noted. Name what the recording keeps.
 
 **Question 1 of 5**
 
@@ -2068,8 +2467,9 @@ Say what a sample is before you read the options. Then say what the rate counts 
 
 **Hint 2**
 
-Stored size grows with the rate and with the bits kept for each measurement, together. The bench in
-the vault keeps both factors, the dial for the rate and the wedge for the measurement.
+Stored size grows with the rate, the bits kept for each measurement, the channel count and how long
+the recording runs, all together. The bench in the vault keeps the dial for the rate and the wedge
+for the measurement.
 
 Arriving state: The Signal Vault. Room text: default.
 
@@ -2360,7 +2760,7 @@ room is settled and still, and the way west returns to the hall.
 
 A deep frame propped against the wall, its glass bright and its lower rail dusted clean. Behind the
 glass the coarse grid is complete, the stamped tile held in its square. After the auditor's lesson,
-`use mosaic frame` reads the picture's size against the ladder chain.
+the mosaic frame reads the picture's size against the ladder chain.
 
 **Refusal**
 
@@ -2422,7 +2822,8 @@ The ladder holds under your hand, its rungs worn bright and its labels within re
 
 **Use text (blocked)**
 
-The packer's lesson on ratios comes first. His tally sheet waits by the press.
+The packer's compression check comes first. Ask him to check your bale before the press takes it,
+and hear his ratio review.
 
 **capacity auditor**
 
@@ -2503,31 +2904,30 @@ neighbours, because the chain takes the same step every time and the brass clips
 
 **Hint 3**
 
-In the mark racks, after the auditor's lesson, use the mosaic frame to read the framed picture's
-size against that same chain. The ladder's step is the only rule there. The frame and the ladder are
-two readings of one step.
+In the mark racks, after the auditor's lesson, the mosaic frame's picture size is read against that
+same chain. The ladder's step is the only rule there. The frame and the ladder are two readings of
+one step.
 
 **Hint 4**
 
 The vault ladder and its flaking labels are two views of one chain, and the capacity rule is the
 strip that makes each step hold, its lower notches worn smooth. From the byte upward every rung is
-1,024 of the one below. In the vault, use the capacity rule on the capacity ladder to seal each
-label once the picture size and a clean sample stand. The chain is the principle, and the rule is
-what keeps each label in its place.
+1,024 of the one below. In the vault, the labels are sealed once the picture size and a clean sample
+stand. The chain is the principle, and the rule is what keeps each label in its place.
 
 Arriving state: The Archive Loft. Room text: default.
 
 In the gloom a bale press stands bolted to the floor, its flywheel greasy and its handle worn
 bright. Paper tape hangs in festoons from the rafters, every strip stamped the same, and the loops
 stir in the draught from the west port. The loft smells of hemp, dust and cold iron. A plate on the
-press reads The press rejects loose files. The press plate is cold to the touch. A coil of baling
-cord hangs from a nail beside the press.
+press reads The press rejects loose files. The press plate is cold to the touch. A plate beside the
+press reads: A failed compression check costs one life and returns you to the Relay Hall. Finished
+work stays as it is. A coil of baling cord hangs from a nail beside the press.
 
 The archive packer waits by the press, one hand on the plate, and mutters, 'It will never fit.' A
 shelf of rejected bales leans sideways in the gloom, every bale tagged with a ratio the press
 refused and every tag curling at the corner. The packer says a smaller file helps only if it still
-opens whole, and the ratio is the original size divided by the compressed size. West stands the dark
-port to the concourse. The way out returns to the hall.
+opens whole. West stands the dark port to the concourse. The way out returns to the hall.
 
 **Exit west**
 
@@ -2547,22 +2947,59 @@ The archive packer stands by the bale press in the archive loft, one hand restin
 
 `choose "(What is the difference between lossy and lossless?)"`
 
-**Reply variant 1 of 2 · sequence**
+**Reply**
 
 He holds a cord end up to the light, the hemp frayed at the tip, and the press creaks behind him.
 'Wel. Compression makes a file smaller while keeping it usable. Lossless compression keeps the
-quality and can restore the original form, as in WAV, PNG, BMP and FLAC. Lossy compression removes
-less important data and lowers the quality, as in MP3, JPEG and MPEG. The compression ratio is the
-original size divided by the compressed size. Wel, a figure that does not balance costs a life and
-sends you back to the Relay Hall, and you can hear this lesson again.'
+quality and restores the original form, as in WAV, PNG, BMP and FLAC. Lossy compression removes data
+judged less important and lowers the quality, as in MP3, JPEG and MPEG.'
 
-**Reply variant 2 of 2 · sequence**
+**archive packer**
 
-He tests the knot again, and the cord rasps against the press. 'It will never fit otherwise. The
-compressed size is the original size divided by the ratio value, and the original size is the
-compressed size multiplied by the ratio value. This archive packs losslessly, so pupil entries
-return whole. Wel, a figure that does not balance costs a life and sends you back to the Relay Hall,
-and you can hear this lesson again.'
+**Action** (How do I work out and use a compression ratio?)
+
+`choose "(How do I work out and use a compression ratio?)"`
+
+**Reply**
+
+He reads the figures chalked on the press plate and sighs at them. 'Wel. The ratio is the original
+size divided by the compressed size. 1000 divided by 200 gives 10:2, and 10 divided by 2 gives the
+ratio value of 5. The compressed size is the original size divided by the ratio value, and the
+original size is the compressed size multiplied by the ratio value. 2000 KB at 10:2 packs to 400
+KB.'
+
+**archive packer**
+
+**Action** (Can you explain the bale and its figures again?)
+
+`choose "(Can you explain the bale and its figures again?)"`
+
+**Reply variant 1 of 2 · rotating**
+
+He pats the press plate and sighs. 'Wel. Smaller only helps while the file still opens whole.
+Lossless keeps the quality and gives the original form back, like WAV, PNG, BMP and FLAC, and lossy
+drops what it judges less important and lowers the quality, like MP3, JPEG and MPEG. Name me which
+side each format sits on.'
+
+**Reply variant 2 of 2 · rotating**
+
+He taps the figures on the press plate. 'Wel. The ratio is the original size divided by the
+compressed size, and the ratio value drives both workings. Compressed size is original divided by
+the ratio value, and original size is compressed multiplied by it. Talk me through 2000 KB at 10:2.'
+
+**archive packer**
+
+**Action** (Can you check my bale before the press takes it?)
+
+`choose "(Can you check my bale before the press takes it?)"`
+
+**Reply variant 1 of 2 · rotating**
+
+He turns a tag over beside the press. 'Wel. The file and its bale need checking.'
+
+**Reply variant 2 of 2 · rotating**
+
+Wel. Say what changes when the file is packed. The press can wait.
 
 **Question 1 of 5**
 
@@ -2571,14 +3008,13 @@ lossy formats?
 
 1. WAV, PNG, FLAC
 2. WAV, JPEG, FLAC
-3. ASCII, Unicode, RGB
+3. MP3, PNG, MPEG
 4. MP3, JPEG, MPEG
 
 **Explanation**
 
 The packer names the two groups. MP3, JPEG and MPEG are the lossy formats. WAV, PNG and FLAC are
-lossless formats. The mixed list takes one from each group. ASCII and Unicode are character sets,
-and RGB is a colour model, not a file format.
+lossless formats. The mixed list MP3, PNG, MPEG swaps PNG, a lossless format, into the lossy group.
 
 **Question 2 of 5**
 
@@ -2653,8 +3089,7 @@ no comfort at all. A smaller file still has to open whole.
 **If failed**
 
 This attempt costs you one life and sends you back to the Relay Hall. The loose file stays loose. It
-will never fit. The press rejects loose files, so tie the bale first with the cord on the press. You
-can learn the ratio wording from his lesson.
+will never fit. Ask him to explain the bale and its figures again.
 
 **archive packer**
 
@@ -2728,21 +3163,51 @@ The ladder holds under your hand, its rungs worn bright and its labels within re
 
 **Use text (blocked)**
 
-The packer's lesson on ratios comes first. His tally sheet waits by the press.
+The packer's compression check comes first. Ask him to check your bale before the press takes it,
+and hear his ratio review.
+
+Chains may be completed in any order.
+
+Arriving state: The Relay Dock. Room text 2 of 2.
+
+Heat haze off the racks and faster clicks from above. The bay smells of warm dust and old cable.
+Behind a brass rail a goods lift stands shut and parked, its gate breathing warm air through a gap
+in the mesh. The paper tape loops along the wall in a loose run, its newest strip headed CROESO, a
+welcome for anyone who arrives. Below the greeting your own name is printed, and halfway through it
+the letters crowd and stop, as if the feed gave up on you. A bench stands under the bay arch, its
+wood worn pale where hands have rested. A steel interface plaque is bolted under the arch on four
+rusted bolts, one corner painted over so often the paint stands proud.
+
+The stair up climbs to the switch gallery, where the relay clicks run faster. West goes back to the
+concourse. Covered here: 1.2.1 Data types, including representation, storage and compression.
+
+**interface plaque**
+
+**Description**
+
+A steel interface plaque is bolted beneath the bay arch, its four bolts furred with rust and a thin
+seam of dust along its upper edge. Raised lettering across its face reads ASSISTANCE WARD
+CALIBRATION IS OPTIONAL. THE ROUTE BACK TO THE NETWORK HUB REMAINS OPEN. The words name a
+calibration port for the Assistance Ward, marked optional.
+
+**Refusal**
+
+You tug at the interface plaque, but its rusted bolts hold it fast to the arch. The warning stays
+where it is, with a thin seam of dust along its upper edge.
 
 Arriving state: The Archive Loft. Room text: default.
 
 In the gloom a bale press stands bolted to the floor, its flywheel greasy and its handle worn
 bright. Paper tape hangs in festoons from the rafters, every strip stamped the same, and the loops
 stir in the draught from the west port. The loft smells of hemp, dust and cold iron. A plate on the
-press reads The press rejects loose files. The press plate is cold to the touch. A coil of baling
-cord hangs from a nail beside the press.
+press reads The press rejects loose files. The press plate is cold to the touch. A plate beside the
+press reads: A failed compression check costs one life and returns you to the Relay Hall. Finished
+work stays as it is. A coil of baling cord hangs from a nail beside the press.
 
 The archive packer waits by the press, one hand on the plate, and mutters, 'It will never fit.' A
 shelf of rejected bales leans sideways in the gloom, every bale tagged with a ratio the press
 refused and every tag curling at the corner. The packer says a smaller file helps only if it still
-opens whole, and the ratio is the original size divided by the compressed size. West stands the dark
-port to the concourse. The way out returns to the hall.
+opens whole. West stands the dark port to the concourse. The way out returns to the hall.
 
 **Exit west**
 
@@ -2764,7 +3229,8 @@ The cord runs through your fingers, rough and dry.
 
 **Use text (blocked)**
 
-The packer's lesson on ratios comes first. He waits by the press with his tally sheet.
+The packer's compression check comes first. Ask him to check your bale before the press takes it,
+and hear his ratio review.
 
 **bale press**
 
@@ -2844,9 +3310,8 @@ cold, and the tied bale sighs as the cord settles. A plate on the press reads Th
 loose files. The rejected tags curl in the draught. The loft is still and cold.
 
 The archive packer stands over the tied bale and mutters, 'It fit.' A shelf of rejected bales still
-leans in the gloom, every tag curling at the corner. The packer says the archive packs whole now,
-and the ratio is the original size divided by the compressed size. West the port stands open to the
-concourse. The way out returns to the hall.
+leans in the gloom, every tag curling at the corner. The packer says the archive packs whole now.
+West the port stands open to the concourse. The way out returns to the hall.
 
 `use baling cord on rejected bales`
 
@@ -2880,3 +3345,87 @@ worked. Its rungs are worn bright and hold the step that keeps the two sizes com
 The loft press and the packer's clue both judge a bale by whether it opens whole, and the press
 handle is worn bright. The cord is the means, and a tight bale that still unpacks is the only fit. A
 smaller file that cannot open is no saving.
+
+Arriving state: The Relay Hall. Room text 1 of 9.
+
+An old stencilled word on the lift door reads Tŵr, tower. Five type bins stand open in a row under
+the shaft, each bin labelled on a flaking shelf. The bins smell of ink and warm dust. The shelf wood
+is pale where labels have lifted, and a draft turns one loose corner. The samples sit sorted under
+their kinds, and your file sits under its true type. A notice on the wall calls unauthorised font
+use a breach. A floor diagram inlaid in the floor shows five ways out, its brass names worn smooth
+at the edges.
+
+Beside the north arch a shallow tray holds a pinned strip of old tape. Beside the south arch a
+notice reads Labels flake. Shelf labels must be sealed with the capacity rule. Bit's coat pocket
+hangs empty. Bit stands by the bench, watching the bins. Beside the bins the bin warden watches the
+sorted samples and says, 'Right bin, right sample.' The stair down to the switch gallery stands open
+behind you.
+
+**Exit east**
+
+**If blocked**
+
+The east arch stays shut. The carry and the marker's last move are not both settled.
+
+**Exit south**
+
+**If blocked**
+
+The south arch stays shut. The marks are not filed yet.
+
+**Exit in**
+
+**If blocked**
+
+The lift door stays shut. The signals from the vault are not settled yet.
+
+**Bit**
+
+Bit stands by the hall bench, watching the room.
+
+**Bit**
+
+**Action** (Who are you?)
+
+`choose "(Who are you?)"`
+
+**Reply variant 1 of 2 · rotating**
+
+He pats his coat pocket, and the pocket lies still under his hand. He smiles properly, the way
+someone smiles when the words arrive whole. 'I was the pupil who came before you, and I am glad you
+arrived. Duck, definitely duck.'
+
+**Reply variant 2 of 2 · rotating**
+
+He spreads his empty hands quite steadily, and his voice stays his own. 'I was the pupil who came
+before you. Each storey filed your file wrongly, and now the archive packs truly. Duck, definitely
+duck.'
+
+Arriving state: The Relay Dock. Room text 1 of 2.
+
+The racks have cooled, and the clicks from above have settled. The bay smells of cool metal and
+clean paper, and a faint draft turns the tape's loose end. Behind a brass rail a goods lift stands
+shut and parked, its gate breathing cool air through a gap in the mesh. The paper tape loops along
+the wall in a loose run, its newest strip headed CROESO, a welcome for anyone who arrives. This time
+the arrival line finishes whole. Your entry reads entire beside Bit's restored entry, printed under
+his real name Rhys, and the paper smells of fresh ink instead of hot dust. A bench stands under the
+bay arch, its wood worn pale where hands have rested, and a steel interface plaque stays bolted on
+four rusted bolts.
+
+The stair up climbs to the switch gallery. West goes back to the concourse. Covered here: 1.2.1 Data
+types, including representation, storage and compression.
+
+**paper tape**
+
+**Description**
+
+A strip of paper tape threads the wall in a loose loop, and every storey has copied your pupil file
+truly. The loop hangs slack and stopped, and the paper is warm from the feed. Its newest length is
+headed CROESO, a welcome printed for anyone who arrives. The arrival line has finished whole this
+time. Your entry reads entire beside Bit's restored entry, printed under his real name Rhys, and the
+words that were never his have gone.
+
+**Refusal**
+
+The tape is threaded through a brass eyelet in the wall and will not come free. You can examine it
+where it runs and leave the rest of the loop in place.
