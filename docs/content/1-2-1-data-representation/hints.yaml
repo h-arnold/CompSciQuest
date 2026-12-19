@@ -191,13 +191,16 @@ hintSequences:
         warning is decoration.
       deliverer: npc-carry-surveyor
       fairness: >-
-        The surveyor's shift lesson and his overflow lesson are the two pinned
-        clue surfaces, and neither is quoted here. Level 1 unlocks on eight
-        active turns on the shift puzzle only, which is genuine stuck evidence
-        (H3). The final rung names the deck, the rod marker and the tray, and
-        withholds the action, every number and any overflow limit. The rung
-        stays qualitative, so no shifted result is claimed. `autoOfferAfter` 12
-        is genuine stuck evidence under difficulty-and-fairness.md §2.4 and H3.
+        The `topic-surveyor-arithmetic-shifts` and
+        `topic-surveyor-overflow-underflow` responses are the two pinned clue
+        surfaces, and neither is quoted here. Level 1 unlocks on eight active
+        turns on the shift puzzle only, which is genuine stuck evidence (H3).
+        The final rung names the deck, the rod marker and the tray, and
+        withholds the action, every number and any overflow limit. This ladder
+        and its clue stay qualitative, so no shifted result is claimed; the
+        separate `topic-surveyor-shift-application` teaches the approved
+        numeric left-shift examples. `autoOfferAfter` 12 is genuine stuck
+        evidence under difficulty-and-fairness.md §2.4 and H3.
       counterProducers:
         'turns-since:puzzle-shift-the-tally': PuzzleSystem
         'hints-shown:hint-shift-the-tally': show-hint
@@ -438,10 +441,10 @@ hintSequences:
           }
       - level: 3
         text: >-
-          In the mark racks, after the auditor's lesson, use the mosaic frame
-          to read the framed picture's size against that same chain. The
-          ladder's step is the only rule there. The frame and the ladder are
-          two readings of one step.
+          In the mark racks, after the auditor's lesson, the mosaic frame's
+          picture size is read against that same chain. The ladder's step is
+          the only rule there. The frame and the ladder are two readings of
+          one step.
         unlock:
           {
             kind: counter-at-least,
@@ -453,10 +456,9 @@ hintSequences:
           The vault ladder and its flaking labels are two views of one chain,
           and the capacity rule is the strip that makes each step hold, its
           lower notches worn smooth. From the byte upward every rung is 1,024
-          of the one below. In the vault, use the capacity rule on the capacity
-          ladder to seal each label once the picture size and a clean sample
-          stand. The chain is the principle, and the rule is what keeps each
-          label in its place.
+          of the one below. In the vault, the labels are sealed once the
+          picture size and a clean sample stand. The chain is the principle,
+          and the rule is what keeps each label in its place.
         unlock:
           {
             kind: counter-at-least,
@@ -477,14 +479,12 @@ hintSequences:
         two pinned clue surfaces, and neither is quoted here. Level 1 unlocks on
         two wrong answers on the capacity quiz or eight active turns on the
         climb puzzle, which is genuine stuck evidence (H3). The final rungs name
-        the vault, the ladder and the capacity rule, and they also name the
-        command forms for reading the picture size in the racks and sealing
-        the labels in the vault. Those command forms are interface steps only.
-        Every figure beyond the 1,024 step and the chain reasoning stay
-        withheld. The racks rung names where and how the image size reads.
-        `autoOfferAfter`
-        12 is genuine stuck evidence under difficulty-and-fairness.md §2.4 and
-        H3.
+        the vault, the ladder and the capacity rule without naming the command
+        forms for reading the picture size in the racks or sealing the labels in
+        the vault. Every figure beyond the 1,024 step and the chain reasoning
+        stay withheld. The racks rung names where the image size is read and the
+        principle that governs it. `autoOfferAfter` 12 is genuine stuck evidence
+        under difficulty-and-fairness.md §2.4 and H3.
       counterProducers:
         'turns-since:puzzle-climb-the-ladder': PuzzleSystem
         'failed-attempts:quiz-relay-capacity': wrong quiz answers
@@ -575,9 +575,9 @@ hintSequences:
     levels:
       - level: 1
         text: >-
-          Before you judge an option, name the column each digit sits in.
-          Hexadecimal digits count in sixteens as well as ones, so a letter
-          stands for a value of its own.
+          Before you judge an option, name the system each pattern is written
+          in. Each hexadecimal digit is four bits, two nibbles join into a
+          byte, and a binary pattern reads on the place value grid.
         unlock:
           {
             kind: counter-at-least,
@@ -586,9 +586,10 @@ hintSequences:
           }
       - level: 2
         text: >-
-          Work the columns from the right, carry where a sum reaches the base,
-          and check any shift direction before you choose. The surveyor's worked
-          sheets on the counting deck keep the pattern.
+          Read the pattern in the current question on the place value grid.
+          For a binary sum, apply the column addition rules you learned and
+          add each carry to the next column. For a shift, check which way the
+          bits move before you choose.
         unlock:
           {
             kind: counter-at-least,
@@ -604,14 +605,22 @@ hintSequences:
         letter can be read as a denary digit.
       deliverer: npc-carry-surveyor
       fairness: >-
-        The surveyor's conversion lesson and the worked sheets are the two
-        pinned clue surfaces, and neither is quoted here. Level 1 unlocks on two
-        wrong answers on this quiz, which is genuine stuck evidence (H3), and
-        level 2 follows on the ladder's own shown counter. The final rung names
-        the columns, the carry and the shift check, and withholds every value
-        and the option to choose. No `autoOfferAfter` is set, because the player
-        asks during the quiz and the failed-attempt counter is the ladder's only
-        evidence.
+        The pinned clue surfaces are the surveyor's conversion rungs
+        (`topic-surveyor-conversion-lesson`, `topic-surveyor-binary-conversion`,
+        `topic-surveyor-binary-hex`, `topic-surveyor-hex-denary`,
+        `topic-surveyor-addition-rules`, `topic-surveyor-addition-application`,
+        `topic-surveyor-arithmetic-shifts`, `topic-surveyor-shift-application`,
+        `topic-surveyor-overflow-underflow`), his rotating review topic
+        `topic-surveyor-conversion-review`, his fresh chalk row and
+        `scenery-counting-deck-addition-sheet`, and none is quoted here. Level
+        1 unlocks on two wrong answers on this quiz, which is genuine stuck
+        evidence (H3), and level 2 follows on the ladder's own shown counter.
+        The final rung names the current question and place value grid,
+        directs the player to the already-taught column addition rules with
+        carries added to the next column, and prompts a shift direction check,
+        while withholding every answer pattern, result and the option to
+        choose. No `autoOfferAfter` is set, because the player asks during the
+        quiz and the failed-attempt counter is the ladder's only evidence.
       counterProducers:
         'failed-attempts:quiz-relay-conversion': wrong quiz answers
         'hints-shown:hint-quiz-relay-conversion': show-hint
@@ -648,14 +657,17 @@ hintSequences:
         depth is bits per pixel, or the chain ends at bits.
       deliverer: npc-mosaic-framer
       fairness: >-
-        The framer's lesson on pixels and channels and the frame's glass grid
-        are the two pinned clue surfaces, and neither is quoted here. Level 1
-        unlocks on two wrong answers on this quiz, which is genuine stuck
-        evidence (H3), and level 2 follows on the ladder's own shown counter.
-        The final rung names pixels, channels, bits, bytes and kilobytes, and
-        withholds every figure and the option to choose. No `autoOfferAfter` is
-        set, because the player asks during the quiz and the failed-attempt
-        counter is the ladder's only evidence.
+        The pinned clue surfaces are the framer's graphics rungs
+        (`topic-framer-graphics-lesson`, `topic-framer-resolution`,
+        `topic-framer-colour-bit-depth`, `topic-framer-storage-calculation`),
+        her rotating review topic `topic-framer-graphics-review` and the frame's
+        glass grid, and none is quoted here. Level 1 unlocks on two wrong
+        answers on this quiz, which is genuine stuck evidence (H3), and level 2
+        follows on the ladder's own shown counter. The final rung names pixels,
+        channels, bits, bytes and kilobytes, and withholds every figure and the
+        option to choose. No `autoOfferAfter` is set, because the player asks
+        during the quiz and the failed-attempt counter is the ladder's only
+        evidence.
       counterProducers:
         'failed-attempts:quiz-relay-graphics': wrong quiz answers
         'hints-shown:hint-quiz-relay-graphics': show-hint
@@ -675,9 +687,10 @@ hintSequences:
           }
       - level: 2
         text: >-
-          Stored size grows with the rate and with the bits kept for each
-          measurement, together. The bench in the vault keeps both factors, the
-          dial for the rate and the wedge for the measurement.
+          Stored size grows with the rate, the bits kept for each measurement,
+          the channel count and how long the recording runs, all together. The
+          bench in the vault keeps the dial for the rate and the wedge for the
+          measurement.
         unlock:
           {
             kind: counter-at-least,
@@ -692,14 +705,16 @@ hintSequences:
         rate and bit depth are one setting, or a higher rate is free.
       deliverer: npc-wave-sampler
       fairness: >-
-        The sampler's lesson on samples and the bench dial are the two pinned
-        clue surfaces, and neither is quoted here. Level 1 unlocks on two wrong
-        answers on this quiz, which is genuine stuck evidence (H3), and level 2
-        follows on the ladder's own shown counter. The final rung names samples,
-        the rate and the bits per measurement, and withholds every figure and
-        the option to choose. No `autoOfferAfter` is set, because the player asks
-        during the quiz and the failed-attempt counter is the ladder's only
-        evidence.
+        The pinned clue surfaces are the sampler's sound rungs
+        (`topic-sampler-sound-lesson`, `topic-sampler-bit-rate`,
+        `topic-sampler-channels`, `topic-sampler-storage-formula`), her rotating
+        review topic `topic-sampler-sound-review` and the bench dial, and none
+        is quoted here. Level 1 unlocks on two wrong answers on this quiz, which
+        is genuine stuck evidence (H3), and level 2 follows on the ladder's own
+        shown counter. The final rung names the rate, the bits per measurement,
+        the channels and the duration, and withholds every figure and the option
+        to choose. No `autoOfferAfter` is set, because the player asks during
+        the quiz and the failed-attempt counter is the ladder's only evidence.
       counterProducers:
         'failed-attempts:quiz-relay-sound': wrong quiz answers
         'hints-shown:hint-quiz-relay-sound': show-hint

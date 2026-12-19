@@ -70,7 +70,8 @@ puzzles:
           names five kinds, one for every sample."
         - >-
           `npc-bin-warden` types lesson, first reply in room-relay-hall:
-          "A Boolean holds true or false, an integer holds a whole number, a
+          "A Boolean is true or false, used in logical comparisons and
+          conditions such as if statements. An integer holds a whole number, a
           real holds a decimal number, a character holds one mark, such as a
           single digit, one letter or one symbol, and a string holds a run of
           characters."
@@ -139,9 +140,11 @@ puzzles:
       task: >-
         Shift the tally along the rod and heed the tray warning, so the deck
         shows what moving bits does and where holding them stops. The marker
-        sits in its groove and the tray rim waits one place beyond it. The
-        shift stays qualitative, with no numeric result and no overflow limit
-        claimed.
+        sits in its groove and the tray rim waits one place beyond it. This
+        puzzle's shift and its clue stay qualitative, with no numeric result
+        and no overflow limit claimed; the separate
+        `topic-surveyor-shift-application` owns the approved numeric
+        left-shift application.
       producedBy: >-
         The rooms.yaml bare targetedUses row on `item-tally-rod` in
         `room-counting-deck`, conditioned on `quiz-passed:quiz-relay-conversion`
@@ -155,13 +158,15 @@ puzzles:
         room (N7).
       clues:
         - >-
-          `npc-carry-surveyor` conversion lesson: "A left shift moves bits
-          left and multiplies by 2 for each place, and a right shift moves
-          bits right and divides by 2 for each place."
+          `topic-surveyor-arithmetic-shifts` reply from `npc-carry-surveyor`
+          in room-counting-deck: "A left shift moves every bit one place
+          left and multiplies by 2 for each place. A right shift moves every
+          bit one place right and divides by 2 for each place."
         - >-
-          `npc-carry-surveyor` conversion lesson: "Overflow leaves a number
-          too large to hold accurately in its bits, and underflow leaves it
-          too small to hold accurately."
+          `topic-surveyor-overflow-underflow` reply from `npc-carry-surveyor`
+          in room-counting-deck: "Overflow leaves a number too large to hold
+          accurately in its bits. Underflow leaves it too small to hold
+          accurately."
 
   - id: puzzle-verify-the-glyphs
     requirements:
@@ -260,8 +265,8 @@ puzzles:
         ancestor room (N7).
       clues:
         - >-
-          `npc-mosaic-framer` frame clue: "A stamped tile sits surer in
-          this frame than a dusty one."
+          `npc-mosaic-framer` frame clue: "The frame needs a tile that has
+          been stamped and numbered."
         - >-
           `item-mosaic-frame` description: "The frame will not take a tile
           until that tile's code has been tied on the counting deck."

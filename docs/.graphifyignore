@@ -1,0 +1,18 @@
+# The coverage graph is built from docs/. Root .graphifyignore keeps authored
+# cards and the exam specification out of the repo-root codebase graph, so this
+# docs-local override re-includes them for docs-rooted builds only.
+!content/
+!content/**
+!exam-specs/
+!exam-specs/**
+!developer/README.md
+
+# The committed player-facing renders duplicate their source cards and are
+# generated outputs, not separate coverage evidence.
+content/*/full-render.md
+content/*/player-facing-render.md
+
+# Keep the previous docs-rooted coverage scope: planning notes and graphify's
+# own memory files are not coverage evidence.
+feature-plans/
+graphify-out/

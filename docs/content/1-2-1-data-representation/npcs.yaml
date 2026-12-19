@@ -19,13 +19,16 @@ topicIds:
 authoring:
   conventions:
     - >-
-      This card carries 39 conversation topics in total. Every actor, actor
-      state, conversation topic, quiz, item and spec topic ID in this card is
-      reused from the accepted cards, save for the one editor-approved
-      signpost topic, topic-warden-bin-values-next, which points to the bin
-      step after the types quiz. That is the only new ID in this card. The
-      only new aliases are the D2-approved `bit` on npc-predecessor and
-      `archive packer` on npc-archive-packer.
+      This card carries 62 conversation topics in total. The user gave D2
+      approval on 2026-12-18 for the 20 new conversation topic IDs named in
+      the approved teaching revision plan, namely the twelve initial rungs,
+      the four review topics and the four quiz-handoff topics, together with
+      the retained alias decisions, including `bit` on npc-predecessor and
+      `archive packer` on npc-archive-packer. The user further approved three
+      stage 2 conversation topic IDs at the stage 2 pin on 2026-12-18:
+      `topic-surveyor-addition-rules`, `topic-surveyor-addition-application`
+      and `topic-surveyor-shift-application`. Those 23 IDs are approved, not
+      fresh proposals, and no other ID or alias in this card is new.
     - >-
       The short alias warden is declared here at room scope
       (`{ name: warden, scope: room-relay-hall }`), so it answers inside the
@@ -35,16 +38,28 @@ authoring:
       ratified forms of npc-character-registrar are character registrar and
       registrar.
     - >-
-      T5 proof: each teaching actor owns exactly one live teaching target,
-      the lesson topic whose askTell match carries the spec topic as its sole
-      objectId, gated on the resident room and on not having passed the
-      actor's own quiz. Every other topic in this card carries empty
-      objectIds and is reached only as a numbered menu selection, and typed
-      words never select a topic at runtime (npcs.md §3, §10.1). Empty
-      objectIds menu topics therefore cannot collide under numbered menu
-      selection, and the editor ratifies that exemption explicitly for this
-      card, as Stage 3 flagged. Topics also group by actor in the gate, so
-      the two residents sharing a room never compete.
+      T5 proof: the T5 structural proof covers same-input topics with
+      non-empty objectIds or itemIds, and every empty-objectIds ask, tell or
+      askTell topic is a standing menu topic outside that proof (npcs.md T5,
+      §3, §10.1). The four existing lesson topics keep their spec-object
+      askTell matches as the first initial rung of each teaching chain. Every
+      later initial rung carries `match: { kind: ask, objectIds: [] }` and is
+      reached only as a numbered menu selection, because typed words never
+      select a topic at runtime and the runtime menu lists every active
+      standing topic. Exactly one initial rung is menu-visible at a time,
+      because each rung gates on npc-knows for its immediate predecessor and
+      on the negation of its own npc-knows evidence, and knownTopics only
+      grows, so no two initial rungs can be active together. The post-chain
+      review and handoff topics are empty-objectIds ask topics, so they sit
+      outside the T5 structural proof. Both gates open after the final initial
+      rung, and both stay available after a failed attempt while the quiz is
+      unpassed, so review and handoff are intentionally available at the same
+      time and the menu can select either. No standing-menu exemption is
+      claimed. The transitive proof: npc-knows evidence for a chain's final
+      rung proves every earlier initial rung completed and retired before
+      review or handoff activates, because each rung gates on its immediate
+      predecessor. Topics also group by actor in the gate, so the two residents
+      sharing a room never compete.
     - >-
       T2 scope: every resident topic carries in-room for that resident's
       room, and each resident catch all carries the same scope. Bit's duck
@@ -55,11 +70,19 @@ authoring:
       prompt is promised only in the hall, where Bit stands, and never from
       the global catch all (npcs.md T6).
     - >-
-      No teaching topic sets a flag. Each lesson topic carries a single
-      start-quiz effect and no other effect. Puzzle and link flags are
-      written only by the fixture rows in the rooms card. This card authors
-      no npc-knows AltTopic, because each lesson topic stays available until
-      its quiz is passed and stays retryable in play (P5).
+      No teaching topic sets a flag. Every initial rung carries a single
+      learn-topic effect for its own conversation ID and no other effect,
+      and no initial rung starts a quiz. Each chain quiz retains exactly one
+      start-quiz source, its handoff topic, and the review topics never
+      start a quiz. Review and handoff remain available after a failed
+      attempt while knownTopics persists and the quiz is unpassed, and they
+      retire on quiz pass. Puzzle and link flags are written only by the
+      fixture rows in the rooms card. The topic-surveyor-lamp-clue stays
+      once-only and is not persistent. Persistent independent review comes
+      from the approved
+      addition sheet, the tally rod, the deck prose and the rotating
+      topic-surveyor-default. The expected post-quiz return state is
+      recorded in each handoff topic's authoring note.
     - >-
       Quiz return states: the prologue is unscored and returns the player to
       room-switch-gallery. Every scored lesson quiz returns the player to
@@ -169,8 +192,8 @@ actors:
         Breezy and overcertain, with one confident sentence and then the
         correction, delivered to the pupil as a witness to an easy sum.
         Contractions are frequent and sentences stay brisk. Truths he never
-        says: an invented shift number or overflow limit, or that guessing is
-        a method.
+        says: an invented overflow limit or a shift number beyond the approved
+        left-shift examples, or that guessing is a method.
       voiceSamples:
         toneMode: comic and whimsical, breezy overcertain
         addressForm: second person present, the pupil as a witness to an easy sum
@@ -469,9 +492,10 @@ conversationTopics:
         'Marvellous. One notch and one clean click, and the log can close.
         Then I can stop counting under my breath.'
       - >-
-        He glances at the training switch, then at your hands. 'That trainer
-        flops between on and off. Tidy work starts with one clean switch, and
-        yours are still in your pockets.'
+        He glances at the training switch, then at your hands. 'That training
+        switch flops between on and off. Tidy work starts with one clean
+        switch. You cannot make a clean click with your hands in your pockets.
+        Put them on the lever and show me one.'
     strategy: { kind: rotating }
     effects: []
     prompt: (What does the lever do?)
@@ -487,16 +511,18 @@ conversationTopics:
     responses:
       - >-
         She pats the first bin rim, and the tin gives a soft note. 'Croeso,
-        cariad. A Boolean holds true or false, an integer holds a whole
-        number, a real holds a decimal number, a character holds one mark,
-        such as a single digit, one letter or one symbol, and a string holds a
-        run of characters. The type decides how the machine treats a value, so
-        your file sits in the wrong bin until its type is known. Right bin,
-        right sample.'
+        cariad. A Boolean is true or false, used in logical comparisons and
+        conditions such as if statements. An integer holds a whole number, a
+        real holds a decimal number, a character holds one mark, such as a
+        single digit, one letter or one symbol, and a string holds a run of
+        characters. The type decides how the machine treats a value, so your
+        file sits in the wrong bin until its type is known. Right bin, right
+        sample.'
       - >-
         She checks each bin in turn, lifting one flaking label with a thumb.
-        'One kind to a bin, cariad. A switch state is Boolean, a whole number
-        is integer, and a decimal is real. Right bin, right sample.'
+        'One kind to a bin, cariad. A Boolean is true or false, used in logical
+        comparisons and conditions such as if statements. A whole number is an
+        integer, and a decimal is real. Right bin, right sample.'
     strategy: { kind: sequence }
     effects:
       - { kind: start-quiz, quizId: quiz-relay-types, actorId: npc-bin-warden }
@@ -515,7 +541,7 @@ conversationTopics:
     prompt: (What does the legend name?)
   - id: topic-warden-bin-values-next
     actorId: npc-bin-warden
-    match: { kind: askTell, objectIds: [] }
+    match: { kind: ask, objectIds: [] }
     isActive:
       kind: all
       of:
@@ -528,9 +554,9 @@ conversationTopics:
     responses:
       - >-
         She pats a bin rim and straightens a sample that has slipped. 'Come
-        here, cariad. The samples still wait. Take type legend card first.
-        Then use type legend on bin rack in the hall. Each sample settles
-        into its kind there. Right bin, right sample.'
+        here, cariad. The samples still wait in the wrong bins. If you are not
+        already carrying the type legend card, take it from beside the bins.
+        Use it on the bin rack here. Right bin, right sample.'
     strategy: { kind: once }
     effects: []
     prompt: (The samples still wait. What now?)
@@ -560,35 +586,598 @@ conversationTopics:
         - { kind: in-room, roomId: room-counting-deck }
         - {
             kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-carry-surveyor,
+                topicId: topic-surveyor-conversion-lesson,
+              },
+          }
+        - {
+            kind: not,
             of: { kind: quiz-passed, quizId: quiz-relay-conversion },
           }
     responses:
       - >-
         He runs a thumb along the tally rod and taps it twice. 'Easy. Denary
-        uses base 10 with digits 0 to 9, binary uses base 2 with only 0 and 1,
-        and hexadecimal uses base 16 with 0 to 9 and A to F. To change denary
-        to binary, divide by 2 and reverse the remainders, and to change back,
-        multiply each bit by its power of 2 and add the results. Each
-        hexadecimal digit is four bits, so 9D is 1001 1101. In hexadecimal, B
-        stands for 11, so 9B is 9 times 16 plus 11, which is 155. In binary
-        addition, 1 plus 1 makes 10, which leaves 0 here and carries 1 to the
-        next column. Set 01101011 over 00010101, and the sum is 10000000. A
-        carry is obvious until it is not.'
+        is base 10 with digits 0 to 9. Binary is base 2 with only 0 and 1.
+        Hexadecimal is base 16 with 0 to 9 and A to F. Three systems for one
+        count, and I've read all three since breakfast.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-carry-surveyor,
+          topicId: topic-surveyor-conversion-lesson,
+        }
+    prompt: (How do denary, binary and hexadecimal differ?)
+    authoring:
+      note: >-
+        First initial rung of the conversion chain. Teaches wjec-unit1.md
+        section 1.2.1 Teacher guidance L594-L596 at its depth: denary base 10
+        with digits 0 to 9, binary base 2 with 0 and 1, hexadecimal base 16
+        with 0 to 9 and A to F. The user approved on 2026-12-18 that this rung
+        carries the bases only, with every conversion method moved to its own
+        later rung. L596 records that various methods exist, and each later
+        rung's evidence note records the user-approved method choice. The
+        guidance's divide-by-2 and divide-by-16 methods and its reversed
+        remainders are not taught anywhere in this chain.
+  - id: topic-surveyor-binary-conversion
+    actorId: npc-carry-surveyor
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - {
+            kind: npc-knows,
+            actorId: npc-carry-surveyor,
+            topicId: topic-surveyor-conversion-lesson,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-carry-surveyor,
+                topicId: topic-surveyor-binary-conversion,
+              },
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-conversion },
+          }
+    responses:
       - >-
-        He rights the lamp with one hand, and a drop lands on his cuff. 'It is
-        just a carry. A left shift moves bits left and multiplies by 2 for each
-        place, and a right shift moves bits right and divides by 2 for each
-        place. Overflow leaves a number too large to hold accurately in its
-        bits, and underflow leaves it too small to hold accurately. A shift is
-        still just places, and the tray is the only part that never bluffs.'
-    strategy: { kind: sequence }
+        He chalks eight place values along the tally rod, 128, 64, 32, 16, 8,
+        4, 2, 1, and the chalk squeaks on the last one. 'To turn denary into
+        binary, set 1 beneath each value your number uses and 0 beneath the
+        rest. To turn binary back into denary, add the place values beneath
+        each 1. Take 37. It uses 32, 4 and 1, so the byte reads 00100101, and
+        32 + 4 + 1 makes 37.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-carry-surveyor,
+          topicId: topic-surveyor-binary-conversion,
+        }
+    prompt: (How do I change denary to binary and back?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.2.1 Teacher guidance L596 at its
+        depth, using the user-approved method choice confirmed on 2026-12-18:
+        an eight-bit place value grid of 128, 64, 32, 16, 8, 4, 2, 1, with 1
+        placed beneath each value used and 0 elsewhere for denary to binary,
+        and the place values beneath each 1 added for binary to denary. L596
+        permits various methods. The guidance's own divide-by-2 with reversed
+        remainders is not taught. The worked 37 as 00100101 is the spec value
+        100101 padded to eight bits, and the padded grid form is the taught
+        result.
+  - id: topic-surveyor-binary-hex
+    actorId: npc-carry-surveyor
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - {
+            kind: npc-knows,
+            actorId: npc-carry-surveyor,
+            topicId: topic-surveyor-binary-conversion,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-carry-surveyor,
+                topicId: topic-surveyor-binary-hex,
+              },
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-conversion },
+          }
+    responses:
+      - >-
+        He wipes the rod clean with his sleeve and chalks two groups of four
+        beside the last row. 'Each hexadecimal digit is four bits, a nibble,
+        and A to F stand for 10 to 15, so B is 11. Split a byte into two
+        nibbles to read it in hexadecimal, or join two nibbles to make a byte.
+        10100101 splits as 1010 0101, which is A5, and 9D joins 1001 and 1101
+        into 10011101.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-carry-surveyor,
+          topicId: topic-surveyor-binary-hex,
+        }
+    prompt: (How do binary and hexadecimal connect?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.2.1 Teacher guidance L608 (binary to
+        hexadecimal and hexadecimal to binary) at its depth: each hexadecimal
+        digit is four bits, a nibble, A to F represent 10 to 15, and a byte
+        splits into or joins from two nibbles. The user-approved method choice
+        confirmed on 2026-12-18 keeps the guidance's own nibble grouping, with
+        10100101 as A5 by splitting 1010 0101 and 9D as 10011101 by joining
+        1001 and 1101. L596 permits various methods. No other conversion
+        algorithm is taught on this rung.
+  - id: topic-surveyor-hex-denary
+    actorId: npc-carry-surveyor
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - {
+            kind: npc-knows,
+            actorId: npc-carry-surveyor,
+            topicId: topic-surveyor-binary-hex,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-carry-surveyor,
+                topicId: topic-surveyor-hex-denary,
+              },
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-conversion },
+          }
+    responses:
+      - >-
+        He leans both hands on the tally rod and looks along the chalk row.
+        'Denary to hexadecimal goes through binary. Make the byte on the grid,
+        split it into two nibbles, then convert each nibble. 213 makes
+        11010101, which splits as 1101 0101, and that is D5. The way back
+        reverses it. Convert each digit to four bits, join the nibbles, then
+        add the place values beneath each 1. 9B becomes 1001 1011, then
+        10011011, and 128 + 16 + 8 + 2 + 1 makes 155.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-carry-surveyor,
+          topicId: topic-surveyor-hex-denary,
+        }
+    prompt: (How do I change denary to hexadecimal and back?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.2.1 Teacher guidance L596 and L608 at
+        its depth, using the user-approved method choice confirmed on
+        2026-12-18: denary to hexadecimal goes through the place value grid to
+        make the byte and then splits into two nibbles, and hexadecimal to
+        denary reverses that path through binary and the grid. This rung owns
+        the 213 as D5 worked example. L596 permits various methods. The
+        guidance's own divide-by-16 with remainders is not taught. The
+        guidance's hexadecimal-to-denary working at L608 prints a garbled
+        step, 11 ÷ 16^0 for B, where its own rule multiplies by 16 to the
+        power of the position, and the former card's direct 9 times 16 plus 11
+        wording is withdrawn. The coherent correction taught here is the
+        approved reverse path: each digit to four bits, join the nibbles, then
+        add the grid place values beneath each 1, giving 128 + 16 + 8 + 2 + 1
+        = 155 for 9B.
+  - id: topic-surveyor-addition-rules
+    actorId: npc-carry-surveyor
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - {
+            kind: npc-knows,
+            actorId: npc-carry-surveyor,
+            topicId: topic-surveyor-hex-denary,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-carry-surveyor,
+                topicId: topic-surveyor-addition-rules,
+              },
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-conversion },
+          }
+    responses:
+      - >-
+        He taps the ruled columns on the addition sheet. 'Easy. Zero plus zero
+        gives 0. Zero plus one gives 1, and one plus zero gives 1. One plus one
+        gives 10 in binary, so write 0 and carry 1. One plus one plus one gives
+        11 in binary, so write 1 and carry 1. Add each carry to the next
+        column. Now we can work a sum.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-carry-surveyor,
+          topicId: topic-surveyor-addition-rules,
+        }
+    prompt: (What are the binary addition rules?)
+    authoring:
+      note: >-
+        Supports §1.2.1 L537 and L610 to L615: 0 + 0 = 0, 0 + 1 = 1,
+        1 + 0 = 1, 1 + 1 = 10 with write 0 and carry 1, 1 + 1 + 1 = 11 with
+        write 1 and carry 1, and add each carry to the next column. One
+        takeaway: the five column rules and their carry destinations. No
+        multi-column worked sum is taught here. The garbled L615 worked
+        example is not reproduced. Prerequisite is
+        `topic-surveyor-hex-denary`; next rung is
+        `topic-surveyor-addition-application`. This is an empty-objectIds
+        standing menu topic outside the Route B `npcs.md` section 10.1
+        structural proof; no exemption is claimed. User approved the ID for
+        D2 and the exact reply at the stage 2 pin on 2026-12-18.
+  - id: topic-surveyor-addition-application
+    actorId: npc-carry-surveyor
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - {
+            kind: npc-knows,
+            actorId: npc-carry-surveyor,
+            topicId: topic-surveyor-addition-rules,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-carry-surveyor,
+                topicId: topic-surveyor-addition-application,
+              },
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-conversion },
+          }
+    responses:
+      - >-
+        He chalks 00001011 above 00000011 on a fresh row. 'Easy. Work this
+        sum with me from the right. The units column gives 0 and a carry. The
+        2s column has 1 + 1 + 1, so it gives 1 and another carry. The 4s
+        column gives 1, and the 8s column gives 1. The remaining columns give
+        0. The pattern is 00001110, which is 14. Next we can look at shifts.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-carry-surveyor,
+          topicId: topic-surveyor-addition-application,
+        }
+    prompt: (Can we work a binary sum together?)
+    authoring:
+      note: >-
+        Supports §1.2.1 L537 and L610 to L615. One takeaway: perform a
+        guided multi-column binary sum with a total-3 column and obtain its
+        binary and denary result. Practice is 00001011 + 00000011 = 00001110,
+        or 11 + 3 = 14, with 1 + 1 + 1 at the 2s column. Assessment
+        `q-relay-con-8` is deliberately different: 00010101 + 00000111 =
+        00011100, or 21 + 7 = 28, with 1 + 1 + 1 at the 4s column. User
+        approved these derived addition values and fresh input 7 on
+        2026-12-18. The existing addition sheet and its corrected worked sum
+        remain unchanged. Prerequisite is `topic-surveyor-addition-rules`;
+        `topic-surveyor-arithmetic-shifts` now follows this topic. This is an
+        empty-objectIds standing menu topic outside the Route B `npcs.md`
+        section 10.1 structural proof; no exemption is claimed. User approved
+        the ID for D2 and the exact reply at the stage 2 pin on 2026-12-18.
+  - id: topic-surveyor-arithmetic-shifts
+    actorId: npc-carry-surveyor
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - {
+            kind: npc-knows,
+            actorId: npc-carry-surveyor,
+            topicId: topic-surveyor-addition-application,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-carry-surveyor,
+                topicId: topic-surveyor-arithmetic-shifts,
+              },
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-conversion },
+          }
+    responses:
+      - >-
+        He slides the rod marker one groove left, then one groove right. 'A
+        left shift moves every bit one place left and multiplies by 2 for each
+        place. A right shift moves every bit one place right and divides by 2
+        for each place. Places, nothing more, and the count follows them.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-carry-surveyor,
+          topicId: topic-surveyor-arithmetic-shifts,
+        }
+    prompt: (What do arithmetic shifts do?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.2.1 content L538 (use arithmetic shift
+        functions and explain their effect) with the glossary entries at L2620
+        and L2725 at their depth: a left shift multiplies by 2 for each place
+        and a right shift divides by 2 for each place. The qualitative reply
+        stays byte-identical as the user approved on 2026-12-18 for the
+        original chain, and it remains the clue for `puzzle-shift-the-tally`.
+        The separate `topic-surveyor-shift-application` owns the approved
+        numeric left-shift application; the user approved the derived numeric
+        examples on 2026-12-18 and superseded the qualitative-only approval
+        only for that new application surface. No overflow limit is asserted.
+        The user approved the stage 4 surveyor profile wording on 2026-12-18
+        (decision item 19), and it is applied to
+        `npc-carry-surveyor.authoring.voice` and
+        `quiz-relay-conversion.authoring.dialoguePlan.voice`.
+  - id: topic-surveyor-shift-application
+    actorId: npc-carry-surveyor
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - {
+            kind: npc-knows,
+            actorId: npc-carry-surveyor,
+            topicId: topic-surveyor-arithmetic-shifts,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-carry-surveyor,
+                topicId: topic-surveyor-shift-application,
+              },
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-conversion },
+          }
+    responses:
+      - >-
+        He chalks 00001011 on a fresh row. 'Easy. I'll show you a left shift
+        on 11. Move every bit one place left and fill the rightmost place with
+        0. The pattern becomes 00010110, so the denary value doubles from 11
+        to 22. Next we can look at what happens when the bits run out.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-carry-surveyor,
+          topicId: topic-surveyor-shift-application,
+        }
+    prompt: (Can you show me a shift on a number?)
+    authoring:
+      note: >-
+        Distinct takeaway: use a left shift on a number and explain its
+        denary effect. The prompt avoids the earlier deictic phrase "this
+        pattern" under T6, and the reply stages the number before discussing
+        it and answers the request under A3. Supports §1.2.1 L538 and
+        glossary L2620; the existing qualitative
+        `topic-surveyor-arithmetic-shifts` reply retains the right-shift
+        direction wording and L2725. Practice is 00001011 = 11 to
+        00010110 = 22. Assessment `q-relay-con-9` is deliberately different:
+        00100101 = 37 to 01001010 = 74. User approved these derived numeric
+        examples on 2026-12-18 and expressly superseded the qualitative-only
+        approval for this new application surface. The existing
+        `topic-surveyor-arithmetic-shifts` reply and the two direction
+        sentences quoted by `puzzle-shift-the-tally` stay byte-identical.
+        Prerequisite is `topic-surveyor-arithmetic-shifts`;
+        `topic-surveyor-overflow-underflow` now follows this topic. The user
+        approved the stage 4 surveyor profile wording on 2026-12-18 (decision
+        item 19), allowing only the approved left-shift examples while keeping
+        overflow limits unstated, and the wording is applied to
+        `npc-carry-surveyor.authoring.voice` and
+        `quiz-relay-conversion.authoring.dialoguePlan.voice`. This is an
+        empty-objectIds standing menu topic outside the Route B `npcs.md`
+        section 10.1 structural proof; no exemption is claimed. User approved
+        the ID for D2, the exact prompt and exact reply at the stage 2 pin on
+        2026-12-18.
+  - id: topic-surveyor-overflow-underflow
+    actorId: npc-carry-surveyor
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - {
+            kind: npc-knows,
+            actorId: npc-carry-surveyor,
+            topicId: topic-surveyor-shift-application,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-carry-surveyor,
+                topicId: topic-surveyor-overflow-underflow,
+              },
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-conversion },
+          }
+    responses:
+      - >-
+        He holds the rod marker at the last groove and lets it rest there.
+        'Overflow leaves a number too large to hold accurately in its bits.
+        Underflow leaves it too small to hold accurately. The bits run out at
+        both ends, and no amount of chalk extends them.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-carry-surveyor,
+          topicId: topic-surveyor-overflow-underflow,
+        }
+    prompt: (What are overflow and underflow?)
+    authoring:
+      note: >-
+        Final initial rung of the conversion chain. Teaches wjec-unit1.md
+        section 1.2.1 content L539 (use the concept of overflow and underflow)
+        with the glossary entries at L2670 and L2790 at their depth: overflow
+        leaves a number too large to hold accurately in its bits, and
+        underflow leaves it too small to hold accurately. No limit or boundary
+        value is invented, per the surveyor profile and the user-approved plan
+        of 2026-12-18.
+  - id: topic-surveyor-conversion-review
+    actorId: npc-carry-surveyor
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - {
+            kind: npc-knows,
+            actorId: npc-carry-surveyor,
+            topicId: topic-surveyor-overflow-underflow,
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-conversion },
+          }
+    responses:
+      - >-
+        He sets the chalk down and nods at the rod. 'Denary is base 10 with
+        digits 0 to 9, binary is base 2 with 0 and 1, and hexadecimal is base
+        16 with 0 to 9 and A to F. Say which system a number is written in
+        before you convert it.'
+      - >-
+        He taps the eight chalked values in order. 'The grid runs 128, 64, 32,
+        16, 8, 4, 2, 1. Set 1 beneath each value used and 0 beneath the rest,
+        and add the values beneath each 1 to come back. Try 37 again and tell
+        me the byte.'
+      - >-
+        He draws a chalk line between the fourth and fifth bits. 'Four bits
+        make a nibble, and one hexadecimal digit is one nibble, with A to F
+        standing for 10 to 15. Tell me what 10100101 splits into, and what 9D
+        joins up to make.'
+      - >-
+        He points at the grid, then at the nibble split. 'Denary to
+        hexadecimal goes through the grid and then the two nibbles, and
+        hexadecimal to denary walks back through the nibbles and the grid.
+        Talk me through 213 as D5, and 9B back to 155.'
+      - >-
+        He sets the chalk stub down beside the addition sheet and folds his
+        arms. 'Talk me through a column that makes 2 and one that makes 3.
+        What goes in the column, and where does any carry go?'
+      - >-
+        He wipes a clear space beside the tray and writes 00001011 + 00000011
+        across it. 'What eight-bit answer belongs at the end of that line, and
+        what denary number is it?'
+      - >-
+        He slides the marker left, then right. 'Left multiplies by 2 for each
+        place, and right divides by 2 for each place. Tell me which way the
+        marker moves when a number doubles.'
+      - >-
+        He sets 00001011 on a fresh line and draws an arrow beside it pointing
+        left. 'Send every bit one place that way. What eight-bit value and
+        denary total do you get?'
+      - >-
+        He rests his hand on the end groove. 'Overflow is too large to hold
+        accurately in the bits, and underflow is too small. Tell me which end
+        of the rod each one falls off.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Can you talk through the counting with me?)
+    authoring:
+      note: >-
+        Rotating review of the nine initial rungs in their taught order, one
+        response per rung with fresh wording and a retrieval cue, as the user
+        approved on 2026-12-18. The user approved the nine-response route and
+        the exact three added response wordings at the stage 2 pin on
+        2026-12-18. Gates on npc-knows for the final rung
+        topic-surveyor-overflow-underflow, which transitively proves every
+        earlier initial rung completed and retired before this review
+        activates, and on not quiz-passed quiz-relay-conversion. Effects are
+        empty. Review never starts the quiz. Remains available after a failed
+        attempt while knownTopics persists, and retires on quiz pass. The
+        once-only topic-surveyor-lamp-clue is not a persistent review surface.
+        Persistent independent review comes from the approved addition sheet,
+        the tally rod, the deck prose and the rotating topic-surveyor-default.
+  - id: topic-surveyor-conversion-quiz
+    actorId: npc-carry-surveyor
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-counting-deck }
+        - {
+            kind: npc-knows,
+            actorId: npc-carry-surveyor,
+            topicId: topic-surveyor-overflow-underflow,
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-conversion },
+          }
+    responses:
+      - >-
+        He clears the rod and sets out a fresh chalk row. 'Easy. Read these
+        patterns for me.'
+      - >-
+        He taps the chalk row. 'Say what each pattern means. Another row is
+        ready.'
+    strategy: { kind: rotating }
     effects:
       - {
           kind: start-quiz,
           quizId: quiz-relay-conversion,
           actorId: npc-carry-surveyor,
         }
-    prompt: (How do denary, binary and hexadecimal differ?)
+    prompt: (Will you check my number patterns?)
+    authoring:
+      note: >-
+        Hands the player to quiz-relay-conversion with npc-carry-surveyor as
+        the quiz actor, and is the single start-quiz source for this chain
+        quiz. The handoff reply is spoken before startQuiz shuffles the
+        questions, so both cues stay question-neutral and prescribe no
+        operation-specific method. The expected post-quiz return is
+        actorstate-surveyor-ready, the actor's declared initialStateId
+        (combat.md section 3 step 8). Remains available after a failed attempt
+        while knownTopics persists and the quiz is unpassed, and retires on
+        quiz pass. Gates on npc-knows for topic-surveyor-overflow-underflow,
+        which transitively proves every earlier initial rung completed and
+        retired before this handoff activates.
   - id: topic-surveyor-lamp-clue
     actorId: npc-carry-surveyor
     match: { kind: ask, objectIds: [] }
@@ -596,8 +1185,10 @@ conversationTopics:
     responses:
       - >-
         He sets a finger on the catch tray under the lamp, and the tin is warm
-        under his touch. 'The lamp drips carried ones because its valve is
-        stuck. Those carried ones belong in the next column, not in the tray.'
+        under his touch. 'Your tally dropped its carry on the stairs, so your
+        number arrived smaller than it left. The lamp drips that carry because
+        its valve is stuck, and the carried one belongs in the next column, not
+        in the tray.'
     strategy: { kind: once }
     effects: []
     prompt: (Why does the lamp keep dripping?)
@@ -672,7 +1263,9 @@ conversationTopics:
         She holds a tile at the light and turns the chipped corner towards you,
         leaving a clean print in the grey dust. 'One corner is chipped, and grey
         dust clings to it. The stamp pad beside the ruler covers dust like that,
-        and the tile waits for its stamp. I will not file a rough corner.'
+        and the tile waits for its stamp. Use the pad only where I show you. A
+        bare press or a press on the wrong tile sheds grey dust and costs one
+        life. I will not file a rough corner.'
     strategy: { kind: once }
     effects: []
     prompt: (What is wrong with the glyph tile?)
@@ -718,35 +1311,265 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-mark-racks }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-mosaic-framer,
+                topicId: topic-framer-graphics-lesson,
+              },
+          }
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-graphics } }
     responses:
       - >-
-        She breathes on the frame and polishes it with her sleeve until the
-        glass fogs and clears. 'Forgive the frame. A vector image is stored
-        with mathematics for lines and curves, and it scales up without
-        apparent quality loss. Your picture reached us as a coarse grid, and a
-        raster image stores a colour value as binary in each pixel. Resolution
-        counts the pixels across and down, and a higher resolution gives more
-        detail and a larger file. Colour depth is counted in bits per channel.
-        More bits per pixel, or a higher colour depth, gives more colours and
-        finer colour and a larger file. The bit depth is the bits for the whole
-        pixel, so red, green and blue at 8 bits each give a bit depth of 24 bits
-        per pixel for the storage calculation. Multiply the pixels by the bits
-        per pixel, then divide by 8 for bytes and by 1024 for kilobytes, since
-        one kilobyte is 1024 bytes.'
+        She breathes on the frame and polishes the glass with her sleeve until
+        it fogs and clears. 'Forgive the frame. A vector image is stored with
+        mathematics for its lines and curves, and it scales up without apparent
+        quality loss. A raster image keeps a colour value as binary in each
+        pixel, and its grid shows as the picture grows.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-mosaic-framer,
+          topicId: topic-framer-graphics-lesson,
+        }
+    prompt: (How are vector and raster images stored?)
+    authoring:
+      note: >-
+        First initial rung of the graphics chain. Teaches wjec-unit1.md section
+        1.2.1 Teacher guidance L615 (vector graphics stored using mathematics
+        for lines and curves, scaling up without loss of apparent quality.
+        Raster graphics stored in pixels, each pixel keeping a colour value as
+        a binary value) at its depth. The prompt changed to (How are vector and
+        raster images stored?) with the user's approval on 2026-12-18, and the
+        resolution, colour depth, bit depth and storage calculation payloads
+        moved to their own later rungs. The framer profile's constraints hold:
+        vector scales without apparent quality loss, and no claim is made that
+        a raster grid scales without showing its pixels.
+  - id: topic-framer-resolution
+    actorId: npc-mosaic-framer
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - {
+            kind: npc-knows,
+            actorId: npc-mosaic-framer,
+            topicId: topic-framer-graphics-lesson,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-mosaic-framer,
+                topicId: topic-framer-resolution,
+              },
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-graphics } }
+    responses:
       - >-
-        She wipes the glass again, and the cloth squeaks. 'Forgive the frame.
-        A coarse grid stays coarse however carefully it is framed, so count the
-        pixels and the channels before you count the bytes. The frame deserves
-        the count.'
-    strategy: { kind: sequence }
+        She sets her ruler across the glass and reads the marks at both edges.
+        'Resolution counts the pixels across and the pixels down. A higher
+        resolution gives more detail, and a larger file to carry it.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-mosaic-framer,
+          topicId: topic-framer-resolution,
+        }
+    prompt: (What does resolution count?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.2.1 Teacher guidance L625 (resolution
+        is the number of pixels in an image, represented by width and height.
+        The higher the resolution the greater the detail and the higher the
+        file size) at its depth, as the user approved on 2026-12-18.
+  - id: topic-framer-colour-bit-depth
+    actorId: npc-mosaic-framer
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - {
+            kind: npc-knows,
+            actorId: npc-mosaic-framer,
+            topicId: topic-framer-resolution,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-mosaic-framer,
+                topicId: topic-framer-colour-bit-depth,
+              },
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-graphics } }
+    responses:
+      - >-
+        She holds a colour tile up to the light and turns it once. 'Colour
+        depth is the bits per channel. Bit depth is the bits for the whole
+        pixel. Red, green and blue at 8 bits each give 24 bits per pixel, and
+        more bits give more colours, finer colour and a larger file.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-mosaic-framer,
+          topicId: topic-framer-colour-bit-depth,
+        }
+    prompt: (How do colour depth and bit depth differ?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.2.1 Teacher guidance L629-L641 (bit
+        depth is the number of bits used to represent the colour of each pixel.
+        Colour depth is referred to as bits per channel, with 8 bits for R, 8
+        for G and 8 for B in the RGB example) at its depth, as the user
+        approved on 2026-12-18. The framer profile's distinction is preserved:
+        colour depth as bits per channel and bit depth as bits for the whole
+        pixel, with red, green and blue at 8 bits each deriving 24 bits per
+        pixel.
+  - id: topic-framer-storage-calculation
+    actorId: npc-mosaic-framer
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - {
+            kind: npc-knows,
+            actorId: npc-mosaic-framer,
+            topicId: topic-framer-colour-bit-depth,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-mosaic-framer,
+                topicId: topic-framer-storage-calculation,
+              },
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-graphics } }
+    responses:
+      - >-
+        She lays her ruler flat and taps each mark in turn. 'Multiply the
+        pixels by the bits per pixel, divide by 8 for bytes, and divide by 1024
+        for kilobytes, since one kilobyte is 1024 bytes. A picture 1920 by 1080
+        at 24 bits per pixel has 2,073,600 pixels, which makes 49,766,400 bits,
+        then 6,220,800 bytes, then 6,075 KB.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-mosaic-framer,
+          topicId: topic-framer-storage-calculation,
+        }
+    prompt: (How do I work out image storage?)
+    authoring:
+      note: >-
+        Final initial rung of the graphics chain. Teaches wjec-unit1.md section
+        1.2.1 Teacher guidance L643-L657 (storage size is width times height
+        times bits per pixel, then bits are divided by 8 for bytes and bytes by
+        1024 for kilobytes, with the 1920 by 1080 example giving 2,073,600
+        pixels, 49,766,400 bits, 6,220,800 bytes and about 6075 KB) at its
+        depth, as the user approved on 2026-12-18. The inline gloss one
+        kilobyte is 1024 bytes is kept because graphics precedes the capacity
+        chain in this area.
+  - id: topic-framer-graphics-review
+    actorId: npc-mosaic-framer
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - {
+            kind: npc-knows,
+            actorId: npc-mosaic-framer,
+            topicId: topic-framer-storage-calculation,
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-graphics } }
+    responses:
+      - >-
+        She traces a curve in the air, then taps the pixel grid. 'Forgive the
+        frame. A vector stores mathematics for lines and curves and scales
+        without apparent quality loss, and a raster stores a binary colour
+        value in each pixel, with its grid showing as it grows. Tell me what
+        each one keeps, and how each one scales.'
+      - >-
+        She measures the glass with her ruler again. 'Resolution counts the
+        pixels across and down, and a higher count means more detail and a
+        larger file. Tell me what happens to the file when the pixel count
+        rises.'
+      - >-
+        She holds up the colour tile once more. 'Colour depth is bits per
+        channel, and bit depth is bits for the whole pixel, so red, green and
+        blue at 8 bits each make 24 bits per pixel. Tell me which of the two
+        counts the channels.'
+      - >-
+        She taps the ruler marks in order. 'Pixels times bits per pixel, then
+        divide by 8 for bytes and by 1024 for kilobytes. Talk me through the
+        1920 by 1080 picture and its 6,075 KB.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Can we look at the picture again?)
+    authoring:
+      note: >-
+        Rotating review of the four initial rungs in their taught order, one
+        response per rung with fresh wording and a retrieval cue, as the user
+        approved on 2026-12-18. Gates on npc-knows for the final rung
+        topic-framer-storage-calculation, which transitively proves every
+        earlier initial rung completed and retired before this review
+        activates, and on not quiz-passed quiz-relay-graphics. Effects are
+        empty. Review never starts the quiz. Remains available after a failed
+        attempt while knownTopics persists, and retires on quiz pass.
+  - id: topic-framer-graphics-quiz
+    actorId: npc-mosaic-framer
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-mark-racks }
+        - {
+            kind: npc-knows,
+            actorId: npc-mosaic-framer,
+            topicId: topic-framer-storage-calculation,
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-graphics } }
+    responses:
+      - >-
+        She traces a curve, then points to the pixel grid. 'Forgive the frame.
+        Show me what each picture keeps and how it scales.'
+      - >-
+        She rests her ruler across the glass. 'Another attempt. Say what the
+        picture keeps before you answer.'
+    strategy: { kind: rotating }
     effects:
       - {
           kind: start-quiz,
           quizId: quiz-relay-graphics,
           actorId: npc-mosaic-framer,
         }
-    prompt: (How is a vector image stored?)
+    prompt: (Can we check the picture's storage and scaling together?)
+    authoring:
+      note: >-
+        Hands the player to quiz-relay-graphics with npc-mosaic-framer as the
+        quiz actor, and is the single start-quiz source for this chain quiz.
+        The handoff reply is spoken before startQuiz shuffles the questions, so
+        both cues stay question-neutral and prescribe no operation-specific
+        method. The expected post-quiz return is actorstate-framer-ready, the
+        actor's declared initialStateId (combat.md section 3 step 8). Remains
+        available after a failed attempt while knownTopics persists and the
+        quiz is unpassed, and retires on quiz pass. Gates on npc-knows for
+        topic-framer-storage-calculation, which transitively proves every
+        earlier initial rung completed and retired before this handoff
+        activates.
   - id: topic-framer-frame-clue
     actorId: npc-mosaic-framer
     match: { kind: ask, objectIds: [] }
@@ -754,10 +1577,9 @@ conversationTopics:
     responses:
       - >-
         She opens the frame catch, and the hinge gives a dry click. 'Forgive
-        the frame. A stamped tile, ideally also numbered, sits surer in this
-        frame than a dusty one. Use the glyph tile on the mosaic frame in the
-        mark racks to set it. The leaning glass waits for the tile with its
-        grey corner covered.'
+        the frame. The frame needs a tile that has been stamped and numbered.
+        Use the glyph tile on the mosaic frame in the mark racks. A dusty tile
+        will not fit.'
     strategy: { kind: once }
     effects: []
     prompt: (What does the frame need first?)
@@ -785,31 +1607,253 @@ conversationTopics:
       kind: all
       of:
         - { kind: in-room, roomId: room-signal-vault }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-wave-sampler,
+                topicId: topic-sampler-sound-lesson,
+              },
+          }
         - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-sound } }
     responses:
       - >-
         She sets one wedge on the bench, her voice so low it almost joins the
         held tone. 'Noted. A sample is one measurement of sound at a point in
-        time, taken at intervals along the wave, and your voice arrived with too
-        few of them kept. The sample rate counts those samples each second in
-        Hz or kHz, and more samples keep a finer copy in a larger file. Bit
-        depth is the bits recorded for each sample, and more bits give finer
-        amplitude detail. Bit rate is the sample rate multiplied by the bit
-        depth, and storage in bits is the sample rate multiplied by the bit
-        depth, the channels and the duration in seconds.'
+        time. The sample rate counts those samples each second, in Hz or kHz.
+        More samples each second keep a finer copy, in a larger file.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-wave-sampler,
+          topicId: topic-sampler-sound-lesson,
+        }
+    prompt: (What is a sample rate?)
+    authoring:
+      note: >-
+        First initial rung of the sound chain. Teaches wjec-unit1.md section
+        1.2.1 Teacher guidance L658-L660 (a sample is a single measurement of
+        sound taken at a specific point in time. The sample rate is the number
+        of samples of audio carried per second, measured in Hz or kHz) at its
+        depth, with the sample definition as supporting setup and the effect
+        that more samples each second keep a finer copy in a larger file, as
+        the user approved on 2026-12-18. The bit depth, bit rate, channels and
+        storage formula payloads moved to their own later rungs. The sampler
+        profile's constraints hold: bit rate is never equated with bit depth,
+        and a higher rate is never called free.
+  - id: topic-sampler-bit-rate
+    actorId: npc-wave-sampler
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - {
+            kind: npc-knows,
+            actorId: npc-wave-sampler,
+            topicId: topic-sampler-sound-lesson,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-wave-sampler,
+                topicId: topic-sampler-bit-rate,
+              },
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-sound } }
+    responses:
       - >-
-        She rests a hand flat on the bench, and the metal is warm under her
-        palm. 'Noted. Mono has one channel and stereo has two. A higher rate
-        buys a finer copy, and the file pays for every extra measurement. A
-        measurement is right or it is noise.'
-    strategy: { kind: sequence }
+        She writes two words on the bench pad and underlines the second.
+        'Noted. Bit depth is the bits recorded for each sample, and more bits
+        give finer amplitude detail. Bit rate is the sample rate multiplied by
+        the bit depth.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-wave-sampler,
+          topicId: topic-sampler-bit-rate,
+        }
+    prompt: (How is bit rate found?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.2.1 Teacher guidance L662-L663 (for
+        audio, bit depth is the number of bits used to record each sample, with
+        higher bit depths allowing more precise representation of a sound's
+        amplitude. Bit rate is calculated by multiplying the sample rate by the
+        bit depth) at its depth, as the user approved on 2026-12-18.
+  - id: topic-sampler-channels
+    actorId: npc-wave-sampler
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - {
+            kind: npc-knows,
+            actorId: npc-wave-sampler,
+            topicId: topic-sampler-bit-rate,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-wave-sampler,
+                topicId: topic-sampler-channels,
+              },
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-sound } }
+    responses:
+      - >-
+        She taps the bench once with one finger, then twice. 'Noted. Mono has
+        one channel. Stereo has two.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-wave-sampler,
+          topicId: topic-sampler-channels,
+        }
+    prompt: (What do mono and stereo mean?)
+    authoring:
+      note: >-
+        Teaches wjec-unit1.md section 1.2.1 Teacher guidance L659 (channels:
+        the number of audio channels, mono being 1 channel and stereo being 2
+        channels) at its depth, as the user approved on 2026-12-18.
+  - id: topic-sampler-storage-formula
+    actorId: npc-wave-sampler
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - {
+            kind: npc-knows,
+            actorId: npc-wave-sampler,
+            topicId: topic-sampler-channels,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-wave-sampler,
+                topicId: topic-sampler-storage-formula,
+              },
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-sound } }
+    responses:
+      - >-
+        She rules one long line under the numbers on her pad. 'Noted. Storage
+        in bits is the sample rate multiplied by the bit depth, the channels
+        and the duration in seconds. 44,100 times 16 times 2 times 180 makes
+        254,016,000 bits.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-wave-sampler,
+          topicId: topic-sampler-storage-formula,
+        }
+    prompt: (How do I work out total sound storage?)
+    authoring:
+      note: >-
+        Final initial rung of the sound chain. Teaches wjec-unit1.md section
+        1.2.1 Teacher guidance L666-L668 (storage size is sample rate times bit
+        depth times channels times duration in seconds, with the stereo 44.1
+        kHz, 16-bit, 180-second example giving 44100 times 16 times 2 times 180
+        = 254,016,000 bits) at its depth, as the user approved on 2026-12-18.
+  - id: topic-sampler-sound-review
+    actorId: npc-wave-sampler
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - {
+            kind: npc-knows,
+            actorId: npc-wave-sampler,
+            topicId: topic-sampler-storage-formula,
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-sound } }
+    responses:
+      - >-
+        She looks up from her pad. 'Noted. Every second of sound is measured a
+        set number of times, and that count is the sample rate, in Hz or kHz.
+        Each measurement is one sample. More measurements keep a finer copy,
+        and the file grows to hold them. Tell me what the rate counts each
+        second.'
+      - >-
+        She underlines the second word on her pad. 'Noted. Each sample is
+        recorded with a set number of bits, and that is the bit depth. The bit
+        rate multiplies the sample rate by the bit depth. Tell me what the bit
+        rate multiplies together.'
+      - >-
+        She sets two wedges side by side on the bench. 'Noted. Mono has one
+        channel and stereo has two. Tell me how many channels a stereo
+        recording keeps.'
+      - >-
+        She squares her pen to the edge of her pad. 'Noted. Storage in bits is
+        the sample rate times the bit depth, the channels and the duration in
+        seconds. Talk me through the 44,100 recording and its 254,016,000
+        bits.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Can we go over the sampling again?)
+    authoring:
+      note: >-
+        Rotating review of the four initial rungs in their taught order, one
+        response per rung with fresh wording and a retrieval cue, as the user
+        approved on 2026-12-18. Gates on npc-knows for the final rung
+        topic-sampler-storage-formula, which transitively proves every earlier
+        initial rung completed and retired before this review activates, and on
+        not quiz-passed quiz-relay-sound. Effects are empty. Review never
+        starts the quiz. Remains available after a failed attempt while
+        knownTopics persists, and retires on quiz pass.
+  - id: topic-sampler-sound-quiz
+    actorId: npc-wave-sampler
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-signal-vault }
+        - {
+            kind: npc-knows,
+            actorId: npc-wave-sampler,
+            topicId: topic-sampler-storage-formula,
+          }
+        - { kind: not, of: { kind: quiz-passed, quizId: quiz-relay-sound } }
+    responses:
+      - >-
+        She sets her pen beside the dial. 'Noted. This recording is yours to
+        check.'
+      - >-
+        Noted. Name what the recording keeps.
+    strategy: { kind: rotating }
     effects:
       - {
           kind: start-quiz,
           quizId: quiz-relay-sound,
           actorId: npc-wave-sampler,
         }
-    prompt: (What is a sample rate?)
+    prompt: (Can I have my recording checked?)
+    authoring:
+      note: >-
+        Hands the player to quiz-relay-sound with npc-wave-sampler as the quiz
+        actor, and is the single start-quiz source for this chain quiz. The
+        handoff reply is spoken before startQuiz shuffles the questions, so
+        both cues stay question-neutral and prescribe no operation-specific
+        method. The expected post-quiz return is actorstate-sampler-ready, the
+        actor's declared initialStateId (combat.md section 3 step 8). Remains
+        available after a failed attempt while knownTopics persists and the
+        quiz is unpassed, and retires on quiz pass. Gates on npc-knows for
+        topic-sampler-storage-formula, which transitively proves every earlier
+        initial rung completed and retired before this handoff activates.
   - id: topic-sampler-bench-clue
     actorId: npc-wave-sampler
     match: { kind: ask, objectIds: [] }
@@ -921,6 +1965,15 @@ conversationTopics:
         - { kind: in-room, roomId: room-archive-loft }
         - {
             kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-archive-packer,
+                topicId: topic-packer-compression-lesson,
+              },
+          }
+        - {
+            kind: not,
             of: { kind: quiz-passed, quizId: quiz-relay-compression },
           }
     responses:
@@ -928,28 +1981,169 @@ conversationTopics:
         He holds a cord end up to the light, the hemp frayed at the tip, and
         the press creaks behind him. 'Wel. Compression makes a file smaller
         while keeping it usable. Lossless compression keeps the quality and
-        can restore the original form, as in WAV, PNG, BMP and FLAC. Lossy
-        compression removes less important data and lowers the quality, as in
-        MP3, JPEG and MPEG. The compression ratio is the original size divided
-        by the compressed size. Wel, a figure that does not balance costs a
-        life and sends you back to the Relay Hall, and you can hear this
-        lesson again.'
+        restores the original form, as in WAV, PNG, BMP and FLAC. Lossy
+        compression removes data judged less important and lowers the quality,
+        as in MP3, JPEG and MPEG.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-archive-packer,
+          topicId: topic-packer-compression-lesson,
+        }
+    prompt: (What is the difference between lossy and lossless?)
+    authoring:
+      note: >-
+        First initial rung of the compression chain. Teaches wjec-unit1.md
+        section 1.2.1 Teacher guidance L687-L696 (compression decreases file
+        sizes while preserving the data so it is usable. Lossy generally reduces
+        size by a greater amount but also reduces quality, with the data removed
+        often considered less important, examples MP3, JPEG, MPEG. Lossless
+        maintains the quality and enables the file to be uncompressed to
+        original form, examples WAV, PNG, BMP, FLAC) at its depth, as the user
+        approved on 2026-12-18. The ratio sentence, the archive story sentence
+        and all life, return and retry exposition are deleted from the former
+        replies. The packer profile's constraints hold: the ratio is never
+        reversed here, lossy is never said to keep everything, and the press
+        never chooses a method.
+  - id: topic-packer-compression-ratio
+    actorId: npc-archive-packer
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-archive-loft }
+        - {
+            kind: npc-knows,
+            actorId: npc-archive-packer,
+            topicId: topic-packer-compression-lesson,
+          }
+        - {
+            kind: not,
+            of:
+              {
+                kind: npc-knows,
+                actorId: npc-archive-packer,
+                topicId: topic-packer-compression-ratio,
+              },
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-compression },
+          }
+    responses:
       - >-
-        He tests the knot again, and the cord rasps against the press. 'It will
-        never fit otherwise. The compressed size is the original size divided
-        by the ratio value, and the original size is the compressed size
-        multiplied by the ratio value. This archive packs losslessly, so pupil
-        entries return whole. Wel, a figure that does not balance costs a life
-        and sends you back to the Relay Hall, and you can hear this lesson
-        again.'
-    strategy: { kind: sequence }
+        He reads the figures chalked on the press plate and sighs at them.
+        'Wel. The ratio is the original size divided by the compressed size.
+        1000 divided by 200 gives 10:2, and 10 divided by 2 gives the ratio
+        value of 5. The compressed size is the original size divided by the
+        ratio value, and the original size is the compressed size multiplied by
+        the ratio value. 2000 KB at 10:2 packs to 400 KB.'
+    strategy: { kind: once }
+    effects:
+      - {
+          kind: learn-topic,
+          actorId: npc-archive-packer,
+          topicId: topic-packer-compression-ratio,
+        }
+    prompt: (How do I work out and use a compression ratio?)
+    authoring:
+      note: >-
+        Final initial rung of the compression chain. Teaches wjec-unit1.md
+        section 1.2.1 Teacher guidance L696-L701 (compression ratio is original
+        data size divided by compressed data size, with 1000 over 200 giving
+        10:2. Compressed file size is original file size divided by the
+        compression ratio, with 2000 KB at 10:2 giving 400 KB. Original file
+        size is compressed file size multiplied by the compression ratio) at
+        its depth, as the user approved on 2026-12-18. The ratio value of 5 is
+        10 divided by 2, matching the guidance's own working. The packer
+        profile's bar on reversing the ratio is preserved: original divided by
+        compressed throughout.
+  - id: topic-packer-compression-review
+    actorId: npc-archive-packer
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-archive-loft }
+        - {
+            kind: npc-knows,
+            actorId: npc-archive-packer,
+            topicId: topic-packer-compression-ratio,
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-compression },
+          }
+    responses:
+      - >-
+        He pats the press plate and sighs. 'Wel. Smaller only helps while the
+        file still opens whole. Lossless keeps the quality and gives the
+        original form back, like WAV, PNG, BMP and FLAC, and lossy drops what
+        it judges less important and lowers the quality, like MP3, JPEG and
+        MPEG. Name me which side each format sits on.'
+      - >-
+        He taps the figures on the press plate. 'Wel. The ratio is the original
+        size divided by the compressed size, and the ratio value drives both
+        workings. Compressed size is original divided by the ratio value, and
+        original size is compressed multiplied by it. Talk me through 2000 KB
+        at 10:2.'
+    strategy: { kind: rotating }
+    effects: []
+    prompt: (Can you explain the bale and its figures again?)
+    authoring:
+      note: >-
+        Rotating review of the two initial rungs in their taught order, one
+        response per rung with fresh wording and a retrieval cue, as the user
+        approved on 2026-12-18. Gates on npc-knows for the final rung
+        topic-packer-compression-ratio, which transitively proves the earlier
+        initial rung completed and retired before this review activates, and on
+        not quiz-passed quiz-relay-compression. Effects are empty. Review never
+        starts the quiz. Remains available after a failed attempt while
+        knownTopics persists, and retires on quiz pass.
+  - id: topic-packer-compression-quiz
+    actorId: npc-archive-packer
+    match: { kind: ask, objectIds: [] }
+    isActive:
+      kind: all
+      of:
+        - { kind: in-room, roomId: room-archive-loft }
+        - {
+            kind: npc-knows,
+            actorId: npc-archive-packer,
+            topicId: topic-packer-compression-ratio,
+          }
+        - {
+            kind: not,
+            of: { kind: quiz-passed, quizId: quiz-relay-compression },
+          }
+    responses:
+      - >-
+        He turns a tag over beside the press. 'Wel. The file and its bale need
+        checking.'
+      - >-
+        Wel. Say what changes when the file is packed. The press can wait.
+    strategy: { kind: rotating }
     effects:
       - {
           kind: start-quiz,
           quizId: quiz-relay-compression,
           actorId: npc-archive-packer,
         }
-    prompt: (What is the difference between lossy and lossless?)
+    prompt: (Can you check my bale before the press takes it?)
+    authoring:
+      note: >-
+        Hands the player to quiz-relay-compression with npc-archive-packer as
+        the quiz actor, and is the single start-quiz source for this chain
+        quiz. The handoff reply is spoken before startQuiz shuffles the
+        questions, so both cues stay question-neutral and prescribe no
+        operation-specific method. The expected post-quiz return is
+        actorstate-packer-ready, the actor's declared initialStateId
+        (combat.md section 3 step 8). Remains available after a failed attempt
+        while knownTopics persists and the quiz is unpassed, and retires on
+        quiz pass. Gates on npc-knows for topic-packer-compression-ratio, which
+        transitively proves the earlier initial rung completed and retired
+        before this handoff activates.
   - id: topic-packer-press-clue
     actorId: npc-archive-packer
     match: { kind: ask, objectIds: [] }
@@ -1014,7 +2208,7 @@ conversationTopics:
       - { kind: set-flag, flag: unlocked:item-bit-pocket, value: true }
       - { kind: set-flag, flag: open:item-bit-pocket, value: true }
       - { kind: grant-item, itemId: item-superposition-duck }
-    prompt: (What duck have you saved for me?)
+    prompt: (What is that yellow feather?)
   - id: topic-predecessor-comic-sans
     actorId: npc-predecessor
     match: { kind: ask, objectIds: [] }
@@ -1028,17 +2222,17 @@ conversationTopics:
         been waiting for someone to touch it.'
     strategy: { kind: once }
     effects: []
-    prompt: (Which cartridge did you use on every label?)
+    prompt: (What is wrong with that cartridge?)
   - id: topic-predecessor-default
     actorId: npc-predecessor
     match: { kind: askTell, objectIds: [] }
     isActive: { kind: in-room, roomId: room-relay-hall }
     responses:
       - default: >-
-          He pats his coat pocket, and the pocket shifts under his hand. 'You
-          are the new pupil, and I am... someone filed that tally for me before
-          I got here. The form says... no, the form is wrong. Duck, definitely
-          duck.'
+          He pats his coat pocket, and the pocket shifts under his hand. 'I am
+          Bit, and I was the pupil before you. The machine merged my entry with
+          every other pupil of my name, and now it is fading. If the archive
+          packs us wrong, yours could fade too. Duck, definitely duck.'
         variants:
           - when: { kind: flag-set, flag: archive-packed }
             text: >-
@@ -1049,13 +2243,16 @@ conversationTopics:
           - when: { kind: flag-set, flag: open:item-bit-pocket }
             text: >-
               He turns the empty pocket out and lets it fall flat against his
-              coat. 'You are the new pupil, and I am... someone filed that
-              tally for me before I got here. The form says... no, the form is
-              wrong. Duck, definitely duck.'
+              coat. 'I am Bit, and I was the pupil before you. The machine
+              merged my entry with every other pupil of my name, and now it is
+              fading. If the archive packs us wrong, yours could fade too. Duck,
+              definitely duck.'
       - default: >-
           He counts ducks on his fingers and borrows the next words from
-          somewhere behind your shoulder. 'That one goes... the form says...
-          ah, forget the form. Duck, definitely duck.'
+          somewhere behind your shoulder. 'I am Bit, and I came before you. The
+          form merged my entry with the others of my name. My entry is fading,
+          and yours could fade too if the archive packs us wrong. Duck,
+          definitely duck.'
         variants:
           - when: { kind: flag-set, flag: archive-packed }
             text: >-
@@ -1065,11 +2262,13 @@ conversationTopics:
               definitely duck.'
           - when: { kind: flag-set, flag: open:item-bit-pocket }
             text: >-
-              He spreads his empty hands and lets them fall. 'That one goes...
-              the form says... ah, forget the form. Duck, definitely duck.'
+              He spreads his empty hands and lets them fall. 'I am Bit, and I
+              came before you. The form merged my entry with the others of my
+              name. My entry is fading, and yours could fade too if the archive
+              packs us wrong. Duck, definitely duck.'
     strategy: { kind: rotating }
     effects: []
-    prompt: (Are you the pupil who came before me?)
+    prompt: (Who are you?)
 
   - id: topic-engineer-master-set-complete
     actorId: npc-relay-engineer
