@@ -6,13 +6,13 @@
 // point a local repro at another server.
 import { expect, test, type Page } from 'playwright/test';
 import { SAVE_KEY } from '../src/application/SaveManager';
+import { THEME_KEY } from '../src/ui/ThemeToggle';
 import {
   makeSave,
   readStorage,
   seedStorage,
   seedTheme,
   START_ROOM_TITLE,
-  THEME_KEY,
   transcript,
   watchConsole,
 } from './helpers';

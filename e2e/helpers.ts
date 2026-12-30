@@ -13,8 +13,7 @@ import { questions } from '../src/content/authored/questions';
 import { quizzes } from '../src/content/authored/quizzes';
 import { rooms } from '../src/content/authored/rooms';
 import { worlds } from '../src/content/authored/worlds';
-
-export const THEME_KEY = 'compsciquest:theme:v1';
+import { THEME_KEY } from '../src/ui/ThemeToggle';
 
 export function slotRow(page: Page, bank: SlotBank, slot: number): Locator {
   const label = bank === 'manual' ? 'Manual' : 'Auto';

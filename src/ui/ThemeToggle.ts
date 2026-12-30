@@ -5,7 +5,7 @@
 import type { StorageAdapter } from '../storage/StorageAdapter';
 import { storedValue } from './storedValue';
 
-const THEME_KEY = 'compsciquest:theme:v1';
+export const THEME_KEY = 'compsciquest:theme:v1';
 
 type Theme = 'light' | 'dark';
 
