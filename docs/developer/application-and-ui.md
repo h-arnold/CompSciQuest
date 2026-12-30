@@ -1116,14 +1116,19 @@ and above through `@media (width >= 48rem)`, and the narrow stacked layout
 applies below 48rem through `@media (width < 48rem)`. The two ranges are exact
 complements, so exactly one layout applies at every width, and at exactly 48rem
 the desktop layout applies. On desktop widths `.window` fills the viewport
-height with `calc(100vh - 4rem)`, using the 2rem margin above and below set by
-`#app`. The Help tab hides the whole `.workspace`, so `#help-panel` takes the
-spare height as a flex child of `.window` (`flex: 1; min-height: 0`, with no
-`max-height` cap), scrolling its own overflow so the whole manual is reachable
-without page scroll. Narrow viewports keep the stacked, scrollable layout.
+height with `calc(100vh - 4rem)`, using the 2rem padding above and below set by
+`#app`. At 1280x720 the intended desktop Game and Help `documentHeight` is 722
+against the 720 viewport, a 2px page scroll range owned by `#app`. The range
+is border-related: the `.window` 1px top and bottom borders sit outside the
+content-box height. The Help tab hides the whole `.workspace`, so `#help-panel`
+takes the spare height as a flex child of `.window` (`flex: 1; min-height: 0`,
+with no `max-height` cap), scrolling its own overflow so the whole manual is
+reachable within the panel, while the page keeps only the intended 2px
+border-related range. Narrow viewports keep the stacked, scrollable layout.
 
-The Saves tab is the exception at desktop widths. When the Saves tab content is
-taller than the viewport, the page grows and scrolls: the footer follows the
+The Saves tab is the content-driven exception at desktop widths, distinct from
+the border-related 2px page range on Game and Help. When the Saves tab content
+is taller than the viewport, the page grows and scrolls: the footer follows the
 content, every manual and automatic slot row is reachable, and no slot row is
 covered by the footer. The page owns the scrolling; the Saves panel has no
 scrolling region of its own.
