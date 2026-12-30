@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { createGame } from '../../src/application/Game';
-import { createSaveManager } from '../../src/application/SaveManager';
+import { createSaveManager, SAVE_KEY } from '../../src/application/SaveManager';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { GameState } from '../../src/core/GameState';
@@ -19,7 +19,6 @@ import {
   makeStateDto,
   makeTopic,
   MemoryStorage,
-  SAVE_KEY,
   type TopicIndexEntry,
 } from '../fixtures/persistence';
 import { installFakeDocument, restoreDocument } from '../fixtures/ui';

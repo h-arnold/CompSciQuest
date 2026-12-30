@@ -12,6 +12,7 @@
 // loadFailureMessage (src/ui/loadFailureMessage.ts:L14) and initialBatch
 // (src/application/game/viewBuilders.ts:L14).
 import { afterEach, describe, expect, it } from 'vitest';
+import { QUARANTINE_KEY } from '../../src/application/SaveManager';
 import type { ConditionalText } from '../../src/content/ConditionalText';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import { formatEvent } from '../../src/ui/formatEvent';
@@ -192,7 +193,7 @@ describe('I-01 application seam (application-and-ui.md §4, §4.1; storage-schem
       state: authoredState({ roomId: LIVE_ROOM_ID, turn: 5 }),
     });
     game.save();
-    storage.write('compsciquest:save:v1:corrupt', 'kept for manual inspection');
+    storage.write(QUARANTINE_KEY, 'kept for manual inspection');
     const before = game.getViewData();
     const snapshotBefore = storage.snapshot();
     const writesBefore = storage.writes.length;

@@ -3,15 +3,13 @@
 // Playwright's configured baseURL is used by default; CSQ_E2E_URL may point a
 // local repro at another server.
 import { expect, test } from 'playwright/test';
+import { QUARANTINE_KEY, SAVE_KEY } from '../src/application/SaveManager';
 import { areas } from '../src/content/authored/areas';
 import { specTopics } from '../src/content/authored/spec-topics';
 import { worlds } from '../src/content/authored/worlds';
 
 const csqUrl = process.env['CSQ_E2E_URL'];
 if (csqUrl !== undefined) test.use({ baseURL: csqUrl });
-
-const SAVE_KEY = 'compsciquest:save:v1';
-const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
 
 function topicBearingArea() {
   const area = areas.find((candidate) =>

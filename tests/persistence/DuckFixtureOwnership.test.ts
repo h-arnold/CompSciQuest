@@ -3,6 +3,7 @@
 // storage-schema.md §3.3/§7/§8; shared-rules.md §5). All storage is in-memory.
 import { describe, expect, it } from 'vitest';
 import type { ContentBundle } from '../../src/content/ContentBundle';
+import { QUARANTINE_KEY, SAVE_KEY } from '../../src/application/SaveManager';
 import {
   catalogueOf,
   envelopeText,
@@ -10,8 +11,6 @@ import {
   makeRuntimeState,
   makeStateDto,
   MemoryStorage,
-  QUARANTINE_KEY,
-  SAVE_KEY,
   loadSaveManager,
   type SaveManagerDependencies,
 } from '../fixtures/persistence';

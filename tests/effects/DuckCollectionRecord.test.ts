@@ -17,7 +17,6 @@ import {
   makeRuntimeState,
   makeStateDto,
   MemoryStorage,
-  SAVE_KEY,
 } from '../fixtures/persistence';
 import {
   applyEffects,
@@ -165,7 +164,6 @@ describe('duck collection record (areas.md §3; shared-rules.md §5)', () => {
     const saved = harness.savedStates.at(-1);
 
     expect(collectedFlag(DUCK_ITEM_ID)).toBe('collected:item-duck-test');
-    expect(SAVE_KEY).toBe('compsciquest:save:v1');
     expect(
       saved?.flags,
       'the record must use the existing flags entry',

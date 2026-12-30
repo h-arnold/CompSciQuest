@@ -3,8 +3,8 @@
 // storage-schema.md §10, §12. All collaborators are injected in-memory fakes;
 // no real storage, clock, random source or DOM is used.
 import { describe, expect, it } from 'vitest';
+import { slotKey } from '../../src/application/SaveManager';
 import { FIXED_ISO, envelopeText, makeStateDto } from '../fixtures/persistence';
-import { manualKey } from '../fixtures/slots';
 import { hasEndEvent, makeSetup, messageTexts } from '../fixtures/slotGame';
 
 describe('Canonical slot copy (application-and-ui.md §4.1)', () => {
@@ -19,14 +19,16 @@ describe('Canonical slot copy (application-and-ui.md §4.1)', () => {
     ]);
     expect(setup.recorder.slotWrites).toHaveLength(2);
     expect(
-      setup.storage.writes.filter((write) => write.key === manualKey(3)),
+      setup.storage.writes.filter(
+        (write) => write.key === slotKey('manual', 3),
+      ),
     ).toHaveLength(2);
   });
 
   it('E-07: a successful slot load confirms with the slot loaded line', async () => {
     const setup = await makeSetup({
       storageEntries: {
-        [manualKey(2)]: envelopeText(makeStateDto({ turn: 6 })),
+        [slotKey('manual', 2)]: envelopeText(makeStateDto({ turn: 6 })),
       },
     });
 
@@ -59,7 +61,7 @@ describe('Canonical slot copy (application-and-ui.md §4.1)', () => {
     });
     for (const text of ['{', wrongVersion]) {
       const setup = await makeSetup({
-        storageEntries: { [manualKey(4)]: text },
+        storageEntries: { [slotKey('manual', 4)]: text },
       });
       const before = setup.storage.snapshot();
 
@@ -97,7 +99,7 @@ describe('Canonical slot copy (application-and-ui.md §4.1)', () => {
 
   it('E-11: a failed slot load leaves state and storage untouched and emits no end event', async () => {
     const setup = await makeSetup({
-      storageEntries: { [manualKey(5)]: '{' },
+      storageEntries: { [slotKey('manual', 5)]: '{' },
     });
     const before = setup.storage.snapshot();
     const beforeView = setup.game.getViewData();
@@ -120,7 +122,9 @@ describe('Canonical slot copy (application-and-ui.md §4.1)', () => {
     for (const status of ['won', 'lost'] as const) {
       const setup = await makeSetup({
         storageEntries: {
-          [manualKey(1)]: envelopeText(makeStateDto({ turn: 5, status })),
+          [slotKey('manual', 1)]: envelopeText(
+            makeStateDto({ turn: 5, status }),
+          ),
         },
       });
 

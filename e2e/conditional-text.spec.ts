@@ -9,12 +9,12 @@
 // Assertions are outcome markers on the latest reply only, never
 // whole-transcript pins.
 import { expect, test, type Page } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import { areas } from '../src/content/authored/areas';
 import {
   expectWorkspace,
   linesSince,
   readStorage,
-  SAVE_KEY,
   SAVED_AT,
   seedStorage,
   startNewGame,

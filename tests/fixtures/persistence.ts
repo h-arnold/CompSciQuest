@@ -28,8 +28,6 @@ import { localBundle } from './localBundle';
 
 export const FIXED_ISO = '2026-11-24T12:06:00.000Z';
 export const IMPORTED_ISO = '2026-11-20T09:30:00.000Z';
-export const SAVE_KEY = 'compsciquest:save:v1';
-export const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
 // Decimal form avoids a Prettier/unicorn hex-casing conflict; value is 0xDEADBEEF.
 export const SEED = 3_735_928_559; // unsigned 32-bit, fits in a plain DTO number
 

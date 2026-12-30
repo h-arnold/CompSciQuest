@@ -4,11 +4,15 @@
 // Canonical contracts: docs/developer/storage-schema.md §§2, 3.1, 8.1, 10, 11.
 import { describe, expect, it } from 'vitest';
 import {
+  CURSOR_KEY,
+  QUARANTINE_KEY,
+  SAVE_KEY,
+  slotKey,
+} from '../../src/application/SaveManager';
+import {
   FIXED_ISO,
   FixedClock,
   MemoryStorage,
-  QUARANTINE_KEY,
-  SAVE_KEY,
   envelopeText,
   loadGame,
   loadSaveManager,
@@ -22,13 +26,7 @@ import {
   instructionFields,
   readInstructionText,
 } from '../fixtures/instruction';
-import {
-  CURSOR_KEY,
-  autoKey,
-  loadSlotsManager,
-  manualKey,
-  slotDependencies,
-} from '../fixtures/slots';
+import { loadSlotsManager, slotDependencies } from '../fixtures/slots';
 
 const DIRECTIVE_KEYS = ['context', 'guidance', 'notes'] as const;
 const byName = (a: string, b: string): number => a.localeCompare(b);
@@ -94,14 +92,12 @@ describe('save directive envelope (PD-SAVE-01)', () => {
     saveManager.saveSlot('manual', 2, state);
     saveManager.saveSlot('auto', 1, state);
 
-    const manual = JSON.parse(storage.read(manualKey(2)) ?? 'null') as Record<
-      string,
-      unknown
-    >;
-    const auto = JSON.parse(storage.read(autoKey(1)) ?? 'null') as Record<
-      string,
-      unknown
-    >;
+    const manual = JSON.parse(
+      storage.read(slotKey('manual', 2)) ?? 'null',
+    ) as Record<string, unknown>;
+    const auto = JSON.parse(
+      storage.read(slotKey('auto', 1)) ?? 'null',
+    ) as Record<string, unknown>;
     expect(Object.keys(manual).toSorted(byName)).toEqual(ENVELOPE_KEYS);
     expect(Object.keys(auto).toSorted(byName)).toEqual(ENVELOPE_KEYS);
     const fields = instructionFields();

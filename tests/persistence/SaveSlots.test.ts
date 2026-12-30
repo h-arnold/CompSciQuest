@@ -2,12 +2,16 @@
 // Canonical contracts: storage-schema.md §§2, 8..12 and architecture.md §6.4.
 import { describe, expect, it } from 'vitest';
 import {
+  CURSOR_KEY,
+  QUARANTINE_KEY,
+  SAVE_KEY,
+  slotKey,
+} from '../../src/application/SaveManager';
+import {
   FIXED_ISO,
   IMPORTED_ISO,
   FixedClock,
   MemoryStorage,
-  QUARANTINE_KEY,
-  SAVE_KEY,
   SEED,
   envelopeText,
   makeBundle,
@@ -16,15 +20,20 @@ import {
 } from '../fixtures/persistence';
 import { instructionFields } from '../fixtures/instruction';
 import {
-  CURSOR_KEY,
   SequenceRandom,
-  autoKey,
   loadSlotsManager,
-  manualKey,
   slotDependencies,
   storedAutoEnvelope,
   storedManualEnvelope,
 } from '../fixtures/slots';
+
+// The slot prefixes are derived from the canonical slotKey() output
+// (storage-schema.md §2) because SLOT_KEY_ROOT stays private to SaveManager;
+// no key literal is repeated here. Slot numbers are single digits 1 to 5, so
+// dropping the final digit of slotKey('auto', 1) leaves the auto bank prefix,
+// and dropping 'auto:' from that leaves the shared slot root prefix.
+const AUTO_SLOT_PREFIX = slotKey('auto', 1).slice(0, -1);
+const SLOT_KEY_PREFIX = AUTO_SLOT_PREFIX.slice(0, -'auto:'.length);
 
 const quarantineRecord = JSON.stringify({
   quarantinedAt: FIXED_ISO,
@@ -39,14 +48,14 @@ function seededSlotStorage(invalidText: string): MemoryStorage {
     [CURSOR_KEY]: '4',
   };
   for (let number = 1; number <= 5; number += 1) {
-    initial[manualKey(number)] = JSON.stringify(
+    initial[slotKey('manual', number)] = JSON.stringify(
       makeEnvelope(makeStateDto({ turn: number })),
     );
-    initial[autoKey(number)] = JSON.stringify(
+    initial[slotKey('auto', number)] = JSON.stringify(
       makeEnvelope(makeStateDto({ turn: number + 5 })),
     );
   }
-  initial[autoKey(3)] = invalidText;
+  initial[slotKey('auto', 3)] = invalidText;
   return new MemoryStorage(initial);
 }
 
@@ -68,8 +77,8 @@ describe('SaveManager slot contracts', () => {
     const storage = new MemoryStorage({
       [SAVE_KEY]: JSON.stringify(makeEnvelope()),
       [QUARANTINE_KEY]: quarantineRecord,
-      [manualKey(1)]: '{ older envelope',
-      [manualKey(2)]: existingSecond,
+      [slotKey('manual', 1)]: '{ older envelope',
+      [slotKey('manual', 2)]: existingSecond,
     });
     const before = storage.snapshot();
     const manager = await loadSlotsManager(slotDependencies(storage));
@@ -78,9 +87,11 @@ describe('SaveManager slot contracts', () => {
     manager.saveSlot('manual', 1, newer);
 
     const after = storage.snapshot();
-    expect(after[manualKey(1)]).toBe(JSON.stringify(makeEnvelope(newer)));
+    expect(after[slotKey('manual', 1)]).toBe(
+      JSON.stringify(makeEnvelope(newer)),
+    );
     for (const [key, value] of Object.entries(before)) {
-      if (key === manualKey(1)) continue;
+      if (key === slotKey('manual', 1)) continue;
       expect(after[key]).toBe(value);
     }
     expect(Object.keys(after)).toHaveLength(Object.keys(before).length);
@@ -96,15 +107,15 @@ describe('SaveManager slot contracts', () => {
     manager.saveSlot('manual', 5, fifth);
 
     expect(storage.writes.map((write) => write.key)).toEqual([
-      manualKey(1),
-      manualKey(5),
+      slotKey('manual', 1),
+      slotKey('manual', 5),
     ]);
     expect(storedManualEnvelope(storage, 1)).toEqual(makeEnvelope(first));
     expect(storedManualEnvelope(storage, 5)).toEqual(makeEnvelope(fifth));
   });
 
   it('S-04: slot 0 raises RangeError for both slot methods and leaves storage unchanged', async () => {
-    const storage = new MemoryStorage({ [manualKey(1)]: '{ kept' });
+    const storage = new MemoryStorage({ [slotKey('manual', 1)]: '{ kept' });
     const manager = await loadSlotsManager(slotDependencies(storage));
     const before = storage.snapshot();
 
@@ -117,7 +128,7 @@ describe('SaveManager slot contracts', () => {
   });
 
   it('S-05: slot 6 raises RangeError for both slot methods and leaves storage unchanged', async () => {
-    const storage = new MemoryStorage({ [autoKey(6)]: '{ kept' });
+    const storage = new MemoryStorage({ [slotKey('auto', 6)]: '{ kept' });
     const manager = await loadSlotsManager(slotDependencies(storage));
     const before = storage.snapshot();
 
@@ -151,8 +162,12 @@ describe('SaveManager slot contracts', () => {
 
     manager.saveSlot('auto', 1, state);
 
-    expect(storage.read(autoKey(3))).toBe(JSON.stringify(makeEnvelope(state)));
-    expect(storage.writes.map((write) => write.key)).toContain(autoKey(3));
+    expect(storage.read(slotKey('auto', 3))).toBe(
+      JSON.stringify(makeEnvelope(state)),
+    );
+    expect(storage.writes.map((write) => write.key)).toContain(
+      slotKey('auto', 3),
+    );
     expect(storage.writes.map((write) => write.key)).toContain(CURSOR_KEY);
     expect(storage.read(CURSOR_KEY)).toBe('4');
     expect(storage.read(SAVE_KEY)).toBeNull();
@@ -183,7 +198,7 @@ describe('SaveManager slot contracts', () => {
     }
 
     expect(storage.read(CURSOR_KEY)).toBe('2');
-    expect(storage.writes.at(-1)?.key).toBe(autoKey(1));
+    expect(storage.writes.at(-1)?.key).toBe(slotKey('auto', 1));
     expect(storedAutoEnvelope(storage, 1)).toEqual(
       makeEnvelope(makeStateDto({ turn: 6 })),
     );
@@ -194,8 +209,7 @@ describe('SaveManager slot contracts', () => {
       makeEnvelope(makeStateDto({ turn: 5 })),
     );
     const autoSlots = Object.keys(storage.snapshot()).filter(
-      (key) =>
-        key.startsWith('compsciquest:slot:v1:auto:') && key !== CURSOR_KEY,
+      (key) => key.startsWith(AUTO_SLOT_PREFIX) && key !== CURSOR_KEY,
     );
     expect(autoSlots).toHaveLength(5);
   });
@@ -210,7 +224,7 @@ describe('SaveManager slot contracts', () => {
     manager = await loadSlotsManager(slotDependencies(storage));
     manager.saveSlot('auto', 1, makeStateDto({ turn: 3 }));
 
-    expect(storage.writes.at(-1)?.key).toBe(autoKey(3));
+    expect(storage.writes.at(-1)?.key).toBe(slotKey('auto', 3));
     expect(storedAutoEnvelope(storage, 3)).toEqual(
       makeEnvelope(makeStateDto({ turn: 3 })),
     );
@@ -222,7 +236,9 @@ describe('SaveManager slot contracts', () => {
 
     manager.saveSlot('auto', 5, makeStateDto());
 
-    expect(storage.writes.map((write) => write.key)).toContain(autoKey(1));
+    expect(storage.writes.map((write) => write.key)).toContain(
+      slotKey('auto', 1),
+    );
     expect(storage.writes.map((write) => write.key)).toContain(CURSOR_KEY);
     expect(storage.read(CURSOR_KEY)).toBe('2');
   });
@@ -230,7 +246,7 @@ describe('SaveManager slot contracts', () => {
   it('S-12: a valid slot load returns its envelope and writes no key', async () => {
     const state = makeStateDto();
     const storage = new MemoryStorage({
-      [manualKey(2)]: JSON.stringify(makeEnvelope(state)),
+      [slotKey('manual', 2)]: JSON.stringify(makeEnvelope(state)),
     });
     const before = storage.snapshot();
     const manager = await loadSlotsManager(slotDependencies(storage));
@@ -316,7 +332,7 @@ describe('SaveManager slot contracts', () => {
 
   it('S-18: no slot read creates a quarantine record, failed or otherwise', async () => {
     const validStorage = new MemoryStorage({
-      [manualKey(1)]: JSON.stringify(makeEnvelope()),
+      [slotKey('manual', 1)]: JSON.stringify(makeEnvelope()),
     });
     const validManager = await loadSlotsManager(slotDependencies(validStorage));
     expect(validManager.loadSlot('manual', 1).ok).toBe(true);
@@ -340,9 +356,7 @@ describe('SaveManager slot contracts', () => {
     expect(Object.keys(before)).toContain(SAVE_KEY);
     expect(Object.keys(before)).toContain(CURSOR_KEY);
     expect(
-      Object.keys(before).filter((key) =>
-        key.startsWith('compsciquest:slot:v1:'),
-      ),
+      Object.keys(before).filter((key) => key.startsWith(SLOT_KEY_PREFIX)),
     ).toHaveLength(11);
     expect(storage.snapshot()).toEqual(before);
   });
@@ -357,13 +371,13 @@ describe('SaveManager slot contracts', () => {
     manager.saveSlot('manual', 1, state);
     manager.save(state);
 
-    const slotText = storage.read(manualKey(1)) ?? 'null';
+    const slotText = storage.read(slotKey('manual', 1)) ?? 'null';
     const liveText = storage.read(SAVE_KEY) ?? 'null';
     const slot = JSON.parse(slotText) as { readonly savedAt?: unknown };
     const live = JSON.parse(liveText) as { readonly savedAt?: unknown };
     expect(slot.savedAt).toBe(IMPORTED_ISO);
     expect(live.savedAt).toBe(IMPORTED_ISO);
-    expect(storage.read(manualKey(1))).toBe(storage.read(SAVE_KEY));
+    expect(storage.read(slotKey('manual', 1))).toBe(storage.read(SAVE_KEY));
   });
 
   it('S-25: slot text keeps schema version 1 and adds no persisted field', async () => {
@@ -373,10 +387,9 @@ describe('SaveManager slot contracts', () => {
 
     manager.saveSlot('manual', 1, state);
 
-    const parsed = JSON.parse(storage.read(manualKey(1)) ?? 'null') as Record<
-      string,
-      unknown
-    >;
+    const parsed = JSON.parse(
+      storage.read(slotKey('manual', 1)) ?? 'null',
+    ) as Record<string, unknown>;
     const directiveKeys = Object.keys(instructionFields());
     expect(new Set(Object.keys(parsed))).toEqual(
       new Set(['version', 'savedAt', 'state', ...directiveKeys]),
@@ -406,7 +419,7 @@ describe('SaveManager slot contracts', () => {
 
     manager.saveSlot('manual', 1, state);
 
-    const slotText = storage.read(manualKey(1)) ?? 'null';
+    const slotText = storage.read(slotKey('manual', 1)) ?? 'null';
     const parsed = JSON.parse(slotText) as {
       readonly state?: Record<string, unknown>;
     };
@@ -486,8 +499,8 @@ describe('SaveManager slot contracts', () => {
       rooms: { 'room-stub-start': { inventory: ['lamp'] } },
     });
     const storage = new MemoryStorage({
-      [manualKey(3)]: JSON.stringify(makeEnvelope(duplicateProgress)),
-      [manualKey(4)]: JSON.stringify(makeEnvelope(duplicateOwner)),
+      [slotKey('manual', 3)]: JSON.stringify(makeEnvelope(duplicateProgress)),
+      [slotKey('manual', 4)]: JSON.stringify(makeEnvelope(duplicateOwner)),
     });
     const before = storage.snapshot();
     const manager = await loadSlotsManager(slotDependencies(storage));
@@ -514,17 +527,17 @@ describe('SaveManager slot contracts', () => {
 
     expect(storage.writes.map((write) => write.key)).toEqual([
       CURSOR_KEY,
-      autoKey(1),
+      slotKey('auto', 1),
       CURSOR_KEY,
-      autoKey(2),
+      slotKey('auto', 2),
       CURSOR_KEY,
-      autoKey(3),
+      slotKey('auto', 3),
       CURSOR_KEY,
-      autoKey(4),
+      slotKey('auto', 4),
       CURSOR_KEY,
-      autoKey(5),
+      slotKey('auto', 5),
       CURSOR_KEY,
-      autoKey(1),
+      slotKey('auto', 1),
     ]);
     const cursorValues = storage.writes
       .filter((write) => write.key === CURSOR_KEY)

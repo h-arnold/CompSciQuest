@@ -5,12 +5,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { SaveControls, type SaveActions } from '../../src/ui/SaveControls';
 import type { QuarantineDto } from '../../src/application/QuarantineDto';
-import {
-  FIXED_ISO,
-  loadSaveManager,
-  QUARANTINE_KEY,
-  SAVE_KEY,
-} from '../fixtures/persistence';
+import { QUARANTINE_KEY, SAVE_KEY } from '../../src/application/SaveManager';
+import { FIXED_ISO, loadSaveManager } from '../fixtures/persistence';
 import {
   allText,
   descendants,

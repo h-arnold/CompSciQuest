@@ -5,6 +5,7 @@
 // the title screen's Continue button. All IDs and prose fragments come from
 // the generated authored bundles, not from hand-written fixtures.
 import { expect, test, type Page } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import { areas } from '../src/content/authored/areas';
 import { hints } from '../src/content/authored/hints';
 import { questions } from '../src/content/authored/questions';
@@ -13,7 +14,6 @@ import { worlds } from '../src/content/authored/worlds';
 import {
   expectWorkspace,
   readStorage,
-  SAVE_KEY,
   scorePanel,
   SAVED_AT,
   seedStorage,

@@ -3,14 +3,12 @@
 // Copy comes from application-and-ui.md §4.1. Slot keys and cursor behaviour
 // come from storage-schema.md §2, §10, §11 and §12.
 import { expect, test, type Page } from 'playwright/test';
+import { CURSOR_KEY, SAVE_KEY, slotKey } from '../src/application/SaveManager';
 import {
-  AUTO_CURSOR_KEY,
   readStorage,
-  SAVE_KEY,
   scorePanel,
   seedStorage,
   selectSavesTab,
-  slotKey,
   slotRow,
   START_AREA_NAME,
   START_POSITION,
@@ -162,7 +160,7 @@ test.describe('slots panel', () => {
     const before = await Promise.all(
       [1, 2, 3, 4, 5].map((slot) => readStorage(page, slotKey('auto', slot))),
     );
-    expect(await readStorage(page, AUTO_CURSOR_KEY)).toBe('1');
+    expect(await readStorage(page, CURSOR_KEY)).toBe('1');
     const first = JSON.parse(before[0] as string) as SlotEnvelope;
 
     await submit(page, 'south');
@@ -179,6 +177,6 @@ test.describe('slots panel', () => {
     for (let index = 1; index < 5; index += 1) {
       expect(after[index]).toBe(before[index]);
     }
-    expect(await readStorage(page, AUTO_CURSOR_KEY)).toBe('2');
+    expect(await readStorage(page, CURSOR_KEY)).toBe('2');
   });
 });

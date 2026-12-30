@@ -10,6 +10,7 @@ import type { Session } from '../../src/core/lifecycle/Session';
 import type { ScoreTracker } from '../../src/core/scoring/ScoreTracker';
 import type { SessionStatus } from '../../src/core/SessionStatus';
 import type { LoadResult, SaveDto } from '../../src/application/SaveDto';
+import { QUARANTINE_KEY, SAVE_KEY } from '../../src/application/SaveManager';
 import type { SaveManager } from '../../src/application/SaveManager';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import {
@@ -19,8 +20,6 @@ import {
   makeRuntimeState,
   makeStateDto,
   MemoryStorage,
-  QUARANTINE_KEY,
-  SAVE_KEY,
   SEED,
 } from '../fixtures/persistence';
 import {

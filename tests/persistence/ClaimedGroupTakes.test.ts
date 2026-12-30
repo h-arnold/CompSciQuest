@@ -11,6 +11,11 @@ import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
 import type { GameState, GameStateDto } from '../../src/core/GameState';
 import {
+  QUARANTINE_KEY,
+  SAVE_KEY,
+  slotKey,
+} from '../../src/application/SaveManager';
+import {
   booleBundle,
   booleState,
   ownerOf,
@@ -32,8 +37,6 @@ import {
   FIXED_ISO,
   FixedClock,
   MemoryStorage,
-  QUARANTINE_KEY,
-  SAVE_KEY,
   SEED,
   asRuntime,
   catalogueOf,
@@ -51,7 +54,7 @@ const CLAIM_ROOM = ROOM_BACK_STAIRS;
 // storage-schema.md §2 owns the slot key format; the raw legacy text is seeded
 // directly because a re-saved slot would carry the (empty) claim record and
 // bypass the restore-time repair this row tests.
-const SLOT_KEY = 'compsciquest:slot:v1:manual:1';
+const SLOT_KEY = slotKey('manual', 1);
 
 // The claim room is declared so SaveManager.validate accepts the stub position
 // and room key (storage-schema.md §8.1 reference checks).

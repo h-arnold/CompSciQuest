@@ -3,6 +3,7 @@
 import type { GameState, GameStateDto } from '../../src/core/GameState';
 import type { GameViewData } from '../../src/application/GameViewData';
 import type { LoadResult, SaveDto } from '../../src/application/SaveDto';
+import { SAVE_KEY } from '../../src/application/SaveManager';
 import type { SaveManager } from '../../src/application/SaveManager';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ContentProblem } from '../../src/content/validateContent';
@@ -11,7 +12,6 @@ import {
   FakeRandom,
   FixedClock,
   MemoryStorage,
-  SAVE_KEY,
   makeBundle,
   makeEnvelope,
   makeRuntimeState,

@@ -2,10 +2,11 @@
 // seam mirrors the SaveManager slot API promised by §10. No real storage, clock
 // or random source is used anywhere in this folder.
 import type { LoadResult } from '../../src/application/SaveDto';
-import type {
-  SaveManager,
-  SlotBank,
-  SlotSummary,
+import {
+  slotKey,
+  type SaveManager,
+  type SlotBank,
+  type SlotSummary,
 } from '../../src/application/SaveManager';
 import type { GameStateDto } from '../../src/core/GameState';
 import type { Random } from '../../src/core/Random';
@@ -16,12 +17,6 @@ import {
   loadSaveManager,
   makeBundle,
 } from './persistence';
-
-export const manualKey = (slot: number): string =>
-  `compsciquest:slot:v1:manual:${slot}`;
-export const autoKey = (slot: number): string =>
-  `compsciquest:slot:v1:auto:${slot}`;
-export const CURSOR_KEY = 'compsciquest:slot:v1:auto:cursor';
 
 // The three slot DTO types are owned by src/application/SaveManager.ts. The
 // fixture re-exports them so existing imports from this path keep working.
@@ -67,14 +62,14 @@ export function storedManualEnvelope(
   storage: MemoryStorage,
   slot: number,
 ): unknown {
-  return JSON.parse(storage.read(manualKey(slot)) ?? 'null') as unknown;
+  return JSON.parse(storage.read(slotKey('manual', slot)) ?? 'null') as unknown;
 }
 
 export function storedAutoEnvelope(
   storage: MemoryStorage,
   slot: number,
 ): unknown {
-  return JSON.parse(storage.read(autoKey(slot)) ?? 'null') as unknown;
+  return JSON.parse(storage.read(slotKey('auto', slot)) ?? 'null') as unknown;
 }
 
 // Deterministic and seed driven without pinning the production LCG constants.

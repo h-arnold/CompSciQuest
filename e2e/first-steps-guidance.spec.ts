@@ -14,6 +14,7 @@
 // by bare verb templates (`talk-to␣`, `open␣`, `answer␣`), exact
 // intransitive words and select ranges.
 import { expect, test, type Page } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import {
   authoredQuizQuestionIds,
   CHROME_HINT,
@@ -25,7 +26,6 @@ import {
   displayedCorrectAnswer,
   linesSince,
   readStorage,
-  SAVE_KEY,
   SAVED_AT,
   seedStorage,
   START_ROOM_TITLE,

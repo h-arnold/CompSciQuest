@@ -1,10 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import {
-  loadSaveManager,
-  makeEnvelope,
-  QUARANTINE_KEY,
-  SAVE_KEY,
-} from '../fixtures/persistence';
+import { loadSaveManager, makeEnvelope } from '../fixtures/persistence';
 import {
   allText,
   descendants,
@@ -20,6 +15,7 @@ import {
 import { makeBootSetup } from '../fixtures/uiSetup';
 import type { QuarantineDto } from '../../src/application/QuarantineDto';
 import type { LoadFailureReason } from '../../src/application/SaveDto';
+import { QUARANTINE_KEY, SAVE_KEY } from '../../src/application/SaveManager';
 
 afterEach(() => {
   restoreDocument();

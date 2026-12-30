@@ -4,10 +4,10 @@
 // Canonical nodes: Game.loadMeta(), GameWindow.makeActions()/handleCommand(),
 // SaveActions, OutputLog, LoadResult (application-and-ui.md §4.1, §7.1).
 import { expect, test, type Page } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import {
   makeSave,
   readStorage,
-  SAVE_KEY,
   scorePanel,
   seedStorage,
   startNewGame,

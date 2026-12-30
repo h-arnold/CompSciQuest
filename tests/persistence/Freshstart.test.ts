@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Game } from '../../src/application/Game';
 import type { LoadResult, SaveDto } from '../../src/application/SaveDto';
+import { QUARANTINE_KEY, SAVE_KEY } from '../../src/application/SaveManager';
 import type { SaveManager } from '../../src/application/SaveManager';
 import type { GameState, GameStateDto } from '../../src/core/GameState';
 import type { SessionStatus } from '../../src/core/SessionStatus';
@@ -16,8 +17,6 @@ import {
   makeRuntimeState,
   makeStateDto,
   MemoryStorage,
-  QUARANTINE_KEY,
-  SAVE_KEY,
 } from '../fixtures/persistence';
 import {
   loadGameWithPhases,

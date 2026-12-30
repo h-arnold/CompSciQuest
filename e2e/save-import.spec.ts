@@ -2,13 +2,12 @@
 // Matrix: E2E-BOOT-05…07, E2E-BOOT-10, UI-BOOT-10, S-PERSIST-27.
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Download, type Page } from 'playwright/test';
+import { QUARANTINE_KEY, SAVE_KEY } from '../src/application/SaveManager';
 import {
   DOWNLOAD_NAME,
   makeQuarantine,
   makeSave,
-  QUARANTINE_KEY,
   readStorage,
-  SAVE_KEY,
   scorePanel,
   seedStorage,
   startNewGame,

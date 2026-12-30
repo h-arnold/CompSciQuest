@@ -5,10 +5,10 @@
 // meta-and-endstates.spec.ts; this spec does not duplicate them.
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Download, type Page } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import {
   DOWNLOAD_NAME,
   readStorage,
-  SAVE_KEY,
   seedStorage,
   startNewGame,
   statusText,

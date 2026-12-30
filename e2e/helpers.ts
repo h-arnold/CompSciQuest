@@ -3,24 +3,18 @@
 // SaveManager.validate()'s content-reference checks after C1 regeneration;
 // items, NPCs, quizzes and spec topics stay empty. No real clock/random value.
 import { expect, type Locator, type Page } from 'playwright/test';
+import {
+  QUARANTINE_KEY,
+  SAVE_KEY,
+  type SlotBank,
+} from '../src/application/SaveManager';
 import { areas } from '../src/content/authored/areas';
 import { questions } from '../src/content/authored/questions';
 import { quizzes } from '../src/content/authored/quizzes';
 import { rooms } from '../src/content/authored/rooms';
 import { worlds } from '../src/content/authored/worlds';
 
-export const SAVE_KEY = 'compsciquest:save:v1';
-export const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
-export const AUTO_CURSOR_KEY = 'compsciquest:slot:v1:auto:cursor';
 export const THEME_KEY = 'compsciquest:theme:v1';
-
-export type SlotBank = 'manual' | 'auto';
-
-// Slot keys come from storage-schema.md §2. Keep them here so browser specs
-// do not repeat string construction or selector bookkeeping.
-export function slotKey(bank: SlotBank, slot: number): string {
-  return `compsciquest:slot:v1:${bank}:${slot}`;
-}
 
 export function slotRow(page: Page, bank: SlotBank, slot: number): Locator {
   const label = bank === 'manual' ? 'Manual' : 'Auto';

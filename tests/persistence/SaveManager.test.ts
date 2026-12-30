@@ -6,8 +6,6 @@ import {
   FakeRandom,
   FixedClock,
   MemoryStorage,
-  QUARANTINE_KEY,
-  SAVE_KEY,
   SEED,
   asRuntime,
   danglingStateDtos,
@@ -34,6 +32,7 @@ import {
   makeParserBundle,
 } from '../fixtures/parser';
 import type { SaveDto } from '../../src/application/SaveDto';
+import { QUARANTINE_KEY, SAVE_KEY } from '../../src/application/SaveManager';
 
 function managerDependencies(
   storage = new MemoryStorage(),

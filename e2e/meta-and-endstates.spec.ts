@@ -2,11 +2,11 @@
 // Matrix: E2E-BOOT-08, E2E-BOOT-09.
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import {
   DOWNLOAD_NAME,
   makeSave,
   readStorage,
-  SAVE_KEY,
   scorePanel,
   seedStorage,
   startNewGame,

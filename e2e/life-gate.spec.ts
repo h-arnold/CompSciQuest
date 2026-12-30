@@ -7,6 +7,7 @@
 // Behaviour was confirmed in the running app first (qa-report.md for
 // issue-62-area-win-lives); these specs pin that confirmed sequence.
 import { expect, test, type Page } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import { actors } from '../src/content/authored/actors';
 import { areas } from '../src/content/authored/areas';
 import { conversationTopics } from '../src/content/authored/conversation-topics';
@@ -15,7 +16,6 @@ import { rooms } from '../src/content/authored/rooms';
 import { specTopics } from '../src/content/authored/spec-topics';
 import { worlds } from '../src/content/authored/worlds';
 import {
-  SAVE_KEY,
   passAuthoredQuiz,
   readStorage,
   seedStorage,

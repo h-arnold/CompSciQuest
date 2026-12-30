@@ -9,12 +9,12 @@
 // the rendered table shape, the direct derived answer, and completion of
 // the attempt through the submit loop.
 import { expect, test, type Page } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import {
   authoredQuizQuestionIds,
   displayedCorrectAnswer,
   passAuthoredQuiz,
   readStorage,
-  SAVE_KEY,
   SAVED_AT,
   seedStorage,
   startNewGame,

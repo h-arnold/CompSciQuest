@@ -5,10 +5,10 @@
 // Navigation uses Playwright's configured baseURL by default; CSQ_E2E_URL may
 // point a local repro at another server.
 import { expect, test, type Page } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import {
   makeSave,
   readStorage,
-  SAVE_KEY,
   seedStorage,
   seedTheme,
   START_ROOM_TITLE,

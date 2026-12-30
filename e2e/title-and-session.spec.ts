@@ -1,10 +1,10 @@
 // Boot, title screen and the first active session.
 // Matrix: E2E-BOOT-01…04.
 import { expect, test } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import {
   makeSave,
   readStorage,
-  SAVE_KEY,
   scorePanel,
   seedStorage,
   START_ROOM_TITLE,
@@ -68,9 +68,10 @@ test.describe('title screen and session boot', () => {
     // its own save immediately, so re-seed the score-7 save after New Game
     // before typed `load`; that keeps the 0 → 7 panel refresh observable.
     const seeded = makeSave({ earnedScore: 7 });
-    await page.addInitScript((text: string) => {
-      localStorage.setItem('compsciquest:save:v1', text);
-    }, seeded);
+    await page.addInitScript(
+      ({ key, text }) => localStorage.setItem(key, text),
+      { key: SAVE_KEY, text: seeded },
+    );
     await page.goto('./');
     await page.getByRole('button', { name: 'New Game' }).click();
     await expect(scorePanel(page)).toContainText('Total score: 0');

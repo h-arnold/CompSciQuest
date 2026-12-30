@@ -7,12 +7,11 @@ import { describe, expect, it } from 'vitest';
 import { createInitial } from '../../src/core/GameState';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import type { ItemDefinition } from '../../src/content/ItemDefinition';
+import { QUARANTINE_KEY, SAVE_KEY } from '../../src/application/SaveManager';
 import { scopedAliases } from '../fixtures/aliases';
 import {
   FIXED_ISO,
   MemoryStorage,
-  QUARANTINE_KEY,
-  SAVE_KEY,
   envelopeText,
   loadGame,
   loadSaveManager,

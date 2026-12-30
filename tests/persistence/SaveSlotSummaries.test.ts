@@ -1,19 +1,14 @@
 // Red tests for slots-core matrix IDs S-20..S-23. The summary shape and bank
 // ordering are canonical in storage-schema.md §10 and application-and-ui.md §7.2.
 import { describe, expect, it } from 'vitest';
+import { SAVE_KEY, slotKey } from '../../src/application/SaveManager';
 import {
   FIXED_ISO,
   MemoryStorage,
-  SAVE_KEY,
   makeEnvelope,
   makeStateDto,
 } from '../fixtures/persistence';
-import {
-  autoKey,
-  loadSlotsManager,
-  manualKey,
-  slotDependencies,
-} from '../fixtures/slots';
+import { loadSlotsManager, slotDependencies } from '../fixtures/slots';
 import type { SlotSummary } from '../fixtures/slots';
 
 function summaryOf(
@@ -46,7 +41,7 @@ describe('SaveManager slot summaries', () => {
   it('S-21: a valid slot summary carries savedAt, position and turn', async () => {
     const state = makeStateDto();
     const storage = new MemoryStorage({
-      [manualKey(2)]: JSON.stringify(makeEnvelope(state)),
+      [slotKey('manual', 2)]: JSON.stringify(makeEnvelope(state)),
     });
     const manager = await loadSlotsManager(slotDependencies(storage));
 
@@ -67,7 +62,7 @@ describe('SaveManager slot summaries', () => {
       rooms: { 'room-stub-start': { inventory: ['lamp'] } },
     });
     const storage = new MemoryStorage({
-      [autoKey(4)]: JSON.stringify(makeEnvelope(invalidState)),
+      [slotKey('auto', 4)]: JSON.stringify(makeEnvelope(invalidState)),
     });
     const before = storage.snapshot();
     const manager = await loadSlotsManager(slotDependencies(storage));

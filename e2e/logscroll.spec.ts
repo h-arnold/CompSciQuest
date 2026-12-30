@@ -5,9 +5,9 @@
 // than the panel clamps to the newest line, and a longer one leaves that first
 // line at the top so the rest is read by scrolling down. Matrix IDs in test names.
 import { expect, test, type Page } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import {
   readStorage,
-  SAVE_KEY,
   scorePanel,
   seedStorage,
   startNewGame,

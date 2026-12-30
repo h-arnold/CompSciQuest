@@ -4,6 +4,7 @@
 // never appear. Playwright's configured baseURL is used by default; CSQ_E2E_URL
 // may point a local repro at another server.
 import { expect, test, type Page } from 'playwright/test';
+import { QUARANTINE_KEY, SAVE_KEY } from '../src/application/SaveManager';
 import { areas } from '../src/content/authored/areas';
 import { specTopics } from '../src/content/authored/spec-topics';
 import { worlds } from '../src/content/authored/worlds';
@@ -15,8 +16,6 @@ if (csqUrl !== undefined) test.use({ baseURL: csqUrl });
 const worldId = worlds[0]?.id;
 if (worldId === undefined) throw new Error('No authored world');
 
-const SAVE_KEY = 'compsciquest:save:v1';
-const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
 const SHOTS = '.opencode/scratchpad/slices/sidebar-state/screenshots';
 
 function authoredArea(areaId: string) {

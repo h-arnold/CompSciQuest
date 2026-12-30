@@ -5,6 +5,7 @@
 // running app, so no copy or palette value is invented here.
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from 'playwright/test';
+import { SAVE_KEY } from '../src/application/SaveManager';
 import { helpText } from '../src/core/commands/CommandTable';
 import { instructionFields } from '../tests/fixtures/instruction';
 import {
@@ -14,7 +15,6 @@ import {
 } from './dark-emphasis-helpers';
 import {
   readStorage,
-  SAVE_KEY,
   seedStorage,
   seedTheme,
   selectSavesTab,

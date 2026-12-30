@@ -4,6 +4,11 @@
 // no real storage, clock, random source or DOM is used.
 import { describe, expect, it } from 'vitest';
 import type { SaveDto } from '../../src/application/SaveDto';
+import {
+  CURSOR_KEY,
+  SAVE_KEY,
+  slotKey,
+} from '../../src/application/SaveManager';
 import type { GameEvent } from '../../src/core/events/GameEvent';
 import type { Session } from '../../src/core/lifecycle/Session';
 import type { Position } from '../../src/types/domain';
@@ -12,8 +17,7 @@ import {
   LOCAL_NORTH_ROOM_ID,
   LOCAL_WORLD_ID,
 } from '../fixtures/localBundle';
-import { SAVE_KEY, envelopeText, makeStateDto } from '../fixtures/persistence';
-import { CURSOR_KEY, autoKey, manualKey } from '../fixtures/slots';
+import { envelopeText, makeStateDto } from '../fixtures/persistence';
 import {
   ROTATED_SEED,
   changedKeys,
@@ -117,7 +121,7 @@ describe('Area arrival autosave (storage-schema.md §11, §12)', () => {
     expect(setup.recorder.slotWrites[0]?.bank).toBe('auto');
     expect(setup.recorder.slotWrites[0]?.slot).toBe(1);
     expect(
-      setup.storage.writes.filter((write) => write.key === autoKey(4)),
+      setup.storage.writes.filter((write) => write.key === slotKey('auto', 4)),
     ).toHaveLength(1);
     expect(setup.storage.read(CURSOR_KEY)).toBe('5');
   });
@@ -136,7 +140,7 @@ describe('Area arrival autosave (storage-schema.md §11, §12)', () => {
 
     expect(setup.recorder.slotWrites).toHaveLength(1);
     expect(
-      setup.storage.writes.filter((write) => write.key === autoKey(1)),
+      setup.storage.writes.filter((write) => write.key === slotKey('auto', 1)),
     ).toHaveLength(1);
     expect(setup.storage.read(CURSOR_KEY)).toBe('2');
     expect(setup.recorder.saves).toHaveLength(1);
@@ -151,7 +155,7 @@ describe('Area arrival autosave (storage-schema.md §11, §12)', () => {
     const seeded = makeStateDto({ turn: 2, status: 'won' });
     const loadSetup = await makeSetup({
       state: makeState({ turn: 7, status: 'won' }),
-      storageEntries: { [manualKey(3)]: envelopeText(seeded) },
+      storageEntries: { [slotKey('manual', 3)]: envelopeText(seeded) },
     });
 
     const loaded = loadSetup.game.submit('load 3');
@@ -197,7 +201,7 @@ describe('Slot meta interception (application-and-ui.md §4.1)', () => {
     expect(setup.calls).not.toContain('resolve');
     expect(setup.calls).not.toContain('execute');
     expect(setup.recorder.saves).toHaveLength(0);
-    expect(changedKeys(before, setup.storage)).toEqual([manualKey(2)]);
+    expect(changedKeys(before, setup.storage)).toEqual([slotKey('manual', 2)]);
   });
 
   it('E-01: a slot write is exposed through ten fresh summaries in Game.getViewData()', async () => {
@@ -236,7 +240,7 @@ describe('Slot meta interception (application-and-ui.md §4.1)', () => {
       },
     });
     const setup = await makeSetup({
-      storageEntries: { [manualKey(4)]: envelopeText(restored) },
+      storageEntries: { [slotKey('manual', 4)]: envelopeText(restored) },
     });
     const before = setup.storage.snapshot();
 
@@ -262,7 +266,7 @@ describe('Slot meta interception (application-and-ui.md §4.1)', () => {
     const valid = await makeSetup({
       storageEntries: {
         [SAVE_KEY]: live,
-        [manualKey(1)]: envelopeText(makeStateDto({ turn: 8 })),
+        [slotKey('manual', 1)]: envelopeText(makeStateDto({ turn: 8 })),
       },
     });
 
@@ -272,7 +276,7 @@ describe('Slot meta interception (application-and-ui.md §4.1)', () => {
     expect(valid.storage.writes).toEqual([]);
 
     const invalid = await makeSetup({
-      storageEntries: { [SAVE_KEY]: live, [manualKey(1)]: '{' },
+      storageEntries: { [SAVE_KEY]: live, [slotKey('manual', 1)]: '{' },
     });
 
     invalid.game.submit('load 1');
@@ -286,7 +290,7 @@ describe('Slot meta interception (application-and-ui.md §4.1)', () => {
     // untouched, so the load restores the seeded turn rather than the live one.
     const setup = await makeSetup({
       storageEntries: {
-        [manualKey(5)]: envelopeText(makeStateDto({ turn: 3 })),
+        [slotKey('manual', 5)]: envelopeText(makeStateDto({ turn: 3 })),
       },
     });
     const before = setup.game.getViewData().turn;
@@ -321,7 +325,7 @@ describe('Slot meta interception (application-and-ui.md §4.1)', () => {
     expect(setup.recorder.slotWrites[0]?.dto.rngSeed).toBe(ROTATED_SEED);
     expect(setup.state.rngSeed).toBe(ROTATED_SEED);
     const stored = JSON.parse(
-      setup.storage.read(manualKey(1)) ?? '{}',
+      setup.storage.read(slotKey('manual', 1)) ?? '{}',
     ) as SaveDto;
     expect(stored.state?.rngSeed).toBe(ROTATED_SEED);
   });

@@ -2,13 +2,12 @@
 // and the intervening progress survives a reload via Continue.
 // Matrix: ENG24-AUTOSAVE-01.
 import { expect, test } from 'playwright/test';
+import { QUARANTINE_KEY, SAVE_KEY } from '../src/application/SaveManager';
 import { rooms } from '../src/content/authored/rooms';
 import {
   expectWorkspace,
   makeQuarantine,
-  QUARANTINE_KEY,
   readStorage,
-  SAVE_KEY,
   scorePanel,
   seedStorage,
   START_POSITION,

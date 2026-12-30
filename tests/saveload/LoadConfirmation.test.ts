@@ -9,6 +9,7 @@
 // success line is `Game loaded.` (the established Game saved. / Save downloaded.
 // / Game imported. pattern). No onboarding copy is touched here.
 import { afterEach, describe, expect, it } from 'vitest';
+import { QUARANTINE_KEY, SAVE_KEY } from '../../src/application/SaveManager';
 import type { SaveManager } from '../../src/application/SaveManager';
 import type { GameStateDto } from '../../src/core/GameState';
 import type { GameEvent } from '../../src/core/events/GameEvent';
@@ -28,7 +29,6 @@ import {
   FixedClock,
   makeEnvelope,
   makeRuntimeState,
-  SAVE_KEY,
 } from '../fixtures/persistence';
 import { noOpSlotStubs } from '../fixtures/slots';
 import {
@@ -218,10 +218,7 @@ describe('ENG-LOADCONFIRM-01: typed and sidebar load (application-and-ui.md §4,
 
   it('S-LOADCONFIRM-05: a load reads the live save and performs no write or quarantine change', () => {
     const fixture = seededGame();
-    fixture.storage.write(
-      'compsciquest:save:v1:corrupt',
-      'kept for manual inspection',
-    );
+    fixture.storage.write(QUARANTINE_KEY, 'kept for manual inspection');
     const writesBefore = fixture.storage.writes.length;
     const snapshotBefore = fixture.storage.snapshot();
 

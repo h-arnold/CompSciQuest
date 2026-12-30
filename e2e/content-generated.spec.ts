@@ -4,6 +4,7 @@
 import { readFile } from 'node:fs/promises';
 import { selectSavesTab } from './helpers';
 import { expect, test, type Page } from 'playwright/test';
+import { QUARANTINE_KEY, SAVE_KEY } from '../src/application/SaveManager';
 import type { ConditionalText } from '../src/content/ConditionalText';
 import { areas } from '../src/content/authored/areas';
 import { items } from '../src/content/authored/items';
@@ -11,10 +12,6 @@ import { rooms } from '../src/content/authored/rooms';
 import { worlds } from '../src/content/authored/worlds';
 import { loadContent } from '../src/content/index';
 import { formatEvent } from '../src/ui/formatEvent';
-
-// Canonical storage keys from docs/developer/storage-schema.md §2 and §9.
-const SAVE_KEY = 'compsciquest:save:v1';
-const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
 
 const world = worlds[0];
 // The boot area is the world's startAreaId (walkthrough.md §2), not areas[0].

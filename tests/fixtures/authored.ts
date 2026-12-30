@@ -5,7 +5,7 @@ import {
   type Game,
   type GameDependencies,
 } from '../../src/application/Game';
-import { createSaveManager } from '../../src/application/SaveManager';
+import { createSaveManager, SAVE_KEY } from '../../src/application/SaveManager';
 import type { SaveDto } from '../../src/application/SaveDto';
 import type { ContentBundle } from '../../src/content/ContentBundle';
 import {
@@ -25,7 +25,6 @@ import {
   makeGameDependencies,
   MemoryStorage,
   RecordingBus,
-  SAVE_KEY,
 } from './persistence';
 import { loadContent } from '../../src/content/index';
 

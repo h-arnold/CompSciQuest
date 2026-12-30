@@ -14,10 +14,10 @@ import { saveDirectiveFields } from './saveDirective';
 import type { LoadFailureReason, LoadResult, SaveDto } from './SaveDto';
 import { SCHEMA_VERSION } from './schema';
 
-const SAVE_KEY = 'compsciquest:save:v1';
-const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
+export const SAVE_KEY = 'compsciquest:save:v1';
+export const QUARANTINE_KEY = 'compsciquest:save:v1:corrupt';
 const SLOT_KEY_ROOT = 'compsciquest:slot:v1';
-const CURSOR_KEY = `${SLOT_KEY_ROOT}:auto:cursor`;
+export const CURSOR_KEY = `${SLOT_KEY_ROOT}:auto:cursor`;
 const FIRST_SLOT = 1;
 const LAST_SLOT = 5;
 const SLOT_BANKS = ['manual', 'auto'] as const;
@@ -64,7 +64,7 @@ export interface SaveManager {
   slotSummaries(): readonly SlotSummary[];
 }
 
-function slotKey(bank: SlotBank, slot: number): string {
+export function slotKey(bank: SlotBank, slot: number): string {
   return `${SLOT_KEY_ROOT}:${bank}:${slot}`;
 }
 

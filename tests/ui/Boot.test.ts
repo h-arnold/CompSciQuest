@@ -1,10 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import {
-  makeEnvelope,
-  loadSaveManager,
-  QUARANTINE_KEY,
-  SAVE_KEY,
-} from '../fixtures/persistence';
+import { makeEnvelope, loadSaveManager } from '../fixtures/persistence';
 import {
   findButton,
   loadBootstrap,
@@ -21,6 +16,7 @@ import {
   type ContentProblem,
 } from '../fixtures/content';
 import type { ContentBundle } from '../../src/content/ContentBundle';
+import { QUARANTINE_KEY, SAVE_KEY } from '../../src/application/SaveManager';
 
 afterEach(() => {
   restoreDocument();
