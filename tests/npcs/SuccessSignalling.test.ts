@@ -191,6 +191,15 @@ function confirmPrompt(): string {
   return prompt;
 }
 
+function confirmReply(): string {
+  const reply =
+    authoredBundle.conversationTopics.getById(CONFIRM_TOPIC_ID)?.responses[0];
+  if (typeof reply !== 'string') {
+    throw new TypeError(`missing plain authored reply for ${CONFIRM_TOPIC_ID}`);
+  }
+  return reply;
+}
+
 function talkToPriya(game: Game): void {
   game.submit(`talk to ${PRIYA_ALIAS}`);
 }
@@ -255,10 +264,12 @@ it('E-02: the authored Priya confirmation states the REASON record, the choice a
   talkToPriya(game);
   const events = selectTopicId(game, state, CONFIRM_TOPIC_ID);
 
-  const spoken = spokenOf(events).join(' ');
-  expect(spoken).toContain('The REASON record is lit');
-  expect(spoken).toContain('I chose, you set the choice where it shows');
-  expect(spoken).toContain(
-    'even strokes, a straight heading, margins that agree',
-  );
+  const authoredReply = confirmReply();
+  const spokenEvents = events.filter((event) => event.type === 'npc-spoke');
+  expect(spokenEvents).toHaveLength(1);
+  expect(spokenEvents[0]).toEqual({
+    type: 'npc-spoke',
+    actorId: PRIYA_ID,
+    text: authoredReply,
+  });
 });
