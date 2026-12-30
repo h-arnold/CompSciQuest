@@ -123,31 +123,43 @@ their counterplay are noted where they matter.
   `room-arrival` or south from `room-network-hub`. Exits: `east` to
   `room-assistance-demonstration`, `north` to `room-network-hub`. Items:
   `lyrics sheet`, `tally token`. AI topics: `topic-ai-ward-records` (place,
-  records, audit, dial), `topic-ai-ward-intake` (look, examine, take),
-  `topic-ai-ward-conversation`, `topic-ai-ward-answers`, `topic-ai-ward-hints`,
-  `topic-ai-ward-failure`, `topic-ai-ward-save`, and catch-all
-  `topic-ai-ward-default`. Guidance block: at most two steps, refreshed by
-  `look`; variants keyed on `intake-ward-map-seen` and
-  `nia-observation-recovered`; the level-3 hint carries the full chain.
-  Commands: `look`, `examine lyrics sheet`, `take`/`drop` the tally token,
-  `inventory`, `score`, `help`. Ward score 0; no hazard.
+  records, audit, dial), `topic-ai-ward-intake` (look, examine, take, drop),
+  `topic-ai-ward-movement` (directions and `go <direction>`),
+  `topic-ai-ward-score` (`inventory`, `score` and ward score 0),
+  `topic-ai-ward-help` (`help`), `topic-ai-ward-conversation`,
+  `topic-ai-ward-answers`, `topic-ai-ward-hints`, `topic-ai-ward-failure`,
+  `topic-ai-ward-save`, and catch-all `topic-ai-ward-default`. Guidance block:
+  at most two steps, refreshed by `look`; variants keyed on
+  `intake-ward-map-seen` and `nia-observation-recovered`; the level-3 hint
+  carries the full chain. Commands: `look`, `examine lyrics sheet`,
+  `take`/`drop` the tally token, `inventory`, a direction such as `east` or
+  `go <direction>` as in `go north`, `score`, `help`. Ward score 0; no hazard.
 
 - **C2.2 — Nia recovery (DESCRIBE).** Source: `lyrics sheet` (examine it).
   `talk-to nia`: the stall pre-beat `topic-nia-song-stall` "(Can you name the
   song, Nia?)" (sequence, two steps, no effects, second menu line) shows her
   mouthing the title, stopping before she says it, and looking to the AI,
-  which will not check or name it for her. Choose "Did you find my song, Nia?"
+  which will not check or name it for her. Choose "Did you find your song, Nia?"
   (`topic-nia-observation`): sets `nia-observation-recovered`, applies
-  `actorstate-nia-observant`, prints the signed DESCRIBE record naming `east`.
+  `actorstate-nia-observant`, prints the signed DESCRIBE record and directs the
+  player to `look` for the next step.
   `topic-nia-default` before recovery, `topic-nia-recovered-default` after.
   No gate depends on carrying the sheet or on picking the stall topic.
 
-- **C2.2a — Intake interface lessons and guidance.** The five interface topics
-  in C2.1 follow the opening explanation and command tour; the conversation
-  lesson sends the player to Nia. `hint` may be used explicitly: one three-level
-  ladder per ward room, naming the stalled step without the answer, two-turn
-  cooldown, no score penalty, no automatic offer; upper rungs are state-aware
-  and point `east` once Nia's record is signed (`assistance-ward/hints.yaml`).
+- **C2.2a — Intake interface lessons and guidance.** The nine interface topics
+  in C2.1 follow the opening explanation and command tour in this order:
+  `topic-ai-ward-intake`, `topic-ai-ward-movement`, `topic-ai-ward-score`,
+  `topic-ai-ward-help`, `topic-ai-ward-conversation`, `topic-ai-ward-answers`,
+  `topic-ai-ward-hints`, `topic-ai-ward-failure` and `topic-ai-ward-save`.
+  `topic-ai-ward-records` remains first for Intake idle `talk-to ai`. Choose each
+  new lesson line twice to hear both rotating replies. Each new lesson applies
+  the existing `actorstate-ai-reluctant-guide` effect and sets no flag.
+  `topic-ai-ward-complete` appears before the default when active. C2.8 Records
+  idle-audit behaviour is unchanged. The conversation lesson sends the player to
+  Nia. `hint` may be used explicitly: one three-level ladder per ward room,
+  naming the stalled step without the answer, two-turn cooldown, no score
+  penalty, no automatic offer; upper rungs are state-aware and point `east` once
+  Nia's record is signed (`assistance-ward/hints.yaml`).
 
 - **C2.3 — East to `room-assistance-demonstration`.** Exits: `west` to intake,
   `north` to records. Fixtures: `practice cabinet`, `practice block`,
@@ -160,23 +172,11 @@ their counterplay are noted where they matter.
   variants carry neutral Kofi staging), plus three deleted-state variants
   keyed on `mateo-system32-deleted` crossed with the Kofi states ahead of
   the refresh-recovered variants; refreshed by `look`.
-  `topic-ai-ward-demonstration` owns the bench lesson. Commands:
-  `put hat on cat` (cat `targetedPuts`: practice key moves from the closed
-  cabinet to the room, hat leaves play), `take practice key`,
-  `unlock practice key with practice cabinet` (cabinet `unlockedBy` practice
-  key; a wrong key refuses, key not consumed), `open practice cabinet`,
-  `use practice bell` (harmless), then `show Mateo practice block` (leaves it
-  in hand). `give Mateo practice block` is optional; the ward still completes
-  without the cabinet contents. Keep the hat until the cat put and the key
-  until the cabinet is open.
-
-- **C2.3a — Optional CLIVE collection.** Inside the closed practice cabinet:
-  `item-duck-clive` (examine the cabinet for the hinge cue). Commands:
-  `put hat on cat`, `take practice key`, `unlock practice key with practice
-cabinet`, `open practice cabinet` (reveals `CLIVE`), `take clive` (records
-  `collected:item-duck-clive`). Tally `Ducks collected: 1 / 3` never drops on
-  drop/give/put and survives save/load; Restart starts fresh. No route, score,
-  quiz, hint, life or win condition depends on this beat.
+  `topic-ai-ward-demonstration` owns the optional bench lesson. The accepted
+  path continues directly to C2.4. No cabinet, bell, block-show or CLIVE
+  action is required. The same optional interactions remain available here
+  because their runtime cards and exits are unchanged. C2.8a accounts for
+  that optional chain after the audit.
 
 - **C2.4 — Mateo and Kofi recoveries.** Mateo: examine `computer screen`, then
   `talk-to mateo`: the stall pre-beat `topic-mateo-reading-stall` "(Read me
@@ -225,19 +225,56 @@ cabinet`, `open practice cabinet` (reveals `CLIVE`), `take clive` (records
   `hint-assistance-orientation`. Three levels each, two-turn cooldown, no
   penalty; level 3 names the room chain (`east`; `north`; audit, dial, `west`).
 
-- **C2.8 — Orientation quiz.** Before the four records are signed,
-  `topic-ai-ward-quiz-gate` names them and starts no quiz. With all four,
+- **C2.8 — Orientation quiz.** Before the four pupil records are signed,
+  `topic-ai-ward-quiz-gate` names them and starts no quiz. With all four pupil records,
   `topic-ai-ward-quiz` starts `quiz-assistance-orientation` on `talk-to ai`
   alone (no menu line at that state): questions `q-ao-01` to `q-ao-04`, pass 3
   of 4, score 0. Answer forms `answer N`, bare `N` and the verbatim option all
   work. Fail: no life lost, no move, unlimited retries. Pass sets
   `quiz-passed:quiz-assistance-orientation`, completes `tutorial-mechanics`.
+  Quest homes: `topic-ai-ward-quiz-gate` belongs to `step-priya-board`;
+  `step-orientation-audit` refs only `topic-ai-ward-quiz`.
+
+- **C2.8a — Optional bench practice and CLIVE before calibration.** From
+  Records, type `south` to the Demonstration Ward. This optional chain may be
+  skipped, and `group-ward-payoff` allows it in any order relative to
+  `chain-final-calibration`.
+  The chain refs `topic-ai-ward-demonstration`,
+  `item-assistance-striped-hat`, `item-assistance-closet-cat`,
+  `item-assistance-practice-key`, `item-assistance-practice-cabinet`,
+  `item-assistance-practice-block`, `item-assistance-practice-bell`,
+  `scenery-demonstration-closet`, `topic-mateo-block-shown` and
+  `item-duck-clive`. Commands: `put hat on cat`, `take practice key`,
+  `unlock practice key with practice cabinet`, `open practice cabinet`,
+  `use practice bell`, `take practice block`, `put practice block in practice
+cabinet`, `take practice block` and `show Mateo practice block`. The cat
+  row sets `cat-hatted`, moves the key from the closed cabinet to the room and
+  removes the hat. The cabinet accepts only its declared key, a wrong key
+  refuses and the key is not consumed. Keep the hat until the cat put and the
+  key until the cabinet is open. The bell is harmless. `show` leaves the block
+  in hand and signs no record. `give Mateo practice block` is optional and
+  permanent. No pupil record, orientation audit, dial, exit, score or win
+  condition requires this chain.
+  After `open practice cabinet`, the engine generates the contents line that
+  reveals CLIVE. `take clive` is optional and records
+  `collected:item-duck-clive`. Tally `Ducks collected: 1 / 3` never drops on
+  drop/give/put and survives save/load; Restart starts fresh. No route, score,
+  quiz, hint, life or win condition depends on CLIVE. `step-clive` declares no
+  `plainTakes`. `step-mateo-block-show` pins `actorstate-mateo-reading` and
+  refs only `topic-mateo-block-shown`.
+  Return `north` to Records for C2.9, or skip this section and continue
+  directly to C2.9.
+  Skip-path exposure: q-ao-02, q-ao-03 and q-ao-04 can be met without this
+  chain. Audit-start answer-form teaching applies to q-ao-01. Per-answer
+  explanations apply to every question, with graduated hints and unlimited
+  zero-cost retries.
+  This chain produces no C2.11 requirement.
 
 - **C2.9 — Final calibration.** With all five prerequisites recorded (including
   the quiz pass), `use calibration dial` sets `assistance-dial-calibrated`;
   `assistance dial` is an alias. Early use changes nothing and names each
   missing record's source. `topic-ai-ward-calibration` names the last step and
-  the five-record checklist.
+  the checklist of five record slots.
 
 - **C2.10 — Puzzle solve.** `puzzle-calibrate-assistance` (composite `all`
   requirement) sets `tutorial-complete` and prints a message ending `west`;
@@ -341,6 +378,18 @@ is reached.
 | Hazard triggers    | Relay Tower hazards; none in the ward                                                                | the three entry traps are avoided on the accepted path by carrying the clock key, proving the carry before leaving the deck, and carrying the capacity rule. The gallery warning and penalty stay in the gallery; the deck warning stays in place and its penalty returns to the hall; the vault warning and penalty return to the hall. Glyph flake is room-gated and disarmed by the correct stamp before it is evaluated; the detention bell is room-gated and the cartridge is left unused. Each remains triggerable in a careless state, with one life loss, and no gate is bypassed                                                                                  |
 | Hint targets       | Relay Tower and ward ladders                                                                         | every hint target topic, quiz and puzzle exists on the path. Eight puzzle ladders open on `turns-since`; bin, verify, climb and bale also accept two failed quiz attempts; the three quiz ladders open on two failed attempts. Later rungs use incrementing `hints-shown:<sequenceId>`; cooldown 2, no penalty                                                                                                                                                                                                                                                                                                                                                             |
 | Conversation nodes | the opening and ward nodes                                                                           | the Relay Tower declares no conversation nodes; actor states gate topic availability, and no node gates a teaching beat                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+
+Assistance Ward optional-chain proof: C2.8a re-enters
+`room-assistance-demonstration` from `room-assistance-records` through the
+ungated `south` and `north` exits. It names every optional bench item, the
+closet scenery, both optional topics and CLIVE. `item-duck-clive` stays
+hidden until the engine's cabinet-opening reveal and is never a quest
+requirement. `hint-assistance-demonstration` keeps its room and
+`tutorial-mechanics` targets, its sole primary home at `step-bench-lesson`
+and its existing completion guard. `quiz-assistance-orientation`, `puzzle-calibrate-assistance`,
+`hint-assistance-intake` and `hint-assistance-orientation` keep their existing
+homes. The ward declares no hazards. `group-ward-payoff` and
+`chain-final-calibration` are approved under D2.
 
 ### 4.1 Reachability proof for the Lexicon Dome (`area-1-2-concourse`)
 

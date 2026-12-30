@@ -17,11 +17,11 @@ rooms:
     title: Intake Bay
     description:
       default: |-
-        ${npc:npc-the-ai} holds a ${scenery:scenery-intake-clipboard}, a stamp already inked. ${npc:npc-nia} stands by the counter, humming the chorus and mouthing the title over the folded ${item:item-assistance-lyrics-sheet}, her ${scenery:scenery-intake-pencil} above the sheet, and she stops to glance at the AI. A brass ${item:item-assistance-tally-token} sits beside her, and nine ${scenery:scenery-intake-chairs} face the ${scenery:scenery-intake-notice}. The ${scenery:scenery-intake-radiator} ticks. The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT.
+        ${npc:npc-the-ai} holds a ${scenery:scenery-intake-clipboard}, an inked stamp. ${npc:npc-nia} stands by the counter, humming the chorus and mouthing the title, her ${scenery:scenery-intake-pencil} above the counter, stopping to glance at the AI. The folded ${item:item-assistance-lyrics-sheet} carries the song for Nia's DESCRIBE record. A brass ${item:item-assistance-tally-token} fits in a pocket for carrying practice. Nine ${scenery:scenery-intake-chairs} face the ${scenery:scenery-intake-notice}: INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT. The ${scenery:scenery-intake-radiator} ticks.
 
-        'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to find out whether that can be undone.'
+        'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to find out whether that can be undone. You can leave this ward at any time, and every teaching route stays open.'
 
-        - Type `talk-to ai`.
+        Next step: type `talk-to ai`.
       variants:
         - when:
             kind: all
@@ -32,19 +32,20 @@ rooms:
                   of: { kind: flag-set, flag: nia-observation-recovered },
                 }
           text: |-
-            ${npc:npc-the-ai} holds a ${scenery:scenery-intake-clipboard}, a stamp already inked. ${npc:npc-nia} stands by the counter, humming the chorus and mouthing the title over the folded ${item:item-assistance-lyrics-sheet}, her ${scenery:scenery-intake-pencil} above the sheet, and she stops to glance at the AI. A brass ${item:item-assistance-tally-token} sits beside her, and nine ${scenery:scenery-intake-chairs} face the ${scenery:scenery-intake-notice}. The ${scenery:scenery-intake-radiator} ticks. The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT.
+            ${npc:npc-the-ai} holds a ${scenery:scenery-intake-clipboard}, an inked stamp. ${npc:npc-nia} stands by the counter, humming the chorus and mouthing the title, her ${scenery:scenery-intake-pencil} above the counter, stopping to glance at the AI. The folded ${item:item-assistance-lyrics-sheet} carries the song for Nia's DESCRIBE record. A brass ${item:item-assistance-tally-token} fits in a pocket for carrying practice. Nine ${scenery:scenery-intake-chairs} face the ${scenery:scenery-intake-notice}: INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT. The ${scenery:scenery-intake-radiator} ticks.
 
-            'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to find out whether that can be undone.'
+            'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to find out whether that can be undone. You can leave this ward at any time, and every teaching route stays open.'
 
-            - Type `examine lyrics sheet`.
-            - Then type `talk-to Nia` and choose "Did you find my song, Nia?".
+            Next steps:
+            1. If you carry the sheet or it lies here, type `examine lyrics sheet`. Otherwise type `hint`.
+            2. Type `talk-to Nia` and choose "Did you find your song, Nia?"
         - when: { kind: flag-set, flag: nia-observation-recovered }
           text: |-
-            ${npc:npc-the-ai} holds a ${scenery:scenery-intake-clipboard}, a stamp already inked. ${npc:npc-nia} stands by the counter holding the ${item:item-assistance-lyrics-sheet} open, and she looks up as you arrive. A brass ${item:item-assistance-tally-token} sits beside her, and nine ${scenery:scenery-intake-chairs} face the ${scenery:scenery-intake-notice}. The ${scenery:scenery-intake-radiator} ticks. The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT.
+            ${npc:npc-the-ai} holds a ${scenery:scenery-intake-clipboard}, an inked stamp. ${npc:npc-nia} stands by the counter and looks up as you arrive. The folded ${item:item-assistance-lyrics-sheet} carries the song for Nia's DESCRIBE record. A brass ${item:item-assistance-tally-token} fits in a pocket for carrying practice. Nine ${scenery:scenery-intake-chairs} face the ${scenery:scenery-intake-notice}: INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT. The ${scenery:scenery-intake-radiator} ticks.
 
-            'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to find out whether that can be undone.'
+            The ward helps pupils who let the AI do their work regain one skill each. Nia has signed her DESCRIBE record.
 
-            - Type `east`.
+            Next step: type `east` to Demonstration, then `north` for Records, with `look` at each destination.
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: north, to: room-network-hub }
@@ -87,33 +88,37 @@ rooms:
         first lesson, where a folded lyrics sheet and a hesitant pupil turn one
         description into a signed record.
       note: >-
-        Sight: nine waiting chairs, a laminated notice, a brass token and a
-        folded lyrics sheet. Sound: a ticking radiator. Smell: floor polish and
-        hot dust. Texture: cold air and warm brass. Staging: before recovery
-        Nia stands by the counter humming the chorus and mouthing the title
-        over the folded sheet, her pencil above it, and she stops to glance at
-        the AI. In the recovered variant she holds the sheet open and looks up
-        as you arrive, with no stall shown. The AI holds a clipboard and an
-        inked stamp. Voice: warm and flattering, with the patience worn thin.
-        The passage is deliberately
-        short (N8): the guidance block is the room's payload, so the scene names
-        the cause and the /dev/null aside once, then hands over. The Nesaf gloss
-        and the wider speech are cut with the trim, and the counter now carries
-        the lyrics sheet. The aside is stated once, is no
-        topic and no mechanic, and no pupil in the ward can be lost. Tutorial
-        cue: the pinned block, which opens the AI's first menu line
-        (topic-ai-ward-records) and then walks the DESCRIBE record. The block is
-        now three variants keyed to intake-ward-map-seen and
-        nia-observation-recovered, each with at most two steps. The first flag
-        is an approved D2 flag set by topic-ai-ward-records.
+        Sight: nine waiting chairs, a laminated notice, a brass token and a folded
+        lyrics sheet. Sound: a ticking radiator. Smell: floor polish and hot dust.
+        Texture: cold air and warm brass. Staging: before recovery Nia stands by the
+        counter humming the chorus and mouthing the title, her pencil above the
+        counter, and she stops to glance at the AI. In the recovered variant she
+        stands by the counter and looks up as you arrive. The lyrics sheet and the
+        tally token are named in physical clauses that make no fixed-place claim, so
+        the text stays true while either is carried, dropped elsewhere or given
+        away; the sheet clause names the song and the DESCRIBE record, and the token
+        clause names the pocket carry. The AI holds a clipboard and an inked stamp,
+        and its first mention carries the actor marker in every state. Voice: warm
+        and flattering, with the patience worn thin. The passage is deliberately
+        short (N8): the guidance block is the room's payload, so the scene names the
+        cause and the /dev/null aside once, then hands over. The counter carries the
+        lyrics sheet at the start. The aside is stated once, is no topic and no
+        mechanic, and no pupil in the ward can be lost. Tutorial cue: the pinned
+        block, which opens the AI's first menu line (topic-ai-ward-records) and then
+        walks the DESCRIBE record. The guidance block has two conditional variants
+        plus the default, giving three text states, keyed to intake-ward-map-seen and
+        nia-observation-recovered, each with at most two steps.
+        intake-ward-map-seen is set by topic-ai-ward-records. The recovered variant
+        gives the route east to Demonstration and north to Records with `look` at
+        each destination, because pupil recovery is order-independent.
 
   - id: room-assistance-demonstration
     title: Demonstration Ward
     description:
       default: |-
-        The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} with no hat sits inside, watching a ${item:item-assistance-striped-hat} on a hook. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words and stalled before the refresh wording, looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop, his open hand above the base button waiting for an order. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+        The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} with no hat sits inside, waiting for a ${item:item-assistance-striped-hat}. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop, his open hand above the base button waiting for an order. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-        - Type `talk-to ai`.
+        Next step: type `talk-to ai`.
       variants:
         - when:
             kind: all
@@ -124,10 +129,11 @@ rooms:
                 }
               - { kind: flag-set, flag: kofi-operation-recovered }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words and stalled before the refresh wording, looking up as if waiting for someone to finish. ${npc:npc-kofi} stands by the desktop with his hands at his sides. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to finish. ${npc:npc-kofi} stands by the desktop with his hands at his sides. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Type `examine computer screen`.
-            - Then type `talk-to Mateo` and choose "Refresh the page, Mateo.".
+            Next steps:
+            1. Type `examine computer screen`.
+            2. Type `talk-to Mateo` and choose "Refresh the page, Mateo."
         - when:
             kind: all
             of:
@@ -141,9 +147,9 @@ rooms:
                   of: { kind: flag-set, flag: kofi-operation-recovered },
                 }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words and stalled before the refresh wording, looking up as if waiting for someone to finish. ${npc:npc-kofi} stands by the desktop, one hand near the smaller button. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to finish. ${npc:npc-kofi} stands by the desktop, one hand near the smaller button. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Then choose "Now the screen's button, Kofi.".
+            Next step: choose "Now the screen's button, Kofi."
         - when:
             kind: all
             of:
@@ -154,14 +160,23 @@ rooms:
                   of: { kind: flag-set, flag: mateo-reading-recovered },
                 }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} with no hat sits inside, watching a ${item:item-assistance-striped-hat} on a hook. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words and stalled before the refresh wording, looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} with no hat sits inside, waiting for a ${item:item-assistance-striped-hat}. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Type `examine cat`.
-            - Then type `take hat`, then `put hat on cat`.
+            Next steps:
+            1. Type `examine cat`.
+            2. If you have the hat, type `put hat on cat`. If not, type `take hat` when it lies here, then `put hat on cat`, or `hint`.
         - when:
             kind: all
             of:
               - { kind: flag-set, flag: cat-hatted }
+              - {
+                  kind: not,
+                  of:
+                    {
+                      kind: flag-set,
+                      flag: unlocked:item-assistance-practice-cabinet,
+                    },
+                }
               - {
                   kind: not,
                   of: { kind: has-item, itemId: item-assistance-practice-key },
@@ -171,9 +186,9 @@ rooms:
                   of: { kind: flag-set, flag: mateo-reading-recovered },
                 }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside wearing the striped hat, watching an empty hook. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words and stalled before the refresh wording, looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside wearing the striped hat. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Type `take practice key`, then `unlock practice key with practice cabinet`.
+            Next step: type `take practice key` if it is lying in this room. Otherwise type `hint`.
         - when:
             kind: all
             of:
@@ -191,10 +206,11 @@ rooms:
                   of: { kind: flag-set, flag: mateo-reading-recovered },
                 }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside wearing the striped hat, watching an empty hook. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words and stalled before the refresh wording, looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside wearing the striped hat. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Type `unlock practice key with practice cabinet`.
-            - Then type `open practice cabinet`.
+            Next steps:
+            1. Type `unlock practice key with practice cabinet`.
+            2. Type `open practice cabinet`.
         - when:
             kind: all
             of:
@@ -212,10 +228,9 @@ rooms:
                   of: { kind: flag-set, flag: mateo-reading-recovered },
                 }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside wearing the striped hat, watching an empty hook. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words and stalled before the refresh wording, looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside wearing the striped hat. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Type `open practice cabinet`, then `put practice block in practice cabinet`.
-            - Then type `take practice block`, then `show Mateo practice block`. Closing the cabinet is optional.
+            If the cabinet is closed, type `open practice cabinet`, then `look`. If it is open with the block visible, type `take practice block`, then `put practice block in practice cabinet`. If it is open with no block visible, type `look` or `hint`.
         - when:
             kind: all
             of:
@@ -225,9 +240,9 @@ rooms:
                   of: { kind: flag-set, flag: mateo-reading-recovered },
                 }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside wearing the striped hat, watching an empty hook. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words and stalled before the refresh wording, looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} has stopped mid-message at the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to finish. ${npc:npc-kofi} crouches by the desktop. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Type `show Mateo practice block`, then `examine computer screen`.
+            If you have not shown the practice block to Mateo, you can type `show Mateo practice block`. That practice is optional. Type `examine computer screen` for the READ record.
         - when:
             kind: all
             of:
@@ -238,10 +253,11 @@ rooms:
                 }
               - { kind: not, of: { kind: flag-set, flag: kofi-base-on } }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} sits back from the black screen, his hands off the keyboard. ${npc:npc-kofi} crouches by the desktop, his open hand above the base button waiting for an order. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} sits back from the black screen, his hands off the keyboard. ${npc:npc-kofi} crouches by the desktop, his open hand above the base button waiting for an order. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Type `examine desktop`.
-            - Then type `talk-to Kofi` and choose "The big button first, Kofi.".
+            Next steps:
+            1. Type `examine desktop`.
+            2. Type `talk-to Kofi` and choose "The big button first, Kofi."
         - when:
             kind: all
             of:
@@ -252,18 +268,18 @@ rooms:
                   of: { kind: flag-set, flag: kofi-operation-recovered },
                 }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} sits back from the black screen, his hands off the keyboard. ${npc:npc-kofi} stands by the desktop, one hand near the smaller button. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} sits back from the black screen, his hands off the keyboard. ${npc:npc-kofi} stands by the desktop, one hand near the smaller button. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Then choose "Now the screen's button, Kofi.".
+            Next step: choose "Now the screen's button, Kofi."
         - when:
             kind: all
             of:
               - { kind: flag-set, flag: mateo-system32-deleted }
               - { kind: flag-set, flag: kofi-operation-recovered }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} sits back from the black screen, his hands off the keyboard. ${npc:npc-kofi} stands by the desktop with his hands at his sides. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} sits back from the black screen, his hands off the keyboard. ${npc:npc-kofi} stands by the desktop with his hands at his sides. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Type `north`.
+            Next step: type `west` for Intake or `north` for Records, then `look`.
         - when:
             kind: all
             of:
@@ -274,10 +290,11 @@ rooms:
                 }
               - { kind: not, of: { kind: flag-set, flag: kofi-base-on } }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside wearing the striped hat, watching an empty hook. ${npc:npc-mateo} stands by the screen, looking up when you arrive. ${npc:npc-kofi} crouches by the desktop, his open hand above the base button waiting for an order. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} stands by the screen, looking up when you arrive. ${npc:npc-kofi} crouches by the desktop, his open hand above the base button waiting for an order. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Type `examine desktop`.
-            - Then type `talk-to Kofi` and choose "The big button first, Kofi.".
+            Next steps:
+            1. Type `examine desktop`.
+            2. Type `talk-to Kofi` and choose "The big button first, Kofi."
         - when:
             kind: all
             of:
@@ -288,18 +305,18 @@ rooms:
                   of: { kind: flag-set, flag: kofi-operation-recovered },
                 }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside wearing the striped hat, watching an empty hook. ${npc:npc-mateo} stands by the screen, looking up when you arrive. ${npc:npc-kofi} stands by the desktop, one hand near the smaller button. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} stands by the screen, looking up when you arrive. ${npc:npc-kofi} stands by the desktop, one hand near the smaller button. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Then choose "Now the screen's button, Kofi.".
+            Next step: choose "Now the screen's button, Kofi."
         - when:
             kind: all
             of:
               - { kind: flag-set, flag: mateo-reading-recovered }
               - { kind: flag-set, flag: kofi-operation-recovered }
           text: |-
-            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door. A ${item:item-assistance-practice-block} lies on the bench beside a ${item:item-assistance-practice-bell} screwed to the wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside wearing the striped hat, watching an empty hook. ${npc:npc-mateo} stands by the screen, looking up when you arrive. ${npc:npc-kofi} stands by the desktop with his hands at his sides. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
+            The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey light comes through a window painted over with white emulsion. A ${item:item-assistance-practice-cabinet} sits bolted at the bench end, a chewed red thread at its handle and a chalk outline inside its door where a ${item:item-assistance-practice-block} belongs. A ${item:item-assistance-practice-bell} is screwed to the bench wood. A ${item:item-assistance-computer-screen} stands above a ${item:item-assistance-desktop}. A ${scenery:scenery-demonstration-closet} door hangs ajar, and a ${item:item-assistance-closet-cat} sits inside. ${npc:npc-mateo} stands by the screen, looking up when you arrive. ${npc:npc-kofi} stands by the desktop with his hands at his sides. ${npc:npc-the-ai} waits with a lesson sheet, its pointer on the first line.
 
-            - Type `north`.
+            Next step: type `west` for Intake or `north` for Records, then `look`.
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: west, to: room-assistance-intake }
@@ -318,55 +335,71 @@ rooms:
         thread and a hatless cat by a hanging hat, where the bench turns a
         container lesson and a wardrobe joke into one recorded sequence.
       note: >-
-        Sight: a rubber mat, grey light through white emulsion, a bolted
-        cabinet with a chalk outline, a chewed red thread, a practice block and
-        bell, a computer screen and desktop, and a closet cat watching a striped
-        hat. Sound: the mat underfoot, the bell's flat note and a tail on
-        cardboard. Smell: chalk, warm wood and dust. Texture: rubber, worn wood
-        and knitted wool. Staging: while Mateo is not recovered he has stopped
-        mid-message at the screen, one finger under the refresh words and
-        stalled before the refresh wording, looking up as if waiting for
-        someone to finish. On the deleted path Mateo sits back from the black
-        screen, his hands off the keyboard. Kofi staging follows the matched
+        Sight: a rubber mat, grey light through white emulsion, a bolted cabinet
+        with a chalk outline, a chewed red thread, a practice block and bell, a
+        computer screen and desktop, and a closet cat waiting for a striped hat.
+        Sound: the mat underfoot, the bell's flat note and a tail on cardboard.
+        Smell: chalk, warm wood and dust. Texture: rubber, worn wood and knitted
+        wool. Staging: while Mateo is not recovered he has stopped mid-message at
+        the screen, one finger under the refresh words, stalled and looking up as if
+        waiting for someone to finish. On the deleted path Mateo sits back from the
+        black screen, his hands off the keyboard. Kofi staging follows the matched
         variant. The default, the deleted pre-base variant and the refresh-path
-        mateo-recovered pre-base variant show his open hand above the base
-        button waiting for an order. The five bench-stage variants show the
-        neutral clause Kofi crouches by the desktop. Two ahead variants match
-        before the bench-stage variants and cover Kofi-first states while
-        Mateo is not recovered, so Kofi staging stays state-true in either
-        pupil order. The kofi-operation-recovered ahead variant shows Kofi by
-        the desktop with his hands at his sides. The kofi-base-on ahead
-        variant, without kofi-operation-recovered, shows him with one hand
-        near the smaller button. Three deleted variants, keyed on
-        mateo-system32-deleted with Kofi pre-base, base-on and
-        operation-recovered in that order, match immediately before the
-        mateo-recovered variants and take precedence over them on the deleted
-        path. First matching variant wins, otherwise the default renders, so
-        the bench-stage variants are never reached with Kofi flags set and
-        their neutral Kofi clause stays true. The refresh-path
-        mateo-recovered variants show Mateo standing by the screen with no
-        stall, and their base-on and operation-recovered variants use the
-        same Kofi clauses. The deleted variants show Mateo sitting back from
-        the black screen with his hands off the keyboard, with the same Kofi
-        clauses by Kofi state and the neutral cat clause. The AI waits with
-        its pointer on the first line. The passage is deliberately short
-        (N8): the block variants and the bench lesson carry the commands, so
-        the room names the fixtures and the people, then hands over. Thirteen
-        ordered variants plus the default show at most two steps for the
-        current state.
-        demonstration-bench-seen is an approved D2 flag
-        set by topic-ai-ward-demonstration. The practice key is not named
-        because it stays hidden inside the
-        closed cabinet until the cat's put brings it out.
+        mateo-recovered pre-base variant show his open hand above the base button
+        waiting for an order. The five bench-stage variants show the neutral clause
+        Kofi crouches by the desktop. Two ahead variants match before the
+        bench-stage variants and cover Kofi-first states while Mateo is not
+        recovered, so Kofi staging stays state-true in either pupil order. The
+        kofi-operation-recovered ahead variant shows Kofi by the desktop with his
+        hands at his sides. The kofi-base-on ahead variant, without
+        kofi-operation-recovered, shows him with one hand near the smaller button.
+        Three deleted variants, keyed on mateo-system32-deleted with Kofi pre-base,
+        base-on and operation-recovered in that order, match immediately before the
+        mateo-recovered variants and take precedence over them on the deleted path.
+        First matching variant wins, otherwise the default renders, so the
+        bench-stage variants are never reached with Kofi flags set and their neutral
+        Kofi clause stays true. The refresh-path mateo-recovered variants show Mateo
+        standing by the screen with no stall, and their base-on and
+        operation-recovered variants use the same Kofi clauses. The deleted variants
+        show Mateo sitting back from the black screen with his hands off the
+        keyboard, with the same Kofi clauses by Kofi state and the neutral cat
+        clause. The AI waits with its pointer on the first line, and its first
+        mention carries the actor marker in every state. The passage is deliberately
+        short (N8): the block variants and the bench lesson carry the commands, so
+        the room names the fixtures and the people, then hands over. Thirteen ordered
+        variants plus the default show at most two applicable steps for the
+        current state. D-6 presents three mutually exclusive branches in one plain
+        paragraph under the user's explicit exception to the surface-format and
+        current-pair-only requirements.
+        demonstration-bench-seen is set by topic-ai-ward-demonstration. The practice
+        key is not named because it stays hidden inside the closed cabinet until the
+        cat's put brings it out. The practice block is named in the cabinet clause
+        as the chalk outline where a practice block belongs, which stays true while
+        the block is on the bench, carried, inside the cabinet, dropped elsewhere or
+        given away, and the bell clause stands alone. The default and bench-seen
+        variants show a hatless cat waiting for the striped hat, a want that stays
+        true in every ownership state. The has-item practice-block variant uses the
+        neutral cat clause sits inside. The bench-seen variant's guidance puts the
+        hat only when it is had, takes it only when it is lying here, and otherwise
+        points at `hint`. The cat-hatted variant without the key guides taking the
+        key only when it is lying in this room and otherwise points at `hint`. The
+        unlocked variant without the block guides opening a closed cabinet and
+        looking again, or taking a visible block and putting it back when the
+        cabinet is open. It points to `look` or `hint` when the cabinet is open
+        with no block visible, and the cabinet's targeted put message owns the
+        following take and show pair. The two operate-recovered variants
+        point west for Intake or north for Records with `look`, because pupil
+        recovery is order-independent.
 
   - id: room-assistance-records
     title: Records Office
     description:
       default: |-
-        The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Calibri, with one finger on the heading and the ${item:item-assistance-gill-sans-font} at her elbow, looking between the poster and the Gill Sans font tray and unable to choose. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
+        The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Calibri, with one finger on the heading and unable to choose between Comic Sans and the ${item:item-assistance-gill-sans-font}. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
 
-        - Type `talk-to Priya` and choose "Which font should the poster use, Priya?".
-        - Then choose "You're a good person, Priya. You know what the right answer is.".
+        Next steps:
+        1. Type `talk-to Priya` and choose "Which font should the poster use, Priya?"
+        2. Choose "You're a good person, Priya. You know what the right answer is."
       variants:
         - when:
             kind: all
@@ -377,10 +410,9 @@ rooms:
                   of: { kind: flag-set, flag: priya-reasoning-recovered },
                 }
           text: |-
-            The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Calibri, with the ${item:item-assistance-gill-sans-font} at her elbow. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
+            The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Calibri. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
 
-            - Type `take gill sans font`.
-            - Then type `use gill sans font on poster`.
+            Next step: type `use gill sans font on poster` if you have the font. If you do not have it and it is lying here, type `take gill sans font` first. Otherwise type `hint`.
         - when:
             kind: all
             of:
@@ -394,9 +426,9 @@ rooms:
                     { kind: quiz-passed, quizId: quiz-assistance-orientation },
                 }
           text: |-
-            The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Gill Sans, with the ${item:item-assistance-gill-sans-font} at her elbow. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
+            The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Gill Sans. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
 
-            - Type `talk-to ai` to start the orientation audit.
+            Next step: type `talk-to ai` to start the orientation audit.
         - when:
             kind: all
             of:
@@ -407,9 +439,11 @@ rooms:
                     { kind: quiz-passed, quizId: quiz-assistance-orientation },
                 }
           text: |-
-            The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Gill Sans, with the ${item:item-assistance-gill-sans-font} at her elbow. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
+            The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Gill Sans. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
 
-            - The REASON record is signed. Type `south` to return to the Demonstration Ward, or `talk-to ai` to ask which records are still blank.
+            The REASON record is signed.
+
+            Next step: type `south` to return to the Demonstration Ward, or `talk-to ai` to ask which records are still blank.
         - when:
             kind: all
             of:
@@ -423,14 +457,14 @@ rooms:
                     },
                 }
           text: |-
-            The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Gill Sans, with the ${item:item-assistance-gill-sans-font} at her elbow. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
+            The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Gill Sans. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
 
-            - Type `use calibration dial`.
+            Next step: type `use calibration dial`.
         - when: { kind: puzzle-solved, puzzleId: puzzle-calibrate-assistance }
           text: |-
-            The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Gill Sans, with the ${item:item-assistance-gill-sans-font} at her elbow. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
+            The staff room has become an office by the simple method of adding paper. ${scenery:scenery-records-pigeonholes} cover one wall, each labelled with a pupil's name. The ${item:item-assistance-recovery-board} hangs beside the door with five record slots, four names printed in and one marked ORIENTATION PASS. ${npc:npc-priya} sits under ${item:item-priya-poster}, its heading in Gill Sans. The ${item:item-assistance-calibration-dial} is set into a console beside her, five sockets around its rim and one small red power light. ${npc:npc-the-ai} waits by the frosted west door, its pointer on the form.
 
-            - Type `west`.
+            Next step: type `west`.
     topicIds: [tutorial-mechanics]
     exits:
       - { direction: south, to: room-assistance-demonstration }
@@ -449,21 +483,28 @@ rooms:
         red light put Priya's font choice and the ward's last step at the centre
         of a records audit.
       note: >-
-        Sight: pigeonholes, a board with five record slots, a poster above the
-        desk, a font tray and a dial with one red light. Sound: paper and a
-        pencil. Smell: paper dust, warm glass and old wood. Texture: glass,
-        paper and metal type. Staging: in the default text Priya sits under
-        the poster with one finger on the heading and the font at her elbow,
-        looking between the poster and the Gill Sans font tray and unable to
-        choose. The variants keyed on priya-choice-taken,
-        priya-reasoning-recovered, the quiz pass or the puzzle solved keep
-        neutral staging with no stall shown. The AI waits by the frosted west
-        door. Voice: Priya is quick and doubts herself, and the AI is warm
-        with the patience worn
-        thin. The passage is deliberately short (N8): the block variants carry
-        the current pair, so the room names the board, the poster, the font and
-        the dial, then hands over. Six variants show at most two steps each.
-        The poster use signs the REASON record.
+        Sight: pigeonholes, a board with five record slots, a poster above the desk,
+        a font tray and a dial with one red light. Sound: paper and a pencil. Smell:
+        paper dust, warm glass and old wood. Texture: glass, paper and metal type.
+        Staging: in the default text Priya sits under the poster with one finger on
+        the heading and unable to choose between Comic Sans and the Gill Sans font.
+        The font is named only in that choice clause, with no fixed-place claim, so
+        the text stays true while the font is carried, dropped elsewhere or given
+        away. The variants keyed on priya-choice-taken, priya-reasoning-recovered,
+        the quiz pass or the puzzle solved keep neutral staging with no stall shown
+        and no font presence claim; the font stays discoverable through the
+        priya-choice-taken variant's guidance, Priya's topics and the hint ladder.
+        The AI waits by the frosted west door, and its first mention carries the
+        actor marker in every state; the pigeonholes carry the scenery marker on
+        first mention. Voice: Priya is quick and doubts herself, and the AI is warm
+        with the patience worn thin. The passage is deliberately short (N8): the
+        block variants carry the current pair, so the room names the board, the
+        poster and the dial, then hands over. Five variants plus the default show at
+        most two steps each. The poster use signs the REASON record. The
+        priya-choice-taken variant's guidance uses the poster only when the font is
+        had, takes it only when it is lying here, and otherwise points at `hint`.
+        The priya-reasoning-recovered variant's guidance is a plain Next step line
+        offering the south or `talk-to ai` choice.
 
 items:
   - id: item-assistance-tally-token
@@ -493,7 +534,7 @@ items:
       Never gonna give you up
       Never gonna let you down
 
-      Nia can sign the DESCRIBE record when you ask her about it: type `talk-to Nia` and choose "Did you find my song, Nia?".
+      Nia's DESCRIBE record is for naming the song on this sheet herself.
     initialRoom: room-assistance-intake
     authoring:
       useNotes: >-
@@ -543,9 +584,8 @@ items:
       jobs: `unlock practice key with practice cabinet`, then `open practice
       cabinet`.
     unlockText: >-
-      'The lock turned for you,' says the AI. 'I made sure it would.' The door is
-      still shut. Type `open practice cabinet`, then `put practice block in
-      practice cabinet`.
+      The lock turns. The door is still shut. Now type `open practice cabinet`,
+      then `put practice block in practice cabinet`.
     fixture: container
     unlockedBy: [item-assistance-practice-key]
     unlockNudge: >-
@@ -592,14 +632,8 @@ items:
     portable: true
     description: >-
       The practice block fits in your palm. One face bears a chalk cross, and the
-      opposite face is blank. It can sit inside the practice cabinet. The chalk
-      outline inside the cabinet shows where it belongs. `put practice block in
-      practice cabinet` places it. `take practice block` lifts it out. `show
-      Mateo practice block` presents the block and leaves it in your hand, while
-      `give Mateo practice block` moves it to him for good if you decide to part
-      with it. After you have shown it, `examine computer screen` shows what
-      Mateo wants read. After you give the block away, the cabinet put and take
-      practice is optional.
+      opposite face is blank. The chalk outline inside the practice cabinet shows
+      where it belongs.
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
@@ -629,11 +663,13 @@ items:
     authoring:
       useNotes: >-
         USE practice bell is harmless, scoreless and sets no flag. The bare
-        targetedUses row on this card gives it no prerequisites, so the row
-        speaks this item's authored useText.success ring line and changes no
-        state, on the first ring and on every repeat. The article form (use the
-        practice bell) resolves to the same action. The bell is not the taught
-        USE example, so no tutorial step depends on it.
+        targetedUses row on this card gives it no prerequisites and no effects, so
+        the first successful bare use speaks this item's authored useText.success
+        ring line and changes no state. A repeat that would change no state takes
+        the fixed already-used refusal under application-and-ui.md sections 5.1 and
+        5.4 and applies nothing. The article form (use the practice bell) resolves
+        to the same action. The bell is not the taught USE example, so no tutorial
+        step depends on it.
 
   - id: item-assistance-computer-screen
     name: computer screen
@@ -661,7 +697,7 @@ items:
                   of: { kind: flag-set, flag: mateo-system32-deleted },
                 }
           text: |-
-            The screen is clear and calm. The error box has gone, and the page sits in a soft blue wash with no replies left to choose. Mateo stands a little straighter. Kofi is next. Type `examine desktop`, then `talk-to Kofi`.
+            The screen is clear and calm. The error box has gone, and the page sits in a soft blue wash with no replies left to choose. Mateo stands a little straighter. Type `look` to see the room's current step.
     initialRoom: room-assistance-demonstration
     authoring:
       useNotes: >-
@@ -684,17 +720,15 @@ items:
         unit and a smaller one on the screen above it, with a taped label between
         them that reads BASE FIRST. The fan behind the vents is still. Kofi
         holds his open hand above the base button, waiting for an order. Type
-        `talk-to Kofi` and choose "The big button first, Kofi.".
+        `talk-to Kofi` and choose "The big button first, Kofi."
       variants:
         - when: { kind: flag-set, flag: kofi-operation-recovered }
           text: >-
-            The desktop hums, its fan settled and the screen above it lit. Both
-            buttons have been pressed, and Kofi stands back from the bench with
+            Both buttons have been pressed, and Kofi stands back from the bench with
             his hands at his sides.
         - when: { kind: flag-set, flag: kofi-base-on }
           text: >-
-            The desktop is a beige box under the bench. The fan behind the vents
-            whirs, and the screen above it stays dark. The round base button sits
+            The desktop is a beige box under the bench. The round base button sits
             pressed in, and the smaller button waits for its turn.
     initialRoom: room-assistance-demonstration
     authoring:
@@ -703,8 +737,10 @@ items:
         base comes first. Kofi's node in the npcs card runs the two picks: the
         base line sets kofi-base-on, then the screen line signs OPERATE and sets
         kofi-operation-recovered. The desktop sets no flag by itself. Its
-        description variants read kofi-operation-recovered first (fan settled,
-        screen lit) and kofi-base-on second (fan whirring, screen dark).
+        description variants read kofi-operation-recovered first and kofi-base-on
+        second, with the screen state left to the screen card. They describe button
+        state only, so they stay true when Mateo's delete path stops the fan in any
+        recovery order.
 
   - id: item-assistance-closet-cat
     name: closet cat
@@ -714,9 +750,8 @@ items:
       You can examine the cat, but it has decided you are furniture.
     description:
       default: >-
-        A grey cat sits in the closet with no hat on. It looks at you, then at the
-        striped hat on the closet hook, then at you again. `put hat on cat` is what
-        it is waiting for.
+        A grey cat sits in the closet with no hat on. It waits for the
+        **striped hat**. When you carry it, type `put hat on cat`.
       variants:
         - when: { kind: flag-set, flag: cat-hatted }
           text: >-
@@ -774,7 +809,7 @@ items:
       variants:
         - when: { kind: flag-set, flag: priya-poster-gill-sans }
           text: >-
-            The poster is set in Gill Sans now. The heading sits straight, the margins agree, and the wall looks excellent, just like Priya's font choice.
+            The poster is set in Gill Sans now. It shows even strokes, a straight heading and agreeing margins, and the wall looks excellent, just like Priya's font choice.
     initialRoom: room-assistance-records
     authoring:
       useNotes: >-
@@ -793,7 +828,7 @@ items:
       chosen.
     useText:
       success: >-
-        You lift the tray. It is a font in search of a poster.
+        You lift the tray. After Priya chooses, type `use gill sans font on poster`.
       blocked: >-
         Priya has not chosen yet. She is still deciding, and the poster will not
         change until she does.
@@ -809,19 +844,18 @@ items:
             stateId: actorstate-priya-reasoning
           - kind: message
             text: >-
-              The heading sits straight and the margins agree. Priya looks from
-              the poster to the font in your hand. 'Gill Sans. Of course.' The
-              REASON record is signed by the poster itself. If the other three
-              pupil records are also signed, type `talk-to ai` to start the
-              orientation audit.
+              The poster shows even strokes, a straight heading and agreeing margins. Priya looks from
+              the poster to the font in your hand. 'Gill Sans. Of course.'
+              REASON record signed. Task complete. Now type `look` to see your
+              next step.
     initialRoom: room-assistance-records
     authoring:
       useNotes: >-
         `use gill sans font on poster` in Records matches this row once
         priya-choice-taken is set: it sets priya-poster-gill-sans and
         priya-reasoning-recovered, sets Priya's reasoning state and prints the
-        success message, which names the audit when the other three records are
-        signed. The poster's variant reads the first flag. Before
+        success message, which directs the player to type `look` for the
+        state-aware next step. The poster's variant reads the first flag. Before
         Priya chooses, the row's requires is unmet, so the font's useText.blocked
         is the intended refusal and code-lead must make that text speak.
 
@@ -834,16 +868,16 @@ items:
       board in place.
     description:
       default: >-
-        Five slots on the recovery board carry printed labels. Four name a classmate:
+        Five record slots on the recovery board carry printed labels. Four name a classmate:
         DESCRIBE is Nia, READ is Mateo, REASON is Priya, OPERATE is Kofi. The fifth
-        slot is marked ORIENTATION PASS for the audit. All five records are required before the dial calibrates.
+        slot is marked ORIENTATION PASS for the audit. All five record slots are required before the dial calibrates.
       variants:
         - when: { kind: flag-set, flag: assistance-dial-calibrated }
           text: >-
-            Five slots on the recovery board carry printed labels. Four name a
+            Five record slots on the recovery board carry printed labels. Four name a
             classmate: DESCRIBE is Nia, READ is Mateo, REASON is Priya, OPERATE
             is Kofi. The fifth slot is marked ORIENTATION PASS for the audit.
-            All five records stand complete, and the calibration dial has
+            All five record slots are complete, and the calibration dial has
             calibrated.
     initialRoom: room-assistance-records
     authoring:
@@ -852,7 +886,7 @@ items:
         requirement. The board is fixed and sets no flag. Its text supplies the first
         final calibration clue. The default text carries printed labels and
         states the requirement before completion. A variant keyed on
-        assistance-dial-calibrated states that all five records stand complete
+        assistance-dial-calibrated states that all five record slots are complete
         and the dial has calibrated, so the board text agrees with the dial
         after completion.
 
@@ -908,8 +942,8 @@ items:
     portable: true
     description: >-
       The duckling is no bigger than a walnut, yellow resin with a crooked wing
-      from an uneven mould. CLIVE is inked on its underside in block capitals,
-      with nothing on the bench to say why.
+      from an uneven mould, with CLIVE inked on its underside in block capitals.
+      Type `take clive` if you want to collect it.
     initialRoom: item-assistance-practice-cabinet
     collection: duck
     authoring:
@@ -917,11 +951,13 @@ items:
       delivery: >-
         Hidden in the practice cabinet, where the engine generates the open line
         that is the reveal. No room description names CLIVE before the cabinet opens.
+        The examined description offers the optional take only after that reveal.
         First acquisition counts permanently. Dropping, gifting or storing never
         reduces the tally.
       nameOrigin: >-
-        The name is inked on the underside. Leave the ward silent on why. A deadpan
-        beat only, never a lesson and never a course fact.
+        The name is inked on the underside. Leave the ward silent on why. The name
+        beat stays deadpan and carries no course fact. The separate take sentence
+        is optional collection guidance, not a gate, score, quiz, hint or evidence role.
       useNotes: >-
         TAKE transfers CLIVE into your inventory and writes
         collected:item-duck-clive on first acquisition. DROP, GIVE and PUT never

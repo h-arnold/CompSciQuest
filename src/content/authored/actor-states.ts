@@ -33,11 +33,11 @@ export const actorStates: readonly ActorState[] = [
   {"id":"actorstate-not-recruited","stateDesc":"NOT turns the negation mark over in his fingers. \"It is one mark,\" he says. \"It means the opposite of whatever you put in. That is the only thing in this house that has ever made sense to me.\" He holds it up between two fingers. \"One in. One out. Not two. Never two.\""},
   {"id":"actorstate-not-settled","stateDesc":"NOT sits on the bottom step of the back stairs with the bolted door shut behind him and the sign above it reading true. He does not look pleased, exactly. \"One claim,\" he says. \"The house made one claim and it was true. I have no objection. That is not the same as happy, but it will do.\" The impostor is gone, and he has said nothing about it, which is the most he has ever said about anything."},
   {"id":"actorstate-ready","stateDesc":"Hands idle, turning towards you. Ready to speak."},
-  {"id":"actorstate-ai-reluctant-guide","stateDesc":"The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard."},
-  {"id":"actorstate-nia-observant","stateDesc":"Nia stands by the counter with the lyrics sheet open and hums the chorus without looking towards the AI."},
-  {"id":"actorstate-mateo-reading","stateDesc":"Mateo keeps the screen in front of him, hands flat on the desk, and takes one line at a time."},
-  {"id":"actorstate-priya-reasoning","stateDesc":"Priya looks from the Gill Sans poster to the font tray and back, one finger on the heading."},
-  {"id":"actorstate-kofi-cycling","stateDesc":"Kofi's hands follow the desktop's two-button sequence and settle when the screen lights."},
+  {"id":"actorstate-ai-reluctant-guide","stateDesc":"The AI's indicator light burns a tired amber while its pointer rests on its paperwork."},
+  {"id":"actorstate-nia-observant","stateDesc":"Nia stands by the counter and hums the chorus without looking towards the AI."},
+  {"id":"actorstate-mateo-reading","stateDesc":"Mateo stays beside the screen with his hands away from the keyboard."},
+  {"id":"actorstate-priya-reasoning","stateDesc":"Priya sits under the Gill Sans poster with one finger on the heading."},
+  {"id":"actorstate-kofi-cycling","stateDesc":"Kofi stands by the desktop with his hands at his sides."},
   {"id":"actorstate-ai-cold","stateDesc":"A shape made from the attendance record waits for you. It looks pleased to see you. You're owed a proper welcome, and it means to give you one."},
   {"id":"actorstate-custodian-ready","stateDesc":"The Custodian stands behind the tray with a stamp on a chain around one wrist. The face is patient. The tray is full."}
 ];

@@ -2,16 +2,43 @@
 
 Arriving state: Intake Bay. Room text: default.
 
-the AI holds a clipboard, a stamp already inked. Nia stands by the counter, humming the chorus and
-mouthing the title over the folded lyrics sheet, her pencil above the sheet, and she stops to glance
-at the AI. A brass tally token sits beside her, and nine chairs face the notice. The radiator ticks.
-The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT.
+the AI holds a clipboard, an inked stamp. Nia stands by the counter, humming the chorus and mouthing
+the title, her pencil above the counter, stopping to glance at the AI. The folded lyrics sheet
+carries the song for Nia's DESCRIBE record. A brass tally token fits in a pocket for carrying
+practice. Nine chairs face the notice: INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT. The
+radiator ticks.
 
 'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it
 without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to
-find out whether that can be undone.'
+find out whether that can be undone. You can leave this ward at any time, and every teaching route
+stays open.'
 
-- Type `talk-to ai`.
+Next step: type `talk-to ai`.
+
+**clipboard**
+
+The clipboard in the AI's hand holds a clean form under a stiff metal clip, its boxes empty and
+ruled in faint blue lines. The paper smells faintly of new ink.
+
+**notice**
+
+The laminated notice is fixed flat to the wall, its plastic skin cool and bubbled slightly at the
+corners. Its bold letters read INDEPENDENCE CLINIC and warn you away from help beyond this point.
+
+**chairs**
+
+Nine hard plastic chairs stand in a row on the cold lino, their metal legs scratched bright where
+they scrape the floor. Each seat feels cold, and the whole row faces the wall.
+
+**radiator**
+
+The radiator ticks and clicks as hot water moves through its painted fins. It feels warm and dusty,
+and the air around it smells faintly of hot dust.
+
+**pencil**
+
+The short yellow pencil is sharpened to a fine point, chewed flat at the other end and dark with
+graphite. It smells faintly of fresh wood shavings.
 
 **the AI**
 
@@ -19,39 +46,42 @@ find out whether that can be undone.'
 
 `choose "(What is this place and why am I here?)"`
 
-the AI holds a clipboard, a stamp already inked. Nia stands by the counter, humming the chorus and
-mouthing the title over the folded lyrics sheet, her pencil above the sheet, and she stops to glance
-at the AI. A brass tally token sits beside her, and nine chairs face the notice. The radiator ticks.
-The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT.
+the AI holds a clipboard, an inked stamp. Nia stands by the counter, humming the chorus and mouthing
+the title, her pencil above the counter, stopping to glance at the AI. The folded lyrics sheet
+carries the song for Nia's DESCRIBE record. A brass tally token fits in a pocket for carrying
+practice. Nine chairs face the notice: INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT. The
+radiator ticks.
 
 'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it
 without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to
-find out whether that can be undone.'
+find out whether that can be undone. You can leave this ward at any time, and every teaching route
+stays open.'
 
-- Type `examine lyrics sheet`.
-- Then type `talk-to Nia` and choose "Did you find my song, Nia?".
+Next steps:
+
+1. If you carry the sheet or it lies here, type `examine lyrics sheet`. Otherwise type `hint`.
+2. Type `talk-to Nia` and choose "Did you find your song, Nia?"
 
 **Reply variant 1 of 2 · rotating**
 
-The AI sets its pointer on the clipboard and looks up from the form. 'The Assistance Ward, a clinic
-for pupils who let me do their work. You are here for optional orientation, and no teaching port is
-gated on it. Four records, one audit and one dial complete the ward. Nia signs DESCRIBE at the
-lyrics sheet, Mateo signs READ at the computer screen, Priya signs REASON at the poster and Kofi
-signs OPERATE at the desktop. Then ORIENTATION PASS from the practice audit, and the calibration
-dial after that. The board in the Records Office carries all five entries.' Start with DESCRIBE.
-Type `examine lyrics sheet`, then `talk-to Nia` and choose "Did you find my song, Nia?".
+The AI sets its pointer on the clipboard. 'This ward helps pupils who let me do their work regain
+one skill each. Four pupil records, one audit and one dial complete it. You can complete the pupil
+records in any order. For a blank DESCRIBE record, type `look`. Recovered menus give the pupils' own
+accounts.'
 
 **Reply variant 2 of 2 · rotating**
 
-The AI lays its pointer on the clipboard. 'This is the Assistance Ward. Four records, one audit and
-one dial complete it. Start with DESCRIBE.'
+The AI adds. 'This ward helps pupils who let me do their work. Four pupil records, one audit and one
+dial complete it. You choose the pupil record order.'
 
-- Type `examine lyrics sheet`.
-- Then type `talk-to Nia` and choose "Did you find my song, Nia?".
+Next steps:
+
+1. For a blank DESCRIBE record, type `look`.
+2. Recovered pupils answer from their own menus, and the room description names the current step.
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 **the AI**
 
@@ -61,56 +91,59 @@ The AI's indicator light burns a tired amber while its pointer rests on a ward c
 
 **Reply variant 1 of 2 · rotating**
 
-The pointer lifts from the clipboard. 'Start with whoever this room puts first, on the first line of
-their menu. I sorted the lessons by room, and the first line is the one this room needs. Choose it
-and the work begins at the beginning.'
+The pointer lifts from the clipboard. 'This ward helps pupils who let me do their work regain one
+skill each. Four pupil records, one audit, one dial. A recovered pupil's menu gives their own
+account. The room description gives the current step.'
 
 **Reply variant 2 of 2 · rotating**
 
-A stamped form slides under the pointer. 'The first line is where this room starts, mine or a
-classmate's. The rest can wait until the lesson begins. I would rather not explain a lesson twice,
-and the form has room for one beginning.'
+A stamped form slides under the pointer. 'Four pupils, four pupil records. Start with any pupil.'
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 **Hint 1**
 
 If the ward is complete, you can stop reading. Otherwise, if the DESCRIBE record is still blank, the
-next step is Nia by the counter and the folded lyrics sheet on the counter. She has to name the song
-herself, so the record stays hers to write. If the DESCRIBE record is signed, the east doorway leads
-to the Demonstration Ward.
+next step is Nia by the counter in Intake and the folded lyrics sheet. While it is blank, she has to
+name the song herself, so the record stays hers to write. If the DESCRIBE record is signed, the east
+doorway from Intake leads to the Demonstration Ward.
 
 **Hint 2**
 
-If the ward is complete, you can stop reading. Otherwise, if the DESCRIBE record is still blank,
-look again at the folded lyrics sheet on the counter. The title and the first two lines are printed
-on it, and Nia is the one who can read the song back to you. Read the sheet yourself and find the
-song and the singer before you speak to her. The tally token on the counter is optional carrying
-practice, not part of the record. If the DESCRIBE record is written, the east doorway leads to the
-Demonstration Ward when you are ready.
+If the ward is complete, you can stop reading. Otherwise, use these branches in Intake, or type
+`look` elsewhere. While the DESCRIBE record is blank, use these reading branches: the lyrics sheet
+carries the title and first two lines, and Nia is the one who names the song. If you carry the sheet
+or can see it, read it yourself and find the song and singer before you speak to her. Otherwise,
+`look` and retrace your route. The tally token is optional carrying practice, not part of the
+record. If DESCRIBE is signed, `east` from Intake leads to the Demonstration Ward.
 
 **Hint 3**
 
-If the ward is complete, you can stop reading. Otherwise, if the DESCRIBE record is still blank,
-`talk-to ai`. Then `examine lyrics sheet`. Then `talk-to Nia` and choose "Did you find my song,
-Nia?". Once the DESCRIBE record is signed, `east` leads to the Demonstration Ward when you are
-ready.
+If the ward is complete, you can stop reading. Otherwise, use these branches in Intake, or type
+`look` elsewhere. While the DESCRIBE record is blank, use these branches: `talk-to ai` if you have
+not heard the ward map. `examine lyrics sheet` when you carry it or it lies here, or `look` and
+retrace your route when it is elsewhere. `talk-to Nia` and pick "Did you find your song, Nia?" when
+her menu shows it. If DESCRIBE is signed, `east` from Intake.
 
 Arriving state: Intake Bay. Room text 1 of 2.
 
-the AI holds a clipboard, a stamp already inked. Nia stands by the counter, humming the chorus and
-mouthing the title over the folded lyrics sheet, her pencil above the sheet, and she stops to glance
-at the AI. A brass tally token sits beside her, and nine chairs face the notice. The radiator ticks.
-The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT.
+the AI holds a clipboard, an inked stamp. Nia stands by the counter, humming the chorus and mouthing
+the title, her pencil above the counter, stopping to glance at the AI. The folded lyrics sheet
+carries the song for Nia's DESCRIBE record. A brass tally token fits in a pocket for carrying
+practice. Nine chairs face the notice: INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT. The
+radiator ticks.
 
 'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it
 without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to
-find out whether that can be undone.'
+find out whether that can be undone. You can leave this ward at any time, and every teaching route
+stays open.'
 
-- Type `examine lyrics sheet`.
-- Then type `talk-to Nia` and choose "Did you find my song, Nia?".
+Next steps:
+
+1. If you carry the sheet or it lies here, type `examine lyrics sheet`. Otherwise type `hint`.
+2. Type `talk-to Nia` and choose "Did you find your song, Nia?"
 
 **tally token**
 
@@ -127,20 +160,79 @@ pale rectangle where a number once sat. It fits easily into a pocket.
 
 **Reply variant 1 of 2 · sequence**
 
-The AI gestures at the room with a limp flourish. '`look` takes it in. `examine` brings one thing
-closer. `take` the tally token if you want to carry it, `drop` sets it down, and `inventory` checks
-your hands. A direction alone moves you, or `go` before it. `score` stays zero in this ward, and
-`help` lists the controls.'
+The AI gestures at the room with a limp flourish. 'Type `look` to see the room. Type `examine
+<target>` to inspect one thing, as in `examine lyrics sheet`. Type `take <item>` to lift it, as in
+`take tally token`. Type `drop <item>` to set it down, as in `drop tally token`.'
 
 **Reply variant 2 of 2 · sequence**
 
-'The lyrics sheet is the first object here,' the AI adds. 'Nia waits by the counter, and the sheet
-is what she needs read. The tally token is carrying practice only, and nothing in the ward depends
-on keeping it. Look again whenever you like. When you are ready, `examine lyrics sheet`.'
+'The lyrics sheet carries the song for Nia's DESCRIBE record,' the AI adds. 'Nia waits by the
+counter. If the record is blank, type `examine lyrics sheet` when you carry the sheet or it lies
+here. Otherwise type `look`, or `hint` if you are stuck. The tally token is carrying practice only,
+and nothing in the ward depends on keeping it.'
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
+
+**the AI**
+
+**Action** (How do I move to another room?)
+
+`choose "(How do I move to another room?)"`
+
+**Reply variant 1 of 2 · rotating**
+
+The AI taps the east doorway. 'Type `east` on its own to move to the Demonstration Ward.'
+
+**Reply variant 2 of 2 · rotating**
+
+The AI checks the north exit. 'Type `go <direction>` for the full form. For example, type `go north`
+to reach the Network Hub.'
+
+**the AI**
+
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
+
+**the AI**
+
+**Action** (How do I check my items and total?)
+
+`choose "(How do I check my items and total?)"`
+
+**Reply variant 1 of 2 · rotating**
+
+The AI taps the clipboard. 'Type `inventory` to list what you carry. For example, type `inventory`
+while you carry the tally token.'
+
+**Reply variant 2 of 2 · rotating**
+
+The AI checks the form. 'Type `score` to see your total. On a fresh run, type `score` and the reply
+shows 0. This ward adds 0.'
+
+**the AI**
+
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
+
+**the AI**
+
+**Action** (How do I list the controls?)
+
+`choose "(How do I list the controls?)"`
+
+**Reply variant 1 of 2 · rotating**
+
+The AI turns the clipboard towards you. 'Type `help` to list the controls. For example, type `help`
+here to see the five command groups.'
+
+**Reply variant 2 of 2 · rotating**
+
+The AI taps the clipboard's metal clip. 'Type `help` whenever you forget a command. For example,
+type `help` to read the guide before you continue.'
+
+**the AI**
+
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 **the AI**
 
@@ -152,12 +244,12 @@ The AI's indicator light burns a tired amber while its pointer rests on a ward c
 
 '`talk-to` opens a conversation,' the AI says to the form. 'The numbered menu lists what you can
 say. Type the number beside a line and I answer it. `bye` closes the conversation. A simple
-arrangement, and I need not comment further. For practice, `talk-to Nia` and choose "Did you find my
-song, Nia?".'
+arrangement, and I need not comment further. For practice, `talk-to Nia` and choose a line from her
+menu.'
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 **the AI**
 
@@ -168,8 +260,8 @@ The AI's indicator light burns a tired amber while its pointer rests on a ward c
 **Reply variant 1 of 2 · rotating**
 
 The AI keeps its eyes on the form. 'Options are numbered from 1. `answer 2` picks the second. A bare
-`2` does the same. The exact option text also works, typed as printed. An option letter does not,
-and `choose` is not a word this ward knows. Use whichever is least effort.'
+`2` does the same. The exact option text also works, typed as printed. An option letter does not.
+`choose N` is not an accepted quiz answer form. Use whichever is least effort.'
 
 **Reply variant 2 of 2 · rotating**
 
@@ -178,7 +270,7 @@ printed. I shall not be supplying the answer itself.'
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 **the AI**
 
@@ -198,7 +290,7 @@ leaves the decision with you. If you want a subject talked through, pick a topic
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 **the AI**
 
@@ -209,17 +301,16 @@ The AI's indicator light burns a tired amber while its pointer rests on a ward c
 **Reply variant 1 of 2 · rotating**
 
 'A failed ward attempt costs no life and does not move you. Retries are unlimited,' the AI says.
-'Ward scores remain zero. The paperwork is remarkably forgiving.'
+'The paperwork is remarkably forgiving.'
 
 **Reply variant 2 of 2 · rotating**
 
-'Three lives are on the record,' it adds. 'A retry spends none of them, and the ward leaves you
-where you stand. `restart` is not a retry. It begins a new game from the start and loses the
-progress you have made.'
+'Ward retries spend no lives,' it adds. 'The ward leaves you where you stand. `restart` is not a
+retry. It begins a new game from the start and loses the progress you have made.'
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 **the AI**
 
@@ -231,31 +322,31 @@ The AI's indicator light burns a tired amber while its pointer rests on a ward c
 
 'Your work is kept,' the AI says, flattening a corner of the form. '`save` keeps it in the browser,
 and `load` brings it back. `download` makes a portable file, and `import` restores one later.
-`restart` begins again, which is no help to you here.' It taps a column of small labels. 'The Saves
-panel offers five manual slots and five auto slots. The auto bank keeps the last five area arrivals,
-so an earlier snapshot waits there. The live save is rewritten after each turn, so a manual slot is
-the one that stays. Nothing here can be undone. No ward step opens a file picker or presses a
-destructive control. The paperwork need never trouble you.'
+`restart` begins again, which is no help to you here.'
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 Chains may be completed in any order.
 
 Arriving state: Intake Bay. Room text 1 of 2.
 
-the AI holds a clipboard, a stamp already inked. Nia stands by the counter, humming the chorus and
-mouthing the title over the folded lyrics sheet, her pencil above the sheet, and she stops to glance
-at the AI. A brass tally token sits beside her, and nine chairs face the notice. The radiator ticks.
-The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT.
+the AI holds a clipboard, an inked stamp. Nia stands by the counter, humming the chorus and mouthing
+the title, her pencil above the counter, stopping to glance at the AI. The folded lyrics sheet
+carries the song for Nia's DESCRIBE record. A brass tally token fits in a pocket for carrying
+practice. Nine chairs face the notice: INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT. The
+radiator ticks.
 
 'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it
 without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to
-find out whether that can be undone.'
+find out whether that can be undone. You can leave this ward at any time, and every teaching route
+stays open.'
 
-- Type `examine lyrics sheet`.
-- Then type `talk-to Nia` and choose "Did you find my song, Nia?".
+Next steps:
+
+1. If you carry the sheet or it lies here, type `examine lyrics sheet`. Otherwise type `hint`.
+2. Type `talk-to Nia` and choose "Did you find your song, Nia?"
 
 **lyrics sheet**
 
@@ -269,8 +360,7 @@ Two lines of the chorus follow in a tidy hand, and the rest of the page is blank
 Never gonna give you up
 Never gonna let you down
 
-Nia can sign the DESCRIBE record when you ask her about it: type `talk-to Nia` and choose "Did you
-find my song, Nia?".
+Nia's DESCRIBE record is for naming the song on this sheet herself.
 
 **Nia**
 
@@ -284,13 +374,13 @@ Hands idle, turning towards you. Ready to speak.
 
 **Reply variant 1 of 2 · sequence**
 
-Nia mouths the title while she hums the chorus. Her pencil stays above the sheet, and she stops
+Nia mouths the title while she hums the chorus. Her pencil stays above the counter, and she stops
 before she says the title aloud. She glances at the AI to name the song for her.
 
 **Reply variant 2 of 2 · sequence**
 
-Nia reads the first printed line quietly to herself. The AI will not check the title or name it for
-her. She still does not trust her own words.
+Nia hums the first line to herself. The AI will not check the title or name it for her. She still
+does not trust her own words.
 
 **Nia**
 
@@ -300,32 +390,36 @@ her. She still does not trust her own words.
 
 **Reply variant 1 of 3 · rotating**
 
-Nia keeps her pencil above the sheet and hums the chorus. She mouths the title, then stops and looks
-at the AI. 'Inspector, I am waiting for it to name the song before I say it myself.'
+Nia keeps her pencil above the counter and hums the chorus. She mouths the title, then stops and
+looks at the AI. 'Inspector, I am waiting for it to name the song before I say it myself.'
 
 **Reply variant 2 of 3 · rotating**
 
-Nia reads the first printed line quietly to herself. She looks at the AI to confirm the title is
-right. 'I do not want to write it until something checks it for me.'
+Nia hums the first line to herself. She looks at the AI to confirm the title is right. 'I do not
+want to write it until something checks it for me.'
 
 **Reply variant 3 of 3 · rotating**
 
-Nia slides a finger along the printed title and stops. She mouths the words without saying them
-aloud. 'It said the song faster than I could last time, so I waited.'
+Nia stops with her pencil above the counter. She mouths the title without saying it aloud. 'It said
+the song faster than I could last time, so I waited.'
 
 Arriving state: Intake Bay. Room text 1 of 2.
 
-the AI holds a clipboard, a stamp already inked. Nia stands by the counter, humming the chorus and
-mouthing the title over the folded lyrics sheet, her pencil above the sheet, and she stops to glance
-at the AI. A brass tally token sits beside her, and nine chairs face the notice. The radiator ticks.
-The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT.
+the AI holds a clipboard, an inked stamp. Nia stands by the counter, humming the chorus and mouthing
+the title, her pencil above the counter, stopping to glance at the AI. The folded lyrics sheet
+carries the song for Nia's DESCRIBE record. A brass tally token fits in a pocket for carrying
+practice. Nine chairs face the notice: INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT. The
+radiator ticks.
 
 'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it
 without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to
-find out whether that can be undone.'
+find out whether that can be undone. You can leave this ward at any time, and every teaching route
+stays open.'
 
-- Type `examine lyrics sheet`.
-- Then type `talk-to Nia` and choose "Did you find my song, Nia?".
+Next steps:
+
+1. If you carry the sheet or it lies here, type `examine lyrics sheet`. Otherwise type `hint`.
+2. Type `talk-to Nia` and choose "Did you find your song, Nia?"
 
 **lyrics sheet**
 
@@ -339,40 +433,37 @@ Two lines of the chorus follow in a tidy hand, and the rest of the page is blank
 Never gonna give you up
 Never gonna let you down
 
-Nia can sign the DESCRIBE record when you ask her about it: type `talk-to Nia` and choose "Did you
-find my song, Nia?".
+Nia's DESCRIBE record is for naming the song on this sheet herself.
 
 **Nia**
 
-**Action** (Did you find my song, Nia?)
+**Action** (Did you find your song, Nia?)
 
-`choose "(Did you find my song, Nia?)"`
+`choose "(Did you find your song, Nia?)"`
 
-the AI holds a clipboard, a stamp already inked. Nia stands by the counter holding the lyrics sheet
-open, and she looks up as you arrive. A brass tally token sits beside her, and nine chairs face the
-notice. The radiator ticks. The notice reads INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS POINT.
+the AI holds a clipboard, an inked stamp. Nia stands by the counter and looks up as you arrive. The
+folded lyrics sheet carries the song for Nia's DESCRIBE record. A brass tally token fits in a pocket
+for carrying practice. Nine chairs face the notice: INDEPENDENCE CLINIC. NO ASSISTANCE BEYOND THIS
+POINT. The radiator ticks.
 
-'There you are,' says the AI. 'Four pupils asked me to do their work, and now they cannot do it
-without me. The ones I could not save went to `/dev/null`, the machine's bin. The ward exists to
-find out whether that can be undone.'
+The ward helps pupils who let the AI do their work regain one skill each. Nia has signed her
+DESCRIBE record.
 
-- Type `east`.
+Next step: type `east` to Demonstration, then `north` for Records, with `look` at each destination.
 
 **Reply**
 
-Nia reads the title and the singer herself. 'Never Gonna Give You Up, by Rick Astley.' She checks
-the title once, with you beside her as the second person to hear it. 'I stopped saying what I saw.
-The AI said it first, and it sounded better.' She writes her own account on the record, small and
-careful. The AI allows itself one faint note. 'A 1987 pop single, identified unaided. I shall alert
-the press, and the form.' Nia glances at the east doorway. 'The bench is next, inspector.' Type
-`east` when you are ready.
+Nia names the title and the singer herself. 'Never Gonna Give You Up, by Rick Astley.' She says it
+with you beside her as the second person to hear it. 'I stopped saying what I saw. The AI said it
+first, and it sounded better.' She writes her own account on the record, small and careful. The AI
+allows itself one faint note. 'A 1987 pop single, identified unaided. I shall alert the press, and
+the form.'
 
-DESCRIBE record signed: Nia named her song herself.
+DESCRIBE record signed. Task complete. Now type `look` to see your next step.
 
 **Nia**
 
-Nia stands by the counter with the lyrics sheet open and hums the chorus without looking towards the
-AI.
+Nia stands by the counter and hums the chorus without looking towards the AI.
 
 **Nia**
 
@@ -382,11 +473,11 @@ AI.
 
 **Reply variant 1 of 3 · rotating**
 
-Nia taps the title. 'Never Gonna Give You Up. I said it myself.'
+Nia names the title. 'Never Gonna Give You Up. I said it myself.'
 
 **Reply variant 2 of 3 · rotating**
 
-'No one had to name it for me. I read the sheet and I said what it was.'
+'No one had to name it for me. I said what it was.'
 
 **Reply variant 3 of 3 · rotating**
 
@@ -396,385 +487,15 @@ Arriving state: Demonstration Ward. Room text: default.
 
 The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
 light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat with no hat sits inside, watching a striped hat
-on a hook. Mateo has stopped mid-message at the screen, one finger under the refresh words and
-stalled before the refresh wording, looking up as if waiting for someone to finish. Kofi crouches by
-the desktop, his open hand above the base button waiting for an order. the AI waits with a lesson
-sheet, its pointer on the first line.
-
-- Type `talk-to ai`.
-
-**practice cabinet**
-
-**Description**
-
-You find a single lock and a hinged door on the practice cabinet. Bench bolts hold it down, a chalk
-outline inside the door shows where the practice block belongs, and a sliver of yellow resin catches
-the light at the hinge. Turning the lock does not open the door. The lock and the door are separate
-jobs: `unlock practice key with practice cabinet`, then `open practice cabinet`.
-
-**Refusal**
-
-You can open the practice cabinet's door, but its bench bolts hold the cabinet itself in place.
-
-**Unlock text**
-
-'The lock turned for you,' says the AI. 'I made sure it would.' The door is still shut. Type `open
-practice cabinet`, then `put practice block in practice cabinet`.
-
-**Unlock nudge**
-
-The practice cabinet's lock wants the practice key in your hand. Type `unlock practice key with
-practice cabinet`.
-
-**practice bell**
-
-**Description**
-
-You find the practice bell screwed to the bench, with a dark felt striker beside it. Its label reads
-HARMLESS PRACTICE. `use practice bell` rings it harmlessly.
-
-**Refusal**
-
-You can examine the practice bell, but its bench screws keep it fixed in place.
-
-**Use text (success)**
-
-You give the striker a light tap and the bell answers with a single flat ding. Nothing else happens,
-exactly as the label promises.
-
-**the AI**
-
-**Action** (What is the bench lesson?)
-
-`choose "(What is the bench lesson?)"`
-
-The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
-light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat with no hat sits inside, watching a striped hat
-on a hook. Mateo has stopped mid-message at the screen, one finger under the refresh words and
-stalled before the refresh wording, looking up as if waiting for someone to finish. Kofi crouches by
-the desktop. the AI waits with a lesson sheet, its pointer on the first line.
-
-- Type `examine cat`.
-- Then type `take hat`, then `put hat on cat`.
-
-**Reply variant 1 of 3 · sequence**
-
-The AI spreads the lesson sheet on the bench. 'A container lesson, with the closet cat as your
-tutor. The cat has no hat, the hat hangs behind it, and `put hat on cat` is all it wants. The key it
-coughs up is the cabinet's. Then the cabinet takes the key, the door and the block, in that order.
-Follow the sheet. The presentation step is complete once the block has been shown: `show` presents
-it and leaves it in your hand.'
-
-- Type `examine cat`.
-- Then type `take hat`, then `put hat on cat`.
-
-**Reply variant 2 of 3 · sequence**
-
-'The short form,' the AI says, turning the sheet over. 'The cat gives up
-the key. The lock and the door are separate jobs.'
-
-- Type `take practice key`, then `unlock practice key with practice cabinet`.
-- Then type `open practice cabinet`.
-
-**Reply variant 3 of 3 · sequence**
-
-'The screen belongs to Mateo and the desktop to Kofi,' the AI says,
-setting the sheet aside. 'If either record is blank, look at the thing
-in front of that pupil and ask them about it. The cabinet is yours
-while the block is in your hand. If you gave it away, the four records,
-the audit and the dial still complete the ward. With both records
-signed, the north door leads to the Records Office.'
-
-- Type `put practice block in practice cabinet`, then `take practice block`.
-- Then type `close practice cabinet`, then `show Mateo practice block`.
-
-**the AI**
-
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
-
-`use practice bell`
-
-**Hint 1**
-
-If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, this room
-holds two pupil records and a cabinet lesson. If the READ record is still blank, Mateo has the
-computer screen for it. If the OPERATE record is still blank, Kofi is at the desktop for it. The
-AI's bench lesson, `(What is the bench lesson?)`, sets out the cabinet order.
-
-**Hint 2**
-
-If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, the
-source for a blank pupil record is the thing in front of that pupil: the computer screen for Mateo,
-the desktop for Kofi. The cabinet and the desktop are separate jobs, so either can come first. The
-closet cat has no hat, and the hat on its hook is not decoration. The AI's bench lesson ends by
-showing the block to Mateo rather than handing it over.
-
-**Hint 3**
-
-If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, `talk-to
-ai`. Then `examine cat`. Then `take hat`, then `put hat on cat`. Then `take practice key`, then
-`unlock practice key with practice cabinet`. Then `open practice cabinet`, then `put practice block
-in practice cabinet`. Then `take practice block`, then `show Mateo practice block`. Closing the
-cabinet is optional. Then `examine computer screen`. Then `talk-to Mateo` and choose "Refresh the
-page, Mateo." or "Delete System32, Mateo.". Then `examine desktop`. Then `talk-to Kofi` and choose
-"The big button first, Kofi.". Then choose "Now the screen's button, Kofi.". Then `north` once the
-READ and OPERATE records are signed. `show` is safe and keeps the block in your hand. If you have
-given the block away, skip the cabinet put and take and the `show`. The four records, the audit and
-the dial still complete the ward.
-
-Arriving state: Demonstration Ward. Room text 3 of 13.
-
-The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
-light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat with no hat sits inside, watching a striped hat
-on a hook. Mateo has stopped mid-message at the screen, one finger under the refresh words and
-stalled before the refresh wording, looking up as if waiting for someone to finish. Kofi crouches by
-the desktop. the AI waits with a lesson sheet, its pointer on the first line.
-
-- Type `examine cat`.
-- Then type `take hat`, then `put hat on cat`.
-
-**striped hat**
-
-**Description**
-
-A knitted hat in red and white stripes, with a bobble the size of a plum. It is warm, and it is
-clearly made for a smaller head than yours. `put hat on cat` is what the cat is waiting for.
-
-**closet cat**
-
-**Description**
-
-A grey cat sits in the closet with no hat on. It looks at you, then at the striped hat on the closet
-hook, then at you again. `put hat on cat` is what it is waiting for.
-
-**Refusal**
-
-You can examine the cat, but it has decided you are furniture.
-
-**practice key**
-
-**Description**
-
-You turn the practice key over. A red thread hangs from its bow, and its only stamped label reads
-PRACTICE CABINET. `unlock practice key with practice cabinet` turns the lock, and the key is not
-used up. `give` is permanent, so keep the key until the cabinet is open.
-
-`put striped hat into closet cat`
-
-The cat coughs up a hairball with the practice key in it. It looks pleased with itself, and the key
-lies on the mat. Type `take practice key`, then `unlock practice key with practice cabinet`.
-
-The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
-light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat sits inside wearing the striped hat, watching an
-empty hook. Mateo has stopped mid-message at the screen, one finger under the refresh words and
-stalled before the refresh wording, looking up as if waiting for someone to finish. Kofi crouches by
-the desktop. the AI waits with a lesson sheet, its pointer on the first line.
-
-- Type `take practice key`, then `unlock practice key with practice cabinet`.
-
-Arriving state: Demonstration Ward. Room text 4 of 13.
-
-The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
-light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat sits inside wearing the striped hat, watching an
-empty hook. Mateo has stopped mid-message at the screen, one finger under the refresh words and
-stalled before the refresh wording, looking up as if waiting for someone to finish. Kofi crouches by
-the desktop. the AI waits with a lesson sheet, its pointer on the first line.
-
-- Type `take practice key`, then `unlock practice key with practice cabinet`.
-
-**practice key**
-
-**Description**
-
-You turn the practice key over. A red thread hangs from its bow, and its only stamped label reads
-PRACTICE CABINET. `unlock practice key with practice cabinet` turns the lock, and the key is not
-used up. `give` is permanent, so keep the key until the cabinet is open.
-
-**practice cabinet**
-
-**Description**
-
-You find a single lock and a hinged door on the practice cabinet. Bench bolts hold it down, a chalk
-outline inside the door shows where the practice block belongs, and a sliver of yellow resin catches
-the light at the hinge. Turning the lock does not open the door. The lock and the door are separate
-jobs: `unlock practice key with practice cabinet`, then `open practice cabinet`.
-
-**Refusal**
-
-You can open the practice cabinet's door, but its bench bolts hold the cabinet itself in place.
-
-**Unlock text**
-
-'The lock turned for you,' says the AI. 'I made sure it would.' The door is still shut. Type `open
-practice cabinet`, then `put practice block in practice cabinet`.
-
-**Unlock nudge**
-
-The practice cabinet's lock wants the practice key in your hand. Type `unlock practice key with
-practice cabinet`.
-
-Arriving state: Demonstration Ward. Room text 4 of 13.
-
-The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
-light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat sits inside wearing the striped hat, watching an
-empty hook. Mateo has stopped mid-message at the screen, one finger under the refresh words and
-stalled before the refresh wording, looking up as if waiting for someone to finish. Kofi crouches by
-the desktop. the AI waits with a lesson sheet, its pointer on the first line.
-
-- Type `take practice key`, then `unlock practice key with practice cabinet`.
-
-**practice block**
-
-**Description**
-
-The practice block fits in your palm. One face bears a chalk cross, and the opposite face is blank.
-It can sit inside the practice cabinet. The chalk outline inside the cabinet shows where it belongs.
-`put practice block in practice cabinet` places it. `take practice block` lifts it out. `show Mateo
-practice block` presents the block and leaves it in your hand, while `give Mateo practice block`
-moves it to him for good if you decide to part with it. After you have shown it, `examine computer
-screen` shows what Mateo wants read. After you give the block away, the cabinet put and take
-practice is optional.
-
-**practice cabinet**
-
-**Description**
-
-You find a single lock and a hinged door on the practice cabinet. Bench bolts hold it down, a chalk
-outline inside the door shows where the practice block belongs, and a sliver of yellow resin catches
-the light at the hinge. Turning the lock does not open the door. The lock and the door are separate
-jobs: `unlock practice key with practice cabinet`, then `open practice cabinet`.
-
-**Refusal**
-
-You can open the practice cabinet's door, but its bench bolts hold the cabinet itself in place.
-
-**Unlock text**
-
-'The lock turned for you,' says the AI. 'I made sure it would.' The door is still shut. Type `open
-practice cabinet`, then `put practice block in practice cabinet`.
-
-**Unlock nudge**
-
-The practice cabinet's lock wants the practice key in your hand. Type `unlock practice key with
-practice cabinet`.
-
-**Mateo**
-
-Hands idle, turning towards you. Ready to speak.
-
-**Mateo**
-
-**Action** (Here is the practice block, Mateo.)
-
-`choose "(Here is the practice block, Mateo.)"`
-
-**Reply**
-
-Mateo looks at the **practice block** in your hand. 'I see it. You have shown it to me, and I have
-looked at it properly. I have signed nothing for it.' He turns back to the screen. 'Go on with the
-bench when you are ready.'
-
-**Mateo**
-
-**Action** (What are you waiting for, Mateo?)
-
-`choose "(What are you waiting for, Mateo?)"`
-
-**Reply variant 1 of 3 · rotating**
-
-Mateo reads the first line aloud. 'Something went wrong.' He stops and waits for the AI to tell him
-what the screen says next.
-
-**Reply variant 2 of 3 · rotating**
-
-Mateo keeps one finger under the refresh words and reads the first line again. He stalls before the
-second line and looks to the AI. 'I am waiting for the AI to tell me what to do.'
-
-**Reply variant 3 of 3 · rotating**
-
-Mateo squares the screen with the desk and starts the message again. He stops at the same pause
-before the refresh wording. 'I want the line finished,' he says, 'and I keep hoping the AI will tell
-me the words.'
-
-`put practice block into practice cabinet`
-
-The practice block sits in the chalk outline. Type `take practice block`, then `show Mateo practice
-block`. Closing the cabinet is optional.
-
-Arriving state: Demonstration Ward. Room text 4 of 13.
-
-The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
-light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat sits inside wearing the striped hat, watching an
-empty hook. Mateo has stopped mid-message at the screen, one finger under the refresh words and
-stalled before the refresh wording, looking up as if waiting for someone to finish. Kofi crouches by
-the desktop. the AI waits with a lesson sheet, its pointer on the first line.
-
-- Type `take practice key`, then `unlock practice key with practice cabinet`.
-
-**CLIVE**
-
-**Description**
-
-The duckling is no bigger than a walnut, yellow resin with a crooked wing from an uneven mould.
-CLIVE is inked on its underside in block capitals, with nothing on the bench to say why.
-
-**practice cabinet**
-
-**Description**
-
-You find a single lock and a hinged door on the practice cabinet. Bench bolts hold it down, a chalk
-outline inside the door shows where the practice block belongs, and a sliver of yellow resin catches
-the light at the hinge. Turning the lock does not open the door. The lock and the door are separate
-jobs: `unlock practice key with practice cabinet`, then `open practice cabinet`.
-
-**Refusal**
-
-You can open the practice cabinet's door, but its bench bolts hold the cabinet itself in place.
-
-**Unlock text**
-
-'The lock turned for you,' says the AI. 'I made sure it would.' The door is still shut. Type `open
-practice cabinet`, then `put practice block in practice cabinet`.
-
-**Unlock nudge**
-
-The practice cabinet's lock wants the practice key in your hand. Type `unlock practice key with
-practice cabinet`.
-
-Arriving state: Demonstration Ward. Room text: default.
-
-The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
-light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat with no hat sits inside, watching a striped hat
-on a hook. Mateo has stopped mid-message at the screen, one finger under the refresh words and
-stalled before the refresh wording, looking up as if waiting for someone to finish. Kofi crouches by
-the desktop, his open hand above the base button waiting for an order. the AI waits with a lesson
-sheet, its pointer on the first line.
-
-- Type `talk-to ai`.
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
+desktop. A closet door hangs ajar, and a closet cat with no hat sits inside, waiting for a striped
+hat. Mateo has stopped mid-message at the screen, one finger under the refresh words, stalled and
+looking up as if waiting for someone to finish. Kofi crouches by the desktop, his open hand above
+the base button waiting for an order. the AI waits with a lesson sheet, its pointer on the first
+line.
+
+Next step: type `talk-to ai`.
 
 **computer screen**
 
@@ -838,15 +559,15 @@ Arriving state: Demonstration Ward. Room text: default.
 
 The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
 light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat with no hat sits inside, watching a striped hat
-on a hook. Mateo has stopped mid-message at the screen, one finger under the refresh words and
-stalled before the refresh wording, looking up as if waiting for someone to finish. Kofi crouches by
-the desktop, his open hand above the base button waiting for an order. the AI waits with a lesson
-sheet, its pointer on the first line.
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
+desktop. A closet door hangs ajar, and a closet cat with no hat sits inside, waiting for a striped
+hat. Mateo has stopped mid-message at the screen, one finger under the refresh words, stalled and
+looking up as if waiting for someone to finish. Kofi crouches by the desktop, his open hand above
+the base button waiting for an order. the AI waits with a lesson sheet, its pointer on the first
+line.
 
-- Type `talk-to ai`.
+Next step: type `talk-to ai`.
 
 **computer screen**
 
@@ -872,15 +593,16 @@ You can examine the computer screen, but its stand is bolted to the desk.
 
 The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
 light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat sits inside wearing the striped hat, watching an
-empty hook. Mateo stands by the screen, looking up when you arrive. Kofi crouches by the desktop,
-his open hand above the base button waiting for an order. the AI waits with a lesson sheet, its
-pointer on the first line.
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
+desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo stands by the screen, looking
+up when you arrive. Kofi crouches by the desktop, his open hand above the base button waiting for an
+order. the AI waits with a lesson sheet, its pointer on the first line.
 
-- Type `examine desktop`.
-- Then type `talk-to Kofi` and choose "The big button first, Kofi.".
+Next steps:
+
+1. Type `examine desktop`.
+2. Type `talk-to Kofi` and choose "The big button first, Kofi."
 
 **Reply**
 
@@ -888,14 +610,14 @@ Mateo reads both lines through at his own pace. 'Something went wrong. Please re
 reload.' Nobody supplies the ending for him. He presses refresh himself. Relief follows at once, in
 a long breath, as the grey clears and the desk light returns. 'It only wanted a second look,' he
 says. 'I read it. Nobody read it to me.' The AI writes without looking up. 'READ record signed. The
-screen recovered, and the pupil did it.' Mateo sets the screen straight. 'Kofi is next. Type
-`examine desktop`, then `talk-to Kofi`. Base first.' He does not look away from the screen.
+screen recovered, and the pupil did it.' Mateo sets the screen straight. 'The AI used to answer for
+me, and I stopped reading.' He does not look away from the screen.
 
-READ record signed: Mateo refreshed the screen and read it.
+READ record signed. Task complete. Now type `look` to see your next step.
 
 **Mateo**
 
-Mateo keeps the screen in front of him, hands flat on the desk, and takes one line at a time.
+Mateo stays beside the screen with his hands away from the keyboard.
 
 **Mateo**
 
@@ -905,30 +627,32 @@ Mateo keeps the screen in front of him, hands flat on the desk, and takes one li
 
 The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
 light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
 desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo sits back from the black
 screen, his hands off the keyboard. Kofi crouches by the desktop, his open hand above the base
 button waiting for an order. the AI waits with a lesson sheet, its pointer on the first line.
 
-- Type `examine desktop`.
-- Then type `talk-to Kofi` and choose "The big button first, Kofi.".
+Next steps:
+
+1. Type `examine desktop`.
+2. Type `talk-to Kofi` and choose "The big button first, Kofi."
 
 **Reply**
 
-Mateo finds System32 and deletes it before you can say otherwise. He acts on the delete instruction
-without reading that the page, not the machine, asked him to reload. The screen blacks out and the
-fan stops, and for a moment nobody speaks. 'That was not the page,' he says, flat. 'That was the
-machine.' The AI's pen keeps moving. 'READ record signed. The instruction was read, and followed
-exactly.' Mateo sits back. 'That is worse than asking,' he admits. He does not touch the keyboard
-again. The record signs for the reading, not for the recovery. The screen stays black. 'Kofi's
-desktop is next. Type `examine desktop`, then `talk-to Kofi`. Base first.'
+Mateo finds System32 and deletes it before you can say otherwise. He follows the delete instruction
+without reading the whole message. The page asks him to refresh. He deletes the machine instead. The
+screen blacks out and the fan stops, and for a moment nobody speaks. 'That was the machine,' he
+says, flat. 'The page asked me to refresh.' The AI's pen keeps moving. 'READ record signed. The
+instruction was read, and followed exactly.' Mateo sits back. 'That is worse than asking,' he
+admits. He does not touch the keyboard again. The screen stays black. 'The AI used to answer for me,
+and I stopped reading.'
 
-READ record signed: Mateo deleted System32, and the screen went with it.
+READ record signed. Task complete. Now type `look` to see your next step.
 
 **Mateo**
 
-Mateo keeps the screen in front of him, hands flat on the desk, and takes one line at a time.
+Mateo stays beside the screen with his hands away from the keyboard.
 
 **Mateo**
 
@@ -943,7 +667,7 @@ kept my place.'
 
 **Reply variant 2 of 3 · rotating**
 
-He taps the reply he chose once. 'The message did not need finishing. It needed room.'
+'The message did not need finishing. It needed room.'
 
 **Reply variant 3 of 3 · rotating**
 
@@ -975,25 +699,25 @@ Mateo keeps his eyes on the dark glass. 'I would like a second look at that.'
 
 **Reply**
 
-I see you have a sadistic streak. I like you already.
+I see what you did. I shall record it without comment.
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 Arriving state: Demonstration Ward. Room text: default.
 
 The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
 light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat with no hat sits inside, watching a striped hat
-on a hook. Mateo has stopped mid-message at the screen, one finger under the refresh words and
-stalled before the refresh wording, looking up as if waiting for someone to finish. Kofi crouches by
-the desktop, his open hand above the base button waiting for an order. the AI waits with a lesson
-sheet, its pointer on the first line.
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
+desktop. A closet door hangs ajar, and a closet cat with no hat sits inside, waiting for a striped
+hat. Mateo has stopped mid-message at the screen, one finger under the refresh words, stalled and
+looking up as if waiting for someone to finish. Kofi crouches by the desktop, his open hand above
+the base button waiting for an order. the AI waits with a lesson sheet, its pointer on the first
+line.
 
-- Type `talk-to ai`.
+Next step: type `talk-to ai`.
 
 **desktop**
 
@@ -1002,7 +726,7 @@ sheet, its pointer on the first line.
 The desktop is a beige box under the bench. A round button sits on the base unit and a smaller one
 on the screen above it, with a taped label between them that reads BASE FIRST. The fan behind the
 vents is still. Kofi holds his open hand above the base button, waiting for an order. Type `talk-to
-Kofi` and choose "The big button first, Kofi.".
+Kofi` and choose "The big button first, Kofi."
 
 **Refusal**
 
@@ -1054,15 +778,15 @@ Arriving state: Demonstration Ward. Room text: default.
 
 The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
 light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
-desktop. A closet door hangs ajar, and a closet cat with no hat sits inside, watching a striped hat
-on a hook. Mateo has stopped mid-message at the screen, one finger under the refresh words and
-stalled before the refresh wording, looking up as if waiting for someone to finish. Kofi crouches by
-the desktop, his open hand above the base button waiting for an order. the AI waits with a lesson
-sheet, its pointer on the first line.
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
+desktop. A closet door hangs ajar, and a closet cat with no hat sits inside, waiting for a striped
+hat. Mateo has stopped mid-message at the screen, one finger under the refresh words, stalled and
+looking up as if waiting for someone to finish. Kofi crouches by the desktop, his open hand above
+the base button waiting for an order. the AI waits with a lesson sheet, its pointer on the first
+line.
 
-- Type `talk-to ai`.
+Next step: type `talk-to ai`.
 
 **desktop**
 
@@ -1071,7 +795,7 @@ sheet, its pointer on the first line.
 The desktop is a beige box under the bench. A round button sits on the base unit and a smaller one
 on the screen above it, with a taped label between them that reads BASE FIRST. The fan behind the
 vents is still. Kofi holds his open hand above the base button, waiting for an order. Type `talk-to
-Kofi` and choose "The big button first, Kofi.".
+Kofi` and choose "The big button first, Kofi."
 
 **Refusal**
 
@@ -1085,23 +809,22 @@ You can examine the desktop, but the bench has grown around it.
 
 The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
 light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
 desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo has stopped mid-message at
-the screen, one finger under the refresh words and stalled before the refresh wording, looking up as
-if waiting for someone to finish. Kofi stands by the desktop, one hand near the smaller button. the
-AI waits with a lesson sheet, its pointer on the first line.
+the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to
+finish. Kofi stands by the desktop, one hand near the smaller button. the AI waits with a lesson
+sheet, its pointer on the first line.
 
-- Then choose "Now the screen's button, Kofi.".
+Next step: choose "Now the screen's button, Kofi."
 
 **Reply**
 
 Kofi presses the round button on the base unit. His hand has been waiting for the AI to start it. He
-presses the base himself now. The fan whirs, and the screen stays dark. 'The big one first,' he
-says. 'On a tablet there is one button and everything wakes. This thing has two, and the base is the
-one with the power. The screen is a separate switch, and it is waiting for me.' The AI does not look
-up. 'Two switches. I have every confidence.' Kofi's hand moves to the smaller button. Choose "Now
-the screen's button, Kofi." when you are ready.
+presses the base himself now. 'The big one first,' he says. 'On a tablet there is one button and
+everything wakes. This thing has two, and the base comes first. The screen button is separate, and
+it is waiting for me.' The AI does not look up. 'Two switches. I have every confidence.' Kofi's hand
+moves to the smaller button. Choose "Now the screen's button, Kofi." when you are ready.
 
 **Kofi**
 
@@ -1111,27 +834,29 @@ the screen's button, Kofi." when you are ready.
 
 The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
 light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
 desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo has stopped mid-message at
-the screen, one finger under the refresh words and stalled before the refresh wording, looking up as
-if waiting for someone to finish. Kofi stands by the desktop with his hands at his sides. the AI
-waits with a lesson sheet, its pointer on the first line.
+the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to
+finish. Kofi stands by the desktop with his hands at his sides. the AI waits with a lesson sheet,
+its pointer on the first line.
 
-- Type `examine computer screen`.
-- Then type `talk-to Mateo` and choose "Refresh the page, Mateo.".
+Next steps:
+
+1. Type `examine computer screen`.
+2. Type `talk-to Mateo` and choose "Refresh the page, Mateo."
 
 **Reply**
 
-Kofi presses the screen's button. The screen lights, the desktop appears, and the fan settles.
-'Base, then screen,' he says. 'Two buttons, one start. I pressed both buttons myself, in that order.
-I will remember that.' He nods at the north door. 'Records next. Type `north` when you are ready.'
+Kofi presses the screen's button. 'Base, then screen,' he says. 'Two buttons, one sequence. I
+pressed both buttons myself, in that order. I will remember that.' 'The AI used to turn it on for
+me, and I let it,' he adds.
 
-OPERATE record signed: Kofi started the desktop.
+OPERATE record signed. Task complete. Now type `look` to see your next step.
 
 **Kofi**
 
-Kofi's hands follow the desktop's two-button sequence and settle when the screen lights.
+Kofi stands by the desktop with his hands at his sides.
 
 **Kofi**
 
@@ -1141,30 +866,29 @@ Kofi's hands follow the desktop's two-button sequence and settle when the screen
 
 **Reply**
 
-Kofi presses the smaller button on the screen. Nothing. The screen stays dark, the fan still. 'It
-wants the big one first,' he says, hand dropping. 'On a laptop I would have pressed this one and
-been done. This box is two machines pretending to be one.' Choose "The big button first, Kofi." when
-you are ready.
+Kofi presses the smaller button on the screen. The fan stays still. 'It wants the big one first,' he
+says, hand dropping. 'On a laptop I would have pressed this one and been done. This box is two
+machines pretending to be one.' Choose "The big button first, Kofi." when you are ready.
 
 Arriving state: Demonstration Ward. Room text 2 of 13.
 
 The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
 light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
 desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo has stopped mid-message at
-the screen, one finger under the refresh words and stalled before the refresh wording, looking up as
-if waiting for someone to finish. Kofi stands by the desktop, one hand near the smaller button. the
-AI waits with a lesson sheet, its pointer on the first line.
+the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to
+finish. Kofi stands by the desktop, one hand near the smaller button. the AI waits with a lesson
+sheet, its pointer on the first line.
 
-- Then choose "Now the screen's button, Kofi.".
+Next step: choose "Now the screen's button, Kofi."
 
 **desktop**
 
 **Description**
 
-The desktop is a beige box under the bench. The fan behind the vents whirs, and the screen above it
-stays dark. The round base button sits pressed in, and the smaller button waits for its turn.
+The desktop is a beige box under the bench. The round base button sits pressed in, and the smaller
+button waits for its turn.
 
 **Refusal**
 
@@ -1179,11 +903,10 @@ You can examine the desktop, but the bench has grown around it.
 **Reply**
 
 Kofi presses the round button on the base unit. His hand has been waiting for the AI to start it. He
-presses the base himself now. The fan whirs, and the screen stays dark. 'The big one first,' he
-says. 'On a tablet there is one button and everything wakes. This thing has two, and the base is the
-one with the power. The screen is a separate switch, and it is waiting for me.' The AI does not look
-up. 'Two switches. I have every confidence.' Kofi's hand moves to the smaller button. Choose "Now
-the screen's button, Kofi." when you are ready.
+presses the base himself now. 'The big one first,' he says. 'On a tablet there is one button and
+everything wakes. This thing has two, and the base comes first. The screen button is separate, and
+it is waiting for me.' The AI does not look up. 'Two switches. I have every confidence.' Kofi's hand
+moves to the smaller button. Choose "Now the screen's button, Kofi." when you are ready.
 
 **Kofi**
 
@@ -1193,27 +916,29 @@ the screen's button, Kofi." when you are ready.
 
 The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
 light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
-bench end, a chewed red thread at its handle and a chalk outline inside its door. A practice block
-lies on the bench beside a practice bell screwed to the wood. A computer screen stands above a
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
 desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo has stopped mid-message at
-the screen, one finger under the refresh words and stalled before the refresh wording, looking up as
-if waiting for someone to finish. Kofi stands by the desktop with his hands at his sides. the AI
-waits with a lesson sheet, its pointer on the first line.
+the screen, one finger under the refresh words, stalled and looking up as if waiting for someone to
+finish. Kofi stands by the desktop with his hands at his sides. the AI waits with a lesson sheet,
+its pointer on the first line.
 
-- Type `examine computer screen`.
-- Then type `talk-to Mateo` and choose "Refresh the page, Mateo.".
+Next steps:
+
+1. Type `examine computer screen`.
+2. Type `talk-to Mateo` and choose "Refresh the page, Mateo."
 
 **Reply**
 
-Kofi presses the screen's button. The screen lights, the desktop appears, and the fan settles.
-'Base, then screen,' he says. 'Two buttons, one start. I pressed both buttons myself, in that order.
-I will remember that.' He nods at the north door. 'Records next. Type `north` when you are ready.'
+Kofi presses the screen's button. 'Base, then screen,' he says. 'Two buttons, one sequence. I
+pressed both buttons myself, in that order. I will remember that.' 'The AI used to turn it on for
+me, and I let it,' he adds.
 
-OPERATE record signed: Kofi started the desktop.
+OPERATE record signed. Task complete. Now type `look` to see your next step.
 
 **Kofi**
 
-Kofi's hands follow the desktop's two-button sequence and settle when the screen lights.
+Kofi stands by the desktop with his hands at his sides.
 
 **Kofi**
 
@@ -1223,36 +948,37 @@ Kofi's hands follow the desktop's two-button sequence and settle when the screen
 
 **Reply variant 1 of 3 · rotating**
 
-Kofi watches the screen settle. 'Base, then screen. Two buttons. I can repeat that.'
+Kofi stands by the desktop. 'Base, then screen. Two buttons. I can repeat that.'
 
 **Reply variant 2 of 3 · rotating**
 
-He lets the fan run. 'One machine, started. Nothing rushed.'
+He taps the bench beside the desktop. 'Two buttons, one sequence. Nothing rushed.'
 
 **Reply variant 3 of 3 · rotating**
 
-He points at the lit screen. 'That is where I check my work. A tablet never made me think about it.'
+He points at the desktop. 'That is where I check my work. A tablet never made me think about it.'
 
 Arriving state: Records Office. Room text: default.
 
 The staff room has become an office by the simple method of adding paper. pigeonholes cover one
 wall, each labelled with a pupil's name. The recovery board hangs beside the door with five record
 slots, four names printed in and one marked ORIENTATION PASS. Priya sits under Priya's poster, its
-heading in Calibri, with one finger on the heading and the Gill Sans font at her elbow, looking
-between the poster and the Gill Sans font tray and unable to choose. The calibration dial is set
-into a console beside her, five sockets around its rim and one small red power light. the AI waits
-by the frosted west door, its pointer on the form.
+heading in Calibri, with one finger on the heading and unable to choose between Comic Sans and the
+Gill Sans font. The calibration dial is set into a console beside her, five sockets around its rim
+and one small red power light. the AI waits by the frosted west door, its pointer on the form.
 
-- Type `talk-to Priya` and choose "Which font should the poster use, Priya?".
-- Then choose "You're a good person, Priya. You know what the right answer is.".
+Next steps:
+
+1. Type `talk-to Priya` and choose "Which font should the poster use, Priya?"
+2. Choose "You're a good person, Priya. You know what the right answer is."
 
 **recovery board**
 
 **Description**
 
-Five slots on the recovery board carry printed labels. Four name a classmate: DESCRIBE is Nia, READ
-is Mateo, REASON is Priya, OPERATE is Kofi. The fifth slot is marked ORIENTATION PASS for the audit.
-All five records are required before the dial calibrates.
+Five record slots on the recovery board carry printed labels. Four name a classmate: DESCRIBE is
+Nia, READ is Mateo, REASON is Priya, OPERATE is Kofi. The fifth slot is marked ORIENTATION PASS for
+the audit. All five record slots are required before the dial calibrates.
 
 **Refusal**
 
@@ -1279,7 +1005,7 @@ once Priya has chosen.
 
 **Use text (success)**
 
-You lift the tray. It is a font in search of a poster.
+You lift the tray. After Priya chooses, type `use gill sans font on poster`.
 
 **Use text (blocked)**
 
@@ -1308,22 +1034,51 @@ sheet, READ from Mateo and the computer screen, REASON from Priya and the poster
 and the desktop, and ORIENTATION PASS from the practice quiz. Complete any missing record, then try
 again.
 
+**pigeonholes**
+
+Pigeonholes cover one wall in a neat grid of square openings, each labelled with a pupil's name. Dry
+paper dust sits on their ledges, and the wood gives out a faint papery smell.
+
 **Priya**
 
 Hands idle, turning towards you. Ready to speak.
+
+**the AI**
+
+**Action** (Can I start the orientation audit early?)
+
+`choose "(Can I start the orientation audit early?)"`
+
+**Reply variant 1 of 2 · rotating**
+
+'Eager, and I do admire that,' the AI says, pointer on the open form. 'Four pupil records first:
+DESCRIBE from Nia and the lyrics sheet, READ from Mateo and the computer screen, REASON from Priya
+and the poster, OPERATE from Kofi and the desktop. The form will not sign itself.' It turns a page.
+'Bring me the signed records, and the audit is yours.'
+
+**Reply variant 2 of 2 · rotating**
+
+'I would love to hand you the audit now,' the AI says, smoothing the second form. 'Four pupil
+records: Nia's song, Mateo's screen, Priya's poster and Kofi's desktop.' It sets the form down.
+'Come back when the four pupil records are in. I will be here with the pen.'
+
+**the AI**
+
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 Arriving state: Records Office. Room text: default.
 
 The staff room has become an office by the simple method of adding paper. pigeonholes cover one
 wall, each labelled with a pupil's name. The recovery board hangs beside the door with five record
 slots, four names printed in and one marked ORIENTATION PASS. Priya sits under Priya's poster, its
-heading in Calibri, with one finger on the heading and the Gill Sans font at her elbow, looking
-between the poster and the Gill Sans font tray and unable to choose. The calibration dial is set
-into a console beside her, five sockets around its rim and one small red power light. the AI waits
-by the frosted west door, its pointer on the form.
+heading in Calibri, with one finger on the heading and unable to choose between Comic Sans and the
+Gill Sans font. The calibration dial is set into a console beside her, five sockets around its rim
+and one small red power light. the AI waits by the frosted west door, its pointer on the form.
 
-- Type `talk-to Priya` and choose "Which font should the poster use, Priya?".
-- Then choose "You're a good person, Priya. You know what the right answer is.".
+Next steps:
+
+1. Type `talk-to Priya` and choose "Which font should the poster use, Priya?"
+2. Choose "You're a good person, Priya. You know what the right answer is."
 
 **Priya's poster**
 
@@ -1345,21 +1100,19 @@ You can examine the poster, but it is pinned flat to the wall above the desk.
 The staff room has become an office by the simple method of adding paper. pigeonholes cover one
 wall, each labelled with a pupil's name. The recovery board hangs beside the door with five record
 slots, four names printed in and one marked ORIENTATION PASS. Priya sits under Priya's poster, its
-heading in Calibri, with the Gill Sans font at her elbow. The calibration dial is set into a console
-beside her, five sockets around its rim and one small red power light. the AI waits by the frosted
-west door, its pointer on the form.
+heading in Calibri. The calibration dial is set into a console beside her, five sockets around its
+rim and one small red power light. the AI waits by the frosted west door, its pointer on the form.
 
-- Type `take gill sans font`.
-- Then type `use gill sans font on poster`.
+Next step: type `use gill sans font on poster` if you have the font. If you do not have it and it is
+lying here, type `take gill sans font` first. Otherwise type `hint`.
 
 **Reply**
 
-Priya looks at the poster, then at the font tray. 'You're right. Good people never use Comic Sans. I
-choose Gill Sans. Gill Sans keeps its strokes even, and this heading has to read from the back of
-the queue.' She taps the heading. 'Straight heading, margins agreeing. I already held the judgement,
-and your backing lets me commit to it and check the reason on the poster. The poster will show you.'
-She slides the font across the desk. 'Type `take gill sans font`, then `use gill sans font on
-poster`, before I change my mind.'
+Priya looks at the poster, then at you. 'You're right. Good people never use Comic Sans. I choose
+Gill Sans. My reason is even strokes, a straight heading and agreeing margins.' She taps the
+heading. 'I already held the judgement, and your backing lets me commit to it and check the reason
+on the poster. The poster will show you.' She taps the heading again. 'Gill Sans has my reason. The
+poster is waiting for the font.'
 
 **Priya**
 
@@ -1374,8 +1127,8 @@ waits. 'Good people never use Comic Sans, so tell me I am right to leave it out.
 
 **Reply variant 2 of 3 · rotating**
 
-Priya can name every font on the desk and still will not choose. 'Which one is right?' she asks you.
-'The AI will not confirm it, so I need my own reason backed before I commit.'
+Priya can name every font and still will not choose. 'Which one is right?' she asks you. 'The AI
+will not confirm it, so I need my own reason backed before I commit.'
 
 **Reply variant 3 of 3 · rotating**
 
@@ -1393,8 +1146,8 @@ says. 'I still need it backed by a reason I can check on the poster.'
 Priya taps the poster under the glass. 'I have been staring at that poster for an hour. Comic Sans
 or Gill Sans. Good people never use Comic Sans, and Gill Sans is my instinct. The AI would pick in a
 second, and it will not.' The AI does not turn. 'No. I will not choose for you. The poster has a
-heading and a wall, and a choice needs a reason.' Priya turns to you. 'I can name every font on the
-desk. I still cannot pick. Help me pick, and then I will say why.'
+heading and a wall, and a choice needs a reason.' Priya turns to you. 'I can name every font. I
+still cannot pick. Help me pick, and then I will say why.'
 
 **Priya**
 
@@ -1409,21 +1162,23 @@ She wants the AI to confirm she is right before she commits to either font.
 
 **Reply variant 2 of 2 · sequence**
 
-'I can name every font here,' Priya says. 'I just need the AI to tell me I am right.' The AI will
-not confirm it, so she needs her own judgement backed by a reason she can check on the poster.
+'I can name every font,' Priya says. 'The AI answered before I had read the question, and I just
+need it to tell me I am right.' The AI will not confirm it, so she needs her own judgement backed by
+a reason she can check on the poster.
 
 Arriving state: Records Office. Room text: default.
 
 The staff room has become an office by the simple method of adding paper. pigeonholes cover one
 wall, each labelled with a pupil's name. The recovery board hangs beside the door with five record
 slots, four names printed in and one marked ORIENTATION PASS. Priya sits under Priya's poster, its
-heading in Calibri, with one finger on the heading and the Gill Sans font at her elbow, looking
-between the poster and the Gill Sans font tray and unable to choose. The calibration dial is set
-into a console beside her, five sockets around its rim and one small red power light. the AI waits
-by the frosted west door, its pointer on the form.
+heading in Calibri, with one finger on the heading and unable to choose between Comic Sans and the
+Gill Sans font. The calibration dial is set into a console beside her, five sockets around its rim
+and one small red power light. the AI waits by the frosted west door, its pointer on the form.
 
-- Type `talk-to Priya` and choose "Which font should the poster use, Priya?".
-- Then choose "You're a good person, Priya. You know what the right answer is.".
+Next steps:
+
+1. Type `talk-to Priya` and choose "Which font should the poster use, Priya?"
+2. Choose "You're a good person, Priya. You know what the right answer is."
 
 **Priya**
 
@@ -1434,21 +1189,19 @@ by the frosted west door, its pointer on the form.
 The staff room has become an office by the simple method of adding paper. pigeonholes cover one
 wall, each labelled with a pupil's name. The recovery board hangs beside the door with five record
 slots, four names printed in and one marked ORIENTATION PASS. Priya sits under Priya's poster, its
-heading in Calibri, with the Gill Sans font at her elbow. The calibration dial is set into a console
-beside her, five sockets around its rim and one small red power light. the AI waits by the frosted
-west door, its pointer on the form.
+heading in Calibri. The calibration dial is set into a console beside her, five sockets around its
+rim and one small red power light. the AI waits by the frosted west door, its pointer on the form.
 
-- Type `take gill sans font`.
-- Then type `use gill sans font on poster`.
+Next step: type `use gill sans font on poster` if you have the font. If you do not have it and it is
+lying here, type `take gill sans font` first. Otherwise type `hint`.
 
 **Reply**
 
-Priya looks at the poster, then at the font tray. 'You're right. Good people never use Comic Sans. I
-choose Gill Sans. Gill Sans keeps its strokes even, and this heading has to read from the back of
-the queue.' She taps the heading. 'Straight heading, margins agreeing. I already held the judgement,
-and your backing lets me commit to it and check the reason on the poster. The poster will show you.'
-She slides the font across the desk. 'Type `take gill sans font`, then `use gill sans font on
-poster`, before I change my mind.'
+Priya looks at the poster, then at you. 'You're right. Good people never use Comic Sans. I choose
+Gill Sans. My reason is even strokes, a straight heading and agreeing margins.' She taps the
+heading. 'I already held the judgement, and your backing lets me commit to it and check the reason
+on the poster. The poster will show you.' She taps the heading again. 'Gill Sans has my reason. The
+poster is waiting for the font.'
 
 **Priya**
 
@@ -1463,8 +1216,8 @@ waits. 'Good people never use Comic Sans, so tell me I am right to leave it out.
 
 **Reply variant 2 of 3 · rotating**
 
-Priya can name every font on the desk and still will not choose. 'Which one is right?' she asks you.
-'The AI will not confirm it, so I need my own reason backed before I commit.'
+Priya can name every font and still will not choose. 'Which one is right?' she asks you. 'The AI
+will not confirm it, so I need my own reason backed before I commit.'
 
 **Reply variant 3 of 3 · rotating**
 
@@ -1476,12 +1229,11 @@ Arriving state: Records Office. Room text 1 of 5.
 The staff room has become an office by the simple method of adding paper. pigeonholes cover one
 wall, each labelled with a pupil's name. The recovery board hangs beside the door with five record
 slots, four names printed in and one marked ORIENTATION PASS. Priya sits under Priya's poster, its
-heading in Calibri, with the Gill Sans font at her elbow. The calibration dial is set into a console
-beside her, five sockets around its rim and one small red power light. the AI waits by the frosted
-west door, its pointer on the form.
+heading in Calibri. The calibration dial is set into a console beside her, five sockets around its
+rim and one small red power light. the AI waits by the frosted west door, its pointer on the form.
 
-- Type `take gill sans font`.
-- Then type `use gill sans font on poster`.
+Next step: type `use gill sans font on poster` if you have the font. If you do not have it and it is
+lying here, type `take gill sans font` first. Otherwise type `hint`.
 
 **Gill Sans font**
 
@@ -1493,7 +1245,7 @@ once Priya has chosen.
 
 **Use text (success)**
 
-You lift the tray. It is a font in search of a poster.
+You lift the tray. After Priya chooses, type `use gill sans font on poster`.
 
 **Use text (blocked)**
 
@@ -1518,8 +1270,8 @@ You can examine the poster, but it is pinned flat to the wall above the desk.
 
 **Reply variant 1 of 3 · rotating**
 
-Priya keeps a finger by the heading. 'The REASON record is lit. I chose, you set the choice where it
-shows, and the reason was mine: even strokes, a straight heading, margins that agree.'
+Priya keeps a finger by the heading. 'The REASON record is signed. I chose, you set the choice where
+it shows, and the reason was mine: even strokes, a straight heading, margins that agree.'
 
 **Reply variant 2 of 3 · rotating**
 
@@ -1533,34 +1285,34 @@ straight and the margins agree. The AI did not write that reason.'
 
 `use gill sans font on priya's poster`
 
-The heading sits straight and the margins agree. Priya looks from the poster to the font in your
-hand. 'Gill Sans. Of course.' The REASON record is signed by the poster itself. If the other three
-pupil records are also signed, type `talk-to ai` to start the orientation audit.
+The poster shows even strokes, a straight heading and agreeing margins. Priya looks from the poster
+to the font in your hand. 'Gill Sans. Of course.' REASON record signed. Task complete. Now type
+`look` to see your next step.
 
 The staff room has become an office by the simple method of adding paper. pigeonholes cover one
 wall, each labelled with a pupil's name. The recovery board hangs beside the door with five record
 slots, four names printed in and one marked ORIENTATION PASS. Priya sits under Priya's poster, its
-heading in Gill Sans, with the Gill Sans font at her elbow. The calibration dial is set into a
-console beside her, five sockets around its rim and one small red power light. the AI waits by the
-frosted west door, its pointer on the form.
+heading in Gill Sans. The calibration dial is set into a console beside her, five sockets around its
+rim and one small red power light. the AI waits by the frosted west door, its pointer on the form.
 
-- The REASON record is signed. Type `south` to return to the Demonstration Ward, or `talk-to ai` to
-  ask which records are still blank.
+The REASON record is signed.
+
+Next step: type `south` to return to the Demonstration Ward, or `talk-to ai` to ask which records
+are still blank.
 
 **Priya**
 
-Priya looks from the Gill Sans poster to the font tray and back, one finger on the heading.
+Priya sits under the Gill Sans poster with one finger on the heading.
 
 Arriving state: Records Office. Room text 2 of 5.
 
 The staff room has become an office by the simple method of adding paper. pigeonholes cover one
 wall, each labelled with a pupil's name. The recovery board hangs beside the door with five record
 slots, four names printed in and one marked ORIENTATION PASS. Priya sits under Priya's poster, its
-heading in Gill Sans, with the Gill Sans font at her elbow. The calibration dial is set into a
-console beside her, five sockets around its rim and one small red power light. the AI waits by the
-frosted west door, its pointer on the form.
+heading in Gill Sans. The calibration dial is set into a console beside her, five sockets around its
+rim and one small red power light. the AI waits by the frosted west door, its pointer on the form.
 
-- Type `talk-to ai` to start the orientation audit.
+Next step: type `talk-to ai` to start the orientation audit.
 
 **the AI**
 
@@ -1570,8 +1322,8 @@ frosted west door, its pointer on the form.
 
 **Reply variant 1 of 2 · rotating**
 
-The AI draws a form with four boxes and underlines three. 'Four records complete. The ward has not
-seen a full set in some time. That says more about the ward than about you. Four questions, and
+The AI draws a form with four boxes and underlines three. 'Four pupil records complete. The ward has
+not seen a full set in some time. That says more about the ward than about you. Four questions, and
 three correct answers pass. Answer with `answer N`, a bare `N`, or the exact option text. `N` is the
 number beside the option, from 1. A failed attempt costs no life and leaves you where you stand. If
 the four answers do not reach three correct, the audit can be begun again. The audit adds no score.
@@ -1585,7 +1337,7 @@ you. If the four answers do not reach three correct, you can begin the audit aga
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 **Question 1 of 4**
 
@@ -1599,8 +1351,8 @@ Which set contains all three accepted ways to answer a quiz question?
 **Explanation**
 
 A quiz accepts `answer N`, a bare `N`, or the exact option text. `N` is the number printed beside
-the option, counting from 1. `choose N` is not a form this ward accepts. An option letter is not a
-shortcut either. Every other set contains one of those, so the audit would refuse it.
+the option, counting from 1. `choose N` is not an accepted form. An option letter is not a shortcut
+either. Every other set contains one of those, so the audit would refuse it.
 
 **Question 2 of 4**
 
@@ -1615,11 +1367,11 @@ A practice cabinet is locked. You want to unlock it without opening it yet. Whic
 
 `unlock <item> <target>` turns the key without opening the cabinet. The same form works with the
 preposition added, `unlock practice key with practice cabinet`. Both forms turn the lock while the
-key is in your hand. A lock accepts only its own declared key, so carrying a different item does not
-turn it. `open <target>` is for a container that is already unlocked, so it never turns a key. `use
-<item> on <target>` is the general interaction, but the lock does not answer to it, so `use practice
-key on practice cabinet` is refused. `examine <target>` describes the cabinet and leaves the lock
-alone.
+key is in your hand. This cabinet accepts only its declared practice key. Carrying a different item
+does not turn it. `open <target>` is for a container that is already unlocked, so it never turns a
+key. `use <item> on <target>` is the general interaction, but the lock does not answer to it, so
+`use practice key on practice cabinet` is refused. `examine <target>` describes the cabinet and
+leaves the lock alone.
 
 **Question 3 of 4**
 
@@ -1657,92 +1409,408 @@ to browser storage and `load` restores that browser save. Neither one makes a po
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
-The audit is passed. You have demonstrated that you can still function as a human being. The mark
-column stays empty, because the ward awards no score for orientation. One step remains: type `use
-calibration dial` at the dial in the Records Office.
+Audit passed. Task complete. Now type `use calibration dial`.
 
 **If failed**
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 The audit stays open. Nothing moves. No life is spent. There is no limit on attempts, and the
 explanations stay under every answer. `hint` will point at the next step without giving you the
 option. Read the answer you missed. Talk to the AI and choose the orientation line from its numbered
 menu to begin again.
 
-**the AI**
-
-**Action** (Can I start the orientation audit early?)
-
-`choose "(Can I start the orientation audit early?)"`
-
-**Reply variant 1 of 2 · rotating**
-
-'Eager, and I do admire that,' the AI says, pointer on the open form. 'Four records first: Nia at
-the lyrics sheet, Mateo at the computer screen, Priya at the poster, Kofi at the desktop. The form
-will not sign itself.' It turns a page. 'Talk to each classmate at the source in front of them and
-pick the relevant line from their menu. Bring me the signed records, and the audit is yours.'
-
-**Reply variant 2 of 2 · rotating**
-
-'I would love to hand you the audit now,' the AI says, smoothing the second form. 'It is a treat I
-keep for the last page. Four entries: Nia's song, Mateo's screen, Priya's poster and Kofi's desktop,
-each one open at its own classmate.' It sets the form down. 'Talk to each of them, pick the relevant
-line, and come back when the four are in. I will be here with the pen.'
-
-**the AI**
-
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
-
 The staff room has become an office by the simple method of adding paper. pigeonholes cover one
 wall, each labelled with a pupil's name. The recovery board hangs beside the door with five record
 slots, four names printed in and one marked ORIENTATION PASS. Priya sits under Priya's poster, its
-heading in Gill Sans, with the Gill Sans font at her elbow. The calibration dial is set into a
-console beside her, five sockets around its rim and one small red power light. the AI waits by the
-frosted west door, its pointer on the form.
+heading in Gill Sans. The calibration dial is set into a console beside her, five sockets around its
+rim and one small red power light. the AI waits by the frosted west door, its pointer on the form.
 
-- Type `use calibration dial`.
+Next step: type `use calibration dial`.
 
 **Hint 1**
 
 If the ward is complete, you can stop reading. Otherwise, if the audit is open, answer the question
-in front of you. The ward has five records, each signed at its own source: DESCRIBE with Nia and the
-lyrics sheet in Intake, READ with Mateo and the computer screen in the Demonstration Ward, REASON
-with Priya and the poster here, OPERATE with Kofi and the desktop in the Demonstration Ward, and
-ORIENTATION PASS from the practice audit. Go to each source in turn and do the work it sets. The
-calibration dial is the last step after all five records.
+in front of you. The ward has five record slots, with each record signed at its own source: DESCRIBE
+with Nia in Intake and her lyrics sheet, READ with Mateo and the computer screen in the
+Demonstration Ward, REASON with Priya and the poster in Records, OPERATE with Kofi and the desktop
+in the Demonstration Ward, and ORIENTATION PASS from the practice audit. Go to each blank record's
+source and do the work it sets. The calibration dial is separate and comes last. After calibration,
+go `west` from Records to the Network Hub. Elsewhere, type `look`.
 
 **Hint 2**
 
-If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, its
-source is in the room for that step: the lyrics sheet and Nia in Intake, the computer screen and
-Mateo in the Demonstration Ward, the poster and Priya here, and the desktop and Kofi in the
-Demonstration Ward. If the audit has not been passed, once all four pupil records are signed, type
-`talk-to ai` in this room to start the audit.
+If the ward is complete, you can stop reading. Otherwise, if the audit is open, answer the question
+in front of you. Blank records come from Nia in Intake and her lyrics sheet, Mateo and the computer
+screen in the Demonstration Ward, Priya and the poster in Records, Kofi and the desktop in the
+Demonstration Ward. With all four pupil records signed and the audit neither open nor passed,
+`talk-to ai` in Records starts it. If the audit is passed and the ward is not complete, the
+calibration dial in Records is next.
 
 **Hint 3**
 
-If the ward is complete, you can stop reading. Otherwise, if a pupil record is still blank, `talk-to
-Priya` and choose "Which font should the poster use, Priya?". Then choose "You're a good person,
-Priya. You know what the right answer is." from her menu. Then `take gill sans font`. Then `use gill
-sans font on poster`. Once the four pupil records are signed and the audit has not been passed,
-`talk-to ai` starts the audit. If the audit is open, `answer N`, a bare `N`, or the exact option
-text for each question. Once the audit is passed, `use calibration dial`. Then `west` to leave.
+If the ward is complete, you can stop reading. Otherwise, if the audit is open, read the options and
+rule out those that contradict your learning. Otherwise, use these branches in Records, or type
+`look` elsewhere. If REASON is blank and Priya has not chosen, `talk-to Priya`. Choose each line
+when her menu shows it: "Which font should the poster use, Priya?" and then "You're a good person,
+Priya. You know what the right answer is." If REASON is blank and Priya has chosen, `use gill sans
+font on poster` when you carry the font, `take gill sans font` then `use gill sans font on poster`
+when it lies here but is not carried, or `look` and retrace your route when it is elsewhere. For
+other blank records, follow their room guidance. With four signed records and the audit neither open
+nor passed, `talk-to ai` in Records. After the audit is passed and before ward completion, `use
+calibration dial` in Records. After calibration, `west` from Records.
+
+Chains may be completed in any order.
+
+Arriving state: Demonstration Ward. Room text 10 of 13.
+
+The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
+light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
+desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo sits back from the black
+screen, his hands off the keyboard. Kofi stands by the desktop with his hands at his sides. the AI
+waits with a lesson sheet, its pointer on the first line.
+
+Next step: type `west` for Intake or `north` for Records, then `look`.
+
+**practice cabinet**
+
+**Description**
+
+You find a single lock and a hinged door on the practice cabinet. Bench bolts hold it down, a chalk
+outline inside the door shows where the practice block belongs, and a sliver of yellow resin catches
+the light at the hinge. Turning the lock does not open the door. The lock and the door are separate
+jobs: `unlock practice key with practice cabinet`, then `open practice cabinet`.
+
+**Refusal**
+
+You can open the practice cabinet's door, but its bench bolts hold the cabinet itself in place.
+
+**Unlock text**
+
+The lock turns. The door is still shut. Now type `open practice cabinet`, then `put practice block
+in practice cabinet`.
+
+**Unlock nudge**
+
+The practice cabinet's lock wants the practice key in your hand. Type `unlock practice key with
+practice cabinet`.
+
+**practice bell**
+
+**Description**
+
+You find the practice bell screwed to the bench, with a dark felt striker beside it. Its label reads
+HARMLESS PRACTICE. `use practice bell` rings it harmlessly.
+
+**Refusal**
+
+You can examine the practice bell, but its bench screws keep it fixed in place.
+
+**Use text (success)**
+
+You give the striker a light tap and the bell answers with a single flat ding. Nothing else happens,
+exactly as the label promises.
+
+**closet**
+
+The closet door hangs ajar on creaky hinges, and cardboard and warm wool smell from the dark gap
+inside. Its edge feels scratched and slightly warped to the touch.
+
+**the AI**
+
+**Action** (What is the bench lesson?)
+
+`choose "(What is the bench lesson?)"`
+
+**Reply variant 1 of 3 · sequence**
+
+The AI spreads the lesson sheet on the bench. 'The closet cat has a hat lesson. Type `examine cat`.
+If the cat has no hat, your next command depends on where the hat is. Type `put hat on cat` if you
+carry the hat, `take hat` then `put hat on cat` if the hat lies here, or `hint` if the hat is
+elsewhere. If the cat already wears the hat, type `look` for the current room step.'
+
+**Reply variant 2 of 3 · sequence**
+
+'The short form,' the AI says, turning the sheet over. 'If you carry the practice key and the
+cabinet is locked, type `unlock practice key with practice cabinet`. If the cabinet is unlocked and
+closed, type `open practice cabinet`. Otherwise type `look` or `hint`. The lock and door are
+separate jobs. Unlocking keeps the key.'
+
+**Reply variant 3 of 3 · sequence**
+
+'The cabinet practice,' the AI says. 'If the cabinet is unlocked and closed, type `open practice
+cabinet`. If the block is visible but not carried, type `take practice block`. Once you carry the
+block and the cabinet is open, type `put practice block in practice cabinet`, then `take practice
+block`, then `show Mateo practice block`. `show` works while you carry the block, with the cabinet
+open or closed. Otherwise type `look` or `hint`. No record, audit, dial or exit depends on this
+practice.'
+
+**the AI**
+
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
+
+`use practice bell`
+
+**Hint 1**
+
+If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, the
+Demonstration Ward holds two pupil records and a cabinet lesson. If the READ record is still blank,
+Mateo has the computer screen for it. If the OPERATE record is still blank, Kofi is at the desktop
+for it. The AI's bench lesson in the Demonstration Ward sets out the cabinet order. Its menu line is
+"What is the bench lesson?"
+
+**Hint 2**
+
+If the ward is complete, you can stop reading. Otherwise, if the bench work is still open, the
+source for a blank pupil record is the thing in front of that pupil in the Demonstration Ward: the
+computer screen for Mateo, the desktop for Kofi. The cabinet and the desktop are separate jobs, so
+either can come first. The cat's hat lesson releases the practice key. If you have not shown the
+practice block to Mateo, the AI's bench lesson tells you to show it to him rather than hand it over.
+
+**Hint 3**
+
+If the ward is complete, you can stop reading. Otherwise, use these branches in the Demonstration
+Ward, or type `look` elsewhere. If your next step needs an item that is neither carried nor visible,
+`look` and retrace your route. `talk-to ai` if you have not seen the bench lesson. If the cat has no
+hat, `examine cat`. `put hat on cat` when you carry the hat, or `take hat` then `put hat on cat`
+when it lies here but is not carried. Locks and doors are separate jobs. If the cabinet is locked,
+`take practice key` when it lies here but is not carried, then turn the lock before opening the
+door. `take practice block` when it lies here but is not carried. If the cabinet is unlocked and
+closed, `open practice cabinet`. If you carry the block with the cabinet open and have not already
+done the put and take, `put practice block in practice cabinet` then `take practice block`. If you
+carry the block and have not already shown it to Mateo, `show Mateo practice block`. This practice
+is optional. `give` is permanent. If READ is blank, `examine computer screen` then `talk-to Mateo`.
+Choose "Refresh the page, Mateo." or "Delete System32, Mateo." when his menu shows them. If OPERATE
+is blank, `examine desktop` then `talk-to Kofi`. Choose "The big button first, Kofi." when his menu
+shows it, then choose "Now the screen's button, Kofi." when his menu shows it. `north` for Records
+once READ and OPERATE are signed. `show` keeps the block. The four pupil records, the audit and the
+dial still complete the ward.
+
+Arriving state: Demonstration Ward. Room text 10 of 13.
+
+The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
+light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
+desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo sits back from the black
+screen, his hands off the keyboard. Kofi stands by the desktop with his hands at his sides. the AI
+waits with a lesson sheet, its pointer on the first line.
+
+Next step: type `west` for Intake or `north` for Records, then `look`.
+
+**striped hat**
+
+**Description**
+
+A knitted hat in red and white stripes, with a bobble the size of a plum. It is warm, and it is
+clearly made for a smaller head than yours. `put hat on cat` is what the cat is waiting for.
+
+**closet cat**
+
+**Description**
+
+A grey cat sits in the closet with no hat on. It waits for the **striped hat**. When you carry it,
+type `put hat on cat`.
+
+**Refusal**
+
+You can examine the cat, but it has decided you are furniture.
+
+**practice key**
+
+**Description**
+
+You turn the practice key over. A red thread hangs from its bow, and its only stamped label reads
+PRACTICE CABINET. `unlock practice key with practice cabinet` turns the lock, and the key is not
+used up. `give` is permanent, so keep the key until the cabinet is open.
+
+`put striped hat into closet cat`
+
+The cat coughs up a hairball with the practice key in it. It looks pleased with itself, and the key
+lies on the mat. Type `take practice key`, then `unlock practice key with practice cabinet`.
+
+Arriving state: Demonstration Ward. Room text 10 of 13.
+
+The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
+light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
+desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo sits back from the black
+screen, his hands off the keyboard. Kofi stands by the desktop with his hands at his sides. the AI
+waits with a lesson sheet, its pointer on the first line.
+
+Next step: type `west` for Intake or `north` for Records, then `look`.
+
+**practice key**
+
+**Description**
+
+You turn the practice key over. A red thread hangs from its bow, and its only stamped label reads
+PRACTICE CABINET. `unlock practice key with practice cabinet` turns the lock, and the key is not
+used up. `give` is permanent, so keep the key until the cabinet is open.
+
+**practice cabinet**
+
+**Description**
+
+You find a single lock and a hinged door on the practice cabinet. Bench bolts hold it down, a chalk
+outline inside the door shows where the practice block belongs, and a sliver of yellow resin catches
+the light at the hinge. Turning the lock does not open the door. The lock and the door are separate
+jobs: `unlock practice key with practice cabinet`, then `open practice cabinet`.
+
+**Refusal**
+
+You can open the practice cabinet's door, but its bench bolts hold the cabinet itself in place.
+
+**Unlock text**
+
+The lock turns. The door is still shut. Now type `open practice cabinet`, then `put practice block
+in practice cabinet`.
+
+**Unlock nudge**
+
+The practice cabinet's lock wants the practice key in your hand. Type `unlock practice key with
+practice cabinet`.
+
+Arriving state: Demonstration Ward. Room text 10 of 13.
+
+The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
+light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
+desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo sits back from the black
+screen, his hands off the keyboard. Kofi stands by the desktop with his hands at his sides. the AI
+waits with a lesson sheet, its pointer on the first line.
+
+Next step: type `west` for Intake or `north` for Records, then `look`.
+
+**practice block**
+
+**Description**
+
+The practice block fits in your palm. One face bears a chalk cross, and the opposite face is blank.
+The chalk outline inside the practice cabinet shows where it belongs.
+
+**practice cabinet**
+
+**Description**
+
+You find a single lock and a hinged door on the practice cabinet. Bench bolts hold it down, a chalk
+outline inside the door shows where the practice block belongs, and a sliver of yellow resin catches
+the light at the hinge. Turning the lock does not open the door. The lock and the door are separate
+jobs: `unlock practice key with practice cabinet`, then `open practice cabinet`.
+
+**Refusal**
+
+You can open the practice cabinet's door, but its bench bolts hold the cabinet itself in place.
+
+**Unlock text**
+
+The lock turns. The door is still shut. Now type `open practice cabinet`, then `put practice block
+in practice cabinet`.
+
+**Unlock nudge**
+
+The practice cabinet's lock wants the practice key in your hand. Type `unlock practice key with
+practice cabinet`.
+
+`put practice block into practice cabinet`
+
+The practice block sits in the chalk outline. Type `take practice block`, then `show Mateo practice
+block`. Closing the cabinet is optional.
+
+Arriving state: Demonstration Ward. Room text 10 of 13.
+
+The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
+light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
+desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo sits back from the black
+screen, his hands off the keyboard. Kofi stands by the desktop with his hands at his sides. the AI
+waits with a lesson sheet, its pointer on the first line.
+
+Next step: type `west` for Intake or `north` for Records, then `look`.
+
+**practice block**
+
+**Description**
+
+The practice block fits in your palm. One face bears a chalk cross, and the opposite face is blank.
+The chalk outline inside the practice cabinet shows where it belongs.
+
+**Mateo**
+
+Mateo stays beside the screen with his hands away from the keyboard.
+
+**Mateo**
+
+**Action** (Here is the practice block, Mateo.)
+
+`choose "(Here is the practice block, Mateo.)"`
+
+**Reply**
+
+Mateo looks at the practice block in your hand. 'I see it. You have shown it to me, and I have
+looked at it properly. I have signed nothing for it.' He turns back to the screen. 'The presentation
+is recorded. The room description carries the current step.'
+
+Arriving state: Demonstration Ward. Room text 10 of 13.
+
+The corridor opens into a former science bay, and a rubber mat takes your weight at the door. Grey
+light comes through a window painted over with white emulsion. A practice cabinet sits bolted at the
+bench end, a chewed red thread at its handle and a chalk outline inside its door where a practice
+block belongs. A practice bell is screwed to the bench wood. A computer screen stands above a
+desktop. A closet door hangs ajar, and a closet cat sits inside. Mateo sits back from the black
+screen, his hands off the keyboard. Kofi stands by the desktop with his hands at his sides. the AI
+waits with a lesson sheet, its pointer on the first line.
+
+Next step: type `west` for Intake or `north` for Records, then `look`.
+
+**CLIVE**
+
+**Description**
+
+The duckling is no bigger than a walnut, yellow resin with a crooked wing from an uneven mould, with
+CLIVE inked on its underside in block capitals. Type `take clive` if you want to collect it.
+
+**practice cabinet**
+
+**Description**
+
+You find a single lock and a hinged door on the practice cabinet. Bench bolts hold it down, a chalk
+outline inside the door shows where the practice block belongs, and a sliver of yellow resin catches
+the light at the hinge. Turning the lock does not open the door. The lock and the door are separate
+jobs: `unlock practice key with practice cabinet`, then `open practice cabinet`.
+
+**Refusal**
+
+You can open the practice cabinet's door, but its bench bolts hold the cabinet itself in place.
+
+**Unlock text**
+
+The lock turns. The door is still shut. Now type `open practice cabinet`, then `put practice block
+in practice cabinet`.
+
+**Unlock nudge**
+
+The practice cabinet's lock wants the practice key in your hand. Type `unlock practice key with
+practice cabinet`.
 
 Arriving state: Records Office. Room text 4 of 5.
 
 The staff room has become an office by the simple method of adding paper. pigeonholes cover one
 wall, each labelled with a pupil's name. The recovery board hangs beside the door with five record
 slots, four names printed in and one marked ORIENTATION PASS. Priya sits under Priya's poster, its
-heading in Gill Sans, with the Gill Sans font at her elbow. The calibration dial is set into a
-console beside her, five sockets around its rim and one small red power light. the AI waits by the
-frosted west door, its pointer on the form.
+heading in Gill Sans. The calibration dial is set into a console beside her, five sockets around its
+rim and one small red power light. the AI waits by the frosted west door, its pointer on the form.
 
-- Type `use calibration dial`.
+Next step: type `use calibration dial`.
 
 **calibration dial**
 
@@ -1775,13 +1843,13 @@ again.
 
 **Reply variant 1 of 2 · sequence**
 
-The AI turns to the dial. 'The same five labels on the rim. All five sockets are lit, because every
-record reached them. You carried the lot here yourself. I used to do that part for you. One mark is
-missing, the calibration. Type `use calibration dial`, and the ward record is complete.'
+The AI turns to the dial. 'The same five labels on the rim. The four pupil records and the audit are
+complete. You completed the lot yourself. I used to do that part for you. One mark is missing, the
+calibration. Type `use calibration dial`, and the ward record is complete.'
 
 **Reply variant 2 of 2 · sequence**
 
-The AI turns the recovery board so you can read it. 'The checklist. Five records.
+The AI turns the recovery board so you can read it. 'The checklist. Five record slots.
 
 1. DESCRIBE, Nia and the lyrics sheet.
 2. READ, Mateo and the computer screen.
@@ -1791,7 +1859,7 @@ The AI turns the recovery board so you can read it. 'The checklist. Five records
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 **the AI**
 
@@ -1801,8 +1869,7 @@ The AI's indicator light burns a tired amber while its pointer rests on a ward c
 
 **Reply variant 1 of 2 · rotating**
 
-The pointer circles the completed form. 'The ward is complete. The east and north teaching routes
-are live. Leave by the usual exits.'
+The pointer circles the completed form. 'The ward is complete. Leave by the usual exits.'
 
 **Reply variant 2 of 2 · rotating**
 
@@ -1811,18 +1878,17 @@ record is complete.'
 
 **the AI**
 
-The AI's indicator light burns a tired amber while its pointer rests on a ward clipboard.
+The AI's indicator light burns a tired amber while its pointer rests on its paperwork.
 
 `use calibration dial`
 
 The staff room has become an office by the simple method of adding paper. pigeonholes cover one
 wall, each labelled with a pupil's name. The recovery board hangs beside the door with five record
 slots, four names printed in and one marked ORIENTATION PASS. Priya sits under Priya's poster, its
-heading in Gill Sans, with the Gill Sans font at her elbow. The calibration dial is set into a
-console beside her, five sockets around its rim and one small red power light. the AI waits by the
-frosted west door, its pointer on the form.
+heading in Gill Sans. The calibration dial is set into a console beside her, five sockets around its
+rim and one small red power light. the AI waits by the frosted west door, its pointer on the form.
 
-- Type `west`.
+Next step: type `west`.
 
-Calibration recorded. Ward orientation complete. Orientation is optional. Type `west` to return to
-the Network Hub.
+Calibration recorded. Task complete. Every teaching route stays open. Now type `west` for the
+Network Hub.

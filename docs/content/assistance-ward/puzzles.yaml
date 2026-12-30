@@ -23,8 +23,7 @@ puzzles:
       - { kind: set-flag, flag: tutorial-complete, value: true }
       - kind: message
         text: >-
-          Calibration recorded. Ward orientation complete. Orientation is
-          optional. Type `west` to return to the Network Hub.
+          Calibration recorded. Task complete. Every teaching route stays open. Now type `west` for the Network Hub.
     topicId: tutorial-mechanics
     score: 0
     hintSequenceId: hint-assistance-orientation
@@ -33,7 +32,7 @@ puzzles:
       task: >-
         Optional Assistance Ward orientation. Recover the four pupil records,
         pass the AI's practice audit and use the assistance dial. Solving
-        `puzzle-calibrate-assistance` needs all five records and calibration.
+        `puzzle-calibrate-assistance` needs all five record slots and calibration.
         It does not gate teaching ports. `tutorial-complete` is set on solve.
         You work from the recovery board, the dial labels, the pupils' fixed
         practice fixtures and the AI's audit.
@@ -65,7 +64,7 @@ puzzles:
           `room-assistance-records`, `item-assistance-recovery-board` text: "Four
           name a classmate: DESCRIBE is Nia, READ is Mateo, REASON is Priya,
           OPERATE is Kofi. The fifth slot is marked ORIENTATION PASS for the
-          audit. All five records are required before the dial calibrates."
+          audit. All five record slots are required before the dial calibrates."
         - >-
           `room-assistance-records`, `item-assistance-calibration-dial` labels:
           "DESCRIBE, READ, REASON, OPERATE, ORIENTATION PASS", with the sockets

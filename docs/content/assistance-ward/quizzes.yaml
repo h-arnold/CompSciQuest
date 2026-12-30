@@ -41,10 +41,7 @@ quizzes:
         stateId: actorstate-ai-reluctant-guide
       - kind: message
         text: >-
-          The audit is passed. You have demonstrated that you can still function
-          as a human being. The mark column stays empty, because the ward awards
-          no score for orientation. One step remains: type `use calibration dial`
-          at the dial in the Records Office.
+          Audit passed. Task complete. Now type `use calibration dial`.
     onFail:
       - kind: change-lives
         delta: 0
@@ -74,16 +71,16 @@ questions:
     correctOptionIds: [1]
     explanation: >-
       A quiz accepts `answer N`, a bare `N`, or the exact option text. `N` is the
-      number printed beside the option, counting from 1. `choose N` is not a form
-      this ward accepts. An option letter is not a shortcut either. Every other set
+      number printed beside the option, counting from 1. `choose N` is not an
+      accepted form. An option letter is not a shortcut either. Every other set
       contains one of those, so the audit would refuse it.
     authoring:
       assessmentObjective: AO1
       difficulty: easy
       misconception: >-
-        Learners may assume choose N works because choose fits other choice menus,
-        or that option letters work because multiple-choice papers label answers
-        A-D. They may also forget that a bare number and exact option text are
+        Learners may assume `choose N` works because conversation guidance says to
+        choose a numbered topic, or that option letters work because multiple-choice
+        papers label answers A-D. They may also forget that a bare number and exact option text are
         accepted, so an otherwise correct set can be rejected.
 
   - id: q-ao-02
@@ -100,8 +97,8 @@ questions:
       `unlock <item> <target>` turns the key without opening the cabinet. The
       same form works with the preposition added,
       `unlock practice key with practice cabinet`. Both forms turn the lock
-      while the key is in your hand. A lock accepts only its own declared key,
-      so carrying a different item does not turn it. `open <target>` is for a
+      while the key is in your hand. This cabinet accepts only its declared practice key.
+      Carrying a different item does not turn it. `open <target>` is for a
       container that is already unlocked, so it never turns a key.
       `use <item> on <target>` is the general interaction, but the lock does
       not answer to it, so `use practice key on practice cabinet` is refused.

@@ -7,8 +7,10 @@ areaId: assistance-ward
 status: reviewed
 authoring:
   note: >-
-    Backfilled from the accepted cards. The bench practice chain is the
-    canonical tour and no record, audit, dial or exit depends on it.
+    Backfilled from the accepted cards. The required trace covers the four
+    pupil records, the audit and the dial. Optional bench practice and CLIVE
+    sit in the final any-order group after the audit. The optional chain is
+    not a precursor to calibration, and calibration is not a precursor to it.
     Branch, catch-all and post-completion topics are refed from the step
     whose phase activates them. The dial producer is a bare card
     targetedUses row on the calibration dial item (targetId absent,
@@ -37,6 +39,8 @@ quests:
     payoff: >-
       The dial calibrates, tutorial-complete is set, and the player
       leaves west to the Network Hub with every teaching route still open.
+      The optional bench and CLIVE chain is enrichment and is not required
+      for this payoff.
     room: room-assistance-intake
     specTopics: [tutorial-mechanics]
     teaching: >-
@@ -48,8 +52,16 @@ quests:
     steps:
       - id: step-ward-introduction
         narrativePoint: startingPoint
-        outline: Go south from Arrival Bay to Intake, then hear the AI explain the ward, its four records and the dial.
+        outline: Go south from Arrival Bay to Intake, then hear the AI explain the ward, its four pupil records, the audit and the dial.
         refs:
+          scenery:
+            [
+              scenery-intake-clipboard,
+              scenery-intake-notice,
+              scenery-intake-chairs,
+              scenery-intake-radiator,
+              scenery-intake-pencil,
+            ]
           actors: [npc-the-ai]
           actorStates: [actorstate-ai-reluctant-guide]
           topics: [topic-ai-ward-records, topic-ai-ward-default]
@@ -57,13 +69,16 @@ quests:
       - id: step-interface-lessons
         narrativePoint: startingPoint
         room: room-assistance-intake
-        outline: Learn look, take, talk, answer, hint, failure and save commands, then say bye.
+        outline: Learn looking, handling, movement, progress, conversation, answers, hints, failure and saves, then say bye.
         refs:
           items: [item-assistance-tally-token]
           actors: [npc-the-ai]
           actorStates: [actorstate-ai-reluctant-guide]
           topics:
             - topic-ai-ward-intake
+            - topic-ai-ward-movement
+            - topic-ai-ward-score
+            - topic-ai-ward-help
             - topic-ai-ward-conversation
             - topic-ai-ward-answers
             - topic-ai-ward-hints
@@ -92,46 +107,6 @@ quests:
                   actors: [npc-nia, npc-the-ai]
                   actorStates: [actorstate-nia-observant]
                   topics: [topic-nia-observation, topic-nia-recovered-default]
-          - id: chain-bench-practice
-            room: room-assistance-demonstration
-            outline: Practise the bench commands and open the practice cabinet.
-            steps:
-              - id: step-bench-lesson
-                outline: Hear the AI bench lesson at the practice cabinet, then say bye.
-                refs:
-                  items:
-                    - item-assistance-practice-cabinet
-                    - item-assistance-practice-bell
-                  actors: [npc-the-ai]
-                  actorStates: [actorstate-ai-reluctant-guide]
-                  topics: [topic-ai-ward-demonstration]
-                  hints: [hint-assistance-demonstration]
-              - id: step-cat-hat
-                outline: Take the striped hat and put it on the closet cat.
-                refs:
-                  items:
-                    - item-assistance-striped-hat
-                    - item-assistance-closet-cat
-                    - item-assistance-practice-key
-              - id: step-cabinet-key
-                outline: Take the practice key, unlock and open the practice cabinet.
-                refs:
-                  items:
-                    - item-assistance-practice-key
-                    - item-assistance-practice-cabinet
-              - id: step-cabinet-block
-                outline: Put the practice block in the cabinet, take it out and show Mateo, then say bye.
-                refs:
-                  items:
-                    - item-assistance-practice-block
-                    - item-assistance-practice-cabinet
-                  actors: [npc-mateo]
-                  actorStates: [actorstate-ready]
-                  topics: [topic-mateo-block-shown, topic-mateo-default]
-              - id: step-clive
-                outline: Take CLIVE from inside the practice cabinet.
-                refs:
-                  items: [item-duck-clive, item-assistance-practice-cabinet]
           - id: chain-mateo-reading
             room: room-assistance-demonstration
             outline: Mateo reads the screen and signs READ.
@@ -195,8 +170,10 @@ quests:
                     - item-priya-poster
                     - item-assistance-gill-sans-font
                     - item-assistance-calibration-dial
-                  actors: [npc-priya]
-                  actorStates: [actorstate-ready]
+                  scenery: [scenery-records-pigeonholes]
+                  actors: [npc-priya, npc-the-ai]
+                  actorStates: [actorstate-ready, actorstate-ai-reluctant-guide]
+                  topics: [topic-ai-ward-quiz-gate]
               - id: step-priya-choice-start
                 outline: Ask Priya which font the poster should use.
                 refs:
@@ -229,17 +206,74 @@ quests:
         refs:
           actors: [npc-the-ai]
           actorStates: [actorstate-ai-reluctant-guide]
-          topics: [topic-ai-ward-quiz, topic-ai-ward-quiz-gate]
+          topics: [topic-ai-ward-quiz]
           quizzes: [quiz-assistance-orientation]
           hints: [hint-assistance-orientation]
-      - id: step-calibrate-dial
+      - id: group-ward-payoff
+        title: Optional practice and calibration
         narrativePoint: payoff
         room: room-assistance-records
-        outline: Use the calibration dial, then leave west to the Network Hub.
-        refs:
-          rooms: [room-network-hub]
-          items: [item-assistance-calibration-dial]
-          actors: [npc-the-ai]
-          actorStates: [actorstate-ai-reluctant-guide]
-          topics: [topic-ai-ward-calibration, topic-ai-ward-complete]
-          puzzles: [puzzle-calibrate-assistance]
+        outline: Calibrate the dial, with optional bench practice and CLIVE in any order.
+        chains:
+          - id: chain-bench-practice
+            room: room-assistance-demonstration
+            outline: Optionally practise the bench commands and open the practice cabinet.
+            steps:
+              - id: step-bench-lesson
+                outline: Hear the AI bench lesson at the practice cabinet, then say bye.
+                refs:
+                  items:
+                    - item-assistance-practice-cabinet
+                    - item-assistance-practice-bell
+                  scenery: [scenery-demonstration-closet]
+                  actors: [npc-the-ai]
+                  actorStates: [actorstate-ai-reluctant-guide]
+                  topics: [topic-ai-ward-demonstration]
+                  hints: [hint-assistance-demonstration]
+              - id: step-cat-hat
+                outline: Take the striped hat and put it on the closet cat.
+                refs:
+                  items:
+                    - item-assistance-striped-hat
+                    - item-assistance-closet-cat
+                    - item-assistance-practice-key
+              - id: step-cabinet-key
+                outline: Take the practice key, unlock and open the practice cabinet.
+                refs:
+                  items:
+                    - item-assistance-practice-key
+                    - item-assistance-practice-cabinet
+                plainTakes: [item-assistance-practice-key]
+              - id: step-cabinet-block
+                outline: Put the practice block in the cabinet and take it out.
+                refs:
+                  items:
+                    - item-assistance-practice-block
+                    - item-assistance-practice-cabinet
+                plainTakes: [item-assistance-practice-block]
+              - id: step-mateo-block-show
+                outline: Show the practice block to Mateo, then say bye.
+                refs:
+                  items: [item-assistance-practice-block]
+                  actors: [npc-mateo]
+                  actorStates: [actorstate-mateo-reading]
+                  topics: [topic-mateo-block-shown]
+              - id: step-clive
+                outline: Examine the open practice cabinet and optionally take CLIVE.
+                refs:
+                  items: [item-duck-clive, item-assistance-practice-cabinet]
+          - id: chain-final-calibration
+            room: room-assistance-records
+            outline: Use the calibration dial and leave west to the Network Hub.
+            steps:
+              - id: step-calibrate-dial
+                narrativePoint: payoff
+                room: room-assistance-records
+                outline: Use the calibration dial, then leave west to the Network Hub.
+                refs:
+                  rooms: [room-network-hub]
+                  items: [item-assistance-calibration-dial]
+                  actors: [npc-the-ai]
+                  actorStates: [actorstate-ai-reluctant-guide]
+                  topics: [topic-ai-ward-calibration, topic-ai-ward-complete]
+                  puzzles: [puzzle-calibrate-assistance]
