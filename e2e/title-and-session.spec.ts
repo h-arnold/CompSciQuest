@@ -1,5 +1,5 @@
 // Boot, title screen and the first active session.
-// Matrix: E2E-BOOT-01…04.
+// Matrix: E2E-BOOT-01…04, 11.
 import { expect, test } from 'playwright/test';
 import { SAVE_KEY } from '../src/application/SaveManager';
 import {
@@ -94,7 +94,7 @@ test.describe('title screen and session boot', () => {
     await expect(input).toHaveValue('');
   });
 
-  test('E2E-BOOT-04 — a save survives reload and boot offers Continue', async ({
+  test('E2E-BOOT-11 — a save survives reload and boot offers Continue', async ({
     page,
   }) => {
     await startNewGame(page);
