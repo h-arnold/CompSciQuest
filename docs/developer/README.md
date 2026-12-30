@@ -72,5 +72,7 @@ and writing rules.
   ([coverage-rules.md](coverage-rules.md)); the coverage graph built from
   `docs/` is the derived evidence view.
 - `docs/exam-specs/` — read-only authority for course facts.
+- `docs/feature-plans/` — user-owned plan and decision records, outside
+  docs-agent ownership and documentation audits.
 - Root `README.md` — game introduction and overview.
 - Root `AGENTS.md` — delegation contract and routing.

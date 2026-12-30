@@ -242,6 +242,8 @@ Provide a concise handoff summary including:
 │   │                                                    #   <area-id>/<kind>.yaml and spec-topics.yaml (authoritative);
 │   │                                                    #   per-card state lives in each card's status: front matter.
 │   │                                                    #   Design decisions remain user-owned
+│   ├── feature-plans/                                   # User-owned plan and decision records; outside docs-agent
+│   │                                                    #   ownership and documentation audits
 │   └── exam-specs/
 │       ├── gcse-unit-1-computer-science.pdf             # Source PDF (read-only)
 │       └── wjec-unit1.md                                # Read-only authority for course facts

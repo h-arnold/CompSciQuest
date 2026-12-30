@@ -168,6 +168,8 @@ that first screen enough to act correctly, and the rest quick to scan.
 - The scratchpad is never the record of a settled fact: state, verdict, ID,
   flag, topic and coverage facts are written to the canonical doc that owns
   them.
+- `docs/feature-plans/**` holds user-owned plan and decision records, outside
+  `docs` agent ownership and documentation audits.
 
 ## Choose where a doc lives
 
@@ -219,8 +221,9 @@ the authority for all of them.
   `docs/content/**`, judge accuracy against the YAML cards, `world-design.md`,
   `coverage-rules.md` and the owning rule documents; creative decisions and
   course facts are not audit findings.
-- Out of scope: `docs/exam-specs/**`, both `graphify-out/` trees, working notes
-  under `.opencode/scratchpad/**`, generated `src/content/authored/**`, and
-  this guide — it is the standard other files are audited against, not an
-  audited file.
+- Out of scope: `docs/exam-specs/**`, `docs/feature-plans/**` (user-owned plan
+  and decision records), both `graphify-out/` trees, working notes under
+  `.opencode/scratchpad/**`, generated `src/content/authored/**`, and this
+  guide — it is the standard other files are audited against, not an audited
+  file.
 - Judge `README.md` as reader-facing game introduction and overview prose.

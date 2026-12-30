@@ -222,6 +222,8 @@ flag the diff as churn or suggest skipping the rebuild or its hooks.
   (content-editor's decision) and design decisions in cards (user's); design
   decisions stay with the user. It may update `AGENTS.md` when a workflow or
   delegation change requires it.
+- `docs/feature-plans/` holds user-owned plan and decision records, outside
+  `docs` agent ownership and documentation audits.
 - **Content W6 exception.** `content-editor` may run `npm run content:validate`
   and `npm run content:graph` during review, and the mechanical W6 commands
   (`npm run content:generate`, `content:verify`) for accepted content.
