@@ -38,7 +38,7 @@ test.describe('production composition through the real browser', () => {
     expect(errors(), 'no console errors').toEqual([]);
   });
 
-  test('E2E-BOOT-18 — a typed command resolves, checks, dispatches and runs phase 4', async ({
+  test('E2E-BOOT-19 — a typed command resolves, checks, dispatches and runs phase 4', async ({
     page,
   }) => {
     await startNewGame(page);
@@ -65,7 +65,7 @@ test.describe('production composition through the real browser', () => {
     await expect(scorePanel(page)).toContainText('Total score:');
   });
 
-  test('E2E-BOOT-18 — consecutive ordinary commands yield one coherent batch each', async ({
+  test('E2E-BOOT-20 — consecutive ordinary commands yield one coherent batch each', async ({
     page,
   }) => {
     await startNewGame(page);
