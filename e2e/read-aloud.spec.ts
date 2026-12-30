@@ -3,9 +3,9 @@
 // app loads (e2e/read-aloud-helpers.ts); no source file is edited and no
 // generated content ID is pinned.
 import { expect, test, type Page } from 'playwright/test';
+import { AUTO_READ_KEY } from '../src/ui/readAloud/ReadAloud';
 import {
   autoReadToggle,
-  AUTO_READ_KEY,
   emitBoundary,
   endUtterance,
   highlightedText,

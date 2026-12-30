@@ -9,7 +9,7 @@ import { storedValue } from '../storedValue';
 import { TurnTextIndex } from './TurnTextIndex';
 import type { HighlightPort, SpeechPort } from './ports';
 
-const AUTO_READ_KEY = 'compsciquest:read-aloud:v1';
+export const AUTO_READ_KEY = 'compsciquest:read-aloud:v1';
 const AUTO_READ_ON = 'on';
 const AUTO_READ_OFF = 'off';
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';

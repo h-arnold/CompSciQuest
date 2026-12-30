@@ -6,8 +6,6 @@
 // repeat class bookkeeping.
 import { type Locator, type Page } from 'playwright/test';
 
-export const AUTO_READ_KEY = 'compsciquest:read-aloud:v1';
-
 export interface SpeechStubState {
   readonly speakCalls: number;
   readonly cancelCalls: number;
