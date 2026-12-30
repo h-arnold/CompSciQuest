@@ -1069,7 +1069,13 @@ links render as plain label text.
 
 ### 7.1 DOM layout
 
-The app uses plain DOM and one stylesheet (`src/ui/style.css`). No UI framework.
+The app uses plain DOM and two stylesheets. No UI framework. `src/main.ts`
+imports the entry `src/ui/style.css`, which loads `src/ui/shell.css` first
+via `@import './shell.css';`. That import position fixes the cascade order,
+shell rules before entry rules. `src/ui/shell.css` owns the design tokens,
+base elements, chrome and the workspace layout with its desktop and narrow
+blocks; the entry owns the reading typography, panel components, controls
+and the title overlay with its narrow-width block.
 "Browser window" is visual chrome, not a nested browsing context. Panels are
 mounted once at bootstrap and toggled from the view model, the event stream or
 tab selection; they are never destroyed and recreated during a turn.
@@ -1105,12 +1111,22 @@ revealed is the initial room description. In the wide layout the `aside` holds
 `ScorePanel`, `CommandReferencePanel` and `#saves-panel`. At a narrow viewport
 the command reference sits in `main` after `Terminal` instead.
 
-On desktop widths from 48.0625rem `.window` fills the viewport height with
-`calc(100vh - 4rem)`, using the 2rem margin above and below set by `#app`. The
-Help tab hides the whole `.workspace`, so `#help-panel` takes the spare height
-as a flex child of `.window` (`flex: 1; min-height: 0`, with no `max-height`
-cap), scrolling its own overflow so the whole manual is reachable without page
-scroll. Narrow viewports keep the stacked, scrollable layout.
+The layout boundary is 48rem: the desktop layout applies at widths of 48rem
+and above through `@media (width >= 48rem)`, and the narrow stacked layout
+applies below 48rem through `@media (width < 48rem)`. The two ranges are exact
+complements, so exactly one layout applies at every width, and at exactly 48rem
+the desktop layout applies. On desktop widths `.window` fills the viewport
+height with `calc(100vh - 4rem)`, using the 2rem margin above and below set by
+`#app`. The Help tab hides the whole `.workspace`, so `#help-panel` takes the
+spare height as a flex child of `.window` (`flex: 1; min-height: 0`, with no
+`max-height` cap), scrolling its own overflow so the whole manual is reachable
+without page scroll. Narrow viewports keep the stacked, scrollable layout.
+
+The Saves tab is the exception at desktop widths. When the Saves tab content is
+taller than the viewport, the page grows and scrolls: the footer follows the
+content, every manual and automatic slot row is reachable, and no slot row is
+covered by the footer. The page owns the scrolling; the Saves panel has no
+scrolling region of its own.
 
 While `.title-overlay` is visible, every chrome element behind it is inert for
 pointer and keyboard: the titlebar (including the theme toggle), the tab bar,
@@ -1155,11 +1171,15 @@ empty-entry height; Help's figure framing and wrapped table cells.
 
 `CommandReferencePanel` is created once, with its fill callback wired to
 `Terminal.setText`. Clicking an entry only fills the terminal input; it submits
-nothing. One guarded `matchMedia('(max-width: 48rem)')` query decides its
-single placement: in the `aside` below `ScorePanel` and before `#saves-panel`
-when wide, in `main` after `Terminal` when narrow. A change listener moves the
-same mounted node; no second panel is created. When `matchMedia` is unavailable
-the wide placement stands and no listener is registered.
+nothing. One guarded `matchMedia('(width < 48rem)')` query in
+`GameWindow.narrowViewportQuery()` decides its single placement: in the `aside`
+below `ScorePanel` and before `#saves-panel` when wide, in `main` after
+`Terminal` when narrow. Its `(width < 48rem)` condition is the same range as
+the CSS narrow blocks and the exact complement of the desktop block, so panel
+placement and CSS layout agree at every width, including exactly 48rem, where
+the wide placement and the desktop layout both apply. A change listener moves
+the same mounted node; no second panel is created. When `matchMedia` is
+unavailable the wide placement stands and no listener is registered.
 
 Browser-storage UI preferences stay outside game saves and the JSON export:
 

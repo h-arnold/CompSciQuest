@@ -794,9 +794,13 @@ the response as the player's line rather than as a suggestion above the menu.
   callback toggles the panel `hidden` exactly as it does `ScorePanel`.
 - On a narrow viewport the workspace stacks and the aside falls below the game.
   The reference must stay visible without scrolling past the transcript. Pinned
-  mechanism: a `matchMedia('(max-width: 48rem)')` listener in `GameWindow` moves
+  mechanism: a `matchMedia('(width < 48rem)')` listener in `GameWindow` moves
   the single mounted panel between the `aside` (wide) and `main`, after the
-  terminal (narrow). Moving the mounted node keeps the create-once rule
+  terminal (narrow). The query condition `(width < 48rem)` is the same range
+  as the CSS narrow blocks and the exact complement of the desktop block
+  `(width >= 48rem)`, so placement and CSS layout agree at every width,
+  including exactly 48rem, where the wide placement and the desktop layout both
+  apply. Moving the mounted node keeps the create-once rule
   (`application-and-ui.md` §7.1); CSS owns the rest.
 
 ### Data

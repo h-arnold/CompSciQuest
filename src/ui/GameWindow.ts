@@ -243,7 +243,7 @@ export class GameWindow {
 
   private narrowViewportQuery(): MediaQueryList | undefined {
     return typeof matchMedia === 'function'
-      ? matchMedia('(max-width: 48rem)')
+      ? matchMedia('(width < 48rem)')
       : undefined;
   }
 
