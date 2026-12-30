@@ -1,17 +1,17 @@
 # Graph Report - brave-panda  (2026-12-30)
 
 ## Corpus Check
-- 1512 files · ~810,383 words
+- 1512 files · ~809,910 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 27 file(s) not represented in the graph (top: .toml 14, (none) 9, .css 2)
 
 ## Summary
-- 11337 nodes · 28652 edges · 942 communities (929 shown, 13 thin omitted)
+- 11337 nodes · 28643 edges · 942 communities (929 shown, 13 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 1023 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c0caa4c1`
+- Built from commit: `3b8b6bbe`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -41,7 +41,7 @@
 - QuestRenderArtefacts.test.ts
 - Parser.ts
 - cli.ts
-- relay-tower-browser.spec.ts
+- content-generated.spec.ts
 - BooleRoomScoping.test.ts
 - questRenderPlayerFacingSurfacesText.ts
 - render/document.ts
@@ -93,7 +93,7 @@
 - interactionGraph.ts
 - LoadConfirmation.test.ts
 - .submit
-- transcript
+- helpers.ts
 - InteractionRules.ts
 - TakeGroupRetake.test.ts
 - Q: deploy workflow triggers push source enhance job deploy job ci chain tag.sh prime-directive post-checkout post-merge AGENTS.md ci.md
@@ -1079,9 +1079,9 @@ Nodes (26): bareCommand(), Candidate, candidateCommand(), candidatesFor(), hasVe
 Cohesion: 0.05
 Nodes (51): 10. Open points for the implementing slices, 11. Documentation, 12. Verification, 1. Context, 2. Ratified decisions, 3. Architecture, 4. Prerequisite slice R0: `quest` kind registration, 5.1 CLI contract (+43 more)
 
-### Community 25 - "relay-tower-browser.spec.ts"
-Cohesion: 0.15
-Nodes (5): BIN_STUCK_EVIDENCE, SeedState, hints, questions, quizzes
+### Community 25 - "content-generated.spec.ts"
+Cohesion: 0.16
+Nodes (7): area, bundle, renderedDescription(), START_POSITION, startRoom, items, rooms
 
 ### Community 26 - "BooleRoomScoping.test.ts"
 Cohesion: 0.14
@@ -1173,7 +1173,7 @@ Nodes (39): description, devDependencies, eslint@^10.15.0, @eslint/js@^10.0.1, e
 
 ### Community 50 - "readStorage"
 Cohesion: 0.08
-Nodes (23): LiveEnvelope, liveEnvelope(), continueSavedGame(), liveTurn(), DOWNLOAD_NAME, makeQuarantine(), makeSave(), makeState() (+15 more)
+Nodes (26): LiveEnvelope, liveEnvelope(), continueSavedGame(), liveTurn(), DOWNLOAD_NAME, makeQuarantine(), makeSave(), makeState() (+18 more)
 
 ### Community 51 - "questPins.ts"
 Cohesion: 0.10
@@ -1256,8 +1256,8 @@ Cohesion: 0.10
 Nodes (42): collectionBundle(), flagEvents(), applyEffects(), BLOCK_ITEM_ID, collectedFlag(), CreateInitial, DUCK_ALIASES, DUCK_ITEM_ID (+34 more)
 
 ### Community 71 - "terminal-theme.spec.ts"
-Cohesion: 0.11
-Nodes (17): EntityMarkerStyle, entityMarkerStyles(), expectBoldOnly(), HelpStyles, helpStyles(), ReadingStyles, readingStyles(), watchConsole() (+9 more)
+Cohesion: 0.07
+Nodes (26): EntityMarkerStyle, entityMarkerStyles(), expectBoldOnly(), HelpStyles, helpStyles(), ReadingStyles, readingStyles(), seedTheme() (+18 more)
 
 ### Community 72 - "renderMarkdown.ts"
 Cohesion: 0.22
@@ -1265,7 +1265,7 @@ Nodes (25): isAllowedLink(), ALIGNMENTS, boldItalicMarker(), childTokens(), coll
 
 ### Community 73 - "life-gate.spec.ts"
 Cohesion: 0.06
-Nodes (30): area, bundle, renderedDescription(), START_POSITION, startRoom, chooseQuizLesson(), command(), continueFrom() (+22 more)
+Nodes (28): chooseQuizLesson(), command(), continueFrom(), Craft, finalQuiz, liveSave(), relayArea, relayGatingQuizzes (+20 more)
 
 ### Community 74 - "questRenderPlayerFacingStripData.ts"
 Cohesion: 0.13
@@ -1283,9 +1283,9 @@ Nodes (46): Constraints and escalation, Definition of done, Explore first, then 
 Cohesion: 0.17
 Nodes (12): 6.1 Bootstrap (`src/main.ts`), 6.2 One command turn, 6.5 Losing a life and winning, 6. Key flows, giveLamp(), selectFirstTopic(), showLamp(), talkTo() (+4 more)
 
-### Community 78 - "transcript"
-Cohesion: 0.12
-Nodes (18): seedTheme(), START_ROOM_TITLE, transcript(), expectNoStaleArrival(), expectRestoredHub(), FIXTURE, importFixture(), importInvalid() (+10 more)
+### Community 78 - "helpers.ts"
+Cohesion: 0.09
+Nodes (21): authoredArea, authoredStartRoom, authoredWorld, clickEnterButton(), commandInput(), commandReferenceCodes(), commandReferenceEntry(), commandReferencePanel() (+13 more)
 
 ### Community 79 - "InteractionRules.ts"
 Cohesion: 0.05
@@ -1304,8 +1304,8 @@ Cohesion: 0.09
 Nodes (33): ACTOR, AREA_ID, DOCK_DEFAULT, DOCK_NOTES_READ, DOCK_ROW_SWEPT, DOCK_TAPE_READ, GALLERY_DEFAULT, GALLERY_LOCKER_OPEN (+25 more)
 
 ### Community 83 - "submit"
-Cohesion: 0.08
-Nodes (49): seedCompoundQuiz(), act(), expectReply(), LiveState, muffleBell(), replySince(), SIGIL_IDS, startInPantry() (+41 more)
+Cohesion: 0.11
+Nodes (34): seedCompoundQuiz(), act(), expectReply(), LiveState, muffleBell(), replySince(), SIGIL_IDS, startInPantry() (+26 more)
 
 ### Community 85 - "commandReference.ts"
 Cohesion: 0.05
@@ -4741,16 +4741,16 @@ Nodes (5): Generated copy and shared constants, Sequencing, Test-value filter, T
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vitest` connect `GameEvent` to `nameScoping.ts`, `FakeRandom`, `AuthoringKeyCoverage.test.ts`, `asText`, `questContentGate.ts`, `catalogueOf`, `zone1.ts`, `parsedCard`, `GameState.ts`, `loadValidation`, `content.ts`, `questRenderR2Cards.ts`, `markdownRendering.test.ts`, `questRender.ts`, `questRenderRoomProseQuests.ts`, `variantText.ts`, `booleProducers.ts`, `QuestRenderArtefacts.test.ts`, `cli.ts`, `BooleRoomScoping.test.ts`, `PlayerFacingPunctuation.test.ts`, `QuestRenderPlayerFacingCli.test.ts`, `unlockedBy.ts`, `transportNames.ts`, `ItemDefinition.ts`, `QuestRenderPlayerFacingSceneOrder.test.ts`, `rubbishChute.ts`, `scopedAliases`, `questRenderPlayerFacingSurfacesTables.ts`, `unifiedLocking.ts`, `QuestRenderActions.test.ts`, `FakeElement`, `questRenderPlayerFacingSurfacesQuests.ts`, `asRecord`, `QuestRenderTopicAttribution.test.ts`, `package.json`, `npcRetiredKeywords.ts`, `QuestRenderEntryState.test.ts`, `QuestRenderPlayerFacingSceneSpeech.test.ts`, `scene.ts`, `conditionalItems.ts`, `BoolePressAuthored.test.ts`, `ref_node_fs`, `VariantTextValidation.ts`, `interactionGraph.ts`, `LoadConfirmation.test.ts`, `InteractionRules.ts`, `TakeGroupRetake.test.ts`, `itemHandlers.ts`, `commandReference.ts`, `conversationSession.ts`, `QuestRenderPlayerFacingSceneFittings.test.ts`, `CalibrationReplyMarkdown.test.ts`, `persistence.ts`, `SourceHygiene.test.ts`, `CommandTable.ts`, `QuestRenderPlayerFacingStrip.test.ts`, `unifiedLocking.ts`, `questRenderR2Output.ts`, `parser.ts`, `contentToolchain.ts`, `GameViewData.ts`, `ContentBundle.ts`, `ContentBundle`, `ScopedAliasShadows.test.ts`?**
-  _High betweenness centrality (0.166) - this node is a cross-community bridge._
+  _High betweenness centrality (0.146) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `ContentBundle` (e.g. with `11. Win check owner` and `3.1 Catalogue shape`) actually correct?**
   _`ContentBundle` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **Should `GameWindow` be split into smaller, more focused modules?**
   _Cohesion score 0.12903225806451613 - nodes in this community are weakly interconnected._
-- **Why does `ContentBundle` connect `ContentBundle` to `GameWindow`, `FakeRandom`, `nameScoping.ts`, `catalogueOf`, `asText`, `GameState.ts`, `parsedCard`, `content.ts`, `GameEvent`, `Parser.ts`, `unlockedBy.ts`, `transportNames.ts`, `ItemDefinition.ts`, `rubbishChute.ts`, `scopedAliases`, `unifiedLocking.ts`, `main.ts`, `FakeElement`, `asRecord`, `TopicResponse.ts`, `validateContent.ts`, `SaveManager.ts`, `conditionalItems.ts`, `VariantTextValidation.ts`, `VariantTextValidation.ts`, `LoadConfirmation.test.ts`, `InteractionRules.ts`, `commandReference.ts`, `conversationSession.ts`, `ScoreTracker.ts`, `persistence.ts`, `parser.ts`, `contentToolchain.ts`, `ContentBundle.ts`, `Puzzles`, `ScopedAliasShadows.test.ts`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Why does `asText()` connect `asText` to `scene.ts`, `model.ts`, `NPCs and conversation`, `rooms-items.ts`, `render.ts`, `asRecord`, `facts.ts`, `questPins.ts`, `questScan.ts`, `validateContent.ts`, `cli.ts`, `render/document.ts`, `topicOverlap.ts`?**
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `GameState` (e.g. with `4.1 Meta actions` and `4. Game façade and meta actions`) actually correct?**
   _`GameState` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **Should `FakeRandom` be split into smaller, more focused modules?**
   _Cohesion score 0.05234159779614325 - nodes in this community are weakly interconnected._
-- **Why does `StorageAdapter` connect `FakeElement` to `main.ts`, `ContentBundle`, `SaveManager.ts`, `persistence.ts`, `ReadAloud`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `ContentBundle` connect `ContentBundle` to `GameWindow`, `FakeRandom`, `nameScoping.ts`, `catalogueOf`, `asText`, `GameState.ts`, `parsedCard`, `content.ts`, `GameEvent`, `Parser.ts`, `unlockedBy.ts`, `transportNames.ts`, `ItemDefinition.ts`, `rubbishChute.ts`, `scopedAliases`, `unifiedLocking.ts`, `main.ts`, `FakeElement`, `asRecord`, `TopicResponse.ts`, `validateContent.ts`, `SaveManager.ts`, `conditionalItems.ts`, `VariantTextValidation.ts`, `VariantTextValidation.ts`, `LoadConfirmation.test.ts`, `InteractionRules.ts`, `commandReference.ts`, `conversationSession.ts`, `ScoreTracker.ts`, `persistence.ts`, `parser.ts`, `contentToolchain.ts`, `ContentBundle.ts`, `Puzzles`, `ScopedAliasShadows.test.ts`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
